@@ -594,3 +594,6 @@
 - **Mesa do Gerente:** sem mudança (nada novo no "Aguardando" nem no Histórico).
 - **Aviso no Telegram:** não mandado (nada novo; o aviso das 07h25 já pediu /aprovar 26 e 25).
 - **Ferramenta:** clone em /home/claude/terror-bot-git; gh CLI funcionou. Sem subagentes; papéis em sequência.
+
+## 28/11 (18h50): conferência do agendamento da tarde (Publicador)
+- O cron das 18h31 do fila.yml não tinha rodado às 18h40. Disparei `acao=agendar turno=tarde` (run 46192832082): o Turno da Madrugada Ep. 1 (nº 23) subiu como yF2SbnlGYmY, agendado para 18h47, saiu público e a thumb foi reaplicada. Fila de itens vazia. Domingo 29/11 segue sem vídeo aprovado (nº 25 e 26 esperam o Vitor).
