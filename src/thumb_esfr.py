@@ -57,7 +57,7 @@ def _ceu(W: int, H: int) -> Image.Image:
     return img
 
 
-ARTE_HORIZONTAL = {"lua_some", "sem_traje", "buraco_negro", "fermi", "bussola", "sinal", "megatsunami", "raio", "tunguska"}                               # artes que têm composição própria em 16:9
+ARTE_HORIZONTAL = {"venus", "lua_some", "sem_traje", "buraco_negro", "fermi", "bussola", "sinal", "megatsunami", "raio", "tunguska"}                               # artes que têm composição própria em 16:9
 
 
 def arte(r: dict, W: int = 1080, H: int = 1920) -> Image.Image:
@@ -195,6 +195,9 @@ def arte(r: dict, W: int = 1080, H: int = 1920) -> Image.Image:
         _tunguska_thumb(img, W, H)
     elif tipo == "raspando":
         img = _raspando(img, W, H)
+        d = ImageDraw.Draw(img)
+    elif tipo == "venus":
+        img = _venus_thumb(img, W, H)
         d = ImageDraw.Draw(img)
     elif tipo == "tempestade":
         img = _tempestade(img, W, H)
@@ -981,6 +984,77 @@ def _raspando(img, W, H):
     y0 = int(H * 0.36)
     d.rounded_rectangle(((W - tw) / 2 - 36, y0, (W + tw) / 2 + 36, y0 + 82), radius=20, fill=(220, 30, 40))
     d.text(((W - tw) / 2, y0 + 10), txt, font=fs, fill=(255, 255, 255))
+    return img
+
+
+def _venus_thumb(img, W, H):
+    """Vênus: o planeta gigante em brasa embaixo, você (com medo) descendo em cima dele com o traje esquentando,
+    a seta vermelha em você, o número grande (464 °C) e o selo vermelho da sonda que durou só 2 horas."""
+    import math
+    from .planetas import planeta
+    from .voce import _astro_mini
+    deitado = W > H
+    R = int(H * 0.75) if deitado else int(W * 0.75)
+    cx, cy = (W * 0.62, H + R * 0.55) if deitado else (W * 0.5, H + R * 0.42)
+    gl = Image.new("RGBA", (W, H), (0, 0, 0, 0))                 # calor subindo do planeta
+    ImageDraw.Draw(gl).ellipse((cx - R * 1.35, cy - R * 1.35, cx + R * 1.35, cy + R * 1.35), fill=(255, 90, 20, 150))
+    img.alpha_composite(gl.filter(ImageFilter.GaussianBlur(R * 0.18)))
+    v = planeta("venus", R, 2.0)
+    v = v.crop(v.getchannel("A").point(lambda a: 255 if a > 8 else 0).getbbox())
+    arr = np.asarray(v).astype(np.float32)                        # tinge de brasa: amarelo-laranja, mais vermelho na borda
+    yy, xx = np.mgrid[0:v.height, 0:v.width]
+    rr = np.sqrt((xx - v.width / 2) ** 2 + (yy - v.height / 2) ** 2) / (v.width / 2)
+    borda = np.clip((rr - 0.55) / 0.45, 0, 1)[..., None]
+    alvo = np.array([255, 150, 40]) * (1 - borda) + np.array([230, 60, 20]) * borda
+    arr[..., :3] = arr[..., :3] * 0.45 + alvo * (arr[..., :3].mean(-1, keepdims=True) / 255) * 0.95 + alvo * 0.12
+    v = Image.fromarray(arr.clip(0, 255).astype("uint8"), "RGBA")
+    img.alpha_composite(v, (int(cx - v.width / 2), int(cy - v.height / 2)))
+    # você descendo, com o traje esquentando (fumaça subindo do traje)
+    if deitado:                                                   # o texto do título fica à esquerda: tudo à direita
+        tam, px, py = H * 0.26, W * 0.72, cy - R + H * 0.06
+    else:
+        tam, px, py = W * 0.25, W * 0.75, cy - R - W * 0.02
+    aura = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    ad = ImageDraw.Draw(aura)
+    ad.ellipse((px - tam * 0.55, py - tam * 1.6, px + tam * 0.55, py - tam * 0.1), fill=(255, 110, 30, 140))
+    img.alpha_composite(aura.filter(ImageFilter.GaussianBlur(tam * 0.25)))
+    fum = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    fd = ImageDraw.Draw(fum)
+    for k, dx in enumerate((-0.32, 0.0, 0.3)):
+        x0 = px + dx * tam
+        pts = [(x0 + math.sin(q * 0.9 + k) * tam * 0.08, py - tam * 1.82 - q * tam * 0.07) for q in range(6)]
+        fd.line(pts, fill=(235, 235, 240, 190), width=max(4, int(tam * 0.05)), joint="curve")
+    img.alpha_composite(fum.filter(ImageFilter.GaussianBlur(3)))
+    _astro_mini(img, px, py, math.radians(-90), tam, 1.0, cor=(250, 228, 205, 255), t=0.9, medo=True)
+    d = ImageDraw.Draw(img)
+    # o número grande (à esquerda) e a seta vermelha saindo dele até você
+    fn_ = ImageFont.truetype(str(FONTE), int(H * 0.15) if deitado else int(W * 0.19))
+    txt = "464 °C"
+    tw = fn_.getlength(txt)
+    nx, ny = (W - tw - 30, H * 0.05) if deitado else (W * 0.04, H * 0.35)
+    d.text((nx, ny), txt, font=fn_, fill=(255, 196, 40), stroke_width=8, stroke_fill=(60, 0, 0))
+    if deitado:
+        bx, by = px + tam * 0.45, py - tam * 0.95
+        ax, ay = nx + tw * 0.85, ny + fn_.size * 1.75
+    else:
+        bx, by = px - tam * 0.5, py - tam * 0.8
+        ax, ay = (nx + tw * 0.4, ny + fn_.size * 1.35)
+    ux, uy = bx - ax, by - ay
+    nn = math.hypot(ux, uy)
+    ux, uy = ux / nn, uy / nn
+    lw = tam * 0.16
+    for cor, extra in (((255, 255, 255), lw * 0.45), ((228, 30, 44), 0)):
+        d.line((ax, ay, bx - ux * tam * 0.38, by - uy * tam * 0.38), fill=cor, width=int(lw + extra * 2))
+        cab = tam * 0.45 + extra * 1.6
+        d.polygon([(bx + ux * extra, by + uy * extra), (bx - ux * cab - uy * cab * 0.75, by - uy * cab + ux * cab * 0.75),
+                   (bx - ux * cab + uy * cab * 0.75, by - uy * cab - ux * cab * 0.75)], fill=cor)
+    fs = ImageFont.truetype(str(FONTE), int(H * 0.045) if deitado else 50)
+    sel = "SONDA DUROU 2 HORAS"
+    sw = fs.getlength(sel)
+    if not deitado:                                               # no 16:9 o título já ocupa a esquerda: sem selo
+        sx, sy = (W - sw) / 2 - 30, H * 0.275
+        d.rounded_rectangle((sx, sy, sx + sw + 60, sy + fs.size * 1.6), radius=18, fill=(220, 30, 40))
+        d.text((sx + 30, sy + fs.size * 0.22), sel, font=fs, fill=(255, 255, 255))
     return img
 
 
