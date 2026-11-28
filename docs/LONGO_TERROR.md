@@ -22,6 +22,7 @@
 - **Motor:** adaptar `src/longo.py` do E Se Fosse Real? (blocos, narração guardada, capítulos, `reusar_narracao`) num módulo próprio do terror (`src/longo_terror.py`). Os canais são separados: não mexer no módulo do E Se Fosse Real? sem necessidade.
 - **Voz:** Enceladus (terror), na cota do projeto Gemini do terror, separada da do E Se Fosse Real?.
 - **Thumb 16:9:** TV de tubo com uma silhueta na tela, a pilha de fitas e a frase "AS FITAS DA MADRUGADA", em vermelho e VHS (identidade nova).
+- **Regra do Vitor (28/11): thumb de vídeo longo é SEMPRE 16:9 (1280x720), igual à dos planetas depois da correção.** Nunca espremida nem em formato de Short. O envio (`src/thumb_youtube.py` `_jpg`) já mantém imagem horizontal em 1280x720; antes de agendar, gere a thumb, olhe com Read e confira que está 1280x720.
 
 ## Calendário
 - **Sáb 29/11:** o Roteirista escreve o roteiro (`roteiros/longo_terror_01_fitas.json`) e manda para aprovação do Vitor (tipo roteiro).

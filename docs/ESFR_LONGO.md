@@ -64,3 +64,6 @@ Fontes da pesquisa: vidiq.com (estatísticas dos canais What If e Ciência Todo 
   5:46 Netuno
   6:35 Vênus
   7:48 Terra
+
+## Thumb do longo
+- **Regra do Vitor (28/11): thumb de vídeo longo é SEMPRE 16:9 (1280x720), igual à dos planetas depois da correção.** Nunca espremida nem em formato de Short. O envio (`src/thumb_youtube.py` `_jpg`) já mantém imagem horizontal em 1280x720; antes de agendar, gere a thumb, olhe com Read e confira que está 1280x720.
