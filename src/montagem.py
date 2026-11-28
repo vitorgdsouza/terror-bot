@@ -252,11 +252,12 @@ def _trilha(total: float, cfg: dict, roteiro: dict | None = None) -> list:
     """Devolve (entradas extras do ffmpeg, filtro da trilha). Se o roteiro pedir "trilha" (busca no Freesound),
     usa esse ambiente sombrio do começo ao fim; senão uma música de assets/musica; senão um drone gerado."""
     busca = (roteiro or {}).get("trilha")
-    if busca == "propria":                                # trilha sintetizada do E Se Fosse Real? (src/trilha_esfr.py)
-        from .trilha_esfr import gerar
-        arq = gerar(RAIZ / "trabalho" / "trilha_propria.wav")
+    from .trilha_esfr2 import ESTILOS as _ESTILOS
+    if busca == "propria" or busca in _ESTILOS:           # trilhas próprias do E Se Fosse Real? (src/trilha_esfr2.py)
+        from .trilha_esfr2 import gerar_para
+        arq, est = gerar_para(roteiro or {}, RAIZ / "trabalho" / "trilha_propria.wav")
         vol = float((roteiro or {}).get("trilha_volume", 0.3))
-        log("Trilha: própria do canal (sintetizada)")
+        log(f"Trilha: própria do canal, estilo {est}")
         return (["-stream_loop", "-1", "-i", str(arq)],
                 f"[1:a]aformat=channel_layouts=stereo,volume={vol},afade=t=in:d=1,"
                 f"afade=t=out:st={max(total - 2, 0):.2f}:d=2[bg]")

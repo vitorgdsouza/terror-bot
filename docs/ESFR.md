@@ -6,7 +6,7 @@
 - **Assunto:** ciência e curiosidades em segunda pessoa ("E se você...?").
 - **Formato:** `voce` (`src/voce.py`), paleta `ciencia` (azul, amarelo e ciano), selo "E SE..." no canto, sem relógio de terror.
 - **Voz:** Puck, no estilo `curioso` (`"voz": "Puck", "clima": "curioso"`). A chave da voz é `GEMINI_API_KEY_ESE`, se existir, para ter cota separada do terror.
-- **Trilha:** `"trilha": "propria"` (trilha sintetizada do canal, `src/trilha_esfr.py`, sem bipes e sem direitos de terceiros). O Vitor aprovou em 22/11.
+- **Trilha:** `"trilha": "propria"`. Desde 28/11 são 3 trilhas próprias sintetizadas (`src/trilha_esfr2.py`, aprovadas pelo Vitor): **orbita** (rápida, moderna), **laboratorio** (marimba curiosa) e **gravidade** (lenta, coração, para temas de ameaça). O motor escolhe sozinho: tema de ameaça (asteroide, explosão, tsunami, Sol apagando...) → gravidade; o resto alterna órbita e laboratório. Para forçar uma, ponha `"trilha_estilo": "orbita"` no roteiro. A trilha antiga (`src/trilha_esfr.py`) não é mais usada.
 - **Todo roteiro leva `"canal": "esfr"`.** É isso que o separa do terror no render, no Telegram e nas thumbs.
 
 ## Onde fica cada coisa

@@ -206,3 +206,26 @@ def gerar(destino: Path, estilo: str = "orbita", seed: int = 11) -> Path:
 
 if __name__ == "__main__":
     print(gerar(Path(sys.argv[2] if len(sys.argv) > 2 else "trilha.wav"), sys.argv[1] if len(sys.argv) > 1 else "orbita"))
+
+
+# ---------------------------------------------------------------- qual trilha cada vídeo usa (Vitor aprovou as 3 em 28/11)
+_AMEACA = ("asteroide", "explod", "apag", "tsunami", "onda", "buraco negro", "impacto", "extin", "supernova",
+           "tempestade", "meteor", "cometa", "colis", "engol", "sugad", "acabasse", "fim do mundo", "raspando", "céu explod")
+
+
+def escolher(roteiro: dict) -> str:
+    """trilha_estilo no roteiro manda. Senão: tema de ameaça → gravidade; o resto alterna órbita e laboratório
+    pelo título (sempre a mesma para o mesmo vídeo)."""
+    est = str(roteiro.get("trilha_estilo") or roteiro.get("trilha") or "").strip().lower()
+    if est in ESTILOS:
+        return est
+    texto = " ".join(str(roteiro.get(k, "")) for k in ("titulo", "titulo_youtube", "thumb_texto")).lower()
+    if any(p in texto for p in _AMEACA):
+        return "gravidade"
+    import zlib
+    return ("orbita", "laboratorio")[zlib.crc32(texto.encode()) % 2]
+
+
+def gerar_para(roteiro: dict, destino: Path) -> tuple[Path, str]:
+    est = escolher(roteiro)
+    return gerar(destino, est), est

@@ -656,11 +656,12 @@ def montar(r: dict, pasta: Path) -> tuple[Path, list]:
                     "juntos.mp4"], check=True, cwd=pasta)
     _legendas(frases, pasta / "legendas.ass")
     total = duracao(pasta / "juntos.mp4")
-    if r.get("trilha") == "propria":                      # trilha sintetizada do canal (src/trilha_esfr.py)
-        from .trilha_esfr import gerar
-        arq = gerar(pasta / "trilha.wav")
+    from .trilha_esfr2 import ESTILOS as _ESTILOS
+    if r.get("trilha") == "propria" or r.get("trilha") in _ESTILOS:   # trilhas próprias do canal (src/trilha_esfr2.py)
+        from .trilha_esfr2 import gerar_para
+        arq, est = gerar_para(r, pasta / "trilha.wav")
         vol = float(r.get("trilha_volume", 0.22))
-        log("Trilha: própria do canal (sintetizada)")
+        log(f"Trilha: própria do canal, estilo {est}")
         extras = ["-stream_loop", "-1", "-i", str(arq)]
         filtro_bg = (f"[1:a]aformat=channel_layouts=stereo,volume={vol},afade=t=in:d=2,"
                      f"afade=t=out:st={max(total - 3, 0):.2f}:d=3[bg]")
