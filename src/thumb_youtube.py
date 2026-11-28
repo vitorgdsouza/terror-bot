@@ -55,8 +55,9 @@ def _videos_do_canal() -> tuple[str, list[dict]]:
 
 def _jpg(caminho: Path) -> bytes:
     img = Image.open(caminho).convert("RGB")
-    if img.size != (1080, 1920):
-        img = img.resize((1080, 1920), Image.LANCZOS)
+    alvo = (1280, 720) if img.width > img.height else (1080, 1920)   # longo 16:9 fica 16:9; Short fica vertical
+    if img.size != alvo:
+        img = img.resize(alvo, Image.LANCZOS)
     for q in (92, 85, 78, 70):
         buf = io.BytesIO()
         img.save(buf, "JPEG", quality=q, optimize=True)
