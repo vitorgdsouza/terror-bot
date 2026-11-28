@@ -585,3 +585,12 @@
 
 ## 28/11 (11h55): conferência do agendamento da manhã (Publicador)
 - O cron das 11h31 do fila.yml não tinha rodado às 11h41 (atraso do GitHub, como ontem à tarde). Disparei `acao=agendar turno=manha` (run 46155962454): a Fita do Terreiro 02:51 (nº 19) subiu como CTP1GMtRfJk, agendada para 11h52 (+10 min), saiu pública e a thumb foi reaplicada. Fila: resta o nº 23 Turno para as 18h47. Se o cron atrasado rodar depois, a trava do `fila.py` barra a 2ª isca.
+
+## 28/11 (15h55): rodada do Revisor e do Publicador
+- **Decisões do Vitor desde as 11h55:** nenhuma. Os roteiros nº 25 a 29 seguem pendentes; nada com status "refazer".
+- **Revisor:** os "renderizado" (12, 13, 15, 16, 17, 18) já têm vídeo na fila ou postado (19 a 24). Nenhum refazer-video do terror desde 45833867073 (26/11); os renders de hoje são todos do ESFR. Nada "renderizando". Nada a revisar.
+- **Publicador:** nenhum vídeo novo para mandar. Fila `itens`: só o nº 23 Turno Ep. 1, para hoje 18h47, então o principal de hoje não está faltando. Domingo 29/11 segue sem vídeo aprovado (nº 26 e nº 25 são roteiros esperando o Vitor; o prazo do nº 25 para sair domingo já ficou apertado).
+- **Roteirista:** nada com status "refazer".
+- **Mesa do Gerente:** sem mudança (nada novo no "Aguardando" nem no Histórico).
+- **Aviso no Telegram:** não mandado (nada novo; o aviso das 07h25 já pediu /aprovar 26 e 25).
+- **Ferramenta:** clone em /home/claude/terror-bot-git; gh CLI funcionou. Sem subagentes; papéis em sequência.
