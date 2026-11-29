@@ -1,5 +1,5 @@
 {
- "proximo": 31,
+ "proximo": 32,
  "itens": [
   {
    "id": 1,
@@ -479,6 +479,22 @@
    "status": "pendente",
    "motivo": "",
    "criado": "2026-11-29 10:29",
+   "decidido": ""
+  },
+  {
+   "id": 31,
+   "tipo": "roteiro",
+   "agente": "Roteirista",
+   "titulo": "Protocolo Loira do Banheiro",
+   "arquivo": "roteiros/protocolo_08_loira.json",
+   "run_id": "",
+   "resumo": "Protocolo Loira do Banheiro para Ter 1/12 18h47 (dia de protocolo): folclore de escola, versão nossa, 3 regras (cabines, torneira, pingo) e a virada no espelho. 100 palavras, ~45 s. Ícones novos testados. Susto no banheiro_escola até chegar a cena esp_loira_espelho (prompt no aviso).",
+   "titulo_youtube": "Se a torneira do banheiro da escola abrir sozinha... não feche 🚰 Protocolo Loira do Banheiro #shorts",
+   "legenda": "Protocolo Loira do Banheiro (história de ficção, inspirada na lenda das escolas brasileiras). Se a torneira abrir sozinha e você estiver sozinho, siga cada passo. Na sua escola também contavam essa história? 👇",
+   "tipo_video": "protocolo",
+   "status": "pendente",
+   "motivo": "",
+   "criado": "2026-11-29 10:30",
    "decidido": ""
   }
  ]
