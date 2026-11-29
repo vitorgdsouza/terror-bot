@@ -1,14 +1,6 @@
 {
  "itens": [
   {
-   "run_id": "46147287489",
-   "titulo": "E se você visse um raio que não acaba nunca?",
-   "titulo_youtube": "O RAIO mais longo do mundo cruzou 829 km ⚡ #shorts",
-   "legenda": "Em outubro de 2017, um único raio saiu do leste do Texas e foi até perto de Kansas City, nos Estados Unidos: 829 km, a distância entre Paris e Veneza. Ninguém percebeu na hora: o recorde só foi achado anos depois, revendo os dados de um satélite. Qual foi o raio mais impressionante que você já viu? 👇\n\nFontes: Organização Meteorológica Mundial, OMM (\"WMO certifies megaflash lightning record in USA\", jul/2025); EarthSky (\"Megaflash lightning record\", ago/2025).\n#ciencia #raio #tempestade #recorde #curiosidades #ese",
-   "tipo": "historia",
-   "adicionado": "2026-11-28 10:08"
-  },
-  {
    "run_id": "46147775831",
    "titulo": "E se o céu explodisse em cima de você?",
    "titulo_youtube": "O CÉU EXPLODIU sobre a Sibéria e não deixou cratera 💥 #shorts",
@@ -233,6 +225,15 @@
    "adicionado": "2026-11-28 10:02",
    "postado_em": "2026-11-29 19:17",
    "obs": "AGENDADO direto no YouTube (id JejvUt7Kv0s), sai às 16h17"
+  },
+  {
+   "run_id": "46147287489",
+   "titulo": "E se você visse um raio que não acaba nunca?",
+   "titulo_youtube": "O RAIO mais longo do mundo cruzou 829 km ⚡ #shorts",
+   "legenda": "Em outubro de 2017, um único raio saiu do leste do Texas e foi até perto de Kansas City, nos Estados Unidos: 829 km, a distância entre Paris e Veneza. Ninguém percebeu na hora: o recorde só foi achado anos depois, revendo os dados de um satélite. Qual foi o raio mais impressionante que você já viu? 👇\n\nFontes: Organização Meteorológica Mundial, OMM (\"WMO certifies megaflash lightning record in USA\", jul/2025); EarthSky (\"Megaflash lightning record\", ago/2025).\n#ciencia #raio #tempestade #recorde #curiosidades #ese",
+   "tipo": "historia",
+   "adicionado": "2026-11-28 10:08",
+   "postado_em": "2026-11-29 23:18"
   }
  ]
 }
