@@ -193,6 +193,10 @@ def arte(r: dict, W: int = 1080, H: int = 1920) -> Image.Image:
         _raio_thumb(img, W, H)
     elif tipo == "tunguska":
         _tunguska_thumb(img, W, H)
+    elif tipo == "lua_alvo":
+        _lua_alvo_thumb(img, W, H)
+    elif tipo == "andromeda":
+        _andromeda_thumb(img, W, H)
     elif tipo == "raspando":
         img = _raspando(img, W, H)
         d = ImageDraw.Draw(img)
@@ -1243,3 +1247,84 @@ def _tunguska_thumb(img, W, H):
     chao = int(ey - math.sqrt(max(0, R * R - (px - ex) ** 2))) + 14
     _pessoa(d, px, chao, int(H * 0.14) if deitado else 160, (245, 245, 250), 0.0, "parado", fundo=(10, 16, 40))
     _seta(d, int(W * 0.12), int(H * 0.5), bx - rc - 40, by - 10, larg=30)
+
+
+def _numero_selo(d, W, H, num, selo, y_num, y_selo, x_num=None):
+    """UM número grande em amarelo e um selo vermelho com o fato mais chocante."""
+    fb = ImageFont.truetype(str(FONTE), 190)
+    x = (W - fb.getlength(num)) / 2 if x_num is None else x_num
+    _escreve(d, x, y_num, num, fb, AMARELO)
+    fs = ImageFont.truetype(str(FONTE), 50)
+    tw = fs.getlength(selo)
+    d.rounded_rectangle(((W - tw) / 2 - 36, y_selo, (W + tw) / 2 + 36, y_selo + 86), radius=20, fill=(220, 30, 40))
+    d.text(((W - tw) / 2, y_selo + 10), selo, font=fs, fill=(255, 255, 255))
+
+
+def _lua_alvo_thumb(img, W, H):
+    """2024 YR4: a Lua enorme dentro da mira, o asteroide em brasa vindo do alto, a Terra embaixo com você assustado,
+    a seta vermelha na rocha, o 4% e o selo da data."""
+    import math
+    R = 680
+    t = terra(R, seed=61)
+    ex, ey = W // 2, int(H * 1.18)
+    img.alpha_composite(t, (ex - t.width // 2, ey - t.height // 2))
+    lx, ly, lr = int(W * 0.42), int(H * 0.5), 270
+    m = lua(lr)
+    img.alpha_composite(m, (lx - m.width // 2, ly - m.height // 2))
+    d = ImageDraw.Draw(img, "RGBA")
+    rr = lr + 60                                                   # a mira vermelha na Lua
+    d.ellipse((lx - rr, ly - rr, lx + rr, ly + rr), outline=(230, 30, 40), width=12)
+    d.ellipse((lx - rr * 0.45, ly - rr * 0.45, lx + rr * 0.45, ly + rr * 0.45), outline=(230, 30, 40), width=8)
+    for a, b in (((lx - rr - 50, ly), (lx - rr * 0.3, ly)), ((lx + rr * 0.3, ly), (lx + rr + 50, ly)),
+                 ((lx, ly - rr - 50), (lx, ly - rr * 0.3)), ((lx, ly + rr * 0.3), (lx, ly + rr + 50))):
+        d.line((a, b), fill=(230, 30, 40), width=10)
+    ax, ay, ar = int(W * 0.8), int(H * 0.33), 85                   # a rocha chegando, com rastro de fogo
+    cauda = Image.new("RGBA", img.size, (0, 0, 0, 0))
+    dc = ImageDraw.Draw(cauda)
+    for k in range(36, 0, -1):
+        f = k / 36
+        x, y = ax + k * 9, ay - k * 13
+        r_ = ar * (1.0 - 0.7 * f)
+        dc.ellipse((x - r_, y - r_, x + r_, y + r_), fill=(255, int(230 - 160 * f), int(140 - 130 * f), int(240 * (1 - f) ** 0.7)))
+    img.alpha_composite(cauda.filter(ImageFilter.GaussianBlur(12)))
+    halo = Image.new("RGBA", img.size, (0, 0, 0, 0))
+    ImageDraw.Draw(halo).ellipse((ax - ar * 1.6, ay - ar * 1.6, ax + ar * 1.6, ay + ar * 1.6), fill=(255, 140, 50, 170))
+    img.alpha_composite(halo.filter(ImageFilter.GaussianBlur(25)))
+    rocha = _rocha(ar, seed=9)
+    img.alpha_composite(rocha, (ax - rocha.width // 2, ay - rocha.height // 2))
+    d = ImageDraw.Draw(img, "RGBA")
+    _seta(d, int(W * 0.95), int(H * 0.53), ax + 30, ay + ar + 20, larg=28)
+    from .voce import _pessoa
+    px = int(W * 0.78)
+    chao = int(ey - math.sqrt(max(0, R * R - (px - ex) ** 2))) + 12
+    _pessoa(d, px, chao, 150, (245, 245, 250), 0.0, "tremendo", fundo=(10, 16, 40))
+    d.line((px - 18, chao - 98, px - 60, chao - 150), fill=(245, 245, 250), width=14)       # braço apontando para a Lua
+    _numero_selo(d, W, H, "4%", "22 DE DEZEMBRO DE 2032", int(H * 0.6), int(H * 0.735), x_num=int(W * 0.64))
+
+
+def _andromeda_thumb(img, W, H):
+    """Andrômeda enorme no céu vindo na nossa direção, a Terra embaixo com você assustado, a seta vermelha, o 50% e o
+    selo "CARA OU COROA"."""
+    import math
+    from .voce import _galaxia, _pessoa
+    gx, gy = W * 0.55, H * 0.5
+    halo = Image.new("RGBA", img.size, (0, 0, 0, 0))
+    ImageDraw.Draw(halo).ellipse((gx - 560, gy - 260, gx + 560, gy + 260), fill=(150, 120, 255, 70))
+    img.alpha_composite(halo.filter(ImageFilter.GaussianBlur(60)))
+    _galaxia(img, gx, gy, 520, 3.0, inclina=0.45, giro=0.0)
+    R = 640
+    t = terra(R, seed=73)
+    ex, ey = W // 2, int(H * 1.17)
+    img.alpha_composite(t, (ex - t.width // 2, ey - t.height // 2))
+    d = ImageDraw.Draw(img, "RGBA")
+    for k in range(3):                                             # setas de aproximação amarelas
+        x, y = gx - 200 - k * 70, gy + 200 + k * 70
+        d.line((x, y, x - 60, y + 50), fill=(255, 196, 40), width=14)
+        d.line((x - 60, y + 50, x - 70, y - 20), fill=(255, 196, 40), width=14)
+    px = int(W * 0.22)
+    chao = int(ey - math.sqrt(max(0, R * R - (px - ex) ** 2))) + 12
+    _pessoa(d, px, chao, 160, (245, 245, 250), 0.0, "tremendo", fundo=(10, 16, 40))
+    _seta(d, int(W * 0.08), int(H * 0.42), int(gx - 330), int(gy - 60), larg=28)
+    fl = ImageFont.truetype(str(FONTE), 50)
+    _escreve(d, gx + 60, gy + 200, "ANDRÔMEDA", fl, BRANCO)
+    _numero_selo(d, W, H, "50%", "CARA OU COROA", int(H * 0.66), int(H * 0.33))

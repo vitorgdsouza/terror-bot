@@ -46,6 +46,8 @@ Ciência (paleta "ciencia", canal E Se Fosse Real?):
   raio         o megaflash (raio mais longo); o céu com o raio cruzando ("cresce"); modos "mapa" ("de_nome", "ate_nome", "km"), "carro", "aviao", "satelite" ("acha"), "tempo" ("ate" segundos), "abrigo" ("distancia")
   tunguska     a explosão de 1908 na Sibéria; a floresta com você ("bola", "explode", "vento"); modos "cima" ("cai", "caido"), "expedicao", "centro", "altura" ("medida"), "noite", "votar"
   sinal        o sinal "Wow!"; radiotelescópio ("onda"); modos "radio" ("chega"), "grafico" ("pico"), "tempo" ("ate" segundos), "papel" ("circula"), "procura", "nuvem" ("clarao"), "votar"
+  yr4          o asteroide 2024 YR4 e a Lua (2032); a Lua e a rocha vindo ("de"/"ate", "batida", "passa" + "medida"); modos "achado", "tamanho" ("medida"), "mira" ("alvo": terra | lua, "ate" %, "sai"), "data", "clarao", "detritos", "webb" ("acerta")
+  andromeda    Via Láctea x Andrômeda; as duas galáxias ("de"/"ate", "batem"); modos "ceu", "distancia" ("medida"), "simulacoes" ("ate"), "vizinhas" ("puxa": triangulo | nuvem | as_duas), "moeda", "estrelas", "votar"
 Em qualquer cena: "foco": [x, y, zoom] (close fixo), "seguir": true (close acompanhando quem cai, no terra_corte), "alerta": true (borda vermelha piscando), "susto": true (tremor), "texto_topo": "aviso no alto".
 """
 import math
@@ -4071,3 +4073,347 @@ def _tunguska(img, cena, t, dur, n, p):
 
 
 QUADROS.update({"tunguska": _tunguska})
+
+
+# ---------------------------------------------------------------- 2024 YR4 (o asteroide que podia bater na Lua em 2032)
+def _webb(d, cx, cy, s):
+    """Telescópio James Webb simplificado: espelho de hexágonos dourados sobre o escudo térmico em losango."""
+    d.polygon([(cx - s * 1.5, cy + s * 0.9), (cx, cy + s * 0.45), (cx + s * 1.5, cy + s * 0.9), (cx, cy + s * 1.35)], fill=(170, 130, 200), outline=(230, 210, 240))
+    for k in range(3):
+        y = cy + s * (0.9 - 0.08 * k)
+        d.line((cx - s * 1.3 + k * 60, y, cx + s * 1.3 - k * 60, y), fill=(200, 180, 230), width=3)
+    hx = s * 0.22
+    for q in range(-2, 3):
+        for r_ in range(-2, 3):
+            if abs(q + r_) > 2:
+                continue
+            x = cx + hx * 1.5 * q
+            y = cy - s * 0.2 + hx * math.sqrt(3) * (r_ + q / 2)
+            pts = [(x + hx * 0.95 * math.cos(a), y + hx * 0.95 * math.sin(a)) for a in (i * math.pi / 3 for i in range(6))]
+            d.polygon(pts, fill=(240, 186, 60), outline=(150, 100, 20))
+    d.line((cx, cy - s * 0.2, cx, cy - s * 1.0), fill=(200, 200, 210), width=6)
+    d.ellipse((cx - 14, cy - s * 1.0 - 14, cx + 14, cy - s * 1.0 + 14), fill=(200, 200, 210))
+
+
+def _yr4(img, cena, t, dur, n, p):
+    """O asteroide 2024 YR4. Sem modo: a Lua no espaço e a rocha vindo ("de"/"ate" de 0 a 1 do caminho; "batida": clarão e
+    cratera na Lua; "passa": a rocha passa ao lado com a régua "medida"). Modos: "achado" (o observatório no morro do
+    Chile, o ponto andando no céu e o círculo achando), "tamanho" (a rocha ao lado de um prédio de 15 andares; "medida"),
+    "mira" (a mira sobre a Terra ou a Lua, "alvo": terra | lua, "ate": % contando; "sai": a Terra escapa da mira),
+    "data" (folha de calendário virando até "22 DEZ 2032"), "clarao" (você no chão olhando a Lua de noite e o clarão),
+    "detritos" (pedaços saindo da Lua na direção da Terra), "webb" (o James Webb olhando a rocha; "acerta": a órbita nova
+    aparece). "rotulo" em todos."""
+    from .planetas import planeta
+    d = ImageDraw.Draw(img, "RGBA")
+    modo = cena.get("modo", "")
+    f_ = _suave(t / max(0.1, dur * 0.85))
+    if modo == "achado":
+        horiz = H * 0.7
+        _ceu_noite(d, t, horiz)
+        d.polygon([(0, H), (0, horiz + 40), (W * 0.35, horiz - 120), (W * 0.62, horiz - 60), (W, horiz + 20), (W, H)], fill=(40, 30, 34))
+        ox, oy = W * 0.4, horiz - 120                      # cúpula do telescópio
+        d.rectangle((ox - 120, oy - 20, ox + 120, oy + 90), fill=(220, 224, 232))
+        d.pieslice((ox - 130, oy - 140, ox + 130, oy + 120), 180, 360, fill=(236, 238, 244))
+        d.polygon([(ox - 18, oy - 135), (ox + 18, oy - 135), (ox + 12, oy - 10), (ox - 12, oy - 10)], fill=(20, 24, 40))
+        for k in range(3):
+            fase = (t * 0.6 + k / 3) % 1
+            d.line((ox, oy - 120, ox + 300 * fase, oy - 120 - 500 * fase), fill=(86, 214, 255, int(120 * (1 - fase))), width=4)
+        ax, ay = W * (0.45 + 0.35 * f_), H * (0.3 - 0.12 * f_)
+        d.ellipse((ax - 10, ay - 10, ax + 10, ay + 10), fill=(255, 230, 190))
+        if f_ > 0.45:
+            rr = 70 + 20 * math.sin(t * 6)
+            d.ellipse((ax - rr, ay - rr, ax + rr, ay + rr), outline=p["acento"], width=8)
+        _centro_texto(d, W / 2, horiz + 200, "CHILE", _f(60), p["fig"])
+    elif modo == "tamanho":
+        _estrelas(d, t, 60)
+        chao = H * 0.74
+        d.rectangle((0, chao, W, H), fill=(30, 40, 60))
+        bx, bw, andar = W * 0.66, 260, 52
+        alt = andar * 15
+        for k in range(15):                                # prédio de 15 andares acendendo
+            y = chao - (k + 1) * andar
+            d.rectangle((bx - bw / 2, y, bx + bw / 2, y + andar - 4), fill=(120, 140, 180))
+            for j in range(4):
+                ac = (k * 4 + j) / 60 < f_ * 1.3
+                d.rectangle((bx - bw / 2 + 18 + j * 60, y + 12, bx - bw / 2 + 52 + j * 60, y + 36), fill=(255, 220, 120) if ac else (60, 70, 100))
+        rx, ry, rr = W * 0.27, chao - alt / 2, alt / 2 * 0.95
+        _rocha(d, rx, ry + math.sin(t * 2) * 8, rr * 0.62, ang=0.3 + t * 0.15)
+        mx = W * 0.06
+        d.line((mx, chao, mx, chao - alt), fill=p["acento"], width=8)
+        for yy in (chao, chao - alt):
+            d.line((mx - 20, yy, mx + 20, yy), fill=p["acento"], width=8)
+        if cena.get("medida"):
+            txt = str(cena["medida"]).upper()
+            d.text((mx + 30, chao - alt - 100), txt, font=_f(80), fill=p["acento"])
+        _pessoa(d, W * 0.88, chao + 4, 70, p["fig"], t, fundo=p["fundo"])
+    elif modo == "mira":
+        _estrelas(d, t)
+        alvo = cena.get("alvo", "terra")
+        cx, cy, R = W / 2, H * 0.47, 300
+        sai = cena.get("sai")
+        if alvo == "terra":
+            ox = cx + (W * 0.75 * f_ if sai else 0)
+            _globo(d, ox, cy, R, t)
+        else:
+            sp = planeta("lua", R, t)
+            img.paste(sp, (int(cx - sp.width / 2), int(cy - sp.height / 2)), sp)
+            d = ImageDraw.Draw(img, "RGBA")
+        cor = p["acento"] if not sai else (150, 160, 190)
+        rr = R * 1.25 + math.sin(t * 5) * 10
+        d.ellipse((cx - rr, cy - rr, cx + rr, cy + rr), outline=cor, width=10)
+        d.ellipse((cx - rr * 0.55, cy - rr * 0.55, cx + rr * 0.55, cy + rr * 0.55), outline=cor, width=6)
+        for a, b in (((cx - rr - 60, cy), (cx - rr * 0.4, cy)), ((cx + rr * 0.4, cy), (cx + rr + 60, cy)),
+                     ((cx, cy - rr - 60), (cx, cy - rr * 0.4)), ((cx, cy + rr * 0.4), (cx, cy + rr + 60))):
+            d.line((a, b), fill=cor, width=8)
+        if cena.get("ate") is not None:
+            v = float(cena["ate"]) * _suave(t / max(0.1, dur * 0.6))
+            _centro_texto(d, W / 2, H * 0.8, f"{v:.0f}%", _f(170, True), p["acento"])
+            _centro_texto(d, W / 2, H * 0.88, "DE CHANCE", _f(54), p["fig"])
+    elif modo == "data":
+        _estrelas(d, t, 60)
+        cx, cy = W / 2, H * 0.45
+        d.rounded_rectangle((cx - 330, cy - 380, cx + 330, cy + 380), radius=40, fill=(245, 245, 250))
+        d.rounded_rectangle((cx - 330, cy - 380, cx + 330, cy - 200), radius=40, fill=(220, 40, 50))
+        d.rectangle((cx - 330, cy - 240, cx + 330, cy - 200), fill=(220, 40, 50))
+        for k in (-200, 200):
+            d.rounded_rectangle((cx + k - 18, cy - 420, cx + k + 18, cy - 340), radius=12, fill=(60, 66, 90))
+        dia = 1 + int(21 * min(1.0, t / max(0.1, dur * 0.6)))
+        _centro_texto(d, cx, cy - 290, "DEZEMBRO", _f(64), (255, 255, 255))
+        _centro_texto(d, cx, cy + 20, f"{dia}", _f(280, True), (30, 34, 60) if dia < 22 else p["acento"])
+        _centro_texto(d, cx, cy + 260, "2032", _f(90), (30, 34, 60))
+        if dia == 22:
+            sx, sy = cx + 240, cy - 300
+            for k in range(8):
+                a = k / 8 * 2 * math.pi + t
+                d.line((sx, sy, sx + math.cos(a) * 70, sy + math.sin(a) * 70), fill=p["acento"], width=8)
+    elif modo == "clarao":
+        horiz = H * 0.74
+        _ceu_noite(d, t, horiz)
+        lx, ly, R = W * 0.62, H * 0.3, 190
+        sp = planeta("lua", R, t)
+        img.paste(sp, (int(lx - sp.width / 2), int(ly - sp.height / 2)), sp)
+        d = ImageDraw.Draw(img, "RGBA")
+        piscar = (t % 1.6) < 0.25 and t > 0.4
+        if piscar:
+            for k in range(6):
+                q = 90 - k * 14
+                d.ellipse((lx - 60 - q, ly - 30 - q, lx - 60 + q, ly - 30 + q), fill=(255, 250, 220, 50 + k * 30))
+        d.rectangle((0, horiz, W, H), fill=(16, 22, 30))
+        _pessoa(d, W * 0.3, horiz + 260, 330, p["fig"], t, fundo=p["fundo"])
+        d.line((W * 0.3 + 40, horiz + 40, lx - 220, ly + 220), fill=(255, 255, 255, 40), width=3)
+    elif modo == "detritos":
+        _estrelas(d, t)
+        lx, ly, R = W * 0.5, H * 0.26, 200
+        sp = planeta("lua", R, t)
+        img.paste(sp, (int(lx - sp.width / 2), int(ly - sp.height / 2)), sp)
+        d = ImageDraw.Draw(img, "RGBA")
+        _globo(d, W * 0.5, H * 0.95, 360, t)
+        rnd = random.Random(4)
+        for k in range(28):
+            fase = (t * 0.35 + rnd.random()) % 1
+            ox = (rnd.random() - 0.5) * 300
+            x = lx + ox * (1 - fase) + (rnd.random() - 0.5) * 200 * fase
+            y = ly + R * 0.8 + (H * 0.6 - R) * fase
+            s = 4 + rnd.random() * 7
+            d.line((x, y, x - ox * 0.05, y - 50), fill=(255, 200, 120, int(180 * (1 - fase))), width=3)
+            d.ellipse((x - s, y - s, x + s, y + s), fill=(255, 220, 160, int(255 * (1 - fase * 0.7))))
+    elif modo == "webb":
+        _estrelas(d, t)
+        _webb(d, W * 0.32, H * 0.6, 220)
+        ax, ay = W * 0.78, H * 0.22
+        _rocha(d, ax, ay, 36, ang=t * 0.4)
+        for k in range(4):
+            fase = (t * 0.6 + k / 4) % 1
+            x, y = W * 0.32 + (ax - W * 0.32) * fase, H * 0.6 - 260 + (ay - H * 0.6 + 260) * fase
+            d.ellipse((x - 14, y - 14, x + 14, y + 14), outline=(86, 214, 255, int(230 * (1 - fase))), width=5)
+        if cena.get("acerta"):                              # a órbita nova: a trilha da rocha passando longe da Lua
+            for k in range(int(14 * f_)):
+                u = k / 14
+                x, y = ax - 60 - u * W * 0.55, ay + 40 + u * H * 0.12
+                d.ellipse((x - 7, y - 7, x + 7, y + 7), fill=p["acento"])
+    else:
+        _estrelas(d, t)
+        lx, ly, R = W * 0.4, H * 0.56, 260
+        sp = planeta("lua", R, t)
+        img.paste(sp, (int(lx - sp.width / 2), int(ly - sp.height / 2)), sp)
+        d = ImageDraw.Draw(img, "RGBA")
+        de, ate = float(cena.get("de", 0.0)), float(cena.get("ate", 0.7))
+        u = de + (ate - de) * f_
+        passa = cena.get("passa")
+        x0, y0 = W * 1.05, H * 0.08
+        x1, y1 = (lx + R * 1.55, ly - R * 0.1) if passa else (lx + R * 0.45, ly - R * 0.5)
+        ax, ay = x0 + (x1 - x0) * u, y0 + (y1 - y0) * u
+        for k in range(10, 0, -1):                          # rastro
+            q = k / 10
+            x, y = ax + (x0 - x1) * 0.06 * k, ay + (y0 - y1) * 0.06 * k
+            d.ellipse((x - 30 * (1 - q * 0.6), y - 30 * (1 - q * 0.6), x + 30 * (1 - q * 0.6), y + 30 * (1 - q * 0.6)), fill=(255, 200, 140, int(90 * (1 - q))))
+        if not (cena.get("batida") and u > 0.97):
+            _rocha(d, ax, ay, 70, ang=t * 0.5)
+        if cena.get("batida") and u > 0.97:
+            cx_, cy_ = lx + R * 0.45, ly - R * 0.5
+            for k in range(7):
+                q = 130 - k * 16 + math.sin(t * 20) * 6
+                d.ellipse((cx_ - q, cy_ - q, cx_ + q, cy_ + q), fill=(255, 240 - k * 10, 200 - k * 25, 40 + k * 30))
+        if passa and cena.get("medida") and u > 0.9:
+            mx = (lx + R * 1.0 + x1) / 2
+            d.line((lx + R, ly, x1 - 50, ly), fill=p["acento"], width=6)
+            _centro_texto(d, W * 0.72, ly + 120, str(cena["medida"]).upper(), _fit(d, str(cena["medida"]).upper(), 64), p["acento"])
+        _rotulo_caixa(d, H * 0.86, "LUA", p) if cena.get("nome_lua") else None
+    if cena.get("rotulo"):
+        _rotulo_caixa(d, H * 0.14, str(cena["rotulo"]).upper(), p)
+
+
+QUADROS.update({"yr4": _yr4})
+
+
+# ---------------------------------------------------------------- Via Láctea x Andrômeda
+def _seta_simples(d, x0, y0, x1, y1, cor, larg=14):
+    a = math.atan2(y1 - y0, x1 - x0)
+    d.line((x0, y0, x1 - math.cos(a) * 30, y1 - math.sin(a) * 30), fill=cor, width=larg)
+    d.polygon([(x1, y1), (x1 - math.cos(a - 0.5) * 60, y1 - math.sin(a - 0.5) * 60), (x1 - math.cos(a + 0.5) * 60, y1 - math.sin(a + 0.5) * 60)], fill=cor)
+
+
+def _andromeda(img, cena, t, dur, n, p):
+    """Via Láctea e Andrômeda. Sem modo: as duas galáxias, a nossa embaixo com "VOCÊ" e Andrômeda chegando ("de"/"ate"
+    de 0 a 1; "batem": as duas se fundem). Modos: "ceu" (você no chão de noite e a manchinha de Andrômeda no céu),
+    "distancia" (as duas com a régua entre elas; "medida"), "simulacoes" (grade de futuros possíveis e o contador até
+    "ate"), "vizinhas" (Triângulo e a Grande Nuvem de Magalhães puxando; "puxa": triangulo | nuvem | as_duas),
+    "moeda" (moeda girando, 50%), "estrelas" (dois campos de estrelas se atravessando sem se tocar) e "votar"
+    (cartões BATE x PASSA). "rotulo" em todos."""
+    d = ImageDraw.Draw(img, "RGBA")
+    modo = cena.get("modo", "")
+    f_ = _suave(t / max(0.1, dur * 0.85))
+    if modo == "ceu":
+        horiz = H * 0.72
+        _ceu_noite(d, t, horiz)
+        gx, gy = W * 0.66, H * 0.28
+        for k in range(6):
+            q = 1 - k / 6
+            d.ellipse((gx - 120 * q, gy - 40 * q, gx + 120 * q, gy + 40 * q), fill=(220, 220, 255, 30 + k * 18))
+        if f_ > 0.4:
+            rr = 170 + 10 * math.sin(t * 5)
+            d.ellipse((gx - rr, gy - rr * 0.6, gx + rr, gy + rr * 0.6), outline=p["acento"], width=6)
+        d.rectangle((0, horiz, W, H), fill=(14, 20, 28))
+        d.polygon([(0, horiz), (W * 0.25, horiz - 50), (W * 0.5, horiz), (W * 0.8, horiz - 70), (W, horiz), (W, horiz + 10), (0, horiz + 10)], fill=(14, 20, 28))
+        _pessoa(d, W * 0.3, horiz + 280, 330, p["fig"], t, fundo=p["fundo"])
+        d.line((W * 0.3 + 40, horiz + 50, gx - 140, gy + 80), fill=(255, 255, 255, 40), width=3)
+    elif modo == "simulacoes":
+        _estrelas(d, t, 40)
+        cols, rows = 5, 6
+        cw, ch = W * 0.84 / cols, H * 0.56 / rows
+        x0, y0 = W * 0.08, H * 0.18
+        acesas = int(cols * rows * min(1.0, t / max(0.1, dur * 0.7)))
+        rnd = random.Random(8)
+        for k in range(cols * rows):
+            c_, r_ = k % cols, k // cols
+            bx, by = x0 + c_ * cw, y0 + r_ * ch
+            d.rounded_rectangle((bx + 6, by + 6, bx + cw - 6, by + ch - 6), radius=12, fill=(14, 30, 70), outline=(60, 90, 150), width=2)
+            if k >= acesas:
+                continue
+            bate = rnd.random() < 0.5
+            ax_, ay_ = bx + cw * 0.25, by + ch * 0.7
+            mx, my = bx + cw * 0.5, by + ch * (0.45 if bate else 0.2)
+            ex_, ey_ = bx + cw * 0.75, by + ch * 0.3
+            d.line((ax_, ay_, mx, my), fill=(86, 214, 255), width=3)
+            d.line((ex_, ey_, mx, my + (0 if bate else 40)), fill=(255, 196, 36), width=3)
+            if bate:
+                d.ellipse((mx - 10, my - 10, mx + 10, my + 10), fill=(255, 90, 70))
+        ate = float(cena.get("ate", 100000))
+        v = ate * _suave(t / max(0.1, dur * 0.7))
+        _centro_texto(d, W / 2, H * 0.83, f"{v:,.0f}".replace(",", "."), _f(150, True), p["acento"])
+        _centro_texto(d, W / 2, H * 0.9, "FUTUROS SIMULADOS", _f(52), p["fig"])
+    elif modo == "vizinhas":
+        _estrelas(d, t)
+        _galaxia(img, W * 0.36, H * 0.62, 230, t, inclina=0.5)
+        _galaxia(img, W * 0.68, H * 0.3, 210, t + 7, inclina=0.35, giro=-0.05)
+        d = ImageDraw.Draw(img, "RGBA")
+        _centro_texto(d, W * 0.36, H * 0.62 + 170, "VIA LÁCTEA", _f(46), p["fig"])
+        _centro_texto(d, W * 0.68, H * 0.3 - 130, "ANDRÔMEDA", _f(46), p["fig"])
+        puxa = cena.get("puxa", "as_duas")
+        tx, ty = W * 0.86, H * 0.45                       # Triângulo (M33), perto de Andrômeda
+        for k in range(5):
+            q = 1 - k / 5
+            d.ellipse((tx - 60 * q, ty - 30 * q, tx + 60 * q, ty + 30 * q), fill=(200, 230, 255, 40 + k * 30))
+        _centro_texto(d, tx - 20, ty + 70, "TRIÂNGULO", _f(36), p["acento2"])
+        nx, ny = W * 0.14, H * 0.8                        # Grande Nuvem de Magalhães, perto de nós
+        for k in range(5):
+            q = 1 - k / 5
+            d.ellipse((nx - 70 * q, ny - 40 * q, nx + 70 * q, ny + 40 * q), fill=(255, 220, 190, 40 + k * 30))
+        _centro_texto(d, nx + 60, ny + 80, "GRANDE NUVEM", _f(36), p["acento"])
+        k_ = 0.5 + 0.5 * math.sin(t * 4)
+        if puxa in ("triangulo", "as_duas"):
+            _seta_simples(d, W * 0.42, H * 0.53, W * 0.42 + (W * 0.2) * (0.6 + 0.4 * k_), H * 0.53 - (H * 0.13) * (0.6 + 0.4 * k_), p["acento2"])
+        if puxa in ("nuvem", "as_duas"):
+            _seta_simples(d, W * 0.2, H * 0.66, W * 0.2 - W * 0.06 * (0.6 + 0.4 * k_), H * 0.66 + H * 0.07 * (0.6 + 0.4 * k_), p["acento"])
+    elif modo == "moeda":
+        _estrelas(d, t)
+        cx, cy, r = W / 2, H * 0.44, 260
+        vira = abs(math.cos(t * 5 * (1 - f_ * 0.7)))
+        d.ellipse((cx - r, cy - r * max(0.08, vira), cx + r, cy + r * max(0.08, vira)), fill=(240, 196, 70), outline=(160, 120, 30), width=12)
+        if vira > 0.5:
+            _centro_texto(d, cx, cy, "50%", _f(int(150 * vira), True), (120, 84, 20))
+        _centro_texto(d, W / 2, H * 0.76, "BATE OU PASSA?", _f(70), p["fig"])
+    elif modo == "estrelas":
+        _estrelas(d, t, 40)
+        rnd = random.Random(2)
+        for k in range(40):
+            x0, y = rnd.random() * W, H * 0.15 + rnd.random() * H * 0.65
+            x = (x0 + t * 120) % W
+            d.ellipse((x - 9, y - 9, x + 9, y + 9), fill=(150, 210, 255))
+        rnd = random.Random(3)
+        for k in range(40):
+            x0, y = rnd.random() * W, H * 0.15 + rnd.random() * H * 0.65
+            x = (x0 - t * 120) % W
+            d.ellipse((x - 9, y - 9, x + 9, y + 9), fill=(255, 210, 120))
+        _centro_texto(d, W / 2, H * 0.86, "ESPAÇO DE SOBRA", _f(60), p["acento"])
+    elif modo == "votar":
+        _estrelas(d, t, 60)
+        for k, (txt, cor) in enumerate((("BATE", (255, 196, 36)), ("PASSA", (86, 214, 255)))):
+            cx = W * (0.28 + 0.44 * k)
+            cy = H * 0.45 + math.sin(t * 3 + k * 1.5) * 14
+            d.rounded_rectangle((cx - 210, cy - 260, cx + 210, cy + 260), radius=36, fill=(14, 30, 70), outline=cor, width=10)
+            _centro_texto(d, cx, cy - 150, str(k + 1), _f(150), cor)
+            _centro_texto(d, cx, cy + 150, txt, _f(64), p["fig"])
+            if k == 0:
+                for j in (-1, 1):
+                    d.ellipse((cx + j * 50 - 40, cy - 20 - 25, cx + j * 50 + 40, cy - 20 + 25), fill=(255, 220, 150, 200))
+            else:
+                d.ellipse((cx - 110, cy - 60, cx - 30, cy - 20), fill=(200, 230, 255, 200))
+                d.ellipse((cx + 30, cy + 10, cx + 110, cy + 50), fill=(200, 230, 255, 200))
+    else:
+        _estrelas(d, t)
+        de, ate = float(cena.get("de", 0.0)), float(cena.get("ate", 0.4))
+        u = de + (ate - de) * f_
+        mx, my = W * 0.4, H * 0.64
+        gx, gy = W * 0.78 + (mx - W * 0.78) * u * 0.85, H * 0.24 + (my - H * 0.24) * u * 0.85
+        if cena.get("batem"):
+            g = 1 + 0.5 * f_
+            _galaxia(img, (mx + gx) / 2, (my + gy) / 2, 260 * g, t * 3, inclina=0.5 + 0.2 * f_, giro=0.3)
+            _galaxia(img, (mx + gx) / 2, (my + gy) / 2, 220 * g, t * 3 + 9, inclina=0.4, giro=-0.3)
+        else:
+            _galaxia(img, mx, my, 250, t, inclina=0.5)
+            _galaxia(img, gx, gy, 230, t + 7, inclina=0.35, giro=-0.05)
+            d = ImageDraw.Draw(img, "RGBA")
+            vx, vy = mx + 110, my + 40                    # "VOCÊ" no braço da Via Láctea
+            d.ellipse((vx - 10, vy - 10, vx + 10, vy + 10), fill=p["acento"])
+            d.line((vx, vy, vx + 80, vy + 140), fill=p["acento"], width=5)
+            d.text((vx + 50, vy + 140), "VOCÊ", font=_f(46), fill=p["acento"])
+            if modo == "distancia":
+                d.line((mx, my, gx, gy), fill=p["acento2"], width=6)
+                for x_, y_ in ((mx, my), (gx, gy)):
+                    d.ellipse((x_ - 14, y_ - 14, x_ + 14, y_ + 14), fill=p["acento2"])
+                if cena.get("medida"):
+                    _rotulo_caixa(d, H * 0.86, str(cena["medida"]).upper(), p)
+            elif u > 0.1:
+                for k in range(3):                         # setas de aproximação
+                    fase = (t * 0.8 + k / 3) % 1
+                    x = gx - 150 - fase * 140
+                    y = gy + 110 + fase * 120
+                    c_ = (255, 196, 36, int(230 * (1 - fase)))
+                    d.line((x - 40, y + 34, x + 10, y + 50), fill=c_, width=9)
+                    d.line((x - 40, y + 34, x - 30, y - 18), fill=c_, width=9)
+    if cena.get("rotulo"):
+        _rotulo_caixa(d, H * 0.14, str(cena["rotulo"]).upper(), p)
+
+
+QUADROS.update({"andromeda": _andromeda})
