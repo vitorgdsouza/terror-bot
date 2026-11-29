@@ -621,3 +621,6 @@
 - **Mesa do Gerente:** "Aguardando" continua com os nº 25 a 31; só a faixa do nº 26 mudou (prazo das 10h30 passou, sai atrasada). Histórico sem mudança.
 - **Aviso no Telegram:** não mandado (nada novo para decidir além do já pedido às 07h35).
 - **Ferramenta:** clone novo em /home/claude/terror-bot-git; gh CLI funcionou apesar de `gh auth status` dizer token inválido. Sem subagentes; papéis em sequência.
+
+## 29/11 (11h45): conferência do agendamento da manhã (Publicador)
+- O cron das 11h31 do fila.yml não tinha rodado às 11h41, e a fila `itens` está vazia: nenhuma isca aprovada. Não pus outro tipo no lugar. Avisei o Vitor (push + Telegram, run 46274250047) que a faixa das 11h47 ficou vazia: /aprovar 26 (ou 27, 30) e /aprovar 25 para as 18h47 até ~16h.
