@@ -635,7 +635,7 @@ def montar(r: dict, pasta: Path) -> tuple[Path, list]:
         if so and bi not in so:
             continue
         log(f"Bloco {bi + 1}/{len(r['blocos'])}: {b['capitulo']} ({len(b['cenas'])} cenas)")
-        sub = {"cenas": b["cenas"], "voz": r.get("voz", "Puck"), "clima": r.get("clima", "curioso"), "canal": "esfr",
+        sub = {"cenas": b["cenas"], "voz": r.get("voz", "Puck"), "clima": r.get("clima", "curioso"), "canal": r.get("canal", "esfr"),
                "formato": "voce", "tomadas": b.get("tomadas", r.get("tomadas", 2))}
         vozes = _narracao(sub, cfg, pasta / f"audio_{bi:02d}", bi, narrar_roteiro)
         capitulos.append((t0, b["capitulo"]))
@@ -698,17 +698,18 @@ def main():
     previas.mkdir(parents=True, exist_ok=True)
     nome = Path(arq).stem
     from .util import duracao as _dur
+    pre = "[Você Escaparia?]" if r.get("canal") == "terror" else "[E Se Fosse Real?]"
     passo = max(4.0, _dur(final) / 64)                  # a folha cobre o vídeo inteiro (64 quadros)
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(final), "-vf", f"fps=1/{passo:.2f},scale=320:-1,tile=8x8",
                     "-frames:v", "1", "-q:v", "4", str(previas / f"{nome}.jpg")])
     try:
         capa = thumb(r, trab / "thumb_longo.jpg")
-        telegram.enviar_foto(capa, "[E Se Fosse Real?] Thumb do vídeo longo: toque e salve na galeria")
+        telegram.enviar_foto(capa, f"{pre} Thumb do vídeo longo: toque e salve na galeria")
         telegram.enviar_arquivo(capa, "Thumb do vídeo longo: arquivo original, sem compressão")
     except Exception as e:  # noqa: BLE001
         log(f"Thumb no Telegram falhou: {e}")
     try:
-        telegram.enviar_mensagem(f"[E Se Fosse Real?] Vídeo longo pronto: {r['titulo']}\n\nCapítulos:\n{caps_txt}")
+        telegram.enviar_mensagem(f"{pre} Vídeo longo pronto: {r['titulo']}\n\nCapítulos:\n{caps_txt}")
         envio = final
         if final.stat().st_size > 48 * 1024 * 1024:       # o bot do Telegram só manda até 50 MB: cópia mais leve
             from .util import duracao
@@ -719,7 +720,7 @@ def main():
                             "-b:v", f"{kbps}k", "-maxrate", f"{int(kbps * 1.3)}k", "-bufsize", f"{kbps * 2}k",
                             "-c:a", "aac", "-b:a", "128k", "-movflags", "+faststart", str(envio)], check=True)
             log(f"Cópia para o Telegram: {envio.stat().st_size / 1e6:.0f} MB ({kbps} kbps)")
-        telegram.enviar_video(envio, f"[E Se Fosse Real?] {r['titulo']}", W, H)
+        telegram.enviar_video(envio, f"{pre} {r['titulo']}", W, H)
         if envio != final:
             telegram.enviar_mensagem("Essa cópia foi comprimida para caber no Telegram. O arquivo em qualidade máxima "
                                      "está no GitHub Actions (artefato video-longo).")

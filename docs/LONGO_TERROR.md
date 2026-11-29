@@ -29,3 +29,15 @@
 - **Seg 30/11 a ter 1/12:** motor horizontal do terror e render de prova da abertura e da 1ª fita, com a prévia para o Vitor.
 - **Qui 3/12:** render completo e revisão.
 - **Sex 4/12, 20h:** post agendado (`agendar`), com capítulos na descrição.
+
+## Andamento
+- **28/11, 07h42:** o roteiro está pronto (`roteiros/longo_terror_01_fitas.json`: 7 capítulos, 1.301 palavras, cerca de 9:50) e é o **nº 29 na Mesa**, esperando o Vitor. Os prompts das 3 imagens novas (`caixa_fitas`, `esp_gravador`, `esp_gravador_lente`) foram mandados ao Vitor (run 46136627995). Até as imagens chegarem, o motor usa o `cenario_reserva` de cada cena.
+- **29/11, 14h30: o motor está pronto.** `src/longo_terror.py` usa o quadro vertical do motor de Shorts (`animacao.quadro`) dentro da TV de tubo 4:3, com gabinete, videocassete com visor verde e etiqueta, e VHS na tela (PLAY, data, contador correndo, tracking, grão e cores separadas). Em volta fica a sala escura com a luz da TV. A moldura "quarto" e `fora_da_fita` aparecem em tela cheia 16:9. Há cartão de título por capítulo, com a etiqueta da fita, e o contador embaralha (`??:??:??`) no fim de cada fita. A montagem é a do `src/longo.py`, agora com `canal` e prefixo do Telegram por canal. Workflow: `longo-terror.yml` (artefatos `video-longo-terror` e `narracao-longo-terror`). Prova local: `python -m src.longo_terror prova` e `... thumb`.
+- **Falta:** sons por cena (`som` do roteiro), que a montagem do longo ainda ignora; o render de prova de um capítulo depois da aprovação do roteiro; e as 3 imagens novas.
+
+## Lição do longo dos planetas (E Se Fosse Real?)
+- Ele estreou com quase 0 views no primeiro dia. Num canal de Shorts, o vídeo longo não recebe público sozinho: quem chega é pelos Shorts.
+- **Para o terror:**
+  1. um **Short-trailer**, uma isca "Fita 5" que termina com "a fita inteira está no canal", ligada ao longo como vídeo relacionado, postado no mesmo dia;
+  2. ligar o longo como **vídeo relacionado** nas iscas das Fitas que já estão no ar (Farmácia, Terreiro e CAM 04), porque quem gostou delas é o público certo;
+  3. post na sexta às 20h e uma **thumb 16:9 forte**, com a lente do Gravador assim que a imagem chegar.

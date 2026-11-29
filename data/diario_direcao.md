@@ -624,3 +624,4 @@
 
 ## 29/11 (11h45): conferência do agendamento da manhã (Publicador)
 - O cron das 11h31 do fila.yml não tinha rodado às 11h41, e a fila `itens` está vazia: nenhuma isca aprovada. Não pus outro tipo no lugar. Avisei o Vitor (push + Telegram, run 46274250047) que a faixa das 11h47 ficou vazia: /aprovar 26 (ou 27, 30) e /aprovar 25 para as 18h47 até ~16h.
+- 29/11 14h30: **o motor do vídeo longo do terror está pronto** (src/longo_terror.py e longo-terror.yml), com a TV de tubo 4:3, o VHS e a sala. Prova local aprovada internamente. O roteiro (nº 29) espera o Vitor. Detalhes e a lição do longo dos planetas em docs/LONGO_TERROR.md.
