@@ -625,3 +625,12 @@
 ## 29/11 (11h45): conferência do agendamento da manhã (Publicador)
 - O cron das 11h31 do fila.yml não tinha rodado às 11h41, e a fila `itens` está vazia: nenhuma isca aprovada. Não pus outro tipo no lugar. Avisei o Vitor (push + Telegram, run 46274250047) que a faixa das 11h47 ficou vazia: /aprovar 26 (ou 27, 30) e /aprovar 25 para as 18h47 até ~16h.
 - 29/11 14h30: **o motor do vídeo longo do terror está pronto** (src/longo_terror.py e longo-terror.yml), com a TV de tubo 4:3, o VHS e a sala. Prova local aprovada internamente. O roteiro (nº 29) espera o Vitor. Detalhes e a lição do longo dos planetas em docs/LONGO_TERROR.md.
+
+## 29/11 (15h55): rodada do Revisor e do Publicador
+- **Decisões do Vitor desde as 11h45:** nenhuma. Os roteiros nº 25 a 31 seguem pendentes; nada com status "refazer". Histórico da Mesa sem linha nova.
+- **Revisor:** os "renderizado" (12, 13, 15, 16, 17, 18) já têm vídeo na fila ou postado (19 a 24). Nenhum refazer-video do terror desde 45833867073 (26/11); os renders de hoje são todos do ESFR. Nada "renderizando". Nada a revisar.
+- **Publicador:** nenhum vídeo novo para mandar. Fila `itens` vazia: o principal de hoje (18h47) continua sem vídeo aprovado e a isca das 11h47 ficou vazia. Há roteiros esperando o Vitor (o nº 25 é o candidato das 18h47, prazo ~16h), e o aviso das 11h45 (run 46274250047) já pediu /aprovar 25. Sem aprovação até ~16h, o render + revisão não cabe antes das 18h47 com folga; a faixa pode ficar vazia.
+- **Roteirista:** nada com status "refazer".
+- **Mesa do Gerente:** sem mudança ("Aguardando" já tem só os nº 25 a 31; Histórico sem decisão nova).
+- **Aviso no Telegram:** não mandado (nada novo para decidir além do já pedido às 07h35 e 11h45).
+- **Ferramenta:** clone novo em /home/claude/terror-bot-git; gh CLI funcionou apesar de `gh auth status` dizer token inválido. Sem subagentes; papéis em sequência.
