@@ -1,0 +1,189 @@
+{
+  "titulo": "Protocolo Loira do Banheiro",
+  "tipo": "protocolo",
+  "formato": "protocolo",
+  "serie": "Protocolos de folclore",
+  "rotulo": "PROTOCOLO LOIRA DO BANHEIRO",
+  "selo": "PROTOCOLO",
+  "sombra": "loira",
+  "pergunta_thumb": "Você fecharia a torneira?",
+  "titulo_thumb": "Se a torneira|abrir sozinha",
+  "clima": "alerta",
+  "ritmo": 1.1,
+  "final": true,
+  "trilha": "dark ambient drone hum water dripping fluorescent light buzz",
+  "trilha_volume": 0.6,
+  "titulo_youtube": "Se a torneira do banheiro da escola abrir sozinha... não feche 🚰 Protocolo Loira do Banheiro #shorts",
+  "legenda_post": "Protocolo Loira do Banheiro (história de ficção, inspirada na lenda das escolas brasileiras). Se a torneira abrir sozinha e você estiver sozinho, siga cada passo. Na sua escola também contavam essa história? 👇",
+  "hashtags": [
+    "#analoghorror",
+    "#protocolo",
+    "#terror",
+    "#loiradobanheiro",
+    "#lendaurbana"
+  ],
+  "resumo": "Protocolo de folclore para Ter 1/12 18h47 (dia de protocolo). A Loira do Banheiro numa versão nossa: 3 regras (contar as cabines e não entrar se tiver uma a mais; não fechar a torneira, porque quem fecha ela segue até em casa; escutar o pingo e sair sem olhar o espelho quando ele parar) e a parte mais importante: a última cabine trancada sem pé embaixo... ela não está lá dentro, está atrás de você (susto no espelho). Detalhe para rever: ela já está pequena no espelho da cena 2. Sem gore: o medo é só o espelho. Ícones novos: torneira, espelho (e espelho:ela), cabine, cabines e loira (+ sombra loira). Susto no banheiro_escola (close no espelho) até chegar a cena especial esp_loira_espelho pedida ao Vitor.",
+  "cenas": [
+    {
+      "narracao": "Se a torneira da escola abrir sozinha...",
+      "ambiente": "nenhum",
+      "icones": [
+        "torneira",
+        "alerta"
+      ],
+      "thumb": true,
+      "som": {
+        "busca": "emergency alert beep",
+        "palavra": "Se"
+      }
+    },
+    {
+      "narracao": "...e você estiver sozinho, siga cada passo.",
+      "ambiente": "nenhum",
+      "icones": [
+        "espelho:ela"
+      ],
+      "som": {
+        "busca": "water dripping",
+        "palavra": "sozinho"
+      }
+    },
+    {
+      "narracao": "Primeiro: conte as cabines.",
+      "ambiente": "nenhum",
+      "icones": [
+        "cabines"
+      ]
+    },
+    {
+      "narracao": "Se aparecer uma a mais, não entre em nenhuma.",
+      "ambiente": "nenhum",
+      "icones": [
+        "cabine",
+        "parar"
+      ],
+      "som": {
+        "busca": "door creak",
+        "palavra": "mais"
+      }
+    },
+    {
+      "narracao": "Segundo: não feche a torneira.",
+      "ambiente": "nenhum",
+      "icones": [
+        "torneira",
+        "parar"
+      ]
+    },
+    {
+      "narracao": "Ela abre pra ver quem vem fechar.",
+      "ambiente": "nenhum",
+      "icones": [
+        "loira",
+        "olho"
+      ]
+    },
+    {
+      "narracao": "Quem fecha, ela segue até em casa.",
+      "ambiente": "nenhum",
+      "icones": [
+        "pegadas",
+        "casa"
+      ],
+      "som": {
+        "busca": "wet footsteps",
+        "palavra": "segue"
+      }
+    },
+    {
+      "narracao": "Terceiro: escute o pingo.",
+      "ambiente": "nenhum",
+      "icones": [
+        "torneira",
+        "som"
+      ],
+      "som": {
+        "busca": "water drop",
+        "palavra": "pingo"
+      }
+    },
+    {
+      "narracao": "Se o pingo parar, ela está do seu lado.",
+      "ambiente": "nenhum",
+      "destaque": "ela está do seu lado"
+    },
+    {
+      "narracao": "Saia sem olhar no espelho.",
+      "ambiente": "nenhum",
+      "icones": [
+        "espelho",
+        "parar"
+      ]
+    },
+    {
+      "narracao": "E a parte mais importante.",
+      "ambiente": "nenhum",
+      "destaque": "a parte mais importante"
+    },
+    {
+      "narracao": "Se a última cabine estiver trancada...",
+      "ambiente": "nenhum",
+      "icones": [
+        "cabine",
+        "alerta"
+      ],
+      "som": {
+        "busca": "door lock click",
+        "palavra": "trancada"
+      }
+    },
+    {
+      "narracao": "...e não tiver nenhum pé embaixo da porta...",
+      "ambiente": "nenhum",
+      "icones": [
+        "cabine",
+        "olho"
+      ]
+    },
+    {
+      "narracao": "...ela não está lá dentro.",
+      "ambiente": "nenhum",
+      "destaque": "ela não está lá dentro",
+      "som": {
+        "busca": "radio static",
+        "palavra": "não"
+      }
+    },
+    {
+      "narracao": "Ela está atrás de você.",
+      "ambiente": "nenhum",
+      "cenario": "banheiro_escola",
+      "personagem": null,
+      "foco": [
+        0.15,
+        0.27,
+        1.9
+      ],
+      "camera": "zoom_in",
+      "efeito": "tremor",
+      "corte_preto": true,
+      "pausa_extra": 0.5,
+      "som": {
+        "busca": "horror stinger hit",
+        "palavra": "atrás"
+      }
+    },
+    {
+      "narracao": "Volta pro começo. Quem estava no espelho?",
+      "ambiente": "nenhum",
+      "icones": [
+        "espelho",
+        "alerta"
+      ],
+      "som": {
+        "busca": "emergency alert beep",
+        "palavra": "espelho"
+      }
+    }
+  ]
+}

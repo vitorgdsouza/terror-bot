@@ -370,13 +370,86 @@ def _ic_porta_derrubada():
     return img
 
 
+# ---- Protocolo Loira do Banheiro (folclore, versão nossa): torneira, espelho, cabines e a Loira
+def _ic_torneira():
+    """Torneira de pia de escola pingando: o cano, a alavanca e três gotas caindo."""
+    img, d = _tela()
+    d.rectangle((40, 70, 90, 170), fill=255)                          # base presa na parede
+    d.rounded_rectangle((80, 96, 290, 140), radius=18, fill=255)      # cano horizontal
+    d.rounded_rectangle((250, 110, 294, 200), radius=14, fill=255)    # bico virado para baixo
+    d.rounded_rectangle((150, 40, 176, 100), radius=10, fill=255)     # alavanca
+    d.ellipse((128, 26, 198, 56), fill=255)
+    for k, y in enumerate((236, 290, 346)):                           # gotas
+        r = 14 + k * 3
+        d.polygon([(272, y - r - 16), (272 - r, y), (272 + r, y)], fill=255)
+        d.ellipse((272 - r, y - r, 272 + r, y + r), fill=255)
+    return img
+
+
+def _ic_loira():
+    """A Loira do Banheiro (versão nossa): menina magra de uniforme antigo, cabelo comprido e molhado
+    escorrendo até a cintura, braços colados, os pés sem tocar o chão (pingos embaixo)."""
+    img, d = _tela()
+    d.ellipse((168, 28, 232, 100), fill=255)                          # cabeça
+    d.polygon([(162, 50), (238, 50), (262, 230), (138, 230)], fill=255)    # cabelo comprido e liso
+    d.polygon([(170, 100), (230, 100), (262, 300), (138, 300)], fill=255)  # vestido de uniforme
+    d.rectangle((146, 120, 254, 150), fill=255)                       # gola/ombros
+    d.line((166, 300, 166, 352), fill=255, width=14)                  # pernas finas
+    d.line((234, 300, 234, 352), fill=255, width=14)
+    for x in (180, 200, 220):                                         # fios molhados na frente do rosto
+        d.line((x, 58, x - 2, 222), fill=0, width=3)
+    for x, y in ((150, 374), (200, 390), (250, 378)):                 # pingos caindo do cabelo
+        d.ellipse((x - 7, y - 7, x + 7, y + 7), fill=255)
+    return img
+
+
+def _ic_espelho(com_ela=False):
+    """Espelho comprido de banheiro, com dois reflexos de luz. Com "espelho:ela", a Loira aparece pequena e
+    apagada no fundo do reflexo (o detalhe escondido para quem rever)."""
+    img, d = _tela()
+    d.rounded_rectangle((40, 60, 360, 300), radius=10, outline=255, width=16)
+    d.line((90, 100, 140, 150), fill=255, width=8)                    # reflexos
+    d.line((110, 90, 170, 150), fill=255, width=5)
+    d.rectangle((60, 320, 340, 344), fill=255)                        # a pia embaixo
+    if com_ela:
+        ela = _ic_loira().resize((120, 120))
+        fraco = ela.point(lambda v: int(v * 0.55))
+        img.paste(fraco, (240, 160), ela)
+    return img
+
+
+def _ic_cabine():
+    """Uma cabine de banheiro com a porta fechada e o vão embaixo vazio (nenhum pé)."""
+    img, d = _tela()
+    d.rectangle((90, 30, 310, 320), outline=255, width=14)            # porta
+    d.line((60, 30, 60, 370), fill=255, width=12)                     # divisórias
+    d.line((340, 30, 340, 370), fill=255, width=12)
+    d.rounded_rectangle((268, 160, 292, 196), radius=6, fill=255)     # tranca
+    d.rectangle((272, 168, 288, 178), fill=0)                         # o visor da tranca: ocupado
+    d.line((60, 370, 340, 370), fill=255, width=6)                    # chão (o vão vazio embaixo da porta)
+    return img
+
+
+def _ic_cabines():
+    """A fileira de cabines (quatro portas), vista de frente."""
+    img, d = _tela()
+    for k in range(4):
+        x = 24 + k * 90
+        d.rectangle((x, 60, x + 80, 310), outline=255, width=10)
+        d.ellipse((x + 58, 176, x + 70, 188), fill=255)
+    d.line((14, 350, 386, 350), fill=255, width=8)
+    return img
+
+
 ICONES = {"cama": _ic_cama, "janela": _ic_janela, "olho": _ic_olho, "porta": _ic_porta, "porta_aberta": _ic_porta_aberta,
           "alerta": _ic_alerta, "relogio": _ic_relogio, "casa": _ic_casa, "prancheta": _ic_prancheta, "som": _ic_som,
           "parar": _ic_parar, "coleira": _ic_coleira, "pegadas": _ic_pegadas, "escada": _ic_escada,
           "sino": _ic_sino, "camera": _ic_camera, "celular": _ic_celular, "cliente": _ic_cliente,
           "vapor": _ic_vapor, "olho_magico": _ic_olho_magico, "vidro_embacado": _ic_vidro_embacado,
           "geada": _ic_geada, "oco": _ic_oco, "primeiro": _ic_primeiro, "porta_derrubada": _ic_porta_derrubada,
-          "elevador": _ic_elevador, "interfone": _ic_interfone, "moradora": _ic_moradora}
+          "elevador": _ic_elevador, "interfone": _ic_interfone, "moradora": _ic_moradora,
+          "torneira": _ic_torneira, "loira": _ic_loira, "espelho": _ic_espelho, "cabine": _ic_cabine,
+          "cabines": _ic_cabines}
 
 
 def icone(nome: str) -> Image.Image:
@@ -388,6 +461,8 @@ def icone(nome: str) -> Image.Image:
             _cache[nome] = _ic_pessoa(arg)
         elif base in ("cachorro", "falso"):                 # o cão, ou o falso (a coisa vestida com a pele dele)
             _cache[nome] = _ic_cachorro(arg, falso=base == "falso")
+        elif base == "espelho":                             # "espelho:ela" = ela aparece no reflexo
+            _cache[nome] = _ic_espelho(arg == "ela")
         else:
             _cache[nome] = ICONES.get(base, _ic_alerta)()
     return _cache[nome]
@@ -416,6 +491,8 @@ def _fundo(sombra: str = "abismo") -> Image.Image:
             ab = _ic_primeiro().resize((700, 700))
         elif sombra == "moradora":                          # a Moradora do 13º (Câmera 4), enorme e apagada
             ab = _ic_moradora().resize((700, 700))
+        elif sombra == "loira":                             # a Loira do Banheiro, enorme e apagada
+            ab = _ic_loira().resize((700, 700))
         else:
             from . import abismo_anim as AB
             p = AB.animar("parado", 1.0, 4)
