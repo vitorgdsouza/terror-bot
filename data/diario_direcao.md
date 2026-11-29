@@ -597,3 +597,18 @@
 
 ## 28/11 (18h50): conferência do agendamento da tarde (Publicador)
 - O cron das 18h31 do fila.yml não tinha rodado às 18h40. Disparei `acao=agendar turno=tarde` (run 46192832082): o Turno da Madrugada Ep. 1 (nº 23) subiu como yF2SbnlGYmY, agendado para 18h47, saiu público e a thumb foi reaplicada. Fila de itens vazia. Domingo 29/11 segue sem vídeo aprovado (nº 25 e 26 esperam o Vitor).
+
+## 29/11 (07h35): rodada da manhã da equipe
+- **Decisões do Vitor desde a última rodada (28/11 18h50):** nenhuma. Os roteiros nº 25 a 29 seguem pendentes; nada com status "refazer". O Turno Ep. 1 saiu em 28/11 às 18h47 (yF2SbnlGYmY). Histórico da Mesa sem linha nova.
+- **Analista** (papel feito por mim; relatório novo, run 46252177546): pauta em `data/pauta/2026-11-29.md`. Canal com 18.951 views (+1.973), 60 inscritos (+4), 27 vídeos. Fita do Terreiro com 1.058 em ~20 h: 7ª isca VHS/CFTV acima de mil. Assobiador é o que mais traz inscritos (9). Histórias param em ~300 (Turno Ep. 1 com 322 em ~12 h; Câmera 4 Ep. 1 com 311 em ~2 dias).
+- **Mapa:** Dom 29 nº 26 + nº 25 | Seg 30 nº 27 + nº 28 | Ter 1/12 nº 30 + nº 31. Todas as 6 faixas esperam o Vitor. **Fila aprovada: 0 de 6.** Hoje é dia de protocolo (último principal: Turno, história).
+- **Roteirista:** 2 roteiros, só para as faixas de terça, que estavam sem candidato. Skills protocolo-analog-horror e video-making carregadas; quadros de prova feitos.
+  - **nº 30 Fita da Porteira 23:40** (`roteiros/iscas/isca_16_porteira.json`): VHS de 1998 no sítio da Dona Cida, prequel das Férias na Roça. Quem filmava responde a um assobio; ele vai ficando mais longe, mas o microfone grava ele do lado. 37 palavras, 7 cenas, susto esp_assobiador. Não revela o trato da vó nem quem filmava.
+  - **nº 31 Protocolo Loira do Banheiro** (`roteiros/protocolo_08_loira.json`): folclore de escola, versão nossa. 100 palavras, 16 cenas (~45 s), sombra nova `loira`. Detalhe para rever: ela pequena no espelho da cena 2 (`espelho:ela`).
+  - **Código:** ícones novos em `src/protocolo.py` (torneira, loira, espelho e espelho:ela, cabine, cabines) e a sombra `loira`. Testados num quadro de prova.
+- **Diretor de Arte:** o nº 31 usa o banheiro_escola (estreia do cenário) com close no espelho vazio no susto. Pedi a cena especial `esp_loira_espelho` ao Vitor (run 46252749748). Quando chegar: cadastrar com `anima` e trocar o `cenario` da cena 14 do nº 31.
+- **Render:** não renderizei.
+- **Mesa do Gerente:** no "Aguardando", o nº 25 e o nº 26 passaram a "HOJE" com prazo; entraram o nº 30 (Ter 11h47) e o nº 31 (Ter 18h47). Histórico sem mudança.
+- **Aviso no Telegram:** mandado (run 46252718478). Hoje sem vídeo aprovado: /aprovar 26 até 10h30 e /aprovar 25 até ~16h, depois 27, 28, 30, 31 e 29.
+- **Aprendizado (Analista):** a pergunta final que vem da vida de quem assiste puxa comentário ("na sua escola também contavam?").
+- **Ferramenta:** clone novo em /home/claude/terror-bot-git. O gh CLI funcionou apesar de `gh auth status` dizer token inválido. Sem subagentes; papéis em sequência.
