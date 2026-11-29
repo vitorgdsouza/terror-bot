@@ -634,3 +634,6 @@
 - **Mesa do Gerente:** sem mudança ("Aguardando" já tem só os nº 25 a 31; Histórico sem decisão nova).
 - **Aviso no Telegram:** não mandado (nada novo para decidir além do já pedido às 07h35 e 11h45).
 - **Ferramenta:** clone novo em /home/claude/terror-bot-git; gh CLI funcionou apesar de `gh auth status` dizer token inválido. Sem subagentes; papéis em sequência.
+
+## 29/11 (18h45): conferência do agendamento da tarde (Publicador)
+- O cron das 18h31 do fila.yml não rodou, e a fila `itens` está vazia: nenhum protocolo ou história aprovado. Não pus outro tipo no lugar. Avisei o Vitor (push + Telegram) que a faixa das 18h47 ficou vazia: /aprovar 25, 31 ou 28 para o principal e /aprovar 26, 27 ou 30 para a isca.
