@@ -612,3 +612,12 @@
 - **Aviso no Telegram:** mandado (run 46252718478). Hoje sem vídeo aprovado: /aprovar 26 até 10h30 e /aprovar 25 até ~16h, depois 27, 28, 30, 31 e 29.
 - **Aprendizado (Analista):** a pergunta final que vem da vida de quem assiste puxa comentário ("na sua escola também contavam?").
 - **Ferramenta:** clone novo em /home/claude/terror-bot-git. O gh CLI funcionou apesar de `gh auth status` dizer token inválido. Sem subagentes; papéis em sequência.
+
+## 29/11 (10h55): rodada do Revisor e do Publicador
+- **Decisões do Vitor desde as 07h35:** nenhuma. Os roteiros nº 25 a 31 seguem pendentes; nada com status "refazer". Histórico da Mesa sem linha nova.
+- **Revisor:** os "renderizado" (12, 13, 15, 16, 17, 18) já têm vídeo na fila ou postado (19 a 24). Nenhum refazer-video do terror desde 45833867073 (26/11); os renders de hoje (46264355263 a 46265565013) são todos do ESFR. Nada "renderizando". Nada a revisar.
+- **Publicador:** nenhum vídeo novo para mandar. Fila `itens` vazia: **hoje (Dom 29/11) as duas faixas estão sem vídeo aprovado.** A isca das 11h47 (nº 26) já perdeu o prazo das 10h30 e só sai atrasada se o Vitor aprovar; o principal das 18h47 depende de /aprovar 25 até ~16h. Como há roteiros esperando aprovação e o aviso das 07h35 (run 46252718478) já pediu isso, não mandei aviso novo.
+- **Roteirista:** nada com status "refazer".
+- **Mesa do Gerente:** "Aguardando" continua com os nº 25 a 31; só a faixa do nº 26 mudou (prazo das 10h30 passou, sai atrasada). Histórico sem mudança.
+- **Aviso no Telegram:** não mandado (nada novo para decidir além do já pedido às 07h35).
+- **Ferramenta:** clone novo em /home/claude/terror-bot-git; gh CLI funcionou apesar de `gh auth status` dizer token inválido. Sem subagentes; papéis em sequência.
