@@ -662,3 +662,12 @@
 
 ## 30/11 (11h45): conferência do agendamento da manhã (Publicador)
 - O cron das 11h31 do fila.yml não rodou até 11h45 e a fila `itens` está vazia: nenhuma isca aprovada. Não pus outro tipo no lugar. Avisei o Vitor (push + Telegram, run 46441898152) que a isca das 11h47 ficou vazia: /aprovar 26, 27 ou 30 (roteiros, precisam de render) e /aprovar 25 até ~16h para as 18h47.
+
+## 30/11 (15h55): rodada do Revisor e do Publicador
+- **Decisões do Vitor desde as 11h45:** nenhuma. Os roteiros nº 25 a 31 seguem pendentes; nada com status "refazer". Histórico da Mesa sem linha nova.
+- **Revisor:** os "renderizado" (12, 13, 15, 16, 17, 18) já foram postados (vídeos 19 a 24). Nenhum refazer-video do terror desde 45833867073 (26/11); os renders de hoje são do ESFR. Nada "renderizando". Nada a revisar.
+- **Publicador:** nenhum vídeo novo para mandar. Fila `itens` vazia: a isca das 11h47 de hoje ficou vazia e o principal das 18h47 (nº 25, protocolo) ainda depende de /aprovar 25; o prazo de ~16h para render + revisão com folga está vencendo agora. Há roteiros esperando o Vitor e os avisos das 07h45 (run 46400181869) e 11h45 (run 46441898152) já pediram isso, então não mandei aviso novo. A conferência das 18h45 avisa se a faixa ficar vazia.
+- **Roteirista:** nada com status "refazer".
+- **Mesa do Gerente:** sem mudança ("Aguardando" já tem só os nº 25 a 31; Histórico sem decisão nova).
+- **Aviso no Telegram:** não mandado.
+- **Ferramenta:** clone novo em /home/claude/terror-bot-git (add_repo não existe na sessão; o clone funcionou direto). Sem subagentes; papéis em sequência.
