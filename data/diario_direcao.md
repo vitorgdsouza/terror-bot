@@ -650,3 +650,12 @@
 - **Aviso no Telegram:** mandado (run 46400181869): /aprovar 26 até 10h30 e /aprovar 25 até ~16h; depois 27, 28, 30, 31 e 29.
 - **Aprendizado (Analista):** os primeiros 20% decidem; na próxima história, a imagem da fita com a criatura vem na primeira cena.
 - **Ferramenta:** clone novo em /home/claude/terror-bot-git; gh CLI funcionou. Sem subagentes; papéis em sequência.
+
+## 30/11 (10h55): rodada do Revisor e do Publicador
+- **Decisões do Vitor desde as 07h45:** nenhuma. Os roteiros nº 25 a 31 seguem pendentes; nada com status "refazer". Histórico da Mesa sem linha nova.
+- **Revisor:** os "renderizado" (12, 13, 15, 16, 17, 18) já foram postados. Nenhum refazer-video do terror desde 45833867073 (26/11); os renders de hoje (46422788430, 46423578222, 46424291868) são do ESFR. Nada "renderizando". Nada a revisar.
+- **Publicador:** nenhum vídeo novo para mandar. Fila `itens` vazia: hoje (Seg 30/11) as duas faixas estão sem vídeo aprovado. A isca das 11h47 (nº 26) perdeu o prazo das 10h30; o principal das 18h47 (nº 25, protocolo) depende de /aprovar 25 até ~16h. Há roteiros esperando o Vitor e o aviso das 07h45 (run 46400181869) já pediu isso, então não mandei aviso novo.
+- **Roteirista:** nada com status "refazer".
+- **Mesa do Gerente:** sem mudança ("Aguardando" já tem só os nº 25 a 31; Histórico sem decisão nova).
+- **Aviso no Telegram:** não mandado.
+- **Ferramenta:** clone novo em /home/claude/terror-bot-git; gh CLI funcionou. Sem subagentes; papéis em sequência.
