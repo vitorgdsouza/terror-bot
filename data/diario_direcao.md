@@ -637,3 +637,16 @@
 
 ## 29/11 (18h45): conferência do agendamento da tarde (Publicador)
 - O cron das 18h31 do fila.yml não rodou, e a fila `itens` está vazia: nenhum protocolo ou história aprovado. Não pus outro tipo no lugar. Avisei o Vitor (push + Telegram) que a faixa das 18h47 ficou vazia: /aprovar 25, 31 ou 28 para o principal e /aprovar 26, 27 ou 30 para a isca.
+
+## 30/11 (07h45): rodada da manhã da equipe
+- **Decisões do Vitor desde a última rodada (29/11 18h45):** nenhuma. Os roteiros nº 25 a 31 seguem pendentes; nada com status "refazer". **Domingo 29/11 ficou sem nenhum post** (as duas faixas vazias). Histórico da Mesa sem linha nova.
+- **Analista** (papel feito por mim; relatório novo, run 46399771461): pauta em `data/pauta/2026-11-30.md`. Canal com 19.652 views (+701, contra +1.973 na véspera com 2 posts), 61 inscritos (+1). Fita 03 com 61,7% assistido e 5 inscritos; Turno Ep. 1 subiu para 528 (+206); Câmera 4 Ep. 1 parada em 339 (38,6%, só 57% continuam aos 11 s).
+- **Dia do principal:** último principal postado foi o Turno (história, 28/11) e domingo nada saiu, então **hoje é protocolo** (nº 25). O mapa mudou: Roça Ep. 1 (nº 28) passou para terça e o Loira (nº 31) para quarta.
+- **Mapa:** Seg 30 nº 26 + nº 25 | Ter 1/12 nº 27 + nº 28 | Qua 2/12 nº 30 + nº 31. Fila aprovada: 0 de 6; todas as 6 faixas têm roteiro esperando o Vitor.
+- **Roteirista:** 0 roteiros novos (os 6 pendentes cobrem os 3 dias; não acumular). Nada com "refazer".
+- **Diretor de Arte:** nada novo. A cena `esp_loira_espelho` do nº 31 segue pedida (run 46252749748); o nº 31 tem o close no espelho vazio como reserva.
+- **Render:** não renderizei.
+- **Mesa do Gerente:** coluna "Faixa" do "Aguardando" atualizada para o mapa novo (25 e 26 HOJE com prazo; 27 e 28 terça; 30 e 31 quarta). Histórico sem mudança.
+- **Aviso no Telegram:** mandado (run 46400181869): /aprovar 26 até 10h30 e /aprovar 25 até ~16h; depois 27, 28, 30, 31 e 29.
+- **Aprendizado (Analista):** os primeiros 20% decidem; na próxima história, a imagem da fita com a criatura vem na primeira cena.
+- **Ferramenta:** clone novo em /home/claude/terror-bot-git; gh CLI funcionou. Sem subagentes; papéis em sequência.
