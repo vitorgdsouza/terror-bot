@@ -659,3 +659,6 @@
 - **Mesa do Gerente:** sem mudança ("Aguardando" já tem só os nº 25 a 31; Histórico sem decisão nova).
 - **Aviso no Telegram:** não mandado.
 - **Ferramenta:** clone novo em /home/claude/terror-bot-git; gh CLI funcionou. Sem subagentes; papéis em sequência.
+
+## 30/11 (11h45): conferência do agendamento da manhã (Publicador)
+- O cron das 11h31 do fila.yml não rodou até 11h45 e a fila `itens` está vazia: nenhuma isca aprovada. Não pus outro tipo no lugar. Avisei o Vitor (push + Telegram, run 46441898152) que a isca das 11h47 ficou vazia: /aprovar 26, 27 ou 30 (roteiros, precisam de render) e /aprovar 25 até ~16h para as 18h47.
