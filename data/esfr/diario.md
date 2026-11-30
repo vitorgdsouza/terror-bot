@@ -394,3 +394,4 @@
 - **Vídeo longo:** hoje é segunda (o planejamento é no domingo). O 1º longo tem só 97 views: antes de gastar um dia inteiro de cota no 2º ("Ameaças do céu"), vale testar o longo com uma compilação de Shorts que já foram bem só se tiver narração nova; o que falta no motor continua o anotado ontem (quadros de ciência em 16:9).
 - 30/11 12h03: Tunguska agendado para 12h17 (run 46446196912, id SdZS6n5sMBI, thumb ok e reaplicada no público). Fila com 5. Próximo: asteroide na Lua às 16h17.
 - 30/11 16h03: asteroide na Lua agendado para 16h17 (run 46491324367, id omzNfZYxQYI, thumb ok e reaplicada no público). Fila com 4. Próximo: Andrômeda às 20h17.
+- 30/11 20h03: Andrômeda agendada para 20h17 (run 46533215225, id kR35QLa8jvI, thumb ok e reaplicada no público). Fila com 3. Hoje: 3 de 3. Próximo: granizo às 12h17 de terça.
