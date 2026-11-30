@@ -197,6 +197,12 @@ def arte(r: dict, W: int = 1080, H: int = 1920) -> Image.Image:
         _lua_alvo_thumb(img, W, H)
     elif tipo == "andromeda":
         _andromeda_thumb(img, W, H)
+    elif tipo == "granizo":
+        _granizo_thumb(img, W, H)
+    elif tipo == "supervulcao":
+        _supervulcao_thumb(img, W, H)
+    elif tipo == "lua_foge":
+        _lua_foge_thumb(img, W, H)
     elif tipo == "raspando":
         img = _raspando(img, W, H)
         d = ImageDraw.Draw(img)
@@ -1328,3 +1334,107 @@ def _andromeda_thumb(img, W, H):
     fl = ImageFont.truetype(str(FONTE), 50)
     _escreve(d, gx + 60, gy + 200, "ANDRÔMEDA", fl, BRANCO)
     _numero_selo(d, W, H, "50%", "CARA OU COROA", int(H * 0.66), int(H * 0.33))
+
+
+def _terra_baixo(img, W, H, R=660, seed=73, desce=1.17):
+    t = terra(R, seed=seed)
+    ex, ey = W // 2, int(H * desce)
+    img.alpha_composite(t, (ex - t.width // 2, ey - t.height // 2))
+    return ex, ey, R
+
+
+def _voce_na_terra(d, ex, ey, R, px, acao="tremendo", alt=160):
+    import math
+    from .voce import _pessoa
+    chao = int(ey - math.sqrt(max(0, R * R - (px - ex) ** 2))) + 12
+    _pessoa(d, px, chao, alt, (245, 245, 250), 0.0, acao, fundo=(10, 16, 40))
+    return chao
+
+
+def _granizo_thumb(img, W, H):
+    """Granizo recorde: nuvem de tempestade escura, uma pedra de gelo gigante despencando sobre a Terra, você com medo
+    embaixo, a seta vermelha na pedra, "1 KG" e o selo do recorde."""
+    import random
+    from .voce import _pedra_gelo
+    ex, ey, R = _terra_baixo(img, W, H, seed=41)
+    nuv = Image.new("RGBA", img.size, (0, 0, 0, 0))
+    dn = ImageDraw.Draw(nuv)
+    for k in range(34):
+        rnd = random.Random(k + 7)
+        x, y = rnd.random() * W * 1.2 - W * 0.1, H * (0.28 + rnd.random() * 0.1)
+        rr = 120 + rnd.random() * 120
+        c = 50 + int(40 * rnd.random())
+        dn.ellipse((x - rr, y - rr * 0.5, x + rr, y + rr * 0.5), fill=(c, c + 6, c + 26, 235))
+    img.alpha_composite(nuv.filter(ImageFilter.GaussianBlur(5)))
+    d = ImageDraw.Draw(img, "RGBA")
+    for k in range(50):                                            # granizo pequeno caindo
+        rnd = random.Random(k + 70)
+        x, y = rnd.random() * W, H * (0.4 + rnd.random() * 0.35)
+        d.line((x - 8, y - 60, x, y), fill=(200, 220, 240, 120), width=5)
+        d.ellipse((x - 12, y - 12, x + 12, y + 12), fill=(225, 240, 252, 240))
+    gx, gy, gr = int(W * 0.5), int(H * 0.53), 200
+    for k in range(1, 5):                                          # riscos de velocidade da pedra caindo
+        for j in (-0.6, -0.2, 0.2, 0.6):
+            x = gx + j * gr
+            d.line((x, gy - gr - 40 - k * 50, x, gy - gr - 10 - k * 50 + 30), fill=(230, 240, 255, 200 - k * 40), width=8)
+    _pedra_gelo(d, gx, gy, gr, 0.0, seed=8)
+    _voce_na_terra(d, ex, ey, R, int(W * 0.24))
+    _seta(d, int(W * 0.93), int(H * 0.72), gx + gr + 10, gy + 40, larg=30)
+    _numero_selo(d, W, H, "0,9 KG", "RECORDE DOS EUA", int(H * 0.66), int(H * 0.29))
+
+
+def _supervulcao_thumb(img, W, H):
+    """Supervulcão: a Terra embaixo com um vulcão em erupção no topo, a coluna de cinza gigante subindo, você com medo,
+    a seta vermelha na cratera, "90 CM" e o selo da cinza."""
+    import random
+    ex, ey, R = _terra_baixo(img, W, H, seed=52, desce=1.2)
+    topo = ey - R
+    vx = W // 2
+    cin = Image.new("RGBA", img.size, (0, 0, 0, 0))
+    dc = ImageDraw.Draw(cin)
+    for k in range(60):                                            # a coluna de cinza em cogumelo
+        rnd = random.Random(k)
+        u = rnd.random()
+        y = topo - 120 - u * H * 0.42
+        largura = 80 + u * 360 if u > 0.7 else 80 + u * 160
+        x = vx + (rnd.random() - 0.5) * largura * 1.6
+        rr = 90 + rnd.random() * 90
+        c = 90 + int(60 * rnd.random())
+        dc.ellipse((x - rr, y - rr, x + rr, y + rr), fill=(c, c - 6, c - 10, 240))
+    img.alpha_composite(cin.filter(ImageFilter.GaussianBlur(4)))
+    d = ImageDraw.Draw(img, "RGBA")
+    d.polygon([(vx - 300, topo + 60), (vx - 70, topo - 140), (vx + 70, topo - 140), (vx + 300, topo + 60)], fill=(70, 52, 44))
+    gl = Image.new("RGBA", img.size, (0, 0, 0, 0))
+    ImageDraw.Draw(gl).ellipse((vx - 160, topo - 230, vx + 160, topo - 50), fill=(255, 110, 30, 220))
+    img.alpha_composite(gl.filter(ImageFilter.GaussianBlur(30)))
+    d = ImageDraw.Draw(img, "RGBA")
+    for k in range(7):                                             # lava escorrendo
+        x = vx - 60 + k * 20
+        d.line((x, topo - 140, x + (k - 3) * 40, topo - 40 + (k % 3) * 30), fill=(255, 120 + k * 15, 30), width=14)
+    d.ellipse((vx - 70, topo - 160, vx + 70, topo - 120), fill=(255, 210, 90))
+    _voce_na_terra(d, ex, ey, R, int(W * 0.84))
+    _seta(d, int(W * 0.1), int(H * 0.62), vx - 120, topo - 150, larg=30)
+    _numero_selo(d, W, H, "90 CM", "DE CINZA PERTO DELE", int(H * 0.26), int(H * 0.4))
+
+
+def _lua_foge_thumb(img, W, H):
+    """A Lua fugindo: a Terra embaixo, a Lua grande indo embora para o alto com rastro e setas, você apontando com medo,
+    a seta vermelha na Lua, "3,8 CM" e o selo "POR ANO"."""
+    ex, ey, R = _terra_baixo(img, W, H, seed=61, desce=1.18)
+    lx, ly, lr = int(W * 0.6), int(H * 0.42), 230
+    d = ImageDraw.Draw(img, "RGBA")
+    for k in range(1, 9):                                           # rastro pontilhado da Lua saindo da Terra
+        x, y = lx - lr * 0.55 - k * 38, ly + lr * 0.75 + k * 52
+        r_ = 16 - k
+        d.ellipse((x - r_, y - r_, x + r_, y + r_), fill=(255, 196, 40, 240 - k * 22))
+    m = lua(lr)
+    img.alpha_composite(m, (lx - m.width // 2, ly - m.height // 2))
+    d = ImageDraw.Draw(img, "RGBA")
+    for k in range(3):                                              # setas amarelas: indo embora
+        x, y = lx + lr + 30 + k * 50, ly - lr - 10 - k * 50
+        d.line((x - 60, y + 20, x, y), fill=(255, 196, 40), width=14)
+        d.line((x, y, x - 20, y + 60), fill=(255, 196, 40), width=14)
+    chao = _voce_na_terra(d, ex, ey, R, int(W * 0.24))
+    d.line((int(W * 0.24) + 18, chao - 98, int(W * 0.24) + 60, chao - 150), fill=(245, 245, 250), width=14)
+    _seta(d, int(W * 0.1), int(H * 0.36), lx - lr - 20, ly, larg=30)
+    _numero_selo(d, W, H, "3,8 CM", "POR ANO", int(H * 0.6), int(H * 0.735))

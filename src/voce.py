@@ -4417,3 +4417,510 @@ def _andromeda(img, cena, t, dur, n, p):
 
 
 QUADROS.update({"andromeda": _andromeda})
+
+
+# ---------------------------------------------------------------- granizo recorde (Vivian, 2010)
+def _pedra_gelo(d, x, y, r, t=0.0, seed=0, derrete=0.0):
+    """Pedra de granizo: bola irregular, branca e azulada, com camadas e brilho."""
+    rnd = random.Random(seed)
+    pts = []
+    for k in range(18):
+        a = k / 18 * 2 * math.pi
+        rr = r * (0.86 + rnd.random() * 0.22) * (1 - 0.12 * derrete)
+        pts.append((x + math.cos(a) * rr, y + math.sin(a) * rr))
+    d.polygon(pts, fill=(214, 232, 246))
+    for q, c in ((0.72, (196, 220, 240)), (0.45, (226, 240, 252))):     # camadas de gelo
+        d.ellipse((x - r * q, y - r * q, x + r * q, y + r * q), outline=c, width=max(2, int(r * 0.06)))
+    d.ellipse((x - r * 0.5, y - r * 0.6, x - r * 0.15, y - r * 0.3), fill=(255, 255, 255))
+    for k in range(3):                                                  # carocinhos
+        a = rnd.random() * 2 * math.pi
+        d.ellipse((x + math.cos(a) * r * 0.9 - r * 0.18, y + math.sin(a) * r * 0.9 - r * 0.18,
+                   x + math.cos(a) * r * 0.9 + r * 0.18, y + math.sin(a) * r * 0.9 + r * 0.18), fill=(214, 232, 246))
+
+
+def _casa(d, x, chao, s, cor=(150, 100, 80), telhado=(90, 50, 44), luz=True):
+    d.rectangle((x - s, chao - s * 1.1, x + s, chao), fill=cor)
+    d.polygon([(x - s * 1.2, chao - s * 1.1), (x + s * 1.2, chao - s * 1.1), (x, chao - s * 1.9)], fill=telhado)
+    d.rectangle((x - s * 0.25, chao - s * 0.6, x + s * 0.25, chao), fill=(60, 40, 30))
+    d.rectangle((x + s * 0.45, chao - s * 0.85, x + s * 0.8, chao - s * 0.5), fill=(255, 220, 120) if luz else (40, 50, 70))
+
+
+def _granizo(img, cena, t, dur, n, p):
+    """O maior granizo já medido nos EUA (Vivian, Dakota do Sul, 2010). Sem modo: o campo com a casa, o carro e você,
+    nuvem escura em cima ("chuva": granizo pequeno caindo; "cai": uma pedra enorme despencando e batendo no chão).
+    Modos: "nuvem" (a nuvem em corte com o vento subindo e a pedra subindo e descendo; "cresce": ela engorda),
+    "buraco" (a pedra no buraco que abriu no chão; "medida"), "congelador" (o freezer aberto com a pedra; "apaga": a
+    luz acaba e ela pinga), "medida" (a pedra com a régua; "medida"), "balanca" (a pedra na balança; "medida"),
+    "recorde" (a pedra num pedestal com o selo RECORDE) e "votar" (CASA x CARRO). "rotulo" em todos."""
+    d = ImageDraw.Draw(img, "RGBA")
+    modo = cena.get("modo", "")
+    f_ = _suave(t / max(0.1, dur * 0.85))
+    if modo == "nuvem":
+        d.rectangle((0, 0, W, H), fill=(26, 34, 54))
+        cx = W / 2                                                       # a nuvem de tempestade em corte (bigorna)
+        d.polygon([(W * 0.08, H * 0.2), (W * 0.92, H * 0.2), (W * 0.8, H * 0.27), (W * 0.74, H * 0.66),
+                   (W * 0.26, H * 0.66), (W * 0.2, H * 0.27)], fill=(70, 82, 108))
+        d.polygon([(W * 0.14, H * 0.22), (W * 0.86, H * 0.22), (W * 0.74, H * 0.28), (W * 0.68, H * 0.62),
+                   (W * 0.32, H * 0.62), (W * 0.26, H * 0.28)], fill=(92, 104, 132))
+        for k in range(9):                                               # topo fofo da nuvem
+            x = W * (0.12 + k * 0.095)
+            rr = 70 + (k % 3) * 20
+            d.ellipse((x - rr, H * 0.2 - rr * 0.8, x + rr, H * 0.2 + rr * 0.5), fill=(70, 82, 108))
+        for k in range(5):
+            x = W * (0.3 + k * 0.1)
+            d.ellipse((x - 80, H * 0.62 - 40, x + 80, H * 0.62 + 60), fill=(70, 82, 108))
+        for k in range(5):                                               # setas do vento subindo
+            fase = (t * 0.9 + k / 5) % 1
+            x = W * (0.36 + k * 0.07)
+            y = H * (0.66 - 0.4 * fase)
+            c = (255, 196, 36, int(230 * math.sin(fase * math.pi)))
+            d.line((x, y + 90, x, y), fill=c, width=10)
+            d.polygon([(x - 24, y + 10), (x + 24, y + 10), (x, y - 26)], fill=c)
+        sobe = math.sin(t * 2.2)                                         # a pedra sobe e desce lá dentro
+        r = 30 + (70 * f_ if cena.get("cresce") else 20)
+        _pedra_gelo(d, cx + 150, H * (0.42 + 0.12 * sobe), r, t, seed=3)
+        d.rectangle((0, H * 0.66, W, H), fill=(40, 70, 44))
+        _pessoa(d, W * 0.2, H * 0.73, 150, p["fig"], t, fundo=p["fundo"])
+    elif modo == "buraco":
+        d.rectangle((0, 0, W, H * 0.3), fill=(120, 130, 140))
+        d.rectangle((0, H * 0.3, W, H), fill=(70, 110, 60))
+        for k in range(120):                                             # grama
+            rnd = random.Random(k)
+            x, y = rnd.random() * W, H * (0.32 + rnd.random() * 0.4)
+            d.line((x, y, x + 6, y - 24), fill=(60, 130, 60), width=4)
+        cx, cy = W / 2, H * 0.5
+        d.ellipse((cx - 260, cy - 110, cx + 260, cy + 110), fill=(90, 64, 40))
+        d.ellipse((cx - 220, cy - 80, cx + 220, cy + 90), fill=(60, 42, 28))
+        _pedra_gelo(d, cx, cy - 20 - 300 * (1 - _suave(t / 0.6)), 170, t, seed=4)
+        if t < 0.9:
+            for k in range(10):                                          # terra voando no impacto
+                a = math.pi + k / 9 * math.pi
+                rr = 200 + 400 * t
+                d.ellipse((cx + math.cos(a) * rr - 14, cy + math.sin(a) * rr * 0.5 - 14,
+                           cx + math.cos(a) * rr + 14, cy + math.sin(a) * rr * 0.5 + 14), fill=(110, 80, 50))
+        if cena.get("medida") and f_ > 0.3:
+            y = cy + 150
+            d.line((cx - 260, y, cx + 260, y), fill=p["acento"], width=10)
+            for x in (cx - 260, cx + 260):
+                d.line((x, y - 30, x, y + 30), fill=p["acento"], width=10)
+            _rotulo_caixa(d, y + 100, str(cena["medida"]).upper(), p)
+    elif modo == "congelador":
+        apaga = cena.get("apaga") and f_ > 0.3
+        d.rectangle((0, 0, W, H), fill=(20, 24, 34) if apaga else (60, 70, 92))
+        fx, fy = W / 2, H * 0.5
+        d.rounded_rectangle((fx - 330, fy - 200, fx + 330, fy + 240), radius=30, fill=(230, 234, 240))
+        d.rounded_rectangle((fx - 290, fy - 160, fx + 290, fy + 200), radius=20, fill=(150, 190, 220) if not apaga else (60, 74, 90))
+        tampa = 0.68 if apaga else 1.0
+        d.polygon([(fx - 330, fy - 200), (fx + 330, fy - 200), (fx + 330 - 40 * tampa, fy - 200 - 380 * tampa),
+                   (fx - 330 + 40 * tampa, fy - 200 - 380 * tampa)], fill=(240, 242, 246))
+        if not apaga:
+            d.rectangle((fx - 290, fy - 160, fx + 290, fy - 120), fill=(190, 230, 255, 120))
+        r = 120 * (1 - (0.15 * f_ if apaga else 0))
+        _pedra_gelo(d, fx, fy + 40, r, t, seed=5, derrete=f_ if apaga else 0)
+        if apaga:
+            for k in range(5):                                           # gotas pingando
+                fase = (t * 1.3 + k / 5) % 1
+                x = fx - 80 + k * 40
+                y = fy + 40 + r + 200 * fase
+                d.ellipse((x - 10, y - 14, x + 10, y + 14), fill=(140, 200, 255, int(255 * (1 - fase))))
+            d.rectangle((0, 0, W, H), fill=(0, 0, 10, 90))
+            d.ellipse((W / 2 - 40, H * 0.12, W / 2 + 40, H * 0.12 + 80), fill=(60, 60, 70))   # lâmpada apagada
+            d.line((W / 2 - 70, H * 0.12 - 10, W / 2 + 70, H * 0.12 + 90), fill=p["acento"], width=10)
+            _centro_texto(d, W / 2, H * 0.12 + 150, "SEM LUZ", _f(56), p["acento"])
+    elif modo in ("medida", "balanca", "recorde"):
+        _estrelas(d, t, 50)
+        cx, cy = W / 2, H * 0.44
+        if modo == "balanca":
+            d.rounded_rectangle((cx - 300, cy + 140, cx + 300, cy + 220), radius=20, fill=(200, 206, 216))
+            d.rectangle((cx - 40, cy + 220, cx + 40, cy + 330), fill=(160, 166, 180))
+            d.rounded_rectangle((cx - 260, cy + 330, cx + 260, cy + 450), radius=24, fill=(200, 206, 216))
+            d.rounded_rectangle((cx - 180, cy + 350, cx + 180, cy + 430), radius=12, fill=(20, 40, 30))
+            txt = str(cena.get("medida", "QUASE 1 KG")).upper() if f_ > 0.3 else "..."
+            fonte = _fit(d, txt, 56)
+            _centro_texto(d, cx, cy + 390, txt, fonte, (120, 255, 140))
+            _pedra_gelo(d, cx, cy + 140 - 150 - 200 * (1 - _suave(t / 0.5)), 150, t, seed=6)
+        elif modo == "recorde":
+            d.polygon([(cx - 220, cy + 330), (cx + 220, cy + 330), (cx + 170, cy + 160), (cx - 170, cy + 160)], fill=(200, 160, 60))
+            _pedra_gelo(d, cx, cy, 160 + 8 * math.sin(t * 4), t, seed=7)
+            for k in range(12):                                          # brilho em volta
+                a = k / 12 * 2 * math.pi + t * 0.6
+                d.line((cx + math.cos(a) * 200, cy + math.sin(a) * 200, cx + math.cos(a) * 280, cy + math.sin(a) * 280), fill=(255, 220, 120), width=8)
+            s = min(1.0, t / 0.4)
+            fonte = _f(int(90 * s) + 10)
+            b = d.textbbox((0, 0), "RECORDE", font=fonte)
+            d.rounded_rectangle((cx - (b[2] - b[0]) / 2 - 40, H * 0.66 - 70, cx + (b[2] - b[0]) / 2 + 40, H * 0.66 + 70), radius=24, fill=(220, 30, 40))
+            _centro_texto(d, cx, H * 0.66, "RECORDE", fonte, (255, 255, 255))
+        else:
+            _pedra_gelo(d, cx, cy, 200, t, seed=8)
+            L = 400 * f_
+            y = cy + 260
+            d.line((cx - 200, y, cx - 200 + L, y), fill=p["acento"], width=12)
+            for k in range(11):
+                x = cx - 200 + k * 40
+                if x <= cx - 200 + L:
+                    d.line((x, y - (30 if k % 5 == 0 else 16), x, y), fill=p["acento"], width=6)
+            if f_ > 0.9:
+                _rotulo_caixa(d, y + 110, str(cena.get("medida", "20 CM")).upper(), p)
+    elif modo == "votar":
+        d.rectangle((0, 0, W, H), fill=(40, 46, 62))
+        for k in range(40):                                              # granizo caindo atrás
+            rnd = random.Random(k)
+            x = rnd.random() * W
+            y = ((rnd.random() + t * 0.8) % 1) * H
+            d.ellipse((x - 9, y - 9, x + 9, y + 9), fill=(220, 236, 250, 160))
+        for k, (txt, cor) in enumerate((("CASA", (255, 196, 36)), ("CARRO", (86, 214, 255)))):
+            cx = W * (0.28 + 0.44 * k)
+            cy = H * 0.45 + math.sin(t * 3 + k * 1.5) * 14
+            d.rounded_rectangle((cx - 210, cy - 260, cx + 210, cy + 260), radius=36, fill=(14, 30, 70), outline=cor, width=10)
+            _centro_texto(d, cx, cy - 150, str(k + 1), _f(150), cor)
+            _centro_texto(d, cx, cy + 180, txt, _f(64), p["fig"])
+            if k == 0:
+                _casa(d, cx, cy + 90, 70)
+            else:
+                _carro(d, cx, cy + 80, 220, (200, 60, 50))
+    else:                                                                # o campo com a casa, o carro e você
+        horiz = H * 0.6
+        d.rectangle((0, 0, W, horiz), fill=(56, 64, 84))
+        _nuvens_tempestade(d, -60, H * 0.22, t, clarao=0.0)
+        d.rectangle((0, horiz, W, H), fill=(60, 96, 54))
+        _casa(d, W * 0.2, horiz + 40, 120)
+        _carro(d, W * 0.82, horiz + 60, 240, (200, 60, 50))
+        _pessoa(d, W * 0.42, horiz + 160, 240, p["fig"], t, "tremendo" if cena.get("cai") else "parado", fundo=p["fundo"])
+        if cena.get("chuva") or cena.get("cai"):
+            for k in range(60):
+                rnd = random.Random(k)
+                x = rnd.random() * W
+                y = ((rnd.random() + t * 1.2) % 1) * horiz * 1.1
+                d.line((x - 6, y - 50, x, y), fill=(200, 220, 240, 110), width=5)
+                d.ellipse((x - 11, y - 11, x + 11, y + 11), fill=(225, 240, 252, 235))
+        if cena.get("cai"):
+            y = H * 0.12 + (horiz + 80 - H * 0.12) * _suave(t / max(0.2, dur * 0.55))
+            _pedra_gelo(d, W * 0.63, y, 80, t, seed=9)
+            if t > dur * 0.55:
+                rr = 60 + 300 * min(1.0, (t - dur * 0.55) / 0.6)
+                d.ellipse((W * 0.63 - rr, horiz + 80 - rr * 0.25, W * 0.63 + rr, horiz + 80 + rr * 0.25), outline=(255, 255, 255, 180), width=8)
+    if cena.get("rotulo"):
+        _rotulo_caixa(d, H * 0.14, str(cena["rotulo"]).upper(), p)
+
+
+QUADROS.update({"granizo": _granizo})
+
+
+# ---------------------------------------------------------------- supervulcão de Yellowstone
+def _supervulcao(img, cena, t, dur, n, p):
+    """O supervulcão embaixo do parque de Yellowstone. Sem modo: o parque com montanhas, gêiser e você ("incha": o chão
+    sobe devagar; "explode": a coluna de cinza subindo). Modos: "tempo" (três explosões gigantes acendendo uma a uma,
+    sem datas), "cinzas" (o vulcão visto de cima e a nuvem de cinza se espalhando pela terra), "pilha" (a casa com a
+    cinza subindo pela parede; "ate" de 0 a 1 da altura da porta; "medida"), "chance" (uma grade de pontinhos com um só
+    aceso; "medida"), "sismo" (o sismógrafo riscando; "medida"), "vigia" (a estação com antena, GPS e a tela de alerta;
+    "medida") e "lava" (a lava escorrendo devagar e você andando para longe). "rotulo" em todos."""
+    d = ImageDraw.Draw(img, "RGBA")
+    modo = cena.get("modo", "")
+    f_ = _suave(t / max(0.1, dur * 0.85))
+    if modo == "tempo":
+        _estrelas(d, t, 40)
+        y = H * 0.5
+        d.line((W * 0.08, y, W * 0.92, y), fill=p["apagado"], width=10)
+        for k in range(3):
+            x = W * (0.2 + k * 0.3)
+            on = f_ > k * 0.3
+            if on:
+                s = _suave((f_ - k * 0.3) / 0.3)
+                for j in range(6):                                       # nuvem de cinza em cogumelo
+                    rr = (40 + j * 14) * s
+                    d.ellipse((x - rr, y - 60 - j * 50 * s - rr, x + rr, y - 60 - j * 50 * s + rr), fill=(120, 110, 104, 230))
+                d.polygon([(x - 50, y), (x + 50, y), (x, y - 70)], fill=(255, 120, 30))
+            d.ellipse((x - 26, y - 26, x + 26, y + 26), fill=p["acento"] if on else p["apagado"])
+            _centro_texto(d, x, y + 110, str(k + 1), _f(110), p["acento"] if on else p["apagado"])
+    elif modo == "cinzas":
+        d.rectangle((0, 0, W, H), fill=(30, 70, 120))
+        d.polygon([(W * 0.02, H * 0.2), (W * 0.5, H * 0.14), (W * 0.98, H * 0.22), (W * 0.96, H * 0.64),
+                   (W * 0.6, H * 0.7), (W * 0.1, H * 0.66)], fill=(96, 130, 80))
+        vx, vy = W * 0.3, H * 0.38
+        for k in range(26):                                              # a mancha de cinza se abrindo para leste
+            rnd = random.Random(k)
+            a = (rnd.random() - 0.5) * 1.6
+            r = (80 + rnd.random() * 520) * f_
+            x, y = vx + math.cos(a) * r, vy + math.sin(a) * r * 0.6
+            rr = 60 + 90 * (1 - r / 600)
+            d.ellipse((x - rr, y - rr, x + rr, y + rr), fill=(130, 124, 118, 150))
+        d.ellipse((vx - 30, vy - 30, vx + 30, vy + 30), fill=p["acento"])
+        d.ellipse((vx - 50, vy - 50, vx + 50, vy + 50), outline=p["acento"], width=6)
+    elif modo == "pilha":
+        horiz = H * 0.64
+        d.rectangle((0, 0, W, horiz), fill=(150, 144, 136))
+        for k in range(70):                                              # cinza caindo
+            rnd = random.Random(k)
+            x = rnd.random() * W
+            y = ((rnd.random() + t * 0.5) % 1) * horiz
+            d.ellipse((x - 4, y - 4, x + 4, y + 4), fill=(90, 86, 82, 200))
+        d.rectangle((0, horiz, W, H), fill=(70, 80, 60))
+        _casa(d, W * 0.45, horiz + 20, 240, luz=False)
+        ate = float(cena.get("ate", 0.6))
+        porta = 240 * 0.6
+        nivel = horiz + 20 - porta * ate * f_
+        d.rectangle((0, nivel, W, H), fill=(128, 122, 116))
+        rx = W * 0.85
+        d.line((rx, horiz + 20, rx, horiz + 20 - porta * ate), fill=p["acento"], width=10)
+        d.line((rx - 30, nivel, rx + 30, nivel), fill=p["acento"], width=10)
+        if cena.get("medida") and f_ > 0.5:
+            _rotulo_caixa(d, H * 0.3, str(cena["medida"]).upper(), p)
+    elif modo == "chance":
+        cols, lins = 18, 22
+        for i in range(cols):
+            for j in range(lins):
+                x = W * 0.1 + i * (W * 0.8 / (cols - 1))
+                y = H * 0.16 + j * (H * 0.44 / (lins - 1))
+                acende = (i, j) == (11, 13) and f_ > 0.4
+                r = 16 + (10 * math.sin(t * 6) if acende else 0)
+                d.ellipse((x - r, y - r, x + r, y + r), fill=p["acento"] if acende else p["apagado"])
+        if cena.get("medida"):
+            _rotulo_caixa(d, H * 0.67, str(cena["medida"]).upper(), p)
+    elif modo == "sismo":
+        d.rectangle((0, 0, W, H), fill=(230, 226, 214))
+        y0 = H * 0.42
+        pts = []
+        for k in range(160):
+            x = W * k / 159
+            fase = x / W * 9 - t * 3
+            amp = 12 + 140 * max(0.0, math.sin(fase * 0.7)) ** 6
+            pts.append((x, y0 + math.sin(x * 0.25 + t * 20) * amp))
+        d.line(pts, fill=(200, 30, 40), width=5)
+        for k in range(5):
+            d.line((0, H * (0.24 + k * 0.09), W, H * (0.24 + k * 0.09)), fill=(180, 200, 220), width=2)
+        d.polygon([(W * 0.84, y0 - 30), (W * 0.96, y0 - 70), (W * 0.96, y0 + 10)], fill=(60, 60, 70))
+        if cena.get("medida"):
+            _rotulo_caixa(d, H * 0.64, str(cena["medida"]).upper(), p)
+    elif modo == "vigia":
+        horiz = H * 0.6
+        _ceu_noite(d, t, horiz)
+        d.rectangle((0, horiz, W, H), fill=(50, 70, 50))
+        ax = W * 0.25                                                     # antena / estação de GPS
+        d.line((ax, horiz, ax, horiz - 360), fill=(200, 206, 216), width=12)
+        d.ellipse((ax - 60, horiz - 420, ax + 60, horiz - 360), fill=(230, 234, 240))
+        _ondas_radio(d, ax, horiz - 400, t, p["acento2"], n=3, max_r=260)
+        tx, ty = W * 0.64, H * 0.4                                        # a tela com o gráfico
+        d.rounded_rectangle((tx - 260, ty - 170, tx + 260, ty + 170), radius=20, fill=(14, 22, 40), outline=p["acento2"], width=8)
+        pts = [(tx - 220 + k * 22, ty + 60 - (k / 20) ** 3 * 160 * f_ + math.sin(k + t * 4) * 6) for k in range(21)]
+        d.line(pts, fill=p["acento"], width=6)
+        if f_ > 0.6 and (t % 0.8) < 0.5:
+            d.rounded_rectangle((tx - 230, ty - 150, tx + 230, ty - 80), radius=12, fill=(220, 30, 40))
+            _centro_texto(d, tx, ty - 115, "ALERTA", _f(46), (255, 255, 255))
+        _pessoa(d, W * 0.62, horiz + 170, 220, p["fig"], t, fundo=p["fundo"])
+        if cena.get("medida"):
+            _rotulo_caixa(d, H * 0.16, str(cena["medida"]).upper(), p)
+    elif modo == "lava":
+        horiz = H * 0.48
+        d.rectangle((0, 0, W, horiz), fill=(60, 54, 70))
+        d.polygon([(0, horiz), (W * 0.35, H * 0.26), (W * 0.6, horiz)], fill=(50, 40, 40))
+        d.rectangle((0, horiz, W, H), fill=(52, 60, 44))
+        frente = W * (0.3 + 0.3 * f_)
+        pts = [(W * 0.3, H * 0.28)]
+        for k in range(12):
+            y = horiz + k * 30
+            pts.append((frente + math.sin(k * 1.3 + t * 2) * 30 - k * 10, y))
+        pts += [(0, horiz + 330), (0, horiz)]
+        d.polygon(pts, fill=(200, 60, 20))
+        for k in range(8):                                                # crosta escura e brilho
+            rnd = random.Random(k)
+            x, y = rnd.random() * frente * 0.9, horiz + rnd.random() * 300
+            d.ellipse((x - 30, y - 12, x + 30, y + 12), fill=(80, 30, 20))
+        d.line(pts[1:-2], fill=(255, 200, 60), width=8)
+        _pessoa(d, W * (0.72 + 0.12 * f_), horiz + 340, 240, p["fig"], t, "andando", fundo=p["fundo"])
+    else:                                                                 # o parque com o gêiser e você
+        horiz = H * 0.58
+        explode = cena.get("explode")
+        for y in range(0, int(horiz), 8):
+            u = y / horiz
+            d.rectangle((0, y, W, y + 8), fill=(int(110 + 70 * u), int(150 + 50 * u), int(200 + 20 * u)))
+        d.polygon([(0, horiz), (W * 0.2, H * 0.36), (W * 0.42, horiz)], fill=(90, 100, 120))
+        d.polygon([(W * 0.3, horiz), (W * 0.62, H * 0.32), (W * 0.95, horiz)], fill=(80, 92, 112))
+        d.polygon([(W * 0.55, H * 0.36), (W * 0.62, H * 0.32), (W * 0.69, H * 0.36)], fill=(240, 244, 250))
+        if explode:
+            for j in range(10):                                           # a coluna de cinza
+                s = _suave((f_ - j * 0.06) / 0.4)
+                if s <= 0:
+                    continue
+                y = horiz - j * 90 * s - 60
+                rr = (90 + j * 30) * s
+                d.ellipse((W * 0.62 - rr, y - rr * 0.7, W * 0.62 + rr, y + rr * 0.7), fill=(110, 104, 100, 235))
+        incha = 60 * f_ if cena.get("incha") else 0
+        d.polygon([(0, horiz), (W * 0.5, horiz - incha), (W, horiz), (W, H), (0, H)], fill=(78, 104, 64))
+        gx, gy = W * 0.3, horiz + 70                                      # o gêiser com a poça azul
+        d.ellipse((gx - 130, gy - 30, gx + 130, gy + 40), fill=(220, 160, 70))
+        d.ellipse((gx - 90, gy - 18, gx + 90, gy + 26), fill=(60, 180, 210))
+        alt = 300 + 80 * math.sin(t * 5)
+        for k in range(14):
+            u = k / 13
+            rr = 24 + 40 * u
+            d.ellipse((gx - rr + math.sin(t * 7 + k) * 10, gy - alt * u - rr, gx + rr, gy - alt * u + rr), fill=(240, 244, 250, int(220 - 120 * u)))
+        _pessoa(d, W * 0.72, horiz + 230, 240, p["fig"], t, "tremendo" if (explode or incha) else "parado", fundo=p["fundo"])
+        if cena.get("pergunta"):
+            s = 1 + 0.08 * math.sin(t * 4)
+            _centro_texto(d, W * 0.72, H * 0.42, "?", _f(int(180 * s)), p["acento"])
+    if cena.get("rotulo"):
+        _rotulo_caixa(d, H * 0.14, str(cena["rotulo"]).upper(), p)
+
+
+QUADROS.update({"supervulcao": _supervulcao})
+
+
+# ---------------------------------------------------------------- a Lua se afastando (3,8 cm por ano)
+def _cola(img, sp, pos):
+    img.paste(sp, pos, sp)
+
+
+def _lua_foge(img, cena, t, dur, n, p):
+    """A Lua se afastando da Terra. Sem modo: a Terra embaixo à esquerda, a Lua indo embora devagar com a seta e a
+    órbita tracejada ("pergunta": "?" no meio). Modos: "regua" (a régua com a marca andando; "medida"), "unha" (o dedo
+    com a unha crescendo; "medida"), "espelho" (o painel de espelhos no chão da Lua; "medida"), "laser" (o pulso indo
+    da Terra à Lua e voltando, com cronômetro), "mares" (a Terra com o bojo da maré puxado pela Lua e a seta de freio),
+    "relogio" (o relógio de um dia; "horas": quantas horas tem o dia, ponteiro girando; "medida") e "perto" (a Lua
+    gigante no céu, com você no chão). "rotulo" em todos."""
+    from .planetas import planeta
+    d = ImageDraw.Draw(img, "RGBA")
+    modo = cena.get("modo", "")
+    f_ = _suave(t / max(0.1, dur * 0.85))
+    if modo == "regua":
+        _estrelas(d, t, 60)
+        y = H * 0.46
+        x0, x1 = W * 0.1, W * 0.9
+        d.rounded_rectangle((x0 - 20, y - 70, x1 + 20, y + 40), radius=14, fill=(255, 214, 90))
+        for k in range(41):
+            x = x0 + (x1 - x0) * k / 40
+            d.line((x, y - 70, x, y - 70 + (50 if k % 10 == 0 else 28)), fill=(60, 40, 10), width=5)
+        mx = x0 + (x1 - x0) * f_
+        d.polygon([(mx - 30, y + 90), (mx + 30, y + 90), (mx, y + 46)], fill=p["acento2"])
+        sp = planeta("lua", 90, t)
+        _cola(img, sp, (int(mx - sp.width / 2), int(y - 300 - sp.height / 2)))
+        d = ImageDraw.Draw(img, "RGBA")
+        if cena.get("medida"):
+            _rotulo_caixa(d, H * 0.62, str(cena["medida"]).upper(), p)
+    elif modo == "unha":
+        cx, cy = W / 2, H * 0.5
+        d.rounded_rectangle((cx - 160, cy - 260, cx + 160, cy + 420), radius=150, fill=(214, 160, 130))   # o dedo
+        cresce = 30 + 60 * f_
+        d.rounded_rectangle((cx - 110, cy - 230 - cresce, cx + 110, cy + 20), radius=90, fill=(250, 220, 214))
+        d.rounded_rectangle((cx - 110, cy - 230 - cresce, cx + 110, cy - 200), radius=60, fill=(255, 250, 248))
+        rx = cx + 230
+        d.line((rx, cy - 200, rx, cy - 230 - cresce), fill=p["acento"], width=10)
+        for y in (cy - 200, cy - 230 - cresce):
+            d.line((rx - 26, y, rx + 26, y), fill=p["acento"], width=10)
+        if cena.get("medida"):
+            _rotulo_caixa(d, H * 0.16, str(cena["medida"]).upper(), p)
+    elif modo == "espelho":
+        horiz = H * 0.56
+        _estrelas(d, t, 90)
+        sp = planeta("terra", 120, t)
+        _cola(img, sp, (int(W * 0.75 - sp.width / 2), int(H * 0.2 - sp.height / 2)))
+        d = ImageDraw.Draw(img, "RGBA")
+        d.rectangle((0, horiz, W, H), fill=(150, 150, 156))
+        for k in range(14):                                               # crateras
+            rnd = random.Random(k)
+            x, y = rnd.random() * W, horiz + 40 + rnd.random() * H * 0.3
+            r = 20 + rnd.random() * 50
+            d.ellipse((x - r, y - r * 0.35, x + r, y + r * 0.35), fill=(120, 120, 128))
+        px, py = W * 0.42, horiz + 160                                    # o painel de espelhos inclinado
+        d.polygon([(px - 200, py), (px + 200, py), (px + 160, py - 220), (px - 160, py - 220)], fill=(60, 64, 80))
+        for i in range(8):
+            for j in range(5):
+                u, v = i / 8, j / 5
+                x = px - 180 + 360 * u + 40 * v * (0.5 - u)
+                y = py - 20 - 200 * v
+                c = 120 + int(100 * abs(math.sin(t * 3 + i + j)))
+                d.ellipse((x + 6, y - 32, x + 36, y - 6), fill=(c, c, min(255, c + 60)))
+        d.line((px - 150, py, px - 170, py + 60), fill=(200, 200, 210), width=8)
+        d.line((px + 150, py, px + 170, py + 60), fill=(200, 200, 210), width=8)
+        if cena.get("medida"):
+            _rotulo_caixa(d, H * 0.38, str(cena["medida"]).upper(), p)
+    elif modo == "laser":
+        _estrelas(d, t, 80)
+        tx, ty, mx, my = W * 0.28, H * 0.62, W * 0.72, H * 0.24
+        sp = planeta("terra", 150, t)
+        _cola(img, sp, (int(tx - sp.width / 2), int(ty - sp.height / 2)))
+        sl = planeta("lua", 70, t)
+        _cola(img, sl, (int(mx - sl.width / 2), int(my - sl.height / 2)))
+        d = ImageDraw.Draw(img, "RGBA")
+        ciclo = (t / max(0.5, dur * 0.8)) % 1
+        ida = ciclo < 0.5
+        u = ciclo * 2 if ida else 2 - ciclo * 2
+        x, y = tx + (mx - tx) * u, ty + (my - ty) * u
+        d.line((tx, ty, x, y), fill=(255, 60, 60, 160), width=6)
+        d.ellipse((x - 18, y - 18, x + 18, y + 18), fill=(255, 80, 80))
+        cx, cy = W * 0.74, H * 0.56                                       # cronômetro
+        d.ellipse((cx - 110, cy - 110, cx + 110, cy + 110), fill=(14, 30, 70), outline=p["acento"], width=10)
+        a = t * 4
+        d.line((cx, cy, cx + math.sin(a) * 80, cy - math.cos(a) * 80), fill=p["fig"], width=8)
+    elif modo == "mares":
+        _estrelas(d, t, 60)
+        cx, cy = W * 0.38, H * 0.45
+        bojo = 1.0 + 0.12 * (0.6 + 0.4 * math.sin(t * 2))
+        d.ellipse((cx - 300 * bojo, cy - 300 / bojo * 0.95, cx + 300 * bojo, cy + 300 / bojo * 0.95), fill=(60, 150, 230, 140))
+        sp = planeta("terra", 260, t)
+        _cola(img, sp, (int(cx - sp.width / 2), int(cy - sp.height / 2)))
+        sl = planeta("lua", 70, t)
+        _cola(img, sl, (int(W * 0.88 - sl.width / 2), int(cy - sl.height / 2)))
+        d = ImageDraw.Draw(img, "RGBA")
+        for k in range(3):                                                # o puxão da Lua
+            fase = (t * 0.8 + k / 3) % 1
+            x = W * 0.8 - fase * 120
+            d.line((x, cy - 40, x - 40, cy, x, cy + 40), fill=(255, 196, 36, int(230 * (1 - fase))), width=10)
+        r = 360                                                           # seta curva do giro freando
+        d.arc((cx - r, cy - r, cx + r, cy + r), 200, 320, fill=(220, 30, 40), width=14)
+        d.polygon([(cx + r * math.cos(math.radians(320)) - 30, cy + r * math.sin(math.radians(320)) - 10),
+                   (cx + r * math.cos(math.radians(320)) + 30, cy + r * math.sin(math.radians(320)) + 10),
+                   (cx + r * math.cos(math.radians(330)), cy + r * math.sin(math.radians(330)) - 40)], fill=(220, 30, 40))
+    elif modo == "relogio":
+        _estrelas(d, t, 50)
+        cx, cy, r = W / 2, H * 0.42, 300
+        d.ellipse((cx - r, cy - r, cx + r, cy + r), fill=(14, 30, 70), outline=p["acento2"], width=14)
+        horas = int(cena.get("horas", 24))
+        for k in range(horas):
+            a = k / horas * 2 * math.pi
+            d.line((cx + math.sin(a) * (r - 20), cy - math.cos(a) * (r - 20), cx + math.sin(a) * (r - 55), cy - math.cos(a) * (r - 55)),
+                   fill=p["fig"], width=8)
+        a = t * 2.5
+        d.line((cx, cy, cx + math.sin(a) * (r - 80), cy - math.cos(a) * (r - 80)), fill=p["acento"], width=14)
+        d.ellipse((cx - 24, cy - 24, cx + 24, cy + 24), fill=p["acento"])
+        if cena.get("medida"):
+            _rotulo_caixa(d, H * 0.68, str(cena["medida"]).upper(), p)
+    elif modo == "perto":
+        horiz = H * 0.66
+        _ceu_noite(d, t, horiz)
+        R = int(330 + 40 * f_)
+        sl = planeta("lua", R, t)
+        _cola(img, sl, (int(W / 2 - sl.width / 2), int(H * 0.3 - sl.height / 2)))
+        d = ImageDraw.Draw(img, "RGBA")
+        d.rectangle((0, horiz, W, H), fill=(60, 44, 40))
+        for k in range(6):
+            rnd = random.Random(k)
+            x = rnd.random() * W
+            d.polygon([(x - 120, horiz), (x, horiz - 80 - rnd.random() * 60), (x + 120, horiz)], fill=(80, 56, 48))
+        _pessoa(d, W * 0.3, horiz + 180, 240, p["fig"], t, fundo=p["fundo"])
+        d.line((W * 0.3 + 26, horiz + 30, W * 0.3 + 100, horiz - 70), fill=p["fig"], width=20)
+    else:                                                                 # a Lua indo embora
+        _estrelas(d, t, 110)
+        tx, ty = W * 0.26, H * 0.6
+        sp = planeta("terra", 210, t)
+        _cola(img, sp, (int(tx - sp.width / 2), int(ty - sp.height / 2)))
+        u = 0.55 + 0.25 * f_
+        mx, my = tx + (W * 0.95 - tx) * u, ty + (H * 0.12 - ty) * u
+        d = ImageDraw.Draw(img, "RGBA")
+        r0 = math.hypot(W * 0.55 * 0.58, H * 0.48 * 0.58)
+        d.arc((tx - r0, ty - r0, tx + r0, ty + r0), 250, 360, fill=(255, 255, 255, 90), width=4)
+        for k in range(3):                                                # rastro indo embora
+            fase = (t * 0.8 + k / 3) % 1
+            x, y = tx + (mx - tx) * (0.7 + 0.25 * fase), ty + (my - ty) * (0.7 + 0.25 * fase)
+            d.ellipse((x - 8, y - 8, x + 8, y + 8), fill=(255, 196, 36, int(220 * (1 - fase))))
+        sl = planeta("lua", 80, t)
+        _cola(img, sl, (int(mx - sl.width / 2), int(my - sl.height / 2)))
+        d = ImageDraw.Draw(img, "RGBA")
+        _seta_simples(d, mx - 60, my + 160, mx + 30, my + 70, p["acento"], larg=14)
+        if cena.get("pergunta"):
+            s = 1 + 0.08 * math.sin(t * 4)
+            _centro_texto(d, W * 0.62, H * 0.5, "?", _f(int(200 * s)), p["acento"])
+    if cena.get("rotulo"):
+        _rotulo_caixa(d, H * 0.14, str(cena["rotulo"]).upper(), p)
+
+
+QUADROS.update({"lua_foge": _lua_foge})

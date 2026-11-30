@@ -1,0 +1,103 @@
+{
+  "formato": "voce",
+  "paleta": "ciencia",
+  "parte": "E SE...",
+  "tipo": "historia",
+  "clima": "curioso",
+  "voz": "Puck",
+  "canal": "esfr",
+  "trilha": "propria",
+  "trilha_volume": 0.3,
+  "titulo": "E se uma pedra de gelo de quase um quilo caísse no seu quintal?",
+  "titulo_youtube": "O MAIOR GRANIZO já medido tinha quase 1 quilo 🧊 #shorts",
+  "legenda_post": "Em 23 de julho de 2010, em Vivian, na Dakota do Sul (EUA), caiu uma pedra de granizo de 8 polegadas de diâmetro (uns 20 cm) e 1,9375 libra (uns 880 g). Ela derreteu um pouco antes de ser medida, porque a luz acabou depois da tempestade, e mesmo assim bateu o recorde dos EUA. O vento para cima dentro da nuvem foi estimado entre 160 e 180 milhas por hora (uns 260 a 290 km/h). Onde você correria: casa ou carro? Vota aí: 1 ou 2 👇\n\nFontes: National Weather Service, escritório de Aberdeen (\"Record Hailstone: Vivian, SD\"); MPR News (jul/2010); NPR (jul/2010); WxGuys, Univ. de Wisconsin-Madison (jun/2024).\n#ciencia #granizo #tempestade #recorde #curiosidades #ese",
+  "thumb_arte": "granizo",
+  "thumb_texto": "E SE ISSO CAÍSSE|NO SEU QUINTAL?",
+  "cenas": [
+    {
+      "narracao": "E se uma pedra de gelo de quase um quilo caísse no seu quintal?",
+      "quadro": "granizo",
+      "cai": true,
+      "susto": true,
+      "thumb": true
+    },
+    {
+      "narracao": "Isso aconteceu em julho de 2010, nos Estados Unidos.",
+      "quadro": "numero",
+      "de": 2000,
+      "ate": 2010,
+      "ano": true,
+      "rotulo": "Dakota do Sul"
+    },
+    {
+      "narracao": "Começou como uma tempestade de verão.",
+      "quadro": "granizo",
+      "chuva": true
+    },
+    {
+      "narracao": "Mas lá dentro da nuvem, o vento soprava pra cima...",
+      "quadro": "granizo",
+      "modo": "nuvem"
+    },
+    {
+      "narracao": "a mais de duzentos e cinquenta quilômetros por hora.",
+      "quadro": "numero",
+      "de": 0,
+      "ate": 250,
+      "antes": "MAIS DE",
+      "unidade": "km/h",
+      "rotulo": "vento pra cima"
+    },
+    {
+      "narracao": "Ele segurava as pedras lá no alto, e elas iam engordando.",
+      "quadro": "granizo",
+      "modo": "nuvem",
+      "cresce": true
+    },
+    {
+      "narracao": "Até ficarem pesadas demais... e despencarem.",
+      "quadro": "granizo",
+      "cai": true,
+      "susto": true
+    },
+    {
+      "narracao": "Uma delas abriu um buraco de uns vinte e três centímetros no chão.",
+      "quadro": "granizo",
+      "modo": "buraco",
+      "medida": "UNS 23 CM"
+    },
+    {
+      "narracao": "Quem achou guardou a pedra no congelador...",
+      "quadro": "granizo",
+      "modo": "congelador"
+    },
+    {
+      "narracao": "mas a luz acabou, e ela encolheu bastante.",
+      "quadro": "granizo",
+      "modo": "congelador",
+      "apaga": true
+    },
+    {
+      "narracao": "Mesmo assim, ela tinha uns vinte centímetros de largura...",
+      "quadro": "granizo",
+      "modo": "medida",
+      "medida": "UNS 20 CM"
+    },
+    {
+      "narracao": "e quase um quilo.",
+      "quadro": "granizo",
+      "modo": "balanca",
+      "medida": "QUASE 1 KG"
+    },
+    {
+      "narracao": "É o maior granizo já medido nos Estados Unidos.",
+      "quadro": "granizo",
+      "modo": "recorde"
+    },
+    {
+      "narracao": "Se começasse a cair agora, você corria pra casa ou pro carro? Um ou dois?",
+      "quadro": "granizo",
+      "modo": "votar"
+    }
+  ]
+}

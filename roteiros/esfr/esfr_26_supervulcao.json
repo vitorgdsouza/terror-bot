@@ -1,0 +1,93 @@
+{
+  "formato": "voce",
+  "paleta": "ciencia",
+  "parte": "E SE...",
+  "tipo": "historia",
+  "clima": "curioso",
+  "voz": "Puck",
+  "canal": "esfr",
+  "trilha": "propria",
+  "trilha_volume": 0.3,
+  "titulo": "E se o chão embaixo de você fosse um vulcão gigante?",
+  "titulo_youtube": "E se o SUPERVULCÃO de Yellowstone acordasse? 🌋 #shorts",
+  "legenda_post": "Embaixo do parque de Yellowstone, nos EUA, existe um supervulcão. Ele teve três erupções gigantes nos últimos 2,1 milhões de anos, e a última foi há uns 631 mil anos. Um estudo de 2014 calculou que, numa erupção dessas, cidades a até uns 500 km receberiam de vários centímetros a mais de 90 cm de cinza, e a costa leste, só uma camada fina. Mas o Serviço Geológico dos EUA (USGS) diz que a chance por ano é de 1 em 730 mil, que não há sinal de erupção perto e que o mais provável é um derrame de lava. A região tem de 1.000 a 3.000 terremotos por ano, quase todos pequenos. Você visitaria? 👇\n\nFontes: USGS (\"Questions About Supervolcanoes\", Yellowstone Volcano Observatory); Discover Magazine (Jack Knudson, set/2026), citando estudo na Geochemistry, Geophysics, Geosystems (2014).\n#ciencia #vulcao #yellowstone #terra #curiosidades #ese",
+  "thumb_arte": "supervulcao",
+  "thumb_texto": "E SE ESSE VULCÃO|ACORDASSE?",
+  "cenas": [
+    {
+      "narracao": "E se o chão embaixo de você fosse um vulcão gigante?",
+      "quadro": "supervulcao",
+      "incha": true,
+      "susto": true,
+      "thumb": true
+    },
+    {
+      "narracao": "Existe um assim nos Estados Unidos, embaixo de um parque.",
+      "quadro": "supervulcao"
+    },
+    {
+      "narracao": "Ele já teve três erupções gigantes.",
+      "quadro": "supervulcao",
+      "modo": "tempo"
+    },
+    {
+      "narracao": "A última foi há uns seiscentos e trinta e um mil anos.",
+      "quadro": "numero",
+      "de": 0,
+      "ate": 631000,
+      "antes": "HÁ UNS",
+      "unidade": "anos"
+    },
+    {
+      "narracao": "Se acontecesse de novo, a cinza ia se espalhar pelo país.",
+      "quadro": "supervulcao",
+      "modo": "cinzas"
+    },
+    {
+      "narracao": "Perto dele, podia cair mais de noventa centímetros de cinza.",
+      "quadro": "supervulcao",
+      "modo": "pilha",
+      "ate": 0.9,
+      "medida": "MAIS DE 90 CM"
+    },
+    {
+      "narracao": "Bem longe, na costa, só uma camada fininha.",
+      "quadro": "supervulcao",
+      "modo": "pilha",
+      "ate": 0.08
+    },
+    {
+      "narracao": "Mas calma: a chance de acontecer num ano é minúscula.",
+      "quadro": "supervulcao",
+      "modo": "chance"
+    },
+    {
+      "narracao": "Uma em setecentos e trinta mil.",
+      "quadro": "supervulcao",
+      "modo": "chance",
+      "medida": "1 EM 730.000"
+    },
+    {
+      "narracao": "A região treme de mil a três mil vezes por ano, quase sempre de leve.",
+      "quadro": "supervulcao",
+      "modo": "sismo",
+      "medida": "1.000 A 3.000 POR ANO"
+    },
+    {
+      "narracao": "E os cientistas vigiam tudo: os sinais viriam semanas antes.",
+      "quadro": "supervulcao",
+      "modo": "vigia",
+      "medida": "SEMANAS ANTES"
+    },
+    {
+      "narracao": "O mais provável nem é a explosão: é lava escorrendo devagar.",
+      "quadro": "supervulcao",
+      "modo": "lava"
+    },
+    {
+      "narracao": "Você teria coragem de visitar esse parque?",
+      "quadro": "supervulcao",
+      "pergunta": true
+    }
+  ]
+}
