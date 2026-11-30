@@ -671,3 +671,6 @@
 - **Mesa do Gerente:** sem mudança ("Aguardando" já tem só os nº 25 a 31; Histórico sem decisão nova).
 - **Aviso no Telegram:** não mandado.
 - **Ferramenta:** clone novo em /home/claude/terror-bot-git (add_repo não existe na sessão; o clone funcionou direto). Sem subagentes; papéis em sequência.
+
+## 30/11 (18h45): conferência do agendamento da tarde (Publicador)
+- O cron das 18h31 do fila.yml não rodou até 18h45 e a fila `itens` está vazia: nenhum protocolo/história aprovado. Não pus outro tipo no lugar. Avisei o Vitor (push + Telegram, run 46519347744) que a faixa das 18h47 ficou vazia: /aprovar 25, 31 ou 28 (roteiros, precisam de render); amanhã as duas faixas também estão vazias (iscas 26, 27, 30).
