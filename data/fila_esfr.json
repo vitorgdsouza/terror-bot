@@ -1,14 +1,6 @@
 {
  "itens": [
   {
-   "run_id": "46265200727",
-   "titulo": "E se você visse um asteroide bater na Lua?",
-   "titulo_youtube": "E se um ASTEROIDE batesse na LUA em 2032? 🌕☄️ #shorts",
-   "legenda": "O asteroide 2024 YR4 foi achado em dezembro de 2024 por um telescópio no Chile. Ele tem uns 60 metros, o tamanho de um prédio de 15 andares. A chance de bater na Terra chegou a 3%, depois sumiu, e a de bater na Lua em 22 de dezembro de 2032 ficou em cerca de 4%. A batida soltaria a energia de uns 6 milhões de toneladas de TNT. Em fevereiro de 2026, o telescópio James Webb olhou de novo: ele vai passar a uns 21 mil km da Lua. Você ia querer ver essa batida? 👇\n\nFontes: ESA (\"Will asteroid 2024 YR4 hit the Moon?\", jun/2025); Science News (Nikk Ogasa, \"An asteroid could hit the moon in 2032\", dez/2025); EarthSky (Kelly Kizer Whitt, \"Asteroid 2024 YR4 won't hit the moon after all\", mar/2026).\n#ciencia #espaco #asteroide #lua #curiosidades #ese",
-   "tipo": "historia",
-   "adicionado": "2026-11-29 10:05"
-  },
-  {
    "run_id": "46265565013",
    "titulo": "E se você visse uma galáxia inteira vindo na nossa direção?",
    "titulo_youtube": "E se uma GALÁXIA inteira batesse na nossa? 🌌 #shorts",
@@ -261,6 +253,15 @@
    "adicionado": "2026-11-28 10:15",
    "postado_em": "2026-11-30 15:17",
    "obs": "AGENDADO direto no YouTube (id SdZS6n5sMBI), sai às 12h17"
+  },
+  {
+   "run_id": "46265200727",
+   "titulo": "E se você visse um asteroide bater na Lua?",
+   "titulo_youtube": "E se um ASTEROIDE batesse na LUA em 2032? 🌕☄️ #shorts",
+   "legenda": "O asteroide 2024 YR4 foi achado em dezembro de 2024 por um telescópio no Chile. Ele tem uns 60 metros, o tamanho de um prédio de 15 andares. A chance de bater na Terra chegou a 3%, depois sumiu, e a de bater na Lua em 22 de dezembro de 2032 ficou em cerca de 4%. A batida soltaria a energia de uns 6 milhões de toneladas de TNT. Em fevereiro de 2026, o telescópio James Webb olhou de novo: ele vai passar a uns 21 mil km da Lua. Você ia querer ver essa batida? 👇\n\nFontes: ESA (\"Will asteroid 2024 YR4 hit the Moon?\", jun/2025); Science News (Nikk Ogasa, \"An asteroid could hit the moon in 2032\", dez/2025); EarthSky (Kelly Kizer Whitt, \"Asteroid 2024 YR4 won't hit the moon after all\", mar/2026).\n#ciencia #espaco #asteroide #lua #curiosidades #ese",
+   "tipo": "historia",
+   "adicionado": "2026-11-29 10:05",
+   "postado_em": "2026-11-30 19:18"
   }
  ]
 }
