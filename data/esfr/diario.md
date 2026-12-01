@@ -420,3 +420,12 @@
 - **Vídeo longo:** hoje é terça; o planejamento é no domingo (proposta "Ameaças do céu" e o que falta no motor seguem anotados em 29/11).
 - 01/12 12h03: granizo agendado para 12h17 (run 46674806986, id 6_sAJKZuLE4, thumb ok e reaplicada no público às 12h18). Fila com 5. Hoje: 1 de 3. Próximo: supervulcão às 16h17.
 - 01/12 16h03: supervulcão agendado para 16h17 (run 46722139552, id qMc5tCV3yjM, thumb ok e reaplicada no público às 16h18). Fila com 4. Hoje: 2 de 3. Próximo: Lua fugindo às 20h17.
+
+## 01/12 (tarde, a pedido do Vitor): raio-X do canal
+- **Novo:** `fila-esfr.yml` com `acao=analise` (e `youtube.yml` com `acao=ctr` para o terror) roda `src/analise_ctr.py`: por vídeo, views, quem ficou (engagedViews/views), % assistido, retenção em 5/25/50/90%, compartilhamentos, inscritos e origem.
+- **Cliques da thumb: a API não entrega** (`videoThumbnailImpressions`/`ClickRate` dão 400). Só o YouTube Studio mostra. E nem importa muito: **94 a 99% das views vêm do feed de Shorts**, onde a thumb não aparece. Busca + canal + inscritos somam 1 a 5%.
+- **O que separa os melhores (dados até 29/11, o Analytics atrasa 2 dias):** "ficaram" de 53 a 59% e retenção no fim ≥ 0,49 (Apophis 57%/0,49, Sol 53%/0,55, dinossauros 53%/0,53). Os fracos ficam em 38 a 44% (buraco que atravessa 38%, todo mundo pulando 44%, tempestade solar 42%). Ou seja, o que decide é o 1º segundo e o ritmo, não a thumb.
+- **Compartilhamentos ~0** em todos (máx. 2): é o sinal mais fraco do canal. Testar final que pede para mandar a alguém.
+- **Inscritos por view:** Lua sumindo (14 em 2,5 mil) e Terra parando (10 em 1,4 mil) foram os que mais converteram.
+- **Longo (99 views, 21% assistido) e Fermi (55):** abstrato e longo não pegam. Por ora, o caminho é 10 mi de views em Shorts, não 4 mil horas.
+- **Em alta (fontes: ScienceDaily, 30/11; Science News, 21/11):** a Voyager 1 chegando a 1 dia-luz (a luz leva 24 h até ela), o pássaro mais barulhento do mundo (araponga-de-garganta-nua, mais alto que um martelete), a "ameba de fogo" (recorde de calor), pegadas de T. rex adulto (~1,6 m/s), 245 animais em uma única rocha do fundo do mar, estrela morta girando a cada 8 minutos.
