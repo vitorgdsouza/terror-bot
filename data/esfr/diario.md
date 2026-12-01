@@ -420,6 +420,7 @@
 - **Vídeo longo:** hoje é terça; o planejamento é no domingo (proposta "Ameaças do céu" e o que falta no motor seguem anotados em 29/11).
 - 01/12 12h03: granizo agendado para 12h17 (run 46674806986, id 6_sAJKZuLE4, thumb ok e reaplicada no público às 12h18). Fila com 5. Hoje: 1 de 3. Próximo: supervulcão às 16h17.
 - 01/12 16h03: supervulcão agendado para 16h17 (run 46722139552, id qMc5tCV3yjM, thumb ok e reaplicada no público às 16h18). Fila com 4. Hoje: 2 de 3. Próximo: Lua fugindo às 20h17.
+- 01/12 20h03: Lua fugindo agendada para 20h17 (run 46766234459, id MGiPUOWFD94, thumb ok e reaplicada no público às 20h18). Fila com 3. Hoje: 3 de 3. Próximo: Krakatoa amanhã às 12h17.
 
 ## 01/12 (tarde, a pedido do Vitor): raio-X do canal
 - **Novo:** `fila-esfr.yml` com `acao=analise` (e `youtube.yml` com `acao=ctr` para o terror) roda `src/analise_ctr.py`: por vídeo, views, quem ficou (engagedViews/views), % assistido, retenção em 5/25/50/90%, compartilhamentos, inscritos e origem.
