@@ -217,7 +217,7 @@ def status(vid: str):
     from .analise import _token, _get, DATA
     d = _get(f"{DATA}/videos", _token(), part="status,statistics,snippet", id=vid)
     for v in d.get("items", []):
-        print("STATUS", vid, json.dumps(v["status"]), json.dumps(v.get("statistics")))
+        print("STATUS", v.get("id"), v.get("snippet", {}).get("title", "")[:50], json.dumps(v["status"]), json.dumps(v.get("statistics")))
 
 
 if __name__ == "__main__":
