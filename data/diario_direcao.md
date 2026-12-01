@@ -684,6 +684,6 @@
 - **Diretor de Arte:** nada novo. A cena `esp_loira_espelho` do nº 31 segue pedida (run 46252749748), com o close no espelho vazio de reserva.
 - **Render:** não renderizei.
 - **Mesa do Gerente:** coluna "Faixa" do "Aguardando" atualizada para o mapa novo (25 e 26 HOJE; 27 e 28 quarta; 30 e 31 quinta). Histórico sem mudança.
-- **Aviso no Telegram:** mandado (ver run abaixo): /aprovar 26 até 10h30 e /aprovar 25 até ~16h; depois 27, 28, 30, 31 e 29.
+- **Aviso no Telegram:** mandado (run 46626731276): /aprovar 26 até 10h30 e /aprovar 25 até ~16h; depois 27, 28, 30, 31 e 29.
 - **Aprendizado (Analista):** iscas de ~25 s seguram ~60%; histórias de 45 a 55 s seguram ~40%. Manter o teto de ~35 palavras nas iscas.
 - **Ferramenta:** clone novo em /home/claude/terror-bot-git; gh CLI funcionou. Sem subagentes; papéis em sequência.
