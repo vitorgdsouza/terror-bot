@@ -1,0 +1,114 @@
+{
+  "formato": "voce",
+  "paleta": "ciencia",
+  "parte": "E SE...",
+  "tipo": "historia",
+  "clima": "curioso",
+  "voz": "Puck",
+  "canal": "esfr",
+  "trilha": "propria",
+  "trilha_volume": 0.3,
+  "titulo": "E se você ouvisse uma explosão do outro lado do oceano?",
+  "titulo_youtube": "O SOM MAIS ALTO da história foi ouvido a 4.600 km 🌋🔊 #shorts",
+  "legenda_post": "Em 27 de agosto de 1883, às 10h02, o vulcão Krakatoa, na Indonésia, explodiu. O estrondo foi ouvido na ilha Rodrigues, no oceano Índico, a mais de 4.600 km, e lá acharam que era o ronco de canhões ao longe. Num navio a uns 64 km (40 milhas), mais da metade da tripulação teve o tímpano estourado. A uns 160 km, um barômetro marcou um pulo de pressão que equivale a mais de 172 decibéis (a dor no ouvido começa perto de 130). A onda de pressão deu a volta na Terra 3 ou 4 vezes para cada lado, por até 5 dias, e apareceu nos barômetros de 50 cidades. Se fosse hoje, você ia achar que era o quê? 👇\n\nFontes: Guinness World Records (\"Farthest distance from which a volcanic eruption has been heard\"); Nautilus (Aatish Bhatia, \"The Sound So Loud That It Circled the Earth Four Times\", set/2014); Discover (Aatish Bhatia, \"The Loudest Sound Ever Heard\").\n#ciencia #vulcao #som #krakatoa #curiosidades #ese",
+  "thumb_arte": "krakatoa",
+  "thumb_texto": "O SOM MAIS ALTO|DA HISTÓRIA",
+  "cenas": [
+    {
+      "narracao": "E se você ouvisse uma explosão do outro lado do oceano?",
+      "quadro": "krakatoa",
+      "ondas": true,
+      "thumb": true
+    },
+    {
+      "narracao": "Isso aconteceu em 27 de agosto de 1883.",
+      "quadro": "numero",
+      "de": 1800,
+      "ate": 1883,
+      "ano": true,
+      "rotulo": "27 de agosto"
+    },
+    {
+      "narracao": "O vulcão Krakatoa, na Indonésia, explodiu.",
+      "quadro": "krakatoa",
+      "explode": true,
+      "susto": true
+    },
+    {
+      "narracao": "O estrondo cruzou o oceano até uma ilha distante.",
+      "quadro": "krakatoa",
+      "modo": "mapa"
+    },
+    {
+      "narracao": "Mais de quatro mil e seiscentos quilômetros de distância.",
+      "quadro": "numero",
+      "de": 0,
+      "ate": 4600,
+      "antes": "MAIS DE",
+      "unidade": "km"
+    },
+    {
+      "narracao": "Lá, acharam que era o ronco de canhões ao longe.",
+      "quadro": "krakatoa",
+      "modo": "canhao"
+    },
+    {
+      "narracao": "Num navio a uns sessenta e quatro quilômetros...",
+      "quadro": "krakatoa",
+      "modo": "navio",
+      "medida": "64 KM"
+    },
+    {
+      "narracao": "mais da metade da tripulação teve o tímpano estourado.",
+      "quadro": "krakatoa",
+      "modo": "navio",
+      "alerta": true
+    },
+    {
+      "narracao": "A cento e sessenta quilômetros, mais de cento e setenta e dois decibéis.",
+      "quadro": "numero",
+      "de": 0,
+      "ate": 172,
+      "antes": "MAIS DE",
+      "unidade": "decibéis",
+      "rotulo": "a 160 km"
+    },
+    {
+      "narracao": "A dor no ouvido começa perto de cento e trinta.",
+      "quadro": "comparar",
+      "itens": [
+        [
+          "Dor no ouvido",
+          130
+        ],
+        [
+          "Krakatoa a 160 km",
+          172
+        ]
+      ],
+      "unidade": "dB"
+    },
+    {
+      "narracao": "E a onda de pressão deu a volta na Terra...",
+      "quadro": "krakatoa",
+      "modo": "volta"
+    },
+    {
+      "narracao": "três ou quatro vezes pra cada lado, por até cinco dias.",
+      "quadro": "krakatoa",
+      "modo": "volta",
+      "medida": "ATÉ 5 DIAS"
+    },
+    {
+      "narracao": "Barômetros de cinquenta cidades registraram a passagem.",
+      "quadro": "krakatoa",
+      "modo": "barometro",
+      "medida": "50 CIDADES"
+    },
+    {
+      "narracao": "Se fosse hoje, você ia achar que era o quê?",
+      "quadro": "krakatoa",
+      "pergunta": true
+    }
+  ]
+}

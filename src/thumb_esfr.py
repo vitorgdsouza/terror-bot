@@ -203,6 +203,12 @@ def arte(r: dict, W: int = 1080, H: int = 1920) -> Image.Image:
         _supervulcao_thumb(img, W, H)
     elif tipo == "lua_foge":
         _lua_foge_thumb(img, W, H)
+    elif tipo == "krakatoa":
+        _krakatoa_thumb(img, W, H)
+    elif tipo == "frio":
+        _frio_thumb(img, W, H)
+    elif tipo == "cristais":
+        _cristais_thumb(img, W, H)
     elif tipo == "raspando":
         img = _raspando(img, W, H)
         d = ImageDraw.Draw(img)
@@ -1438,3 +1444,95 @@ def _lua_foge_thumb(img, W, H):
     d.line((int(W * 0.24) + 18, chao - 98, int(W * 0.24) + 60, chao - 150), fill=(245, 245, 250), width=14)
     _seta(d, int(W * 0.1), int(H * 0.36), lx - lr - 20, ly, larg=30)
     _numero_selo(d, W, H, "3,8 CM", "POR ANO", int(H * 0.6), int(H * 0.735))
+
+
+def _krakatoa_thumb(img, W, H):
+    """Krakatoa: o vulcão explodindo no topo da Terra, anéis de som amarelos se abrindo pela imagem toda, você do outro
+    lado tapando os ouvidos, a seta vermelha no vulcão, "4.600 KM" e o selo."""
+    import random
+    ex, ey, R = _terra_baixo(img, W, H, seed=33, desce=1.2)
+    topo = ey - R
+    vx = int(W * 0.68)
+    an = Image.new("RGBA", img.size, (0, 0, 0, 0))
+    da = ImageDraw.Draw(an)
+    for k, rr in enumerate((260, 430, 620, 830, 1060)):                # as ondas de som
+        da.ellipse((vx - rr, topo - 200 - rr * 0.8, vx + rr, topo - 200 + rr * 0.8), outline=(255, 196, 40, 240 - k * 40), width=16 - k * 2)
+    img.alpha_composite(an.filter(ImageFilter.GaussianBlur(2)))
+    cin = Image.new("RGBA", img.size, (0, 0, 0, 0))
+    dc = ImageDraw.Draw(cin)
+    for k in range(50):                                                # a coluna de cinza
+        rnd = random.Random(k + 5)
+        u = rnd.random()
+        y = topo - 160 - u * H * 0.3
+        x = vx + (rnd.random() - 0.5) * (80 + u * 280)
+        rr = 70 + rnd.random() * 70
+        c = 90 + int(50 * rnd.random())
+        dc.ellipse((x - rr, y - rr, x + rr, y + rr), fill=(c, c - 8, c - 12, 240))
+    img.alpha_composite(cin.filter(ImageFilter.GaussianBlur(4)))
+    gl = Image.new("RGBA", img.size, (0, 0, 0, 0))
+    ImageDraw.Draw(gl).ellipse((vx - 220, topo - 300, vx + 220, topo - 40), fill=(255, 150, 40, 230))
+    img.alpha_composite(gl.filter(ImageFilter.GaussianBlur(35)))
+    d = ImageDraw.Draw(img, "RGBA")
+    d.polygon([(vx - 260, topo + 70), (vx - 60, topo - 140), (vx + 60, topo - 140), (vx + 260, topo + 70)], fill=(60, 46, 40))
+    d.ellipse((vx - 60, topo - 160, vx + 60, topo - 120), fill=(255, 220, 110))
+    px = int(W * 0.2)
+    chao = _voce_na_terra(d, ex, ey, R, px)
+    for s_ in (-1, 1):                                                 # as mãos nos ouvidos
+        d.line((px + s_ * 24, chao - 100, px + s_ * 26, chao - 132), fill=(245, 245, 250), width=14)
+    _seta(d, int(W * 0.97), int(H * 0.5), vx + 110, topo - 150, larg=30)
+    _numero_selo(d, W, H, "4.600 KM", "OUVIDO A ESSA DISTÂNCIA", int(H * 0.27), int(H * 0.41))
+
+
+def _frio_thumb(img, W, H):
+    """O lugar mais frio: a Terra com a calota de gelo no topo, um termômetro gigante congelado, geada, você tremendo,
+    a seta vermelha no bulbo, "-98 °C" e o selo."""
+    import random
+    ex, ey, R = _terra_baixo(img, W, H, seed=21, desce=1.2)
+    topo = ey - R
+    d = ImageDraw.Draw(img, "RGBA")
+    d.chord((ex - R * 0.75, topo - 20, ex + R * 0.75, topo + R * 0.5), 180, 360, fill=(232, 242, 252))      # a calota
+    gl = Image.new("RGBA", img.size, (0, 0, 0, 0))
+    ImageDraw.Draw(gl).ellipse((W * 0.45, H * 0.3, W * 1.05, H * 0.75), fill=(120, 210, 255, 90))
+    img.alpha_composite(gl.filter(ImageFilter.GaussianBlur(60)))
+    d = ImageDraw.Draw(img, "RGBA")
+    cx, top, alt = int(W * 0.76), int(H * 0.3), int(H * 0.34)
+    d.rounded_rectangle((cx - 70, top, cx + 70, top + alt), radius=70, fill=(236, 244, 252), outline=(160, 200, 240), width=8)
+    d.ellipse((cx - 130, top + alt - 70, cx + 130, top + alt + 180), fill=(236, 244, 252), outline=(160, 200, 240), width=8)
+    d.ellipse((cx - 100, top + alt - 40, cx + 100, top + alt + 150), fill=(70, 190, 255))
+    d.rounded_rectangle((cx - 32, top + alt - 60, cx + 32, top + alt + 20), radius=30, fill=(70, 190, 255))
+    for k in range(10):
+        y = top + 50 + k * (alt - 100) / 9
+        d.line((cx + 80, y, cx + 130, y), fill=(245, 245, 250), width=8)
+    for k in range(40):                                                # flocos
+        rnd = random.Random(k + 8)
+        x, y = rnd.random() * W, H * (0.25 + rnd.random() * 0.45)
+        r = 4 + rnd.random() * 6
+        d.ellipse((x - r, y - r, x + r, y + r), fill=(240, 248, 255, 230))
+    px = int(W * 0.2)
+    _voce_na_terra(d, ex, ey, R, px)
+    _seta(d, int(W * 0.1), int(H * 0.56), cx - 140, top + alt + 50, larg=30)
+    _numero_selo(d, W, H, "-98°C", "MEDIDO POR SATÉLITE", int(H * 0.27), int(H * 0.38), x_num=int(W * 0.03))
+
+
+def _cristais_thumb(img, W, H):
+    """A caverna dos cristais: um corte redondo na Terra mostrando a caverna com vigas de cristal enormes (saindo para
+    fora do corte), você pequeno lá dentro, a seta vermelha, "11 M" e o selo."""
+    import math
+    from .voce import _cristal, _pessoa
+    ex, ey, R = _terra_baixo(img, W, H, seed=27, desce=1.15)
+    cx, cy, rr = W // 2, int(H * 0.58), 330
+    jan = Image.new("RGBA", img.size, (0, 0, 0, 0))
+    dj = ImageDraw.Draw(jan, "RGBA")
+    dj.ellipse((cx - rr, cy - rr, cx + rr, cy + rr), fill=(80, 44, 26))
+    dj.ellipse((cx - rr * 0.8, cy - rr * 0.7, cx + rr * 0.8, cy + rr * 0.7), fill=(255, 170, 70, 110))
+    for a0, a1, lg in ((-0.2, 2.9, 70), (0.5, 3.6, 60), (1.3, 4.4, 80), (2.0, 5.2, 55), (-0.8, 2.3, 50)):
+        _cristal(dj, cx + math.cos(a0) * rr * 1.25, cy + math.sin(a0) * rr * 1.25, cx + math.cos(a1) * rr * 0.9, cy + math.sin(a1) * rr * 0.9, lg)
+    _pessoa(dj, cx - 40, cy + 170, 110, (245, 245, 250), 0.0, "tremendo", fundo=(10, 16, 40))
+    halo = Image.new("RGBA", img.size, (0, 0, 0, 0))
+    ImageDraw.Draw(halo).ellipse((cx - rr - 60, cy - rr - 60, cx + rr + 60, cy + rr + 60), fill=(255, 180, 80, 150))
+    img.alpha_composite(halo.filter(ImageFilter.GaussianBlur(40)))
+    img.alpha_composite(jan)
+    d = ImageDraw.Draw(img, "RGBA")
+    d.ellipse((cx - rr, cy - rr, cx + rr, cy + rr), outline=(255, 220, 140), width=12)
+    _seta(d, int(W * 0.06), int(H * 0.36), cx - 160, cy - 120, larg=30)
+    _numero_selo(d, W, H, "11 M", "300 M DEBAIXO DA TERRA", int(H * 0.25), int(H * 0.86) - 120)
