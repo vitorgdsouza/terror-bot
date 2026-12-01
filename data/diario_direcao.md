@@ -674,3 +674,16 @@
 
 ## 30/11 (18h45): conferência do agendamento da tarde (Publicador)
 - O cron das 18h31 do fila.yml não rodou até 18h45 e a fila `itens` está vazia: nenhum protocolo/história aprovado. Não pus outro tipo no lugar. Avisei o Vitor (push + Telegram, run 46519347744) que a faixa das 18h47 ficou vazia: /aprovar 25, 31 ou 28 (roteiros, precisam de render); amanhã as duas faixas também estão vazias (iscas 26, 27, 30).
+
+## 01/12 (07h40): rodada da manhã da equipe
+- **Decisões do Vitor desde a última rodada (30/11 18h45):** nenhuma. Os roteiros nº 25 a 31 seguem pendentes (o mais antigo desde 27/11); nada com status "refazer". **Segunda 30/11 também ficou sem post**: são 3 dias sem vídeo (29, 30/11 e hoje até agora). Histórico da Mesa sem linha nova.
+- **Analista** (papel feito por mim; relatório novo, run 46626170469): pauta em `data/pauta/2026-12-01.md`. Canal com 19.766 views (**+114** em 1 dia, contra +1.973 no último dia com 2 posts), 61 inscritos (+0). Fita do Terreiro: 1.115 views, 59,5% assistido. Turno Ep. 1 em 553 (+25), 39,2%. Tendências: nada novo.
+- **Dia do principal:** último principal postado foi o Turno (história, 28/11), então **hoje é protocolo** (nº 25). O mapa andou um dia: Roça Ep. 1 (nº 28) para quarta e Loira (nº 31) para quinta.
+- **Mapa:** Ter 1/12 nº 26 + nº 25 | Qua 2/12 nº 27 + nº 28 | Qui 3/12 nº 30 + nº 31. Fila aprovada: 0 de 6; todas as 6 faixas têm roteiro esperando o Vitor.
+- **Roteirista:** 0 roteiros novos (os 6 pendentes cobrem os 3 dias; não acumular). Nada com "refazer". Skills de roteiro não carregadas porque nada foi escrito.
+- **Diretor de Arte:** nada novo. A cena `esp_loira_espelho` do nº 31 segue pedida (run 46252749748), com o close no espelho vazio de reserva.
+- **Render:** não renderizei.
+- **Mesa do Gerente:** coluna "Faixa" do "Aguardando" atualizada para o mapa novo (25 e 26 HOJE; 27 e 28 quarta; 30 e 31 quinta). Histórico sem mudança.
+- **Aviso no Telegram:** mandado (ver run abaixo): /aprovar 26 até 10h30 e /aprovar 25 até ~16h; depois 27, 28, 30, 31 e 29.
+- **Aprendizado (Analista):** iscas de ~25 s seguram ~60%; histórias de 45 a 55 s seguram ~40%. Manter o teto de ~35 palavras nas iscas.
+- **Ferramenta:** clone novo em /home/claude/terror-bot-git; gh CLI funcionou. Sem subagentes; papéis em sequência.
