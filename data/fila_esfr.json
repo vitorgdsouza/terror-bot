@@ -1,14 +1,6 @@
 {
  "itens": [
   {
-   "run_id": "46423578222",
-   "titulo": "E se o chão embaixo de você fosse um vulcão gigante?",
-   "titulo_youtube": "E se o SUPERVULCÃO de Yellowstone acordasse? 🌋 #shorts",
-   "legenda": "Embaixo do parque de Yellowstone, nos EUA, existe um supervulcão. Ele teve três erupções gigantes nos últimos 2,1 milhões de anos, e a última foi há uns 631 mil anos. Um estudo de 2014 calculou que, numa erupção dessas, cidades a até uns 500 km receberiam de vários centímetros a mais de 90 cm de cinza, e a costa leste, só uma camada fina. Mas o Serviço Geológico dos EUA (USGS) diz que a chance por ano é de 1 em 730 mil, que não há sinal de erupção perto e que o mais provável é um derrame de lava. A região tem de 1.000 a 3.000 terremotos por ano, quase todos pequenos. Você visitaria? 👇\n\nFontes: USGS (\"Questions About Supervolcanoes\", Yellowstone Volcano Observatory); Discover Magazine (Jack Knudson, set/2026), citando estudo na Geochemistry, Geophysics, Geosystems (2014).\n#ciencia #vulcao #yellowstone #terra #curiosidades #ese",
-   "tipo": "historia",
-   "adicionado": "2026-11-30 10:05"
-  },
-  {
    "run_id": "46424291868",
    "titulo": "E se a Lua estivesse fugindo de você agora mesmo?",
    "titulo_youtube": "A LUA está FUGINDO da Terra (e dá pra medir) 🌕 #shorts",
@@ -291,6 +283,15 @@
    "adicionado": "2026-11-30 10:00",
    "postado_em": "2026-12-01 15:17",
    "obs": "AGENDADO direto no YouTube (id 6_sAJKZuLE4), sai às 12h17"
+  },
+  {
+   "run_id": "46423578222",
+   "titulo": "E se o chão embaixo de você fosse um vulcão gigante?",
+   "titulo_youtube": "E se o SUPERVULCÃO de Yellowstone acordasse? 🌋 #shorts",
+   "legenda": "Embaixo do parque de Yellowstone, nos EUA, existe um supervulcão. Ele teve três erupções gigantes nos últimos 2,1 milhões de anos, e a última foi há uns 631 mil anos. Um estudo de 2014 calculou que, numa erupção dessas, cidades a até uns 500 km receberiam de vários centímetros a mais de 90 cm de cinza, e a costa leste, só uma camada fina. Mas o Serviço Geológico dos EUA (USGS) diz que a chance por ano é de 1 em 730 mil, que não há sinal de erupção perto e que o mais provável é um derrame de lava. A região tem de 1.000 a 3.000 terremotos por ano, quase todos pequenos. Você visitaria? 👇\n\nFontes: USGS (\"Questions About Supervolcanoes\", Yellowstone Volcano Observatory); Discover Magazine (Jack Knudson, set/2026), citando estudo na Geochemistry, Geophysics, Geosystems (2014).\n#ciencia #vulcao #yellowstone #terra #curiosidades #ese",
+   "tipo": "historia",
+   "adicionado": "2026-11-30 10:05",
+   "postado_em": "2026-12-01 19:18"
   }
  ]
 }
