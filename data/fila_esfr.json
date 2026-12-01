@@ -1,14 +1,6 @@
 {
  "itens": [
   {
-   "run_id": "46424291868",
-   "titulo": "E se a Lua estivesse fugindo de você agora mesmo?",
-   "titulo_youtube": "A LUA está FUGINDO da Terra (e dá pra medir) 🌕 #shorts",
-   "legenda": "A Lua se afasta da Terra uns 3,8 cm por ano, mais ou menos o quanto uma unha cresce. A conta vem de laser: astronautas deixaram espelhos na Lua a partir de 1969, e daqui se mede quanto a luz leva para ir e voltar. A culpa é das marés, que também freiam a Terra: o dia ganha cerca de 1 segundo a cada 40 mil anos. Há uns 900 milhões de anos, o dia tinha umas 18 horas e o ano, uns 480 dias. Hoje a Lua está a uns 384 mil km. Você ia querer um dia com mais horas? 👇\n\nFontes: NASA Goddard (\"Measuring the Moon's Distance\", LPI Bulletin); NASA JPL (\"Apollo 11 Experiment Continues to Return Valuable Data\", jul/1999); EarthSky (Bruce McClure, \"Wayward moon receding from Earth\").\n#ciencia #espaco #lua #terra #curiosidades #ese",
-   "tipo": "historia",
-   "adicionado": "2026-11-30 10:10"
-  },
-  {
    "run_id": "46650454239",
    "titulo": "E se você ouvisse uma explosão do outro lado do oceano?",
    "titulo_youtube": "O SOM MAIS ALTO da história foi ouvido a 4.600 km 🌋🔊 #shorts",
@@ -293,6 +285,15 @@
    "adicionado": "2026-11-30 10:05",
    "postado_em": "2026-12-01 19:17",
    "obs": "AGENDADO direto no YouTube (id qMc5tCV3yjM), sai às 16h17"
+  },
+  {
+   "run_id": "46424291868",
+   "titulo": "E se a Lua estivesse fugindo de você agora mesmo?",
+   "titulo_youtube": "A LUA está FUGINDO da Terra (e dá pra medir) 🌕 #shorts",
+   "legenda": "A Lua se afasta da Terra uns 3,8 cm por ano, mais ou menos o quanto uma unha cresce. A conta vem de laser: astronautas deixaram espelhos na Lua a partir de 1969, e daqui se mede quanto a luz leva para ir e voltar. A culpa é das marés, que também freiam a Terra: o dia ganha cerca de 1 segundo a cada 40 mil anos. Há uns 900 milhões de anos, o dia tinha umas 18 horas e o ano, uns 480 dias. Hoje a Lua está a uns 384 mil km. Você ia querer um dia com mais horas? 👇\n\nFontes: NASA Goddard (\"Measuring the Moon's Distance\", LPI Bulletin); NASA JPL (\"Apollo 11 Experiment Continues to Return Valuable Data\", jul/1999); EarthSky (Bruce McClure, \"Wayward moon receding from Earth\").\n#ciencia #espaco #lua #terra #curiosidades #ese",
+   "tipo": "historia",
+   "adicionado": "2026-11-30 10:10",
+   "postado_em": "2026-12-01 23:18"
   }
  ]
 }

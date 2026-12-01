@@ -3628,5 +3628,107 @@
    ]
   },
   "thumb_reaplicada": true
+ },
+ {
+  "id": "MGiPUOWFD94",
+  "publicar_em": "2026-12-01T23:17:00Z",
+  "canal": "esfr",
+  "roteiro": {
+   "formato": "voce",
+   "paleta": "ciencia",
+   "parte": "E SE...",
+   "tipo": "historia",
+   "clima": "curioso",
+   "voz": "Puck",
+   "canal": "esfr",
+   "trilha": "propria",
+   "trilha_volume": 0.3,
+   "titulo": "E se a Lua estivesse fugindo de você agora mesmo?",
+   "titulo_youtube": "A LUA está FUGINDO da Terra (e dá pra medir) 🌕 #shorts",
+   "legenda_post": "A Lua se afasta da Terra uns 3,8 cm por ano, mais ou menos o quanto uma unha cresce. A conta vem de laser: astronautas deixaram espelhos na Lua a partir de 1969, e daqui se mede quanto a luz leva para ir e voltar. A culpa é das marés, que também freiam a Terra: o dia ganha cerca de 1 segundo a cada 40 mil anos. Há uns 900 milhões de anos, o dia tinha umas 18 horas e o ano, uns 480 dias. Hoje a Lua está a uns 384 mil km. Você ia querer um dia com mais horas? 👇\n\nFontes: NASA Goddard (\"Measuring the Moon's Distance\", LPI Bulletin); NASA JPL (\"Apollo 11 Experiment Continues to Return Valuable Data\", jul/1999); EarthSky (Bruce McClure, \"Wayward moon receding from Earth\").\n#ciencia #espaco #lua #terra #curiosidades #ese",
+   "thumb_arte": "lua_foge",
+   "thumb_texto": "A LUA ESTÁ|FUGINDO DA TERRA",
+   "cenas": [
+    {
+     "narracao": "E se a Lua estivesse fugindo de você agora mesmo?",
+     "quadro": "lua_foge",
+     "thumb": true
+    },
+    {
+     "narracao": "Ela está. Um pouquinho a cada ano.",
+     "quadro": "lua_foge",
+     "modo": "regua"
+    },
+    {
+     "narracao": "Uns três vírgula oito centímetros por ano.",
+     "quadro": "numero",
+     "de": 0,
+     "ate": 3.8,
+     "antes": "UNS",
+     "unidade": "cm por ano"
+    },
+    {
+     "narracao": "Mais ou menos o quanto a sua unha cresce.",
+     "quadro": "lua_foge",
+     "modo": "unha"
+    },
+    {
+     "narracao": "Como se sabe? Astronautas deixaram espelhos lá, o primeiro em 1969.",
+     "quadro": "lua_foge",
+     "modo": "espelho",
+     "medida": "1969"
+    },
+    {
+     "narracao": "Daqui, a gente dispara um laser e mede quanto ele leva pra voltar.",
+     "quadro": "lua_foge",
+     "modo": "laser"
+    },
+    {
+     "narracao": "A culpa é das marés. Elas freiam a Terra...",
+     "quadro": "lua_foge",
+     "modo": "mares"
+    },
+    {
+     "narracao": "e o dia vai ficando mais comprido.",
+     "quadro": "lua_foge",
+     "modo": "relogio",
+     "horas": 24
+    },
+    {
+     "narracao": "Um segundo a mais a cada quarenta mil anos.",
+     "quadro": "numero",
+     "de": 0,
+     "ate": 40000,
+     "antes": "+1 SEGUNDO A CADA",
+     "unidade": "anos"
+    },
+    {
+     "narracao": "Há uns novecentos milhões de anos, o dia tinha só umas dezoito horas.",
+     "quadro": "lua_foge",
+     "modo": "relogio",
+     "horas": 18,
+     "medida": "UMAS 18 HORAS"
+    },
+    {
+     "narracao": "E o ano tinha uns quatrocentos e oitenta dias.",
+     "quadro": "numero",
+     "de": 365,
+     "ate": 480,
+     "antes": "UNS",
+     "unidade": "dias no ano"
+    },
+    {
+     "narracao": "Lá no começo, a Lua estava tão perto que o dia podia durar cinco ou seis horas.",
+     "quadro": "lua_foge",
+     "modo": "perto"
+    },
+    {
+     "narracao": "Você ia querer um dia com mais horas?",
+     "quadro": "lua_foge",
+     "pergunta": true
+    }
+   ]
+  },
+  "thumb_reaplicada": true
  }
 ]
