@@ -419,3 +419,4 @@
 - **Testar depois:** recordes "do planeta" (frio, cristais) contra recordes "de evento" (raio, Krakatoa). Narração ficou em 124 a 131 palavras (47 a 51 s); a lição do Fermi pede ~100: tentar enxugar para ~110 nos próximos. Ideias sem uso: raio globular, o deserto mais seco (Atacama), a maior cratera da Terra (Vredefort), o lugar mais quente medido por satélite (deserto de Lut), a onda mais alta medida em mar aberto.
 - **Vídeo longo:** hoje é terça; o planejamento é no domingo (proposta "Ameaças do céu" e o que falta no motor seguem anotados em 29/11).
 - 01/12 12h03: granizo agendado para 12h17 (run 46674806986, id 6_sAJKZuLE4, thumb ok e reaplicada no público às 12h18). Fila com 5. Hoje: 1 de 3. Próximo: supervulcão às 16h17.
+- 01/12 16h03: supervulcão agendado para 16h17 (run 46722139552, id qMc5tCV3yjM, thumb ok e reaplicada no público às 16h18). Fila com 4. Hoje: 2 de 3. Próximo: Lua fugindo às 20h17.
