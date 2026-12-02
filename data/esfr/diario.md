@@ -452,3 +452,4 @@
 - **Fila: 6** (Krakatoa, lugar mais frio, cristais, Voyager, araponga, chão quente). Meta batida.
 - **Testar depois:** o final "manda pra alguém" da araponga (ver compartilhamentos no `acao=analise` daqui a 3 dias); Voyager (notícia em alta) contra os recordes; frio x quente lado a lado. Narração ainda em 118 a 130 palavras: seguir enxugando. Ideias sem uso: raio globular, Atacama, cratera de Vredefort, onda mais alta medida em mar aberto, "ameba de fogo" (recorde de calor de um ser vivo), estrela morta girando a cada 8 minutos.
 - **Vídeo longo:** hoje é quarta; o planejamento é no domingo (o anotado em 29/11 segue valendo).
+- 02/12 12h04 (faixa das 12h17): **agendado direto no YouTube** "O SOM MAIS ALTO da história foi ouvido a 4.600 km" (Krakatoa), id 9YJ61gs9Lsg, sai às 12h17 (run 46910188825; Subiu, Agendado, thumb ok). O passo "Instalar FFmpeg e fontes" estourou 6 min, mas o run seguiu e terminou em sucesso. 1/3 hoje. Fila com 5.
