@@ -733,3 +733,6 @@
 - **Mesa do Gerente:** conferida, sem mudança ("Aguardando" já tem só os nº 25 a 31; Histórico sem decisão nova).
 - **Aviso no Telegram:** não mandado.
 - **Ferramenta:** clone novo em /home/claude/terror-bot-git (add_repo não existe na sessão; o clone funcionou direto). Sem subagentes; papéis em sequência.
+
+## 02/12 (11h41): conferência do agendamento da manhã (Publicador)
+- Fila `itens` vazia; a execução agendada (run 46882280697) deu "Próximo da fila: (vazia)". Nenhuma isca aprovada, então a faixa das 11h47 ficou vazia; não pus outro tipo no lugar. Avisei o Vitor (push + Telegram, run 46905681992): /aprovar 26, 27 ou 30 (roteiros, precisam de render) e /aprovar 25 até ~16h para as 18h47.
