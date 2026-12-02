@@ -745,3 +745,6 @@
 - **Mesa do Gerente:** sem mudança ("Aguardando" já tem só os nº 25 a 31; Histórico sem decisão nova).
 - **Aviso no Telegram:** não mandado.
 - **Ferramenta:** clone novo em /home/claude/terror-bot-git (o clone funcionou direto, sem add_repo). Sem subagentes; papéis em sequência.
+
+## 02/12 (18h41): conferência do agendamento da tarde (Publicador)
+- Fila `itens` vazia e a execução das 18h31 ainda não tinha rodado (atraso do cron). Nenhum protocolo/história aprovado, então a faixa das 18h47 ficou vazia; não pus outro tipo no lugar. Dia fechou com 0 posts. Avisei o Vitor (push + Telegram, run 46976995955): /aprovar 25, 31 ou 28 para o principal e 27 para a isca (roteiros, precisam de render).
