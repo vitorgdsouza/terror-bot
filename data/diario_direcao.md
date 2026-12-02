@@ -711,3 +711,16 @@
 
 ## 01/12 (18h41): conferência do agendamento da tarde (Publicador)
 - O cron das 18h31 do fila.yml não rodou até 18h41 e a fila `itens` está vazia: nenhum protocolo/história aprovado. Não pus outro tipo no lugar. Avisei o Vitor (push + Telegram, run 46751656224): /aprovar 25, 28 ou 31 (roteiros, precisam de render).
+
+## 02/12 (07h40): rodada da manhã da equipe
+- **Decisões do Vitor desde a última rodada (01/12 18h41):** nenhuma. Os roteiros nº 25 a 31 seguem pendentes (o mais antigo desde 27/11); nada com status "refazer". **Terça 01/12 também ficou sem post**: são 4 dias sem vídeo (29/11 a hoje). Histórico da Mesa sem linha nova.
+- **Analista** (papel feito por mim; relatório novo, run 46860888725): pauta em `data/pauta/2026-12-02.md`. Canal com 19.790 views (**+24** em 1 dia), 62 inscritos (+1). Iscas de 20 s seguram 70 a 75% (Fita 02 75,4%, Campainha 69,7%); Turno Ep. 1 parado em 556 (38,6%). Tendências: nada novo.
+- **Dia do principal:** último principal postado foi o Turno (história, 28/11), então **hoje é protocolo** (nº 25). O mapa andou um dia: Roça Ep. 1 (nº 28) para quinta e Loira (nº 31) para sexta.
+- **Mapa:** Qua 2/12 nº 26 + nº 25 | Qui 3/12 nº 27 + nº 28 | Sex 4/12 nº 30 + nº 31. Fila aprovada: 0 de 6; todas as 6 faixas têm roteiro esperando o Vitor.
+- **Roteirista:** 0 roteiros novos (os 6 pendentes cobrem os 3 dias; não acumular). Nada com "refazer". Skills de roteiro não carregadas porque nada foi escrito.
+- **Diretor de Arte:** nada novo. A cena `esp_loira_espelho` do nº 31 segue pedida (run 46252749748), com o close no espelho vazio de reserva.
+- **Render:** não renderizei.
+- **Mesa do Gerente:** coluna "Faixa" do "Aguardando" atualizada para o mapa novo (25 e 26 HOJE; 27 e 28 quinta; 30 e 31 sexta). Histórico sem mudança.
+- **Aviso no Telegram:** mandado (run 46861287387): /aprovar 26 até 10h30 e /aprovar 25 até ~16h; depois 27, 28, 30, 31 e 29.
+- **Aprendizado (Analista):** quanto mais curta a isca, mais segura (20 s ≈ 70 a 75%; 25 a 27 s ≈ 60%). Ajuste de isca começa cortando para ~30 palavras.
+- **Ferramenta:** clone novo em /home/claude/terror-bot-git (add_repo não existe na sessão; o clone funcionou direto). Sem subagentes; papéis em sequência.
