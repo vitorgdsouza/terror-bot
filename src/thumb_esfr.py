@@ -209,6 +209,12 @@ def arte(r: dict, W: int = 1080, H: int = 1920) -> Image.Image:
         _frio_thumb(img, W, H)
     elif tipo == "cristais":
         _cristais_thumb(img, W, H)
+    elif tipo == "voyager":
+        _voyager_thumb(img, W, H)
+    elif tipo == "araponga":
+        _araponga_thumb(img, W, H)
+    elif tipo == "quente":
+        _quente_thumb(img, W, H)
     elif tipo == "raspando":
         img = _raspando(img, W, H)
         d = ImageDraw.Draw(img)
@@ -1536,3 +1542,85 @@ def _cristais_thumb(img, W, H):
     d.ellipse((cx - rr, cy - rr, cx + rr, cy + rr), outline=(255, 220, 140), width=12)
     _seta(d, int(W * 0.06), int(H * 0.36), cx - 160, cy - 120, larg=30)
     _numero_selo(d, W, H, "11 M", "300 M DEBAIXO DA TERRA", int(H * 0.25), int(H * 0.86) - 120)
+
+
+def _voyager_thumb(img, W, H):
+    """Voyager 1: a Terra embaixo, você pequeno acenando, o raio de luz pontilhado subindo até a sonda lá longe (grande,
+    com a antena virada para nós), a seta vermelha na sonda, "24 H" e o selo."""
+    from .voce import _sonda
+    ex, ey, R = _terra_baixo(img, W, H, seed=41, desce=1.22)
+    topo = ey - R
+    sx, sy = int(W * 0.68), int(H * 0.5)
+    gl = Image.new("RGBA", img.size, (0, 0, 0, 0))
+    dg = ImageDraw.Draw(gl)
+    for k in range(18):                                               # o raio de luz até a sonda
+        u = (k + 0.5) / 18
+        x, y = W * 0.15 + (sx - 120 - W * 0.15) * u, topo - 40 + (sy - topo + 40) * u
+        dg.ellipse((x - 14, y - 14, x + 14, y + 14), fill=(255, 236, 140, 230))
+    dg.ellipse((sx - 260, sy - 260, sx + 260, sy + 260), fill=(140, 180, 255, 70))
+    img.alpha_composite(gl.filter(ImageFilter.GaussianBlur(3)))
+    d = ImageDraw.Draw(img, "RGBA")
+    _sonda(d, sx, sy, 260, 0.5)
+    _voce_na_terra(d, ex, ey, R, int(W * 0.13), acao="parado", alt=190)
+    _seta(d, int(W * 0.97), int(H * 0.8), sx + 140, sy + 130, larg=30)
+    _numero_selo(d, W, H, "24 H", "A LUZ LEVA ISSO ATÉ ELA", int(H * 0.25), int(H * 0.86) - 110)
+
+
+def _araponga_thumb(img, W, H):
+    """Araponga: o pássaro branco enorme gritando no topo da Terra, anéis de som amarelos, você tapando os ouvidos,
+    a seta vermelha no bico, "125 dB" e o selo."""
+    from .voce import _araponga_ave, _anel_som
+    ex, ey, R = _terra_baixo(img, W, H, seed=55, desce=1.2)
+    topo = ey - R
+    bx, by = int(W * 0.64), int(H * 0.56)
+    an = Image.new("RGBA", img.size, (0, 0, 0, 0))
+    da = ImageDraw.Draw(an)
+    for k, rr in enumerate((180, 320, 470, 640)):
+        da.ellipse((bx - 330 - rr, by - 220 - rr, bx - 330 + rr, by - 220 + rr), outline=(255, 196, 40, 240 - k * 45), width=16 - k * 3)
+    img.alpha_composite(an.filter(ImageFilter.GaussianBlur(2)))
+    d = ImageDraw.Draw(img, "RGBA")
+    d.rounded_rectangle((bx - 420, by + 190, W + 40, by + 230), radius=20, fill=(110, 70, 40))   # o galho
+    _araponga_ave(d, bx, by, 420, 0.3, olha=-1, grita=1.0)
+    px = int(W * 0.13)
+    chao = _voce_na_terra(d, ex, ey, R, px, alt=190)
+    for s_ in (-1, 1):
+        d.line((px + s_ * 24, chao - 100, px + s_ * 26, chao - 132), fill=(245, 245, 250), width=14)
+    _seta(d, int(W * 0.08), int(H * 0.5), bx - 260, by - 200, larg=30)
+    _numero_selo(d, W, H, "125 dB", "MAIS ALTO QUE BRITADEIRA", int(H * 0.25), int(H * 0.86) - 110)
+
+
+def _quente_thumb(img, W, H):
+    """O chão mais quente: a Terra com uma mancha escura e vermelha de calor no topo, o sol enorme, ondas de calor,
+    você no chão quente, o termômetro estourando, a seta, "70,7°C" e o selo."""
+    import math
+    import random
+    ex, ey, R = _terra_baixo(img, W, H, seed=63, desce=1.2)
+    topo = ey - R
+    gl = Image.new("RGBA", img.size, (0, 0, 0, 0))
+    dg = ImageDraw.Draw(gl)
+    dg.ellipse((W * 0.6, H * 0.36, W * 1.15, H * 0.66), fill=(255, 150, 40, 200))
+    dg.ellipse((ex - R * 0.7, topo - 120, ex + R * 0.7, topo + 220), fill=(255, 80, 30, 150))
+    img.alpha_composite(gl.filter(ImageFilter.GaussianBlur(50)))
+    d = ImageDraw.Draw(img, "RGBA")
+    d.chord((ex - R * 0.62, topo + 2, ex + R * 0.62, topo + R * 0.42), 180, 360, fill=(70, 50, 40))   # o deserto escuro
+    for k in range(70):
+        rnd = random.Random(k + 3)
+        a = math.pi * (1.15 + rnd.random() * 0.7)
+        rr = R * (0.85 + rnd.random() * 0.14)
+        x, y = ex + math.cos(a) * rr, ey + math.sin(a) * rr
+        r = 6 + rnd.random() * 10
+        d.ellipse((x - r, y - r * 0.7, x + r, y + r * 0.7), fill=(36, 28, 26))
+    sx, sy = int(W * 0.86), int(H * 0.5)                                   # o sol
+    d.ellipse((sx - 150, sy - 150, sx + 150, sy + 150), fill=(255, 220, 90))
+    for k in range(6):                                                    # ondas de calor
+        y = topo - 60 - k * 40
+        pts = [(x, y + math.sin(x / 50 + k) * 12) for x in range(int(W * 0.15), int(W * 0.7), 16)]
+        d.line(pts, fill=(255, 210, 160, 150), width=6)
+    cx, top, alt = int(W * 0.5), int(H * 0.33), int(H * 0.22)              # termômetro vermelho no máximo
+    d.rounded_rectangle((cx - 60, top, cx + 60, top + alt), radius=60, fill=(246, 246, 250), outline=(255, 120, 90), width=8)
+    d.ellipse((cx - 110, top + alt - 60, cx + 110, top + alt + 150), fill=(246, 246, 250), outline=(255, 120, 90), width=8)
+    d.ellipse((cx - 84, top + alt - 34, cx + 84, top + alt + 124), fill=(230, 30, 40))
+    d.rounded_rectangle((cx - 28, top + 20, cx + 28, top + alt + 10), radius=26, fill=(230, 30, 40))
+    _voce_na_terra(d, ex, ey, R, int(W * 0.13), alt=190)
+    _seta(d, int(W * 0.2), int(H * 0.47), int(ex + R * 0.25), int(topo + 30), larg=28)
+    _numero_selo(d, W, H, "70,7°C", "O CHÃO, MEDIDO DO ESPAÇO", int(H * 0.235), int(H * 0.86) - 110)

@@ -48,6 +48,9 @@ Ciência (paleta "ciencia", canal E Se Fosse Real?):
   sinal        o sinal "Wow!"; radiotelescópio ("onda"); modos "radio" ("chega"), "grafico" ("pico"), "tempo" ("ate" segundos), "papel" ("circula"), "procura", "nuvem" ("clarao"), "votar"
   yr4          o asteroide 2024 YR4 e a Lua (2032); a Lua e a rocha vindo ("de"/"ate", "batida", "passa" + "medida"); modos "achado", "tamanho" ("medida"), "mira" ("alvo": terra | lua, "ate" %, "sai"), "data", "clarao", "detritos", "webb" ("acerta")
   andromeda    Via Láctea x Andrômeda; as duas galáxias ("de"/"ate", "batem"); modos "ceu", "distancia" ("medida"), "simulacoes" ("ate"), "vizinhas" ("puxa": triangulo | nuvem | as_duas), "moeda", "estrelas", "votar"
+  voyager      a Voyager 1 a um dia-luz; a Terra e a sonda com a onda ("pergunta"); modos "lancamento", "data", "luz" ("ate" horas), "comando" ("volta"), "chip", "disco", "estrela", "antena" ("apaga"); "medida"
+  araponga     a araponga-da-amazônia gritando para você ("grita", "pergunta"); modos "montanha", "tamanho", "medidor", "britadeira", "casal" ("vira", "grita", "foge"), "barriga"; "medida"
+  quente       o chão mais quente (deserto de Lut); você no deserto ("pergunta"); modos "mapa", "satelite", "termometro", "anos", "pedras", "chao_ar" ("chao", "ar"); "medida"
 Em qualquer cena: "foco": [x, y, zoom] (close fixo), "seguir": true (close acompanhando quem cai, no terra_corte), "alerta": true (borda vermelha piscando), "susto": true (tremor), "texto_topo": "aviso no alto".
 """
 import math
@@ -5391,3 +5394,495 @@ def _cristais(img, cena, t, dur, n, p):
 
 
 QUADROS.update({"cristais": _cristais})
+
+
+# ---------------------------------------------------------------- Voyager 1 a um dia-luz (18/11/2026)
+def _sonda(d, x, y, s, t=0.0, cor=(236, 238, 244)):
+    """A Voyager: antena parabólica grande virada para a esquerda (para a Terra), corpo, braço comprido e o gerador."""
+    d.line((x + s * 0.1, y, x + s * 1.6, y - s * 0.5), fill=(170, 176, 190), width=max(3, int(s * 0.04)))      # magnetômetro
+    d.line((x + s * 0.1, y + s * 0.1, x + s * 0.8, y + s * 0.6), fill=(170, 176, 190), width=max(4, int(s * 0.07)))
+    d.rectangle((x + s * 0.7, y + s * 0.5, x + s * 0.95, y + s * 0.75), fill=(120, 90, 60))                   # gerador
+    d.rectangle((x - s * 0.05, y - s * 0.18, x + s * 0.3, y + s * 0.2), fill=(200, 170, 90))                  # corpo dourado
+    d.ellipse((x - s * 0.5, y - s * 0.6, x - s * 0.1, y + s * 0.6), fill=cor)                                 # a antena
+    d.ellipse((x - s * 0.42, y - s * 0.45, x - s * 0.18, y + s * 0.45), fill=(200, 206, 220))
+    d.line((x - s * 0.3, y, x - s * 0.7, y), fill=cor, width=max(3, int(s * 0.04)))
+    b = int(140 + 100 * abs(math.sin(t * 3)))
+    d.ellipse((x + s * 0.08, y - s * 0.06, x + s * 0.2, y + s * 0.06), fill=(b, 40, 40))
+
+
+def _terra_bolinha(d, x, y, r):
+    d.ellipse((x - r, y - r, x + r, y + r), fill=(40, 110, 210))
+    d.ellipse((x - r * 0.5, y - r * 0.6, x + r * 0.2, y + r * 0.1), fill=(60, 170, 90))
+    d.ellipse((x + r * 0.1, y + r * 0.1, x + r * 0.6, y + r * 0.6), fill=(60, 170, 90))
+
+
+def _disco_ouro(d, cx, cy, r, t):
+    d.ellipse((cx - r, cy - r, cx + r, cy + r), fill=(214, 170, 60), outline=(255, 220, 120), width=10)
+    for k in range(1, 9):
+        rr = r * k / 9
+        d.ellipse((cx - rr, cy - rr, cx + rr, cy + rr), outline=(180, 136, 40), width=3)
+    a = t * 1.4                                                   # o brilho girando
+    d.line((cx + math.cos(a) * r * 0.2, cy + math.sin(a) * r * 0.2, cx + math.cos(a) * r * 0.95, cy + math.sin(a) * r * 0.95), fill=(255, 245, 200), width=14)
+    d.ellipse((cx - r * 0.16, cy - r * 0.16, cx + r * 0.16, cy + r * 0.16), fill=(120, 90, 30))
+
+
+def _voyager(img, cena, t, dur, n, p):
+    """A Voyager 1 a um dia-luz. Sem modo: a Terra pequena embaixo à esquerda e a sonda longe, em cima à direita, com a
+    onda indo e voltando ("pergunta": "?"). Modos: "lancamento" (o foguete subindo; "medida"), "data" (folha de
+    calendário até "18 NOV 2026"), "luz" (o raio de luz saindo da Terra até a sonda e o relógio contando até "ate"
+    horas), "comando" (a antena na Terra mandando a ordem; "volta": a resposta voltando; "medida"), "chip" (o chip de
+    memória piscando; "medida"), "disco" (o disco de ouro girando; "pergunta"), "estrela" (a sonda indo para uma
+    estrela vermelha bem longe) e "antena" (a antena gigante ouvindo um sinal que vai sumindo; "medida"). "rotulo"."""
+    d = ImageDraw.Draw(img, "RGBA")
+    modo = cena.get("modo", "")
+    f_ = _suave(t / max(0.1, dur * 0.85))
+    if modo == "lancamento":
+        _ceu_noite(d, t, H * 0.75)
+        d.rectangle((0, H * 0.75, W, H), fill=(40, 50, 70))
+        y = H * 0.62 - H * 0.28 * f_
+        x = W * 0.5
+        for k in range(26):                                       # fumaça
+            rnd = random.Random(k)
+            u = rnd.random()
+            yy = y + 260 + u * (H * 0.75 - y - 200)
+            rr = 40 + u * 120
+            xx = x + (rnd.random() - 0.5) * (60 + u * 300)
+            d.ellipse((xx - rr, yy - rr * 0.7, xx + rr, yy + rr * 0.7), fill=(200, 200, 210, 150))
+        d.polygon([(x - 40, y + 230), (x, y + 300 + 40 * abs(math.sin(t * 20))), (x + 40, y + 230)], fill=(255, 170, 40))
+        d.rectangle((x - 45, y - 120, x + 45, y + 230), fill=(240, 240, 246))
+        d.polygon([(x - 45, y - 120), (x, y - 230), (x + 45, y - 120)], fill=(220, 40, 50))
+        for s_ in (-1, 1):
+            d.polygon([(x + s_ * 45, y + 140), (x + s_ * 100, y + 230), (x + s_ * 45, y + 230)], fill=(220, 40, 50))
+        if cena.get("medida"):
+            _rotulo_caixa(d, H * 0.16, str(cena["medida"]).upper(), p)
+    elif modo == "data":
+        _estrelas(d, t, 80)
+        cx, cy = W / 2, H * 0.4
+        d.rounded_rectangle((cx - 300, cy - 300, cx + 300, cy + 320), radius=30, fill=(245, 247, 252))
+        d.rounded_rectangle((cx - 300, cy - 300, cx + 300, cy - 160), radius=30, fill=p["acento"])
+        d.rectangle((cx - 300, cy - 200, cx + 300, cy - 160), fill=p["acento"])
+        _centro_texto(d, cx, cy - 230, "NOV 2026", _f(76), (20, 24, 40))
+        dia = 1 + int(17 * _suave(t / max(0.1, dur * 0.6)))
+        _centro_texto(d, cx, cy + 80, str(dia), _f(280, True), (20, 24, 40) if dia < 18 else (220, 30, 40))
+        if dia == 18:
+            d.ellipse((cx - 210, cy - 100, cx + 210, cy + 260), outline=(220, 30, 40), width=12)
+    elif modo == "luz":
+        _estrelas(d, t, 120)
+        tx, ty = W * 0.15, H * 0.6
+        sx, sy = W * 0.84, H * 0.2
+        _terra_bolinha(d, tx, ty, 70)
+        _sonda(d, sx, sy, 160, t)
+        u = f_
+        lx, ly = tx + (sx - tx - 60) * u, ty + (sy - ty) * u
+        d.line((tx, ty, lx, ly), fill=(255, 236, 140, 200), width=8)
+        d.ellipse((lx - 26, ly - 26, lx + 26, ly + 26), fill=(255, 250, 210))
+        horas = int(round(float(cena.get("ate", 24)) * u))
+        rx, ry, rr = W * 0.5, H * 0.5, 120                       # o relógio
+        d.ellipse((rx - rr, ry - rr, rx + rr, ry + rr), fill=(8, 18, 46, 230), outline=p["acento"], width=10)
+        a = -math.pi / 2 + u * 2 * math.pi * 2
+        d.line((rx, ry, rx + math.cos(a) * rr * 0.75, ry + math.sin(a) * rr * 0.75), fill=p["fig"], width=10)
+        _centro_texto(d, rx, ry + rr + 70, f"{horas} HORAS", _f(72, True), p["acento"])
+    elif modo == "comando":
+        _estrelas(d, t, 100)
+        volta = bool(cena.get("volta"))
+        ax, ay = W * 0.2, H * 0.6
+        d.rectangle((ax - 14, ay, ax + 14, ay + 160), fill=(170, 176, 190))
+        d.chord((ax - 150, ay - 150, ax + 150, ay + 40), 0, 180, fill=(230, 234, 242))
+        d.line((ax, ay - 55, ax + 40, ay - 150), fill=(200, 204, 214), width=8)
+        sx, sy = W * 0.78, H * 0.24
+        _sonda(d, sx, sy, 150, t)
+        u = f_
+        if volta:
+            u = 1 - u
+        wx, wy = ax + (sx - ax) * u, ay - 60 + (sy - ay + 60) * u
+        cor = p["acento2"] if not volta else p["acento"]
+        for k in range(3):
+            r = 30 + k * 34
+            d.arc((wx - r, wy - r, wx + r, wy + r), 0, 360, fill=cor, width=8)
+        _centro_texto(d, wx, wy - 150, "OI?" if not volta else "OI!", _f(70), cor)
+        if cena.get("medida"):
+            _rotulo_caixa(d, H * 0.64, str(cena["medida"]).upper(), p)
+    elif modo == "chip":
+        _estrelas(d, t, 50)
+        cx, cy = W / 2, H * 0.4
+        d.rounded_rectangle((cx - 230, cy - 230, cx + 230, cy + 230), radius=24, fill=(30, 40, 60), outline=p["acento2"], width=8)
+        for k in range(8):
+            o = -200 + k * 57
+            for s_ in (-1, 1):
+                d.rectangle((cx + o - 10, cy + s_ * 230, cx + o + 10, cy + s_ * 290), fill=(200, 200, 210)) if s_ > 0 else d.rectangle((cx + o - 10, cy - 290, cx + o + 10, cy - 230), fill=(200, 200, 210))
+                d.rectangle((cx + 230, cy + o - 10, cx + 290, cy + o + 10), fill=(200, 200, 210)) if s_ > 0 else d.rectangle((cx - 290, cy + o - 10, cx - 230, cy + o + 10), fill=(200, 200, 210))
+        for i in range(6):
+            for j in range(6):
+                on = (i * 7 + j * 3 + int(t * 6)) % 4 == 0
+                x, y = cx - 150 + i * 60, cy - 150 + j * 60
+                d.rectangle((x, y, x + 40, y + 40), fill=p["acento"] if on else (60, 74, 100))
+        if cena.get("medida"):
+            _rotulo_caixa(d, H * 0.62, str(cena["medida"]).upper(), p)
+    elif modo == "disco":
+        _estrelas(d, t, 90)
+        _disco_ouro(d, W / 2, H * 0.4, 300, t)
+        if cena.get("pergunta"):
+            s = 1 + 0.08 * math.sin(t * 4)
+            _centro_texto(d, W * 0.5, H * 0.13 + 60, "?", _f(int(170 * s)), p["acento"])
+    elif modo == "estrela":
+        _estrelas(d, t, 140)
+        ex, ey = W * 0.82, H * 0.2
+        _brilho_estrela(d, ex, ey, 34, (255, 110, 80), t)
+        u = 0.12 + 0.25 * f_
+        sx, sy = W * 0.12 + (ex - W * 0.12) * u, H * 0.6 + (ey - H * 0.6) * u
+        for k in range(14):                                       # o caminho pontilhado
+            v = k / 14
+            x, y = W * 0.12 + (ex - W * 0.12) * v, H * 0.6 + (ey - H * 0.6) * v
+            if v > u:
+                d.ellipse((x - 6, y - 6, x + 6, y + 6), fill=(255, 196, 36, 160))
+        _sonda(d, sx, sy, 150, t)
+    elif modo == "antena":
+        _ceu_noite(d, t, H * 0.72)
+        d.rectangle((0, H * 0.72, W, H), fill=(30, 40, 60))
+        ax, ay = W * 0.42, H * 0.5
+        d.polygon([(ax - 60, H * 0.72), (ax - 20, ay + 40), (ax + 20, ay + 40), (ax + 60, H * 0.72)], fill=(150, 156, 170))
+        d.chord((ax - 280, ay - 300, ax + 280, ay + 60), 0, 180, fill=(236, 238, 244))
+        d.line((ax, ay - 120, ax + 30, ay - 300), fill=(200, 204, 214), width=8)
+        forca = 1 - f_ if cena.get("apaga") else 1.0
+        sx, sy = W * 0.86, H * 0.16
+        for k in range(4):                                        # o sinal fraco chegando
+            u = (t * 0.5 + k / 4) % 1
+            x, y = sx + (ax + 30 - sx) * u, sy + (ay - 300 - sy) * u
+            d.ellipse((x - 10, y - 10, x + 10, y + 10), fill=(86, 214, 255, int(230 * forca)))
+        d.ellipse((sx - 8, sy - 8, sx + 8, sy + 8), fill=(255, 255, 255, int(255 * max(0.2, forca))))
+        if cena.get("medida"):
+            _rotulo_caixa(d, H * 0.66, str(cena["medida"]).upper(), p)
+    else:
+        _estrelas(d, t, 140)
+        tx, ty = W * 0.22, H * 0.58
+        sx, sy = W * 0.74, H * 0.24
+        _terra_bolinha(d, tx, ty, 130)
+        _sonda(d, sx, sy, 190, t)
+        for k in range(10):                                       # a distância pontilhada
+            v = (k + 0.5) / 10
+            x, y = tx + (sx - tx) * v, ty + (sy - ty) * v
+            d.ellipse((x - 5, y - 5, x + 5, y + 5), fill=(120, 140, 190))
+        if cena.get("onda", True):
+            u = (t * 0.35) % 1
+            ida = int(t * 0.35) % 2 == 0
+            v = u if ida else 1 - u
+            x, y = tx + (sx - tx) * v, ty + (sy - ty) * v
+            cor = p["acento2"] if ida else p["acento"]
+            for k in range(3):
+                r = 26 + k * 30
+                d.arc((x - r, y - r, x + r, y + r), 0, 360, fill=cor, width=6)
+        _pessoa(d, tx + 20, ty - 120, 110, p["fig"], t, "parado", fundo=p["fundo"])
+        if cena.get("pergunta"):
+            s = 1 + 0.08 * math.sin(t * 4)
+            _centro_texto(d, W * 0.5, H * 0.3, "?", _f(int(170 * s)), p["acento"])
+    if cena.get("rotulo"):
+        _rotulo_caixa(d, H * 0.14, str(cena["rotulo"]).upper(), p)
+
+
+QUADROS.update({"voyager": _voyager})
+
+
+# ---------------------------------------------------------------- araponga-da-amazônia (o pássaro mais barulhento)
+def _araponga_ave(d, x, y, s, t=0.0, olha=1, grita=0.0, cor=(246, 246, 250), femea=False):
+    """Araponga pousada: corpo branco, cabeça, bico largo e a barbela preta pendurada. "olha" 1 = para a direita,
+    -1 = de costas (para a esquerda). "grita" de 0 a 1 abre o bico. A fêmea é verde e sem barbela."""
+    if femea:
+        cor = (120, 160, 70)
+    d.ellipse((x - s * 0.5, y - s * 0.35, x + s * 0.5, y + s * 0.45), fill=cor)                      # corpo
+    d.polygon([(x - olha * s * 0.4, y + s * 0.1), (x - olha * s * 0.95, y + s * 0.45), (x - olha * s * 0.75, y + s * 0.55)], fill=cor)  # rabo
+    hx, hy = x + olha * s * 0.35, y - s * 0.45
+    d.ellipse((hx - s * 0.28, hy - s * 0.26, hx + s * 0.28, hy + s * 0.26), fill=cor)
+    d.ellipse((hx + olha * s * 0.05 - s * 0.05, hy - s * 0.1, hx + olha * s * 0.05 + s * 0.05, hy), fill=(20, 20, 24))
+    bx = hx + olha * s * 0.26
+    ab = s * 0.22 * grita
+    d.polygon([(bx, hy - s * 0.06 - ab * 0.4), (bx + olha * s * 0.28, hy - ab * 0.6), (bx, hy + s * 0.04)], fill=(40, 40, 46))
+    d.polygon([(bx, hy + s * 0.04), (bx + olha * s * 0.26, hy + s * 0.06 + ab * 0.6), (bx, hy + s * 0.1 + ab * 0.3)], fill=(40, 40, 46))
+    if not femea:                                                 # a barbela preta, balançando
+        bal = math.sin(t * 5) * s * 0.06
+        d.line((bx, hy + s * 0.08, bx + olha * s * 0.05 + bal, hy + s * 0.55), fill=(30, 30, 34), width=max(4, int(s * 0.07)))
+    for k in (-0.12, 0.12):
+        d.line((x + k * s, y + s * 0.42, x + k * s, y + s * 0.58), fill=(60, 60, 66), width=max(3, int(s * 0.04)))
+
+
+def _galho(d, y, x0=0, x1=None, cor=(90, 60, 40)):
+    x1 = W if x1 is None else x1
+    d.rounded_rectangle((x0, y, x1, y + 34), radius=17, fill=cor)
+    for k in range(5):
+        x = x0 + (x1 - x0) * (k + 0.5) / 5
+        d.ellipse((x - 50, y - 60, x + 50, y - 10), fill=(40, 120, 70))
+
+
+def _mata_fundo(d, t):
+    d.rectangle((0, 0, W, H), fill=(18, 60, 48))
+    for k in range(9):
+        rnd = random.Random(k + 300)
+        x = rnd.random() * W
+        r = 160 + rnd.random() * 160
+        y = rnd.random() * H * 0.7
+        d.ellipse((x - r, y - r, x + r, y + r), fill=(24 + k * 3, 84 + k * 4, 60))
+
+
+def _araponga(img, cena, t, dur, n, p):
+    """A araponga-da-amazônia. Sem modo: a ave num galho gritando para você, com anéis de som ("grita"; "pergunta").
+    Modos: "montanha" (as montanhas com mata e o ponto pulsando; "medida"), "tamanho" (a araponga ao lado de um pombo,
+    do mesmo tamanho), "medidor" (o aparelho de som com o número subindo; "medida"), "britadeira" (a britadeira
+    tremendo de um lado e a ave gritando mais alto do outro), "casal" (macho e fêmea no galho com a régua; "vira": ele
+    de costas; "grita": ele gira e grita; "foge": a fêmea voa; "medida") e "barriga" (a ave em raio-X com os músculos
+    da barriga em vermelho). "rotulo" em todos."""
+    d = ImageDraw.Draw(img, "RGBA")
+    modo = cena.get("modo", "")
+    f_ = _suave(t / max(0.1, dur * 0.85))
+    if modo == "montanha":
+        d.rectangle((0, 0, W, H), fill=(120, 180, 230))
+        for k, (cx, alt, cor) in enumerate(((W * 0.2, 0.32, (50, 110, 80)), (W * 0.65, 0.22, (40, 96, 70)), (W * 1.0, 0.36, (34, 84, 60)))):
+            d.polygon([(cx - W * 0.6, H * 0.72), (cx, H * alt), (cx + W * 0.6, H * 0.72)], fill=cor)
+        d.rectangle((0, H * 0.7, W, H), fill=(26, 76, 50))
+        for k in range(40):
+            rnd = random.Random(k)
+            x, y = rnd.random() * W, H * (0.5 + rnd.random() * 0.25)
+            d.ellipse((x - 40, y - 40, x + 40, y + 40), fill=(30, 110 + int(rnd.random() * 40), 60))
+        mx, my = W * 0.62, H * 0.36
+        r = 28 + 12 * math.sin(t * 5)
+        d.ellipse((mx - r, my - r, mx + r, my + r), fill=(220, 30, 40))
+        d.ellipse((mx - r * 2, my - r * 2, mx + r * 2, my + r * 2), outline=(220, 30, 40), width=6)
+        if cena.get("medida"):
+            _rotulo_caixa(d, H * 0.18, str(cena["medida"]).upper(), p)
+    elif modo == "tamanho":
+        _mata_fundo(d, t)
+        _galho(d, H * 0.52)
+        _araponga_ave(d, W * 0.3, H * 0.52 - 150, 260, t, olha=1, grita=0.3 + 0.3 * math.sin(t * 6))
+        px, py, s = W * 0.72, H * 0.52 - 150, 260                     # o pombo cinza
+        d.ellipse((px - s * 0.5, py - s * 0.35, px + s * 0.5, py + s * 0.45), fill=(140, 146, 160))
+        d.ellipse((px - s * 0.6, py - s * 0.75, px - s * 0.06, py - s * 0.2), fill=(120, 126, 140))
+        d.polygon([(px - s * 0.6, py - s * 0.5), (px - s * 0.8, py - s * 0.45), (px - s * 0.6, py - s * 0.4)], fill=(60, 60, 66))
+        d.ellipse((px - s * 0.42, py - s * 0.6, px - s * 0.34, py - s * 0.52), fill=(240, 120, 40))
+        d.line((W * 0.12, H * 0.32, W * 0.88, H * 0.32), fill=p["acento"], width=8)
+        _centro_texto(d, W / 2, H * 0.27, "=", _f(120), p["acento"])
+    elif modo == "medidor":
+        _mata_fundo(d, t)
+        _galho(d, H * 0.3, x0=W * 0.4)
+        _araponga_ave(d, W * 0.72, H * 0.3 - 150, 220, t, olha=-1, grita=0.5 + 0.5 * abs(math.sin(t * 4)))
+        _anel_som(d, W * 0.55, H * 0.2, t, (255, 196, 36), n=4, vel=300, max_r=600, larg=8)
+        cx, cy = W * 0.32, H * 0.48                                     # o aparelho
+        d.rounded_rectangle((cx - 170, cy - 160, cx + 170, cy + 220), radius=30, fill=(30, 34, 44), outline=(200, 204, 214), width=6)
+        d.rectangle((cx - 130, cy - 120, cx + 130, cy + 10), fill=(140, 220, 160))
+        for k in range(8):                                              # barras do volume subindo (sem número)
+            on = k < int(8 * (0.3 + 0.7 * abs(math.sin(t * 3))))
+            d.rectangle((cx - 115 + k * 30, cy - 20 - k * 11, cx - 95 + k * 30, cy - 10), fill=(220, 40, 50) if on and k > 5 else ((20, 80, 40) if on else (110, 170, 130)))
+        d.ellipse((cx - 60, cy + 70, cx + 60, cy + 190), fill=(80, 84, 96))
+        d.line((cx, cy - 160, cx + 60, cy - 260), fill=(200, 204, 214), width=14)
+        d.ellipse((cx + 40, cy - 300, cx + 110, cy - 230), fill=(60, 64, 76))
+        if cena.get("medida"):
+            _rotulo_caixa(d, H * 0.66, str(cena["medida"]).upper(), p)
+    elif modo == "britadeira":
+        d.rectangle((0, 0, W, H), fill=(30, 36, 52))
+        d.rectangle((0, H * 0.66, W, H), fill=(90, 90, 96))
+        tr = math.sin(t * 60) * 8
+        bx, by = W * 0.25 + tr, H * 0.4
+        d.rectangle((bx - 40, by - 200, bx + 40, by + 120), fill=(240, 196, 40))
+        d.rectangle((bx - 140, by - 220, bx + 140, by - 180), fill=(60, 60, 66))
+        d.rectangle((bx - 12, by + 120, bx + 12, H * 0.66), fill=(180, 180, 190))
+        _anel_som(d, bx, by, t, (150, 150, 160), n=3, vel=200, max_r=260, larg=6)
+        _galho(d, H * 0.42, x0=W * 0.55)
+        _araponga_ave(d, W * 0.76, H * 0.42 - 150, 230, t, olha=-1, grita=0.6 + 0.4 * abs(math.sin(t * 4)))
+        _anel_som(d, W * 0.62, H * 0.3, t, (255, 196, 36), n=5, vel=360, max_r=700, larg=10)
+    elif modo == "casal":
+        _mata_fundo(d, t)
+        _galho(d, H * 0.5)
+        mx, fx = W * 0.68, W * 0.26
+        vira, grita, foge = cena.get("vira"), cena.get("grita"), cena.get("foge")
+        olha = 1 if vira else -1
+        g = 0.0
+        if grita:
+            g = 0.6 + 0.4 * abs(math.sin(t * 5))
+            olha = -1 if t > dur * 0.25 else 1
+        _araponga_ave(d, mx, H * 0.5 - 150, 240, t, olha=olha, grita=g)
+        if grita and olha == -1:
+            _anel_som(d, mx - 220, H * 0.5 - 260, t, (255, 196, 36), n=5, vel=380, max_r=700, larg=10)
+        fy = H * 0.5 - 140
+        if foge:
+            u = f_
+            fy -= u * H * 0.3
+            fxx = fx - u * W * 0.25
+            for s_ in (-1, 1):                                           # asas batendo
+                a = math.sin(t * 18) * 0.6
+                d.polygon([(fxx, fy), (fxx + s_ * 150, fy - 60 - a * 80), (fxx + s_ * 120, fy + 20)], fill=(110, 150, 64))
+            _araponga_ave(d, fxx, fy, 200, t, olha=-1, femea=True)
+        else:
+            _araponga_ave(d, fx, fy, 200, t, olha=1, femea=True)
+        if cena.get("medida"):
+            y = H * 0.6
+            d.line((fx, y, mx, y), fill=p["acento"], width=8)
+            for x in (fx, mx):
+                d.line((x, y - 24, x, y + 24), fill=p["acento"], width=8)
+            _rotulo_caixa(d, H * 0.66, str(cena["medida"]).upper(), p)
+    elif modo == "barriga":
+        d.rectangle((0, 0, W, H), fill=(10, 20, 40))
+        cx, cy, s = W / 2, H * 0.42, 560
+        _araponga_ave(d, cx, cy, s, t, olha=1, cor=(70, 110, 160))
+        for k in range(6):                                              # costelas e os músculos da barriga
+            y = cy - s * 0.1 + k * s * 0.07
+            meia = s * 0.38 * math.sqrt(max(0.05, 1 - ((y - cy - s * 0.05) / (s * 0.42)) ** 2))
+            d.line((cx - meia, y, cx + meia, y), fill=(230, 236, 250), width=8)
+        pulsa = 0.5 + 0.5 * math.sin(t * 6)
+        for k in range(4):
+            y = cy + s * 0.1 + k * s * 0.07
+            d.rounded_rectangle((cx - s * 0.22, y, cx + s * 0.22, y + s * 0.05), radius=12, fill=(220, 40, 50, int(150 + 100 * pulsa)))
+    else:                                                                # a ave gritando para você
+        _mata_fundo(d, t)
+        _galho(d, H * 0.36, x0=W * 0.3)
+        g = 0.5 + 0.5 * abs(math.sin(t * 4)) if cena.get("grita", True) else 0.1
+        _araponga_ave(d, W * 0.7, H * 0.36 - 160, 280, t, olha=-1, grita=g)
+        if cena.get("grita", True):
+            _anel_som(d, W * 0.5, H * 0.26, t, (255, 196, 36), n=5, vel=380, max_r=900, larg=10)
+        px, chao = W * 0.24, H * 0.7
+        _pessoa(d, px, chao, 340, p["fig"], t, "tremendo", fundo=p["fundo"])
+        if cena.get("pergunta"):
+            s = 1 + 0.08 * math.sin(t * 4)
+            _centro_texto(d, W * 0.24, H * 0.42, "?", _f(int(160 * s)), p["acento"])
+    if cena.get("rotulo"):
+        _rotulo_caixa(d, H * 0.14, str(cena["rotulo"]).upper(), p)
+
+
+QUADROS.update({"araponga": _araponga})
+
+
+# ---------------------------------------------------------------- o chão mais quente (deserto de Lut, Irã)
+def _sol_forte(d, x, y, r, t):
+    for k in range(12):
+        a = k * math.pi / 6 + t * 0.3
+        d.line((x + math.cos(a) * r * 1.2, y + math.sin(a) * r * 1.2, x + math.cos(a) * r * 1.7, y + math.sin(a) * r * 1.7), fill=(255, 210, 80), width=12)
+    d.ellipse((x - r, y - r, x + r, y + r), fill=(255, 220, 90))
+
+
+def _pedrinhas(d, y0, y1, seed=3, n=160, esc=1.0):
+    for k in range(n):
+        rnd = random.Random(k + seed)
+        x, y = rnd.random() * W, y0 + rnd.random() * (y1 - y0)
+        r = (10 + rnd.random() * 22) * esc * (0.6 + 0.6 * (y - y0) / max(1, y1 - y0))
+        c = 34 + int(rnd.random() * 30)
+        d.ellipse((x - r, y - r * 0.7, x + r, y + r * 0.7), fill=(c, c - 6, c - 10))
+
+
+def _ondas_calor(d, y0, y1, t):
+    for k in range(7):
+        y = y0 + (y1 - y0) * k / 7
+        pts = [(x, y + math.sin(x / 60 + t * 5 + k) * 10) for x in range(0, W + 20, 20)]
+        d.line(pts, fill=(255, 200, 140, 60), width=4)
+
+
+def _quente(img, cena, t, dur, n, p):
+    """O chão mais quente medido por satélite (deserto de Lut, Irã). Sem modo: o deserto de pedrinhas escuras com o sol
+    forte, o ar tremendo e você em pé ("pergunta"). Modos: "mapa" (a Terra girando com o ponto vermelho no Irã;
+    "medida"), "satelite" (o satélite passando e o chão ficando colorido de calor; "medida"), "termometro" (o termômetro
+    subindo, vermelho; "medida"), "anos" (7 cartões de 2003 a 2009 e os 5 do Lut acendendo), "pedras" (as pedrinhas de
+    perto com os raios do sol entrando e quase nenhum voltando) e "chao_ar" (você no deserto com um termômetro no chão
+    e outro na altura da cabeça; "chao" e "ar": os textos de cada um, o do ar só aparece se vier). "rotulo"."""
+    d = ImageDraw.Draw(img, "RGBA")
+    modo = cena.get("modo", "")
+    f_ = _suave(t / max(0.1, dur * 0.85))
+    if modo == "mapa":
+        _estrelas(d, t, 90)
+        cx, cy, r = W / 2, H * 0.4, 330
+        d.ellipse((cx - r, cy - r, cx + r, cy + r), fill=(40, 100, 190))
+        d.polygon([(cx - 120, cy - 220), (cx + 160, cy - 260), (cx + 260, cy - 60), (cx + 140, cy + 140), (cx - 60, cy + 60), (cx - 220, cy - 40)], fill=(200, 160, 100))
+        d.polygon([(cx - 260, cy + 40), (cx - 80, cy + 120), (cx - 120, cy + 280), (cx - 220, cy + 220)], fill=(190, 150, 90))
+        mx, my = cx + 60, cy - 70
+        rr = 26 + 12 * math.sin(t * 5)
+        d.ellipse((mx - rr, my - rr, mx + rr, my + rr), fill=(220, 30, 40))
+        d.ellipse((mx - rr * 2, my - rr * 2, mx + rr * 2, my + rr * 2), outline=(220, 30, 40), width=6)
+        _centro_texto(d, mx, my - 110, "IRÃ", _f(64), p["fig"])
+        if cena.get("medida"):
+            _rotulo_caixa(d, H * 0.66, str(cena["medida"]).upper(), p)
+    elif modo == "satelite":
+        _estrelas(d, t, 80)
+        horiz = H * 0.56
+        d.ellipse((-W * 0.6, horiz, W * 1.6, horiz + W * 1.4), fill=(190, 150, 100))
+        sx = W * (0.15 + 0.7 * f_)
+        sy = H * 0.24
+        for k in range(16):                                        # o chão "esquentando" por onde passou
+            x = W * k / 16
+            if x < sx:
+                q = 0.5 + 0.5 * math.sin(k * 1.7)
+                d.rectangle((x, horiz + 40 + 30 * abs(math.sin(k)), x + W / 16, horiz + 160), fill=(255, int(80 + 120 * q), 40, 160))
+        d.polygon([(sx - 20, sy + 30), (sx + 20, sy + 30), (sx + 180, horiz + 60), (sx - 180, horiz + 60)], fill=(255, 196, 36, 60))
+        d.rectangle((sx - 40, sy - 30, sx + 40, sy + 30), fill=(200, 190, 120))
+        for s_ in (-1, 1):
+            d.rectangle((min(sx + s_ * 60, sx + s_ * 180), sy - 22, max(sx + s_ * 60, sx + s_ * 180), sy + 22), fill=(40, 70, 160), outline=(150, 180, 230), width=4)
+        if cena.get("medida"):
+            _rotulo_caixa(d, H * 0.44, str(cena["medida"]).upper(), p)
+    elif modo == "termometro":
+        d.rectangle((0, 0, W, H), fill=(60, 30, 30))
+        _sol_forte(d, W * 0.78, H * 0.2, 80, t)
+        _ondas_calor(d, H * 0.3, H * 0.65, t)
+        _termometro(d, W * 0.4, H * 0.14, 760, 0.1 + 0.85 * f_, p, cor=(230, 40, 40))
+        if cena.get("medida"):
+            _rotulo_caixa(d, H * 0.68, str(cena["medida"]).upper(), p)
+    elif modo == "anos":
+        d.rectangle((0, 0, W, H), fill=(40, 24, 24))
+        lut = {2004, 2005, 2006, 2007, 2009}
+        for k, ano in enumerate(range(2003, 2010)):
+            col, lin = k % 3, k // 3
+            x, y = W * (0.2 + col * 0.3), H * (0.22 + lin * 0.15)
+            if k == 6:
+                x = W * 0.5
+            on = ano in lut and f_ > (k / 7) * 0.9
+            d.rounded_rectangle((x - 140, y - 90, x + 140, y + 90), radius=20, fill=(220, 60, 40) if on else (70, 60, 70))
+            _centro_texto(d, x, y - 30, str(ano), _f(56, True), p["fig"])
+            _centro_texto(d, x, y + 40, "LUT" if ano in lut and on else ("—" if ano not in lut else ""), _f(44), (255, 230, 160))
+    elif modo == "pedras":
+        d.rectangle((0, 0, W, H), fill=(130, 90, 60))
+        _sol_forte(d, W * 0.2, H * 0.14, 70, t)
+        sup = H * 0.4
+        d.rectangle((0, sup, W, H), fill=(70, 56, 46))
+        _pedrinhas(d, sup, H * 0.7, n=90, esc=2.4)
+        for k in range(7):                                         # raios entrando
+            x0 = W * (0.2 + k * 0.1)
+            u = (t * 0.8 + k * 0.13) % 1
+            xa, ya = W * 0.2 + (x0 + 200 - W * 0.2) * u, H * 0.14 + (sup + 60 - H * 0.14) * u
+            d.line((W * 0.2 + (x0 + 200 - W * 0.2) * max(0, u - 0.25), H * 0.14 + (sup + 60 - H * 0.14) * max(0, u - 0.25), xa, ya), fill=(255, 220, 90), width=10)
+        u = (t * 0.8) % 1                                          # um só voltando, fraco
+        d.line((W * 0.8, sup, W * 0.8 + 120 * u, sup - 300 * u), fill=(255, 220, 90, 90), width=6)
+        _ondas_calor(d, sup - 100, sup + 200, t)
+        if cena.get("medida"):
+            _rotulo_caixa(d, H * 0.66, str(cena["medida"]).upper(), p)
+    elif modo == "chao_ar":
+        d.rectangle((0, 0, W, H), fill=(150, 100, 60))
+        _sol_forte(d, W * 0.82, H * 0.16, 70, t)
+        sup = H * 0.6
+        d.rectangle((0, sup, W, H), fill=(80, 64, 50))
+        _pedrinhas(d, sup, H, n=80)
+        _ondas_calor(d, sup - 200, sup + 40, t)
+        _pessoa(d, W * 0.2, sup + 30, 440, p["fig"], t, "parado", fundo=p["fundo"])
+        x = W * 0.5
+        def caixa(cx, cy, nome, valor, cor):
+            d.rounded_rectangle((cx - 150, cy - 90, cx + 150, cy + 90), radius=24, fill=(8, 18, 46, 220))
+            _centro_texto(d, cx, cy - 40, nome, _f(48), p["fig"])
+            _centro_texto(d, cx, cy + 34, valor, _f(60, True), cor)
+        if cena.get("ar"):
+            _termometro(d, x, H * 0.2, 300, 0.2 + 0.4 * f_, p, cor=(255, 170, 40))
+            caixa(W * 0.78, H * 0.27, "AR", str(cena["ar"]).upper(), (255, 196, 36))
+        _termometro(d, x, sup - 260, 220, 0.2 + 0.8 * _suave(t / max(0.1, dur * 0.6)), p, cor=(230, 40, 40))
+        if cena.get("chao"):
+            caixa(W * 0.78, sup - 160, "CHÃO", str(cena["chao"]).upper(), (255, 90, 70))
+    else:                                                          # você no deserto, ao sol
+        d.rectangle((0, 0, W, H), fill=(170, 110, 60))
+        _sol_forte(d, W * 0.74, H * 0.18, 90, t)
+        sup = H * 0.52
+        d.rectangle((0, sup, W, H), fill=(76, 60, 48))
+        _pedrinhas(d, sup, H * 0.95, n=160)
+        _ondas_calor(d, sup - 260, sup + 100, t)
+        px, chao = W * 0.4, H * 0.7
+        _pessoa(d, px, chao, 360, p["fig"], t, "tremendo", fundo=p["fundo"])
+        for k in range(3):                                         # suor/vapor subindo do chão
+            u = (t * 0.6 + k / 3) % 1
+            x = px - 60 + k * 60
+            d.ellipse((x - 10, chao - 10 - u * 120, x + 10, chao + 10 - u * 120), fill=(255, 220, 180, int(200 * (1 - u))))
+        if cena.get("pergunta"):
+            s = 1 + 0.08 * math.sin(t * 4)
+            _centro_texto(d, px + 200, H * 0.4, "?", _f(int(160 * s)), p["acento"])
+    if cena.get("rotulo"):
+        _rotulo_caixa(d, H * 0.14, str(cena["rotulo"]).upper(), p)
+
+
+QUADROS.update({"quente": _quente})
