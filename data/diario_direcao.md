@@ -724,3 +724,12 @@
 - **Aviso no Telegram:** mandado (run 46861287387): /aprovar 26 até 10h30 e /aprovar 25 até ~16h; depois 27, 28, 30, 31 e 29.
 - **Aprendizado (Analista):** quanto mais curta a isca, mais segura (20 s ≈ 70 a 75%; 25 a 27 s ≈ 60%). Ajuste de isca começa cortando para ~30 palavras.
 - **Ferramenta:** clone novo em /home/claude/terror-bot-git (add_repo não existe na sessão; o clone funcionou direto). Sem subagentes; papéis em sequência.
+
+## 02/12 (10h55): rodada do Revisor e do Publicador
+- **Decisões do Vitor desde as 07h40:** nenhuma. Os roteiros nº 25 a 31 seguem pendentes; nada com status "refazer". Histórico da Mesa sem linha nova.
+- **Revisor:** os "renderizado" (12, 13, 15, 16, 17, 18) já foram postados (vídeos 19 a 24). Nenhum refazer-video do terror desde 45833867073 (26/11); os renders de hoje (46885685413, 46886363520, 46887313986) são do ESFR. Nada "renderizando". Nada a revisar.
+- **Publicador:** nenhum vídeo novo para mandar. Fila `itens` vazia: a isca das 11h47 de hoje (nº 26) perdeu o prazo das 10h30; o principal das 18h47 (nº 25, protocolo) depende de /aprovar 25 até ~16h. Há roteiros esperando o Vitor e o aviso das 07h40 (run 46861287387) já pediu isso, então não mandei aviso novo.
+- **Roteirista:** nada com status "refazer".
+- **Mesa do Gerente:** conferida, sem mudança ("Aguardando" já tem só os nº 25 a 31; Histórico sem decisão nova).
+- **Aviso no Telegram:** não mandado.
+- **Ferramenta:** clone novo em /home/claude/terror-bot-git (add_repo não existe na sessão; o clone funcionou direto). Sem subagentes; papéis em sequência.
