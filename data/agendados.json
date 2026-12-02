@@ -3962,5 +3962,117 @@
    ]
   },
   "thumb_reaplicada": true
+ },
+ {
+  "id": "4O2-72za0vE",
+  "publicar_em": "2026-12-02T23:17:00Z",
+  "canal": "esfr",
+  "roteiro": {
+   "formato": "voce",
+   "paleta": "ciencia",
+   "parte": "E SE...",
+   "tipo": "historia",
+   "clima": "curioso",
+   "voz": "Puck",
+   "canal": "esfr",
+   "trilha": "propria",
+   "trilha_volume": 0.3,
+   "titulo": "E se você entrasse numa caverna de cristais gigantes?",
+   "titulo_youtube": "A CAVERNA com cristais de 11 METROS 💎 #shorts",
+   "legenda_post": "A Caverna dos Cristais fica na mina de Naica, no México, a uns 300 metros de profundidade. Mineiros a acharam por acaso em 2000, abrindo um túnel. Os maiores cristais têm uns 11 metros de comprimento e 1 metro de largura. Lá dentro, a temperatura fica em uns 58 °C e a umidade passa de 90%, e sem proteção não dá para ficar mais de 10 minutos. Os cristais são de gipsita (selenita), tão mole que a unha risca. Eles cresceram debaixo d'água quente, aquecida pelo magma que fica de 3 a 5 km abaixo, por muitas centenas de milhares de anos. Em 2015, a mina parou, as bombas foram desligadas e as cavernas voltaram a ficar debaixo d'água. Você entraria? 👇\n\nFontes: National Geographic (Stefan Lovgren, \"Giant Crystal Cave's Mystery Solved\", abr/2007); Live Science (\"Cave of Crystals: The deadly cavern in Mexico dubbed 'the Sistine Chapel of crystals'\"); ExplorersWeb (Andrew Marshall, \"Natural Wonders: Cave of Crystals\", set/2024).\n#ciencia #cristais #caverna #mexico #curiosidades #ese",
+   "thumb_arte": "cristais",
+   "thumb_texto": "E SE VOCÊ ENTRASSE|NESTA CAVERNA?",
+   "cenas": [
+    {
+     "narracao": "E se você entrasse numa caverna cheia de cristais gigantes?",
+     "quadro": "cristais",
+     "thumb": true
+    },
+    {
+     "narracao": "Ela existe, no México, uns trezentos metros abaixo do chão.",
+     "quadro": "cristais",
+     "modo": "corte",
+     "medida": "300 M"
+    },
+    {
+     "narracao": "Mineiros acharam por acaso, em 2000, abrindo um túnel.",
+     "quadro": "cristais",
+     "modo": "tunel",
+     "medida": "2000"
+    },
+    {
+     "narracao": "Os maiores têm uns onze metros de comprimento e um de largura.",
+     "quadro": "cristais",
+     "modo": "escala",
+     "medida": "11 M x 1 M"
+    },
+    {
+     "narracao": "Lá dentro faz uns cinquenta e oito graus.",
+     "quadro": "numero",
+     "de": 20,
+     "ate": 58,
+     "antes": "UNS",
+     "unidade": "°C"
+    },
+    {
+     "narracao": "E a umidade passa de noventa por cento.",
+     "quadro": "numero",
+     "de": 0,
+     "ate": 90,
+     "antes": "MAIS DE",
+     "unidade": "% de umidade"
+    },
+    {
+     "narracao": "Sem proteção, não dá pra ficar mais de dez minutos.",
+     "quadro": "cristais",
+     "modo": "relogio",
+     "medida": "10 MINUTOS",
+     "alerta": true
+    },
+    {
+     "narracao": "E os cristais são tão moles que a unha risca.",
+     "quadro": "cristais",
+     "modo": "unha"
+    },
+    {
+     "narracao": "Eles cresceram debaixo d'água quente...",
+     "quadro": "cristais",
+     "modo": "agua",
+     "cresce": true
+    },
+    {
+     "narracao": "aquecida pelo magma, de três a cinco quilômetros abaixo.",
+     "quadro": "cristais",
+     "modo": "corte",
+     "magma": true,
+     "medida": "3 A 5 KM ABAIXO"
+    },
+    {
+     "narracao": "Foram muitas centenas de milhares de anos crescendo.",
+     "quadro": "cristais",
+     "modo": "agua",
+     "cresce": true
+    },
+    {
+     "narracao": "Em 2015, a mina parou e as bombas foram desligadas.",
+     "quadro": "cristais",
+     "modo": "agua",
+     "bomba": true,
+     "medida": "2015"
+    },
+    {
+     "narracao": "E a caverna voltou a ficar debaixo d'água.",
+     "quadro": "cristais",
+     "modo": "agua",
+     "inunda": true
+    },
+    {
+     "narracao": "Se ela secasse de novo, você entraria?",
+     "quadro": "cristais",
+     "pergunta": true
+    }
+   ]
+  },
+  "thumb_reaplicada": true
  }
 ]
