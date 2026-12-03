@@ -1,0 +1,104 @@
+{
+  "formato": "voce",
+  "paleta": "ciencia",
+  "parte": "E SE...",
+  "tipo": "historia",
+  "clima": "curioso",
+  "voz": "Puck",
+  "canal": "esfr",
+  "trilha": "propria",
+  "trilha_volume": 0.3,
+  "titulo": "E se você achasse um ser vivo numa água a sessenta e três graus?",
+  "titulo_youtube": "A AMEBA DE FOGO vive a 63 °C e bateu um recorde 🔥🦠 #shorts",
+  "legenda_post": "Em fontes quentes do Parque Nacional Vulcânico Lassen, na Califórnia (EUA), cientistas coletaram amostras de 2023 a 2025 e criaram em laboratório. Ali apareceu uma ameba que ninguém conhecia: a Incendiamoeba cascadensis, a \"ameba de fogo das Cascatas\", nome das montanhas vulcânicas onde ela foi achada. Ela cresce e se divide a 63 °C. Até então, nenhum ser de célula complexa (eucarioto) se multiplicava acima de 60 °C, recorde de algumas algas e fungos. A 70 °C, ela se fecha numa capa protetora e fica dormente; depois de 5 minutos assim, volta quando a temperatura baixa. Mas a 80 °C ela não sobrevive. Ela também muda de forma: uma mais lenta, que parece servir para buscar comida, e outra mais rápida, que parece servir para fugir quando a temperatura fica ruim. Micróbios mais simples vão bem mais longe: o recorde de toda a vida é de 122 °C. O estudo saiu em 22 de setembro de 2026 na revista Cell. Onde mais você acha que tem vida escondida assim?\n\nFontes: Science News (Jake Buehler, set/2026); Live Science (Skyler Ware, set/2026); NASA Science (\"NASA-Funded Research Finds Complex Life Defying Record Heat\", set/2026); Scientific American (Andrea Thompson). Estudo: Rappaport et al., Cell (2026).\n#ciencia #biologia #extremofilos #vida #recorde #curiosidades #ese",
+  "thumb_arte": "ameba",
+  "thumb_texto": "E SE ALGO VIVESSE|NESSA ÁGUA?",
+  "cenas": [
+    {
+      "narracao": "E se você achasse um ser vivo numa água a sessenta e três graus?",
+      "quadro": "ameba",
+      "thumb": true
+    },
+    {
+      "narracao": "Isso existe, nas fontes quentes de um parque vulcânico da Califórnia.",
+      "quadro": "ameba",
+      "modo": "fonte",
+      "medida": "CALIFÓRNIA, EUA"
+    },
+    {
+      "narracao": "Cientistas pegaram amostras de 2023 a 2025.",
+      "quadro": "ameba",
+      "modo": "lab",
+      "medida": "2023 A 2025"
+    },
+    {
+      "narracao": "E acharam uma ameba que ninguém conhecia.",
+      "quadro": "ameba",
+      "modo": "microscopio"
+    },
+    {
+      "narracao": "Ela se divide e cresce a sessenta e três graus.",
+      "quadro": "numero",
+      "de": 0,
+      "ate": 63,
+      "unidade": "°C"
+    },
+    {
+      "narracao": "Antes, nenhuma célula complexa se multiplicava acima de sessenta.",
+      "quadro": "comparar",
+      "itens": [
+        [
+          "Recorde antigo",
+          60
+        ],
+        [
+          "Ameba de fogo",
+          63
+        ]
+      ],
+      "unidade": "°C"
+    },
+    {
+      "narracao": "Por isso o apelido: ameba de fogo.",
+      "quadro": "ameba",
+      "modo": "divide",
+      "medida": "63 °C"
+    },
+    {
+      "narracao": "A setenta graus, ela se fecha numa capa e dorme.",
+      "quadro": "ameba",
+      "modo": "capa",
+      "medida": "70 °C"
+    },
+    {
+      "narracao": "Depois de cinco minutos assim, ela acorda quando esfria.",
+      "quadro": "ameba",
+      "modo": "acorda",
+      "medida": "5 MIN"
+    },
+    {
+      "narracao": "Mas a oitenta graus, nem ela aguenta.",
+      "quadro": "ameba",
+      "modo": "limite",
+      "medida": "80 °C",
+      "alerta": true
+    },
+    {
+      "narracao": "Ela ainda muda de forma: uma lenta, pra comer...",
+      "quadro": "ameba",
+      "modo": "formas",
+      "qual": "lenta"
+    },
+    {
+      "narracao": "e uma rápida, pra fugir do calor.",
+      "quadro": "ameba",
+      "modo": "formas",
+      "qual": "rapida"
+    },
+    {
+      "narracao": "Onde mais você acha que tem vida escondida assim?",
+      "quadro": "ameba",
+      "pergunta": true
+    }
+  ]
+}

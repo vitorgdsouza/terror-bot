@@ -215,6 +215,12 @@ def arte(r: dict, W: int = 1080, H: int = 1920) -> Image.Image:
         _araponga_thumb(img, W, H)
     elif tipo == "quente":
         _quente_thumb(img, W, H)
+    elif tipo == "cratera":
+        _cratera_thumb(img, W, H)
+    elif tipo == "falcao":
+        _falcao_thumb(img, W, H)
+    elif tipo == "ameba":
+        _ameba_thumb(img, W, H)
     elif tipo == "raspando":
         img = _raspando(img, W, H)
         d = ImageDraw.Draw(img)
@@ -1624,3 +1630,79 @@ def _quente_thumb(img, W, H):
     _voce_na_terra(d, ex, ey, R, int(W * 0.13), alt=190)
     _seta(d, int(W * 0.2), int(H * 0.47), int(ex + R * 0.25), int(topo + 30), larg=28)
     _numero_selo(d, W, H, "70,7°C", "O CHÃO, MEDIDO DO ESPAÇO", int(H * 0.235), int(H * 0.86) - 110)
+
+
+def _cratera_thumb(img, W, H):
+    """Vredefort: a rocha gigante em brasa caindo sobre a Terra, um anel de cratera enorme marcado no topo do planeta,
+    você pequeno com medo, a seta vermelha na rocha, "250 KM" e o selo."""
+    from .voce import _bola_fogo
+    ex, ey, R = _terra_baixo(img, W, H, seed=47, desce=1.2)
+    topo = ey - R
+    gl = Image.new("RGBA", img.size, (0, 0, 0, 0))
+    dg = ImageDraw.Draw(gl)
+    dg.ellipse((W * 0.45, H * 0.3, W * 1.05, H * 0.62), fill=(255, 120, 40, 170))
+    img.alpha_composite(gl.filter(ImageFilter.GaussianBlur(50)))
+    d = ImageDraw.Draw(img, "RGBA")
+    d.ellipse((ex - R * 0.55, topo + 10, ex + R * 0.55, topo + 150), outline=(230, 30, 40), width=12)   # o anel da cratera
+    d.ellipse((ex - R * 0.48, topo + 24, ex + R * 0.48, topo + 136), fill=(90, 60, 40, 200))
+    _bola_fogo(d, int(W * 0.72), int(H * 0.47), 150, 0.4, ang=-0.9, cauda=8)
+    _voce_na_terra(d, ex, ey, R, int(W * 0.13), alt=190)
+    _seta(d, int(W * 0.18), int(H * 0.52), int(W * 0.72) - 170, int(H * 0.47), larg=30)
+    _numero_selo(d, W, H, "250 KM", "A MAIOR CRATERA DA TERRA", int(H * 0.235), int(H * 0.86) - 110)
+
+
+def _falcao_thumb(img, W, H):
+    """Falcão-peregrino: o falcão enorme em mergulho caindo sobre a Terra, riscos de velocidade, você olhando para
+    cima, a seta vermelha, "389 KM/H" e o selo."""
+    import random
+    from .voce import _falcao_ave
+    ex, ey, R = _terra_baixo(img, W, H, seed=29, desce=1.22)
+    d = ImageDraw.Draw(img, "RGBA")
+    fx, fy = int(W * 0.62), int(H * 0.5)
+    for k in range(16):                                               # riscos de velocidade
+        rnd = random.Random(k + 4)
+        x = fx + (rnd.random() - 0.5) * 360
+        y0 = fy - 260 - rnd.random() * 300
+        d.line((x, y0, x, y0 + 160 + rnd.random() * 120), fill=(255, 255, 255, 170), width=8)
+    ave = Image.new("RGBA", (900, 900), (0, 0, 0, 0))               # de lado, asas abertas, apontando para baixo
+    _falcao_ave(ImageDraw.Draw(ave, "RGBA"), 450, 470, 330, 0.0, "voo", olha=1)
+    ave = ave.rotate(-55, resample=Image.BICUBIC)
+    img.alpha_composite(ave, (fx - 450, fy - 450))
+    d = ImageDraw.Draw(img, "RGBA")
+    chao = _voce_na_terra(d, ex, ey, R, int(W * 0.15), acao="parado", alt=190)
+    d.line((int(W * 0.15) + 18, chao - 120, int(W * 0.15) + 60, chao - 175), fill=(245, 245, 250), width=14)
+    _seta(d, int(W * 0.12), int(H * 0.42), fx - 120, fy, larg=30)
+    _numero_selo(d, W, H, "389 KM/H", "O ANIMAL MAIS RÁPIDO", int(H * 0.235), int(H * 0.86) - 110)
+
+
+def _ameba_thumb(img, W, H):
+    """Ameba de fogo: a fonte quente fumegando no topo da Terra, a lente gigante com a ameba, o termômetro vermelho,
+    você na beira, a seta vermelha, "63°C" e o selo."""
+    from .voce import _ameba_forma
+    ex, ey, R = _terra_baixo(img, W, H, seed=37, desce=1.2)
+    topo = ey - R
+    d = ImageDraw.Draw(img, "RGBA")
+    d.ellipse((ex - 220, topo - 10, ex + 220, topo + 70), fill=(60, 170, 190))
+    vap = Image.new("RGBA", img.size, (0, 0, 0, 0))
+    dv = ImageDraw.Draw(vap)
+    for k in range(7):
+        x, y = ex - 180 + k * 60, topo - 60 - (k % 3) * 70
+        dv.ellipse((x - 70, y - 70, x + 70, y + 70), fill=(255, 255, 255, 120))
+    img.alpha_composite(vap.filter(ImageFilter.GaussianBlur(14)))
+    lx, ly, lr = int(W * 0.6), int(H * 0.47), 230
+    lente = Image.new("RGBA", img.size, (0, 0, 0, 0))
+    dl = ImageDraw.Draw(lente, "RGBA")
+    dl.ellipse((lx - lr, ly - lr, lx + lr, ly + lr), fill=(200, 236, 220, 255))
+    _ameba_forma(dl, lx, ly, 150, 0.6)
+    img.alpha_composite(lente)
+    d = ImageDraw.Draw(img, "RGBA")
+    d.ellipse((lx - lr, ly - lr, lx + lr, ly + lr), outline=(30, 34, 44), width=22)
+    d.line((lx - 60, ly + lr, ex + 40, topo + 10), fill=(255, 255, 255, 150), width=6)
+    cx, top, alt = int(W * 0.16), int(H * 0.33), int(H * 0.2)             # termômetro vermelho
+    d.rounded_rectangle((cx - 45, top, cx + 45, top + alt), radius=45, fill=(246, 246, 250))
+    d.ellipse((cx - 80, top + alt - 40, cx + 80, top + alt + 120), fill=(246, 246, 250))
+    d.ellipse((cx - 60, top + alt - 20, cx + 60, top + alt + 100), fill=(230, 30, 40))
+    d.rounded_rectangle((cx - 20, top + 40, cx + 20, top + alt + 10), radius=20, fill=(230, 30, 40))
+    _voce_na_terra(d, ex, ey, R, int(W * 0.1), acao="parado", alt=170)
+    _seta(d, int(W * 0.97), int(H * 0.78), lx + 120, ly + lr - 30, larg=30)
+    _numero_selo(d, W, H, "63°C", "RECORDE DA VIDA COMPLEXA", int(H * 0.235), int(H * 0.86) - 110)
