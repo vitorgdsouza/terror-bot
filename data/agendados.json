@@ -4286,5 +4286,117 @@
    ]
   },
   "thumb_reaplicada": true
+ },
+ {
+  "id": "gXgKwr2gyto",
+  "publicar_em": "2026-12-03T23:17:00Z",
+  "canal": "esfr",
+  "roteiro": {
+   "formato": "voce",
+   "paleta": "ciencia",
+   "parte": "E SE...",
+   "tipo": "historia",
+   "clima": "curioso",
+   "voz": "Puck",
+   "canal": "esfr",
+   "trilha": "propria",
+   "trilha_volume": 0.3,
+   "titulo": "E se você pisasse descalço num chão a setenta graus?",
+   "titulo_youtube": "O CHÃO MAIS QUENTE da Terra chegou a 70,7 °C 🔥 #shorts",
+   "legenda_post": "De 2003 a 2009, cientistas analisaram as medidas de temperatura da superfície do planeta inteiro feitas pelo sensor MODIS, dos satélites Terra e Aqua, da NASA. O ponto mais quente foi o deserto de Lut, no Irã: em 2005, o chão chegou a 70,7 °C. O Lut foi o mais quente em 5 dos 7 anos; nos outros, ganharam Queensland, na Austrália (69,3 °C em 2003), e a bacia de Turpan, na China (66,8 °C em 2008). O segredo são as pedrinhas escuras e o chão seco: eles absorvem quase toda a energia do Sol e refletem pouco. O chão fica muito mais quente que o ar: em junho de 1915, em Tucson, no Arizona (EUA), o solo logo abaixo da superfície marcou 71,5 °C ao meio-dia, enquanto o ar a pouco mais de 1 metro estava em 42,5 °C. Quanto tempo você aguentaria em pé lá? 👇\n\nFontes: NASA Earth Observatory (\"Where is the Hottest Place on Earth?\", abr/2012); NASA Scientific Visualization Studio (\"Hottest Place On Earth?\", mai/2012). Estudo: Mildrexler, Zhao e Running, Bulletin of the American Meteorological Society (2011).\n#ciencia #deserto #calor #recorde #curiosidades #ese",
+   "thumb_arte": "quente",
+   "thumb_texto": "E SE VOCÊ PISASSE|NESTE CHÃO?",
+   "cenas": [
+    {
+     "narracao": "E se você pisasse descalço num chão a setenta graus?",
+     "quadro": "quente",
+     "thumb": true
+    },
+    {
+     "narracao": "Esse chão existe: o deserto de Lut, no Irã.",
+     "quadro": "quente",
+     "modo": "mapa",
+     "medida": "DESERTO DE LUT"
+    },
+    {
+     "narracao": "De 2003 a 2009, satélites da NASA mediram o chão do planeta.",
+     "quadro": "quente",
+     "modo": "satelite",
+     "medida": "2003 A 2009"
+    },
+    {
+     "narracao": "O ponto mais quente foi lá, em 2005:",
+     "quadro": "quente",
+     "modo": "termometro",
+     "medida": "2005"
+    },
+    {
+     "narracao": "setenta vírgula sete graus.",
+     "quadro": "numero",
+     "de": 20,
+     "ate": 70.7,
+     "unidade": "°C"
+    },
+    {
+     "narracao": "E o Lut foi o mais quente em cinco dos sete anos.",
+     "quadro": "quente",
+     "modo": "anos"
+    },
+    {
+     "narracao": "Nos outros dois, ganharam a Austrália e a China.",
+     "quadro": "comparar",
+     "itens": [
+      [
+       "China",
+       66.8
+      ],
+      [
+       "Austrália",
+       69.3
+      ],
+      [
+       "Lut, Irã",
+       70.7
+      ]
+     ],
+     "unidade": "°C",
+     "numeros": false
+    },
+    {
+     "narracao": "O segredo são pedrinhas escuras e chão seco...",
+     "quadro": "quente",
+     "modo": "pedras"
+    },
+    {
+     "narracao": "que absorvem quase todo o sol e refletem pouco.",
+     "quadro": "quente",
+     "modo": "pedras"
+    },
+    {
+     "narracao": "E o chão fica muito mais quente que o ar.",
+     "quadro": "quente",
+     "modo": "chao_ar"
+    },
+    {
+     "narracao": "Em 1915, no Arizona, o chão marcou setenta e um graus e meio...",
+     "quadro": "quente",
+     "modo": "chao_ar",
+     "chao": "71,5 °C"
+    },
+    {
+     "narracao": "enquanto o ar estava em quarenta e dois e meio.",
+     "quadro": "quente",
+     "modo": "chao_ar",
+     "chao": "71,5 °C",
+     "ar": "42,5 °C"
+    },
+    {
+     "narracao": "Quanto tempo você aguentaria em pé lá?",
+     "quadro": "quente",
+     "pergunta": true
+    }
+   ]
+  },
+  "thumb_reaplicada": true
  }
 ]
