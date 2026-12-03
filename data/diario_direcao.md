@@ -748,3 +748,16 @@
 
 ## 02/12 (18h41): conferência do agendamento da tarde (Publicador)
 - Fila `itens` vazia e a execução das 18h31 ainda não tinha rodado (atraso do cron). Nenhum protocolo/história aprovado, então a faixa das 18h47 ficou vazia; não pus outro tipo no lugar. Dia fechou com 0 posts. Avisei o Vitor (push + Telegram, run 46976995955): /aprovar 25, 31 ou 28 para o principal e 27 para a isca (roteiros, precisam de render).
+
+## 03/12 (07h40): rodada da manhã da equipe
+- **Decisões do Vitor desde a última rodada (02/12 18h41):** nenhuma. Os roteiros nº 25 a 31 seguem pendentes (o mais antigo desde 27/11); nada com status "refazer". **Quarta 02/12 também ficou sem post**: são 5 dias sem vídeo (29/11 a hoje). Histórico da Mesa sem linha nova.
+- **Analista** (papel feito por mim; relatório novo, run 47085761556): pauta em `data/pauta/2026-12-03.md`. Canal com 19.797 views (**+7** em 1 dia), 62 inscritos (+0). Protocolos de folclore trazem 8 inscritos cada; iscas de 20 a 27 s seguem com 60 a 70% assistido; histórias em ~41%. Tendências: nada novo.
+- **Dia do principal:** último principal postado foi o Turno (história, 28/11), então **hoje é protocolo** (nº 25). O mapa andou um dia: Roça Ep. 1 (nº 28) para sexta e Loira (nº 31) para sábado.
+- **Mapa:** Qui 3/12 nº 26 + nº 25 | Sex 4/12 nº 27 + nº 28 | Sáb 5/12 nº 30 + nº 31. Fila aprovada: 0 de 6; todas as 6 faixas têm roteiro esperando o Vitor.
+- **Roteirista:** 0 roteiros novos (os 6 pendentes cobrem os 3 dias; não acumular). Nada com "refazer". Skills de roteiro não carregadas porque nada foi escrito.
+- **Diretor de Arte:** nada novo. A cena `esp_loira_espelho` do nº 31 segue pedida (run 46252749748), com o close no espelho vazio de reserva.
+- **Render:** não renderizei.
+- **Mesa do Gerente:** coluna "Faixa" do "Aguardando" atualizada para o mapa novo (25 e 26 HOJE; 27 e 28 sexta; 30 e 31 sábado). Histórico sem mudança.
+- **Aviso no Telegram:** mandado (run 47086453859): /aprovar 26 até 10h30 e /aprovar 25 até ~16h; depois 27, 28, 30, 31 e 29.
+- **Aprendizado (Analista):** protocolo traz inscrito, isca traz view. Se o Vitor só puder aprovar um hoje, o de maior retorno é o nº 25.
+- **Ferramenta:** clone novo em /home/claude/terror-bot-git (o clone funcionou direto, sem add_repo). Sem subagentes; papéis em sequência.
