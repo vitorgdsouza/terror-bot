@@ -480,3 +480,4 @@
 - **Vídeo longo:** hoje é quinta; o planejamento é no domingo (o anotado em 29/11 segue valendo).
 - 03/12 12h03: Voyager 1 agendada para 12h17 (run 47134229451, id YhYXLKG9ygk, thumb ok e reaplicada no público às 12h18). Fila com 5. Próximo: araponga às 16h17.
 - 03/12 16h04: araponga agendada para 16h17 (run 47180944670, id QAUi-O8PFNE, thumb ok e reaplicada no público às 16h18). Fila com 4. Próximo: chão quente às 20h17.
+- 03/12 20h03: chão quente agendado para 20h17 (run 47223775257, id gXgKwr2gyto, thumb ok e reaplicada no público às 20h18). Fila com 3. Dia completo (3/3). Próximo: cratera amanhã às 12h17.
