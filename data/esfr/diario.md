@@ -479,3 +479,4 @@
 - **Testar depois:** cratera (impacto do passado, ameaça concreta) contra os recordes de hoje; falcão com o final "manda pra alguém" contra a araponga; a ameba (notícia de setembro) contra a Voyager. Narração em 115 a 121 palavras (43 a 53 s): perto da meta. Ideias sem uso: raio globular, Atacama, estrela morta girando a cada 8 minutos, a onda mais alta medida por boia (19 m, 2013; cuidado para não parecer repetição do megatsunami, que já tem "A MAIOR ONDA" no título).
 - **Vídeo longo:** hoje é quinta; o planejamento é no domingo (o anotado em 29/11 segue valendo).
 - 03/12 12h03: Voyager 1 agendada para 12h17 (run 47134229451, id YhYXLKG9ygk, thumb ok e reaplicada no público às 12h18). Fila com 5. Próximo: araponga às 16h17.
+- 03/12 16h04: araponga agendada para 16h17 (run 47180944670, id QAUi-O8PFNE, thumb ok e reaplicada no público às 16h18). Fila com 4. Próximo: chão quente às 20h17.
