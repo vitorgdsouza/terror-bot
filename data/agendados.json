@@ -4074,5 +4074,108 @@
    ]
   },
   "thumb_reaplicada": true
+ },
+ {
+  "id": "YhYXLKG9ygk",
+  "publicar_em": "2026-12-03T15:17:00Z",
+  "canal": "esfr",
+  "roteiro": {
+   "formato": "voce",
+   "paleta": "ciencia",
+   "parte": "E SE...",
+   "tipo": "historia",
+   "clima": "curioso",
+   "voz": "Puck",
+   "canal": "esfr",
+   "trilha": "propria",
+   "trilha_volume": 0.3,
+   "titulo": "E se você mandasse um oi e a resposta levasse dois dias?",
+   "titulo_youtube": "A VOYAGER 1 está a 24 HORAS-LUZ da Terra 🛰️ #shorts",
+   "legenda_post": "Em 18 de novembro de 2026, a sonda Voyager 1, lançada em 5 de setembro de 1977, chegou a um dia-luz da Terra: a luz leva 24 horas para ir daqui até ela. São cerca de 25,9 bilhões de quilômetros. Ela viaja a uns 61 mil km/h. Uma ordem mandada daqui leva 24 horas para chegar, e a resposta, mais 24 para voltar. Os três computadores dela têm 68 kilobytes de memória. Ela leva o Disco de Ouro, com sons e imagens da vida na Terra. A NASA estima que, no ano 40.272, ela passe a 1,7 ano-luz da estrela Gliese 445. Antes disso, por volta de 2036, ela vai estar tão longe que as antenas da NASA não vão mais conseguir captar o sinal dela. Se você pudesse gravar um recado no disco, o que diria? 👇\n\nFontes: NASA Scientific Visualization Studio (\"How Far Away Is Voyager 1? One Light-Day, Explained\", nov/2026); EarthSky (Kelly Kizer Whitt, \"Voyager 1 reaches 1 light-day from Earth!\", nov/2026); BBC Sky at Night Magazine (Alastair Gunn, nov/2026).\n#ciencia #espaco #voyager #nasa #curiosidades #ese",
+   "thumb_arte": "voyager",
+   "thumb_texto": "E SE A RESPOSTA|LEVASSE 2 DIAS?",
+   "cenas": [
+    {
+     "narracao": "E se você mandasse um oi e a resposta levasse dois dias?",
+     "quadro": "voyager",
+     "thumb": true
+    },
+    {
+     "narracao": "Isso já acontece com a Voyager 1, lançada em 1977.",
+     "quadro": "voyager",
+     "modo": "lancamento",
+     "medida": "1977"
+    },
+    {
+     "narracao": "Em 18 de novembro, ela chegou a um dia-luz da Terra.",
+     "quadro": "voyager",
+     "modo": "data"
+    },
+    {
+     "narracao": "A luz leva vinte e quatro horas pra chegar até ela.",
+     "quadro": "voyager",
+     "modo": "luz",
+     "ate": 24
+    },
+    {
+     "narracao": "São quase vinte e seis bilhões de quilômetros.",
+     "quadro": "numero",
+     "de": 0,
+     "ate": 26,
+     "antes": "QUASE",
+     "unidade": "BILHÕES DE KM"
+    },
+    {
+     "narracao": "Uma ordem daqui leva um dia pra chegar...",
+     "quadro": "voyager",
+     "modo": "comando",
+     "medida": "24 HORAS"
+    },
+    {
+     "narracao": "e a resposta, mais um dia pra voltar.",
+     "quadro": "voyager",
+     "modo": "comando",
+     "volta": true,
+     "medida": "+24 HORAS"
+    },
+    {
+     "narracao": "E ela pensa com só sessenta e oito kilobytes de memória.",
+     "quadro": "voyager",
+     "modo": "chip",
+     "medida": "68 KB"
+    },
+    {
+     "narracao": "E ela leva um disco de ouro com sons e imagens da Terra.",
+     "quadro": "voyager",
+     "modo": "disco"
+    },
+    {
+     "narracao": "Ela vai passar perto de outra estrela...",
+     "quadro": "voyager",
+     "modo": "estrela"
+    },
+    {
+     "narracao": "só no ano quarenta mil duzentos e setenta e dois.",
+     "quadro": "numero",
+     "de": 2026,
+     "ate": 40272,
+     "antes": "NO ANO"
+    },
+    {
+     "narracao": "Lá por 2036, nossas antenas não vão mais ouvir ela.",
+     "quadro": "voyager",
+     "modo": "antena",
+     "apaga": true,
+     "medida": "2036"
+    },
+    {
+     "narracao": "Se você pudesse gravar um recado no disco, o que diria?",
+     "quadro": "voyager",
+     "modo": "disco",
+     "pergunta": true
+    }
+   ]
+  },
+  "thumb_reaplicada": true
  }
 ]
