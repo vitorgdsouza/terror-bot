@@ -504,3 +504,4 @@
 - **Vídeo longo:** hoje é sexta; o planejamento é no domingo (o anotado em 29/11 segue valendo).
 - 04/12 12h03: cratera agendada para 12h17 (run 47360647405, id 4Ky2XTysnm8, thumb ok). O job caiu DEPOIS do upload, ao mandar o aviso no Telegram (Connection reset by peer): o vídeo já estava privado com publishAt 15:17Z e a thumb aplicada, mas a fila não foi baixada nem o agendados.json registrado. Ajustei à mão (fila e agendados.json). O Vitor não recebeu o aviso do Telegram desta vez. Fila com 5. Próximo: falcão às 16h17.
 - 04/12 12h18: cratera pública (status run 47363673214) e thumb reaplicada no público (thumb_id run 47363459196, 200).
+- 04/12 16h03: falcão agendado para 16h17 (run 47404337437, id TNNWYqNeE-M, thumb ok). Fila com 4. Próximo: ameba às 20h17.
