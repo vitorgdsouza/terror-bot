@@ -221,6 +221,12 @@ def arte(r: dict, W: int = 1080, H: int = 1920) -> Image.Image:
         _falcao_thumb(img, W, H)
     elif tipo == "ameba":
         _ameba_thumb(img, W, H)
+    elif tipo == "hoba":
+        _hoba_thumb(img, W, H)
+    elif tipo == "camarao":
+        _camarao_thumb(img, W, H)
+    elif tipo == "vidro":
+        _vidro_thumb(img, W, H)
     elif tipo == "raspando":
         img = _raspando(img, W, H)
         d = ImageDraw.Draw(img)
@@ -1275,7 +1281,7 @@ def _tunguska_thumb(img, W, H):
 
 def _numero_selo(d, W, H, num, selo, y_num, y_selo, x_num=None):
     """UM número grande em amarelo e um selo vermelho com o fato mais chocante."""
-    fb = ImageFont.truetype(str(FONTE), 190)
+    fb = _fonte(num, W * 0.9, 190)                         # número largo encolhe para não sair da tela
     x = (W - fb.getlength(num)) / 2 if x_num is None else x_num
     _escreve(d, x, y_num, num, fb, AMARELO)
     fs = ImageFont.truetype(str(FONTE), 50)
@@ -1706,3 +1712,62 @@ def _ameba_thumb(img, W, H):
     _voce_na_terra(d, ex, ey, R, int(W * 0.1), acao="parado", alt=170)
     _seta(d, int(W * 0.97), int(H * 0.78), lx + 120, ly + lr - 30, larg=30)
     _numero_selo(d, W, H, "63°C", "RECORDE DA VIDA COMPLEXA", int(H * 0.235), int(H * 0.86) - 110)
+
+
+def _hoba_thumb(img, W, H):
+    """Hoba: o bloco de ferro gigante caído no topo da Terra, você pequeno do lado com medo, o rastro de fogo de
+    onde ele veio, a seta vermelha, "60 T" e o selo."""
+    from .voce import _hoba_bloco
+    ex, ey, R = _terra_baixo(img, W, H, seed=53, desce=1.2)
+    topo = ey - R
+    gl = Image.new("RGBA", img.size, (0, 0, 0, 0))
+    dg = ImageDraw.Draw(gl)
+    for k in range(10):                                               # o rastro de fogo do céu até o bloco
+        f = k / 9
+        x, y = W * (1.05 - 0.45 * f), H * (0.3 + 0.27 * f)
+        r = 90 + 80 * f
+        dg.ellipse((x - r, y - r, x + r, y + r), fill=(255, int(200 - 80 * f), 80, int(60 + 80 * f)))
+    img.alpha_composite(gl.filter(ImageFilter.GaussianBlur(30)))
+    d = ImageDraw.Draw(img, "RGBA")
+    _hoba_bloco(d, int(W * 0.52), int(H * 0.66), 680, 0.4)          # o bloco caindo, já perto do chão
+    _voce_na_terra(d, ex, ey, R, int(W * 0.14), alt=190)
+    _seta(d, int(W * 0.1), int(H * 0.36), int(W * 0.26), int(H * 0.52), larg=30)
+    _numero_selo(d, W, H, "60 T", "O MAIOR METEORITO DA TERRA", int(H * 0.235), int(H * 0.86) - 110)
+
+
+def _camarao_thumb(img, W, H):
+    """Camarão-pistola: o camarão enorme no topo da Terra, a garra soltando a bolha em brasa e os anéis do estalo,
+    você tapando os ouvidos, a seta vermelha, "200 dB" e o selo."""
+    from .voce import _camarao_bicho, _bolha
+    ex, ey, R = _terra_baixo(img, W, H, seed=19, desce=1.2)
+    topo = ey - R
+    d = ImageDraw.Draw(img, "RGBA")
+    px, py = _camarao_bicho(d, int(W * 0.34), int(H * 0.55), 560, 0.3, 0.0)
+    for k, rr in enumerate((180, 280, 380)):
+        d.ellipse((px - rr, py - rr, px + rr, py + rr), outline=(255, 255, 255, 220 - k * 60), width=12 - k * 3)
+    _bolha(d, px + 40, py, 90, 1.0)
+    _voce_na_terra(d, ex, ey, R, int(W * 0.14), acao="tremendo", alt=180)
+    _seta(d, int(W * 0.5), int(H * 0.36), px - 60, py - 70, larg=30)
+    _numero_selo(d, W, H, "200 dB", "BOLHA QUENTE COMO O SOL", int(H * 0.235), int(H * 0.86) - 110)
+
+
+def _vidro_thumb(img, W, H):
+    """HD 189733 b: o planeta azul enorme com os cacos de vidro voando de lado, a estrela queimando no canto, você na
+    Terra lá embaixo com medo, a seta vermelha, "8.600 KM/H" e o selo."""
+    import random
+    from .voce import _gigante
+    ex, ey, R = _terra_baixo(img, W, H, seed=61, desce=1.25)
+    d = ImageDraw.Draw(img, "RGBA")
+    d.ellipse((W * 0.78, H * 0.28, W * 1.3, H * 0.6), fill=(255, 200, 90, 230))
+    cx, cy, r = int(W * 0.55), int(H * 0.52), 280
+    _gigante(img, cx, cy, r, 0.3, ventania=0)
+    d = ImageDraw.Draw(img, "RGBA")
+    for k in range(30):                                               # cacos de vidro voando de lado
+        rnd = random.Random(k + 9)
+        x, y = W * (0.05 + rnd.random() * 0.9), H * (0.34 + rnd.random() * 0.38)
+        s = 16 + rnd.random() * 20
+        d.line((x - 120, y - 8, x, y), fill=(200, 245, 255, 150), width=4)
+        d.polygon([(x, y - s), (x + s * 1.6, y), (x, y + s * 0.6), (x - s * 0.4, y)], fill=(225, 252, 255, 240))
+    _voce_na_terra(d, ex, ey, R, int(W * 0.18), alt=170)
+    _seta(d, int(W * 0.12), int(H * 0.4), cx - r + 20, cy - 40, larg=30)
+    _numero_selo(d, W, H, "8.600 KM/H", "E PODE CHOVER VIDRO DE LADO", int(H * 0.235), int(H * 0.86) - 110)

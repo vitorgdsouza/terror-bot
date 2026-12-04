@@ -54,6 +54,9 @@ Ciência (paleta "ciencia", canal E Se Fosse Real?):
   cratera      Vredefort, a maior cratera da Terra; o chão pelado e a rocha em brasa vindo ("batida", "pergunta"); modos "mapa", "tamanho" (as duas rochas, sem números), "vazio" (sem árvores), "clarao", "lista" (as crateras e o anel enorme), "hoje" (o anel some e sobra o arco de morros); "medida"
   falcao       o falcão-peregrino (o animal mais rápido); você no prédio e ele passando ("pergunta"); modos "pousado", "continentes", "reto", "mergulho", "aviao", "chip", "ataque", "nariz", "rota"; "medida"
   ameba        a ameba de fogo (vida complexa a 63 °C); a fonte quente com a lente ("pergunta"); modos "fonte", "lab", "microscopio", "divide", "capa", "acorda", "limite", "formas" ("qual": lenta | rapida | as_duas); "medida"
+  hoba         Hoba, o maior meteorito (Namíbia); o campo arado com o bloco de ferro meio enterrado e você ("cai", "pergunta"); modos "mapa", "arado", "cava", "tamanho", "queda", "cratera", "hoje"; "medida"
+  camarao      o camarão-pistola (estalo e bolha quente); ele na areia estalando ("pergunta"); modos "apresenta", "garra", "jato", "bolha", "tempo", "sol", "luz", "presa", "sonar"; "medida"
+  vidro        HD 189733 b, o planeta azul da chuva de vidro de lado; você no céu do planeta com os cacos voando ("pergunta"); modos "longe", "tamanho", "estrela", "dia_noite", "azul", "nuvens" ("gotas"), "vento"; "medida"
 Em qualquer cena: "foco": [x, y, zoom] (close fixo), "seguir": true (close acompanhando quem cai, no terra_corte), "alerta": true (borda vermelha piscando), "susto": true (tremor), "texto_topo": "aviso no alto".
 """
 import math
@@ -6465,3 +6468,498 @@ def _ameba(img, cena, t, dur, n, p):
 
 
 QUADROS.update({"ameba": _ameba})
+
+
+# ---------------------------------------------------------------- Hoba (o maior meteorito da Terra)
+def _hoba_bloco(d, x, y, w, t=0.0, enterrado=0.0):
+    """O bloco de ferro do Hoba: chato e quase retangular, com o topo plano mais claro e a frente enferrujada.
+    (x, y) = meio da base; w = largura; "enterrado" de 0 a 1 esconde a parte de baixo sob o chão."""
+    h = w * 0.34
+    topo = w * 0.16
+    frente = [(x - w / 2, y - h), (x + w / 2, y - h * 1.04), (x + w / 2 + 6, y), (x - w / 2 - 4, y + 4)]
+    cima = [(x - w / 2, y - h), (x - w / 2 + w * 0.12, y - h - topo), (x + w / 2 + w * 0.1, y - h - topo * 1.06), (x + w / 2, y - h * 1.04)]
+    lado = [(x + w / 2, y - h * 1.04), (x + w / 2 + w * 0.1, y - h - topo * 1.06), (x + w / 2 + w * 0.1, y - topo * 0.6), (x + w / 2 + 6, y)]
+    d.polygon(lado, fill=(54, 46, 42))
+    d.polygon(frente, fill=(84, 66, 56))
+    d.polygon(cima, fill=(122, 112, 104))
+    for k in range(14):                                              # manchas de ferrugem e brilho do metal
+        rnd = random.Random(k + 61)
+        px_, py_ = x - w * 0.45 + rnd.random() * w * 0.9, y - h * (0.15 + rnd.random() * 0.7)
+        r = w * (0.015 + rnd.random() * 0.03)
+        d.ellipse((px_ - r * 1.6, py_ - r, px_ + r * 1.6, py_ + r), fill=(150, 80, 44, 150))
+    br = 0.5 + 0.5 * math.sin(t * 2)
+    d.line((x - w * 0.3, y - h - topo * 0.5, x + w * 0.2, y - h - topo * 0.55), fill=(220, 220, 225, int(90 + 90 * br)), width=max(3, int(w * 0.012)))
+    if enterrado > 0:
+        d.rectangle((x - w / 2 - 8, y - h * enterrado, x + w / 2 + w * 0.1 + 8, y + 10), fill=(140, 98, 60))
+
+
+def _campo(d, sup, t, desliza=0.0):
+    """Céu de fim de tarde e o campo arado, com os sulcos indo até o horizonte."""
+    d.rectangle((0, 0, W, sup), fill=(240, 170, 110))
+    d.rectangle((0, 0, W, sup * 0.5), fill=(200, 120, 110, 120))
+    d.rectangle((0, sup, W, H), fill=(140, 98, 60))
+    for k in range(-12, 13):                                         # sulcos convergindo
+        x0 = W / 2 + k * 160 - desliza
+        d.line((W / 2 + k * 14, sup, x0, H), fill=(110, 76, 46), width=10)
+    for k in range(3):
+        cx = W * (0.1 + k * 0.4)
+        d.ellipse((cx - 160, sup - 60, cx + 160, sup + 40), fill=(150, 130, 70))
+
+
+def _arado(d, x, chao, s, t, anda=True):
+    """O boi puxando o arado (caixas arredondadas), em silhueta escura."""
+    bal = math.sin(t * 8) * 4 if anda else 0
+    d.rounded_rectangle((x + s * 0.1, chao - s * 0.75 + bal, x + s * 0.9, chao - s * 0.35 + bal), radius=int(s * 0.15), fill=(70, 50, 40))
+    d.ellipse((x + s * 0.8, chao - s * 0.82 + bal, x + s * 1.12, chao - s * 0.52 + bal), fill=(70, 50, 40))
+    d.line((x + s * 0.95, chao - s * 0.8 + bal, x + s * 1.0, chao - s * 0.95 + bal), fill=(220, 210, 190), width=8)
+    for k in range(4):
+        px_ = x + s * (0.2 + k * 0.2)
+        pe = math.sin(t * 8 + k * 1.6) * s * 0.05 if anda else 0
+        d.line((px_, chao - s * 0.4, px_ + pe, chao), fill=(70, 50, 40), width=max(6, int(s * 0.06)))
+    d.line((x + s * 0.1, chao - s * 0.5, x - s * 0.45, chao - s * 0.15), fill=(90, 70, 50), width=max(6, int(s * 0.05)))
+    d.line((x - s * 0.45, chao - s * 0.15, x - s * 0.6, chao - s * 0.5), fill=(90, 70, 50), width=max(6, int(s * 0.04)))
+    d.polygon([(x - s * 0.35, chao - s * 0.25), (x - s * 0.6, chao - s * 0.05), (x - s * 0.4, chao + s * 0.05)], fill=(180, 180, 190))
+
+
+def _hoba(img, cena, t, dur, n, p):
+    """Hoba, o maior meteorito já achado (Namíbia). Sem modo: o campo arado com o bloco de ferro meio enterrado e você
+    do lado ("pergunta"). Modos: "mapa" (a África com o ponto na Namíbia; "medida"), "arado" (o boi e o arado vindo
+    e travando no bloco escondido: faíscas e "!"), "cava" (o chão em corte baixando e mostrando o bloco), "tamanho"
+    (o bloco e você do lado, com a régua; "medida"), "queda" (a bola de fogo caindo no campo; "medida"), "cratera"
+    (o bloco em cima do chão e a cratera que deveria existir, tracejada, com "?"), "hoje" (o bloco no meio da
+    arquibancada de pedra, com gente pequena em volta). "rotulo" em todos."""
+    d = ImageDraw.Draw(img, "RGBA")
+    modo = cena.get("modo", "")
+    sup = H * 0.5
+    if modo == "mapa":
+        d.rectangle((0, 0, W, H), fill=(30, 90, 160))
+        af = [(W * 0.18, H * 0.1), (W * 0.62, H * 0.08), (W * 0.82, H * 0.22), (W * 0.9, H * 0.3), (W * 0.78, H * 0.42),
+              (W * 0.72, H * 0.55), (W * 0.6, H * 0.66), (W * 0.42, H * 0.68), (W * 0.36, H * 0.56), (W * 0.3, H * 0.36),
+              (W * 0.08, H * 0.26)]
+        d.polygon(af, fill=(196, 160, 100))
+        mx, my = W * 0.44, H * 0.55
+        rr = 24 + 10 * math.sin(t * 5)
+        d.ellipse((mx - rr, my - rr, mx + rr, my + rr), fill=(220, 30, 40))
+        d.ellipse((mx - rr * 2.2, my - rr * 2.2, mx + rr * 2.2, my + rr * 2.2), outline=(220, 30, 40), width=6)
+        _centro_texto(d, W * 0.5, H * 0.3, "ÁFRICA", _f(96), (120, 84, 50))
+        if cena.get("medida"):
+            _rotulo_caixa(d, H * 0.44, str(cena["medida"]).upper(), p)
+    elif modo == "arado":
+        u = min(1.0, t / max(0.1, dur * 0.5))
+        _campo(d, sup, t, desliza=0 if u >= 1 else t * 60)
+        chao = H * 0.68
+        x = W * (0.3 + 0.3 * _suave(u))
+        _arado(d, x, chao, 380, t, anda=u < 1)
+        if u >= 1:
+            _hoba_bloco(d, x - 380 * 0.75, chao + 150, 300, t)          # o ferro aparecendo onde a lâmina bateu
+            d.rectangle((0, chao + 60, W, chao + 160), fill=(140, 98, 60, 120))
+            ponta = (x - 380 * 0.55, chao)
+            for k in range(10):                                      # faíscas da lâmina batendo no ferro
+                a = -math.pi * (0.1 + 0.8 * random.Random(k + n // 3).random())
+                r = 40 + 80 * random.Random(k + 3 + n // 3).random()
+                d.line((ponta[0], ponta[1], ponta[0] + math.cos(a) * r, ponta[1] + math.sin(a) * r), fill=(255, 220, 90), width=6)
+            s = 1 + 0.1 * math.sin(t * 9)
+            _centro_texto(d, W * 0.5, H * 0.36, "!", _f(int(220 * s)), (220, 30, 40))
+    elif modo == "cava":
+        d.rectangle((0, 0, W, H), fill=(240, 170, 110))
+        u = _suave(t / max(0.1, dur * 0.8))
+        topo = H * (0.36 + 0.14 * u)                                 # a terra vai baixando
+        d.rectangle((0, topo, W, H), fill=(140, 98, 60))
+        for k in range(5):
+            d.line((0, topo + 140 + k * 120, W, topo + 140 + k * 120 + 20), fill=(120, 84, 50), width=8)
+        _hoba_bloco(d, W * 0.52, H * 0.66, 560, t)
+        d.rectangle((0, topo, W, H * 0.68), fill=(140, 98, 60, int(255 * (1 - u))))   # a terra some e o ferro aparece
+        _pessoa(d, W * 0.14, topo + 4, 300, p["fig"], t, "parado", fundo=p["fundo"])
+    elif modo == "tamanho":
+        _campo(d, sup, t)
+        chao = H * 0.7
+        _hoba_bloco(d, W * 0.56, chao, 640, t)
+        _pessoa(d, W * 0.13, chao, 330, p["fig"], t, "parado", fundo=p["fundo"])
+        u = _suave(t / max(0.1, dur * 0.6))
+        x0, x1 = W * 0.56 - 320, W * 0.56 - 320 + 640 * u
+        y = chao - 640 * 0.34 - 140
+        d.line((x0, y, x1, y), fill=p["acento"], width=10)
+        d.line((x0, y - 26, x0, y + 26), fill=p["acento"], width=10)
+        if u > 0.95:
+            d.line((x1, y - 26, x1, y + 26), fill=p["acento"], width=10)
+        if cena.get("medida"):
+            _rotulo_caixa(d, H * 0.36, str(cena["medida"]).upper(), p)
+    elif modo == "queda":
+        _campo(d, sup, t)
+        u = _suave(t / max(0.1, dur * 0.85))
+        bx, by = W * (0.9 - 0.4 * u), H * (0.1 + 0.42 * u)
+        _bola_fogo(d, bx, by, 70 + 60 * u, t)
+        if cena.get("medida"):
+            _rotulo_caixa(d, H * 0.62, str(cena["medida"]).upper(), p)
+    elif modo == "cratera":
+        _campo(d, sup, t)
+        chao = H * 0.66
+        R = 420
+        tr = _suave(t / max(0.1, dur * 0.5))
+        for k in range(36):                                          # a cratera que deveria existir, tracejada
+            if k % 2 or k / 36 > tr:
+                continue
+            a0, a1 = math.pi * k / 36, math.pi * (k + 1) / 36
+            d.line((W / 2 + math.cos(a0) * R, chao + math.sin(a0) * R * 0.45, W / 2 + math.cos(a1) * R, chao + math.sin(a1) * R * 0.45),
+                   fill=(220, 30, 40), width=12)
+        _hoba_bloco(d, W / 2, chao, 420, t)
+        s = 1 + 0.08 * math.sin(t * 4)
+        _centro_texto(d, W / 2, H * 0.34, "?", _f(int(200 * s)), p["acento"])
+    elif modo == "hoje":
+        d.rectangle((0, 0, W, H), fill=(150, 200, 240))
+        d.rectangle((0, H * 0.34, W, H), fill=(196, 170, 120))
+        cx, cy = W / 2, H * 0.56
+        for k in range(4, 0, -1):                                    # arquibancada de pedra em volta
+            rx, ry = 160 + k * 110, 60 + k * 44
+            d.ellipse((cx - rx, cy - ry, cx + rx, cy + ry), fill=(170 + k * 8, 150 + k * 6, 110 + k * 4), outline=(130, 110, 80), width=6)
+        _hoba_bloco(d, cx, cy + 50, 300, t)
+        for k in range(7):                                           # gente pequena andando em volta
+            a = t * 0.3 + k * 2 * math.pi / 7
+            x, y = cx + math.cos(a) * 470, cy + math.sin(a) * 200
+            _pessoa(d, x, y + 60, 110, (60, 70, 100), t + k, "andando", fundo=(196, 170, 120))
+    else:                                                            # você no campo com o bloco meio enterrado
+        _campo(d, sup, t)
+        chao = H * 0.68
+        if cena.get("cai") and t < dur * 0.6:
+            u = _suave(t / max(0.1, dur * 0.6))
+            _bola_fogo(d, W * (0.9 - 0.35 * u), H * (0.08 + 0.5 * u), 60 + 50 * u, t)
+        else:
+            _hoba_bloco(d, W * 0.6, chao, 560, t, enterrado=0.35)
+        _pessoa(d, W * 0.2, chao + 40, 360, p["fig"], t, "tremendo", fundo=p["fundo"])
+        if cena.get("pergunta"):
+            s = 1 + 0.08 * math.sin(t * 4)
+            _centro_texto(d, W * 0.2, H * 0.4, "?", _f(int(160 * s)), p["acento"])
+    if cena.get("rotulo"):
+        _rotulo_caixa(d, H * 0.14, str(cena["rotulo"]).upper(), p)
+
+
+QUADROS.update({"hoba": _hoba})
+
+
+# ---------------------------------------------------------------- camarão-pistola (o estalo mais alto que um tiro)
+def _camarao_bicho(d, x, y, s, t=0.0, abre=0.3, olha=1):
+    """O camarão-pistola de lado: corpo em gomos curvados, leque do rabo, antenas e a garra enorme na frente.
+    (x, y) = centro do corpo; s = comprimento; "abre" de 0 (garra fechada) a 1 (aberta); olha = 1 (direita) ou -1."""
+    cor, esc = (236, 120, 96), (196, 84, 70)
+    for k in range(7):                                               # gomos do rabo para a cabeça
+        u = k / 6
+        cx = x - olha * s * (0.45 - 0.6 * u)
+        cy = y + math.sin(u * math.pi) * -s * 0.08 + s * 0.06 * (1 - u)
+        r = s * (0.07 + 0.06 * u)
+        d.ellipse((cx - r * 1.2, cy - r, cx + r * 1.2, cy + r), fill=cor, outline=esc, width=3)
+    rx = x - olha * s * 0.52                                         # leque do rabo
+    d.polygon([(rx, y + s * 0.05), (rx - olha * s * 0.16, y - s * 0.06), (rx - olha * s * 0.18, y + s * 0.16)], fill=esc)
+    hx = x + olha * s * 0.2
+    d.ellipse((hx - s * 0.16, y - s * 0.14, hx + s * 0.16, y + s * 0.1), fill=cor, outline=esc, width=3)
+    d.ellipse((hx + olha * s * 0.06 - 9, y - s * 0.12 - 9, hx + olha * s * 0.06 + 9, y - s * 0.12 + 9), fill=(20, 20, 30))
+    for k in range(2):                                               # antenas balançando
+        a = -0.5 - k * 0.3 + math.sin(t * 3 + k) * 0.1
+        d.line((hx + olha * s * 0.12, y - s * 0.08, hx + olha * (s * 0.12 + math.cos(a) * s * 0.6), y - s * 0.08 + math.sin(a) * s * 0.4),
+               fill=esc, width=4)
+    for k in range(4):                                               # perninhas
+        px_ = x - olha * s * (0.1 - k * 0.08)
+        d.line((px_, y + s * 0.08, px_ + olha * math.sin(t * 6 + k) * 8, y + s * 0.2), fill=esc, width=4)
+    gx, gy = hx + olha * s * 0.34, y + s * 0.02                      # a garra (quase metade do corpo)
+    d.line((hx + olha * s * 0.1, y, gx - olha * s * 0.1, gy), fill=esc, width=max(6, int(s * 0.04)))
+    d.ellipse((gx - s * 0.24, gy - s * 0.14, gx + s * 0.24, gy + s * 0.14), fill=cor, outline=esc, width=5)
+    ang = -0.1 - 0.7 * abre                                          # o "dedo" que fecha e estala
+    bx, by = gx + olha * s * 0.16, gy - s * 0.06
+    ex, ey = bx + olha * math.cos(ang) * s * 0.3, by + math.sin(ang) * s * 0.3
+    d.line((bx, by, ex, ey), fill=cor, width=max(14, int(s * 0.1)))
+    d.line((bx, by, ex, ey), fill=esc, width=max(4, int(s * 0.02)))
+    d.polygon([(gx + olha * s * 0.16, gy - s * 0.02), (gx + olha * s * 0.46, gy + s * 0.02), (gx + olha * s * 0.16, gy + s * 0.1)], fill=cor, outline=esc)
+    return gx + olha * s * 0.48, gy
+
+
+def _fundo_mar(d, t, areia=True):
+    d.rectangle((0, 0, W, H), fill=(10, 60, 110))
+    d.rectangle((0, 0, W, H * 0.3), fill=(30, 110, 160, 120))
+    for k in range(6):                                               # raios de luz vindo de cima
+        x = W * (0.1 + k * 0.17) + math.sin(t * 0.5 + k) * 30
+        d.polygon([(x, 0), (x + 60, 0), (x + 220, H * 0.7), (x + 120, H * 0.7)], fill=(120, 200, 240, 22))
+    for k in range(14):                                              # bolhinhas subindo
+        rnd = random.Random(k + 300)
+        u = (t * (0.08 + rnd.random() * 0.05) + rnd.random()) % 1
+        x, y = rnd.random() * W, H * (0.95 - u)
+        r = 5 + rnd.random() * 9
+        d.ellipse((x - r, y - r, x + r, y + r), outline=(200, 240, 255, 150), width=3)
+    if areia:
+        d.rectangle((0, H * 0.66, W, H), fill=(200, 176, 120))
+        for k in range(30):
+            rnd = random.Random(k + 400)
+            x, y = rnd.random() * W, H * (0.68 + rnd.random() * 0.3)
+            d.ellipse((x - 14, y - 5, x + 14, y + 5), fill=(176, 150, 100))
+
+
+def _bolha(d, x, y, r, quente=0.0):
+    if r <= 1:
+        return
+    d.ellipse((x - r, y - r, x + r, y + r), fill=(200, 240, 255, 90), outline=(230, 250, 255, 220), width=max(3, int(r * 0.08)))
+    d.ellipse((x - r * 0.5, y - r * 0.6, x - r * 0.15, y - r * 0.3), fill=(255, 255, 255, 180))
+    if quente > 0:
+        for k, a in enumerate((70, 120, 200)):
+            rr = r * (1 - k * 0.28)
+            d.ellipse((x - rr, y - rr, x + rr, y + rr), fill=(255, 220 - k * 60, 120 - k * 50, int(a * quente)))
+
+
+def _camarao(img, cena, t, dur, n, p):
+    """O camarão-pistola. Sem modo: ele na areia estalando de tempo em tempo, com os anéis de som ("pergunta").
+    Modos: "apresenta" (ele andando na areia), "garra" (as duas barras: o corpo e a garra, que cresce até a metade),
+    "jato" (a garra fecha e sai o jato de água; "medida"), "bolha" (a bolha nasce na frente da garra, cresce e estoura),
+    "tempo" (o cronômetro girando rápido e a bolha estourando; "medida"), "sol" (a bolha em brasa = o Sol),
+    "luz" (no escuro, o clarão quando a bolha estoura), "presa" (o peixinho tonto com estrelinhas), "sonar" (o
+    submarino com a tela do sonar cheia de chiado). "rotulo" em todos."""
+    d = ImageDraw.Draw(img, "RGBA")
+    modo = cena.get("modo", "")
+    ciclo = (t % 1.6) / 1.6                                          # abre devagar, fecha de estalo
+    abre = 1.0 if ciclo < 0.8 else max(0.0, 1 - (ciclo - 0.8) / 0.05)
+    estalo = ciclo >= 0.85
+    if modo == "garra":
+        _fundo_mar(d, t)
+        _camarao_bicho(d, W * 0.5, H * 0.45, 640, t, 0.4)
+        u = _suave(t / max(0.1, dur * 0.7))
+        y1, y2 = H * 0.58, H * 0.64
+        d.rounded_rectangle((W * 0.12, y1 - 22, W * 0.88, y1 + 22), radius=20, fill=p["fig"])
+        d.rounded_rectangle((W * 0.12, y2 - 22, W * 0.12 + W * 0.38 * u, y2 + 22), radius=20, fill=p["acento"])
+        d.text((W * 0.12, y1 - 100), "CORPO", font=_f(56), fill=p["fig"])
+        if u > 0.6:
+            d.text((W * 0.12 + W * 0.38 * u + 20, y2 - 34), "GARRA", font=_f(56), fill=p["acento"])
+    elif modo == "jato":
+        _fundo_mar(d, t)
+        fecha = t > dur * 0.3
+        px_, py_ = _camarao_bicho(d, W * 0.3, H * 0.5, 520, t, 0.0 if fecha else 1.0)
+        if fecha:
+            u = min(1.0, (t - dur * 0.3) / max(0.1, dur * 0.3))
+            x1 = px_ + (W - px_) * u
+            for k in range(5):
+                yy = py_ + (k - 2) * 14
+                d.line((px_, yy, x1 - k * 30, yy), fill=(220, 245, 255, 200 - k * 30), width=10 - k)
+        if cena.get("medida"):
+            _rotulo_caixa(d, H * 0.36, str(cena["medida"]).upper(), p)
+    elif modo in ("bolha", "tempo", "sol", "luz"):
+        escuro = modo == "luz"
+        if escuro:
+            d.rectangle((0, 0, W, H), fill=(4, 10, 24))
+        else:
+            _fundo_mar(d, t, areia=modo != "sol")
+        cx_b = W * 0.3 if modo == "sol" else W * 0.62
+        cy_b = H * 0.48
+        if modo != "sol":
+            _camarao_bicho(d, W * 0.22, H * 0.5, 420, t, abre)
+        c2 = (t % 1.6) / 1.6
+        r = 160 * math.sin(min(1.0, c2 / 0.8) * math.pi) if modo != "sol" else 150
+        quente = 1.0 if modo == "sol" else max(0.0, 1 - abs(c2 - 0.8) / 0.1) if c2 > 0.7 else 0.0
+        if modo == "luz" and 0.75 < c2 < 0.9:                        # o clarão
+            a = int(255 * (1 - abs(c2 - 0.82) / 0.08))
+            d.ellipse((cx_b - 260, cy_b - 260, cx_b + 260, cy_b + 260), fill=(255, 250, 220, max(0, a // 2)))
+            d.ellipse((cx_b - 90, cy_b - 90, cx_b + 90, cy_b + 90), fill=(255, 255, 255, max(0, a)))
+        else:
+            _bolha(d, cx_b, cy_b, max(r, 20 if modo == "sol" else 0), quente)
+        if modo == "tempo":
+            ox, oy, orr = W / 2, H * 0.24, 130                       # cronômetro com o ponteiro voando
+            d.ellipse((ox - orr, oy - orr, ox + orr, oy + orr), fill=(245, 247, 252), outline=(30, 34, 44), width=12)
+            a = t * 40
+            d.line((ox, oy, ox + math.cos(a) * orr * 0.8, oy + math.sin(a) * orr * 0.8), fill=(220, 30, 40), width=10)
+            if cena.get("medida"):
+                _rotulo_caixa(d, H * 0.64, str(cena["medida"]).upper(), p)
+        if modo == "sol":
+            _sol_forte(d, W * 0.72, H * 0.48, 150, t)
+            _centro_texto(d, W * 0.51, H * 0.48, "=", _f(170), p["fig"])
+            _centro_texto(d, W * 0.3, H * 0.62, "BOLHA", _f(60), p["fig"])
+            _centro_texto(d, W * 0.72, H * 0.62, "SOL", _f(60), p["acento"])
+    elif modo == "presa":
+        _fundo_mar(d, t)
+        _camarao_bicho(d, W * 0.25, H * 0.56, 400, t, abre)
+        if estalo or ciclo < 0.3:
+            _anel_som(d, W * 0.45, H * 0.56, t, (255, 255, 255), n=3, vel=500, max_r=500)
+        fx, fy = W * 0.7, H * 0.44 + math.sin(t * 1.5) * 20             # peixinho tonto, de barriga meio virada
+        ang = 0.4 + 0.3 * math.sin(t * 2)
+        d.ellipse((fx - 110, fy - 60, fx + 110, fy + 60), fill=(250, 200, 70))
+        d.polygon([(fx + 100, fy), (fx + 190, fy - 70 * math.cos(ang)), (fx + 190, fy + 70)], fill=(240, 170, 50))
+        d.line((fx - 70, fy - 30, fx - 40, fy - 10), fill=(30, 30, 40), width=8)
+        d.line((fx - 70, fy - 10, fx - 40, fy - 30), fill=(30, 30, 40), width=8)
+        for k in range(3):                                           # estrelinhas girando
+            a = t * 3 + k * 2.1
+            sx, sy = fx - 40 + math.cos(a) * 110, fy - 110 + math.sin(a) * 30
+            d.polygon([(sx, sy - 22), (sx + 7, sy - 7), (sx + 22, sy), (sx + 7, sy + 7), (sx, sy + 22), (sx - 7, sy + 7), (sx - 22, sy), (sx - 7, sy - 7)], fill=(255, 240, 120))
+    elif modo == "sonar":
+        _fundo_mar(d, t)
+        for k in range(12):                                          # vários camarões no fundo
+            _camarao_bicho(d, W * (0.05 + k * 0.09), H * 0.7 + (k % 2) * 30, 110, t + k, abre if k % 3 == 0 else 0.5)
+            if (k + int(t * 5)) % 4 == 0:
+                _anel_som(d, W * (0.05 + k * 0.09), H * 0.7, t + k * 0.3, (255, 255, 255), n=2, vel=300, max_r=260, larg=5)
+        sx, sy = W * 0.5, H * 0.24                                   # submarino
+        d.rounded_rectangle((sx - 300, sy - 70, sx + 300, sy + 70), radius=70, fill=(60, 70, 80))
+        d.rounded_rectangle((sx - 60, sy - 140, sx + 60, sy - 60), radius=20, fill=(60, 70, 80))
+        tx, ty, tr = W * 0.5, H * 0.47, 190                          # tela do sonar cheia de chiado
+        d.ellipse((tx - tr, ty - tr, tx + tr, ty + tr), fill=(6, 30, 16), outline=(80, 220, 120), width=10)
+        a = t * 3
+        d.line((tx, ty, tx + math.cos(a) * tr, ty + math.sin(a) * tr), fill=(80, 220, 120), width=6)
+        for k in range(70):
+            rnd = random.Random(k + n)
+            rr, aa = rnd.random() * tr * 0.92, rnd.random() * 6.3
+            x, y = tx + math.cos(aa) * rr, ty + math.sin(aa) * rr
+            d.ellipse((x - 5, y - 5, x + 5, y + 5), fill=(120, 255, 150, 200))
+    else:                                                            # ele na areia estalando
+        _fundo_mar(d, t)
+        anda = modo == "apresenta"
+        x = W * (0.3 + 0.12 * math.sin(t * 0.6)) if anda else W * 0.4
+        px_, py_ = _camarao_bicho(d, x, H * 0.55, 560, t, 0.5 if anda else abre)
+        if not anda and (estalo or ciclo < 0.25):
+            _anel_som(d, px_, py_, t, (255, 255, 255), n=4, vel=700, max_r=800, larg=10)
+        if cena.get("pergunta"):
+            s = 1 + 0.08 * math.sin(t * 4)
+            _centro_texto(d, W * 0.5, H * 0.3, "?", _f(int(160 * s)), p["acento"])
+    if cena.get("rotulo"):
+        _rotulo_caixa(d, H * 0.14, str(cena["rotulo"]).upper(), p)
+
+
+QUADROS.update({"camarao": _camarao})
+
+
+# ---------------------------------------------------------------- HD 189733 b (o planeta da chuva de vidro)
+def _gigante(img, cx, cy, r, t, cor=(40, 90, 200), faixa=(70, 130, 230), noite=0.0, ventania=1.0):
+    """Gigante de gás com faixas correndo (recortado em círculo). "noite" de 0 a 1 escurece a metade direita."""
+    if r < 3:
+        return
+    cam = Image.new("RGBA", img.size, (0, 0, 0, 0))
+    dc = ImageDraw.Draw(cam, "RGBA")
+    dc.ellipse((cx - r, cy - r, cx + r, cy + r), fill=cor + (255,))
+    for k in range(9):
+        y = cy - r + (k + 0.5) * 2 * r / 9
+        desl = (t * 120 * ventania * (1 if k % 2 else -1)) % (2 * r)
+        for j in range(-1, 3):
+            x0 = cx - r + desl + (j - 1) * 2 * r
+            dc.rounded_rectangle((x0, y - r * 0.05, x0 + r * 1.3, y + r * 0.05), radius=int(r * 0.05), fill=faixa + (150,))
+    if noite > 0:
+        dc.rectangle((cx, cy - r, cx + r, cy + r), fill=(4, 6, 20, int(230 * noite)))
+    dc.ellipse((cx - r * 0.7, cy - r * 0.75, cx - r * 0.1, cy - r * 0.45), fill=tuple(min(255, v + 50) for v in cor) + (255,))
+    mask = Image.new("L", img.size, 0)
+    ImageDraw.Draw(mask).ellipse((cx - r, cy - r, cx + r, cy + r), fill=255)
+    img.paste(cam, (0, 0), mask)
+
+
+def _cacos(d, t, n=40, vel=1.0, y0=0.0, y1=1.0, seed=500):
+    """Cacos de vidro voando de lado, da esquerda para a direita, com rastro."""
+    for k in range(n):
+        rnd = random.Random(k + seed)
+        u = (t * (0.6 + rnd.random() * 0.6) * vel + rnd.random()) % 1
+        x = -150 + (W + 300) * u
+        y = H * (y0 + (y1 - y0) * rnd.random()) + 40 * math.sin(t * 2 + k)
+        s = 18 + rnd.random() * 22
+        d.line((x - 160 * vel, y - 10, x, y), fill=(180, 240, 255, 90), width=3)
+        d.polygon([(x, y - s), (x + s * 1.6, y), (x, y + s * 0.6), (x - s * 0.4, y)], fill=(210, 250, 255, 220))
+
+
+def _vidro(img, cena, t, dur, n, p):
+    """HD 189733 b, o planeta azul onde pode chover vidro de lado. Sem modo: o céu do planeta, você de pé e os cacos
+    de vidro voando de lado ("pergunta"). Modos: "longe" (a Terra pequena e a estrela com o planeta lá longe, a linha
+    pontilhada; "medida"), "tamanho" (Júpiter e ele lado a lado, ele um pouco maior), "estrela" (a estrela enorme e
+    ele girando bem colado; "medida"), "dia_noite" (um lado sempre iluminado, o outro no escuro), "azul" (o ponto
+    azul no círculo do telescópio, crescendo até o planeta), "nuvens" (as nuvens com os grãos; "gotas": os grãos
+    viram gotinhas de vidro brilhando), "vento" (as faixas correndo e o vento em volta; "medida"). "rotulo" em todos."""
+    d = ImageDraw.Draw(img, "RGBA")
+    modo = cena.get("modo", "")
+    if modo == "longe":
+        _estrelas(d, t)
+        _terra_bolinha(d, W * 0.2, H * 0.62, 40)
+        _centro_texto(d, W * 0.2, H * 0.68, "TERRA", _f(46), p["acento2"])
+        u = _suave(t / max(0.1, dur * 0.7))
+        for k in range(int(24 * u)):
+            x = W * 0.2 + (W * 0.55) * k / 24
+            y = H * 0.62 - (H * 0.32) * k / 24
+            d.ellipse((x - 6, y - 6, x + 6, y + 6), fill=(255, 255, 255, 200))
+        _sol_forte(d, W * 0.8, H * 0.28, 50, t)
+        a = t * 2
+        _gigante(img, W * 0.8 + math.cos(a) * 110, H * 0.28 + math.sin(a) * 40, 28, t)
+        d = ImageDraw.Draw(img, "RGBA")
+        if cena.get("medida"):
+            _rotulo_caixa(d, H * 0.47, str(cena["medida"]).upper(), p)
+    elif modo == "tamanho":
+        _estrelas(d, t)
+        u = _suave(t / max(0.1, dur * 0.5))
+        _gigante(img, W * 0.27, H * 0.45, 200 * u, t, cor=(200, 150, 100), faixa=(160, 110, 80))
+        u2 = _suave((t - dur * 0.25) / max(0.1, dur * 0.4))
+        _gigante(img, W * 0.72, H * 0.45, 222 * u2, t)
+        d = ImageDraw.Draw(img, "RGBA")
+        _centro_texto(d, W * 0.27, H * 0.62, "JÚPITER", _f(58), p["fig"])
+        if u2 > 0.3:
+            _centro_texto(d, W * 0.72, H * 0.62, "ELE", _f(64), p["acento"])
+    elif modo == "estrela":
+        _estrelas(d, t)
+        sx, sy = -W * 0.1, H * 0.45
+        for k, a in enumerate((50, 90, 255)):
+            rr = 560 - k * 50
+            d.ellipse((sx - rr, sy - rr, sx + rr, sy + rr), fill=(255, 190 + k * 20, 90 + k * 30, a))
+        a = t * 1.6
+        px_, py_ = W * 0.66 + math.cos(a) * W * 0.18, sy + math.sin(a) * 140
+        _gigante(img, px_, py_, 90, t)
+        d = ImageDraw.Draw(img, "RGBA")
+        if cena.get("medida"):
+            _rotulo_caixa(d, H * 0.66, str(cena["medida"]).upper(), p)
+    elif modo == "dia_noite":
+        _estrelas(d, t)
+        _sol_forte(d, W * 0.08, H * 0.45, 120, t)
+        _gigante(img, W * 0.6, H * 0.45, 300, t, noite=_suave(t / max(0.1, dur * 0.4)))
+        d = ImageDraw.Draw(img, "RGBA")
+        _centro_texto(d, W * 0.45, H * 0.66, "DIA", _f(70), p["acento"])
+        _centro_texto(d, W * 0.76, H * 0.66, "NOITE", _f(70), p["acento2"])
+    elif modo == "azul":
+        d.rectangle((0, 0, W, H), fill=(2, 4, 12))
+        u = _suave(t / max(0.1, dur * 0.85))
+        r = 20 + 280 * u
+        _estrelas(d, t, 60)
+        _gigante(img, W / 2, H * 0.45, r, t)
+        d = ImageDraw.Draw(img, "RGBA")
+        d.ellipse((W / 2 - 400, H * 0.45 - 400, W / 2 + 400, H * 0.45 + 400), outline=(200, 210, 230), width=18)
+        d.line((W / 2 - 420, H * 0.45, W / 2 - 340, H * 0.45), fill=(200, 210, 230), width=6)
+        d.line((W / 2 + 340, H * 0.45, W / 2 + 420, H * 0.45), fill=(200, 210, 230), width=6)
+    elif modo == "nuvens":
+        d.rectangle((0, 0, W, H), fill=(30, 60, 150))
+        for k in range(8):                                           # nuvens altas correndo
+            rnd = random.Random(k + 700)
+            x = ((rnd.random() * W + t * 200 * (0.6 + rnd.random())) % (W + 600)) - 300
+            y = H * (0.12 + rnd.random() * 0.55)
+            d.ellipse((x - 260, y - 70, x + 260, y + 70), fill=(90, 140, 230, 140))
+        gotas = cena.get("gotas")
+        u = _suave(t / max(0.1, dur * 0.7)) if gotas else 0.0
+        for k in range(60):                                          # grãos de silicato (viram gotinhas)
+            rnd = random.Random(k + 800)
+            x = ((rnd.random() * W + t * 160) % (W + 40)) - 20
+            y = H * (0.12 + rnd.random() * 0.58)
+            r = 9 + 8 * u
+            if u > 0.2:
+                d.polygon([(x, y - r * 1.6), (x + r, y), (x, y + r), (x - r, y)], fill=(220, 250, 255, 230))
+                if (k + int(t * 8)) % 7 == 0:
+                    d.line((x - r * 2, y, x + r * 2, y), fill=(255, 255, 255, 220), width=3)
+            else:
+                d.ellipse((x - r, y - r, x + r, y + r), fill=(200, 200, 210, 220))
+    elif modo == "vento":
+        _estrelas(d, t)
+        _gigante(img, W / 2, H * 0.45, 330, t, ventania=4.0)
+        d = ImageDraw.Draw(img, "RGBA")
+        for k in range(10):                                          # setas do vento contornando
+            a = t * 2.5 + k * 0.63
+            x, y = W / 2 + math.cos(a) * 400, H * 0.45 + math.sin(a) * 140
+            x2, y2 = W / 2 + math.cos(a + 0.25) * 400, H * 0.45 + math.sin(a + 0.25) * 140
+            d.line((x, y, x2, y2), fill=(255, 255, 255, 200), width=8)
+        if cena.get("medida"):
+            _rotulo_caixa(d, H * 0.68, str(cena["medida"]).upper(), p)
+    else:                                                            # no céu do planeta: vidro voando de lado
+        d.rectangle((0, 0, W, H), fill=(28, 52, 140))
+        d.rectangle((0, 0, W, H * 0.35), fill=(16, 30, 90, 160))
+        for k in range(6):
+            y = H * (0.15 + k * 0.1)
+            x = ((t * 300 + k * 260) % (W + 800)) - 400
+            d.ellipse((x - 380, y - 50, x + 380, y + 50), fill=(70, 120, 210, 110))
+        _cacos(d, t, n=46, vel=1.4, y0=0.05, y1=0.72)
+        d.rectangle((0, H * 0.72, W, H), fill=(20, 30, 70))         # plataforma (o planeta não tem chão firme)
+        _pessoa(d, W * 0.5, H * 0.72, 380, p["fig"], t, "tremendo", fundo=p["fundo"])
+        if cena.get("pergunta"):
+            s = 1 + 0.08 * math.sin(t * 4)
+            _centro_texto(d, W * 0.5, H * 0.34, "?", _f(int(160 * s)), p["acento"])
+    if cena.get("rotulo"):
+        _rotulo_caixa(d, H * 0.14, str(cena["rotulo"]).upper(), p)
+
+
+QUADROS.update({"vidro": _vidro})

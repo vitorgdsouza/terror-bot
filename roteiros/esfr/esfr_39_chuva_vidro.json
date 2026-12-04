@@ -1,0 +1,107 @@
+{
+  "formato": "voce",
+  "paleta": "ciencia",
+  "parte": "E SE...",
+  "tipo": "historia",
+  "clima": "curioso",
+  "voz": "Puck",
+  "canal": "esfr",
+  "trilha": "propria",
+  "trilha_volume": 0.3,
+  "titulo": "E se chovesse vidro de lado, num vento de oito mil quilômetros por hora?",
+  "titulo_youtube": "Ventos de 8.600 km/h e chuva de VIDRO: esse planeta existe 🪐 #shorts",
+  "legenda_post": "O HD 189733 b é um planeta gigante de gás a 63 anos-luz da Terra, descoberto em 2005. Ele é mais de 10% maior que Júpiter e fica coladinho na estrela dele, a uns 4,7 milhões de km (2,9 milhões de milhas). Um lado está sempre virado para a estrela e o outro está sempre no escuro. No lado do dia, a temperatura passa de mil graus: a NASA fala em cerca de 1.200 °C (as medidas variam entre os estudos). Em 2013, o Hubble mostrou que ele é azul, mas não por causa de mar: são nuvens altas com partículas de silicato, que no calor podem virar gotinhas de vidro. Em 2015, astrônomos da Universidade de Warwick mediram ventos de mais de 8.690 km/h, umas sete vezes a velocidade do som. Por isso, lá pode chover vidro de lado. Você aguentaria um minuto lá? 👇\n\nFontes: NASA (\"NASA Hubble Finds a True Blue Planet\", jul/2013); NASA Science (\"5,400mph Winds Discovered Hurtling Around Planet Outside Solar System\", 2015); Space.com (\"On Giant Blue Alien Planet, It Rains Molten Glass\", ago/2013).\n#ciencia #espaco #planeta #exoplaneta #astronomia #curiosidades #ese",
+  "thumb_arte": "vidro",
+  "thumb_texto": "E SE CHOVESSE|VIDRO DE LADO?",
+  "cenas": [
+    {
+      "narracao": "E se chovesse vidro de lado, num vento de oito mil quilômetros por hora?",
+      "quadro": "vidro",
+      "thumb": true
+    },
+    {
+      "narracao": "Esse lugar existe: um planeta a sessenta e três anos-luz daqui.",
+      "quadro": "vidro",
+      "modo": "longe",
+      "medida": "63 ANOS-LUZ"
+    },
+    {
+      "narracao": "Descoberto em 2005.",
+      "quadro": "numero",
+      "de": 1990,
+      "ate": 2005,
+      "ano": true
+    },
+    {
+      "narracao": "É um gigante de gás, maior que Júpiter.",
+      "quadro": "vidro",
+      "modo": "tamanho",
+      "rotulo": "HD 189733 B"
+    },
+    {
+      "narracao": "E fica coladinho na estrela, a menos de cinco milhões de quilômetros.",
+      "quadro": "vidro",
+      "modo": "estrela",
+      "medida": "MENOS DE 5 MILHÕES DE KM"
+    },
+    {
+      "narracao": "Um lado é sempre dia. O outro, sempre noite.",
+      "quadro": "vidro",
+      "modo": "dia_noite"
+    },
+    {
+      "narracao": "No lado do dia, passa de mil graus.",
+      "quadro": "numero",
+      "de": 0,
+      "ate": 1000,
+      "antes": "MAIS DE",
+      "unidade": "°C"
+    },
+    {
+      "narracao": "Visto pelo Hubble, ele é azul.",
+      "quadro": "vidro",
+      "modo": "azul"
+    },
+    {
+      "narracao": "Mas não é mar: são nuvens com grãos de silicato.",
+      "quadro": "vidro",
+      "modo": "nuvens"
+    },
+    {
+      "narracao": "No calor, eles podem virar gotinhas de vidro.",
+      "quadro": "vidro",
+      "modo": "nuvens",
+      "gotas": true
+    },
+    {
+      "narracao": "E o vento passa de oito mil e seiscentos quilômetros por hora.",
+      "quadro": "vidro",
+      "modo": "vento",
+      "medida": "+8.600 KM/H"
+    },
+    {
+      "narracao": "Umas sete vezes a velocidade do som.",
+      "quadro": "comparar",
+      "itens": [
+        [
+          "Som",
+          1
+        ],
+        [
+          "Vento",
+          7
+        ]
+      ],
+      "numeros": false
+    },
+    {
+      "narracao": "Então, lá a chuva de vidro pode cair de lado.",
+      "quadro": "vidro"
+    },
+    {
+      "narracao": "Você aguentaria um minuto lá? Comenta.",
+      "quadro": "vidro",
+      "pergunta": true
+    }
+  ]
+}

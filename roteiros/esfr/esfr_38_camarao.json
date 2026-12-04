@@ -1,0 +1,84 @@
+{
+  "formato": "voce",
+  "paleta": "ciencia",
+  "parte": "E SE...",
+  "tipo": "historia",
+  "clima": "curioso",
+  "voz": "Puck",
+  "canal": "esfr",
+  "trilha": "propria",
+  "trilha_volume": 0.3,
+  "titulo": "E se um bicho menor que o seu dedão estalasse mais alto que um tiro?",
+  "titulo_youtube": "Um CAMARÃO menor que seu dedo estala a mais de 200 decibéis 🦐 #shorts",
+  "legenda_post": "O camarão-pistola (ou camarão-de-estalo) é menor que o seu dedão, mas tem uma garra que chega à metade do tamanho do corpo. Quando ela fecha, solta um jato de água a até uns 100 km/h (60 milhas por hora, segundo o Woods Hole Oceanographic Institution). O jato deixa para trás uma bolha que estoura e faz o estalo, que dura cerca de um décimo de milésimo de segundo. As medidas do som variam entre as fontes: de 183 a 210 decibéis (NOAA) até perto de 220 (Woods Hole). No instante em que estoura, a bolha fica quente como a superfície do Sol e solta um clarão de luz. Os cientistas acham que o estalo serve para atordoar as presas e espantar predadores. Na Segunda Guerra Mundial, o chiado deles atrapalhava o sonar da Marinha dos Estados Unidos que procurava submarinos. O que te impressiona mais: o som ou o calor? 👇\n\nFontes: Woods Hole Oceanographic Institution (Oceanus, \"Snap Chat: Eavesdropping on Snapping Shrimp\", 2017); NOAA Office of National Marine Sanctuaries (\"Oh Snap!\", dez/2021); WorldAtlas (\"Discover the shrimp that fires sun-hot bubbles\", 2025).\n#ciencia #animais #oceano #camarao #recorde #curiosidades #ese",
+  "thumb_arte": "camarao",
+  "thumb_texto": "E SE ELE ESTALASSE|PERTO DE VOCÊ?",
+  "cenas": [
+    {
+      "narracao": "E se um bicho menor que o seu dedão estalasse mais alto que um tiro?",
+      "quadro": "camarao",
+      "thumb": true
+    },
+    {
+      "narracao": "Ele existe: é o camarão-pistola.",
+      "quadro": "camarao",
+      "modo": "apresenta",
+      "rotulo": "CAMARÃO-PISTOLA"
+    },
+    {
+      "narracao": "Uma das garras dele chega à metade do tamanho do corpo.",
+      "quadro": "camarao",
+      "modo": "garra"
+    },
+    {
+      "narracao": "Quando ela fecha, solta um jato de água a quase cem por hora.",
+      "quadro": "camarao",
+      "modo": "jato",
+      "medida": "QUASE 100 KM/H"
+    },
+    {
+      "narracao": "O jato deixa uma bolha para trás.",
+      "quadro": "camarao",
+      "modo": "bolha"
+    },
+    {
+      "narracao": "E a bolha estoura num décimo de milésimo de segundo.",
+      "quadro": "camarao",
+      "modo": "tempo",
+      "medida": "0,0001 S"
+    },
+    {
+      "narracao": "O estalo pode passar de duzentos decibéis.",
+      "quadro": "numero",
+      "de": 0,
+      "ate": 200,
+      "antes": "MAIS DE",
+      "unidade": "DB"
+    },
+    {
+      "narracao": "Por um instante, a bolha fica quente como a superfície do Sol.",
+      "quadro": "camarao",
+      "modo": "sol"
+    },
+    {
+      "narracao": "E ainda solta um clarão de luz.",
+      "quadro": "camarao",
+      "modo": "luz"
+    },
+    {
+      "narracao": "Os cientistas acham que o estalo atordoa as presas.",
+      "quadro": "camarao",
+      "modo": "presa"
+    },
+    {
+      "narracao": "Na Segunda Guerra, o barulho deles atrapalhava o sonar que procurava submarinos.",
+      "quadro": "camarao",
+      "modo": "sonar"
+    },
+    {
+      "narracao": "O que te impressiona mais: o som ou o calor? Um ou dois?",
+      "quadro": "camarao",
+      "pergunta": true
+    }
+  ]
+}
