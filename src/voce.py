@@ -6785,9 +6785,9 @@ def _camarao(img, cena, t, dur, n, p):
     elif modo == "sonar":
         _fundo_mar(d, t)
         for k in range(12):                                          # vários camarões no fundo
-            _camarao_bicho(d, W * (0.05 + k * 0.09), H * 0.7 + (k % 2) * 30, 110, t + k, abre if k % 3 == 0 else 0.5)
-            if (k + int(t * 5)) % 4 == 0:
-                _anel_som(d, W * (0.05 + k * 0.09), H * 0.7, t + k * 0.3, (255, 255, 255), n=2, vel=300, max_r=260, larg=5)
+            _camarao_bicho(d, W * (0.05 + k * 0.09), H * 0.64 + (k % 2) * 24, 110, t + k, abre if k % 3 == 0 else 0.5)
+            if (k + int(t * 5)) % 4 == 0:                            # fileira acima da faixa da legenda (75 a 86%)
+                _anel_som(d, W * (0.05 + k * 0.09), H * 0.64, t + k * 0.3, (255, 255, 255), n=2, vel=300, max_r=180, larg=5)
         sx, sy = W * 0.5, H * 0.24                                   # submarino
         d.rounded_rectangle((sx - 300, sy - 70, sx + 300, sy + 70), radius=70, fill=(60, 70, 80))
         d.rounded_rectangle((sx - 60, sy - 140, sx + 60, sy - 60), radius=20, fill=(60, 70, 80))
