@@ -4398,5 +4398,116 @@
    ]
   },
   "thumb_reaplicada": true
+ },
+ {
+  "id": "4Ky2XTysnm8",
+  "publicar_em": "2026-12-04T15:17:00Z",
+  "canal": "esfr",
+  "roteiro": {
+   "formato": "voce",
+   "paleta": "ciencia",
+   "parte": "E SE...",
+   "tipo": "historia",
+   "clima": "curioso",
+   "voz": "Puck",
+   "canal": "esfr",
+   "trilha": "propria",
+   "trilha_volume": 0.3,
+   "titulo": "E se você visse cair a maior rocha que já atingiu a Terra?",
+   "titulo_youtube": "A MAIOR CRATERA da Terra tinha mais de 250 km ☄️ #shorts",
+   "legenda_post": "Há cerca de 2 bilhões de anos, uma rocha do espaço caiu onde hoje é a África do Sul, a uns 120 km de Joanesburgo. Ela abriu a cratera de Vredefort, a maior já encontrada entre as cerca de 190 crateras de impacto conhecidas na Terra (Guinness). Um estudo de 2022 (Journal of Geophysical Research: Planets) refez as contas: a rocha teria de 20 a 25 km de diâmetro, e não 15 km como se pensava, e a cratera original teria de 250 a 280 km de largura (o Guinness fala em 250 a 300 km). A rocha que acabou com os dinossauros tinha uns 12 km, então a de Vredefort era quase o dobro. Na época, nem existiam árvores. Os autores dizem que pode ter sido a maior liberação de energia da história do planeta. Hoje, rochas mais novas cobrem quase tudo, e o que dá para ver mede uns 159 km. Se uma rocha dessas viesse hoje, o que você faria?\n\nFontes: Live Science (Harry Baker, \"Largest asteroid ever to hit Earth was twice as big as the rock that killed off the dinosaurs\"); NSF (\"Asteroid that formed ancient crater larger than previously believed\", nov/2022); Guinness World Records (\"Largest impact crater on Earth\"). Estudo: Journal of Geophysical Research: Planets (2022).\n#ciencia #espaco #asteroide #terra #curiosidades #ese",
+   "thumb_arte": "cratera",
+   "thumb_texto": "E SE ELA CAÍSSE|AQUI?",
+   "cenas": [
+    {
+     "narracao": "E se você visse cair a maior rocha que já atingiu a Terra?",
+     "quadro": "cratera",
+     "thumb": true
+    },
+    {
+     "narracao": "Isso aconteceu há uns dois bilhões de anos.",
+     "quadro": "numero",
+     "de": 0,
+     "ate": 2,
+     "unidade": "BILHÕES DE ANOS"
+    },
+    {
+     "narracao": "Onde hoje é a África do Sul, perto de Joanesburgo.",
+     "quadro": "cratera",
+     "modo": "mapa",
+     "medida": "ÁFRICA DO SUL"
+    },
+    {
+     "narracao": "Naquela época, nem existiam árvores.",
+     "quadro": "cratera",
+     "modo": "vazio",
+     "rotulo": "SEM ÁRVORES"
+    },
+    {
+     "narracao": "A rocha tinha de vinte a vinte e cinco quilômetros.",
+     "quadro": "cratera",
+     "modo": "tamanho",
+     "rotulo": "20 A 25 KM"
+    },
+    {
+     "narracao": "Quase o dobro da que acabou com os dinossauros.",
+     "quadro": "comparar",
+     "itens": [
+      [
+       "Dinossauros",
+       12
+      ],
+      [
+       "Vredefort",
+       22
+      ]
+     ],
+     "unidade": "km",
+     "numeros": false
+    },
+    {
+     "narracao": "Quando bateu...",
+     "quadro": "cratera",
+     "batida": true
+    },
+    {
+     "narracao": "pode ter sido a maior explosão da história do planeta.",
+     "quadro": "cratera",
+     "modo": "clarao",
+     "susto": true
+    },
+    {
+     "narracao": "O buraco tinha mais de duzentos e cinquenta quilômetros.",
+     "quadro": "numero",
+     "de": 0,
+     "ate": 250,
+     "antes": "MAIS DE",
+     "unidade": "KM"
+    },
+    {
+     "narracao": "Das cerca de cento e noventa crateras conhecidas, é a maior.",
+     "quadro": "cratera",
+     "modo": "lista",
+     "medida": "~190 CRATERAS"
+    },
+    {
+     "narracao": "Mas rochas mais novas cobriram quase tudo.",
+     "quadro": "cratera",
+     "modo": "hoje"
+    },
+    {
+     "narracao": "Hoje, o que dá pra ver tem uns cento e sessenta quilômetros.",
+     "quadro": "cratera",
+     "modo": "hoje",
+     "medida": "~160 KM"
+    },
+    {
+     "narracao": "Se uma dessas viesse hoje, pra onde você correria?",
+     "quadro": "cratera",
+     "pergunta": true
+    }
+   ]
+  },
+  "thumb_reaplicada": false
  }
 ]
