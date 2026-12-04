@@ -785,3 +785,16 @@
 
 ## 03/12 (18h41): conferência do agendamento da tarde (Publicador)
 - Fila `itens` vazia e a execução das 18h31 ainda não tinha rodado (atraso do cron). Nenhum protocolo/história aprovado, então a faixa das 18h47 ficou vazia; não pus outro tipo no lugar. Dia fechou com 0 posts. Avisei o Vitor (push + Telegram, run 47209318481): /aprovar 25, 31 ou 28 para o principal (roteiros, precisam de render).
+
+## 04/12 (07h25): rodada da manhã da equipe
+- **Decisões do Vitor desde a última rodada (03/12 18h41):** nenhuma. Os roteiros nº 25 a 31 seguem pendentes (o mais antigo desde 27/11); nada com status "refazer". **Quinta 03/12 também ficou sem post**: são 6 dias sem vídeo (29/11 a hoje). Histórico da Mesa sem linha nova.
+- **Analista** (papel feito por mim; relatório novo, run 47315565829): pauta em `data/pauta/2026-12-04.md`. Canal com 19.801 views (**+4** em 1 dia), 62 inscritos (+0). O mais visto é um protocolo (Três sinais, 1.408, 8 inscritos); iscas de 20 a 27 s seguem com 62 a 75% assistido; histórias em ~41%. Tendências: nada novo.
+- **Dia do principal:** último principal postado foi o Turno (história, 28/11), então **hoje é protocolo** (nº 25). O mapa andou um dia: Roça Ep. 1 (nº 28) para sábado e Loira (nº 31) para domingo.
+- **Mapa:** Sex 4/12 nº 26 + nº 25 | Sáb 5/12 nº 27 + nº 28 | Dom 6/12 nº 30 + nº 31. Fila aprovada: 0 de 6; todas as 6 faixas têm roteiro esperando o Vitor.
+- **Roteirista:** 0 roteiros novos (os 6 pendentes cobrem os 3 dias; não acumular). Nada com "refazer". Skills de roteiro não carregadas porque nada foi escrito.
+- **Diretor de Arte:** nada novo. A cena `esp_loira_espelho` do nº 31 segue pedida (run 46252749748), com o close no espelho vazio de reserva.
+- **Render:** não renderizei.
+- **Mesa do Gerente:** coluna "Faixa" do "Aguardando" atualizada para o mapa novo (25 e 26 HOJE; 27 e 28 sábado; 30 e 31 domingo). Histórico sem mudança. O nº 29 (longo) ainda diz "Sex 4/12 20h"; não mexi porque depende do OK do Vitor e do motor horizontal.
+- **Aviso no Telegram:** mandado (run 47315912338): /aprovar 26 até 10h30 e /aprovar 25 até ~16h; depois 27, 28, 30, 31 e 29.
+- **Aprendizado (Analista):** o vídeo mais visto do canal é um protocolo; quando voltar a postar, o protocolo é o que mais converte.
+- **Ferramenta:** clone novo em /home/claude/terror-bot-git (add_repo não existe na sessão; o clone funcionou direto). Sem subagentes; papéis em sequência.
