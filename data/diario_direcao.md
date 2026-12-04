@@ -807,3 +807,6 @@
 - **Mesa do Gerente:** sem mudança ("Aguardando" já tem só os nº 25 a 31; Histórico sem decisão nova).
 - **Aviso no Telegram:** não mandado.
 - **Ferramenta:** clone novo em /home/claude/terror-bot-git (o clone funcionou direto, sem add_repo). Sem subagentes; papéis em sequência.
+
+## 04/12 (11h41): conferência do agendamento da manhã (Publicador)
+- Fila `itens` vazia e a execução das 11h31 ainda não tinha rodado (atraso do cron). Nenhuma isca aprovada, então a faixa das 11h47 ficou vazia; não pus outro tipo no lugar. Avisei o Vitor (push + Telegram, run 47356629400): /aprovar 25 até ~16h para o protocolo das 18h47; iscas pendentes 26, 27 e 30.
