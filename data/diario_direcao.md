@@ -819,3 +819,6 @@
 - **Mesa do Gerente:** sem mudança ("Aguardando" já tem só os nº 25 a 31; Histórico sem decisão nova).
 - **Aviso no Telegram:** não mandado.
 - **Ferramenta:** clone novo em /home/claude/terror-bot-git (add_repo não existe na sessão; o clone funcionou direto). Sem subagentes; papéis em sequência.
+
+## 04/12 (18h41): conferência do agendamento da tarde (Publicador)
+- Fila `itens` vazia e a execução das 18h31 ainda não tinha rodado. Nenhum protocolo/história aprovado, então a faixa das 18h47 ficou vazia; não pus outro tipo no lugar. Avisei o Vitor (push + Telegram, run 47431020530): pendentes /aprovar 25, 28 e 31. Hoje o canal ficou sem post nas duas faixas.
