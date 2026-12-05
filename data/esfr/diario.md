@@ -534,3 +534,4 @@
   - Renders: besouro run **47539617626** (47 s, Puck 96%), Hyperion run **47540033042** (39 s, Puck 96%, 3 tomadas), estrela de nêutrons run **47540606444** (48 s, Puck 97%). Fila atualizada com os run_ids novos; os renders da manhã ficam sem uso.
   - Cota de voz hoje: 9 chamadas de TTS no total, nenhum 429.
   - **Ainda no visual antigo:** chuva de vidro (16h17 de hoje) e Hoba (20h17); só as thumbs deles já saem com o astronauta. Os vídeos já postados não mudam.
+- 05/12 16h03: chuva de vidro agendada para 16h17 (run 47557385453, id TAY-2zYGMw4, thumb ok; o run esperou ficar público e reaplicou a thumb). Fila com 4. Próximo: Hoba às 20h17.
