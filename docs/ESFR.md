@@ -44,3 +44,11 @@
 
 ## Plataformas (Vitor, 28/11)
 - **Só YouTube, tudo por agendamento na API.** O Vitor largou o TikTok e **não posta nada à mão**. Nunca mande vídeo no Telegram para ele postar; se o agendamento falhar, o item fica na fila, registra no diário e avisa.
+
+## Padrão visual (Vitor, 05/12: "a qualidade está um pouco abaixo; tenha mais capricho, como no vídeo longo")
+- **O "você" é o astronauta do vídeo longo** (`_astronauta` em `src/voce.py`), com volume, olhos no visor e poses (`tremendo` = medo, `apontando`, `segurando`, `andando`, `pulando`). Nos Shorts de ciência e nas thumbs, `_pessoa` já desenha ele sozinho. Nunca o boneco chapado.
+- **Cenário em camadas, nunca fundo liso:** céu em degradê (`_gradiente`), luz com brilho (`_brilho_sol`), fundo com profundidade (morros, névoa, bokeh, nebulosa), chão com textura e sombra. Planeta ou Terra: usar os de `src/planetas.py`, como no longo.
+- **Objetos com volume:** lado claro e lado escuro, brilho, sombra no chão.
+- **Cena de número** leva o cenário do vídeo atrás (`"atras": {"quadro": ..., "modo": ...}`), não fundo azul liso.
+- **O motor já faz sozinho:** brilho suave (bloom), vinheta, câmera deslizando em toda cena e um soco de zoom na 1ª cena (gancho de 1 segundo).
+- **Para prender:** o 1º segundo tem que ter o objeto em perigo e você reagindo (medo), e cada cena precisa mudar o que se vê. Antes de renderizar, olhe a folha de prova perguntando: "isso está no nível do vídeo longo?". Se não estiver, melhore antes.
