@@ -535,3 +535,4 @@
   - Cota de voz hoje: 9 chamadas de TTS no total, nenhum 429.
   - **Ainda no visual antigo:** chuva de vidro (16h17 de hoje) e Hoba (20h17); só as thumbs deles já saem com o astronauta. Os vídeos já postados não mudam.
 - 05/12 16h03: chuva de vidro agendada para 16h17 (run 47557385453, id TAY-2zYGMw4, thumb ok; o run esperou ficar público e reaplicou a thumb). Fila com 4. Próximo: Hoba às 20h17.
+- 05/12 20h03: Hoba agendado para 20h17 (run 47580372347, id SW8amIS5lJw, thumb ok; o run esperou ficar público e reaplicou a thumb). Hoje: 3 de 3. Fila com 3 (besouro, Hyperion, estrela de nêutrons). Próximo: besouro às 12h17 de domingo.
