@@ -822,3 +822,16 @@
 
 ## 04/12 (18h41): conferência do agendamento da tarde (Publicador)
 - Fila `itens` vazia e a execução das 18h31 ainda não tinha rodado. Nenhum protocolo/história aprovado, então a faixa das 18h47 ficou vazia; não pus outro tipo no lugar. Avisei o Vitor (push + Telegram, run 47431020530): pendentes /aprovar 25, 28 e 31. Hoje o canal ficou sem post nas duas faixas.
+
+## 05/12 (07h27): rodada da manhã da equipe
+- **Decisões do Vitor desde a última rodada (04/12 18h41):** nenhuma. Os roteiros nº 25 a 31 seguem pendentes (o mais antigo desde 27/11); nada com status "refazer". **Sexta 04/12 também ficou sem post**: são 7 dias sem vídeo (29/11 a hoje). Histórico da Mesa sem linha nova.
+- **Analista** (subagente analista; relatório novo, run 47509201206): pauta em `data/pauta/2026-12-05.md`. Canal com 19.806 views (**+5** em 1 dia), 62 inscritos (+0). Sem post o canal fica parado (+7, +4, +5 por dia contra +1.973 no último dia com 2 posts). Iscas de 20 a 27 s seguem com 67 a 75% assistido; protocolos trazem 8 inscritos cada; histórias em ~41%. Tendências: nada novo.
+- **Dia do principal:** último principal postado foi o Turno (história, 28/11), então **hoje é protocolo** (nº 25). O mapa andou um dia: Roça Ep. 1 (nº 28) para domingo e Loira (nº 31) para segunda.
+- **Mapa:** Sáb 5/12 nº 26 + nº 25 | Dom 6/12 nº 27 + nº 28 | Seg 7/12 nº 30 + nº 31. Fila aprovada: 0 de 6; todas as 6 faixas têm roteiro esperando o Vitor.
+- **Roteirista:** 0 roteiros novos (os 6 pendentes cobrem os 3 dias; não acumular). Nada com "refazer". Skills de roteiro não carregadas porque nada foi escrito.
+- **Diretor de Arte:** nada novo. A cena `esp_loira_espelho` do nº 31 segue pedida (run 46252749748), com o close no espelho vazio de reserva.
+- **Render:** não renderizei.
+- **Mesa do Gerente:** coluna "Faixa" do "Aguardando" atualizada para o mapa novo (25 e 26 HOJE; 27 e 28 domingo; 30 e 31 segunda). O nº 29 (longo) passou de "Sex 4/12 20h" para "Sem data", porque a data venceu. Histórico sem mudança.
+- **Aviso no Telegram:** mandado (run 47509419096): /aprovar 26 até 10h30 e /aprovar 25 até ~16h; depois 27, 28, 30, 31 e 29.
+- **Aprendizado (Analista):** o Turno Ep. 1 perde cerca de 40% do público nos primeiros ~9 s; nas histórias o gancho precisa pagar antes disso.
+- **Ferramenta:** clone novo em /home/claude/terror-bot-git (add_repo não existe na sessão; o clone funcionou direto). Analista como subagente; Roteirista e Diretor de Arte sem trabalho, então não foram chamados.
