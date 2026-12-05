@@ -227,6 +227,12 @@ def arte(r: dict, W: int = 1080, H: int = 1920) -> Image.Image:
         _camarao_thumb(img, W, H)
     elif tipo == "vidro":
         _vidro_thumb(img, W, H)
+    elif tipo == "besouro":
+        _besouro_thumb(img, W, H)
+    elif tipo == "hyperion":
+        _hyperion_thumb(img, W, H)
+    elif tipo == "neutrons":
+        _neutrons_thumb(img, W, H)
     elif tipo == "raspando":
         img = _raspando(img, W, H)
         d = ImageDraw.Draw(img)
@@ -1771,3 +1777,64 @@ def _vidro_thumb(img, W, H):
     _voce_na_terra(d, ex, ey, R, int(W * 0.18), alt=170)
     _seta(d, int(W * 0.12), int(H * 0.4), cx - r + 20, cy - 40, larg=30)
     _numero_selo(d, W, H, "8.600 KM/H", "E PODE CHOVER VIDRO DE LADO", int(H * 0.235), int(H * 0.86) - 110)
+
+
+def _besouro_thumb(img, W, H):
+    """Besouro-bombardeiro: o besouro gigante no topo da Terra disparando o jato fervendo na sua direção, com vapor,
+    você com medo, a seta vermelha, "100 °C" e o selo."""
+    import math
+    from .voce import _besouro_bicho, _jato_quente
+    ex, ey, R = _terra_baixo(img, W, H, seed=29, desce=1.2)
+    d = ImageDraw.Draw(img, "RGBA")
+    px, py = _besouro_bicho(d, int(W * 0.64), int(H * 0.58), 640, 0.0)
+    rgb = img.convert("RGB")                                         # desenha com transparência sobre o fundo já pronto
+    _jato_quente(ImageDraw.Draw(rgb, "RGBA"), px, py, math.pi - 0.18, 0.37, comp=int(W * 0.36), pulsos=False, larg=60)
+    img.paste(rgb.convert("RGBA"))
+    d = ImageDraw.Draw(img, "RGBA")
+    _voce_na_terra(d, ex, ey, R, int(W * 0.14), alt=190)
+    _seta(d, int(W * 0.5), int(H * 0.36), px + 20, py - 70, larg=30)
+    _numero_selo(d, W, H, "100 °C", "UM JATO FERVENDO", int(H * 0.235), int(H * 0.86) - 110)
+
+
+def _hyperion_thumb(img, W, H):
+    """Hyperion: a sequoia enorme subindo da Terra até o alto, a régua amarela do lado, você minúsculo no pé dela,
+    a seta vermelha, "116 M" e o selo."""
+    from .voce import _sequoia
+    ex, ey, R = _terra_baixo(img, W, H, seed=37, desce=1.2)
+    d = ImageDraw.Draw(img, "RGBA")
+    topo = ey - R
+    base = topo + 30
+    _sequoia(d, int(W * 0.55), base, int(H * 0.62), 0.0, larg=90)
+    for x, h in ((W * 0.3, 0.22), (W * 0.8, 0.26), (W * 0.2, 0.16)):
+        _sequoia(d, int(x), base + 20, int(H * h), 0.0, larg=30, cor_tronco=(96, 50, 36), cor_copa=(18, 60, 40))
+    rx = int(W * 0.72)
+    d.line((rx, base - int(H * 0.62), rx, base), fill=(255, 196, 40), width=10)
+    for y in (base - int(H * 0.62), base):
+        d.line((rx - 30, y, rx + 30, y), fill=(255, 196, 40), width=10)
+    _voce_na_terra(d, ex, ey, R, int(W * 0.62), alt=60, acao="parado")
+    _seta(d, int(W * 0.95), int(H * 0.64), int(W * 0.66), int(H * 0.66), larg=26)
+    _numero_selo(d, W, H, "116 M", "A ÁRVORE MAIS ALTA DO MUNDO", int(H * 0.43), int(H * 0.86) - 110, x_num=int(W * 0.04))
+
+
+def _neutrons_thumb(img, W, H):
+    """Estrela de nêutrons: a estrela girando com os feixes no céu, você na Terra segurando a colher brilhando que
+    racha o chão, a seta vermelha, "1 BILHÃO DE T" e o selo."""
+    from .voce import _neutrons_bola, _colher, _pessoa
+    ex, ey, R = _terra_baixo(img, W, H, seed=43, desce=1.2)
+    rgb = img.convert("RGB")                                         # brilho e feixes com transparência sobre o fundo
+    _neutrons_bola(ImageDraw.Draw(rgb, "RGBA"), int(W * 0.74), int(H * 0.46), 60, 0.35)
+    img.paste(rgb.convert("RGBA"))
+    d = ImageDraw.Draw(img, "RGBA")
+    import math
+    topo = ey - R + 10
+    _pessoa(d, int(W * 0.3), topo, 420, (245, 245, 250), 0.0, "tremendo", fundo=(10, 16, 40))
+    mx, my = int(W * 0.3) + 110, topo - 170
+    d.line((int(W * 0.3) + 60, topo - 290, mx, my), fill=(245, 245, 250), width=26)
+    rgb = img.convert("RGB")
+    _colher(ImageDraw.Draw(rgb, "RGBA"), mx + 190, my + 60, 300, ang=math.pi + 0.3)
+    img.paste(rgb.convert("RGBA"))
+    d = ImageDraw.Draw(img, "RGBA")
+    for k in range(4):
+        d.line((mx + 190, topo + 6, mx + 190 + (k - 1.5) * 80, topo + 70 + k * 8), fill=(20, 24, 34), width=8)
+    _seta(d, int(W * 0.95), int(H * 0.66), mx + 250, my + 40, larg=30)
+    _numero_selo(d, W, H, "1 BILHÃO DE T", "UMA COLHER DISSO PESA", int(H * 0.235), int(H * 0.335))

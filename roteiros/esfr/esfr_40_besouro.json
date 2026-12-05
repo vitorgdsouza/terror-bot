@@ -1,0 +1,90 @@
+{
+  "formato": "voce",
+  "paleta": "ciencia",
+  "parte": "E SE...",
+  "tipo": "historia",
+  "clima": "curioso",
+  "voz": "Puck",
+  "canal": "esfr",
+  "trilha": "propria",
+  "trilha_volume": 0.3,
+  "titulo": "E se um besouro te acertasse com um jato fervendo?",
+  "titulo_youtube": "Esse BESOURO dispara um jato a 100 °C 🪲 #shorts",
+  "legenda_post": "O besouro-bombardeiro tem pouco mais de um centímetro (meia polegada, segundo o MIT), mas carrega uma arma química. Dentro do abdômen ficam guardados, separados, dois líquidos: hidroquinona e água oxigenada (peróxido de hidrogênio). Quando ele é atacado, os dois passam para uma câmara com enzimas, e a reação esquenta tudo quase até o ponto de fervura: o jato sai a cerca de 100 °C (National Geographic e Museu de História Natural de Londres). E não é um jato contínuo: uma filmagem com raios X mostrou de 368 a 735 disparos por segundo, e esse vai e vem dá tempo para a câmara esfriar. Algumas espécies torcem o abdômen e miram para quase qualquer lado, até por cima das próprias costas. Para bichos pequenos como formigas, o jato pode ser mortal. E num estudo com sapos japoneses, 43% dos besouros engolidos foram vomitados vivos, de 12 a 107 minutos depois, e quase todos seguiram vivos por pelo menos duas semanas. Você teria coragem de pegar um? 👇\n\nFontes: National Geographic (\"How This Beetle Creates 500 Explosions Per Second In Its Bum\", abr/2015); MIT News (\"How some beetles produce a scalding defensive spray\", abr/2015); Natural History Museum, Londres (\"Bombardier beetles and their caustic chemical cannon\"); Smithsonian Magazine.\n#ciencia #animais #inseto #besouro #natureza #curiosidades #ese",
+  "thumb_arte": "besouro",
+  "thumb_texto": "E SE ELE ATIRASSE|EM VOCÊ?",
+  "cenas": [
+    {
+      "narracao": "E se um besouro te acertasse com um jato fervendo?",
+      "quadro": "besouro",
+      "thumb": true
+    },
+    {
+      "narracao": "Ele existe: é o besouro-bombardeiro.",
+      "quadro": "besouro",
+      "modo": "apresenta",
+      "rotulo": "BESOURO-BOMBARDEIRO"
+    },
+    {
+      "narracao": "Ele tem pouco mais de um centímetro.",
+      "quadro": "besouro",
+      "modo": "tamanho",
+      "medida": "POUCO MAIS DE 1 CM"
+    },
+    {
+      "narracao": "Dentro dele, dois líquidos ficam guardados separados.",
+      "quadro": "besouro",
+      "modo": "tanques"
+    },
+    {
+      "narracao": "Quando ele é atacado, os dois se misturam numa câmara.",
+      "quadro": "besouro",
+      "modo": "mistura"
+    },
+    {
+      "narracao": "A reação esquenta tudo quase até ferver.",
+      "quadro": "besouro",
+      "modo": "ferve"
+    },
+    {
+      "narracao": "O jato sai a cerca de cem graus.",
+      "quadro": "numero",
+      "de": 0,
+      "ate": 100,
+      "antes": "CERCA DE",
+      "unidade": "°C"
+    },
+    {
+      "narracao": "E não é um jato só: são centenas de disparos por segundo.",
+      "quadro": "besouro",
+      "modo": "rajada",
+      "medida": "CENTENAS POR SEGUNDO"
+    },
+    {
+      "narracao": "Alguns torcem o corpo e miram para quase qualquer lado.",
+      "quadro": "besouro",
+      "modo": "mira"
+    },
+    {
+      "narracao": "Para uma formiga, esse jato pode ser mortal.",
+      "quadro": "besouro",
+      "modo": "formiga"
+    },
+    {
+      "narracao": "Mas e se um sapo engolir ele?",
+      "quadro": "besouro",
+      "modo": "sapo"
+    },
+    {
+      "narracao": "Num estudo, quarenta e três por cento foram vomitados vivos.",
+      "quadro": "besouro",
+      "modo": "vomita",
+      "medida": "43%"
+    },
+    {
+      "narracao": "Você teria coragem de pegar um na mão? Sim ou não?",
+      "quadro": "besouro",
+      "pergunta": true
+    }
+  ]
+}

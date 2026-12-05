@@ -1,0 +1,86 @@
+{
+  "formato": "voce",
+  "paleta": "ciencia",
+  "parte": "E SE...",
+  "tipo": "historia",
+  "clima": "curioso",
+  "voz": "Puck",
+  "canal": "esfr",
+  "trilha": "propria",
+  "trilha_volume": 0.3,
+  "titulo": "E se você achasse uma árvore mais alta que um prédio?",
+  "titulo_youtube": "A ÁRVORE MAIS ALTA do mundo tem 116 METROS 🌲 #shorts",
+  "legenda_post": "Ela se chama Hyperion. É uma sequoia-vermelha (Sequoia sempervirens) que cresce numa encosta do Parque Nacional Redwood, na Califórnia, e foi achada por dois pesquisadores em agosto de 2006. Na medição de 2019, feita por escalada e fita, ela tinha 116,07 metros, o recorde de árvore viva mais alta do mundo (Guinness): mais alta que um prédio de 35 andares (Live Science). O tronco tem 4,94 metros de diâmetro, e a idade calculada é de 600 a 800 anos, jovem para uma sequoia, que pode passar dos 2.000. Segundo o Guinness, 96% da área em volta já perdeu a floresta original de sequoias por causa do corte de madeira. O lugar exato dela é mantido em segredo para protegê-la. Desde 2022, quem tentar chegar até ela pode pagar multa de 5.000 dólares e pegar até seis meses de prisão (NPR): os visitantes saíam das trilhas e estavam pisoteando a mata, deixando lixo pelo caminho. Você subiria até o topo? 👇\n\nFontes: Guinness World Records (\"Tallest tree living\"); Live Science (\"What is the world's tallest tree?\"); NPR (\"People who want to visit the world's tallest living tree now risk a $5,000 fine\", ago/2022); HowStuffWorks.\n#ciencia #natureza #arvore #recorde #sequoia #curiosidades #ese",
+  "thumb_arte": "hyperion",
+  "thumb_texto": "E SE VOCÊ ACHASSE|ESTA ÁRVORE?",
+  "cenas": [
+    {
+      "narracao": "E se você achasse uma árvore mais alta que um prédio?",
+      "quadro": "hyperion",
+      "thumb": true
+    },
+    {
+      "narracao": "Ela existe e se chama Hyperion.",
+      "quadro": "hyperion",
+      "modo": "apresenta",
+      "rotulo": "HYPERION"
+    },
+    {
+      "narracao": "É uma sequoia-vermelha, numa floresta da Califórnia.",
+      "quadro": "hyperion",
+      "modo": "mapa"
+    },
+    {
+      "narracao": "Dois pesquisadores acharam ela em dois mil e seis.",
+      "quadro": "hyperion",
+      "modo": "achado",
+      "medida": "2006"
+    },
+    {
+      "narracao": "Na última medição, ela tinha cento e dezesseis metros.",
+      "quadro": "numero",
+      "de": 0,
+      "ate": 116,
+      "unidade": "METROS"
+    },
+    {
+      "narracao": "É mais alta que um prédio de trinta e cinco andares.",
+      "quadro": "hyperion",
+      "modo": "predio"
+    },
+    {
+      "narracao": "O tronco tem quase cinco metros de largura.",
+      "quadro": "hyperion",
+      "modo": "tronco",
+      "medida": "QUASE 5 M"
+    },
+    {
+      "narracao": "E ela tem de seiscentos a oitocentos anos.",
+      "quadro": "hyperion",
+      "modo": "anos",
+      "medida": "600 A 800 ANOS"
+    },
+    {
+      "narracao": "Noventa e seis por cento da floresta original em volta foi cortada.",
+      "quadro": "hyperion",
+      "modo": "cortadas",
+      "medida": "96%"
+    },
+    {
+      "narracao": "Por isso, o lugar exato dela é segredo.",
+      "quadro": "hyperion",
+      "modo": "segredo"
+    },
+    {
+      "narracao": "Quem tentar chegar lá pode pagar cinco mil dólares de multa.",
+      "quadro": "hyperion",
+      "modo": "multa",
+      "medida": "5.000 DÓLARES"
+    },
+    {
+      "narracao": "Você subiria até o topo dela? Sim ou não?",
+      "quadro": "hyperion",
+      "pergunta": true
+    }
+  ]
+}
