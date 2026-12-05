@@ -114,8 +114,88 @@ def _centro_texto(d, cx, cy, txt, fonte, cor):
 
 
 # ---------------------------------------------------------------- figuras
+_ESTILO = {"astro": False}                               # ligado no quadro() quando a paleta é "ciencia"
+
+
+def _astronauta(d, x, chao, h, t=0.0, acao="parado", olha=1):
+    """O "você" do E Se Fosse Real?: o mesmo astronauta do vídeo longo, com volume (sombra de lado, brilho no
+    capacete, sombra no chão) e cara dentro do visor. acao: parado | andando | tremendo (medo: braços para cima,
+    olhos arregalados) | apontando | segurando (braço para a frente) | pulando. Devolve (hx, hy, hr) do capacete
+    e guarda a mão da frente em _ESTILO["mao"]."""
+    s = h / 400
+    medo = acao == "tremendo"
+    x = x + (math.sin(t * 47) * 5 * s if medo else 0)
+    pulo = abs(math.sin(t * 3)) * 60 * s if acao == "pulando" else 0
+    bal = math.sin(t * 2.2) * 4 * s if acao in ("parado", "apontando", "segurando") else 0
+    passo = math.sin(t * 7) * 22 * s if acao == "andando" else 0
+    branco, sombra, cinza = (240, 243, 250), (196, 204, 222), (176, 186, 206)
+    y0 = chao - h + bal - pulo
+    if d._image.mode != "RGBA":                                                                        # sombra no chão
+        d.ellipse((x - 120 * s, chao - 14 * s, x + 120 * s, chao + 14 * s), fill=(0, 0, 0, 70))
+    d.rounded_rectangle((x - olha * 100 * s - 30 * s, y0 + 150 * s, x - olha * 100 * s + 30 * s, y0 + 300 * s),
+                        radius=int(20 * s), fill=cinza)                                                # mochila
+    d.rounded_rectangle((x - 75 * s, y0 + 140 * s, x + 75 * s, y0 + 300 * s), radius=int(50 * s), fill=branco)
+    d.rounded_rectangle((x + 20 * s, y0 + 150 * s, x + 75 * s, y0 + 292 * s), radius=int(40 * s), fill=sombra)
+    d.rounded_rectangle((x - 38 * s, y0 + 180 * s, x + 38 * s, y0 + 228 * s), radius=int(8 * s), fill=(150, 158, 178))
+    for k, cor in enumerate(((232, 60, 60), (86, 214, 255), (255, 196, 36))):
+        d.ellipse((x - 26 * s + k * 20 * s, y0 + 196 * s, x - 14 * s + k * 20 * s, y0 + 208 * s), fill=cor)
+    for lado in (-1, 1):                                                                               # pernas
+        p_ = passo * lado
+        d.rounded_rectangle((min(x + lado * 10 * s, x + lado * 62 * s) - p_ * lado, y0 + 280 * s,
+                             max(x + lado * 10 * s, x + lado * 62 * s) - p_ * lado, chao - pulo), radius=int(24 * s),
+                            fill=branco if lado < 0 else sombra)
+        d.rounded_rectangle((min(x + lado * 6 * s, x + lado * 66 * s) - p_ * lado, chao - 26 * s - pulo,
+                             max(x + lado * 6 * s, x + lado * 66 * s) - p_ * lado, chao + 4 * s - pulo), radius=int(12 * s), fill=cinza)
+    ombro_y = y0 + 160 * s
+    mao = (x + olha * 90 * s, y0 + 265 * s)
+    for lado in (-1, 1):                                                                               # braços
+        bx = x + lado * 87 * s
+        frente = lado == olha
+        if medo:
+            ang = -2.2 if lado < 0 else -0.94                                                          # mãos para o alto
+            ang += math.sin(t * 9 + lado) * 0.08
+            ex, ey = bx + math.cos(ang) * 120 * s, ombro_y + math.sin(ang) * 120 * s
+        elif frente and acao == "apontando":
+            ex, ey = bx + olha * 130 * s, ombro_y - 60 * s + math.sin(t * 3) * 6 * s
+        elif frente and acao == "segurando":
+            ex, ey = bx + olha * 120 * s, ombro_y + 50 * s
+        else:
+            ex, ey = bx + lado * 6 * s, ombro_y + 105 * s + (math.sin(t * 7) * 10 * s * lado if acao == "andando" else 0)
+        d.line((bx, ombro_y, ex, ey), fill=branco if lado < 0 else sombra, width=int(46 * s))
+        d.ellipse((bx - 23 * s, ombro_y - 23 * s, bx + 23 * s, ombro_y + 23 * s), fill=branco if lado < 0 else sombra)
+        d.ellipse((ex - 27 * s, ey - 27 * s, ex + 27 * s, ey + 27 * s), fill=cinza)                    # luva
+        if frente:
+            mao = (ex, ey)
+    _ESTILO["mao"] = mao
+    hx, hy, hr = x, y0 + 80 * s, 82 * s                                                                # capacete
+    d.ellipse((hx - hr, hy - hr, hx + hr, hy + hr), fill=branco)
+    d.chord((hx - hr, hy - hr, hx + hr, hy + hr), -60, 60, fill=sombra)
+    vx0, vy0, vx1, vy1 = hx - hr * 0.72, hy - hr * 0.45, hx + hr * 0.72, hy + hr * 0.5
+    d.rounded_rectangle((vx0, vy0, vx1, vy1), radius=int(40 * s), fill=(24, 40, 80))
+    ox = olha * hr * 0.08                                                                              # olhos no visor
+    pisca = (t % 3.7) < 0.12 and not medo
+    for k in (-1, 1):
+        ex_, ey_ = hx + ox + k * hr * 0.26, hy + hr * 0.02
+        rx_, ry_ = (hr * 0.13, hr * 0.17) if medo else (hr * 0.1, hr * 0.13)
+        if pisca:
+            d.line((ex_ - rx_, ey_, ex_ + rx_, ey_), fill=(240, 246, 255), width=max(2, int(5 * s)))
+        else:
+            d.ellipse((ex_ - rx_, ey_ - ry_, ex_ + rx_, ey_ + ry_), fill=(240, 246, 255))
+            pr = rx_ * (0.45 if medo else 0.6)
+            d.ellipse((ex_ + ox * 0.4 - pr, ey_ - pr + ry_ * 0.1, ex_ + ox * 0.4 + pr, ey_ + pr + ry_ * 0.1), fill=(16, 24, 48))
+    if medo:                                                                                           # boca aberta
+        d.ellipse((hx + ox - hr * 0.1, hy + hr * 0.24, hx + ox + hr * 0.1, hy + hr * 0.42), fill=(240, 246, 255))
+    else:
+        d.arc((hx + ox - hr * 0.16, hy + hr * 0.12, hx + ox + hr * 0.16, hy + hr * 0.36), 20, 160, fill=(240, 246, 255), width=max(2, int(5 * s)))
+    d.ellipse((vx0 + hr * 0.12, vy0 + hr * 0.08, vx0 + hr * 0.42, vy0 + hr * 0.26), fill=(86, 214, 255, 170))   # reflexo
+    return hx, hy, hr
+
+
 def _pessoa(d, cx, chao, alt, cor, t=0.0, acao="parado", oco=False, fundo=(0, 0, 0), olhos=True):
-    """Pictograma de pessoa: cabeça redonda e corpo arredondado. O Oco é mais alto e de olhos vazios."""
+    """Pictograma de pessoa: cabeça redonda e corpo arredondado. O Oco é mais alto e de olhos vazios.
+    No canal de ciência (paleta "ciencia") vira o astronauta do vídeo longo (_astronauta)."""
+    if _ESTILO["astro"] and not oco:
+        return _astronauta(d, cx, chao, alt, t, acao)
     if oco:
         alt *= 1.12
     balanco = math.sin(t * 7) * alt * 0.012 if acao == "andando" else 0
@@ -541,6 +621,12 @@ def _espaco(img, cena, t, dur, n, p):
 
 
 def _numero(img, cena, t, dur, n, p):
+    if cena.get("atras"):                                  # o cenário do vídeo atrás, escurecido, para o número saltar
+        atras = dict(cena["atras"])
+        QUADROS.get(atras.get("quadro", "texto"), _texto)(img, atras, t, dur, n, p)
+        dd = ImageDraw.Draw(img, "RGBA")
+        dd.rectangle((0, 0, W, H), fill=(6, 12, 32, 150))
+        dd.rounded_rectangle((W * 0.12, H * 0.25, W * 0.88, H * 0.55), radius=60, fill=(8, 18, 46, 170))
     d = ImageDraw.Draw(img)
     de, ate = float(cena.get("de", 0)), float(cena.get("ate", 100))
     v = de + (ate - de) * _suave(t / max(0.1, dur * 0.7))
@@ -1566,16 +1652,42 @@ def _hud(img, cena, t, p):
         d.rectangle((0, 0, W - 1, H - 1), outline=p["acento"], width=22)
 
 
+def _acabamento(img: Image.Image) -> Image.Image:
+    """Profundidade no canal de ciência: brilho suave nas partes claras (bloom) e vinheta nas bordas."""
+    k = "vinheta"
+    if k not in _cache:
+        yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
+        dd = np.sqrt(((xx - W / 2) / (W * 0.62)) ** 2 + ((yy - H * 0.46) / (H * 0.6)) ** 2)
+        _cache[k] = (1 - 0.38 * np.clip(dd - 0.55, 0, 1) ** 1.4)[..., None].astype(np.float32)
+    peq = img.resize((W // 6, H // 6), Image.BILINEAR)
+    a = np.asarray(peq).astype(np.float32)
+    claro = np.clip((a.max(axis=2, keepdims=True) - 170) / 85, 0, 1) * a
+    glow = Image.fromarray(claro.astype(np.uint8)).filter(ImageFilter.GaussianBlur(7)).resize((W, H), Image.BILINEAR)
+    b = np.asarray(img).astype(np.float32) + np.asarray(glow).astype(np.float32) * 0.55
+    b *= _cache[k]
+    return Image.fromarray(b.clip(0, 255).astype(np.uint8))
+
+
 def quadro(cena: dict, t: float, dur: float, n: int) -> Image.Image:
     p = PALETAS.get(cena.get("_paleta", "noite"), PALETAS["noite"])
     tipo = cena.get("quadro", "texto")
     if tipo == "preto":
         return Image.new("RGB", (W, H), (0, 0, 0))
+    ciencia = cena.get("_paleta") == "ciencia"
+    _ESTILO["astro"] = ciencia
     img = _fundo(p).copy()
     QUADROS.get(tipo, _texto)(img, cena, t, dur, n, p)
+    if ciencia:
+        img = _acabamento(img)
     _hud(img, cena, t, p)
     z = 1.02 + 0.06 * _suave(t / max(1.0, dur))          # sempre aproximando devagar: o quadro nunca fica parado
     cx_, cy_ = 0.5, 0.5
+    if ciencia:
+        cena_i = n // 10000
+        if cena_i == 0:                                    # gancho: a 1ª cena entra num soco de zoom
+            z = 1.04 + 0.22 * (1 - _suave(t / 0.5)) + 0.05 * _suave(t / max(1.0, dur))
+        lado = 1 if cena_i % 2 else -1                     # cada cena desliza para um lado
+        cx_ = 0.5 + lado * 0.018 * (_suave(t / max(1.0, dur)) - 0.5)
     if cena.get("seguir") and cena.get("_alvo"):        # close acompanhando o alvo (ex.: quem cai no buraco)
         z = 2.2
         cx_, cy_ = cena["_alvo"]
@@ -6986,16 +7098,25 @@ def _besouro_bicho(d, x, y, s, t=0.0, olha=1, ergue=0.0, anda=False, corte=False
         d.line((px_, y + sinal * s * 0.1, px_ + olha * s * 0.08 + mexe, y + sinal * s * 0.26), fill=esc, width=max(4, int(s * 0.025)))
         d.line((px_ + olha * s * 0.08 + mexe, y + sinal * s * 0.26, px_ + olha * s * 0.14 + mexe, y + sinal * s * 0.32), fill=esc, width=max(3, int(s * 0.02)))
     ax, ay = x - olha * s * 0.12, y - s * 0.02                       # asas duras (o "casco")
+    if not corte and not de_costas and d._image.mode != "RGBA":   # (em imagem RGBA a transparência apagaria o fundo)
+        _el(d, x, y + s * 0.33, s * 0.5, s * 0.05, fill=(0, 0, 0, 80))                         # sombra no chão
     _el(d, ax, ay, s * 0.34, s * 0.19, fill=None if corte else asa, outline=(220, 230, 250) if corte else (14, 24, 56), width=max(3, int(s * 0.015)))
     if not corte:
-        _el(d, ax - olha * s * 0.05, ay - s * 0.09, s * 0.16, s * 0.04, fill=brilho + (160,))
+        d.chord((ax - s * 0.34, ay - s * 0.19, ax + s * 0.34, ay + s * 0.19), 10, 170, fill=(18, 30, 66))   # metade de baixo escura
+        for k in range(4):                                                                          # estrias da asa
+            yy = ay - s * 0.12 + k * s * 0.05
+            d.arc((ax - s * 0.3, yy - s * 0.04, ax + s * 0.3, yy + s * 0.04), 190, 350, fill=(60, 90, 160, 140), width=max(2, int(s * 0.008)))
+        _el(d, ax - olha * s * 0.05, ay - s * 0.1, s * 0.18, s * 0.045, fill=brilho + (170,))
+        _el(d, ax - olha * s * 0.1, ay - s * 0.11, s * 0.06, s * 0.018, fill=(230, 240, 255, 220))
         d.line((ax - olha * s * 0.32, ay, ax + olha * s * 0.3, ay), fill=(14, 24, 56), width=max(2, int(s * 0.01)))
     tx = x + olha * s * 0.26                                         # tórax e cabeça laranja
     _el(d, tx, y, s * 0.1, s * 0.12, fill=None if corte else lar, outline=(220, 230, 250) if corte else esc, width=max(3, int(s * 0.012)))
     hx = x + olha * s * 0.39
     _el(d, hx, y + s * 0.01, s * 0.075, s * 0.08, fill=None if corte else lar, outline=(220, 230, 250) if corte else esc, width=max(3, int(s * 0.012)))
     if not corte:
-        _el(d, hx + olha * s * 0.03, y - s * 0.02, s * 0.018, s * 0.018, fill=(20, 20, 30))
+        _el(d, tx - olha * s * 0.02, y - s * 0.06, s * 0.05, s * 0.025, fill=(255, 200, 130, 200))   # brilho laranja
+        _el(d, hx + olha * s * 0.03, y - s * 0.02, s * 0.022, s * 0.022, fill=(20, 20, 30))
+        _el(d, hx + olha * s * 0.036, y - s * 0.028, s * 0.007, s * 0.007, fill=(255, 255, 255))
     for k in range(2):                                               # antenas
         a = -0.6 - k * 0.35 + math.sin(t * 3 + k) * 0.12
         d.line((hx + olha * s * 0.05, y - s * 0.04, hx + olha * (s * 0.05 + math.cos(a) * s * 0.3), y - s * 0.04 + math.sin(a) * s * 0.22),
@@ -7005,6 +7126,40 @@ def _besouro_bicho(d, x, y, s, t=0.0, olha=1, ergue=0.0, anda=False, corte=False
     ex, ey = bx + math.cos(a) * s * 0.12, by + math.sin(a) * s * 0.12
     d.line((bx, by, ex, ey), fill=lar, width=max(8, int(s * 0.06)))
     return ex, ey
+
+
+def _gradiente(cores, y0=0, y1=None):
+    """Imagem W x (y1-y0) com degradê vertical entre as cores dadas (cacheado)."""
+    y1 = H if y1 is None else y1
+    k = ("grad", tuple(cores), int(y0), int(y1))
+    if k not in _cache:
+        n = max(1, int(y1 - y0))
+        g = np.linspace(0, 1, n, dtype=np.float32)
+        seg = (len(cores) - 1) * g
+        i = np.minimum(seg.astype(int), len(cores) - 2)
+        f = (seg - i)[:, None]
+        c = np.array(cores, np.float32)
+        linha = c[i] * (1 - f) + c[i + 1] * f
+        _cache[k] = Image.fromarray(np.repeat(linha[:, None, :], W, axis=1).astype(np.uint8))
+    return _cache[k]
+
+
+def _brilho_sol(d, x, y, r, cor=(255, 226, 150), aneis=9):
+    for k in range(aneis, 0, -1):
+        rr = r * (1 + k * 0.32)
+        _el(d, x, y, rr, rr, fill=cor + (14,))
+    _el(d, x, y, r, r, fill=(255, 246, 210))
+
+
+def _bokeh(d, t, n=16, seed=2000, cor=(255, 236, 150), y0=0.05, y1=0.6):
+    """Bolinhas de luz desfocadas (cara de macro, de lente de perto)."""
+    for k in range(n):
+        rnd = random.Random(k + seed)
+        x = (rnd.random() * W + t * 12 * (rnd.random() - 0.5)) % W
+        y = H * (y0 + (y1 - y0) * rnd.random())
+        r = 30 + rnd.random() * 70
+        _el(d, x, y, r, r, fill=cor + (int(18 + rnd.random() * 30),))
+        _el(d, x, y, r * 0.8, r * 0.8, fill=cor + (int(10 + rnd.random() * 14),))
 
 
 def _jato_quente(d, x0, y0, ang, t, comp=600, pulsos=True, larg=60):
@@ -7022,12 +7177,35 @@ def _jato_quente(d, x0, y0, ang, t, comp=600, pulsos=True, larg=60):
 
 
 def _chao_folhas(d, sup, t):
-    d.rectangle((0, sup, W, H), fill=(70, 52, 34))
-    for k in range(40):
+    """O chão da mata visto de perto, como num documentário: céu de fim de tarde, sol baixo, bokeh, plantas
+    escuras ao fundo, chão em degradê com folhas de duas cores (com nervura) e pedrinhas com brilho."""
+    img = d._image
+    img.paste(_gradiente([(18, 40, 62), (46, 92, 96), (190, 160, 100)], 0, int(sup)), (0, 0))
+    _brilho_sol(d, W * 0.78, sup - H * 0.2, 90, aneis=10)
+    _bokeh(d, t, n=18, y0=0.1, y1=(sup / H) - 0.05)
+    for k in range(26):                                              # capim e folhas altas ao fundo
+        rnd = random.Random(k + 950)
+        x = W * k / 25 + (rnd.random() - 0.5) * 40
+        h_ = H * (0.1 + rnd.random() * 0.18)
+        bal = math.sin(t * 1.3 + k) * 14
+        cor = (24 + int(rnd.random() * 20), 66 + int(rnd.random() * 30), 52)
+        d.polygon([(x - 18, sup + 4), (x + 18, sup + 4), (x + bal + (rnd.random() - 0.5) * 60, sup - h_)], fill=cor)
+    img.paste(_gradiente([(96, 70, 44), (58, 40, 26), (34, 24, 16)], 0, int(H - sup)), (0, int(sup)))
+    d.rectangle((0, sup, W, sup + 8), fill=(150, 120, 70, 120))
+    for k in range(46):
         rnd = random.Random(k + 900)
-        x, y = rnd.random() * W, sup + rnd.random() * (H - sup)
-        cor = ((130, 90, 40), (160, 110, 50), (96, 120, 50))[k % 3]
-        _el(d, x, y, 34 + rnd.random() * 20, 12, fill=cor)
+        x, y = rnd.random() * W, sup + 20 + rnd.random() * (H - sup - 20)
+        perto = (y - sup) / (H - sup)
+        lw, lh = (30 + rnd.random() * 26) * (0.7 + perto), 11 * (0.7 + perto)
+        cor = ((150, 96, 40), (186, 124, 52), (110, 130, 52), (126, 70, 34))[k % 4]
+        _el(d, x + 3, y + 4, lw, lh, fill=(20, 14, 8, 90))
+        _el(d, x, y, lw, lh, fill=cor)
+        d.line((x - lw * 0.85, y, x + lw * 0.85, y), fill=tuple(int(v * 0.7) for v in cor), width=2)
+    for k in range(14):
+        rnd = random.Random(k + 990)
+        x, y, r = rnd.random() * W, sup + 30 + rnd.random() * (H - sup - 40), 8 + rnd.random() * 10
+        _el(d, x, y, r * 1.3, r, fill=(120, 110, 100))
+        _el(d, x - r * 0.4, y - r * 0.35, r * 0.4, r * 0.25, fill=(200, 190, 180))
 
 
 def _formiga(d, x, chao, s, t, olha=-1, virada=0.0):
@@ -7091,7 +7269,12 @@ def _besouro(img, cena, t, dur, n, p):
         if cena.get("medida"):
             _rotulo_caixa(d, H * 0.3, str(cena["medida"]).upper(), p)
     elif modo in ("tanques", "mistura"):
-        d.rectangle((0, 0, W, H), fill=(14, 20, 40))
+        img.paste(_gradiente([(6, 14, 34), (18, 40, 80), (6, 14, 34)]), (0, 0))
+        for k in range(0, W, 60):                                    # quadriculado de prancheta
+            d.line((k, 0, k, H), fill=(86, 214, 255, 18), width=2)
+        for k in range(0, H, 60):
+            d.line((0, k, W, k), fill=(86, 214, 255, 18), width=2)
+        _el(d, W * 0.5, H * 0.45, 520, 360, fill=(86, 214, 255, 16))
         cx, cy, s = W * 0.5, H * 0.45, 900
         _besouro_bicho(d, cx, cy, s, t, corte=True)
         abre = modo == "mistura" and t > dur * 0.25
@@ -7126,7 +7309,9 @@ def _besouro(img, cena, t, dur, n, p):
         if cena.get("medida"):
             _rotulo_caixa(d, H * 0.16, str(cena["medida"]).upper(), p)
     elif modo == "rajada":
-        d.rectangle((0, 0, W, H), fill=(10, 14, 28))
+        img.paste(_gradiente([(4, 8, 20), (24, 30, 60), (4, 8, 20)]), (0, 0))
+        _bokeh(d, t, n=10, cor=(255, 200, 120), y0=0.15, y1=0.7)
+        d.rectangle((0, H * 0.55, W, H * 0.57), fill=(255, 255, 255, 20))
         px_, py_ = _besouro_bicho(d, W * 0.72, H * 0.48, 520, t)
         on = int(t * 18) % 2 == 0                                    # os disparos piscando
         for k in range(7):
@@ -7204,15 +7389,29 @@ def _sequoia(d, x, chao, alt, t, larg=None, cor_tronco=(150, 70, 44), cor_copa=(
     """Sequoia-vermelha: tronco avermelhado afinando até o topo e a copa estreita em tufos na metade de cima."""
     larg = larg or alt * 0.05
     topo = chao - alt
+    claro = tuple(min(255, int(v * 1.3)) for v in cor_tronco)
+    escuro = tuple(int(v * 0.6) for v in cor_tronco)
+    d.polygon([(x - larg / 2 - larg * 0.25, chao), (x + larg / 2 + larg * 0.25, chao), (x + larg * 0.5, chao - alt * 0.04),
+               (x - larg * 0.5, chao - alt * 0.04)], fill=cor_tronco)                                 # pé alargado
     d.polygon([(x - larg / 2, chao), (x + larg / 2, chao), (x + larg * 0.08, topo + alt * 0.04), (x - larg * 0.08, topo + alt * 0.04)], fill=cor_tronco)
-    d.line((x - larg * 0.15, chao, x - larg * 0.04, topo + alt * 0.2), fill=(120, 52, 34), width=max(2, int(larg * 0.08)))
-    for k in range(14):                                              # tufos de folha, do meio até o topo
-        u = k / 13
-        y = chao - alt * (0.42 + 0.56 * u)
+    d.polygon([(x + larg * 0.12, chao), (x + larg / 2, chao), (x + larg * 0.08, topo + alt * 0.04), (x + larg * 0.02, topo + alt * 0.04)], fill=escuro)
+    d.polygon([(x - larg * 0.4, chao), (x - larg * 0.22, chao), (x - larg * 0.04, topo + alt * 0.1), (x - larg * 0.07, topo + alt * 0.1)], fill=claro)
+    if larg > 20:                                                    # sulcos da casca
+        for k in range(5):
+            f = (k - 2) / 5
+            d.line((x + f * larg * 0.8, chao, x + f * larg * 0.12, topo + alt * 0.3), fill=escuro + (150,), width=max(2, int(larg * 0.04)))
+    escura_c = tuple(int(v * 0.7) for v in cor_copa)
+    clara_c = tuple(min(255, int(v * 1.45)) for v in cor_copa)
+    for k in range(16):                                              # tufos de folha, do meio até o topo
+        u = k / 15
+        y = chao - alt * (0.4 + 0.58 * u)
         w = alt * (0.13 - 0.08 * u) * (1 + 0.15 * math.sin(k * 2.3))
         bal = math.sin(t * 1.2 + k) * alt * 0.004
         lado = -1 if k % 2 else 1
-        _el(d, x + lado * w * 0.35 + bal, y, w, alt * 0.03, fill=cor_copa)
+        cx_ = x + lado * w * 0.35 + bal
+        _el(d, cx_, y + alt * 0.008, w, alt * 0.032, fill=escura_c)
+        _el(d, cx_ - w * 0.15, y - alt * 0.006, w * 0.78, alt * 0.022, fill=cor_copa)
+        _el(d, cx_ - w * 0.3, y - alt * 0.012, w * 0.4, alt * 0.01, fill=clara_c)
     _el(d, x, topo + alt * 0.02, alt * 0.02, alt * 0.03, fill=cor_copa)
     if destaque:
         d.line((x + alt * 0.12, topo, x + alt * 0.12, chao), fill=(255, 196, 36), width=6)
@@ -7221,6 +7420,13 @@ def _sequoia(d, x, chao, alt, t, larg=None, cor_tronco=(150, 70, 44), cor_copa=(
 
 
 def _mata_sequoias(d, t, chao, n=7, seed=1100, alt0=0.5, alt1=0.75, cor=(18, 60, 40)):
+    """A mata em camadas: as do fundo azuladas pela névoa (perspectiva do ar), as da frente mais escuras."""
+    for k in range(n + 3):                                           # camada de longe, na névoa
+        rnd = random.Random(k + seed + 50)
+        x = W * (k + 0.2) / (n + 3)
+        _sequoia(d, x, chao - H * 0.03, H * (alt0 + 0.1) * (0.8 + rnd.random() * 0.4), t,
+                 cor_tronco=(96, 110, 130), cor_copa=(70, 104, 120))
+    d.rectangle((0, chao - H * 0.5, W, chao), fill=(200, 220, 230, 40))
     for k in range(n):
         rnd = random.Random(k + seed)
         x = W * (k + 0.5) / n + (rnd.random() - 0.5) * 60
@@ -7251,22 +7457,43 @@ def _hyperion(img, cena, t, dur, n, p):
     modo = cena.get("modo", "")
     chao = H * 0.7
     def ceu():
-        d.rectangle((0, 0, W, H), fill=(40, 90, 150))
-        d.rectangle((0, 0, W, H * 0.3), fill=(26, 60, 120, 200))
+        img.paste(_gradiente([(30, 70, 130), (90, 150, 190), (220, 220, 190)], 0, int(chao)), (0, 0))
+        _brilho_sol(d, W * 0.2, H * 0.12, 70, aneis=10)
+        for k in range(5):                                           # raios de sol atravessando a névoa
+            a0 = 0.5 + k * 0.17
+            d.polygon([(W * 0.2, H * 0.12), (W * 0.2 + math.cos(a0) * H, H * 0.12 + math.sin(a0) * H),
+                       (W * 0.2 + math.cos(a0 + 0.05) * H, H * 0.12 + math.sin(a0 + 0.05) * H)], fill=(255, 240, 200, 22))
         for k in range(4):                                           # névoa da costa
             y = H * (0.3 + k * 0.08)
             x = ((t * 30 + k * 300) % (W + 600)) - 300
             _el(d, x, y, 420, 40, fill=(220, 230, 240, 50))
     def chao_mata():
-        d.rectangle((0, chao, W, H), fill=(52, 40, 30))
-        for k in range(26):
+        img.paste(_gradiente([(70, 54, 36), (40, 30, 20)], 0, int(H - chao)), (0, int(chao)))
+        for k in range(14):                                          # samambaias
             rnd = random.Random(k + 1200)
-            _el(d, rnd.random() * W, chao + rnd.random() * (H - chao), 50, 14, fill=(70, 100, 50))
+            x, y = rnd.random() * W, chao + 20 + rnd.random() * (H - chao - 40)
+            for j in range(7):
+                a = -math.pi + j * math.pi / 6 + math.sin(t + k) * 0.05
+                d.line((x, y, x + math.cos(a) * 70, y + math.sin(a) * 40), fill=(60, 120, 60), width=8)
+                _el(d, x + math.cos(a) * 70, y + math.sin(a) * 40, 10, 6, fill=(80, 150, 70))
+        d.rectangle((0, chao, W, chao + 10), fill=(110, 140, 80, 140))
     if modo == "mapa":
-        d.rectangle((0, 0, W, H), fill=(30, 80, 150))
+        img.paste(_gradiente([(14, 50, 110), (30, 90, 160), (14, 50, 110)]), (0, 0))
+        for k in range(18):                                          # ondinhas no mar
+            rnd = random.Random(k + 1250)
+            x, y = (rnd.random() * W * 0.4 + t * 8) % (W * 0.45), H * (0.1 + rnd.random() * 0.6)
+            d.arc((x - 30, y - 8, x + 30, y + 8), 200, 340, fill=(140, 200, 240, 120), width=4)
         costa = [(W * 0.42, H * 0.12), (W * 0.36, H * 0.22), (W * 0.33, H * 0.34), (W * 0.38, H * 0.46), (W * 0.46, H * 0.56),
                  (W * 0.56, H * 0.66), (W, H * 0.66), (W, H * 0.12)]
         d.polygon(costa, fill=(90, 140, 80))
+        for k in range(70):                                          # a mata vista do alto e as serras
+            rnd = random.Random(k + 1260)
+            x, y = W * (0.45 + rnd.random() * 0.55), H * (0.13 + rnd.random() * 0.5)
+            cor = (40, 100, 56) if y < H * 0.3 else (150, 150, 90)
+            _el(d, x, y, 22, 16, fill=cor + (200,))
+        d.polygon([(W * 0.8, H * 0.64), (W * 0.88, H * 0.5), (W * 0.96, H * 0.64)], fill=(120, 110, 90))
+        d.polygon([(W * 0.86, H * 0.54), (W * 0.88, H * 0.5), (W * 0.9, H * 0.54)], fill=(240, 244, 250))
+        d.line(costa[:6], fill=(150, 200, 235, 160), width=18)       # espuma da costa
         d.line(costa[:6], fill=(230, 240, 250), width=6)
         _centro_texto(d, W * 0.7, H * 0.5, "EUA", _f(56), (230, 240, 250))
         pulo = abs(math.sin(t * 3)) * 30
@@ -7282,7 +7509,6 @@ def _hyperion(img, cena, t, dur, n, p):
         chao_mata()
         for k, x in enumerate((W * 0.38, W * 0.58)):
             _pessoa(d, x + math.sin(t) * 20, chao + 20, 300, p["fig"], t + k, "andando", fundo=p["fundo"])
-            d.rounded_rectangle((x - 70, chao - 230, x - 20, chao - 120), radius=12, fill=(200, 120, 50))   # mochila
         lx, ly = W * 0.58 + 60, chao - 170                           # lanterna
         d.polygon([(lx, ly), (lx + 420, ly - 160), (lx + 420, ly + 60)], fill=(255, 240, 170, 70))
         if cena.get("medida"):
@@ -7292,9 +7518,9 @@ def _hyperion(img, cena, t, dur, n, p):
         chao_mata()
         alt = H * 0.58
         u = _suave(t / max(0.1, dur * 0.7))
-        _predio(d, W * 0.28, chao, alt * 0.86, W * 0.26, 35)
+        _predio(d, W * 0.28, chao, alt * 0.74, W * 0.26, 35)
         _sequoia(d, W * 0.7, chao, alt * (0.3 + 0.7 * u), t, larg=60)
-        _centro_texto(d, W * 0.28, chao - alt * 0.86 - 50, "35 ANDARES", _f(50), p["fig"])
+        _centro_texto(d, W * 0.28, chao - alt * 0.74 - 50, "35 ANDARES", _f(50), p["fig"])
         if cena.get("medida"):
             _rotulo_caixa(d, H * 0.08 + 60, str(cena["medida"]).upper(), p)
     elif modo == "tronco":
@@ -7381,8 +7607,7 @@ def _hyperion(img, cena, t, dur, n, p):
         alt = H * (0.6 if apresenta else 0.66)
         _sequoia(d, W * 0.5, chao, alt, t, larg=70, destaque=apresenta)
         if not apresenta:
-            _pessoa(d, W * 0.66, chao + 8, 90, p["fig"], t, "parado", fundo=p["fundo"])
-            d.line((W * 0.66, chao - 80, W * 0.6, chao - 120), fill=p["fig"], width=6)
+            _pessoa(d, W * 0.7, chao + 10, 150, p["fig"], t, "tremendo", fundo=p["fundo"])
         if cena.get("pergunta"):
             s = 1 + 0.08 * math.sin(t * 4)
             _centro_texto(d, W * 0.22, H * 0.34, "?", _f(int(160 * s)), p["acento"])
@@ -7394,6 +7619,48 @@ QUADROS.update({"hyperion": _hyperion})
 
 
 # ---------------------------------------------------------------- estrela de nêutrons (uma colher pesa 1 bilhão de t)
+def _nebulosa(d, t, seed=3000, cores=((120, 70, 200), (40, 120, 220), (200, 80, 160))):
+    """Nuvens de cor no fundo do espaço, bem suaves, mexendo devagar, e estrelas com duas profundidades."""
+    for k in range(9):
+        rnd = random.Random(k + seed)
+        x = W * rnd.random() + math.sin(t * 0.2 + k) * 30
+        y = H * (0.05 + 0.7 * rnd.random())
+        r = 260 + rnd.random() * 320
+        cor = cores[k % len(cores)]
+        for j in range(4):
+            _el(d, x, y, r * (1 - j * 0.2), r * 0.7 * (1 - j * 0.2), fill=cor + (9,))
+    _estrelas(d, t, 140)
+    for k in range(10):                                              # estrelas grandes com cruz de brilho
+        rnd = random.Random(k + seed + 99)
+        x, y = rnd.random() * W, rnd.random() * H * 0.72
+        b = 0.6 + 0.4 * math.sin(t * 2 + k)
+        L = 14 + 10 * b
+        d.line((x - L, y, x + L, y), fill=(220, 230, 255, int(160 * b)), width=2)
+        d.line((x, y - L, x, y + L), fill=(220, 230, 255, int(160 * b)), width=2)
+        _el(d, x, y, 4, 4, fill=(255, 255, 255))
+
+
+def _crosta(d, cx, sup, t, larg=None, curva=True):
+    """A superfície da estrela de nêutrons: crosta escura azulada com rachaduras brilhando e a borda acesa."""
+    if curva:
+        R_ = 1400
+        _el(d, cx, sup + R_, R_ + 40, R_ + 40, fill=(120, 190, 255, 60))
+        _el(d, cx, sup + R_, R_, R_, fill=(34, 48, 86))
+    else:
+        d.rectangle((0, sup, W, H), fill=(34, 48, 86))
+        d.rectangle((0, sup - 20, W, sup), fill=(120, 190, 255, 70))
+    for k in range(26):                                              # rachaduras que acendem e apagam
+        rnd = random.Random(k + 3100)
+        x = rnd.random() * W
+        y = sup + 30 + rnd.random() * (H * 0.3)
+        a = 0.5 + 0.5 * math.sin(t * 2.5 + k)
+        pts = [(x, y)]
+        for j in range(4):
+            pts.append((pts[-1][0] + (rnd.random() - 0.5) * 120, pts[-1][1] + (rnd.random() - 0.3) * 50))
+        d.line(pts, fill=(120, 210, 255, int(80 + 150 * a)), width=4)
+    d.line([(0, sup + 2), (W, sup + 2)] if not curva else [(0, 0), (0, 0)], fill=(200, 235, 255), width=4)
+
+
 def _neutrons_bola(d, x, y, r, t, feixes=True, giro=1.0):
     """A estrela de nêutrons: bola branco-azulada com brilho e os dois feixes girando (pulsar)."""
     if feixes:
@@ -7452,13 +7719,19 @@ def _neutrons(img, cena, t, dur, n, p):
     d = ImageDraw.Draw(img, "RGBA")
     modo = cena.get("modo", "")
     if modo == "explode":
-        _estrelas(d, t)
+        _nebulosa(d, t)
         u = t / max(0.1, dur)
         cx, cy = W / 2, H * 0.45
         if u < 0.4:
             r = 300 + 20 * math.sin(t * 8)
-            _el(d, cx, cy, r * 1.15, r * 1.15, fill=(255, 120, 60, 80))
-            _el(d, cx, cy, r, r, fill=(230, 80, 50))
+            _brilho_sol(d, cx, cy, r, cor=(255, 120, 60), aneis=8)
+            _el(d, cx, cy, r, r, fill=(230, 90, 50))
+            for k in range(14):                                      # manchas fervendo na superfície
+                rnd = random.Random(k + 3200)
+                a = rnd.random() * 6.3 + t * 0.3
+                rr = r * 0.75 * rnd.random()
+                _el(d, cx + math.cos(a) * rr, cy + math.sin(a) * rr, 40 + rnd.random() * 40, 30, fill=(255, 150, 70, 120))
+            d.chord((cx - r, cy - r, cx + r, cy + r), -40, 140, fill=(170, 50, 40, 150))
         else:
             f = (u - 0.4) / 0.6
             for k in range(4):
@@ -7468,7 +7741,7 @@ def _neutrons(img, cena, t, dur, n, p):
                 _el(d, cx, cy, 500 * (1 - f), 500 * (1 - f), fill=(255, 255, 230, int(255 * (1 - f / 0.3))))
             _neutrons_bola(d, cx, cy, 26, t, feixes=f > 0.4)
     elif modo == "desaba":
-        _estrelas(d, t)
+        _nebulosa(d, t)
         cx, cy = W / 2, H * 0.45
         u = _suave(t / max(0.1, dur * 0.8))
         r = 380 * (1 - u) + 40 * u
@@ -7482,7 +7755,7 @@ def _neutrons(img, cena, t, dur, n, p):
             d.polygon([(x1, y1), (x1 + math.cos(a + 0.5) * 40, y1 + math.sin(a + 0.5) * 40), (x1 + math.cos(a - 0.5) * 40, y1 + math.sin(a - 0.5) * 40)], fill=p["acento"])
     elif modo == "tamanho":
         d.rectangle((0, 0, W, H), fill=(10, 16, 40))
-        _estrelas(d, t, 60)
+        _nebulosa(d, t)
         chao = H * 0.68
         for k in range(14):                                          # a cidade
             rnd = random.Random(k + 1600)
@@ -7499,13 +7772,13 @@ def _neutrons(img, cena, t, dur, n, p):
         if cena.get("medida"):
             _rotulo_caixa(d, H * 0.18, str(cena["medida"]).upper(), p)
     elif modo in ("massa", "everest", "colher"):
-        _estrelas(d, t, 70)
+        _nebulosa(d, t)
         cx, cy = W / 2, H * 0.36
         u = _suave(t / max(0.1, dur * 0.6))
         incl = {"massa": 1.0 * u, "everest": 0.15 * math.sin(t * 3) * (1 - u), "colher": 1.0 * u}[modo]
         (lx, ly), (rx, ry) = _balanca(d, cx, cy, W * 0.56, incl)
         if modo == "massa":
-            _sol_forte(d, lx, ly - 70, 70, t)
+            _brilho_sol(d, lx, ly - 70, 62, cor=(255, 200, 90), aneis=6)
             _neutrons_bola(d, rx, ry - 50, 26, t, feixes=False)
             _centro_texto(d, lx, ly + 110, "SOL", _f(54), p["acento"])
             _centro_texto(d, rx, ry + 110, "ELA", _f(54), p["acento2"])
@@ -7526,10 +7799,15 @@ def _neutrons(img, cena, t, dur, n, p):
             _rotulo_caixa(d, H * 0.64, str(cena["medida"]).upper(), p)
     elif modo == "gravidade":
         d.rectangle((0, 0, W, H), fill=(6, 10, 26))
-        _estrelas(d, t, 60)
+        _nebulosa(d, t)
         sup = H * 0.66
-        d.rectangle((0, sup, W, H), fill=(200, 225, 255))
-        d.rectangle((0, sup, W, sup + 18), fill=(255, 255, 255))
+        _crosta(d, W / 2, sup, t, curva=False)
+        mx_ = W * 0.5                                                # a maçã despencando como bala
+        my_ = H * 0.2 + ((t * 2.2) % 1) ** 2 * (sup - H * 0.2 - 40)
+        d.line((mx_, my_ - 260, mx_, my_ - 30), fill=(255, 255, 255, 90), width=10)
+        _el(d, mx_, my_, 40, 38, fill=(220, 40, 50))
+        _el(d, mx_ - 12, my_ - 14, 10, 8, fill=(255, 160, 160))
+        d.line((mx_, my_ - 38, mx_ + 6, my_ - 60), fill=(90, 60, 30), width=6)
         for k in range(6):                                           # setas esmagando
             x = W * (0.1 + k * 0.16)
             y = sup - 380 + ((t * 600 + k * 70) % 260)
@@ -7538,7 +7816,7 @@ def _neutrons(img, cena, t, dur, n, p):
         if cena.get("medida"):
             _rotulo_caixa(d, H * 0.22, str(cena["medida"]).upper(), p)
     elif modo == "gira":
-        _estrelas(d, t)
+        _nebulosa(d, t)
         u = t / max(0.1, dur)
         giro = 1 + 30 * u * u
         _neutrons_bola(d, W / 2, H * 0.45, 70, t * (1 + 6 * u), giro=giro / (1 + 6 * u))
@@ -7546,9 +7824,9 @@ def _neutrons(img, cena, t, dur, n, p):
             _rotulo_caixa(d, H * 0.68, str(cena["medida"]).upper(), p)
     elif modo == "marshmallow":
         d.rectangle((0, 0, W, H), fill=(6, 10, 26))
-        _estrelas(d, t, 60)
+        _nebulosa(d, t)
         cx, sup = W / 2, H * 0.62
-        _el(d, cx, sup + 700, 760, 700, fill=(200, 225, 255))
+        _crosta(d, cx, sup, t)
         u = t / max(0.1, dur)
         if u < 0.5:
             y = H * 0.12 + (sup - H * 0.12) * (u / 0.5) ** 2
@@ -7561,20 +7839,36 @@ def _neutrons(img, cena, t, dur, n, p):
             if cena.get("medida") and f > 0.2:
                 _rotulo_caixa(d, H * 0.28, str(cena["medida"]).upper(), p)
     elif modo == "apresenta":
-        _estrelas(d, t)
+        _nebulosa(d, t)
         _neutrons_bola(d, W / 2, H * 0.45, 110, t)
     else:                                                            # você segurando a colher pesada
-        _estrelas(d, t, 70)
+        _nebulosa(d, t)
         chao = H * 0.7
-        d.rectangle((0, chao, W, H), fill=(60, 70, 90))
+        from .planetas import planeta
+        k_ = ("terra_ceu", int(t * 4))
+        if k_ not in _cache:
+            _cache[k_] = planeta("terra", 150, t)
+        terra_sp = _cache[k_]
+        img.paste(terra_sp, (int(W * 0.24 - terra_sp.width / 2), int(H * 0.22 - terra_sp.height / 2)), terra_sp)
+        d = ImageDraw.Draw(img, "RGBA")
+        _neutrons_bola(d, W * 0.8, H * 0.14, 26, t)
+        r_ = random.Random(5)
+        pts = [(0, H)] + [(k, chao - 50 - r_.random() * 70 - 40 * math.sin(k / 260)) for k in range(0, W + 80, 80)] + [(W, H)]
+        d.polygon(pts, fill=(70, 78, 98))                            # morros de pedra ao fundo
+        img.paste(_gradiente([(110, 116, 134), (64, 70, 88)], 0, int(H - chao)), (0, int(chao)))
+        for k in range(16):                                          # crateras e pedras
+            rr = random.Random(k * 3 + 7)
+            x_, y_, s_ = rr.random() * W, chao + 30 + rr.random() * (H - chao - 40), 20 + rr.random() * 50
+            _el(d, x_, y_, s_, s_ * 0.3, fill=(80, 86, 104))
+            _el(d, x_, y_ - s_ * 0.06, s_ * 0.8, s_ * 0.2, fill=(60, 66, 82))
         afunda = min(1.0, t / max(0.1, dur)) * 40
-        hx, hy, hr = _pessoa(d, W * 0.36, chao + afunda, 460, p["fig"], t, "tremendo", fundo=p["fundo"])
-        mx, my = W * 0.36 + 110, chao - 200 + afunda * 1.5           # o braço puxado para baixo
-        d.line((W * 0.36 + 60, chao - 330 + afunda, mx, my), fill=p["fig"], width=26)
-        _colher(d, mx + 180, my + 50, 260, ang=math.pi + 0.3, t=t)
-        for k in range(3):                                           # rachaduras no chão
-            d.line((mx + 180, chao + 4, mx + 180 + (k - 1) * 90, chao + 60 + k * 10), fill=(20, 24, 34), width=6)
-        _neutrons_bola(d, W * 0.78, H * 0.2, 30, t)
+        _pessoa(d, W * 0.36, chao + afunda, 460, p["fig"], t, "segurando", fundo=p["fundo"])
+        mx, my = _ESTILO.get("mao", (W * 0.5, chao - 200))
+        my += 40 + afunda                                            # a colher puxando o braço para baixo
+        _colher(d, mx + 120, my + 40, 260, ang=math.pi + 0.35, t=t)
+        for k in range(4):                                           # rachaduras no chão
+            d.line((mx + 120, chao + 4, mx + 120 + (k - 1.5) * 90, chao + 60 + k * 10), fill=(20, 24, 34), width=7)
+        _anel_som(d, mx + 120, my + 40, t, (140, 200, 255), n=2, vel=200, max_r=200, larg=5)
         if cena.get("pergunta"):
             s = 1 + 0.08 * math.sin(t * 4)
             _centro_texto(d, W * 0.72, H * 0.4, "?", _f(int(160 * s)), p["acento"])

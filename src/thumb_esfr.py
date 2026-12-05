@@ -62,6 +62,8 @@ ARTE_HORIZONTAL = {"venus", "lua_some", "sem_traje", "buraco_negro", "fermi", "b
 
 def arte(r: dict, W: int = 1080, H: int = 1920) -> Image.Image:
     """A imagem principal da thumb: um desenho feito para ela (thumb_arte) ou um quadro do vídeo com zoom."""
+    from .voce import _ESTILO
+    _ESTILO["astro"] = True                                   # o "você" das thumbs é o astronauta do canal
     tipo = r.get("thumb_arte", "")
     if not tipo:
         img = quadro_do_video(r)

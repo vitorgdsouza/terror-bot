@@ -52,7 +52,11 @@
       "de": 0,
       "ate": 100,
       "antes": "CERCA DE",
-      "unidade": "°C"
+      "unidade": "°C",
+      "atras": {
+        "quadro": "besouro",
+        "modo": "ferve"
+      }
     },
     {
       "narracao": "E não é um jato só: são centenas de disparos por segundo.",

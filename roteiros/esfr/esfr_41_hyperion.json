@@ -41,7 +41,10 @@
       "quadro": "numero",
       "de": 0,
       "ate": 116,
-      "unidade": "METROS"
+      "unidade": "METROS",
+      "atras": {
+        "quadro": "hyperion"
+      }
     },
     {
       "narracao": "É mais alta que um prédio de trinta e cinco andares.",
