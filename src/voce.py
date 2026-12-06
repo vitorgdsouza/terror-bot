@@ -8368,7 +8368,7 @@ def _piche(img, cena, t, dur, n, p):
             pul = 30 + 20 * abs(math.sin(t * 4))
             _el(d, px_, py_, pul, pul, outline=p["acento"], width=8)
             _el(d, px_, py_, 12, 12, fill=p["acento"])
-            _rotulo_caixa(d, H * 0.78, "AUSTRÁLIA", p)
+            _rotulo_caixa(d, H * 0.16, "AUSTRÁLIA", p)
     elif modo == "funil":
         _laboratorio(d, t, chao)
         _funil_piche(d, W / 2, H * 0.24, 820, t, gota=0.2, cupula=False)
@@ -8431,7 +8431,7 @@ def _piche(img, cena, t, dur, n, p):
             _el(d, cx_ + 60, cy_ - 40, 14, 14, fill=(240, 40, 40))
             _centro_texto(d, cx_ - 10, cy_ - 120, "REC", _f(46), (240, 60, 60))
         if not luz:
-            _centro_texto(d, W / 2, H * 0.7, "SEM ENERGIA", _f(70), p["acento"])
+            _centro_texto(d, W / 2, H * 0.205, "SEM ENERGIA", _f(58), p["acento"])
         if cena.get("medida"):
             _rotulo_caixa(d, H * 0.14, str(cena["medida"]).upper(), p)
     elif modo == "recorde":
