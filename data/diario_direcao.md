@@ -869,6 +869,6 @@
 - **Diretor de Arte:** nada novo. A cena `esp_loira_espelho` do nº 31 segue pedida (run 46252749748), com o close no espelho vazio de reserva.
 - **Render:** não renderizei.
 - **Mesa do Gerente:** coluna "Faixa" do "Aguardando" atualizada para o mapa novo (25 e 26 HOJE; 27 e 28 segunda; 30 e 31 terça). Histórico sem mudança.
-- **Aviso no Telegram:** mandado (ver run abaixo).
+- **Aviso no Telegram:** mandado (run 47638449897): /aprovar 26 até 10h30 e /aprovar 25 até ~16h; depois 27, 28, 30, 31 e 29.
 - **Aprendizado (Analista):** parado, o canal começou a perder inscrito; na volta, isca VHS de manhã e protocolo à noite são o que converte.
 - **Ferramenta:** clone novo em /home/claude/terror-bot-git (add_repo não existe na sessão; o clone funcionou direto). Sem subagentes; papéis em sequência.
