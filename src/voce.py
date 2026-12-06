@@ -57,6 +57,7 @@ Ciência (paleta "ciencia", canal E Se Fosse Real?):
   hoba         Hoba, o maior meteorito (Namíbia); o campo arado com o bloco de ferro meio enterrado e você ("cai", "pergunta"); modos "mapa", "arado", "cava", "tamanho", "queda", "cratera", "hoje"; "medida"
   camarao      o camarão-pistola (estalo e bolha quente); ele na areia estalando ("pergunta"); modos "apresenta", "garra", "jato", "bolha", "tempo", "sol", "luz", "presa", "sonar"; "medida"
   vidro        HD 189733 b, o planeta azul da chuva de vidro de lado; você no céu do planeta com os cacos voando ("pergunta"); modos "longe", "tamanho", "estrela", "dia_noite", "azul", "nuvens" ("gotas"), "vento"; "medida"
+  tardigrado   o tardígrado (urso-d'água) que voltou vivo do espaço; ele flutuando sobre a Terra e você ("pergunta"); modos "apresenta", "tamanho", "patas", "seca", "tun", "foguete", "orbita", "gota", "acorda", "uv", "ovos"; "medida"
 Em qualquer cena: "foco": [x, y, zoom] (close fixo), "seguir": true (close acompanhando quem cai, no terra_corte), "alerta": true (borda vermelha piscando), "susto": true (tremor), "texto_topo": "aviso no alto".
 """
 import math
@@ -7961,3 +7962,275 @@ def _neutrons(img, cena, t, dur, n, p):
 
 
 QUADROS.update({"neutrons": _neutrons})
+
+
+# ---------------------------------------------------------------- tardígrado (o bicho que voltou do espaço)
+def _tardigrado_bicho(d, x, y, s, t=0.0, olha=1, tun=0.0, anda=False, cor=(198, 150, 112), queimado=0.0):
+    """O tardígrado (urso-d'água) de lado: corpo gordinho em gomos, 8 patinhas (4 de cada lado; aparecem as de cá)
+    com garrinhas, focinho redondo. "tun" de 0 a 1 encolhe tudo numa bolinha seca e enrugada (as patas somem)."""
+    cor = tuple(int(c * (1 - 0.35 * queimado)) for c in cor)
+    esc = tuple(int(c * 0.72) for c in cor)
+    clr = tuple(min(255, int(c * 1.12)) for c in cor)
+    comp = s * (1 - 0.55 * tun)
+    alt = s * (0.42 + 0.1 * tun)
+    if d._image.mode != "RGBA":
+        _el(d, x, y + alt * 0.6, comp * 0.55, alt * 0.1, fill=(0, 0, 0, 80))
+    if tun < 0.9:                                                    # patinhas (atrás e na frente)
+        for k in range(4):
+            px_ = x - olha * comp * 0.36 + olha * k * comp * 0.24
+            mexe = math.sin(t * 9 + k * 1.7) * s * 0.035 if anda else 0
+            pl = alt * 0.5 * (1 - tun)
+            pw = s * 0.07 * (1 - tun * 0.6)
+            d.rounded_rectangle((px_ - pw + mexe, y + alt * 0.1, px_ + pw + mexe, y + alt * 0.1 + pl), radius=int(pw), fill=esc)
+            for g in (-1, 0, 1):                                     # garrinhas
+                gx = px_ + mexe + g * pw * 0.6
+                d.line((gx, y + alt * 0.1 + pl, gx + olha * pw * 0.7, y + alt * 0.1 + pl + pw * 0.7), fill=(60, 40, 34), width=max(2, int(s * 0.014)))
+    _el(d, x, y, comp * 0.5, alt * 0.5, fill=cor)                    # corpo
+    d.chord((x - comp * 0.5, y - alt * 0.5, x + comp * 0.5, y + alt * 0.5), 15, 165, fill=esc)   # barriga na sombra
+    for k in range(1, 5):                                            # gomos
+        gx = x - comp * 0.5 + comp * k / 5
+        d.arc((gx - comp * 0.08, y - alt * 0.48, gx + comp * 0.08, y + alt * 0.48), 280 if olha > 0 else 100, 80 if olha > 0 else 260,
+              fill=esc, width=max(2, int(s * 0.012)))
+    if tun > 0.3:                                                    # rugas de bolinha seca
+        for k in range(7):
+            rnd = random.Random(k + 4100)
+            a0 = rnd.random() * 6.28
+            rr = comp * 0.3 * rnd.random()
+            d.arc((x + math.cos(a0) * rr - 30, y + math.sin(a0) * rr * 0.6 - 14, x + math.cos(a0) * rr + 30, y + math.sin(a0) * rr * 0.6 + 14),
+                  200, 340, fill=esc + (int(220 * tun),), width=max(2, int(s * 0.01)))
+    _el(d, x - olha * comp * 0.05, y - alt * 0.26, comp * 0.3, alt * 0.12, fill=clr + (170,))   # brilho de cima
+    hx = x + olha * comp * 0.46                                      # cabeça e focinho
+    hr = alt * (0.36 - 0.2 * tun)
+    _el(d, hx, y - alt * 0.04, hr, hr * 0.95, fill=cor)
+    _el(d, hx + olha * hr * 0.75, y + alt * 0.02, hr * 0.32, hr * 0.3, fill=esc)
+    if tun < 0.6:
+        _el(d, hx + olha * hr * 0.75, y + alt * 0.02, hr * 0.14, hr * 0.14, fill=(110, 60, 60))   # boquinha
+        ex_, ey_ = hx + olha * hr * 0.2, y - alt * 0.16                                               # olhinho
+        pisca = ((t + 0.7) % 3.3) < 0.12
+        if pisca:
+            d.line((ex_ - hr * 0.12, ey_, ex_ + hr * 0.12, ey_), fill=(40, 30, 30), width=max(2, int(s * 0.01)))
+        else:
+            _el(d, ex_, ey_, hr * 0.12, hr * 0.12, fill=(30, 24, 24))
+            _el(d, ex_ - hr * 0.04, ey_ - hr * 0.04, hr * 0.04, hr * 0.04, fill=(255, 255, 255))
+
+
+def _musgo(d, t, sup=None, seco=0.0):
+    """O musgo molhado visto de muito perto (macro): fundo verde desfocado com bokeh, hastes de musgo ao fundo com
+    gotas penduradas e, de "sup" para baixo, o tapete de musgo em tufos (escurecendo para baixo) onde o bicho pisa.
+    "seco" de 0 a 1 amarela tudo e some com as gotas."""
+    img = d._image
+    sup = H * 0.6 if sup is None else sup
+    mix = lambda c, v: tuple(int(a * (1 - seco) + b * seco) for a, b in zip(c, v))
+    img.paste(_gradiente([mix((8, 34, 26), (60, 50, 20)), mix((26, 84, 56), (150, 120, 50)), mix((70, 140, 84), (200, 170, 80))], 0, int(sup)), (0, 0))
+    _bokeh(d, t, n=20, seed=4200, cor=(200, 255, 200) if seco < 0.5 else (255, 230, 160), y0=0.05, y1=(sup / H) - 0.05)
+    for camada, (alt, cor, n_) in enumerate(((0.3, (22, 66, 40), 14), (0.22, (34, 98, 52), 18))):
+        cor = mix(cor, (140, 120, 64))
+        for k in range(n_):
+            rnd = random.Random(k + 4300 + camada * 50)
+            x = W * k / (n_ - 1) + (rnd.random() - 0.5) * 50
+            h_ = H * alt * (0.7 + rnd.random() * 0.6)
+            bal = math.sin(t * 1.2 + k + camada) * 10
+            topo = sup - h_
+            d.line((x, sup + 20, x + bal, topo), fill=cor, width=8 + camada * 4)
+            for j in range(7):                                       # folhinhas em espiral
+                yy = topo + (sup - topo) * j / 7
+                lado = 1 if j % 2 else -1
+                xx = x + bal * (1 - j / 7)
+                d.polygon([(xx, yy), (xx + lado * (30 + camada * 8), yy - 16), (xx, yy + 12)], fill=cor)
+            if seco < 0.4 and k % 3 == 0:                            # gota d'água pendurada com brilho
+                gx, gy, gr = x + bal + 14, topo + 26, 12 + camada * 6
+                _el(d, gx, gy, gr, gr * 1.15, fill=(190, 240, 255, int(150 * (1 - seco * 2))))
+                _el(d, gx - gr * 0.35, gy - gr * 0.4, gr * 0.3, gr * 0.3, fill=(255, 255, 255, 220))
+    img.paste(_gradiente([mix((40, 96, 50), (130, 110, 56)), mix((14, 40, 24), (60, 46, 24)), (6, 16, 10)], 0, int(H - sup)), (0, int(sup)))
+    for k in range(90):                                              # o tapete: tufos em fileiras, de trás para a frente
+        rnd = random.Random(k + 4400)
+        f = k / 90
+        y = sup + (H - sup) * (f ** 1.3) + rnd.random() * 20
+        x = rnd.random() * W
+        r = 30 + 70 * f
+        luz = 1.0 - 0.6 * f
+        base = mix((46, 120, 60), (160, 136, 70))
+        cor = tuple(int(c * luz) for c in base)
+        _el(d, x, y, r * 1.3, r * 0.7, fill=cor)
+        _el(d, x - r * 0.3, y - r * 0.3, r * 0.6, r * 0.25, fill=tuple(min(255, int(c * 1.3)) for c in cor))
+        for j in range(5):
+            a_ = -2.6 + j * 0.5
+            d.line((x, y, x + math.cos(a_) * r * 1.1, y + math.sin(a_) * r * 0.9), fill=tuple(min(255, int(c * 1.2)) for c in cor), width=4)
+        if seco < 0.4 and k % 7 == 0 and f < 0.6:
+            _el(d, x + r * 0.4, y - r * 0.5, 9 + r * 0.12, 9 + r * 0.12, fill=(200, 245, 255, 170))
+    d.rectangle((0, sup - 4, W, sup + 4), fill=(255, 255, 220, 30))
+
+
+def _espaco_orbita(img, d, t, terra_r=560, terra_y=1.18):
+    """Espaço com nebulosa, estrelas e a Terra de verdade embaixo (curva do planeta)."""
+    _nebulosa(d, t, seed=3100)
+    _estrelas(d, t)
+    from .planetas import planeta
+    tr = planeta("terra", terra_r, t * 0.3)
+    _cola(img, tr, (int(W / 2 - tr.width / 2), int(H * terra_y - tr.height / 2)))
+    _el(d, W / 2, H * terra_y, terra_r * 1.04, terra_r * 1.04, outline=(120, 200, 255, 90), width=14)   # atmosfera
+
+
+def _capsula(d, x, y, s, t, abre=0.0):
+    """A cápsula de experimentos em órbita: corpo cinza com painéis e uma tampa que abre ("abre" de 0 a 1)."""
+    _el(d, x, y, s * 0.5, s * 0.42, fill=(170, 176, 190))
+    d.chord((x - s * 0.5, y - s * 0.42, x + s * 0.5, y + s * 0.42), -60, 60, fill=(120, 126, 140))
+    for k in range(-2, 3):
+        d.line((x + k * s * 0.16, y - s * 0.4, x + k * s * 0.16, y + s * 0.4), fill=(140, 146, 160), width=3)
+    _el(d, x - s * 0.18, y - s * 0.2, s * 0.12, s * 0.06, fill=(240, 244, 255, 200))
+    d.rectangle((x - s * 0.95, y - s * 0.08, x - s * 0.5, y + s * 0.08), fill=(40, 70, 150))      # painéis solares
+    d.rectangle((x + s * 0.5, y - s * 0.08, x + s * 0.95, y + s * 0.08), fill=(40, 70, 150))
+    for k in range(4):
+        d.line((x - s * 0.95 + k * s * 0.15, y - s * 0.08, x - s * 0.95 + k * s * 0.15, y + s * 0.08), fill=(90, 130, 220), width=2)
+        d.line((x + s * 0.5 + k * s * 0.15, y - s * 0.08, x + s * 0.5 + k * s * 0.15, y + s * 0.08), fill=(90, 130, 220), width=2)
+    if abre > 0:                                                     # a tampa abre e mostra a bandeja
+        d.rectangle((x - s * 0.22, y - s * 0.44, x + s * 0.22, y - s * 0.36), fill=(60, 60, 70))
+        a = abre * 1.2
+        d.line((x + s * 0.22, y - s * 0.42, x + s * 0.22 - math.cos(a) * s * 0.44, y - s * 0.42 - math.sin(a) * s * 0.44), fill=(200, 206, 220), width=int(s * 0.05))
+    return x, y - s * 0.44
+
+
+def _tardigrado(img, cena, t, dur, n, p):
+    """O tardígrado. Sem modo: ele flutuando no espaço sobre a Terra, inteiro, e você de capacete olhando com medo
+    ("pergunta"). Modos: "apresenta" (andando no musgo molhado), "tamanho" (sobre uma régua de 2 mm; "medida"),
+    "patas" (de perto, as 8 patinhas contadas), "seca" (o musgo seca e ele encolhe), "tun" (a bolinha seca com o
+    coração parando), "foguete" (o foguete subindo com a cápsula; "medida" = ano), "orbita" (a cápsula aberta em
+    órbita com as bolinhas na bandeja, frio e radiação batendo; "medida"), "gota" (de volta: uma gota d'água cai e
+    ele incha e acorda), "acorda" (várias bolinhas virando bichos e andando), "uv" (a luz forte do Sol: a maioria
+    escurece e poucas acordam; "medida"), "ovos" (ele com os ovinhos chocando). "rotulo" em todos."""
+    d = ImageDraw.Draw(img, "RGBA")
+    modo = cena.get("modo", "")
+    u = t / max(0.1, dur)
+    chao = H * 0.6
+    if modo == "apresenta":
+        _musgo(d, t, chao)
+        x = W * (0.42 + 0.12 * math.sin(t * 0.5))
+        _tardigrado_bicho(d, x, chao - 620 * 0.26, 620, t, anda=True)
+    elif modo == "tamanho":
+        _musgo(d, t, chao)
+        rx0, rx1, ry = W * 0.08, W * 0.92, chao - 40
+        d.rounded_rectangle((rx0, ry, rx1, ry + 120), radius=10, fill=(240, 220, 150), outline=(120, 90, 40), width=4)
+        for k in range(21):
+            x = rx0 + 30 + (rx1 - rx0 - 60) * k / 20
+            alt = 60 if k % 10 == 0 else 34 if k % 5 == 0 else 20
+            d.line((x, ry, x, ry + alt), fill=(60, 40, 20), width=4)
+        for k, txt in enumerate(("0", "1 mm", "2 mm")):
+            _centro_texto(d, rx0 + 30 + (rx1 - rx0 - 60) * k / 2, ry + 90, txt, _f(38), (60, 40, 20))
+        mm = (rx1 - rx0 - 60) / 2
+        a = _suave(u / 0.5)
+        _tardigrado_bicho(d, rx0 + 30 + mm * 0.7 + mm * 0.05 * a, ry - mm * 0.26, mm * 1.35, t, anda=a < 1)
+        if cena.get("medida"):
+            _rotulo_caixa(d, H * 0.3, str(cena["medida"]).upper(), p)
+    elif modo == "patas":
+        _musgo(d, t, chao)
+        _tardigrado_bicho(d, W * 0.5, chao - 860 * 0.26, 860, t, anda=True)
+        s, alt = 860, 860 * 0.42
+        vis = min(4, int(u * 6) + 1)
+        for k in range(vis):                                         # conta as patinhas da frente
+            px_ = W * 0.5 - s * 0.36 + k * s * 0.24
+            _el(d, px_, chao + 70, 42, 42, fill=p["acento"])
+            _centro_texto(d, px_, chao + 70, str(k + 1), _f(44), (20, 20, 30))
+        if u > 0.7:
+            _rotulo_caixa(d, H * 0.24, "+ 4 DO OUTRO LADO", p)
+    elif modo in ("seca", "tun"):
+        seco = _suave(u / 0.7) if modo == "seca" else 1.0
+        _musgo(d, t, chao, seco=seco)
+        tun = _suave((u - 0.3) / 0.6) if modo == "seca" else 1.0
+        _tardigrado_bicho(d, W * 0.5, chao - 640 * 0.26, 640, t, tun=tun)
+        if modo == "seca":
+            _ondas_calor(d, H * 0.25, chao, t)
+        else:
+            bat = 1 + 0.15 * max(0.0, math.sin(t * (6 - 5 * _suave(u))))       # o "coração" desacelerando
+            d.line((W * 0.12, H * 0.3, W * 0.35, H * 0.3), fill=p["acento2"], width=8)
+            pico = 120 * (1 - _suave(u)) * (bat - 1) / 0.15
+            d.line((W * 0.35, H * 0.3, W * 0.42, H * 0.3 - pico, W * 0.48, H * 0.3 + pico * 0.6, W * 0.54, H * 0.3), fill=p["acento2"], width=8)
+            d.line((W * 0.54, H * 0.3, W * 0.88, H * 0.3), fill=p["acento2"], width=8)
+    elif modo == "foguete":
+        img.paste(_gradiente([(6, 12, 40), (40, 70, 140), (240, 160, 110)]), (0, 0))
+        _estrelas(d, t, n=40)
+        sobe = _suave(u) * H * 0.35
+        fx, fy = W * 0.5, H * 0.62 - sobe
+        for k in range(14):                                          # fogo e fumaça
+            f = (t * 2 + k / 14) % 1
+            _el(d, fx + math.sin(k * 3) * 60 * f, fy + 260 + f * 600, 60 + 160 * f, 60 + 160 * f, fill=(240, 236, 230, int(200 * (1 - f))))
+        _el(d, fx, fy + 260, 50, 110, fill=(255, 200, 80))
+        _el(d, fx, fy + 240, 26, 60, fill=(255, 250, 220))
+        d.rounded_rectangle((fx - 70, fy - 200, fx + 70, fy + 230), radius=30, fill=(236, 238, 244))
+        d.rectangle((fx + 20, fy - 180, fx + 70, fy + 230), fill=(196, 204, 222))
+        d.polygon([(fx - 70, fy - 190), (fx, fy - 330), (fx + 70, fy - 190)], fill=(230, 60, 50))
+        for sx in (-1, 1):
+            d.polygon([(fx + sx * 70, fy + 120), (fx + sx * 140, fy + 240), (fx + sx * 70, fy + 230)], fill=(230, 60, 50))
+        d.rectangle((0, H * 0.9, W, H), fill=(30, 30, 40))
+        if cena.get("medida"):
+            _rotulo_caixa(d, H * 0.16, str(cena["medida"]).upper(), p)
+    elif modo in ("orbita", "uv"):
+        _espaco_orbita(img, d, t)
+        if modo == "uv":
+            _brilho_sol(d, W * 0.85, H * 0.2, 90, aneis=12)
+            for k in range(7):                                       # raios do Sol varrendo
+                f = (t * 0.8 + k / 7) % 1
+                y = H * 0.22 + k * 60
+                d.line((W * 0.85, H * 0.2, W * 0.85 - W * 0.9 * f, y + 300 * f), fill=(200, 140, 255, int(160 * (1 - f))), width=10)
+        cx, cy = W * 0.5, H * 0.44
+        _capsula(d, cx, cy + 170, 380, t, abre=1.0)
+        d.rounded_rectangle((cx - 300, cy - 110, cx + 300, cy + 40), radius=20, fill=(60, 66, 80), outline=(160, 170, 190), width=6)
+        for k in range(6):                                           # as bolinhas secas na bandeja
+            bx = cx - 225 + k * 90
+            queimado = 0.0
+            if modo == "uv":
+                queimado = _suave((u - 0.2) / 0.5) * (0.0 if k == 2 else 1.0)
+            _tardigrado_bicho(d, bx, cy - 35, 120, t, tun=1.0, queimado=queimado)
+        if modo == "orbita":
+            for k in range(10):                                      # radiação cósmica cruzando
+                rnd = random.Random(k + 4500)
+                f = (t * 0.7 + rnd.random()) % 1
+                x0 = rnd.random() * W
+                d.line((x0, f * H - 120, x0 + 60, f * H), fill=(150, 230, 255, 200), width=5)
+        if cena.get("medida"):
+            _rotulo_caixa(d, H * 0.18, str(cena["medida"]).upper(), p)
+    elif modo == "gota":
+        _musgo(d, t, chao, seco=0.3)
+        gy = H * 0.05 + (H * 0.4) * _suave(u / 0.35)
+        if u < 0.38:
+            _el(d, W * 0.5, gy, 50, 64, fill=(170, 230, 255, 230))
+            _el(d, W * 0.48, gy - 20, 14, 14, fill=(255, 255, 255))
+        else:
+            f = (u - 0.38) / 0.62
+            _el(d, W * 0.5, chao, 200 + 260 * min(1, f * 3), 30, fill=(170, 230, 255, int(140 * (1 - f))))
+        tun = 1.0 - _suave((u - 0.4) / 0.45)
+        _tardigrado_bicho(d, W * 0.5, chao - 640 * 0.26, 640, t, tun=tun, anda=tun < 0.1)
+    elif modo == "acorda":
+        _musgo(d, t, chao)
+        for k in range(5):
+            rnd = random.Random(k + 4600)
+            x, y = W * (0.18 + 0.16 * k), chao - 60 + (k % 2) * 110
+            tun = 1.0 - _suave((u - 0.1 - k * 0.1) / 0.3)
+            _tardigrado_bicho(d, x + (1 - tun) * 30 * math.sin(t + k), y, 230, t + k, tun=tun, anda=tun < 0.1, olha=1 if k % 2 else -1)
+    elif modo == "ovos":
+        _musgo(d, t, chao)
+        _tardigrado_bicho(d, W * 0.34, chao - 520 * 0.26, 520, t)
+        for k in range(6):
+            ox, oy = W * 0.64 + (k % 3) * 120, chao + 30 + (k // 3) * 90
+            choca = _suave((u - 0.3 - k * 0.06) / 0.3)
+            if choca < 1:
+                _el(d, ox, oy, 46, 52, fill=(245, 236, 200), outline=(200, 180, 140), width=4)
+                _el(d, ox - 14, oy - 16, 12, 12, fill=(255, 255, 255))
+            if choca > 0:
+                _tardigrado_bicho(d, ox + choca * 20, oy - 20, 150 * choca + 20, t + k, anda=True)
+    else:                                                            # ele flutuando no espaço, e você
+        _espaco_orbita(img, d, t)
+        bx = W * 0.6 + math.sin(t * 0.6) * 30
+        by = H * 0.36 + math.sin(t * 0.9) * 24
+        _tardigrado_bicho(d, bx, by, 600, t, anda=True)
+        for k in range(5):                                           # bolhas de vácuo/brilho em volta
+            a = t * 0.6 + k * 1.25
+            _el(d, bx + math.cos(a) * 380, by + math.sin(a) * 200, 8, 8, fill=(200, 240, 255, 180))
+        _pessoa(d, W * 0.26, H * 0.74 + math.sin(t * 1.1) * 14, 470, p["fig"], t, "tremendo", fundo=p["fundo"])
+        if cena.get("pergunta"):
+            s = 1 + 0.08 * math.sin(t * 4)
+            _centro_texto(d, W * 0.8, H * 0.6, "?", _f(int(160 * s)), p["acento"])
+    if cena.get("rotulo"):
+        _rotulo_caixa(d, H * 0.14, str(cena["rotulo"]).upper(), p)
+
+
+QUADROS.update({"tardigrado": _tardigrado})

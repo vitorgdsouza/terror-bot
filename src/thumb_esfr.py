@@ -233,6 +233,8 @@ def arte(r: dict, W: int = 1080, H: int = 1920) -> Image.Image:
         _vidro_thumb(img, W, H)
     elif tipo == "besouro":
         _besouro_thumb(img, W, H)
+    elif tipo == "tardigrado":
+        _tardigrado_thumb(img, W, H)
     elif tipo == "hyperion":
         _hyperion_thumb(img, W, H)
     elif tipo == "neutrons":
@@ -1846,3 +1848,21 @@ def _neutrons_thumb(img, W, H):
         d.line((bx, topo + 6, bx + (k - 1.5) * 80, topo + 70 + k * 8), fill=(20, 24, 34), width=8)
     _seta(d, int(W * 0.95), int(H * 0.66), int(bx) + 70, int(by) + 10, larg=30)
     _numero_selo(d, W, H, "1 BILHÃO DE T", "UMA COLHER DISSO PESA", int(H * 0.235), int(H * 0.335))
+
+
+def _tardigrado_thumb(img, W, H):
+    """Tardígrado: o urso-d'água gigante flutuando no espaço sobre a Terra, inteiro e vivo, você de capacete com medo
+    em cima do planeta, a seta vermelha, "10 DIAS" e o selo."""
+    from .voce import _tardigrado_bicho
+    ex, ey, R = _terra_baixo(img, W, H, seed=47, desce=1.2)
+    rgb = img.convert("RGB")
+    dr = ImageDraw.Draw(rgb, "RGBA")
+    bx, by = int(W * 0.5), int(H * 0.53)
+    for k in range(6, 0, -1):                                        # brilho em volta do bicho
+        dr.ellipse((bx - 330 - k * 30, by - 170 - k * 24, bx + 330 + k * 30, by + 170 + k * 24), fill=(120, 200, 255, 10))
+    _tardigrado_bicho(dr, bx, by, 640, 0.0)
+    img.paste(rgb.convert("RGBA"))
+    d = ImageDraw.Draw(img, "RGBA")
+    _voce_na_terra(d, ex, ey, R, int(W * 0.24), alt=380)
+    _seta(d, int(W * 0.95), int(H * 0.42), bx + 230, by - 50, larg=30)
+    _numero_selo(d, W, H, "10 DIAS", "NO VÁCUO DO ESPAÇO", int(H * 0.235), int(H * 0.345))
