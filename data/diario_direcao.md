@@ -872,3 +872,12 @@
 - **Aviso no Telegram:** mandado (run 47638449897): /aprovar 26 até 10h30 e /aprovar 25 até ~16h; depois 27, 28, 30, 31 e 29.
 - **Aprendizado (Analista):** parado, o canal começou a perder inscrito; na volta, isca VHS de manhã e protocolo à noite são o que converte.
 - **Ferramenta:** clone novo em /home/claude/terror-bot-git (add_repo não existe na sessão; o clone funcionou direto). Sem subagentes; papéis em sequência.
+
+## 06/12 (10h55): rodada do Revisor e do Publicador
+- **Decisões do Vitor desde as 07h25:** nenhuma (`data/aprovacoes.json` sem mudança desde 29/11 e `data/fila.json` desde 28/11). Os roteiros nº 25 a 31 seguem pendentes; nada com status "refazer". Histórico da Mesa sem linha nova.
+- **Revisor:** os "renderizado" (12, 13, 15, 16, 17, 18) já foram postados (vídeos 19 a 24). Nenhum refazer-video do terror desde 45833867073 (26/11); os 9 renders de hoje (47649102652 a 47655928317) são do ESFR. Nada "renderizando". Nada a revisar.
+- **Publicador:** nenhum vídeo novo para mandar. Fila `itens` vazia: a isca das 11h47 de hoje (nº 26) perdeu o prazo das 10h30; o principal das 18h47 (nº 25, protocolo) depende de /aprovar 25 até ~16h. Há roteiros esperando o Vitor e o aviso das 07h25 (run 47638449897) já pediu isso, então não mandei aviso novo.
+- **Roteirista:** nada com status "refazer".
+- **Mesa do Gerente:** sem mudança ("Aguardando" já tem só os nº 25 a 31; Histórico sem decisão nova).
+- **Aviso no Telegram:** não mandado.
+- **Ferramenta:** clone novo em /home/claude/terror-bot-git (add_repo não existe na sessão; o clone funcionou direto). Sem subagentes; papéis em sequência.
