@@ -859,3 +859,16 @@
 
 ## 05/12 (18h41): conferência do agendamento da tarde (Publicador)
 - Fila `itens` vazia e a execução das 18h31 ainda não tinha rodado. Nenhum protocolo/história aprovado, então a faixa das 18h47 ficou vazia; não pus outro tipo no lugar. Avisei o Vitor (push + Telegram, run 47572561763): /aprovar 25, 28 ou 31 (roteiros; precisam de render).
+
+## 06/12 (07h25): rodada da manhã da equipe
+- **Decisões do Vitor desde a última rodada (05/12 18h41):** nenhuma. Os roteiros nº 25 a 31 seguem pendentes (o mais antigo desde 27/11); nada com status "refazer". **Sábado 05/12 também ficou sem post**: são 8 dias sem vídeo (29/11 a hoje). Histórico da Mesa sem linha nova.
+- **Analista** (papel feito por mim; relatório novo, run 47638261729): pauta em `data/pauta/2026-12-06.md`. Canal com 19.813 views (**+7** em 1 dia) e **61 inscritos (−1, primeira perda)**. Protocolos seguem trazendo 8 inscritos cada; iscas VHS de 20 a 27 s com 62 a 70% assistido. Tendências: nada novo.
+- **Dia do principal:** último principal postado ainda é o Turno (história, 28/11), então **hoje é protocolo** (nº 25). O mapa andou um dia.
+- **Mapa:** Dom 6/12 nº 26 + nº 25 | Seg 7/12 nº 27 + nº 28 | Ter 8/12 nº 30 + nº 31. Fila aprovada: 0 de 6; todas as 6 faixas têm roteiro esperando o Vitor.
+- **Roteirista:** 0 roteiros novos (os 6 pendentes cobrem os 3 dias; não acumular). Nada com "refazer". Skills de roteiro não carregadas porque nada foi escrito.
+- **Diretor de Arte:** nada novo. A cena `esp_loira_espelho` do nº 31 segue pedida (run 46252749748), com o close no espelho vazio de reserva.
+- **Render:** não renderizei.
+- **Mesa do Gerente:** coluna "Faixa" do "Aguardando" atualizada para o mapa novo (25 e 26 HOJE; 27 e 28 segunda; 30 e 31 terça). Histórico sem mudança.
+- **Aviso no Telegram:** mandado (ver run abaixo).
+- **Aprendizado (Analista):** parado, o canal começou a perder inscrito; na volta, isca VHS de manhã e protocolo à noite são o que converte.
+- **Ferramenta:** clone novo em /home/claude/terror-bot-git (add_repo não existe na sessão; o clone funcionou direto). Sem subagentes; papéis em sequência.
