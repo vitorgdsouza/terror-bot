@@ -114,7 +114,88 @@ def _centro_texto(d, cx, cy, txt, fonte, cor):
 
 
 # ---------------------------------------------------------------- figuras
-_ESTILO = {"astro": False}                               # ligado no quadro() quando a paleta é "ciencia"
+_ESTILO = {"astro": False, "personagem": "astronauta"}   # "astro" ligado no quadro() quando a paleta é "ciencia"
+
+
+def _explorador(d, x, chao, h, t=0.0, acao="parado", olha=1):
+    """O "você" dos temas da Terra (bichos, florestas, clima, lugares): explorador de chapéu e jaqueta amarela,
+    no mesmo estilo do astronauta (volume, sombra, olhos grandes). Mesmas poses e mesmo retorno de _astronauta."""
+    s = h / 400
+    medo = acao == "tremendo"
+    x = x + (math.sin(t * 47) * 5 * s if medo else 0)
+    pulo = abs(math.sin(t * 3)) * 60 * s if acao == "pulando" else 0
+    bal = math.sin(t * 2.2) * 4 * s if acao in ("parado", "apontando", "segurando") else 0
+    passo = math.sin(t * 7) * 22 * s if acao == "andando" else 0
+    jaq, jaq_s = (255, 190, 40), (222, 150, 24)
+    calca, calca_s = (52, 74, 120), (38, 56, 96)
+    pele, pele_s = (240, 192, 150), (214, 160, 120)
+    y0 = chao - h + bal - pulo
+    if d._image.mode != "RGBA":
+        d.ellipse((x - 110 * s, chao - 13 * s, x + 110 * s, chao + 13 * s), fill=(0, 0, 0, 70))
+    d.rounded_rectangle((x - olha * 92 * s - 34 * s, y0 + 150 * s, x - olha * 92 * s + 34 * s, y0 + 290 * s),
+                        radius=int(18 * s), fill=(150, 96, 54))                                       # mochila
+    for lado in (-1, 1):                                                                               # pernas e botas
+        p_ = passo * lado
+        x0_, x1_ = sorted((x + lado * 8 * s - p_ * lado, x + lado * 56 * s - p_ * lado))
+        d.rounded_rectangle((x0_, y0 + 270 * s, x1_, chao - 20 * s - pulo), radius=int(20 * s), fill=calca if lado < 0 else calca_s)
+        b0, b1 = sorted((x + lado * 4 * s - p_ * lado, x + lado * 66 * s - p_ * lado))
+        d.rounded_rectangle((b0, chao - 34 * s - pulo, b1, chao + 2 * s - pulo), radius=int(12 * s), fill=(110, 70, 40))
+    d.rounded_rectangle((x - 72 * s, y0 + 140 * s, x + 72 * s, y0 + 292 * s), radius=int(46 * s), fill=jaq)   # jaqueta
+    d.rounded_rectangle((x + 18 * s, y0 + 150 * s, x + 72 * s, y0 + 286 * s), radius=int(36 * s), fill=jaq_s)
+    d.line((x, y0 + 160 * s, x, y0 + 290 * s), fill=(180, 120, 20), width=max(2, int(5 * s)))
+    d.polygon([(x - 34 * s, y0 + 142 * s), (x, y0 + 178 * s), (x + 34 * s, y0 + 142 * s)], fill=(250, 245, 235))  # gola
+    d.rounded_rectangle((x - 60 * s, y0 + 200 * s, x - 24 * s, y0 + 236 * s), radius=int(6 * s), fill=jaq_s)   # bolso
+    ombro_y = y0 + 160 * s
+    mao = (x + olha * 90 * s, y0 + 260 * s)
+    for lado in (-1, 1):                                                                               # braços
+        bx = x + lado * 82 * s
+        frente = lado == olha
+        if medo:
+            ang = (-2.2 if lado < 0 else -0.94) + math.sin(t * 9 + lado) * 0.08
+            ex, ey = bx + math.cos(ang) * 115 * s, ombro_y + math.sin(ang) * 115 * s
+        elif frente and acao == "apontando":
+            ex, ey = bx + olha * 125 * s, ombro_y - 60 * s + math.sin(t * 3) * 6 * s
+        elif frente and acao == "segurando":
+            ex, ey = bx + olha * 115 * s, ombro_y + 50 * s
+        else:
+            ex, ey = bx + lado * 6 * s, ombro_y + 100 * s + (math.sin(t * 7) * 10 * s * lado if acao == "andando" else 0)
+        d.line((bx, ombro_y, ex, ey), fill=jaq if lado < 0 else jaq_s, width=int(42 * s))
+        d.ellipse((bx - 21 * s, ombro_y - 21 * s, bx + 21 * s, ombro_y + 21 * s), fill=jaq if lado < 0 else jaq_s)
+        d.ellipse((ex - 22 * s, ey - 22 * s, ex + 22 * s, ey + 22 * s), fill=pele)                    # mão
+        if frente:
+            mao = (ex, ey)
+    _ESTILO["mao"] = mao
+    hx, hy, hr = x, y0 + 82 * s, 76 * s                                                                # cabeça
+    d.rectangle((hx - 18 * s, hy + hr * 0.7, hx + 18 * s, y0 + 150 * s), fill=pele_s)                 # pescoço
+    d.ellipse((hx - hr, hy - hr, hx + hr, hy + hr), fill=pele)
+    d.chord((hx - hr, hy - hr, hx + hr, hy + hr), -70, 70, fill=pele_s)
+    d.ellipse((hx - olha * hr * 0.98 - 14 * s, hy - 12 * s, hx - olha * hr * 0.98 + 14 * s, hy + 16 * s), fill=pele_s)  # orelha
+    d.chord((hx - hr * 1.02, hy - hr * 1.05, hx + hr * 1.02, hy + hr * 0.2), 180, 360, fill=(84, 52, 32))   # cabelo
+    d.ellipse((hx - hr * 1.55, hy - hr * 0.78, hx + hr * 1.55, hy - hr * 0.48), fill=(186, 150, 96))       # chapéu: aba
+    d.rounded_rectangle((hx - hr * 0.86, hy - hr * 1.45, hx + hr * 0.86, hy - hr * 0.6), radius=int(30 * s), fill=(200, 164, 108))
+    d.rectangle((hx - hr * 0.86, hy - hr * 0.86, hx + hr * 0.86, hy - hr * 0.68), fill=(110, 70, 40))     # fita
+    ox = olha * hr * 0.1
+    pisca = ((t + 1.0) % 3.7) < 0.12 and not medo                                              # (nunca em t = 0: thumb)
+    for k in (-1, 1):                                                                                  # olhos e sobrancelhas
+        ex_, ey_ = hx + ox + k * hr * 0.32, hy - hr * 0.02
+        rx_, ry_ = (hr * 0.17, hr * 0.21) if medo else (hr * 0.14, hr * 0.17)
+        if pisca:
+            d.line((ex_ - rx_, ey_, ex_ + rx_, ey_), fill=(40, 30, 30), width=max(2, int(5 * s)))
+        else:
+            d.ellipse((ex_ - rx_, ey_ - ry_, ex_ + rx_, ey_ + ry_), fill=(255, 255, 255))
+            pr = rx_ * (0.5 if medo else 0.62)
+            d.ellipse((ex_ + ox * 0.5 - pr, ey_ - pr + ry_ * 0.12, ex_ + ox * 0.5 + pr, ey_ + pr + ry_ * 0.12), fill=(40, 28, 24))
+            d.ellipse((ex_ + ox * 0.5 - pr * 0.2 - pr * 0.3, ey_ - pr * 0.4, ex_ + ox * 0.5 - pr * 0.2 + pr * 0.1, ey_), fill=(255, 255, 255))
+        sob = hr * (0.42 if medo else 0.3)
+        d.line((ex_ - rx_, ey_ - sob + (k * 4 * s if medo else 0), ex_ + rx_, ey_ - sob - (k * 4 * s if medo else 0)),
+               fill=(84, 52, 32), width=max(3, int(7 * s)))
+    for k in (-1, 1):
+        d.ellipse((hx + ox + k * hr * 0.55 - 12 * s, hy + hr * 0.25 - 7 * s, hx + ox + k * hr * 0.55 + 12 * s, hy + hr * 0.25 + 7 * s), fill=(240, 150, 140, 160))
+    if medo:
+        d.ellipse((hx + ox - hr * 0.13, hy + hr * 0.3, hx + ox + hr * 0.13, hy + hr * 0.58), fill=(120, 40, 50))
+    else:
+        d.arc((hx + ox - hr * 0.2, hy + hr * 0.18, hx + ox + hr * 0.2, hy + hr * 0.46), 20, 160, fill=(120, 40, 50), width=max(3, int(6 * s)))
+    return hx, hy, hr
 
 
 def _astronauta(d, x, chao, h, t=0.0, acao="parado", olha=1):
@@ -173,7 +254,7 @@ def _astronauta(d, x, chao, h, t=0.0, acao="parado", olha=1):
     vx0, vy0, vx1, vy1 = hx - hr * 0.72, hy - hr * 0.45, hx + hr * 0.72, hy + hr * 0.5
     d.rounded_rectangle((vx0, vy0, vx1, vy1), radius=int(40 * s), fill=(24, 40, 80))
     ox = olha * hr * 0.08                                                                              # olhos no visor
-    pisca = (t % 3.7) < 0.12 and not medo
+    pisca = ((t + 1.0) % 3.7) < 0.12 and not medo                                              # (nunca em t = 0: thumb)
     for k in (-1, 1):
         ex_, ey_ = hx + ox + k * hr * 0.26, hy + hr * 0.02
         rx_, ry_ = (hr * 0.13, hr * 0.17) if medo else (hr * 0.1, hr * 0.13)
@@ -195,6 +276,8 @@ def _pessoa(d, cx, chao, alt, cor, t=0.0, acao="parado", oco=False, fundo=(0, 0,
     """Pictograma de pessoa: cabeça redonda e corpo arredondado. O Oco é mais alto e de olhos vazios.
     No canal de ciência (paleta "ciencia") vira o astronauta do vídeo longo (_astronauta)."""
     if _ESTILO["astro"] and not oco:
+        if _ESTILO.get("personagem") == "explorador":
+            return _explorador(d, cx, chao, alt, t, acao)
         return _astronauta(d, cx, chao, alt, t, acao)
     if oco:
         alt *= 1.12
@@ -1675,6 +1758,7 @@ def quadro(cena: dict, t: float, dur: float, n: int) -> Image.Image:
         return Image.new("RGB", (W, H), (0, 0, 0))
     ciencia = cena.get("_paleta") == "ciencia"
     _ESTILO["astro"] = ciencia
+    _ESTILO["personagem"] = cena.get("_personagem") or "astronauta"   # "explorador" nos temas da Terra
     img = _fundo(p).copy()
     QUADROS.get(tipo, _texto)(img, cena, t, dur, n, p)
     if ciencia:

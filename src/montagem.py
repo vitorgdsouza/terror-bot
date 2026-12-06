@@ -339,7 +339,7 @@ def montar_video(roteiro: dict, vozes: list, cfg: dict, pasta: Path) -> Path:
         if roteiro.get("formato") == "voce":
             from .voce import renderizar_cena_voce
             cena.update(_paleta=roteiro.get("paleta", "noite"), _hora=roteiro.get("hora"), _parte=roteiro.get("parte"),
-                        _t0=sum(duracoes))
+                        _personagem=roteiro.get("personagem"), _t0=sum(duracoes))
             duracoes.append(renderizar_cena_voce(cena, voz, destino, pausa, i))
             cenas.append(destino)
             continue

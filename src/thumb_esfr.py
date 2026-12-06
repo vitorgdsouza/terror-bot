@@ -37,7 +37,8 @@ def _escreve(d, x, y, txt, f, cor):
 def quadro_do_video(r: dict) -> Image.Image:
     from .voce import quadro
     c, i = _cena(r)
-    c = dict(c, _paleta=r.get("paleta", "ciencia"), _hora=None, _parte=None, alerta=False, susto=False, texto_topo=None)
+    c = dict(c, _paleta=r.get("paleta", "ciencia"), _hora=None, _parte=None, alerta=False, susto=False, texto_topo=None,
+             _personagem=r.get("personagem"))
     dur = float(c.get("thumb_t", 3.0))
     img = quadro(c, dur * float(c.get("thumb_momento", 0.7)), dur, 7 + i).convert("RGB")
     return ImageEnhance.Contrast(ImageEnhance.Brightness(img).enhance(1.12)).enhance(1.08)
@@ -63,7 +64,8 @@ ARTE_HORIZONTAL = {"venus", "lua_some", "sem_traje", "buraco_negro", "fermi", "b
 def arte(r: dict, W: int = 1080, H: int = 1920) -> Image.Image:
     """A imagem principal da thumb: um desenho feito para ela (thumb_arte) ou um quadro do vídeo com zoom."""
     from .voce import _ESTILO
-    _ESTILO["astro"] = True                                   # o "você" das thumbs é o astronauta do canal
+    _ESTILO["astro"] = True                                   # o "você" das thumbs: astronauta (espaço) ou explorador (Terra)
+    _ESTILO["personagem"] = r.get("personagem") or "astronauta"
     tipo = r.get("thumb_arte", "")
     if not tipo:
         img = quadro_do_video(r)
@@ -1788,14 +1790,14 @@ def _besouro_thumb(img, W, H):
     from .voce import _besouro_bicho, _jato_quente
     ex, ey, R = _terra_baixo(img, W, H, seed=29, desce=1.2)
     d = ImageDraw.Draw(img, "RGBA")
-    px, py = _besouro_bicho(d, int(W * 0.64), int(H * 0.58), 640, 0.0)
+    px, py = _besouro_bicho(d, int(W * 0.7), int(H * 0.52), 600, 0.0)
     rgb = img.convert("RGB")                                         # desenha com transparência sobre o fundo já pronto
-    _jato_quente(ImageDraw.Draw(rgb, "RGBA"), px, py, math.pi - 0.18, 0.37, comp=int(W * 0.36), pulsos=False, larg=60)
+    _jato_quente(ImageDraw.Draw(rgb, "RGBA"), px, py, math.pi - 0.62, 0.37, comp=int(W * 0.42), pulsos=False, larg=60)
     img.paste(rgb.convert("RGBA"))
     d = ImageDraw.Draw(img, "RGBA")
-    _voce_na_terra(d, ex, ey, R, int(W * 0.14), alt=190)
-    _seta(d, int(W * 0.5), int(H * 0.36), px + 20, py - 70, larg=30)
-    _numero_selo(d, W, H, "100 °C", "UM JATO FERVENDO", int(H * 0.235), int(H * 0.86) - 110)
+    _voce_na_terra(d, ex, ey, R, int(W * 0.2), alt=400)
+    _seta(d, int(W * 0.66), int(H * 0.43), px + 20, py - 60, larg=30)
+    _numero_selo(d, W, H, "100 °C", "UM JATO FERVENDO", int(H * 0.235), int(H * 0.365))
 
 
 def _hyperion_thumb(img, W, H):
@@ -1813,9 +1815,9 @@ def _hyperion_thumb(img, W, H):
     d.line((rx, base - int(H * 0.62), rx, base), fill=(255, 196, 40), width=10)
     for y in (base - int(H * 0.62), base):
         d.line((rx - 30, y, rx + 30, y), fill=(255, 196, 40), width=10)
-    _voce_na_terra(d, ex, ey, R, int(W * 0.62), alt=60, acao="parado")
+    _voce_na_terra(d, ex, ey, R, int(W * 0.24), alt=300, acao="apontando")
     _seta(d, int(W * 0.95), int(H * 0.64), int(W * 0.66), int(H * 0.66), larg=26)
-    _numero_selo(d, W, H, "116 M", "A ÁRVORE MAIS ALTA DO MUNDO", int(H * 0.43), int(H * 0.86) - 110, x_num=int(W * 0.04))
+    _numero_selo(d, W, H, "116 M", "A ÁRVORE MAIS ALTA DO MUNDO", int(H * 0.43), int(H * 0.56), x_num=int(W * 0.04))
 
 
 def _neutrons_thumb(img, W, H):
@@ -1829,14 +1831,18 @@ def _neutrons_thumb(img, W, H):
     d = ImageDraw.Draw(img, "RGBA")
     import math
     topo = ey - R + 10
-    _pessoa(d, int(W * 0.3), topo, 420, (245, 245, 250), 0.0, "tremendo", fundo=(10, 16, 40))
-    mx, my = int(W * 0.3) + 110, topo - 170
-    d.line((int(W * 0.3) + 60, topo - 290, mx, my), fill=(245, 245, 250), width=26)
+    from .voce import _ESTILO
+    _pessoa(d, int(W * 0.3), topo, 460, (245, 245, 250), 0.0, "segurando", fundo=(10, 16, 40))
+    mx, my = _ESTILO["mao"]                                          # a colher sai da luva
+    cs, ca = 320, math.pi + 0.35
+    bx, by = mx - math.cos(ca) * cs * 0.85, my - math.sin(ca) * cs * 0.85
     rgb = img.convert("RGB")
-    _colher(ImageDraw.Draw(rgb, "RGBA"), mx + 190, my + 60, 300, ang=math.pi + 0.3)
+    _colher(ImageDraw.Draw(rgb, "RGBA"), bx, by, cs, ang=ca)
     img.paste(rgb.convert("RGBA"))
     d = ImageDraw.Draw(img, "RGBA")
+    _el_ = lambda x, y, r: d.ellipse((x - r, y - r, x + r, y + r), fill=(176, 186, 206))
+    _el_(mx, my, 27 * 460 / 400)                                     # a luva por cima do cabo
     for k in range(4):
-        d.line((mx + 190, topo + 6, mx + 190 + (k - 1.5) * 80, topo + 70 + k * 8), fill=(20, 24, 34), width=8)
-    _seta(d, int(W * 0.95), int(H * 0.66), mx + 250, my + 40, larg=30)
+        d.line((bx, topo + 6, bx + (k - 1.5) * 80, topo + 70 + k * 8), fill=(20, 24, 34), width=8)
+    _seta(d, int(W * 0.95), int(H * 0.66), int(bx) + 70, int(by) + 10, larg=30)
     _numero_selo(d, W, H, "1 BILHÃO DE T", "UMA COLHER DISSO PESA", int(H * 0.235), int(H * 0.335))
