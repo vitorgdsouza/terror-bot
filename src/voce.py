@@ -8411,10 +8411,10 @@ def _piche(img, cena, t, dur, n, p):
         _laboratorio(d, t, chao)
         cai = _suave((u - 0.5) / 0.3)
         _funil_piche(d, W * 0.62, H * 0.24, 640, t, gota=0.95, cai=cai)
-        _pessoa(d, W * 0.2, H * 0.86, 520, p["fig"], t, "parado", fundo=p["fundo"])
+        _pessoa(d, W * 0.2, H * 0.73, 480, p["fig"], t, "parado", fundo=p["fundo"])
         for k in range(3):                                           # cochilando: Zzz
             f = (t * 0.6 + k / 3) % 1
-            _centro_texto(d, W * 0.3 + f * 90, H * 0.5 - f * 160, "Z", _f(int(50 + 40 * f)), (230, 236, 255, int(255 * (1 - f))))
+            _centro_texto(d, W * 0.3 + f * 90, H * 0.42 - f * 160, "Z", _f(int(50 + 40 * f)), (230, 236, 255, int(255 * (1 - f))))
         if cai > 0.95:
             _centro_texto(d, W * 0.62, H * 0.82, "PLOC", _f(80), p["acento"])
     elif modo == "apagao":
@@ -8456,8 +8456,8 @@ def _piche(img, cena, t, dur, n, p):
         prox = modo == "proxima"
         gota = 0.97 + 0.03 * math.sin(t * 3) if prox else 0.55 + 0.1 * _suave(u)
         _funil_piche(d, W * 0.62, H * 0.22, 660, t, gota=gota)
-        _relogio_parede(d, W * 0.2, H * 0.13, 90, t, vel=3.0)
-        _pessoa(d, W * 0.22, H * 0.86, 480, p["fig"], t, "apontando" if prox else "tremendo", fundo=p["fundo"])
+        _relogio_parede(d, W * 0.2, H * 0.12, 80, t, vel=3.0)
+        _pessoa(d, W * 0.22, H * 0.73, 460, p["fig"], t, "apontando" if prox else "tremendo", fundo=p["fundo"])
         if prox:
             pul = 1 + 0.1 * math.sin(t * 6)
             _el(d, W * 0.62, H * 0.22 + 660 * 0.95, 90 * pul, 90 * pul, outline=p["acento"], width=8)
