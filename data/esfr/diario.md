@@ -536,3 +536,10 @@
   - **Ainda no visual antigo:** chuva de vidro (16h17 de hoje) e Hoba (20h17); só as thumbs deles já saem com o astronauta. Os vídeos já postados não mudam.
 - 05/12 16h03: chuva de vidro agendada para 16h17 (run 47557385453, id TAY-2zYGMw4, thumb ok; o run esperou ficar público e reaplicou a thumb). Fila com 4. Próximo: Hoba às 20h17.
 - 05/12 20h03: Hoba agendado para 20h17 (run 47580372347, id SW8amIS5lJw, thumb ok; o run esperou ficar público e reaplicou a thumb). Hoje: 3 de 3. Fila com 3 (besouro, Hyperion, estrela de nêutrons). Próximo: besouro às 12h17 de domingo.
+
+## Dom 06/12/2026 (manhã, retorno do Vitor)
+- Vitor: "personagem que não tem a ver com o espaço pode ser outro, e nessa thumb a colher não está na mão do boneco". Feito antes das 12h17:
+  - **Personagem novo `_explorador`** (chapéu, jaqueta amarela, mochila, olhos e sobrancelhas de medo), escolhido por `"personagem": "explorador"` no roteiro; o astronauta continua para espaço. Vale para vídeo e thumb (`montagem.py` passa `_personagem`). Regra em `docs/ESFR.md`.
+  - **Thumbs:** personagem grande reagindo (besouro: explorador com medo levando o jato; Hyperion: explorador apontando para a árvore; estrela de nêutrons: a colher agora sai da luva do astronauta, pose `segurando`). O personagem não pisca mais no quadro da thumb (saía de olho fechado). Selos tirados de cima do personagem.
+  - **Refeitos com o explorador:** besouro run **47649102652** (46 s, Puck 96%, 3 tomadas) e Hyperion run **47649778849** (41 s, Puck 97%). Fila atualizada. A estrela de nêutrons segue com o render de ontem (astronauta, espaço); só a thumb muda.
+  - Cota de voz até agora hoje: 4 chamadas de TTS, nenhum 429.

@@ -46,7 +46,8 @@
 - **Só YouTube, tudo por agendamento na API.** O Vitor largou o TikTok e **não posta nada à mão**. Nunca mande vídeo no Telegram para ele postar; se o agendamento falhar, o item fica na fila, registra no diário e avisa.
 
 ## Padrão visual (Vitor, 05/12: "a qualidade está um pouco abaixo; tenha mais capricho, como no vídeo longo")
-- **O "você" é o astronauta do vídeo longo** (`_astronauta` em `src/voce.py`), com volume, olhos no visor e poses (`tremendo` = medo, `apontando`, `segurando`, `andando`, `pulando`). Nos Shorts de ciência e nas thumbs, `_pessoa` já desenha ele sozinho. Nunca o boneco chapado.
+- **O "você" combina com o tema** (Vitor, 06/12: "personagem que não tem a ver com o espaço pode ser outro"): **astronauta** do vídeo longo para espaço (padrão) e **explorador** (chapéu e jaqueta amarela, `_explorador`) para temas da Terra (bichos, florestas, clima, lugares), com `"personagem": "explorador"` no roteiro. Os dois têm volume, olhos e poses (`tremendo` = medo, `apontando`, `segurando`, `andando`, `pulando`); `_pessoa` escolhe sozinho no vídeo e na thumb. Nunca o boneco chapado.
+- **Objeto na mão fica na mão:** use a pose `segurando` e a posição `_ESTILO["mao"]` para encaixar o objeto (06/12: a colher da thumb estava solta). Na thumb, o personagem é grande e reagindo, sem nada (selo, número) por cima dele.
 - **Cenário em camadas, nunca fundo liso:** céu em degradê (`_gradiente`), luz com brilho (`_brilho_sol`), fundo com profundidade (morros, névoa, bokeh, nebulosa), chão com textura e sombra. Planeta ou Terra: usar os de `src/planetas.py`, como no longo.
 - **Objetos com volume:** lado claro e lado escuro, brilho, sombra no chão.
 - **Cena de número** leva o cenário do vídeo atrás (`"atras": {"quadro": ..., "modo": ...}`), não fundo azul liso.
