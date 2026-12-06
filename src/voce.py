@@ -8634,13 +8634,13 @@ def _olimpo(img, cena, t, dur, n, p):
         img.paste(_gradiente([(70, 46, 40), (168, 112, 80), (226, 176, 132)], 0, int(sup)), (0, 0))
         _brilho_sol(d, W * 0.8, H * 0.14, 34, cor=(255, 236, 210), aneis=8)
         img.paste(_gradiente([(150, 84, 56), (100, 54, 38)], 0, int(H * 0.16)), (0, int(sup)))   # crosta
-        img.paste(_gradiente([(150, 50, 30), (230, 110, 40), (255, 170, 60)], 0, int(H - sup - H * 0.16)), (0, int(sup + H * 0.16)))   # manto
+        img.paste(_gradiente([(210, 90, 36), (150, 50, 30), (70, 20, 14)], 0, int(H - sup - H * 0.16)), (0, int(sup + H * 0.16)))   # manto (escurece para baixo)
         for k in range(6):                                           # o manto se mexendo
             x = (k * 220 + t * 40) % (W + 200) - 100
-            _el(d, x, H * 0.75 + math.sin(t + k) * 30, 140, 40, fill=(255, 200, 90, 60))
-        hx, hy = W / 2, H * 0.86                                     # o ponto quente e a pluma
-        _el(d, hx, hy, 160, 90, fill=(255, 236, 150))
-        d.polygon([(hx - 60, hy), (hx + 60, hy), (hx + 26, sup + H * 0.16), (hx - 26, sup + H * 0.16)], fill=(255, 210, 100))
+            _el(d, x, H * 0.64 + math.sin(t + k) * 30, 140, 40, fill=(255, 200, 90, 50))
+        hx, hy = W / 2, H * 0.68                                     # o ponto quente e a pluma (acima da legenda)
+        _el(d, hx, hy, 120, 60, fill=(255, 220, 130))
+        d.polygon([(hx - 50, hy), (hx + 50, hy), (hx + 26, sup + H * 0.16), (hx - 26, sup + H * 0.16)], fill=(255, 210, 100))
         d.rectangle((hx - 18, sup, hx + 18, sup + H * 0.16), fill=(255, 150, 50))
         camadas = 1 + int(_suave(u) * 5) if empilha else 2
         for k in range(camadas):                                     # o vulcão crescendo no mesmo lugar
@@ -8685,10 +8685,10 @@ def _olimpo(img, cena, t, dur, n, p):
         for k in range(40):                                          # névoa de altitude: a montanha some no céu
             y = H * k * 0.007
             d.rectangle((0, y, W, y + H * 0.007 + 1), fill=(226, 176, 132, int(150 * (1 - k / 40) ** 1.5)))
-        _pessoa(d, W * 0.22, H * 0.84, 380, p["fig"], t, "tremendo" if not cena.get("pergunta") else "apontando", fundo=p["fundo"])
+        _pessoa(d, W * 0.22, H * 0.72, 380, p["fig"], t, "tremendo" if not cena.get("pergunta") else "apontando", fundo=p["fundo"])
         if cena.get("pergunta"):
             s = 1 + 0.08 * math.sin(t * 4)
-            _centro_texto(d, W * 0.22, H * 0.45, "?", _f(int(160 * s)), p["acento"])
+            _centro_texto(d, W * 0.22, H * 0.38, "?", _f(int(160 * s)), p["acento"])
     if cena.get("rotulo"):
         _rotulo_caixa(d, H * 0.14, str(cena["rotulo"]).upper(), p)
 
