@@ -5234,5 +5234,96 @@
    ]
   },
   "thumb_reaplicada": true
+ },
+ {
+  "id": "TcawY0JgjYQ",
+  "publicar_em": "2026-12-06T23:17:00Z",
+  "canal": "esfr",
+  "roteiro": {
+   "formato": "voce",
+   "paleta": "ciencia",
+   "parte": "E SE...",
+   "tipo": "historia",
+   "clima": "curioso",
+   "voz": "Puck",
+   "canal": "esfr",
+   "trilha": "propria",
+   "trilha_volume": 0.3,
+   "titulo": "E se você segurasse uma colher que pesa mais que uma montanha?",
+   "titulo_youtube": "Uma COLHER disso pesa 1 BILHÃO de toneladas ⭐ #shorts",
+   "legenda_post": "Quando uma estrela muito maior que o Sol fica sem combustível, o miolo dela desaba e a estrela explode numa supernova. O que sobra pode ser uma estrela de nêutrons: uma bola de uns 20 km de diâmetro, do tamanho de uma cidade, mas com massa de cerca de 1,4 vez a do Sol (NASA). É tão apertada que uma colher de chá desse material pesaria cerca de 1 bilhão de toneladas (Live Science e Astronomy), tanto quanto o Monte Everest, segundo a NASA. Na superfície, a gravidade seria uns 2 bilhões de vezes mais forte que a da Terra (Live Science). Algumas giram mais de 700 vezes por segundo: a mais rápida conhecida, a PSR J1748-2446ad, dá cerca de 716 voltas por segundo (Space.com). E, segundo a NASA Goddard citada pelo Space.com, um marshmallow caindo numa delas soltaria a energia de mil bombas de hidrogênio. O que te assusta mais: o peso ou o giro? 👇\n\nFontes: NASA Science (\"What's Inside a 'Dead' Star?\", 2021); NASA Goddard, Imagine the Universe! (\"Neutron Stars\"); Space.com (\"What are neutron stars?\", atualizado em mai/2023); Live Science (\"What Is a Neutron Star?\"); Astronomy (\"Astronomy 101: Neutron stars\").\n#ciencia #espaco #estrela #astronomia #fisica #curiosidades #ese",
+   "thumb_arte": "neutrons",
+   "thumb_texto": "E SE VOCÊ SEGURASSE|ESTA COLHER?",
+   "cenas": [
+    {
+     "narracao": "E se você segurasse uma colher que pesa mais que uma montanha?",
+     "quadro": "neutrons",
+     "thumb": true
+    },
+    {
+     "narracao": "Ela teria um pouco de estrela de nêutrons.",
+     "quadro": "neutrons",
+     "modo": "apresenta",
+     "rotulo": "ESTRELA DE NÊUTRONS"
+    },
+    {
+     "narracao": "Ela nasce quando uma estrela gigante explode.",
+     "quadro": "neutrons",
+     "modo": "explode"
+    },
+    {
+     "narracao": "O miolo da estrela desaba sobre si mesmo.",
+     "quadro": "neutrons",
+     "modo": "desaba"
+    },
+    {
+     "narracao": "Sobra uma bola de uns vinte quilômetros, do tamanho de uma cidade.",
+     "quadro": "neutrons",
+     "modo": "tamanho",
+     "medida": "UNS 20 KM"
+    },
+    {
+     "narracao": "Mas com quase uma vez e meia a massa do Sol.",
+     "quadro": "neutrons",
+     "modo": "massa",
+     "medida": "QUASE 1,5 SOL"
+    },
+    {
+     "narracao": "Uma colher desse material pesaria um bilhão de toneladas.",
+     "quadro": "neutrons",
+     "modo": "colher",
+     "medida": "1 BILHÃO DE TONELADAS"
+    },
+    {
+     "narracao": "Tanto quanto o Monte Everest.",
+     "quadro": "neutrons",
+     "modo": "everest"
+    },
+    {
+     "narracao": "Lá, a gravidade é uns dois bilhões de vezes a da Terra.",
+     "quadro": "neutrons",
+     "modo": "gravidade",
+     "medida": "2 BILHÕES DE VEZES"
+    },
+    {
+     "narracao": "E algumas giram mais de setecentas vezes por segundo.",
+     "quadro": "neutrons",
+     "modo": "gira",
+     "medida": "MAIS DE 700 POR SEGUNDO"
+    },
+    {
+     "narracao": "Um marshmallow caindo nela soltaria a energia de mil bombas de hidrogênio.",
+     "quadro": "neutrons",
+     "modo": "marshmallow",
+     "medida": "1.000 BOMBAS"
+    },
+    {
+     "narracao": "O que te assusta mais: o peso ou o giro? Um ou dois?",
+     "quadro": "neutrons",
+     "pergunta": true
+    }
+   ]
+  },
+  "thumb_reaplicada": true
  }
 ]
