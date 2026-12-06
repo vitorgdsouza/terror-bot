@@ -233,6 +233,10 @@ def arte(r: dict, W: int = 1080, H: int = 1920) -> Image.Image:
         _vidro_thumb(img, W, H)
     elif tipo == "besouro":
         _besouro_thumb(img, W, H)
+    elif tipo == "piche":
+        _piche_thumb(img, W, H)
+    elif tipo == "olimpo":
+        _olimpo_thumb(img, W, H)
     elif tipo == "tardigrado":
         _tardigrado_thumb(img, W, H)
     elif tipo == "hyperion":
@@ -1866,3 +1870,44 @@ def _tardigrado_thumb(img, W, H):
     _voce_na_terra(d, ex, ey, R, int(W * 0.24), alt=380)
     _seta(d, int(W * 0.95), int(H * 0.42), bx + 230, by - 50, larg=30)
     _numero_selo(d, W, H, "10 DIAS", "NO VÁCUO DO ESPAÇO", int(H * 0.235), int(H * 0.345))
+
+
+def _piche_thumb(img, W, H):
+    """Gota de piche: o funil gigante de piche preto em cima da Terra, com a gota pendurada quase caindo, você com
+    medo do lado, o relógio, a seta vermelha na gota, "9 GOTAS" e o selo."""
+    from .voce import _funil_piche, _relogio_parede
+    ex, ey, R = _terra_baixo(img, W, H, seed=53, desce=1.2)
+    rgb = img.convert("RGB")
+    dr = ImageDraw.Draw(rgb, "RGBA")
+    s = 640
+    top = int(ey - R + 40 - s * 1.45)
+    for k in range(6, 0, -1):
+        dr.ellipse((W * 0.58 - 380 - k * 26, top - 60 - k * 26, W * 0.58 + 380 + k * 26, top + s * 1.5 + k * 26), fill=(255, 210, 120, 9))
+    gx, gy = _funil_piche(dr, int(W * 0.58), top, s, 0.0, gota=0.95)
+    _relogio_parede(dr, int(W * 0.17), int(H * 0.47), 90, 0.35)
+    img.paste(rgb.convert("RGBA"))
+    d = ImageDraw.Draw(img, "RGBA")
+    _voce_na_terra(d, ex, ey, R, int(W * 0.18), alt=360)
+    _seta(d, int(W * 0.97), int(gy + 40), int(gx + 70), int(gy - 20), larg=30)
+    _numero_selo(d, W, H, "9 GOTAS", "EM QUASE 100 ANOS", int(H * 0.215), int(H * 0.325))
+
+
+def _olimpo_thumb(img, W, H):
+    """Monte Olimpo: Marte embaixo e, em cima dele, o vulcão gigante com o paredão, o Everest pequenininho do lado
+    para comparar, você com medo no pé, a seta vermelha, "3x EVEREST" e o selo."""
+    from .planetas import planeta
+    from .voce import _olimpo_perfil, _pessoa
+    R = 700
+    mr = planeta("marte", R, 0.3)
+    ex, ey = W // 2, int(H * 1.22)
+    img.alpha_composite(mr, (ex - mr.width // 2, ey - mr.height // 2))
+    d = ImageDraw.Draw(img, "RGBA")
+    base = ey - R + 30
+    topo, _ = _olimpo_perfil(d, int(W * 0.6), base, int(W * 1.15), int(H * 0.36), cor=(176, 96, 62))
+    evx = int(W * 0.08)                                              # o Everest em escala (8,8 de 25 km)
+    ea = int(H * 0.36 * 8.8 / 25)
+    d.polygon([(evx - 70, base + 10), (evx, base - ea), (evx + 70, base + 10)], fill=(130, 130, 146))
+    d.polygon([(evx - 22, base - ea * 0.7), (evx, base - ea), (evx + 22, base - ea * 0.7)], fill=(245, 248, 252))
+    _pessoa(d, int(W * 0.3), base + 30, 270, (245, 245, 250), 0.0, "tremendo", fundo=(10, 16, 40))
+    _seta(d, int(W * 0.95), int(topo - 140), int(W * 0.72), int(topo + 10), larg=30)
+    _numero_selo(d, W, H, "3x EVEREST", "O MAIOR VULCÃO DO SISTEMA SOLAR", int(H * 0.235), int(H * 0.345))

@@ -57,6 +57,8 @@ Ciência (paleta "ciencia", canal E Se Fosse Real?):
   hoba         Hoba, o maior meteorito (Namíbia); o campo arado com o bloco de ferro meio enterrado e você ("cai", "pergunta"); modos "mapa", "arado", "cava", "tamanho", "queda", "cratera", "hoje"; "medida"
   camarao      o camarão-pistola (estalo e bolha quente); ele na areia estalando ("pergunta"); modos "apresenta", "garra", "jato", "bolha", "tempo", "sol", "luz", "presa", "sonar"; "medida"
   vidro        HD 189733 b, o planeta azul da chuva de vidro de lado; você no céu do planeta com os cacos voando ("pergunta"); modos "longe", "tamanho", "estrela", "dia_noite", "azul", "nuvens" ("gotas"), "vento"; "medida"
+  piche        a gota de piche (o experimento mais longo, desde 1927); o funil na cúpula e você esperando ("pergunta"); modos "mapa", "funil", "compara", "corta", "gota", "ninguem", "apagao", "recorde", "proxima"; "medida"
+  olimpo       o Monte Olimpo (Marte), o maior vulcão do Sistema Solar; você no pé do paredão ("pergunta"); modos "apresenta", "everest", "largura", "paredao", "rampa", "caldeira", "crosta" ("empilha"), "volume", "lava"; "medida"
   tardigrado   o tardígrado (urso-d'água) que voltou vivo do espaço; ele flutuando sobre a Terra e você ("pergunta"); modos "apresenta", "tamanho", "patas", "seca", "tun", "foguete", "orbita", "gota", "acorda", "uv", "ovos"; "medida"
 Em qualquer cena: "foco": [x, y, zoom] (close fixo), "seguir": true (close acompanhando quem cai, no terra_corte), "alerta": true (borda vermelha piscando), "susto": true (tremor), "texto_topo": "aviso no alto".
 """
@@ -8234,3 +8236,461 @@ def _tardigrado(img, cena, t, dur, n, p):
 
 
 QUADROS.update({"tardigrado": _tardigrado})
+
+
+# ---------------------------------------------------------------- piche (o experimento da gota mais lenta)
+def _laboratorio(d, t, chao=None, luz=1.0):
+    """Um laboratório antigo de universidade: parede em degradê quente, janela com luz entrando, prateleira com
+    frascos, armário de madeira ao fundo e a bancada. "luz" de 0 a 1 apaga tudo (queda de energia)."""
+    img = d._image
+    chao = H * 0.64 if chao is None else chao
+    k_ = 0.18 + 0.82 * luz
+    m = lambda c: tuple(int(v * k_) for v in c)
+    img.paste(_gradiente([m((40, 46, 66)), m((96, 88, 92)), m((150, 120, 96))], 0, int(chao)), (0, 0))
+    jx0, jy0, jx1, jy1 = W * 0.62, H * 0.1, W * 0.94, H * 0.36         # janela
+    d.rectangle((jx0, jy0, jx1, jy1), fill=m((150, 196, 230)))
+    d.rectangle((jx0, jy0 + (jy1 - jy0) * 0.6, jx1, jy1), fill=m((90, 150, 100)))
+    for x in (jx0, (jx0 + jx1) / 2, jx1):
+        d.line((x, jy0, x, jy1), fill=m((70, 50, 40)), width=14)
+    for y in (jy0, (jy0 + jy1) / 2, jy1):
+        d.line((jx0, y, jx1, y), fill=m((70, 50, 40)), width=14)
+    if luz > 0.5:                                                   # feixe de luz com poeira
+        d.polygon([(jx0, jy0), (jx1, jy0), (W * 0.7, chao), (W * 0.2, chao)], fill=(255, 236, 190, 22))
+        for k in range(14):
+            rnd = random.Random(k + 5000)
+            x = W * (0.25 + 0.5 * rnd.random()) + math.sin(t * 0.5 + k) * 20
+            y = H * (0.2 + 0.4 * rnd.random()) + math.cos(t * 0.4 + k) * 20
+            _el(d, x, y, 4, 4, fill=(255, 246, 220, 140))
+    d.rectangle((W * 0.04, H * 0.22, W * 0.5, H * 0.235), fill=m((110, 76, 50)))   # prateleira com frascos
+    for k, cor in enumerate(((90, 170, 220), (220, 120, 70), (120, 200, 130), (230, 200, 90), (170, 120, 210))):
+        x = W * 0.08 + k * W * 0.085
+        alt = 70 + (k % 3) * 26
+        d.rounded_rectangle((x, H * 0.22 - alt, x + 54, H * 0.22), radius=10, fill=m(cor) + (200,), outline=m((230, 236, 240)), width=3)
+        d.rectangle((x + 16, H * 0.22 - alt - 18, x + 38, H * 0.22 - alt), fill=m((80, 60, 50)))
+    img.paste(_gradiente([m((120, 80, 52)), m((70, 44, 28)), m((30, 20, 14))], 0, int(H - chao)), (0, int(chao)))
+    d.rectangle((0, chao, W, chao + 26), fill=m((150, 104, 66)))
+    for k in range(10):                                             # veios da madeira da bancada
+        y = chao + 60 + k * (H - chao) / 10
+        d.arc((-200 + k * 37 % 200, y - 20, W + 200, y + 30), 190, 350, fill=m((90, 58, 36)), width=4)
+
+
+def _funil_piche(d, cx, top, s, t, gota=0.3, cai=0.0, cupula=True, cortado=True, k_=1.0):
+    """O funil de vidro com o piche preto e brilhante, no suporte, com o béquer embaixo e a cúpula de vidro.
+    "gota" de 0 a 1 é o quanto a gota já desceu do bico; "cai" de 0 a 1 é a gota soltando e caindo no béquer.
+    Devolve (x, y) da ponta da gota."""
+    m = lambda c: tuple(int(v * k_) for v in c)
+    fw, fh = s * 0.5, s * 0.42
+    bico_y = top + fh + s * 0.2
+    base = top + s * 1.45
+    d.rectangle((cx - s * 0.5, base, cx + s * 0.5, base + s * 0.05), fill=m((70, 60, 54)))     # base do suporte
+    d.rectangle((cx + s * 0.38, top - s * 0.1, cx + s * 0.42, base), fill=m((90, 90, 96)))      # haste
+    d.rectangle((cx - fw * 0.6, top + fh * 0.3, cx + s * 0.42, top + fh * 0.36), fill=m((90, 90, 96)))   # braçadeira
+    by0 = base - s * 0.42                                           # béquer com as gotas antigas
+    d.rounded_rectangle((cx - s * 0.22, by0, cx + s * 0.22, base), radius=int(s * 0.04), fill=(200, 230, 255, 50), outline=m((210, 230, 240)), width=4)
+    nivel = s * 0.12
+    d.rounded_rectangle((cx - s * 0.2, base - nivel, cx + s * 0.2, base - 4), radius=int(s * 0.03), fill=m((14, 12, 12)))
+    for k in range(4):
+        _el(d, cx - s * 0.12 + k * s * 0.08, base - nivel, s * 0.05, s * 0.025, fill=m((22, 20, 20)))
+    d.polygon([(cx - fw, top), (cx + fw, top), (cx + s * 0.035, top + fh), (cx - s * 0.035, top + fh)], fill=m((10, 9, 10)))   # piche no funil
+    _el(d, cx, top, fw, s * 0.05, fill=m((24, 22, 24)))
+    d.line((cx - fw * 0.75, top + s * 0.03, cx - s * 0.06, top + fh * 0.9), fill=(255, 255, 255, 70), width=max(3, int(s * 0.02)))   # brilho
+    if cortado:
+        d.rectangle((cx - s * 0.035, top + fh, cx + s * 0.035, bico_y), fill=m((10, 9, 10)))   # haste do funil (cortada)
+    d.polygon([(cx - fw - 6, top - 6), (cx + fw + 6, top - 6), (cx + s * 0.05, top + fh + 4), (cx - s * 0.05, top + fh + 4)], outline=m((220, 236, 246)))
+    d.line((cx - fw - 6, top - 6, cx - s * 0.05, top + fh + 4), fill=(220, 236, 246, 200), width=5)
+    d.line((cx + fw + 6, top - 6, cx + s * 0.05, top + fh + 4), fill=(220, 236, 246, 200), width=5)
+    d.rectangle((cx - s * 0.05, top + fh, cx + s * 0.05, bico_y), outline=(220, 236, 246, 200), width=4)
+    gx, gy = cx, bico_y
+    if cortado:
+        if cai <= 0:
+            comp = s * (0.04 + 0.3 * gota)                          # a gota esticando
+            r = s * (0.03 + 0.05 * gota)
+            d.polygon([(cx - s * 0.035, bico_y), (cx + s * 0.035, bico_y), (cx + r * 0.6, bico_y + comp - r), (cx - r * 0.6, bico_y + comp - r)], fill=m((10, 9, 10)))
+            _el(d, cx, bico_y + comp - r * 0.3, r, r * 1.1, fill=m((10, 9, 10)))
+            _el(d, cx - r * 0.35, bico_y + comp - r * 0.6, r * 0.25, r * 0.3, fill=(255, 255, 255, 90))
+            gy = bico_y + comp + r * 0.8
+        else:
+            yy = bico_y + s * 0.3 + (base - nivel - bico_y - s * 0.3) * _suave(cai)
+            r = s * 0.08
+            _el(d, cx, yy, r * 0.9, r * 1.2, fill=m((10, 9, 10)))
+            gy = yy
+    if cupula:                                                      # cúpula de vidro por cima de tudo
+        d.rounded_rectangle((cx - s * 0.62, top - s * 0.3, cx + s * 0.62, base + 4), radius=int(s * 0.3), outline=(220, 240, 255, 110), width=6, fill=(200, 230, 255, 18))
+        d.line((cx - s * 0.5, top - s * 0.1, cx - s * 0.5, base - s * 0.2), fill=(255, 255, 255, 70), width=10)
+    return gx, gy
+
+
+def _relogio_parede(d, x, y, r, t, vel=1.0, p=None):
+    _el(d, x, y, r + 10, r + 10, fill=(70, 50, 40))
+    _el(d, x, y, r, r, fill=(246, 240, 226))
+    for k in range(12):
+        a = k / 12 * 6.283
+        d.line((x + math.cos(a) * r * 0.82, y + math.sin(a) * r * 0.82, x + math.cos(a) * r * 0.95, y + math.sin(a) * r * 0.95), fill=(60, 50, 40), width=5)
+    a1, a2 = t * vel * 6.283 - 1.57, t * vel / 12 * 6.283 - 1.57
+    d.line((x, y, x + math.cos(a1) * r * 0.8, y + math.sin(a1) * r * 0.8), fill=(40, 30, 30), width=6)
+    d.line((x, y, x + math.cos(a2) * r * 0.55, y + math.sin(a2) * r * 0.55), fill=(40, 30, 30), width=9)
+    _el(d, x, y, 10, 10, fill=(200, 50, 40))
+
+
+def _calendario(d, x, y, w, ano, t, voando=True):
+    """Bloco de calendário com o ano; as folhas arrancadas voam."""
+    d.rounded_rectangle((x - w / 2, y - w * 0.6, x + w / 2, y + w * 0.6), radius=14, fill=(250, 248, 240), outline=(80, 70, 60), width=4)
+    d.rectangle((x - w / 2, y - w * 0.6, x + w / 2, y - w * 0.3), fill=(220, 50, 50))
+    _centro_texto(d, x, y + w * 0.12, str(ano), _f(int(w * 0.32)), (40, 30, 30))
+    if voando:
+        for k in range(3):
+            f = (t * 1.5 + k / 3) % 1
+            fx, fy = x + f * w * 1.6, y - w * 0.3 - f * w * 1.2 + math.sin(f * 9) * 20
+            d.polygon([(fx, fy), (fx + w * 0.4, fy - 10), (fx + w * 0.42, fy + w * 0.4), (fx + 6, fy + w * 0.44)], fill=(250, 248, 240, int(230 * (1 - f))))
+
+
+def _piche(img, cena, t, dur, n, p):
+    """O experimento da gota de piche (Austrália, desde 1927). Sem modo: o funil na cúpula de vidro e você
+    esperando do lado, com o relógio voando ("pergunta"). Modos: "mapa" (a Terra virando até a Austrália com o
+    alvo), "funil" (o funil de perto, o piche parecendo pedra), "compara" (a água pingando rápido de um lado e o
+    piche parado do outro; "medida"), "corta" (a ponta do funil é cortada e o piche começa a descer; "medida" =
+    ano), "gota" (a gota esticando enquanto o calendário corre; "medida"), "ninguem" (você cochila e a gota cai
+    quando ninguém olha), "apagao" (a câmera gravando, a luz apaga e a gota cai no escuro; "medida"), "recorde"
+    (a cúpula no pódio com a medalha; "medida"), "proxima" (a gota gorda quase soltando, você de olho). "rotulo"."""
+    d = ImageDraw.Draw(img, "RGBA")
+    modo = cena.get("modo", "")
+    u = t / max(0.1, dur)
+    chao = H * 0.64
+    if modo == "mapa":
+        _nebulosa(d, t, seed=5100)
+        _estrelas(d, t)
+        from .globo import terra
+        R = 440
+        tr = terra(R, lon=1.2 + 1.1 * _suave(u / 0.7), inclina=-0.3)
+        _cola(img, tr, (int(W / 2 - tr.width / 2), int(H * 0.46 - tr.height / 2)))
+        if u > 0.7:
+            px_, py_ = W / 2 + R * 0.14, H * 0.46 + R * 0.18
+            pul = 30 + 20 * abs(math.sin(t * 4))
+            _el(d, px_, py_, pul, pul, outline=p["acento"], width=8)
+            _el(d, px_, py_, 12, 12, fill=p["acento"])
+            _rotulo_caixa(d, H * 0.78, "AUSTRÁLIA", p)
+    elif modo == "funil":
+        _laboratorio(d, t, chao)
+        _funil_piche(d, W / 2, H * 0.24, 820, t, gota=0.2, cupula=False)
+        for k in range(3):                                           # "parece pedra": as rachaduras de brilho
+            d.line((W / 2 - 200 + k * 140, H * 0.25, W / 2 - 160 + k * 140, H * 0.29), fill=(255, 255, 255, 60), width=4)
+    elif modo == "compara":
+        _laboratorio(d, t, chao)
+        gx, gy = _funil_piche(d, W * 0.27, H * 0.33, 420, t, gota=0.05, cupula=False, cortado=True)
+        for k in range(3):                                           # água: gotas caindo sem parar
+            f = (t * 2.2 + k / 3) % 1
+            _el(d, W * 0.73, H * 0.33 + 260 + f * 300, 16, 20, fill=(150, 220, 255, 230))
+        d.polygon([(W * 0.73 - 210, H * 0.33), (W * 0.73 + 210, H * 0.33), (W * 0.73 + 15, H * 0.33 + 176), (W * 0.73 - 15, H * 0.33 + 176)], fill=(110, 190, 240, 200))
+        d.rectangle((W * 0.73 - 15, H * 0.33 + 176, W * 0.73 + 15, H * 0.33 + 250), fill=(110, 190, 240, 200))
+        _centro_texto(d, W * 0.27, H * 0.28, "PICHE", _f(56), p["fig"])
+        _centro_texto(d, W * 0.73, H * 0.28, "ÁGUA", _f(56), p["acento2"])
+        if cena.get("medida"):
+            _rotulo_caixa(d, H * 0.18, str(cena["medida"]).upper(), p)
+    elif modo == "corta":
+        _laboratorio(d, t, chao)
+        corte = u > 0.4
+        _funil_piche(d, W / 2, H * 0.24, 760, t, gota=0.15 * _suave((u - 0.5) / 0.5), cupula=False, cortado=corte)
+        bico = H * 0.24 + 760 * 0.62
+        if not corte:                                                # a haste comprida ainda fechada
+            d.rectangle((W / 2 - 27, bico, W / 2 + 27, bico + 120), fill=(30, 30, 34), outline=(220, 236, 246), width=4)
+        sx = W / 2 + 120 - 40 * _suave(u / 0.4)                      # a serrinha
+        d.rectangle((sx, bico - 10, sx + 220, bico + 12), fill=(200, 204, 214))
+        d.rectangle((sx + 220, bico - 26, sx + 300, bico + 28), fill=(170, 60, 40))
+        if corte and u < 0.75:                                       # o pedaço cortado caindo
+            f = (u - 0.4) / 0.35
+            d.rectangle((W / 2 - 27, bico + 20 + f * 400, W / 2 + 27, bico + 140 + f * 400), fill=(30, 30, 34), outline=(220, 236, 246), width=4)
+        if cena.get("medida"):
+            _rotulo_caixa(d, H * 0.16, str(cena["medida"]).upper(), p)
+    elif modo == "gota":
+        _laboratorio(d, t, chao)
+        _funil_piche(d, W * 0.4, H * 0.24, 700, t, gota=_suave(u))
+        _calendario(d, W * 0.82, H * 0.5, 190, 1931 + int(_suave(u) * 7), t)
+        if cena.get("medida"):
+            _rotulo_caixa(d, H * 0.16, str(cena["medida"]).upper(), p)
+    elif modo == "ninguem":
+        _laboratorio(d, t, chao)
+        cai = _suave((u - 0.5) / 0.3)
+        _funil_piche(d, W * 0.62, H * 0.24, 640, t, gota=0.95, cai=cai)
+        _pessoa(d, W * 0.2, H * 0.86, 520, p["fig"], t, "parado", fundo=p["fundo"])
+        for k in range(3):                                           # cochilando: Zzz
+            f = (t * 0.6 + k / 3) % 1
+            _centro_texto(d, W * 0.3 + f * 90, H * 0.5 - f * 160, "Z", _f(int(50 + 40 * f)), (230, 236, 255, int(255 * (1 - f))))
+        if cai > 0.95:
+            _centro_texto(d, W * 0.62, H * 0.82, "PLOC", _f(80), p["acento"])
+    elif modo == "apagao":
+        luz = 1.0 if u < 0.4 else 0.0
+        _laboratorio(d, t, chao, luz=luz)
+        cai = _suave((u - 0.55) / 0.3)
+        _funil_piche(d, W * 0.36, H * 0.24, 620, t, gota=0.95, cai=cai, k_=1.0 if luz else 0.4)
+        cx_, cy_ = W * 0.8, H * 0.5                                  # a câmera no tripé
+        for a in (-0.3, 0.0, 0.3):
+            d.line((cx_, cy_ + 60, cx_ + math.sin(a) * 260, chao + 160), fill=(40, 40, 46), width=10)
+        d.rounded_rectangle((cx_ - 110, cy_ - 70, cx_ + 90, cy_ + 70), radius=16, fill=(30, 32, 40))
+        _el(d, cx_ - 130, cy_, 50, 50, fill=(20, 20, 24), outline=(90, 110, 150), width=8)
+        if luz and int(t * 2) % 2 == 0:
+            _el(d, cx_ + 60, cy_ - 40, 14, 14, fill=(240, 40, 40))
+            _centro_texto(d, cx_ - 10, cy_ - 120, "REC", _f(46), (240, 60, 60))
+        if not luz:
+            _centro_texto(d, W / 2, H * 0.7, "SEM ENERGIA", _f(70), p["acento"])
+        if cena.get("medida"):
+            _rotulo_caixa(d, H * 0.14, str(cena["medida"]).upper(), p)
+    elif modo == "recorde":
+        _laboratorio(d, t, chao)
+        d.rectangle((W * 0.2, H * 0.66, W * 0.8, H * 0.74), fill=(220, 180, 60))
+        d.rectangle((W * 0.2, H * 0.66, W * 0.8, H * 0.675), fill=(255, 226, 120))
+        _funil_piche(d, W / 2, H * 0.66 - 520 * 1.45, 520, t, gota=0.6)
+        for k in range(16):                                          # confete
+            rnd = random.Random(k + 5200)
+            f = (t * 0.4 + rnd.random()) % 1
+            x = rnd.random() * W
+            cor = ((255, 196, 36), (86, 214, 255), (240, 80, 80), (120, 220, 140))[k % 4]
+            d.rectangle((x, f * H, x + 18, f * H + 30), fill=cor)
+        mx, my = W * 0.5, H * 0.715
+        d.polygon([(mx - 60, my - 140), (mx - 20, my - 60), (mx + 20, my - 60), (mx + 60, my - 140)], fill=(40, 90, 200))
+        _el(d, mx, my, 64, 64, fill=(255, 200, 40), outline=(200, 140, 20), width=8)
+        _centro_texto(d, mx, my, "1º", _f(56), (120, 70, 10))
+        if cena.get("medida"):
+            _rotulo_caixa(d, H * 0.14, str(cena["medida"]).upper(), p)
+    else:                                                            # você esperando a gota
+        _laboratorio(d, t, chao)
+        prox = modo == "proxima"
+        gota = 0.97 + 0.03 * math.sin(t * 3) if prox else 0.55 + 0.1 * _suave(u)
+        _funil_piche(d, W * 0.62, H * 0.22, 660, t, gota=gota)
+        _relogio_parede(d, W * 0.2, H * 0.13, 90, t, vel=3.0)
+        _pessoa(d, W * 0.22, H * 0.86, 480, p["fig"], t, "apontando" if prox else "tremendo", fundo=p["fundo"])
+        if prox:
+            pul = 1 + 0.1 * math.sin(t * 6)
+            _el(d, W * 0.62, H * 0.22 + 660 * 0.95, 90 * pul, 90 * pul, outline=p["acento"], width=8)
+        if cena.get("pergunta"):
+            s = 1 + 0.08 * math.sin(t * 4)
+            _centro_texto(d, W * 0.86, H * 0.42, "?", _f(int(160 * s)), p["acento"])
+    if cena.get("rotulo"):
+        _rotulo_caixa(d, H * 0.14, str(cena["rotulo"]).upper(), p)
+
+
+QUADROS.update({"piche": _piche})
+
+
+# ---------------------------------------------------------------- Monte Olimpo (o maior vulcão do Sistema Solar)
+def _ceu_marte(d, chao, t, poeira=True):
+    """Céu de Marte de dia (caramelo, mais claro no horizonte), Sol pequeno e pálido, poeira no ar e chão
+    avermelhado com pedras e sombra, escurecendo para baixo."""
+    img = d._image
+    img.paste(_gradiente([(70, 46, 40), (168, 112, 80), (226, 176, 132)], 0, int(chao)), (0, 0))
+    _brilho_sol(d, W * 0.8, H * 0.12, 34, cor=(255, 236, 210), aneis=8)
+    if poeira:
+        for k in range(10):
+            rnd = random.Random(k + 6000)
+            x = (rnd.random() * W + t * 30 * (0.5 + rnd.random())) % (W + 400) - 200
+            y = chao - H * (0.03 + 0.2 * rnd.random())
+            _el(d, x, y, 200 + 160 * rnd.random(), 40 + 30 * rnd.random(), fill=(240, 200, 160, 26))
+    img.paste(_gradiente([(176, 96, 60), (120, 60, 38), (54, 28, 20)], 0, int(H - chao)), (0, int(chao)))
+    for k in range(70):                                              # pedras com sombra
+        rnd = random.Random(k + 6100)
+        f = k / 70
+        y = chao + (H - chao) * (f ** 1.2) + 10
+        x = rnd.random() * W
+        r = 6 + 40 * f * rnd.random() + 4
+        _el(d, x + r * 0.4, y + r * 0.35, r * 1.2, r * 0.4, fill=(30, 14, 10, 90))
+        _el(d, x, y, r * 1.1, r * 0.7, fill=(110 - int(40 * f), 58 - int(20 * f), 40 - int(14 * f)))
+        _el(d, x - r * 0.3, y - r * 0.3, r * 0.5, r * 0.25, fill=(190, 120, 84, 160))
+
+
+def _olimpo_perfil(d, cx, base, larg, alt, cor=(150, 82, 56), penhasco=0.12, caldeira=0.1, lava=0.0, t=0.0):
+    """O Monte Olimpo de lado: escudo largo e baixo, com o paredão nas bordas e a caldeira afundada no topo.
+    Lado esquerdo iluminado, direito na sombra. "lava" de 0 a 1 acende rios de lava na encosta."""
+    pc = alt * penhasco / 0.12 * 0.4                                  # altura do paredão (fração da altura)
+    pts_e, pts_d = [], []
+    n = 30
+    for k in range(n + 1):
+        f = k / n                                                    # 0 = borda, 1 = topo
+        x = cx - larg / 2 + (larg / 2 - larg * caldeira) * f
+        y = base - pc - (alt - pc) * (1 - (1 - f) ** 2.2)
+        pts_e.append((x, y))
+        pts_d.append((2 * cx - x, y))
+    topo = pts_e[-1][1]
+    clar = tuple(min(255, int(c * 1.18)) for c in cor)
+    som = tuple(int(c * 0.66) for c in cor)
+    poli = [(cx - larg / 2 - 10, base), (cx - larg / 2, base - pc)] + pts_e + [(cx, topo + alt * 0.05)] + pts_d[::-1] + [(cx + larg / 2, base - pc), (cx + larg / 2 + 10, base)]
+    d.polygon(poli, fill=cor)
+    d.polygon([(cx, topo + alt * 0.05)] + pts_d[::-1] + [(cx + larg / 2, base - pc), (cx + larg / 2 + 10, base), (cx, base)], fill=som)
+    d.polygon([(cx - larg / 2 - 10, base), (cx - larg / 2, base - pc), pts_e[0], (pts_e[0][0] + larg * 0.02, base)], fill=clar)   # paredão no sol
+    for k in range(1, 6):                                            # camadas de lava antigas na encosta
+        f = k / 6
+        i = int(f * n)
+        d.line(pts_e[i:] + [(cx, topo + alt * 0.05)], fill=tuple(int(c * (0.86 + 0.04 * k)) for c in cor), width=3)
+    if lava > 0:
+        for k in range(3):
+            i = 8 + k * 7
+            x0, y0 = pts_e[min(n, i + 6)]
+            x1, y1 = pts_e[i]
+            br = 0.6 + 0.4 * math.sin(t * 4 + k)
+            d.line((x0, y0 + 4, (x0 + x1) / 2, (y0 + y1) / 2 + 8, x1, y1 + 10), fill=(255, int(120 + 80 * br), 40, int(255 * lava)), width=max(10, int(larg * 0.014)))
+    d.ellipse((cx - larg * caldeira, topo - alt * 0.02, cx + larg * caldeira, topo + alt * 0.08), fill=som)   # caldeira
+    return topo, pc
+
+
+def _olimpo(img, cena, t, dur, n, p):
+    """O Monte Olimpo, em Marte. Sem modo: você no pé do paredão olhando para cima, a montanha sumindo no céu
+    ("pergunta"). Modos: "apresenta" (Marte girando, o vulcão marcado), "everest" (o Everest e o Olimpo lado a lado,
+    em escala; "medida"), "largura" (o escudo inteiro com a régua de ponta a ponta; "medida"), "paredao" (o paredão
+    de perto, com você minúsculo embaixo; "medida"), "rampa" (você subindo a encosta quase plana), "caldeira" (o topo
+    visto de cima, as crateras afundando uma dentro da outra; "medida"), "crosta" (corte: a crosta parada sobre o
+    ponto quente; "empilha": a lava saindo e empilhando camada por camada), "volume" (os vulcõezinhos enchendo o
+    Olimpo; "medida"), "lava" (rios de lava acesos e depois apagando; "medida"). "rotulo" em todos."""
+    d = ImageDraw.Draw(img, "RGBA")
+    modo = cena.get("modo", "")
+    u = t / max(0.1, dur)
+    chao = H * 0.66
+    if modo == "apresenta":
+        _nebulosa(d, t, seed=6200, cores=((160, 70, 60), (60, 80, 180), (200, 110, 80)))
+        _estrelas(d, t)
+        from .planetas import planeta
+        R = 420 + 60 * _suave(u)
+        mr = planeta("marte", R, t * 0.4)
+        _cola(img, mr, (int(W / 2 - mr.width / 2), int(H * 0.46 - mr.height / 2)))
+        vx, vy = W / 2 - R * 0.3, H * 0.46 - R * 0.2                 # o vulcão: um disco marcado
+        _el(d, vx, vy, R * 0.16, R * 0.12, fill=(200, 140, 110, 140))
+        _el(d, vx, vy, R * 0.04, R * 0.03, fill=(90, 50, 40))
+        pul = 1 + 0.12 * math.sin(t * 4)
+        _el(d, vx, vy, R * 0.22 * pul, R * 0.18 * pul, outline=p["acento"], width=8)
+    elif modo == "everest":
+        _ceu_marte(d, chao, t)
+        u2 = _suave(u / 0.6)
+        esc = H * 0.5 / 25.0                                         # pixels por km
+        ex = W * 0.2                                                 # Everest (8,8 km)
+        ea = 8.8 * esc * u2
+        d.polygon([(ex - 150, chao), (ex - 20, chao - ea), (ex + 10, chao - ea * 0.92), (ex + 150, chao)], fill=(120, 120, 136))
+        d.polygon([(ex - 50, chao - ea * 0.7), (ex - 20, chao - ea), (ex + 10, chao - ea * 0.92), (ex + 40, chao - ea * 0.7)], fill=(240, 244, 250))
+        _olimpo_perfil(d, W * 1.05, chao, W * 1.3, 25 * esc * u2, t=t)
+        _centro_texto(d, ex, chao + 50, "EVEREST", _f(44), p["fig"])
+        _centro_texto(d, W * 0.72, chao + 50, "MONTE OLIMPO", _f(44), p["acento"])
+        if cena.get("medida") and u > 0.6:
+            _rotulo_caixa(d, H * 0.16, str(cena["medida"]).upper(), p)
+    elif modo == "largura":
+        _ceu_marte(d, chao, t)
+        topo, _ = _olimpo_perfil(d, W / 2, chao, W * 1.1, H * 0.2, t=t)
+        ab = _suave(u / 0.6)
+        y = chao + 90
+        meia = W * 0.47 * ab
+        d.line((W / 2 - meia, y, W / 2 + meia, y), fill=p["acento"], width=12)
+        for s_ in (-1, 1):
+            d.line((W / 2 + s_ * meia, y - 34, W / 2 + s_ * meia, y + 34), fill=p["acento"], width=12)
+        if cena.get("medida"):
+            _rotulo_caixa(d, H * 0.18, str(cena["medida"]).upper(), p)
+    elif modo == "paredao":
+        img.paste(_gradiente([(120, 80, 60), (200, 150, 110), (230, 184, 140)], 0, int(chao)), (0, 0))
+        topo_p = H * 0.08 + H * 0.02 * math.sin(t * 0.3)
+        for k in range(9):                                           # o paredão em camadas, enchendo a tela
+            y0 = topo_p + (chao - topo_p) * k / 9
+            y1 = topo_p + (chao - topo_p) * (k + 1) / 9
+            cor = (150 - k * 5 + (k % 2) * 12, 82 - k * 3, 56 - k * 2)
+            d.polygon([(W * 0.18 - k * 6, y0), (W, y0), (W, y1), (W * 0.18 - (k + 1) * 6, y1)], fill=cor)
+            d.line((W * 0.18 - k * 6, y0, W, y0 + 6), fill=(90, 48, 34), width=4)
+        d.polygon([(W * 0.18, topo_p), (W * 0.26, topo_p), (W * 0.2, chao), (W * 0.12, chao)], fill=(196, 120, 84))
+        _ceu_marte_chao = _gradiente([(176, 96, 60), (120, 60, 38), (54, 28, 20)], 0, int(H - chao))
+        img.paste(_ceu_marte_chao, (0, int(chao)))
+        _pessoa(d, W * 0.12, chao + 30, 170, p["fig"], t, "tremendo", fundo=p["fundo"])
+        ab = _suave(u / 0.6)
+        x = W * 0.04
+        d.line((x, chao, x, chao - (chao - topo_p) * ab), fill=p["acento"], width=10)
+        d.line((x - 24, chao, x + 24, chao), fill=p["acento"], width=10)
+        if cena.get("medida"):
+            _rotulo_caixa(d, H * 0.3, str(cena["medida"]).upper(), p)
+    elif modo == "rampa":
+        img.paste(_gradiente([(70, 46, 40), (168, 112, 80), (226, 176, 132)], 0, int(H * 0.5)), (0, 0))
+        _brilho_sol(d, W * 0.8, H * 0.14, 34, cor=(255, 236, 210), aneis=8)
+        inc = 0.05                                                   # a encosta: sobe só um pouco
+        y_e, y_d = H * 0.5 + W * inc * 0.5, H * 0.5 - W * inc * 0.5
+        d.polygon([(0, y_e), (W, y_d), (W, H), (0, H)], fill=(150, 84, 56))
+        for k in range(40):
+            rnd = random.Random(k + 6300)
+            x, f = (rnd.random() * W - t * 60 * (0.3 + rnd.random())) % W, rnd.random()
+            y = y_e + (y_d - y_e) * x / W + 20 + f * (H - H * 0.5)
+            r = 6 + f * 30
+            _el(d, x, y, r * 1.2, r * 0.6, fill=(110, 58, 40))
+        yy = y_e + (y_d - y_e) * 0.35
+        _pessoa(d, W * 0.35, yy + 40, 420, p["fig"], t, "andando", fundo=p["fundo"])
+    elif modo == "caldeira":
+        img.paste(_gradiente([(150, 84, 56), (120, 64, 44), (150, 84, 56)]), (0, 0))
+        for k in range(60):
+            rnd = random.Random(k + 6400)
+            _el(d, rnd.random() * W, rnd.random() * H, 10 + rnd.random() * 30, 8 + rnd.random() * 20, fill=(110, 58, 40, 120))
+        cs = ((0.5, 0.45, 0.36), (0.38, 0.38, 0.2), (0.62, 0.36, 0.18), (0.55, 0.56, 0.16), (0.42, 0.52, 0.13), (0.5, 0.42, 0.1))
+        vis = 1 + int(_suave(u / 0.7) * 5.99)
+        for k, (fx, fy, fr) in enumerate(cs[:vis]):                 # as seis crateras afundando
+            r = W * fr
+            _el(d, W * fx, H * fy, r, r * 0.9, fill=(96 - k * 6, 50 - k * 3, 36 - k * 2), outline=(190, 120, 84), width=8)
+            d.chord((W * fx - r, H * fy - r * 0.9, W * fx + r, H * fy + r * 0.9), 200, 340, fill=(60, 30, 22, 120))
+        _pessoa(d, W * 0.5, H * 0.8, 160, p["fig"], t, "parado", fundo=p["fundo"])
+        if cena.get("medida"):
+            ab = _suave(u / 0.6)
+            r = W * 0.36 * ab
+            d.line((W * 0.5 - r, H * 0.45 + W * 0.36 * 0.9 + 50, W * 0.5 + r, H * 0.45 + W * 0.36 * 0.9 + 50), fill=p["acento"], width=10)
+            _rotulo_caixa(d, H * 0.16, str(cena["medida"]).upper(), p)
+    elif modo == "crosta":
+        empilha = bool(cena.get("empilha"))
+        sup = H * 0.42
+        img.paste(_gradiente([(70, 46, 40), (168, 112, 80), (226, 176, 132)], 0, int(sup)), (0, 0))
+        _brilho_sol(d, W * 0.8, H * 0.14, 34, cor=(255, 236, 210), aneis=8)
+        img.paste(_gradiente([(150, 84, 56), (100, 54, 38)], 0, int(H * 0.16)), (0, int(sup)))   # crosta
+        img.paste(_gradiente([(150, 50, 30), (230, 110, 40), (255, 170, 60)], 0, int(H - sup - H * 0.16)), (0, int(sup + H * 0.16)))   # manto
+        for k in range(6):                                           # o manto se mexendo
+            x = (k * 220 + t * 40) % (W + 200) - 100
+            _el(d, x, H * 0.75 + math.sin(t + k) * 30, 140, 40, fill=(255, 200, 90, 60))
+        hx, hy = W / 2, H * 0.86                                     # o ponto quente e a pluma
+        _el(d, hx, hy, 160, 90, fill=(255, 236, 150))
+        d.polygon([(hx - 60, hy), (hx + 60, hy), (hx + 26, sup + H * 0.16), (hx - 26, sup + H * 0.16)], fill=(255, 210, 100))
+        d.rectangle((hx - 18, sup, hx + 18, sup + H * 0.16), fill=(255, 150, 50))
+        camadas = 1 + int(_suave(u) * 5) if empilha else 2
+        for k in range(camadas):                                     # o vulcão crescendo no mesmo lugar
+            a_ = 40 + k * 34
+            l_ = 110 + k * 70
+            cor = (170 - k * 8, 90 - k * 4, 60) if k < camadas - 1 or not empilha else (255, 140, 50)
+            d.polygon([(hx - l_, sup), (hx - l_ * 0.25, sup - a_), (hx + l_ * 0.25, sup - a_), (hx + l_, sup)], fill=cor)
+        if empilha:
+            for k in range(4):
+                f = (t * 0.8 + k / 4) % 1
+                _el(d, hx + (k - 1.5) * 40 * f, sup - (40 + (camadas - 1) * 34) - 20 - f * 60, 14, 14, fill=(255, 200, 80, int(255 * (1 - f))))
+        else:
+            for s_ in (-1, 1):                                       # a crosta não anda: cadeado/X nas setas
+                x0 = W / 2 + s_ * W * 0.3
+                d.line((x0, sup + H * 0.08, x0 + s_ * 120, sup + H * 0.08), fill=(255, 255, 255, 160), width=12)
+                d.line((x0 + s_ * 40 - 30, sup + H * 0.08 - 30, x0 + s_ * 40 + 30, sup + H * 0.08 + 30), fill=p["acento"], width=12)
+                d.line((x0 + s_ * 40 - 30, sup + H * 0.08 + 30, x0 + s_ * 40 + 30, sup + H * 0.08 - 30), fill=p["acento"], width=12)
+            _centro_texto(d, W / 2, sup + H * 0.04, "CROSTA PARADA", _f(56), p["fig"])
+    elif modo == "volume":
+        _ceu_marte(d, chao, t)
+        _olimpo_perfil(d, W / 2, chao, W * 1.1, H * 0.16, t=t)
+        vis = int(_suave(u / 0.8) * 100)
+        d.rounded_rectangle((W * 0.1, H * 0.26, W * 0.9, H * 0.5), radius=24, fill=(30, 16, 14, 150))
+        for k in range(vis):                                         # 100 vulcões do Havaí, um por um
+            col, lin = k % 10, k // 10
+            x = W * 0.15 + col * W * 0.078
+            y = H * 0.28 + 40 + lin * H * 0.022
+            d.polygon([(x - 26, y), (x - 6, y - 30), (x + 6, y - 30), (x + 26, y)], fill=(120, 110, 104))
+            _el(d, x, y - 30, 6, 3, fill=(255, 120, 40))
+        _centro_texto(d, W * 0.5, H * 0.54, f"{vis}", _f(80), p["acento"])
+        if cena.get("medida"):
+            _rotulo_caixa(d, H * 0.18, str(cena["medida"]).upper(), p)
+    elif modo == "lava":
+        _ceu_marte(d, chao, t)
+        lava = 1.0 - _suave((u - 0.6) / 0.35)
+        _olimpo_perfil(d, W / 2, chao, W * 1.2, H * 0.24, lava=lava, t=t)
+        if cena.get("medida"):
+            _rotulo_caixa(d, H * 0.2, str(cena["medida"]).upper(), p)
+    else:                                                            # você no pé do paredão, olhando para cima
+        _ceu_marte(d, chao, t)
+        _olimpo_perfil(d, W * 1.15, chao, W * 1.7, H * 0.58, t=t)
+        for k in range(40):                                          # névoa de altitude: a montanha some no céu
+            y = H * k * 0.007
+            d.rectangle((0, y, W, y + H * 0.007 + 1), fill=(226, 176, 132, int(150 * (1 - k / 40) ** 1.5)))
+        _pessoa(d, W * 0.22, H * 0.84, 380, p["fig"], t, "tremendo" if not cena.get("pergunta") else "apontando", fundo=p["fundo"])
+        if cena.get("pergunta"):
+            s = 1 + 0.08 * math.sin(t * 4)
+            _centro_texto(d, W * 0.22, H * 0.45, "?", _f(int(160 * s)), p["acento"])
+    if cena.get("rotulo"):
+        _rotulo_caixa(d, H * 0.14, str(cena["rotulo"]).upper(), p)
+
+
+QUADROS.update({"olimpo": _olimpo})
