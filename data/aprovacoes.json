@@ -1,5 +1,5 @@
 {
- "proximo": 40,
+ "proximo": 41,
  "itens": [
   {
    "id": 1,
@@ -624,6 +624,22 @@
    "motivo": "",
    "criado": "2026-12-07 10:33",
    "decidido": "2026-12-07 10:40"
+  },
+  {
+   "id": 40,
+   "tipo": "video",
+   "agente": "Publicador",
+   "titulo": "Corrida Noturna, Ep. 1: Corrida com Pet",
+   "arquivo": "roteiros/corrida_01.json",
+   "run_id": "47805485184",
+   "resumo": "Corrida Noturna Ep. 1 revisado (refeito 1x: legenda saía no rosto do gato). Voz Enceladus 95%, 58 s, VHS/dashcam, esp_passageiro no susto, gato assustado mas nunca ferido, voto A/B no fim. Faixa: qui 10/12 18h47.",
+   "titulo_youtube": "Por que o gato chiava pro banco vazio? 🐈 Corrida Noturna Ep. 1 #shorts",
+   "legenda": "Corrida Noturna, Ep. 1: Corrida com Pet (história de ficção). 4h da manhã, uma corrida com pet numa rua sem saída: ninguém saiu das casas, só um gato entrou no carro do Rafa. Aí o cinto de trás clicou, o carro cheirou a flor de velório e uma voz disse: ele é meu. O destino mudou sozinho para o portão do cemitério... e a corrida não terminou. O Rafa deixa ele descer com o gato (A) ou acelera com os dois lá atrás (B)? Comenta A ou B 👇",
+   "tipo_video": "historia",
+   "status": "pendente",
+   "motivo": "",
+   "criado": "2026-12-07 11:14",
+   "decidido": ""
   }
  ]
 }
