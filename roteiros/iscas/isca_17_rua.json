@@ -12,7 +12,7 @@
   ],
   "protagonista": null,
   "clima": "suspense",
-  "ritmo": 1.05,
+  "ritmo": 1.15,
   "selo": "CFTV",
   "pergunta_thumb": "Você aceitaria?",
   "trilha": "dark ambient drone hum",
@@ -128,7 +128,7 @@
       "camera": "zoom_in",
       "efeito": "tremor",
       "thumb": true,
-      "pausa_extra": 0.8,
+      "pausa_extra": 0.4,
       "som": {
         "busca": "horror stinger hit",
         "palavra": "passageiro"
