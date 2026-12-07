@@ -117,10 +117,27 @@ def _centro_texto(d, cx, cy, txt, fonte, cor):
 
 
 # ---------------------------------------------------------------- figuras
-_ESTILO = {"astro": False, "personagem": "astronauta"}   # "astro" ligado no quadro() quando a paleta é "ciencia"
+_ESTILO = {"astro": False, "personagem": "astronauta", "_n": 0, "elenco": None}
+
+# Elenco do E Se Fosse Real?: quando aparece mais de uma pessoa no mesmo quadro (dois pesquisadores, uma família...),
+# cada uma tem cara própria. A 1ª é sempre o "você" (astronauta ou explorador); as outras vêm daqui, em ordem,
+# ou da lista "elenco" da cena (nomes abaixo). Pele, cabelo, roupa e acessórios mudam.
+ELENCO = {
+    "cientista_oculos": {"pele": (198, 140, 100), "cabelo": (40, 30, 26), "estilo": "curto", "roupa": (245, 245, 248), "jaleco": True, "oculos": True, "chapeu": False, "mochila": False},
+    "cientista_coque": {"pele": (240, 200, 165), "cabelo": (170, 90, 40), "estilo": "coque", "roupa": (245, 245, 248), "jaleco": True, "chapeu": False, "mochila": False},
+    "pesquisadora_cachos": {"pele": (120, 78, 52), "cabelo": (30, 22, 20), "estilo": "cacheado", "roupa": (60, 170, 150), "chapeu": False, "mochila": True},
+    "guia_bone": {"pele": (225, 172, 130), "cabelo": (70, 50, 36), "estilo": "curto", "roupa": (220, 70, 60), "bone": True, "chapeu": False, "barba": True, "mochila": True},
+    "idoso": {"pele": (232, 190, 160), "cabelo": (225, 225, 230), "estilo": "careca", "roupa": (110, 90, 160), "oculos": True, "barba": True, "chapeu": False, "mochila": False},
+    "jovem_longo": {"pele": (205, 150, 110), "cabelo": (20, 16, 14), "estilo": "longo", "roupa": (80, 130, 230), "chapeu": False, "mochila": True},
+}
+ORDEM_ELENCO = ["cientista_oculos", "pesquisadora_cachos", "cientista_coque", "guia_bone", "jovem_longo", "idoso"]   # "astro" ligado no quadro() quando a paleta é "ciencia"
 
 
-def _explorador(d, x, chao, h, t=0.0, acao="parado", olha=1):
+def _escurece(c, f=0.85):
+    return tuple(int(v * f) for v in c[:3])
+
+
+def _explorador(d, x, chao, h, t=0.0, acao="parado", olha=1, look=None):
     """O "você" dos temas da Terra (bichos, florestas, clima, lugares): explorador de chapéu e jaqueta amarela,
     no mesmo estilo do astronauta (volume, sombra, olhos grandes). Mesmas poses e mesmo retorno de _astronauta."""
     s = h / 400
@@ -129,14 +146,21 @@ def _explorador(d, x, chao, h, t=0.0, acao="parado", olha=1):
     pulo = abs(math.sin(t * 3)) * 60 * s if acao == "pulando" else 0
     bal = math.sin(t * 2.2) * 4 * s if acao in ("parado", "apontando", "segurando") else 0
     passo = math.sin(t * 7) * 22 * s if acao == "andando" else 0
-    jaq, jaq_s = (255, 190, 40), (222, 150, 24)
+    lk = look or {}
+    jaq = lk.get("roupa", (255, 190, 40))
+    jaq_s = _escurece(jaq, 0.86)
     calca, calca_s = (52, 74, 120), (38, 56, 96)
-    pele, pele_s = (240, 192, 150), (214, 160, 120)
+    pele = lk.get("pele", (240, 192, 150))
+    pele_s = _escurece(pele, 0.89)
+    cab = lk.get("cabelo", (84, 52, 32))
     y0 = chao - h + bal - pulo
     if d._image.mode != "RGBA":
         d.ellipse((x - 110 * s, chao - 13 * s, x + 110 * s, chao + 13 * s), fill=(0, 0, 0, 70))
-    d.rounded_rectangle((x - olha * 92 * s - 34 * s, y0 + 150 * s, x - olha * 92 * s + 34 * s, y0 + 290 * s),
-                        radius=int(18 * s), fill=(150, 96, 54))                                       # mochila
+    if lk.get("estilo") == "longo":                                                                    # cabelo comprido, atrás
+        d.rounded_rectangle((x - 70 * s, y0 + 40 * s, x + 70 * s, y0 + 205 * s), radius=int(40 * s), fill=cab)
+    if lk.get("mochila", True):
+        d.rounded_rectangle((x - olha * 92 * s - 34 * s, y0 + 150 * s, x - olha * 92 * s + 34 * s, y0 + 290 * s),
+                            radius=int(18 * s), fill=(150, 96, 54))                                   # mochila
     for lado in (-1, 1):                                                                               # pernas e botas
         p_ = passo * lado
         x0_, x1_ = sorted((x + lado * 8 * s - p_ * lado, x + lado * 56 * s - p_ * lado))
@@ -148,6 +172,10 @@ def _explorador(d, x, chao, h, t=0.0, acao="parado", olha=1):
     d.line((x, y0 + 160 * s, x, y0 + 290 * s), fill=(180, 120, 20), width=max(2, int(5 * s)))
     d.polygon([(x - 34 * s, y0 + 142 * s), (x, y0 + 178 * s), (x + 34 * s, y0 + 142 * s)], fill=(250, 245, 235))  # gola
     d.rounded_rectangle((x - 60 * s, y0 + 200 * s, x - 24 * s, y0 + 236 * s), radius=int(6 * s), fill=jaq_s)   # bolso
+    if lk.get("jaleco"):                                                                               # jaleco aberto: camisa colorida por baixo
+        d.rounded_rectangle((x - 22 * s, y0 + 150 * s, x + 22 * s, y0 + 290 * s), radius=int(8 * s), fill=(70, 120, 200))
+        d.polygon([(x - 22 * s, y0 + 145 * s), (x - 4 * s, y0 + 200 * s), (x - 30 * s, y0 + 200 * s)], fill=(225, 225, 232))
+        d.polygon([(x + 22 * s, y0 + 145 * s), (x + 4 * s, y0 + 200 * s), (x + 30 * s, y0 + 200 * s)], fill=(225, 225, 232))
     ombro_y = y0 + 160 * s
     mao = (x + olha * 90 * s, y0 + 260 * s)
     for lado in (-1, 1):                                                                               # braços
@@ -173,10 +201,31 @@ def _explorador(d, x, chao, h, t=0.0, acao="parado", olha=1):
     d.ellipse((hx - hr, hy - hr, hx + hr, hy + hr), fill=pele)
     d.chord((hx - hr, hy - hr, hx + hr, hy + hr), -70, 70, fill=pele_s)
     d.ellipse((hx - olha * hr * 0.98 - 14 * s, hy - 12 * s, hx - olha * hr * 0.98 + 14 * s, hy + 16 * s), fill=pele_s)  # orelha
-    d.chord((hx - hr * 1.02, hy - hr * 1.05, hx + hr * 1.02, hy + hr * 0.2), 180, 360, fill=(84, 52, 32))   # cabelo
-    d.ellipse((hx - hr * 1.55, hy - hr * 0.78, hx + hr * 1.55, hy - hr * 0.48), fill=(186, 150, 96))       # chapéu: aba
-    d.rounded_rectangle((hx - hr * 0.86, hy - hr * 1.45, hx + hr * 0.86, hy - hr * 0.6), radius=int(30 * s), fill=(200, 164, 108))
-    d.rectangle((hx - hr * 0.86, hy - hr * 0.86, hx + hr * 0.86, hy - hr * 0.68), fill=(110, 70, 40))     # fita
+    est = lk.get("estilo", "curto")
+    if est == "careca":                                                                                # só os lados
+        for k in (-1, 1):
+            d.chord((hx + k * hr * 0.55 - hr * 0.5, hy - hr * 0.35, hx + k * hr * 0.55 + hr * 0.5, hy + hr * 0.4), 90 + k * 90 - 60, 90 + k * 90 + 60, fill=cab)
+    elif est == "cacheado":
+        for k in range(9):
+            a_ = math.radians(190 + k * 20)
+            cx_, cy_ = hx + math.cos(a_) * hr * 0.92, hy - hr * 0.1 + math.sin(a_) * hr * 0.92
+            d.ellipse((cx_ - hr * 0.32, cy_ - hr * 0.32, cx_ + hr * 0.32, cy_ + hr * 0.32), fill=cab)
+    else:
+        d.chord((hx - hr * 1.02, hy - hr * 1.05, hx + hr * 1.02, hy + hr * 0.2), 180, 360, fill=cab)    # cabelo
+        if est == "coque":
+            d.ellipse((hx - hr * 0.34, hy - hr * 1.5, hx + hr * 0.34, hy - hr * 0.86), fill=cab)
+        if est == "longo":
+            for k in (-1, 1):
+                d.rounded_rectangle((hx + k * hr * 0.98 - hr * 0.22, hy - hr * 0.4, hx + k * hr * 0.98 + hr * 0.22, hy + hr * 1.1), radius=int(hr * 0.2), fill=cab)
+    if lk.get("barba"):
+        d.chord((hx - hr * 0.78, hy - hr * 0.2, hx + hr * 0.78, hy + hr * 1.02), 10, 170, fill=cab)
+    if lk.get("bone"):
+        d.chord((hx - hr * 1.02, hy - hr * 1.1, hx + hr * 1.02, hy + hr * 0.1), 180, 360, fill=jaq)
+        d.ellipse((hx + olha * hr * 0.2 - hr * 0.2, hy - hr * 0.62, hx + olha * hr * 1.45, hy - hr * 0.38), fill=jaq_s)
+    elif lk.get("chapeu", True):
+        d.ellipse((hx - hr * 1.55, hy - hr * 0.78, hx + hr * 1.55, hy - hr * 0.48), fill=(186, 150, 96))   # chapéu: aba
+        d.rounded_rectangle((hx - hr * 0.86, hy - hr * 1.45, hx + hr * 0.86, hy - hr * 0.6), radius=int(30 * s), fill=(200, 164, 108))
+        d.rectangle((hx - hr * 0.86, hy - hr * 0.86, hx + hr * 0.86, hy - hr * 0.68), fill=(110, 70, 40))   # fita
     ox = olha * hr * 0.1
     pisca = ((t + 1.0) % 3.7) < 0.12 and not medo                                              # (nunca em t = 0: thumb)
     for k in (-1, 1):                                                                                  # olhos e sobrancelhas
@@ -191,7 +240,11 @@ def _explorador(d, x, chao, h, t=0.0, acao="parado", olha=1):
             d.ellipse((ex_ + ox * 0.5 - pr * 0.2 - pr * 0.3, ey_ - pr * 0.4, ex_ + ox * 0.5 - pr * 0.2 + pr * 0.1, ey_), fill=(255, 255, 255))
         sob = hr * (0.42 if medo else 0.3)
         d.line((ex_ - rx_, ey_ - sob + (k * 4 * s if medo else 0), ex_ + rx_, ey_ - sob - (k * 4 * s if medo else 0)),
-               fill=(84, 52, 32), width=max(3, int(7 * s)))
+               fill=cab, width=max(3, int(7 * s)))
+        if lk.get("oculos"):
+            d.ellipse((ex_ - rx_ * 1.45, ey_ - ry_ * 1.25, ex_ + rx_ * 1.45, ey_ + ry_ * 1.25), outline=(30, 30, 36), width=max(3, int(6 * s)))
+    if lk.get("oculos"):
+        d.line((hx + ox - hr * 0.12, hy - hr * 0.04, hx + ox + hr * 0.12, hy - hr * 0.04), fill=(30, 30, 36), width=max(3, int(6 * s)))
     for k in (-1, 1):
         d.ellipse((hx + ox + k * hr * 0.55 - 12 * s, hy + hr * 0.25 - 7 * s, hx + ox + k * hr * 0.55 + 12 * s, hy + hr * 0.25 + 7 * s), fill=(240, 150, 140, 160))
     if medo:
@@ -279,6 +332,12 @@ def _pessoa(d, cx, chao, alt, cor, t=0.0, acao="parado", oco=False, fundo=(0, 0,
     """Pictograma de pessoa: cabeça redonda e corpo arredondado. O Oco é mais alto e de olhos vazios.
     No canal de ciência (paleta "ciencia") vira o astronauta do vídeo longo (_astronauta)."""
     if _ESTILO["astro"] and not oco:
+        k = _ESTILO["_n"]
+        _ESTILO["_n"] = k + 1
+        if k > 0:                                     # 2ª pessoa em diante no mesmo quadro: alguém diferente
+            lista = _ESTILO.get("elenco") or ORDEM_ELENCO
+            nome = lista[(k - 1) % len(lista)]
+            return _explorador(d, cx, chao, alt, t, acao, look=ELENCO.get(nome, ELENCO[ORDEM_ELENCO[0]]))
         if _ESTILO.get("personagem") == "explorador":
             return _explorador(d, cx, chao, alt, t, acao)
         return _astronauta(d, cx, chao, alt, t, acao)
@@ -1762,6 +1821,8 @@ def quadro(cena: dict, t: float, dur: float, n: int) -> Image.Image:
     ciencia = cena.get("_paleta") == "ciencia"
     _ESTILO["astro"] = ciencia
     _ESTILO["personagem"] = cena.get("_personagem") or "astronauta"   # "explorador" nos temas da Terra
+    _ESTILO["_n"] = 0                                                  # conta as pessoas deste quadro (elenco)
+    _ESTILO["elenco"] = cena.get("elenco")
     img = _fundo(p).copy()
     QUADROS.get(tipo, _texto)(img, cena, t, dur, n, p)
     if ciencia:
