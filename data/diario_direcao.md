@@ -910,3 +910,12 @@
 - **Aviso no Telegram:** não mandado (sem problema, sem imagem faltando).
 - **Aprendizado (Revisor):** o gato em `tamanho: perto` e `posicao: centro` fica com o rosto na altura da legenda (y ≈ 0,72). Nas cenas com gato de perto, use `foco [0.5, 0.78, 1.4]` para levantar o rosto; no carro o motor força "perto" mesmo pedindo "medio".
 - **Ferramenta:** clone novo em /home/claude/terror-bot-git (add_repo não existe na sessão; o clone funcionou direto). Roteirista como subagente; os outros papéis em sequência.
+
+## 07/12 (10h54): rodada do Revisor e do Publicador
+- **Vetos do Vitor:** nenhum (nada com status "refazer" em `data/aprovacoes.json`).
+- **Revisor:** os 14 roteiros "renderizado" já têm vídeo aprovado (nº 19 a 24 e 32 a 41); nada novo para conferir. Nada "renderizando"; o último render do terror foi 47808017130 (isca 17, já revisada às 07h24). Os renders depois disso são do ESFR.
+- **Publicador:** nenhum vídeo novo. **Fila com 8 itens:** hoje (Fita 00 às 11h47 e Protocolo 13º Andar às 18h47) e mais **qua 8 a qui 10/12** cobertos, 2 por dia, alternando protocolo e história. Os 3 dias seguintes estão garantidos, então não disparei render novo; o único roteiro pendente é o longo nº 29 (sem data, prévia vai ao Vitor antes).
+- **Roteirista:** nada a refazer.
+- **Mesa do Gerente:** sem mudança (nada entrou na fila nesta rodada).
+- **Aviso no Telegram:** não mandado.
+- **Para a rodada das 07h23 de amanhã:** a fila acaba na qui 10/12; produzir os roteiros de **sex 11/12** (isca + protocolo, já que qui é história).
