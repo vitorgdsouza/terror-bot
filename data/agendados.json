@@ -5702,5 +5702,115 @@
    "titulo_thumb": "Se o elevador|parar no 13º"
   },
   "thumb_reaplicada": true
+ },
+ {
+  "id": "VIJn3rHZYxc",
+  "publicar_em": "2026-12-07T23:17:00Z",
+  "canal": "esfr",
+  "roteiro": {
+   "formato": "voce",
+   "paleta": "ciencia",
+   "parte": "E SE...",
+   "tipo": "historia",
+   "clima": "curioso",
+   "voz": "Puck",
+   "canal": "esfr",
+   "trilha": "propria",
+   "trilha_volume": 0.3,
+   "titulo": "E se um bicho sobrevivesse no espaço sem traje?",
+   "titulo_youtube": "Esse BICHO ficou 10 DIAS no espaço sem traje e voltou vivo 🐻 #shorts",
+   "legenda_post": "O tardígrado, também chamado de urso-d'água, tem menos de 1,5 milímetro (Space.com e Scientific American) e oito patinhas. Ele vive em musgos e liquens molhados, no solo e até no fundo do mar a 4.000 metros (Scientific American). Quando o lugar seca, ele seca junto: o corpo encolhe, vira uma bolinha chamada \"tun\" e o metabolismo para (Space.com). Basta uma gota d'água para ele voltar (National Geographic). Em setembro de 2007, a Agência Espacial Europeia levou tardígrados secos na cápsula FOTON-M3. Eles passaram 10 dias expostos ao vácuo do espaço, a cerca de 260 a 270 km de altura, sem ar e com radiação cósmica e solar (National Geographic e Scientific American). A maioria sobreviveu ao vácuo. Já os que ficaram também sem proteção contra a luz ultravioleta do Sol se deram mal: só cerca de 10% se recuperaram (Scientific American). E os sobreviventes ainda botaram ovos que chocaram normalmente, de volta à Terra (National Geographic). Foram os primeiros animais a sobreviver ao vácuo do espaço. Você trocaria de lugar com ele? 👇\n\nFontes: National Geographic (\"Tardigrades become first animals to survive vacuum of space\", set/2008); Space.com (\"Creature Survives Naked in Space\", set/2008); Scientific American (\"Space Suits Them: First Animal That Can Survive in Orbit\").\n#ciencia #espaco #animais #tardigrado #ursodagua #curiosidades #ese",
+   "thumb_arte": "tardigrado",
+   "thumb_texto": "E SE ELE VOLTASSE|DO ESPAÇO VIVO?",
+   "cenas": [
+    {
+     "narracao": "E se um bicho sobrevivesse no espaço sem traje nenhum?",
+     "quadro": "tardigrado",
+     "thumb": true
+    },
+    {
+     "narracao": "Ele existe: é o tardígrado, o urso-d'água.",
+     "quadro": "tardigrado",
+     "modo": "apresenta",
+     "rotulo": "TARDÍGRADO"
+    },
+    {
+     "narracao": "Ele tem menos de um milímetro e meio.",
+     "quadro": "tardigrado",
+     "modo": "tamanho",
+     "medida": "MENOS DE 1,5 MM"
+    },
+    {
+     "narracao": "E anda com oito patinhas pelo musgo molhado.",
+     "quadro": "tardigrado",
+     "modo": "patas"
+    },
+    {
+     "narracao": "Quando o musgo seca, ele seca junto.",
+     "quadro": "tardigrado",
+     "modo": "seca"
+    },
+    {
+     "narracao": "Vira uma bolinha, e o corpo para de funcionar.",
+     "quadro": "tardigrado",
+     "modo": "tun"
+    },
+    {
+     "narracao": "Em dois mil e sete, bolinhas assim foram lançadas ao espaço.",
+     "quadro": "numero",
+     "de": 2007,
+     "ate": 2007,
+     "ano": true,
+     "atras": {
+      "quadro": "tardigrado",
+      "modo": "foguete"
+     }
+    },
+    {
+     "narracao": "Elas ficaram dez dias expostas ao vácuo.",
+     "quadro": "numero",
+     "de": 0,
+     "ate": 10,
+     "unidade": "DIAS",
+     "rotulo": "NO VÁCUO",
+     "atras": {
+      "quadro": "tardigrado",
+      "modo": "orbita"
+     }
+    },
+    {
+     "narracao": "Sem ar, no frio e levando radiação.",
+     "quadro": "tardigrado",
+     "modo": "orbita"
+    },
+    {
+     "narracao": "De volta à Terra, bastou uma gota d'água.",
+     "quadro": "tardigrado",
+     "modo": "gota"
+    },
+    {
+     "narracao": "E a maioria acordou.",
+     "quadro": "tardigrado",
+     "modo": "acorda"
+    },
+    {
+     "narracao": "Mas sem proteção contra a luz do Sol, só uns dez por cento voltaram.",
+     "quadro": "tardigrado",
+     "modo": "uv",
+     "medida": "SÓ ~10%"
+    },
+    {
+     "narracao": "E os sobreviventes ainda tiveram filhotes.",
+     "quadro": "tardigrado",
+     "modo": "ovos"
+    },
+    {
+     "narracao": "Você trocaria de lugar com ele? Sim ou não?",
+     "quadro": "tardigrado",
+     "pergunta": true
+    }
+   ]
+  },
+  "thumb_reaplicada": true
  }
 ]
