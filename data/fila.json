@@ -1,15 +1,6 @@
 {
  "itens": [
   {
-   "run_id": "47724865038",
-   "titulo": "Protocolo 13º Andar",
-   "titulo_youtube": "Se o elevador parar no 13º andar... e o prédio só tem 12 🛗 Protocolo 13º Andar #shorts",
-   "legenda": "Protocolo 13º Andar, da Câmera 4 (história de ficção). Se o elevador do seu prédio parar num andar que não existe, siga cada passo. O seu prédio tem 13º andar? 👇",
-   "tipo": "protocolo",
-   "adicionado": "2026-12-07 00:53",
-   "aprovacao": 33
-  },
-  {
    "run_id": "47725385946",
    "titulo": "Fita do Canil 01:40",
    "titulo_youtube": "1h40: unhas no corredor... mas o cachorro estava do lado dela 📼 #shorts",
@@ -237,6 +228,16 @@
    "adicionado": "2026-12-07 00:48",
    "aprovacao": 32,
    "postado_em": "2026-12-07 14:53"
+  },
+  {
+   "run_id": "47724865038",
+   "titulo": "Protocolo 13º Andar",
+   "titulo_youtube": "Se o elevador parar no 13º andar... e o prédio só tem 12 🛗 Protocolo 13º Andar #shorts",
+   "legenda": "Protocolo 13º Andar, da Câmera 4 (história de ficção). Se o elevador do seu prédio parar num andar que não existe, siga cada passo. O seu prédio tem 13º andar? 👇",
+   "tipo": "protocolo",
+   "adicionado": "2026-12-07 00:53",
+   "aprovacao": 33,
+   "postado_em": "2026-12-07 21:48"
   }
  ]
 }
