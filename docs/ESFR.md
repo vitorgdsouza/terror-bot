@@ -84,3 +84,15 @@ Temas para testar:
 - Plutão rebaixado.
 
 Plano do teste: **3 vídeos nessa semana**, em uma faixa por dia. Comparar views/% assistida com a média do canal. Se ficar acima, vira série fixa.
+
+### Visual do "Os astros conversam" (gravação que o Vitor mandou, 06/12: "gostei muito disso")
+- **Close gigante de quem fala:** o astro ocupa a tela toda e vaza pelas bordas. Os closes alternam entre os dois astros, como num diálogo de novela.
+- **Rosto de desenho:** olhos grandes, sobrancelha que mostra a emoção, boca que abre na fala e lágrima quando está triste.
+- **Legenda de 1 a 3 palavras no topo, ENORME:** branca com a palavra-chave amarela, vermelha ou ciano e contorno preto grosso. Troca a cada frase.
+- **Na segunda metade a câmera se afasta para o espaço:** cada etapa ganha título amarelo e uma pílula com a explicação, e o astro se transforma (Sol, depois gigante vermelha, depois anã branca).
+- **Nosso diferencial:** textura REALISTA (a mesma das thumbs) com rosto de desenho. Não fazer tudo cartum como na referência.
+- **Código:** `src/astros_falam.py` (`quadro_fala`, `quadro_aberto`, `rosto` com as expressões fala/choque/triste/feliz/tedio/malicia; prova em `python -m src.astros_falam prova`).
+- **Próximo passo:** ligar no motor de vídeo:
+  - a boca abre e fecha com o volume da voz;
+  - cada personagem tem sua voz no Gemini (Terra = Puck, Lua/Sol = outra);
+  - a cena ganha o campo `"falante"`.

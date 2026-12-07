@@ -1,0 +1,192 @@
+"""Formato "Os astros conversam" (E Se Fosse Real?).
+
+Astros com textura REALISTA (a mesma das thumbs do canal) e rosto de desenho por cima.
+É o que nos diferencia da referência, que é toda cartum. Os quadros são de dois tipos:
+- "fala": close gigante do astro que fala, cortado pela borda, com legenda de 1 a 3 palavras no topo;
+- "aberto": céu com os astros pequenos e um rótulo com pílula (a parte da ciência).
+
+    python -m src.astros_falam prova   # gera /tmp/astros_prova.jpg
+"""
+from __future__ import annotations
+
+import math
+import sys
+
+import numpy as np
+from PIL import Image, ImageDraw, ImageFilter, ImageFont
+
+from .thumb_esfr import FONTE, _ceu, lua, terra
+
+W, H = 1080, 1920
+AMARELO = (255, 214, 40)
+VERMELHO = (255, 70, 60)
+CIANO = (70, 220, 255)
+
+
+# ---------- astros ----------
+def sol(R: int, raiva: float = 0.0) -> Image.Image:
+    """Sol com granulação e coroa. raiva 0..1 avermelha (gigante vermelha)."""
+    from .thumb_esfr import _ruido
+    S = int(R * 2.8)
+    c = S / 2
+    X = (np.arange(S)[None, :] - c) / R
+    Y = (np.arange(S)[:, None] - c) / R
+    r = np.sqrt(X ** 2 + Y ** 2)
+    g = _ruido(S, S, max(4, R // 14), 3)
+    borda = np.clip(1 - r, 0, 1) ** 0.35
+    base = np.array([255, 190 - 90 * raiva, 40 - 20 * raiva])
+    cor = base[None, None] * (0.75 + 0.35 * borda[..., None]) * (0.85 + 0.3 * g[..., None])
+    a = np.clip((1 - r) * R, 0, 1) * 255
+    disco = Image.fromarray(np.dstack([cor.clip(0, 255), a]).astype("uint8"), "RGBA")
+    out = Image.new("RGBA", (S, S), (0, 0, 0, 0))
+    halo = Image.new("RGBA", (S, S), (0, 0, 0, 0))
+    ImageDraw.Draw(halo).ellipse((c - R * 1.25, c - R * 1.25, c + R * 1.25, c + R * 1.25),
+                                 fill=(255, int(150 - 80 * raiva), 30, 200))
+    out.alpha_composite(halo.filter(ImageFilter.GaussianBlur(R * 0.15)))
+    out.alpha_composite(disco)
+    return out
+
+
+def astro(nome: str, R: int) -> Image.Image:
+    if nome == "terra":
+        return terra(R)
+    if nome == "lua":
+        im = lua(R)
+        S = int(R * 2.6)
+        out = Image.new("RGBA", (S, S), (0, 0, 0, 0))
+        out.alpha_composite(im, ((S - im.width) // 2, (S - im.height) // 2))
+        return out
+    if nome == "sol":
+        return sol(R)
+    if nome == "gigante":
+        return sol(R, 1.0)
+    raise ValueError(nome)
+
+
+# ---------- rosto ----------
+EXPRESSOES = {
+    #            olho_aberto  sobrancelha(ang, alt)  boca(tipo, abertura)  lagrima
+    "fala":     (1.00, (0.00, 0.00), ("aberta", 0.55), False),
+    "choque":   (1.25, (-0.12, 0.30), ("o", 0.95), False),
+    "triste":   (0.65, (-0.30, 0.00), ("triste", 0.0), True),
+    "feliz":    (1.00, (0.10, 0.05), ("sorriso", 0.0), False),
+    "tedio":    (0.45, (0.00, -0.05), ("aberta", 0.75), False),
+    "malicia":  (0.55, (-0.20, -0.05), ("torto", 0.0), False),
+}
+
+
+def rosto(img: Image.Image, cx: float, cy: float, R: float, expr: str = "fala", olhar=(0.0, 0.0)) -> None:
+    """Desenha olhos, sobrancelhas e boca de desenho sobre o astro (centro cx,cy e raio R)."""
+    aberto, (ang, alt), (boca, ab), lagrima = EXPRESSOES[expr]
+    camada = Image.new("RGBA", img.size, (0, 0, 0, 0))
+    d = ImageDraw.Draw(camada)
+    ro = R * 0.2                       # raio do olho
+    tr = max(3, int(R * 0.025))        # traço
+    for lado in (-1, 1):
+        ox, oy = cx + lado * R * 0.36, cy - R * 0.12
+        h = ro * max(aberto, 1.0) if aberto < 0.8 else ro * aberto
+        d.ellipse((ox - ro, oy - h, ox + ro, oy + h), fill=(255, 255, 255, 255), outline=(30, 20, 30, 255), width=tr)
+        px, py = ox + olhar[0] * ro * 0.35, oy + olhar[1] * ro * 0.3
+        rp = ro * 0.48 * min(1, aberto + 0.2)
+        d.ellipse((px - rp, py - rp, px + rp, py + rp), fill=(25, 18, 30, 255))
+        d.ellipse((px - rp * 0.15 - rp * 0.4, py - rp * 0.55 - rp * 0.25, px - rp * 0.15 + rp * 0.1, py - rp * 0.55 + rp * 0.25),
+                  fill=(255, 255, 255, 255))
+        if aberto < 0.8:               # pálpebra caída, da cor do próprio astro
+            pele = img.getpixel((int(ox), int(oy - ro * 1.6)))[:3]
+            topo = oy - ro - tr
+            base = oy - ro + 2 * ro * (1 - aberto) * 0.75
+            d.chord((ox - ro - tr, topo - (base - topo), ox + ro + tr, base), 0, 180, fill=pele + (255,))
+            d.arc((ox - ro - tr, topo - (base - topo), ox + ro + tr, base), 0, 180, fill=(30, 20, 30, 255), width=tr)
+        # sobrancelha
+        sy = oy - h - ro * (0.45 + alt * 2)
+        dx = ro * 0.9
+        inc = ang * ro * lado
+        d.line((ox - dx, sy + inc, ox + dx, sy - inc), fill=(40, 25, 25, 255), width=int(ro * 0.22))
+        if lagrima and lado == 1:
+            d.ellipse((ox + ro * 0.2, oy + h, ox + ro * 0.55, oy + h + ro * 0.6), fill=(150, 220, 255, 230))
+    by = cy + R * 0.38
+    bw = R * 0.26
+    if boca == "aberta":
+        d.chord((cx - bw, by - bw * ab * 0.6, cx + bw, by + bw * ab * 1.4), 0, 180, fill=(70, 15, 30, 255))
+        d.chord((cx - bw * 0.55, by + bw * ab * 0.5, cx + bw * 0.55, by + bw * ab * 1.35), 180, 360, fill=(255, 130, 160, 255))
+    elif boca == "o":
+        d.ellipse((cx - bw * 0.55, by - bw * 0.5, cx + bw * 0.55, by + bw * ab * 1.2), fill=(70, 15, 30, 255))
+        d.chord((cx - bw * 0.35, by + bw * 0.3, cx + bw * 0.35, by + bw * ab * 1.15), 180, 360, fill=(255, 130, 160, 255))
+    elif boca == "sorriso":
+        d.arc((cx - bw, by - bw * 0.8, cx + bw, by + bw * 0.6), 20, 160, fill=(50, 15, 30, 255), width=int(R * 0.045))
+    elif boca == "triste":
+        d.arc((cx - bw * 0.6, by, cx + bw * 0.6, by + bw * 0.8), 200, 340, fill=(50, 15, 30, 255), width=int(R * 0.04))
+    elif boca == "torto":
+        d.arc((cx - bw * 0.9, by - bw * 0.5, cx + bw * 0.5, by + bw * 0.3), 20, 120, fill=(50, 15, 30, 255), width=int(R * 0.04))
+    sombra = camada.split()[3].filter(ImageFilter.GaussianBlur(R * 0.01))
+    img.alpha_composite(camada)
+
+
+# ---------- texto ----------
+def legenda(img: Image.Image, linhas: list[tuple[str, tuple]], y: int = 170) -> None:
+    """Legenda gigante no topo: lista de (texto, cor). Contorno preto grosso."""
+    d = ImageDraw.Draw(img)
+    for txt, cor in linhas:
+        px = 150
+        while ImageFont.truetype(str(FONTE), px).getlength(txt) > W * 0.86 and px > 60:
+            px -= 4
+        f = ImageFont.truetype(str(FONTE), px)
+        x = (W - f.getlength(txt)) / 2
+        d.text((x, y), txt, font=f, fill=cor, stroke_width=int(px * 0.11), stroke_fill=(15, 10, 25))
+        y += int(px * 1.02)
+
+
+def rotulo(img: Image.Image, titulo: str, pilula: str, y: int, cor=AMARELO) -> None:
+    d = ImageDraw.Draw(img)
+    f = ImageFont.truetype(str(FONTE), 78)
+    x = (W - f.getlength(titulo)) / 2
+    d.text((x, y), titulo, font=f, fill=cor, stroke_width=8, stroke_fill=(15, 10, 25))
+    fp = ImageFont.truetype(str(FONTE), 34)
+    lw = fp.getlength(pilula) + 70
+    d.rounded_rectangle(((W - lw) / 2, y + 108, (W + lw) / 2, y + 168), 30, fill=(20, 25, 50, 230), outline=(90, 110, 170), width=2)
+    d.text(((W - lw) / 2 + 44, y + 117), pilula, font=fp, fill=(235, 240, 255))
+
+
+# ---------- quadros ----------
+def quadro_fala(quem: str, expr: str, linhas, olhar=(0, 0), lado: int = 0) -> Image.Image:
+    """Close gigante: o astro ocupa a tela e vaza pelas bordas."""
+    img = _ceu(W, H).convert("RGBA")
+    R = 820
+    a = astro(quem, R)
+    cx, cy = W / 2 + lado * 180, H * 0.60
+    img.alpha_composite(a, (int(cx - a.width / 2), int(cy - a.height / 2)))
+    rosto(img, cx, cy, R, expr, olhar)
+    legenda(img, linhas)
+    return img.convert("RGB")
+
+
+def quadro_aberto(cena: list[tuple[str, float, float, int, str | None]], titulo: str, pilula: str, cor=AMARELO) -> Image.Image:
+    """Plano aberto: lista de (astro, x, y, raio, expressão ou None)."""
+    img = _ceu(W, H).convert("RGBA")
+    for nome, x, y, R, expr in cena:
+        a = astro(nome, R)
+        img.alpha_composite(a, (int(x - a.width / 2), int(y - a.height / 2)))
+        if expr:
+            rosto(img, x, y, R, expr)
+    rotulo(img, titulo, pilula, int(H * 0.52), cor)
+    return img.convert("RGB")
+
+
+def prova(saida: str = "/tmp/astros_prova.jpg") -> None:
+    q = [
+        quadro_fala("lua", "triste", [("TERRA, EU VOU", (255, 255, 255)), ("EMBORA", AMARELO)], olhar=(-0.6, 0.2)),
+        quadro_fala("terra", "choque", [("COMO", (255, 255, 255)), ("ASSIM?!", VERMELHO)], olhar=(0.6, -0.2)),
+        quadro_aberto([("terra", 330, 700, 170, "triste"), ("lua", 800, 560, 60, "triste")],
+                      "3,8 CM POR ANO", "a Lua se afasta um pouquinho todo ano"),
+        quadro_fala("sol", "tedio", [("METADE DA", (255, 255, 255)), ("MINHA VIDA", AMARELO)]),
+    ]
+    t = Image.new("RGB", (W * 4 // 3, H // 3))
+    for i, im in enumerate(q):
+        t.paste(im.resize((W // 3, H // 3)), (i * W // 3, 0))
+    t.save(saida, quality=90)
+    print(saida)
+
+
+if __name__ == "__main__":
+    if sys.argv[1:2] == ["prova"]:
+        prova()
