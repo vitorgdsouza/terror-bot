@@ -144,13 +144,13 @@ def legenda(img: Image.Image, linhas: list[tuple[str, tuple]], y: int = 170) -> 
 
 def rotulo(img: Image.Image, titulo: str, pilula: str, y: int, cor=AMARELO) -> None:
     d = ImageDraw.Draw(img)
-    f = ImageFont.truetype(str(FONTE), 78)
+    f = ImageFont.truetype(str(FONTE), 96)
     x = (W - f.getlength(titulo)) / 2
     d.text((x, y), titulo, font=f, fill=cor, stroke_width=8, stroke_fill=(15, 10, 25))
-    fp = ImageFont.truetype(str(FONTE), 34)
+    fp = ImageFont.truetype(str(FONTE), 40)
     lw = fp.getlength(pilula) + 70
-    d.rounded_rectangle(((W - lw) / 2, y + 108, (W + lw) / 2, y + 168), 30, fill=(20, 25, 50, 230), outline=(90, 110, 170), width=2)
-    d.text(((W - lw) / 2 + 44, y + 117), pilula, font=fp, fill=(235, 240, 255))
+    d.rounded_rectangle(((W - lw) / 2, y + 128, (W + lw) / 2, y + 196), 34, fill=(20, 25, 50, 230), outline=(90, 110, 170), width=2)
+    d.text(((W - lw) / 2 + 35, y + 138), pilula, font=fp, fill=(235, 240, 255))
 
 
 # ---------- quadros ----------
@@ -203,8 +203,11 @@ def _desenha(img: Image.Image, cena: dict, t: float, dur: float, n: int) -> None
     """
     palavras = cena.get("_palavras") or []
     if cena.get("modo") == "aberto":
+        dx, dy = cena.get("deriva", (0, 0))                  # px/s: quem se afasta (ex.: a Lua indo embora)
         for i, (nome, x, y, R, expr) in enumerate(cena.get("astros", [])):
             boia = math.sin(t * 1.3 + i) * 8
+            if i == len(cena.get("astros", [])) - 1:
+                x, y = x + dx * t, y + dy * t
             a = _sprite(nome, int(R))
             img.alpha_composite(a, (int(x - a.width / 2), int(y + boia - a.height / 2)))
             if expr:
@@ -213,7 +216,7 @@ def _desenha(img: Image.Image, cena: dict, t: float, dur: float, n: int) -> None
         if cena.get("titulo"):
             cor = {"amarelo": AMARELO, "vermelho": VERMELHO, "ciano": CIANO}.get(cena.get("cor", "amarelo"), AMARELO)
             entra = min(1.0, t / 0.35)
-            rotulo(img, str(cena["titulo"]).upper(), cena.get("pilula", ""), int(H * 0.52 + (1 - entra) * 40), cor)
+            rotulo(img, str(cena["titulo"]).upper(), cena.get("pilula", ""), int(H * 0.68 + (1 - entra) * 40), cor)
         return
     quem = cena.get("quem") or NOMES.get(str(cena.get("fala", "")).lower(), "terra")
     R = 820

@@ -6,7 +6,10 @@
   "serie": "Os astros conversam",
   "clima": "curioso",
   "voz": "Puck",
-  "falantes": {"Terra": "Puck", "Lua": "Leda"},
+  "falantes": {
+    "Terra": "Puck",
+    "Lua": "Leda"
+  },
   "legenda_topo": true,
   "canal": "esfr",
   "trilha": "propria",
@@ -19,19 +22,238 @@
   "thumb_arte": "conversa",
   "thumb_texto": "A LUA ESTÁ|INDO EMBORA?",
   "cenas": [
-    {"fala": "Lua", "narracao": "Terra... eu preciso te contar uma coisa.", "quadro": "conversa", "expr": "triste", "olhar": [-0.5, 0.3], "thumb": true},
-    {"fala": "Terra", "narracao": "Que cara é essa, Lua?", "quadro": "conversa", "expr": "fala", "olhar": [0.5, -0.2]},
-    {"fala": "Lua", "narracao": "Eu tô indo embora. Um pouquinho por ano.", "quadro": "conversa", "expr": "triste", "olhar": [-0.3, 0.4], "fortes": ["embora"]},
-    {"fala": "Terra", "narracao": "Como assim?!", "quadro": "conversa", "expr": "choque", "olhar": [0.5, -0.3], "fortes": ["assim"]},
-    {"fala": "Lua", "narracao": "São três vírgula oito centímetros por ano. Mais ou menos o quanto a sua unha cresce.", "quadro": "conversa", "modo": "aberto", "astros": [["terra", 330, 720, 190, "choque"], ["lua", 820, 520, 64, "triste"]], "titulo": "3,8 cm por ano", "pilula": "do tamanho que a sua unha cresce"},
-    {"fala": "Terra", "narracao": "Mas por quê?", "quadro": "conversa", "expr": "triste", "olhar": [0.6, -0.2]},
-    {"fala": "Lua", "narracao": "Por causa das marés. Você gira rápido, e a sua água me empurra pra longe.", "quadro": "conversa", "modo": "aberto", "astros": [["terra", 360, 720, 200, "triste"], ["lua", 840, 500, 64, "fala"]], "titulo": "culpa das marés", "pilula": "a água da Terra empurra a Lua pra frente", "cor": "ciano", "fortes": ["marés"]},
-    {"fala": "Terra", "narracao": "Então a culpa é minha?!", "quadro": "conversa", "expr": "choque", "olhar": [0.4, -0.4], "fortes": ["minha"]},
-    {"fala": "Terra", "narracao": "Quem aí também ama a Lua? Deixa um like pra ela.", "quadro": "conversa", "expr": "triste", "olhar": [0, 0.6], "fortes": ["like"]},
-    {"fala": "Lua", "narracao": "Calma. Antes eu era bem mais perto. O seu dia durava só dezoito horas.", "quadro": "conversa", "modo": "aberto", "astros": [["terra", 420, 740, 200, "feliz"], ["lua", 760, 600, 70, "feliz"]], "titulo": "dia de 18 horas", "pilula": "há 1,4 bilhão de anos"},
-    {"fala": "Lua", "narracao": "E um dia eu vou ficar pequena demais pra cobrir o Sol. Vai ser o último eclipse total.", "quadro": "conversa", "expr": "triste", "olhar": [-0.4, 0.2], "fortes": ["último", "eclipse"]},
-    {"fala": "Terra", "narracao": "Nunca mais eclipse?!", "quadro": "conversa", "expr": "choque", "olhar": [0.5, -0.3]},
-    {"fala": "Lua", "narracao": "Relaxa. Isso só daqui a uns seiscentos milhões de anos.", "quadro": "conversa", "modo": "aberto", "astros": [["terra", 330, 760, 180, "triste"], ["lua", 860, 480, 50, "feliz"]], "titulo": "600 milhões de anos", "pilula": "até o último eclipse total"},
-    {"fala": "Terra", "narracao": "Ufa... então fica mais um pouquinho.", "quadro": "conversa", "expr": "feliz", "olhar": [0.5, -0.2]}
+    {
+      "fala": "Lua",
+      "narracao": "Terra... eu preciso te contar uma coisa.",
+      "quadro": "conversa",
+      "expr": "triste",
+      "olhar": [
+        -0.5,
+        0.3
+      ],
+      "thumb": true
+    },
+    {
+      "fala": "Terra",
+      "narracao": "Que cara é essa, Lua?",
+      "quadro": "conversa",
+      "expr": "fala",
+      "olhar": [
+        0.5,
+        -0.2
+      ]
+    },
+    {
+      "fala": "Lua",
+      "narracao": "Eu tô indo embora. Um pouquinho por ano.",
+      "quadro": "conversa",
+      "expr": "triste",
+      "olhar": [
+        -0.3,
+        0.4
+      ],
+      "fortes": [
+        "embora"
+      ]
+    },
+    {
+      "fala": "Terra",
+      "narracao": "Como assim?!",
+      "quadro": "conversa",
+      "expr": "choque",
+      "olhar": [
+        0.5,
+        -0.3
+      ],
+      "fortes": [
+        "assim"
+      ]
+    },
+    {
+      "fala": "Lua",
+      "narracao": "São 3,8 centímetros por ano. Quase o quanto a sua unha cresce.",
+      "quadro": "conversa",
+      "modo": "aberto",
+      "astros": [
+        [
+          "terra",
+          340,
+          780,
+          290,
+          "choque"
+        ],
+        [
+          "lua",
+          840,
+          520,
+          80,
+          "triste"
+        ]
+      ],
+      "titulo": "3,8 cm por ano",
+      "pilula": "do tamanho que a sua unha cresce",
+      "deriva": [
+        22,
+        -8
+      ]
+    },
+    {
+      "fala": "Terra",
+      "narracao": "Mas por quê?",
+      "quadro": "conversa",
+      "expr": "triste",
+      "olhar": [
+        0.6,
+        -0.2
+      ]
+    },
+    {
+      "fala": "Lua",
+      "narracao": "Por causa das marés. Você gira rápido, e a sua água me empurra pra longe.",
+      "quadro": "conversa",
+      "modo": "aberto",
+      "astros": [
+        [
+          "terra",
+          360,
+          780,
+          300,
+          "triste"
+        ],
+        [
+          "lua",
+          850,
+          500,
+          80,
+          "fala"
+        ]
+      ],
+      "titulo": "culpa das marés",
+      "pilula": "a água da Terra empurra a Lua pra frente",
+      "cor": "ciano",
+      "fortes": [
+        "marés"
+      ],
+      "deriva": [
+        18,
+        -6
+      ]
+    },
+    {
+      "fala": "Terra",
+      "narracao": "Então a culpa é minha?!",
+      "quadro": "conversa",
+      "expr": "choque",
+      "olhar": [
+        0.4,
+        -0.4
+      ],
+      "fortes": [
+        "minha"
+      ]
+    },
+    {
+      "fala": "Terra",
+      "narracao": "Quem aí também ama a Lua? Deixa um like pra ela.",
+      "quadro": "conversa",
+      "expr": "triste",
+      "olhar": [
+        0,
+        0.6
+      ],
+      "fortes": [
+        "like"
+      ]
+    },
+    {
+      "fala": "Lua",
+      "narracao": "Calma. Antes eu era bem mais perto. O seu dia durava só 18 horas.",
+      "quadro": "conversa",
+      "modo": "aberto",
+      "astros": [
+        [
+          "terra",
+          420,
+          800,
+          300,
+          "feliz"
+        ],
+        [
+          "lua",
+          780,
+          560,
+          95,
+          "feliz"
+        ]
+      ],
+      "titulo": "dia de 18 horas",
+      "pilula": "há 1,4 bilhão de anos",
+      "deriva": [
+        -10,
+        4
+      ]
+    },
+    {
+      "fala": "Lua",
+      "narracao": "E um dia eu vou ficar pequena demais pra cobrir o Sol. Vai ser o último eclipse total.",
+      "quadro": "conversa",
+      "expr": "triste",
+      "olhar": [
+        -0.4,
+        0.2
+      ],
+      "fortes": [
+        "último",
+        "eclipse"
+      ]
+    },
+    {
+      "fala": "Terra",
+      "narracao": "Nunca mais eclipse?!",
+      "quadro": "conversa",
+      "expr": "choque",
+      "olhar": [
+        0.5,
+        -0.3
+      ]
+    },
+    {
+      "fala": "Lua",
+      "narracao": "Relaxa. Isso só daqui a uns 600 milhões de anos.",
+      "quadro": "conversa",
+      "modo": "aberto",
+      "astros": [
+        [
+          "terra",
+          330,
+          820,
+          270,
+          "triste"
+        ],
+        [
+          "lua",
+          860,
+          480,
+          60,
+          "feliz"
+        ]
+      ],
+      "titulo": "600 milhões de anos",
+      "pilula": "até o último eclipse total",
+      "deriva": [
+        16,
+        -6
+      ]
+    },
+    {
+      "fala": "Terra",
+      "narracao": "Ufa... então fica mais um pouquinho.",
+      "quadro": "conversa",
+      "expr": "feliz",
+      "olhar": [
+        0.5,
+        -0.2
+      ]
+    }
   ]
 }
