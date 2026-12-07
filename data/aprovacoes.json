@@ -1,5 +1,5 @@
 {
- "proximo": 37,
+ "proximo": 38,
  "itens": [
   {
    "id": 1,
@@ -576,6 +576,22 @@
    "motivo": "",
    "criado": "2026-12-07 01:26",
    "decidido": "2026-12-07 01:27"
+  },
+  {
+   "id": 37,
+   "tipo": "video",
+   "agente": "Publicador",
+   "titulo": "Protocolo Loira do Banheiro",
+   "arquivo": "roteiros/protocolo_08_loira.json",
+   "run_id": "47729189179",
+   "resumo": "Protocolo Loira do Banheiro revisado: voz 96%, 46 s, folclore de escola em versão própria. Faixa: qua 9/12 18h47.",
+   "titulo_youtube": "Se a torneira do banheiro da escola abrir sozinha... não feche 🚰 Protocolo Loira do Banheiro #shorts",
+   "legenda": "Protocolo Loira do Banheiro (história de ficção, inspirada na lenda das escolas brasileiras). Se a torneira abrir sozinha e você estiver sozinho, siga cada passo. Na sua escola também contavam essa história? 👇",
+   "tipo_video": "protocolo",
+   "status": "pendente",
+   "motivo": "",
+   "criado": "2026-12-07 01:31",
+   "decidido": ""
   }
  ]
 }
