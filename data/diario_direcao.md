@@ -914,7 +914,7 @@
 ## 07/12 (10h54): rodada do Revisor e do Publicador
 - **Vetos do Vitor:** nenhum (nada com status "refazer" em `data/aprovacoes.json`).
 - **Revisor:** os 14 roteiros "renderizado" já têm vídeo aprovado (nº 19 a 24 e 32 a 41); nada novo para conferir. Nada "renderizando"; o último render do terror foi 47808017130 (isca 17, já revisada às 07h24). Os renders depois disso são do ESFR.
-- **Publicador:** nenhum vídeo novo. **Fila com 8 itens:** hoje (Fita 00 às 11h47 e Protocolo 13º Andar às 18h47) e mais **qua 8 a qui 10/12** cobertos, 2 por dia, alternando protocolo e história. Os 3 dias seguintes estão garantidos, então não disparei render novo; o único roteiro pendente é o longo nº 29 (sem data, prévia vai ao Vitor antes).
+- **Publicador:** nenhum vídeo novo. **Fila com 8 itens:** hoje (Fita 00 às 11h47 e Protocolo 13º Andar às 18h47) e mais **ter 8 a qui 10/12** cobertos, 2 por dia, alternando protocolo e história. Os 3 dias seguintes estão garantidos, então não disparei render novo; o único roteiro pendente é o longo nº 29 (sem data, prévia vai ao Vitor antes).
 - **Roteirista:** nada a refazer.
 - **Mesa do Gerente:** sem mudança (nada entrou na fila nesta rodada).
 - **Aviso no Telegram:** não mandado.
