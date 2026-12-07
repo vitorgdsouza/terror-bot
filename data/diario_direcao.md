@@ -922,3 +922,12 @@
 
 ## 07/12 (11h55): conferência do agendamento da manhã (Publicador)
 - O cron das 11h31 não tinha rodado até 11h41 (atraso do GitHub). Disparei `agendar` turno manha (run 47844922921): **Fita da Farmácia 03:17 (Fita 00)** subiu (le9Xea9rwbg) e foi agendada para **11h52** (a faixa das 11h47 já estava a menos de 5 min). Se o cron atrasado rodar depois, a trava `_ja_postou` impede post duplo.
+
+## 07/12 (15h54): rodada do Revisor e do Publicador
+- **Vetos do Vitor:** nenhum (nada com status "refazer" em `data/aprovacoes.json`).
+- **Revisor:** os 14 roteiros "renderizado" já têm vídeo aprovado (nº 19 a 24 e 32 a 41); nada novo para conferir. Nada "renderizando". Nenhum render do terror desde 47808017130; os de hoje à tarde são do ESFR.
+- **Publicador:** nenhum vídeo novo. **Fila com 7 itens:** hoje às 18h47 (Protocolo 13º Andar) e **ter 8 a qui 10/12** completos (iscas Canil, Porteira e Rua Sem Saída; principais Roça Ep. 1, Loira e Corrida Ep. 1, alternando história e protocolo). Os 3 dias seguintes estão cobertos, então não disparei render; o único pendente é o longo nº 29 (sem data, a prévia vai ao Vitor antes).
+- **Roteirista:** nada a refazer.
+- **Mesa do Gerente:** sem mudança (nada entrou na fila nesta rodada).
+- **Aviso no Telegram:** não mandado.
+- **Para a rodada das 07h23 de amanhã:** produzir **sex 11/12** (isca + protocolo).
