@@ -1,5 +1,5 @@
 {
- "proximo": 33,
+ "proximo": 34,
  "itens": [
   {
    "id": 1,
@@ -512,6 +512,22 @@
    "motivo": "",
    "criado": "2026-12-07 00:47",
    "decidido": "2026-12-07 00:48"
+  },
+  {
+   "id": 33,
+   "tipo": "video",
+   "agente": "Publicador",
+   "titulo": "Protocolo 13º Andar",
+   "arquivo": "roteiros/protocolo_07_13andar.json",
+   "run_id": "47724865038",
+   "resumo": "Protocolo 13º Andar revisado: voz 97%, 45 s, formato de protocolo (o da Campainha fez 1,2 mil). Faixa: seg 7/12 18h47.",
+   "titulo_youtube": "Se o elevador parar no 13º andar... e o prédio só tem 12 🛗 Protocolo 13º Andar #shorts",
+   "legenda": "Protocolo 13º Andar, da Câmera 4 (história de ficção). Se o elevador do seu prédio parar num andar que não existe, siga cada passo. O seu prédio tem 13º andar? 👇",
+   "tipo_video": "protocolo",
+   "status": "pendente",
+   "motivo": "",
+   "criado": "2026-12-07 00:52",
+   "decidido": ""
   }
  ]
 }
