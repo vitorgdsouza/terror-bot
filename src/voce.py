@@ -8943,7 +8943,7 @@ def _vento(img, cena, t, dur, n, p):
         maior = max([float(v) for _, v in itens] or [1])
         y = H * 0.2
         for k, (nome, v) in enumerate(itens):
-            cresce = _suave((t - k * 0.4) / max(0.2, dur * 0.45))
+            cresce = _suave((t - k * 0.15) / max(0.2, min(0.8, dur * 0.45)))   # termina rápido mesmo em cena curta
             w_ = W * 0.76 * float(v) / maior * cresce
             cor = p["acento"] if k == len(itens) - 1 else (150, 170, 210)
             d.rounded_rectangle((W * 0.1, y - 10, W * 0.9, y + 230), radius=30, fill=(8, 18, 46, 170))
