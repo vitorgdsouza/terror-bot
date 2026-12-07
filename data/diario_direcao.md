@@ -919,3 +919,6 @@
 - **Mesa do Gerente:** sem mudança (nada entrou na fila nesta rodada).
 - **Aviso no Telegram:** não mandado.
 - **Para a rodada das 07h23 de amanhã:** a fila acaba na qui 10/12; produzir os roteiros de **sex 11/12** (isca + protocolo, já que qui é história).
+
+## 07/12 (11h55): conferência do agendamento da manhã (Publicador)
+- O cron das 11h31 não tinha rodado até 11h41 (atraso do GitHub). Disparei `agendar` turno manha (run 47844922921): **Fita da Farmácia 03:17 (Fita 00)** subiu (le9Xea9rwbg) e foi agendada para **11h52** (a faixa das 11h47 já estava a menos de 5 min). Se o cron atrasado rodar depois, a trava `_ja_postou` impede post duplo.
