@@ -9189,7 +9189,7 @@ def _baleia(img, cena, t, dur, n, p):
         d.rounded_rectangle((W * 0.06, H * 0.27, W * 0.34, H * 0.31), radius=16, fill=(8, 18, 46, 180))
         _centro_texto(d, W * 0.2, H * 0.29, "T. REX", _f(48), p["fig"])
         if k_ > 0.3:
-            _centro_texto(d, W * 0.6, H * 0.71, "BALEIA-AZUL", _f(56), p["acento"])
+            _centro_texto(d, W * 0.6, H * 0.54, "BALEIA-AZUL", _f(56), p["acento"])
     elif modo == "tamanho":
         _mar_aberto(img, d, t, sup=0.2)
         ab = _suave(u / 0.6)
@@ -9211,7 +9211,7 @@ def _baleia(img, cena, t, dur, n, p):
         img.paste(_gradiente([(200, 170, 110), (150, 120, 80)], 0, int(H * 0.28)), (0, int(H * 0.72)))
         _brilho_sol(d, W * 0.8, H * 0.1, 50)
         ate = int(cena.get("ate", 33))
-        vis = int(_suave(u / 0.75) * ate)
+        vis = int(round(_suave(u / 0.55) * ate))
         for k in range(vis):
             col, lin = k % 6, k // 6
             ex_ = W * 0.08 + col * W * 0.16
