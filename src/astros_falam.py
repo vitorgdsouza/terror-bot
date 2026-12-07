@@ -144,7 +144,10 @@ def legenda(img: Image.Image, linhas: list[tuple[str, tuple]], y: int = 170) -> 
 
 def rotulo(img: Image.Image, titulo: str, pilula: str, y: int, cor=AMARELO) -> None:
     d = ImageDraw.Draw(img)
-    f = ImageFont.truetype(str(FONTE), 96)
+    px = 96
+    while ImageFont.truetype(str(FONTE), px).getlength(titulo) > W * 0.9 and px > 50:
+        px -= 4
+    f = ImageFont.truetype(str(FONTE), px)
     x = (W - f.getlength(titulo)) / 2
     d.text((x, y), titulo, font=f, fill=cor, stroke_width=8, stroke_fill=(15, 10, 25))
     fp = ImageFont.truetype(str(FONTE), 40)
