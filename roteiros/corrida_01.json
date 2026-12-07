@@ -47,7 +47,12 @@
       "som": {
         "busca": "cat hissing",
         "palavra": "chiava"
-      }
+      },
+      "foco": [
+        0.5,
+        0.78,
+        1.4
+      ]
     },
     {
       "narracao": "Corrida com pet. Veio só o pet.",
@@ -111,7 +116,12 @@
       "som": {
         "busca": "cat meow outside at night",
         "palavra": "gato"
-      }
+      },
+      "foco": [
+        0.5,
+        0.78,
+        1.4
+      ]
     },
     {
       "narracao": "Ninguém nas casas. Só ele.",
