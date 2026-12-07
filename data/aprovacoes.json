@@ -1,5 +1,5 @@
 {
- "proximo": 39,
+ "proximo": 40,
  "itens": [
   {
    "id": 1,
@@ -608,6 +608,22 @@
    "motivo": "",
    "criado": "2026-12-07 10:30",
    "decidido": "2026-12-07 10:31"
+  },
+  {
+   "id": 39,
+   "tipo": "roteiro",
+   "agente": "Roteirista",
+   "titulo": "Corrida Noturna, Ep. 1: Corrida com Pet",
+   "arquivo": "roteiros/corrida_01.json",
+   "run_id": "",
+   "resumo": "História para Qui 10/12 18h47 (dia de história): estreia da Corrida Noturna (Rafa x Passageiro do Banco de Trás), continua a isca das 11h47. Gato chiando pro banco vazio no 1º segundo, cinto clica antes dos 9 s; o Passageiro quer o gato, destino vira cemitério, 'PARADA 1 DE 7'. 18 cenas, 96 palavras (~58 s). Voto A deixa descer com o gato / B acelera. Gato nunca ferido.",
+   "titulo_youtube": "Por que o gato chiava pro banco vazio? 🐈 Corrida Noturna Ep. 1 #shorts",
+   "legenda": "Corrida Noturna, Ep. 1: Corrida com Pet (história de ficção). 4h da manhã, uma corrida com pet numa rua sem saída: ninguém saiu das casas, só um gato entrou no carro do Rafa. Aí o cinto de trás clicou, o carro cheirou a flor de velório e uma voz disse: ele é meu. O destino mudou sozinho para o portão do cemitério... e a corrida não terminou. O Rafa deixa ele descer com o gato (A) ou acelera com os dois lá atrás (B)? Comenta A ou B 👇",
+   "tipo_video": "historia",
+   "status": "pendente",
+   "motivo": "",
+   "criado": "2026-12-07 10:33",
+   "decidido": ""
   }
  ]
 }
