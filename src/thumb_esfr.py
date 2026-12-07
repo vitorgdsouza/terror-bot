@@ -256,6 +256,10 @@ def arte(r: dict, W: int = 1080, H: int = 1920) -> Image.Image:
         _piche_thumb(img, W, H)
     elif tipo == "olimpo":
         _olimpo_thumb(img, W, H)
+    elif tipo == "vento":
+        _vento_thumb(img, W, H)
+    elif tipo == "baleia":
+        _baleia_thumb(img, W, H)
     elif tipo == "tardigrado":
         _tardigrado_thumb(img, W, H)
     elif tipo == "hyperion":
@@ -1930,3 +1934,48 @@ def _olimpo_thumb(img, W, H):
     _pessoa(d, int(W * 0.3), base + 30, 270, (245, 245, 250), 0.0, "tremendo", fundo=(10, 16, 40))
     _seta(d, int(W * 0.95), int(topo - 140), int(W * 0.72), int(topo + 10), larg=30)
     _numero_selo(d, W, H, "3x EVEREST", "O MAIOR VULCÃO DO SISTEMA SOLAR", int(H * 0.235), int(H * 0.345))
+
+
+def _vento_thumb(img, W, H):
+    """Rajada recorde: um ciclone gigante girando em cima da Terra, palmeira deitada, você com medo segurando o
+    chapéu, chuva de lado, a seta vermelha no olho do ciclone, "408 KM/H" e o selo."""
+    import math
+    import random
+    from .voce import _ciclone_cima, _palmeira_vento
+    ex, ey, R = _terra_baixo(img, W, H, seed=61, desce=1.2)
+    rgb = img.convert("RGB")
+    dr = ImageDraw.Draw(rgb, "RGBA")
+    cx, cy = int(W * 0.52), int(H * 0.5)
+    for k in range(6, 0, -1):
+        dr.ellipse((cx - 420 - k * 26, cy - 400 - k * 26, cx + 420 + k * 26, cy + 400 + k * 26), fill=(160, 200, 255, 8))
+    _ciclone_cima(dr, cx, cy, 440, 0.4)
+    for k in range(70):                                              # chuva de lado
+        rnd = random.Random(k + 91)
+        x, y = rnd.random() * W, H * (0.38 + rnd.random() * 0.4)
+        dr.line((x, y, x + 120, y + 22), fill=(220, 232, 245, 130), width=4)
+    px = int(W * 0.6)
+    chao = int(ey - math.sqrt(max(0, R * R - (px - ex) ** 2))) + 20
+    _palmeira_vento(dr, px, chao, 460, 0.0)
+    img.paste(rgb.convert("RGBA"))
+    d = ImageDraw.Draw(img, "RGBA")
+    _voce_na_terra(d, ex, ey, R, int(W * 0.24), alt=380)
+    _seta(d, int(W * 0.96), int(H * 0.44), cx + 70, cy - 10, larg=30)
+    _numero_selo(d, W, H, "408 KM/H", "O VENTO MAIS FORTE JÁ MEDIDO", int(H * 0.235), int(H * 0.345))
+
+
+def _baleia_thumb(img, W, H):
+    """Baleia-azul: a baleia gigante nadando sobre a Terra (maior que o "chão" inteiro), você pequenininho com medo
+    embaixo, a seta vermelha na baleia, "200 TONELADAS" e o selo."""
+    from .voce import _baleia_bicho
+    ex, ey, R = _terra_baixo(img, W, H, seed=67, desce=1.2)
+    rgb = img.convert("RGB")
+    dr = ImageDraw.Draw(rgb, "RGBA")
+    bx, by = int(W * 0.5), int(H * 0.56)
+    for k in range(6, 0, -1):                                        # brilho azul em volta
+        dr.ellipse((bx - 520 - k * 30, by - 200 - k * 30, bx + 520 + k * 30, by + 200 + k * 30), fill=(90, 180, 255, 16))
+    _baleia_bicho(dr, bx, by, int(W * 0.98), 0.6, cor=(96, 146, 196))
+    img.paste(rgb.convert("RGBA"))
+    d = ImageDraw.Draw(img, "RGBA")
+    _voce_na_terra(d, ex, ey, R, int(W * 0.3), alt=330)
+    _seta(d, int(W * 0.95), int(H * 0.43), int(W * 0.7), by - 50, larg=30)
+    _numero_selo(d, W, H, "200 TONELADAS", "O MAIOR ANIMAL QUE JÁ EXISTIU", int(H * 0.235), int(H * 0.345))

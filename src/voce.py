@@ -60,6 +60,8 @@ Ciência (paleta "ciencia", canal E Se Fosse Real?):
   piche        a gota de piche (o experimento mais longo, desde 1927); o funil na cúpula e você esperando ("pergunta"); modos "mapa", "funil", "compara", "corta", "gota", "ninguem", "apagao", "recorde", "proxima"; "medida"
   olimpo       o Monte Olimpo (Marte), o maior vulcão do Sistema Solar; você no pé do paredão ("pergunta"); modos "apresenta", "everest", "largura", "paredao", "rampa", "caldeira", "crosta" ("empilha"), "volume", "lava"; "medida"
   tardigrado   o tardígrado (urso-d'água) que voltou vivo do espaço; ele flutuando sobre a Terra e você ("pergunta"); modos "apresenta", "tamanho", "patas", "seca", "tun", "foguete", "orbita", "gota", "acorda", "uv", "ovos"; "medida"
+  vento        a rajada de vento recorde (408 km/h, Ilha Barrow, 1996); você na ilha no ciclone ("pergunta"); modos "mapa" ("ciclone"), "ciclone", "anemometro" ("medida"), "escala" ("itens"), "redemoinho", "checagem", "estrago", "sonda", "recorde"
+  baleia       a baleia-azul (o maior animal que já existiu); você mergulhando e ela passando ("pergunta"); modos "dino", "tamanho", "elefantes" ("ate"), "lingua", "coracao", "batida", "krill", "filhote", "cresce", "canto", "caca", "hoje"; "medida"
 Em qualquer cena: "foco": [x, y, zoom] (close fixo), "seguir": true (close acompanhando quem cai, no terra_corte), "alerta": true (borda vermelha piscando), "susto": true (tremor), "texto_topo": "aviso no alto".
 """
 import math
@@ -8763,3 +8765,568 @@ def _olimpo(img, cena, t, dur, n, p):
 
 
 QUADROS.update({"olimpo": _olimpo})
+
+
+# ---------------------------------------------------------------- vento (a rajada recorde de 408 km/h)
+def _ceu_tempestade(img, d, chao, t, escuro=0.0):
+    """Céu de ciclone: degradê chumbo, nuvens baixas correndo para o lado e clarão de raio de vez em quando."""
+    c0 = tuple(int(v * (1 - 0.4 * escuro)) for v in (40, 52, 70))
+    c1 = tuple(int(v * (1 - 0.4 * escuro)) for v in (92, 108, 124))
+    img.paste(_gradiente([c0, c1, (128, 140, 150)], 0, int(chao)), (0, 0))
+    for k in range(14):                                              # nuvens rasgadas correndo
+        rnd = random.Random(k + 7000)
+        x = (rnd.random() * (W + 600) + t * 520 * (0.6 + rnd.random())) % (W + 600) - 300
+        y = chao * (0.05 + 0.7 * rnd.random())
+        _el(d, x, y, 260 + 200 * rnd.random(), 46 + 30 * rnd.random(), fill=(30, 38, 52, 90))
+        _el(d, x + 60, y - 18, 180, 30, fill=(170, 180, 190, 40))
+    if (t * 0.9) % 3 < 0.08:                                         # clarão
+        d.rectangle((0, 0, W, chao), fill=(230, 236, 255, 90))
+
+
+def _chuva_lado(d, t, forca=1.0, n=90, y0=0.0, y1=1.0):
+    """Chuva quase na horizontal (o vento empurra da esquerda para a direita)."""
+    for k in range(n):
+        rnd = random.Random(k + 7100)
+        x = (rnd.random() * (W + 400) + t * 2600 * (0.7 + 0.5 * rnd.random()) * forca) % (W + 400) - 200
+        y = H * (y0 + (y1 - y0) * rnd.random()) + (t * 300) % 40
+        comp = 90 + 80 * rnd.random()
+        d.line((x, y, x + comp * forca, y + comp * 0.18), fill=(210, 225, 240, 120), width=3)
+
+
+def _mar_bravo(d, y, t, cor=(34, 70, 92)):
+    """Faixa de mar com ondas e espuma."""
+    d.rectangle((0, y, W, y + H * 0.08), fill=cor)
+    for k in range(9):
+        x = (k * 150 + t * 260) % (W + 200) - 100
+        yy = y + 10 + (k % 3) * 22
+        d.arc((x - 80, yy - 26, x + 80, yy + 26), 200, 340, fill=(220, 236, 240, 200), width=6)
+
+
+def _palmeira_vento(d, x, chao, alt, t, verga=1.0):
+    """Palmeira envergada pelo vento: tronco curvo para a direita e folhas esticadas como bandeiras."""
+    pts = []
+    for k in range(13):
+        f = k / 12
+        bal = math.sin(t * 9 + x) * 10 * verga
+        pts.append((x + (alt * 0.38 * verga + bal) * f * f, chao - alt * f * (1 - 0.18 * verga * f)))
+    for k in range(len(pts) - 1):
+        d.line(pts[k] + pts[k + 1], fill=(96, 70, 48), width=int(alt * 0.07 * (1 - k / 16)))
+        d.line((pts[k][0] - 4, pts[k][1], pts[k + 1][0] - 4, pts[k + 1][1]), fill=(130, 98, 70), width=4)
+    tx, ty = pts[-1]
+    for j in range(6):                                               # folhas todas para o lado do vento
+        ang = -0.5 + j * 0.2 + math.sin(t * 14 + j) * 0.08
+        comp = alt * (0.42 + 0.06 * (j % 2))
+        ex_, ey_ = tx + math.cos(ang) * comp * (0.6 + 0.4 * verga), ty + math.sin(ang) * comp * 0.6 + comp * 0.15
+        mx, my = (tx + ex_) / 2, (ty + ey_) / 2 - 18
+        d.polygon([(tx, ty), (mx, my - 22), (ex_, ey_), (mx, my + 16)], fill=(34 + j * 6, 110 + j * 4, 60))
+        d.line((tx, ty, mx, my, ex_, ey_), fill=(20, 70, 40), width=3)
+
+
+def _anemometro(d, x, chao, alt, t, vel=1.0, cor=(226, 230, 236)):
+    """Anemômetro de três conchas num mastro. "vel" controla o giro."""
+    topo = chao - alt
+    d.line((x, chao, x, topo), fill=(150, 156, 166), width=max(8, int(alt * 0.025)))
+    d.line((x + 5, chao, x + 5, topo), fill=(200, 206, 214), width=3)
+    for s_ in (-1, 1):                                               # estais
+        d.line((x, topo + alt * 0.3, x + s_ * alt * 0.3, chao), fill=(120, 126, 136, 160), width=3)
+    r = alt * 0.16
+    for k in range(3):
+        a = t * 22 * vel + k * 2.094
+        cx_, cy_ = x + math.cos(a) * r, topo + math.sin(a) * r * 0.32
+        d.line((x, topo, cx_, cy_), fill=cor, width=6)
+        cr = alt * 0.05
+        lado = math.sin(a)
+        _el(d, cx_, cy_, cr, cr * 0.8, fill=(250, 250, 252) if lado > 0 else (150, 156, 170))
+    _el(d, x, topo, alt * 0.03, alt * 0.03, fill=(255, 196, 36))
+    if vel > 0.6:                                                    # borrão do giro
+        _el(d, x, topo, r * 1.1, r * 0.36, outline=(255, 255, 255, 70), width=10)
+
+
+def _mostrador(d, cx, cy, r, frac, p, txt=None):
+    """Mostrador de velocidade de 0 a 1 ("frac"), com zona vermelha no fim."""
+    _el(d, cx, cy, r + 14, r + 14, fill=(12, 20, 40, 230))
+    d.arc((cx - r, cy - r, cx + r, cy + r), 150, 330, fill=(90, 110, 150), width=26)
+    d.arc((cx - r, cy - r, cx + r, cy + r), 290, 330, fill=(230, 50, 50), width=26)
+    for k in range(11):
+        a = math.radians(150 + 180 * k / 10)
+        d.line((cx + math.cos(a) * (r - 40), cy + math.sin(a) * (r - 40), cx + math.cos(a) * (r - 16), cy + math.sin(a) * (r - 16)), fill=(240, 240, 250), width=6)
+    a = math.radians(150 + 180 * min(1.0, frac) + (math.sin(frac * 60) * 2 if frac > 0.95 else 0))
+    d.line((cx, cy, cx + math.cos(a) * (r - 30), cy + math.sin(a) * (r - 30)), fill=p["acento"], width=14)
+    _el(d, cx, cy, 22, 22, fill=p["acento"])
+    if txt:
+        _centro_texto(d, cx, cy + r * 0.5, txt, _f(int(r * 0.32), True), p["fig"])
+
+
+def _ciclone_cima(d, cx, cy, r, t, brilho=1.0):
+    """Ciclone visto do satélite: braços em espiral girando e o olho no meio."""
+    for braco in range(4):
+        for k in range(46):
+            f = k / 46
+            a = -t * 0.9 + braco * 1.5708 + f * 5.2
+            rr = r * (0.12 + 0.9 * f)
+            x, y = cx + math.cos(a) * rr, cy + math.sin(a) * rr * 0.92
+            s = r * (0.2 - 0.12 * f)
+            _el(d, x, y, s, s * 0.7, fill=(235, 240, 248, int(70 * brilho * (1 - 0.6 * f))))
+    _el(d, cx, cy, r * 0.36, r * 0.34, fill=(240, 244, 250, int(150 * brilho)))
+    _el(d, cx, cy, r * 0.09, r * 0.085, fill=(20, 50, 80))
+
+
+def _australia(d, ox, oy, s, cor=(196, 150, 96)):
+    """Contorno simples da Austrália (só a forma reconhecível), com "s" = largura em pixels."""
+    pts = [(0.02, 0.38), (0.1, 0.27), (0.2, 0.22), (0.26, 0.12), (0.36, 0.1), (0.42, 0.04), (0.5, 0.08), (0.56, 0.05),
+           (0.6, 0.12), (0.66, 0.2), (0.7, 0.0), (0.76, 0.08), (0.8, 0.22), (0.9, 0.32), (0.97, 0.46), (0.99, 0.6),
+           (0.92, 0.76), (0.84, 0.86), (0.74, 0.88), (0.68, 0.8), (0.6, 0.72), (0.52, 0.7), (0.4, 0.74), (0.26, 0.8),
+           (0.12, 0.84), (0.04, 0.78), (0.0, 0.6)]
+    poli = [(ox + x * s, oy + y * s * 0.86) for x, y in pts]
+    d.polygon([(x + 10, y + 12) for x, y in poli], fill=(10, 30, 50, 140))
+    d.polygon(poli, fill=cor)
+    d.line(poli + [poli[0]], fill=(240, 220, 170), width=5)
+    return lambda fx, fy: (ox + fx * s, oy + fy * s * 0.86)
+
+
+def _ilha_chao(d, chao, t):
+    """Chão da ilha: terra avermelhada com capim deitado pelo vento."""
+    img = d._image
+    img.paste(_gradiente([(150, 96, 60), (100, 60, 40), (50, 30, 22)], 0, int(H - chao)), (0, int(chao)))
+    for k in range(80):
+        rnd = random.Random(k + 7200)
+        x, f = rnd.random() * W, rnd.random()
+        y = chao + 6 + f * (H - chao) * 0.6
+        bal = math.sin(t * 12 + k) * 6
+        d.line((x, y, x + 30 + bal, y - 12), fill=(150, 150, 70), width=4)
+
+
+def _vento(img, cena, t, dur, n, p):
+    """A rajada de vento mais forte já medida (Ilha Barrow, Austrália, 1996). Sem modo: você na ilha no meio do
+    ciclone, palmeiras deitadas e chuva de lado ("pergunta"). Modos: "mapa" (a Austrália e a ilha piscando; "ciclone":
+    a espiral chegando), "ciclone" (vista de satélite girando sobre a costa), "anemometro" (o mastro com as conchas
+    girando e o mostrador subindo; "medida"), "escala" (barras sobre o céu de tempestade; "itens": [[nome, valor]]),
+    "redemoinho" (o ciclone visto de cima com um redemoinho menor rodando na parede do olho), "checagem" (o aparelho
+    com o visto verde), "estrago" (casa perdendo o telhado), "sonda" (avião soltando a sonda dentro do furacão),
+    "recorde" (o mastro com a medalha). "rotulo" em todos."""
+    d = ImageDraw.Draw(img, "RGBA")
+    modo = cena.get("modo", "")
+    u = t / max(0.1, dur)
+    chao = H * 0.66
+    if modo == "mapa":
+        img.paste(_gradiente([(10, 40, 80), (20, 70, 120), (10, 40, 80)]), (0, 0))
+        for k in range(30):
+            y = (k * 70 + t * 20) % H
+            d.line((0, y, W, y + 20), fill=(255, 255, 255, 10), width=2)
+        pos = _australia(d, W * 0.1, H * 0.32, W * 0.86)
+        ix, iy = pos(0.13, 0.27)                                     # Ilha Barrow, na costa noroeste
+        if cena.get("ciclone"):
+            cx_ = ix - 260 + 260 * _suave(u / 0.8)
+            _ciclone_cima(d, cx_, iy - 60 + 60 * _suave(u / 0.8), 200, t)
+        pul = 1 + 0.25 * math.sin(t * 6)
+        _el(d, ix, iy, 46 * pul, 46 * pul, outline=p["acento"], width=10)
+        _el(d, ix, iy, 14, 14, fill=(230, 50, 50))
+        d.line((ix, iy - 50, ix + 40, iy - 170), fill=p["acento"], width=6)
+        _centro_texto(d, min(W * 0.8, ix + 200), iy - 210, "ILHA BARROW", _f(56), p["acento"])
+        _centro_texto(d, W * 0.55, H * 0.52, "AUSTRÁLIA", _f(70), (90, 60, 36))
+    elif modo == "ciclone":
+        img.paste(_gradiente([(6, 30, 60), (12, 50, 90)]), (0, 0))
+        d.polygon([(W * 0.62, 0), (W, 0), (W, H), (W * 0.7, H), (W * 0.66, H * 0.6), (W * 0.74, H * 0.3)], fill=(150, 120, 80))
+        _ciclone_cima(d, W * 0.42, H * 0.36, W * 0.46, t)
+    elif modo == "anemometro":
+        _ceu_tempestade(img, d, chao, t)
+        _mar_bravo(d, chao - H * 0.05, t)
+        _ilha_chao(d, chao, t)
+        _chuva_lado(d, t, 1.0, 60)
+        vel = 0.3 + 0.7 * _suave(u / 0.7)
+        _anemometro(d, W * 0.28, chao + 40, H * 0.5, t, vel)
+        _mostrador(d, W * 0.7, H * 0.36, 210, _suave(u / 0.7), p, cena.get("medida"))
+    elif modo == "escala":
+        _ceu_tempestade(img, d, H, t, escuro=0.6)
+        _chuva_lado(d, t, 1.0, 50)
+        itens = cena.get("itens") or []
+        maior = max([float(v) for _, v in itens] or [1])
+        y = H * 0.2
+        for k, (nome, v) in enumerate(itens):
+            cresce = _suave((t - k * 0.4) / max(0.2, dur * 0.45))
+            w_ = W * 0.76 * float(v) / maior * cresce
+            cor = p["acento"] if k == len(itens) - 1 else (150, 170, 210)
+            d.rounded_rectangle((W * 0.1, y - 10, W * 0.9, y + 230), radius=30, fill=(8, 18, 46, 170))
+            d.text((W * 0.12, y), str(nome).upper(), font=_f(44), fill=p["fig"])
+            d.rounded_rectangle((W * 0.12, y + 66, W * 0.12 + max(20, w_), y + 140), radius=20, fill=cor)
+            num = f"{float(v) * cresce:,.0f}".replace(",", ".") + " KM/H"
+            d.text((W * 0.12, y + 152), num, font=_f(52, True), fill=cor)
+            y += 300
+    elif modo == "redemoinho":
+        img.paste(_gradiente([(6, 30, 60), (12, 50, 90)]), (0, 0))
+        cx_, cy_ = W * 0.5, H * 0.38
+        _ciclone_cima(d, cx_, cy_, W * 0.48, t, brilho=0.8)
+        a = t * 2.2
+        rx, ry = cx_ + math.cos(a) * W * 0.17, cy_ + math.sin(a) * W * 0.16
+        for k in range(18):                                          # o redemoinho menor
+            f = k / 18
+            aa = -t * 8 + f * 9
+            rr = 90 * (1 - f) + 8
+            _el(d, rx + math.cos(aa) * rr, ry + math.sin(aa) * rr, 18, 14, fill=(255, 220, 120, 170))
+        pul = 1 + 0.12 * math.sin(t * 6)
+        _el(d, rx, ry, 120 * pul, 120 * pul, outline=p["acento"], width=10)
+    elif modo == "checagem":
+        _ceu_tempestade(img, d, chao, t, escuro=0.3)
+        _ilha_chao(d, chao, t)
+        _anemometro(d, W * 0.5, chao + 40, H * 0.46, t, 0.4)
+        _pessoa(d, W * 0.2, chao + 60, 340, p["fig"], t, "apontando", fundo=p["fundo"])
+        if u > 0.45:
+            k_ = _suave((u - 0.45) / 0.25)
+            cx_, cy_ = W * 0.74, H * 0.3
+            _el(d, cx_, cy_, 120 * k_, 120 * k_, fill=(40, 180, 90))
+            d.line((cx_ - 60 * k_, cy_, cx_ - 14 * k_, cy_ + 46 * k_, cx_ + 64 * k_, cy_ - 50 * k_), fill=(255, 255, 255), width=24, joint="curve")
+    elif modo == "estrago":
+        _ceu_tempestade(img, d, chao, t, escuro=0.4)
+        _ilha_chao(d, chao, t)
+        for k, x in enumerate((W * 0.1, W * 0.86)):
+            _palmeira_vento(d, x, chao + 20, 420, t + k)
+        _casa(d, W * 0.48, chao + 30, 170, cor=(190, 160, 120), telhado=(110, 60, 50), luz=False)
+        voa = _suave(u / 0.7)
+        tx, ty = W * 0.48 + voa * W * 0.5, chao + 30 - 170 * 1.1 - voa * H * 0.25
+        ang = voa * 1.2
+        pts = [(-204, 0), (204, 0), (0, -136)]
+        d.polygon([(tx + x * math.cos(ang) - y * math.sin(ang), ty + x * math.sin(ang) + y * math.cos(ang)) for x, y in pts], fill=(110, 60, 50))
+        for k in range(12):                                          # destroços voando
+            rnd = random.Random(k + 7300)
+            x = (rnd.random() * W + t * 1400 * (0.5 + rnd.random())) % (W + 200) - 100
+            y = H * (0.15 + 0.45 * rnd.random())
+            a2 = t * 8 + k
+            d.polygon([(x + 20 * math.cos(a2), y + 20 * math.sin(a2)), (x - 20 * math.cos(a2), y - 20 * math.sin(a2)), (x + 8, y + 10)], fill=(120, 90, 60))
+        _chuva_lado(d, t, 1.2, 70)
+    elif modo == "sonda":
+        _ceu_tempestade(img, d, H, t, escuro=0.5)
+        for k in range(9):                                           # topo das nuvens do furacão
+            y = H * (0.42 + k * 0.07)
+            for j in range(8):
+                x = (j * 180 + t * (40 + k * 30)) % (W + 300) - 150
+                _el(d, x, y, 170, 70, fill=(80 + k * 8, 92 + k * 8, 108 + k * 8, 210))
+        ax = W * 0.3 + W * 0.2 * u                                   # avião
+        ay = H * 0.25
+        d.polygon([(ax - 170, ay), (ax + 170, ay - 10), (ax + 200, ay + 6), (ax - 160, ay + 26)], fill=(220, 224, 232))
+        d.polygon([(ax - 20, ay + 4), (ax + 60, ay + 4), (ax - 60, ay + 90)], fill=(190, 196, 206))
+        d.polygon([(ax - 150, ay + 6), (ax - 120, ay + 6), (ax - 170, ay - 60)], fill=(190, 196, 206))
+        sy = ay + 40 + _suave(u / 0.9) * H * 0.34                    # a sonda caindo de paraquedas
+        sx = ax - 40 - u * 60
+        d.chord((sx - 50, sy - 110, sx + 50, sy - 30), 180, 360, fill=(255, 150, 40))
+        d.line((sx - 48, sy - 70, sx, sy), fill=(240, 240, 240), width=3)
+        d.line((sx + 48, sy - 70, sx, sy), fill=(240, 240, 240), width=3)
+        d.rounded_rectangle((sx - 10, sy, sx + 10, sy + 50), radius=6, fill=(240, 240, 248))
+        _chuva_lado(d, t, 0.8, 40, 0.3, 0.7)
+    elif modo == "recorde":
+        _ceu_tempestade(img, d, chao, t, escuro=0.2)
+        _ilha_chao(d, chao, t)
+        _anemometro(d, W * 0.36, chao + 40, H * 0.5, t, 1.0)
+        k_ = _suave(u / 0.5)
+        mx, my = W * 0.72, H * 0.3
+        d.polygon([(mx - 70, my - 200), (mx - 10, my - 200), (mx + 20, my - 60), (mx - 40, my - 60)], fill=(40, 110, 220))
+        d.polygon([(mx + 70, my - 200), (mx + 10, my - 200), (mx - 20, my - 60), (mx + 40, my - 60)], fill=(220, 50, 60))
+        r = 110 * k_
+        _el(d, mx, my + 40, r + 12, r + 12, fill=(200, 140, 20))
+        _el(d, mx, my + 40, r, r, fill=(255, 200, 50))
+        if k_ > 0.6:
+            _centro_texto(d, mx, my + 40, "Nº1", _f(80), (120, 70, 10))
+    else:                                                            # você na ilha, no meio do ciclone
+        _ceu_tempestade(img, d, chao, t)
+        _mar_bravo(d, chao - H * 0.05, t)
+        _ilha_chao(d, chao, t)
+        _palmeira_vento(d, W * 0.04, chao + 30, 720, t)
+        _palmeira_vento(d, W * 0.68, chao + 10, 520, t + 1.3)
+        _chuva_lado(d, t, 1.0, 90)
+        bal = math.sin(t * 10) * 8
+        _pessoa(d, W * 0.4 + bal, H * 0.73, 400, p["fig"], t, "apontando" if cena.get("pergunta") else "tremendo", fundo=p["fundo"])
+        if cena.get("pergunta"):
+            s = 1 + 0.08 * math.sin(t * 4)
+            _centro_texto(d, W * 0.4, H * 0.36, "?", _f(int(160 * s)), p["acento"])
+    if cena.get("rotulo"):
+        _rotulo_caixa(d, H * 0.14, str(cena["rotulo"]).upper(), p)
+
+
+QUADROS.update({"vento": _vento})
+
+
+# ---------------------------------------------------------------- baleia (a baleia-azul, o maior animal que já existiu)
+def _mar_aberto(img, d, t, sup=0.0):
+    """Mar aberto visto por dentro: azul claro perto da superfície e escuro no fundo, raios de sol, partículas
+    boiando e a superfície brilhando em cima ("sup" = altura da superfície em fração da tela)."""
+    y0 = int(H * sup)
+    img.paste(_gradiente([(60, 150, 200), (20, 90, 150), (8, 40, 86), (4, 16, 44)], 0, H - y0), (0, y0))
+    for k in range(7):                                               # raios de sol entrando na água
+        x = W * (k * 0.16 - 0.05) + math.sin(t * 0.4 + k) * 40
+        d.polygon([(x, y0), (x + 70, y0), (x + 300, H * 0.8), (x + 170, H * 0.8)], fill=(180, 230, 255, 20))
+    for k in range(60):                                              # partículas
+        rnd = random.Random(k + 8100)
+        x = (rnd.random() * W + t * 12) % W
+        y = (rnd.random() * H - t * 10 * rnd.random()) % H
+        r = 2 + 3 * rnd.random()
+        d.ellipse((x - r, y - r, x + r, y + r), fill=(220, 240, 255, 70))
+    if sup > 0:
+        img.paste(_gradiente([(120, 170, 210), (190, 220, 240)], 0, y0), (0, 0))
+        for k in range(14):
+            x = (k * 90 + t * 40) % (W + 100) - 50
+            d.arc((x - 50, y0 - 14, x + 50, y0 + 14), 0, 180, fill=(240, 250, 255, 200), width=5)
+
+
+def _baleia_bicho(d, x, y, comp, t=0.0, olha=1, boca=0.0, cor=(76, 108, 140)):
+    """Baleia-azul de lado: corpo longo e afilado, cabeça larga em U, pregas na garganta, nadadeira dorsal pequena
+    lá atrás, nadadeira peitoral e a cauda batendo. "olha" 1 = cabeça para a direita. "boca" abre a garganta."""
+    n = 40
+    sup, inf = [], []
+    for k in range(n + 1):
+        s = k / n                                                    # 0 = cauda, 1 = cabeça
+        px = x + olha * (s - 0.5) * comp
+        onda = math.sin(t * 2.2 - s * 3.2) * comp * 0.018 * (1 - s) ** 2
+        if s < 0.62:                                                  # afina até o pedúnculo da cauda
+            esp = comp * 0.072 * (s / 0.62) ** 0.85
+        else:                                                         # cabeça larga e arredondada na ponta
+            esp = comp * 0.072 * (1 - 0.25 * ((s - 0.62) / 0.38) ** 2) * math.sqrt(max(0.0, 1 - ((s - 0.62) / 0.385) ** 8))
+        esp = max(comp * 0.008, esp)
+        gar = boca * comp * 0.06 * max(0.0, (s - 0.55) / 0.45) if s > 0.55 else 0.0
+        sup.append((px, y + onda - esp * 0.9))
+        inf.append((px, y + onda + esp * 0.8 + gar))
+    clara = tuple(min(255, int(v * 1.35)) for v in cor)
+    escura = tuple(int(v * 0.62) for v in cor)
+    _el(d, x, y + comp * 0.16, comp * 0.42, comp * 0.03, fill=(0, 10, 30, 50))   # sombra difusa
+    cx0, cy0 = sup[0][0], (sup[0][1] + inf[0][1]) / 2               # cauda (duas pás)
+    bat = math.sin(t * 2.2) * comp * 0.05
+    for s_ in (-1, 1):
+        d.polygon([(cx0, cy0), (cx0 - olha * comp * 0.05, cy0 + s_ * comp * 0.09 + bat), (cx0 - olha * comp * 0.1, cy0 + s_ * comp * 0.08 + bat),
+                   (cx0 - olha * comp * 0.02, cy0 + s_ * comp * 0.01)], fill=cor)
+    d.polygon(sup + inf[::-1], fill=cor)
+    i0 = int(n * 0.45)                                                # barriga clara, sumindo nas pontas
+    meio = [(p_[0], p_[1] - (p_[1] - s_[1]) * 0.33 * math.sin(math.pi * (j / max(1, n - i0)))) for j, (p_, s_) in enumerate(zip(inf[i0:], sup[i0:]))]
+    d.polygon(inf[i0:][::-1] + meio, fill=clara)
+    for k in range(6):                                               # pregas da garganta
+        f = 0.15 + k * 0.12
+        pts = [(p_[0], p_[1] - (p_[1] - s_[1]) * f * 0.3) for p_, s_ in zip(inf[int(n * 0.6):n - 1], sup[int(n * 0.6):n - 1])]
+        d.line(pts, fill=tuple(int(v * 0.8) for v in clara), width=3)
+    d.line(sup, fill=tuple(min(255, int(v * 1.2)) for v in cor), width=4)   # brilho do dorso
+    for k in range(26):                                              # manchas (o "mosqueado" da baleia-azul)
+        rnd = random.Random(k + 8200)
+        s = 0.15 + 0.75 * rnd.random()
+        i = int(s * n)
+        mx = sup[i][0]
+        my = sup[i][1] + (inf[i][1] - sup[i][1]) * (0.15 + 0.35 * rnd.random())
+        _el(d, mx, my, comp * 0.012, comp * 0.006, fill=(150, 180, 205, 90))
+    i = int(n * 0.24)                                                # dorsal pequena
+    d.polygon([sup[i], (sup[i][0] - olha * comp * 0.03, sup[i][1] - comp * 0.025), (sup[i][0] - olha * comp * 0.045, sup[i][1])], fill=escura)
+    i = int(n * 0.7)                                                 # peitoral
+    fx, fy = inf[i][0], (sup[i][1] + inf[i][1]) / 2 + comp * 0.02
+    bal = math.sin(t * 1.6) * comp * 0.02
+    d.polygon([(fx, fy), (fx - olha * comp * 0.12, fy + comp * 0.06 + bal), (fx - olha * comp * 0.1, fy + comp * 0.075 + bal), (fx - olha * comp * 0.03, fy + comp * 0.02)], fill=escura)
+    i = int(n * 0.88)                                                # olho
+    ox, oy = sup[i][0], sup[i][1] + (inf[i][1] - sup[i][1]) * 0.55
+    _el(d, ox, oy, comp * 0.008, comp * 0.006, fill=(16, 22, 34))
+    _el(d, ox + olha * comp * 0.003, oy - comp * 0.002, comp * 0.003, comp * 0.002, fill=(255, 255, 255))
+    i = int(n * 0.97)                                                # boca (linha)
+    d.line((sup[int(n * 0.98)][0], (sup[-1][1] + inf[-1][1]) / 2, sup[int(n * 0.8)][0], (sup[int(n * 0.8)][1] + inf[int(n * 0.8)][1]) / 2 + comp * 0.01), fill=escura, width=4)
+    return sup, inf
+
+
+def _elefante(d, x, chao, s, cor=(150, 150, 160)):
+    """Elefante de lado, simples (s = altura)."""
+    esc = tuple(int(v * 0.75) for v in cor)
+    for k, dx in enumerate((-0.42, -0.2, 0.2, 0.4)):
+        d.rounded_rectangle((x + dx * s - s * 0.09, chao - s * 0.5, x + dx * s + s * 0.09, chao), radius=int(s * 0.04), fill=esc if k % 2 else cor)
+    _el(d, x, chao - s * 0.62, s * 0.58, s * 0.32, fill=cor)
+    _el(d, x + s * 0.55, chao - s * 0.75, s * 0.22, s * 0.22, fill=cor)
+    d.line((x + s * 0.7, chao - s * 0.72, x + s * 0.8, chao - s * 0.45, x + s * 0.78, chao - s * 0.2), fill=cor, width=int(s * 0.1), joint="curve")
+    _el(d, x + s * 0.45, chao - s * 0.72, s * 0.14, s * 0.2, fill=esc)
+    _el(d, x + s * 0.62, chao - s * 0.82, s * 0.025, s * 0.025, fill=(20, 20, 26))
+
+
+def _trex(d, x, chao, s, cor=(110, 140, 90)):
+    """Tiranossauro de lado, olhando para a direita (s = altura do quadril até o chão x 2)."""
+    esc = tuple(int(v * 0.78) for v in cor)
+    hy = chao - s * 0.62                                             # altura do quadril
+    d.polygon([(x - s * 1.15, hy - s * 0.02), (x - s * 0.3, hy - s * 0.16), (x - s * 0.3, hy + s * 0.1)], fill=cor)   # cauda
+    _el(d, x, hy - s * 0.06, s * 0.38, s * 0.2, fill=cor)            # corpo
+    d.polygon([(x + s * 0.2, hy - s * 0.22), (x + s * 0.42, hy - s * 0.45), (x + s * 0.5, hy - s * 0.32), (x + s * 0.32, hy + s * 0.02)], fill=cor)   # pescoço
+    d.rounded_rectangle((x + s * 0.34, hy - s * 0.58, x + s * 0.8, hy - s * 0.36), radius=int(s * 0.07), fill=cor)   # cabeça
+    d.polygon([(x + s * 0.4, hy - s * 0.38), (x + s * 0.76, hy - s * 0.36), (x + s * 0.7, hy - s * 0.27), (x + s * 0.42, hy - s * 0.3)], fill=esc)   # mandíbula
+    for k in range(5):
+        tx = x + s * (0.48 + k * 0.06)
+        d.polygon([(tx, hy - s * 0.37), (tx + s * 0.025, hy - s * 0.37), (tx + s * 0.012, hy - s * 0.33)], fill=(250, 250, 240))
+    _el(d, x + s * 0.6, hy - s * 0.5, s * 0.025, s * 0.025, fill=(20, 20, 20))
+    d.line((x + s * 0.28, hy - s * 0.05, x + s * 0.38, hy + s * 0.02, x + s * 0.4, hy - s * 0.02), fill=esc, width=max(4, int(s * 0.03)))   # bracinho
+    for dx, c in ((-0.12, esc), (0.04, cor)):                        # pernas fortes
+        d.polygon([(x + dx * s - s * 0.1, hy), (x + dx * s + s * 0.12, hy), (x + dx * s + s * 0.06, chao - s * 0.04), (x + dx * s - s * 0.03, chao - s * 0.04)], fill=c)
+        d.rounded_rectangle((x + dx * s - s * 0.05, chao - s * 0.06, x + dx * s + s * 0.14, chao), radius=int(s * 0.02), fill=c)
+
+
+def _coracao_forma(d, cx, cy, r, cor):
+    """Coração (o símbolo) de raio aproximado r."""
+    _el(d, cx - r * 0.5, cy - r * 0.25, r * 0.55, r * 0.55, fill=cor)
+    _el(d, cx + r * 0.5, cy - r * 0.25, r * 0.55, r * 0.55, fill=cor)
+    d.polygon([(cx - r * 1.03, cy - r * 0.1), (cx + r * 1.03, cy - r * 0.1), (cx, cy + r * 1.0)], fill=cor)
+
+
+def _krill(d, x, y, s, t, k=0):
+    """Krill: camarãozinho alaranjado e meio transparente."""
+    a = math.sin(t * 6 + k) * 0.3
+    d.ellipse((x - s, y - s * 0.3, x + s, y + s * 0.3), fill=(255, 140, 90, 200))
+    d.line((x + s, y, x + s * 1.8, y - s * 0.6 + a * s), fill=(255, 170, 120, 180), width=2)
+    _el(d, x + s * 0.7, y - s * 0.1, s * 0.12, s * 0.12, fill=(20, 20, 20))
+
+
+def _baleia(img, cena, t, dur, n, p):
+    """A baleia-azul. Sem modo: você mergulhando e a baleia gigante passando ("pergunta"). Modos: "dino" (a baleia e
+    um tiranossauro em escala), "tamanho" (a baleia com a régua e um avião de passageiros em cima; "medida"),
+    "elefantes" (elefantes aparecendo um a um até "ate"), "lingua" (balança: a língua x um elefante), "coracao" (o
+    coração batendo devagar e um carro pequeno do lado), "batida" (o eletro com batidas espaçadas; "medida"), "krill"
+    (a baleia engolindo a nuvem de krill; "medida"), "filhote" (a mãe e o filhote; "medida"), "cresce" (o filhote
+    crescendo; "medida"), "canto" (as ondas do canto atravessando o mar até outra baleia; "medida"), "caca" (o mar
+    esvaziando: as baleias somem uma a uma; "medida"), "hoje" (algumas baleias nadando; "medida"). "rotulo" em todos."""
+    d = ImageDraw.Draw(img, "RGBA")
+    modo = cena.get("modo", "")
+    u = t / max(0.1, dur)
+    if modo == "dino":
+        img.paste(_gradiente([(120, 180, 220), (230, 210, 170)], 0, int(H * 0.5)), (0, 0))
+        img.paste(_gradiente([(40, 110, 160), (8, 40, 86)], 0, int(H * 0.5)), (0, int(H * 0.5)))
+        d.polygon([(0, H * 0.5), (W * 0.34, H * 0.5), (W * 0.3, H * 0.56), (0, H * 0.58)], fill=(200, 170, 110))
+        _trex(d, W * 0.16, H * 0.5, 260)
+        _baleia_bicho(d, W * 0.52, H * 0.62, W * 1.0, t)
+        k_ = _suave(u / 0.5)
+        d.rounded_rectangle((W * 0.06, H * 0.27, W * 0.34, H * 0.31), radius=16, fill=(8, 18, 46, 180))
+        _centro_texto(d, W * 0.2, H * 0.29, "T. REX", _f(48), p["fig"])
+        if k_ > 0.3:
+            _centro_texto(d, W * 0.6, H * 0.71, "BALEIA-AZUL", _f(56), p["acento"])
+    elif modo == "tamanho":
+        _mar_aberto(img, d, t, sup=0.2)
+        ab = _suave(u / 0.6)
+        comp = W * 0.92
+        ax, ay = W / 2, H * 0.1                                      # avião de passageiros (silhueta) no céu
+        d.rounded_rectangle((ax - comp / 2, ay - 22, ax + comp / 2, ay + 22), radius=22, fill=(235, 238, 244))
+        d.polygon([(ax - 40, ay), (ax + 80, ay), (ax - 60, ay + 120)], fill=(200, 206, 216))
+        d.polygon([(ax - comp / 2 + 10, ay), (ax - comp / 2 + 70, ay), (ax - comp / 2 + 20, ay - 90)], fill=(200, 206, 216))
+        _baleia_bicho(d, W / 2, H * 0.44, comp, t)
+        y = H * 0.56
+        meia = comp / 2 * ab
+        d.line((W / 2 - meia, y, W / 2 + meia, y), fill=p["acento"], width=12)
+        for s_ in (-1, 1):
+            d.line((W / 2 + s_ * meia, y - 30, W / 2 + s_ * meia, y + 30), fill=p["acento"], width=12)
+        if cena.get("medida"):
+            _rotulo_caixa(d, H * 0.63, str(cena["medida"]).upper(), p)
+    elif modo == "elefantes":
+        img.paste(_gradiente([(120, 180, 220), (240, 214, 170)], 0, int(H * 0.72)), (0, 0))
+        img.paste(_gradiente([(200, 170, 110), (150, 120, 80)], 0, int(H * 0.28)), (0, int(H * 0.72)))
+        _brilho_sol(d, W * 0.8, H * 0.1, 50)
+        ate = int(cena.get("ate", 33))
+        vis = int(_suave(u / 0.75) * ate)
+        for k in range(vis):
+            col, lin = k % 6, k // 6
+            ex_ = W * 0.08 + col * W * 0.16
+            ey_ = H * 0.22 + lin * H * 0.085
+            _elefante(d, ex_, ey_, 96, cor=(140 + (k % 3) * 8, 140 + (k % 3) * 8, 152))
+        d.rounded_rectangle((W * 0.3, H * 0.65, W * 0.7, H * 0.735), radius=24, fill=(8, 18, 46, 200))
+        _centro_texto(d, W / 2, H * 0.69, f"{vis}", _f(90, True), p["acento"])
+    elif modo == "lingua":
+        _mar_aberto(img, d, t)
+        incl = 0.0 + 0.0 * u + math.sin(t * 3) * 0.06 * (1 - _suave(u / 0.6))
+        (lx, ly), (rx, ry) = _balanca(d, W / 2, H * 0.36, W * 0.66, incl)
+        _el(d, lx, ly - 40, 120, 60, fill=(230, 120, 140))           # a língua
+        _el(d, lx - 20, ly - 60, 70, 26, fill=(250, 160, 175))
+        _elefante(d, rx - 60, ly + 4, 150)
+        _centro_texto(d, lx, ly + 110, "LÍNGUA", _f(48), p["fig"])
+        _centro_texto(d, rx, ly + 110, "ELEFANTE", _f(48), p["fig"])
+    elif modo == "coracao":
+        _mar_aberto(img, d, t)
+        bat = 1 + 0.1 * max(0.0, math.sin(t * 1.6)) ** 8
+        for k in range(5, 0, -1):
+            _el(d, W * 0.36, H * 0.36, 240 * bat + k * 20, 240 * bat + k * 20, fill=(255, 80, 100, 10))
+        _coracao_forma(d, W * 0.36, H * 0.36, 230 * bat, (220, 50, 70))
+        _coracao_forma(d, W * 0.33, H * 0.33, 120 * bat, (240, 90, 110))
+        _carro(d, W * 0.78, H * 0.48, 260, (240, 200, 60))
+        _centro_texto(d, W * 0.36, H * 0.58, "CORAÇÃO", _f(52), p["fig"])
+        _centro_texto(d, W * 0.78, H * 0.58, "CARRO", _f(52), p["fig"])
+    elif modo == "batida":
+        _mar_aberto(img, d, t)
+        d.rounded_rectangle((W * 0.06, H * 0.26, W * 0.94, H * 0.56), radius=30, fill=(6, 20, 30, 210))
+        pts = []
+        for k in range(200):                                         # eletro: uma batida a cada ~3 s
+            x = W * 0.08 + k * W * 0.84 / 200
+            fase = (k / 200 * 2.4 + t * 0.35) % 1
+            y = H * 0.41
+            if 0.48 < fase < 0.5:
+                y -= 160
+            elif 0.5 <= fase < 0.52:
+                y += 80
+            pts.append((x, y))
+        d.line(pts, fill=(80, 255, 140), width=6)
+        bat = 1 + 0.15 * max(0.0, math.sin(t * 2.1)) ** 10
+        _coracao_forma(d, W * 0.5, H * 0.18, 70 * bat, (220, 50, 70))
+        if cena.get("medida"):
+            _rotulo_caixa(d, H * 0.64, str(cena["medida"]).upper(), p)
+    elif modo == "krill":
+        _mar_aberto(img, d, t, sup=0.12)
+        come = _suave(u / 0.85)
+        comp = W * 1.3
+        cabeca = W * (0.95 - 0.6 * come)                             # a boca avançando sobre a nuvem
+        for k in range(170):                                         # a nuvem de krill
+            rnd = random.Random(k + 8300)
+            kx = W * (0.04 + 0.9 * rnd.random())
+            ky = H * (0.3 + 0.28 * rnd.random())
+            if kx > cabeca - 30:
+                continue
+            _krill(d, kx + math.sin(t * 2 + k) * 8, ky, 16, t, k)
+        _baleia_bicho(d, cabeca + comp / 2, H * 0.44, comp, t, olha=-1, boca=0.3 + 0.7 * come)
+        if cena.get("medida"):
+            _rotulo_caixa(d, H * 0.66, str(cena["medida"]).upper(), p)
+    elif modo in ("filhote", "cresce"):
+        _mar_aberto(img, d, t, sup=0.12)
+        _baleia_bicho(d, W * 0.55, H * 0.33, W * 1.3, t)
+        tam = W * 0.36 if modo == "filhote" else W * (0.3 + 0.18 * _suave(u / 0.8))
+        _baleia_bicho(d, W * 0.5, H * 0.55, tam, t + 0.7, cor=(96, 130, 160))
+        if cena.get("medida"):
+            _rotulo_caixa(d, H * 0.68, str(cena["medida"]).upper(), p)
+    elif modo == "canto":
+        _mar_aberto(img, d, t)
+        _baleia_bicho(d, W * 0.22, H * 0.4, W * 0.5, t)
+        _baleia_bicho(d, W * 0.88, H * 0.42, W * 0.12, t + 1, olha=-1)
+        for k in range(6):                                           # ondas do canto
+            f = (t * 0.35 + k / 6) % 1
+            r = 60 + f * W * 0.75
+            d.arc((W * 0.4 - r, H * 0.4 - r * 0.8, W * 0.4 + r, H * 0.4 + r * 0.8), -40, 40, fill=(255, 230, 120, int(220 * (1 - f))), width=8)
+        ab = _suave(u / 0.6)
+        y = H * 0.55
+        d.line((W * 0.4, y, W * 0.4 + (W * 0.44) * ab, y), fill=p["acento"], width=10)
+        if cena.get("medida"):
+            _rotulo_caixa(d, H * 0.63, str(cena["medida"]).upper(), p)
+    elif modo in ("caca", "hoje"):
+        _mar_aberto(img, d, t, sup=0.14)
+        tot = 9
+        vivas = tot - int(_suave(u / 0.8) * 7) if modo == "caca" else 3
+        for k in range(tot):
+            rnd = random.Random(k + 8400)
+            bx = W * (0.15 + 0.7 * rnd.random())
+            by = H * (0.22 + 0.42 * (k / tot))
+            if k < vivas:
+                _baleia_bicho(d, bx + math.sin(t * 0.3 + k) * 20, by, W * 0.34, t + k, olha=1 if k % 2 else -1)
+            elif modo == "caca":
+                _el(d, bx, by, W * 0.15, W * 0.025, outline=(255, 255, 255, 60), width=3)
+        if modo == "caca":                                           # navio baleeiro antigo (silhueta) na superfície
+            sx = W * 0.3 + W * 0.2 * u
+            sy = H * 0.14
+            d.polygon([(sx - 150, sy - 30), (sx + 170, sy - 30), (sx + 130, sy + 20), (sx - 120, sy + 20)], fill=(40, 34, 30))
+            d.rectangle((sx - 20, sy - 170, sx, sy - 30), fill=(40, 34, 30))
+            d.rectangle((sx + 50, sy - 110, sx + 80, sy - 30), fill=(40, 34, 30))
+            for k in range(3):
+                _el(d, sx + 65 + k * 20, sy - 140 - k * 40 - (t * 30) % 30, 26 + k * 8, 18 + k * 5, fill=(90, 90, 96, 140))
+        if cena.get("medida"):
+            _rotulo_caixa(d, H * 0.68, str(cena["medida"]).upper(), p)
+    else:                                                            # você mergulhando ao lado da baleia
+        _mar_aberto(img, d, t, sup=0.08)
+        passa = _suave(u)
+        _baleia_bicho(d, W * 0.9 - W * 0.6 * passa, H * 0.36, W * 1.9, t, olha=-1)
+        bal = math.sin(t * 2) * 12
+        _pessoa(d, W * 0.5, H * 0.73 + bal, 340, p["fig"], t, "apontando" if cena.get("pergunta") else "tremendo", fundo=p["fundo"])
+        for k in range(5):                                           # bolhas da respiração
+            f = (t * 0.5 + k / 5) % 1
+            _el(d, W * 0.52 + math.sin(f * 9) * 10, H * 0.6 - f * H * 0.2, 8 + 4 * f, 8 + 4 * f, outline=(220, 240, 255, 200), width=3)
+        if cena.get("pergunta"):
+            s = 1 + 0.08 * math.sin(t * 4)
+            _centro_texto(d, W * 0.5, H * 0.56, "?", _f(int(160 * s)), p["acento"])
+    if cena.get("rotulo"):
+        _rotulo_caixa(d, H * 0.14, str(cena["rotulo"]).upper(), p)
+
+
+QUADROS.update({"baleia": _baleia})
