@@ -62,3 +62,25 @@
 
 ## Elenco (06/12)
 Quando aparece mais de uma pessoa no mesmo quadro, cada uma é diferente, sozinha: a 1ª é o "você" e as outras seguem `ORDEM_ELENCO` em `src/voce.py` (cientista de óculos e jaleco, pesquisadora de cachos, cientista de coque, guia de boné e barba, jovem de cabelo comprido, idoso). Para escolher, use `"elenco": ["cientista_coque", "guia_bone"]` na cena. **Nunca dois personagens iguais lado a lado** (o Vitor reclamou de dois pesquisadores com o mesmo modelo).
+
+## Teste de formato: "Os astros conversam" (a partir de 07/12)
+Referência que o Vitor mandou: Short do canal Seu Universo (28,7 mil inscritos), "O Sol vai MORRER? 🥲☀️", com **1,1 milhão de views e 49 mil curtidas em 6 dias**. Duração de 41 s.
+Por que funcionou:
+- **Astros com rosto e emoção, conversando:** o Sol conta pra Terra que já está na metade da vida e a Terra fica triste. Tem afeto, não é aula.
+- **Gancho emocional na 1ª frase** ("Terra, eu já tô quase na metade da minha vida").
+- **Pedido de like no meio, ligado à emoção:** "quem aí também ama a Terra? deixa um like pra ela", por volta dos 10 s.
+- **A ciência vem depois, em etapas curtas** (nebulosa, sequência principal, gigante vermelha, anã branca, anã negra). Legenda com emojis e muitas hashtags.
+
+O que vamos fazer: **NÃO copiar** os personagens nem o roteiro deles. Criar a NOSSA versão no padrão do canal:
+- planetas desenhados no nosso estilo, com olhos e boca simples;
+- 2 vozes do Gemini (Puck + outra);
+- abertura "E se a Lua contasse pra Terra que está indo embora?".
+
+Temas para testar:
+- Lua se afastando 3,8 cm/ano;
+- Sol virando gigante vermelha;
+- Marte contando que já teve oceano;
+- Júpiter, o "guarda-costas" que puxa asteroides;
+- Plutão rebaixado.
+
+Plano do teste: **3 vídeos nessa semana**, em uma faixa por dia. Comparar views/% assistida com a média do canal. Se ficar acima, vira série fixa.
