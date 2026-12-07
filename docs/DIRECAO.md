@@ -10,19 +10,19 @@ O Vitor é o gerente. A automação é feita por 5 agentes especializados, defin
 - **Revisor:** confere o vídeo renderizado com olhos de fora e corrige ou refaz.
 - **Publicador:** título, legenda e thumb. Manda o vídeo final para aprovação e cuida da fila.
 
-**Pontos de aprovação do Vitor (obrigatórios):**
-1. **Roteiro**, antes do render.
-2. **Vídeo final**, antes da fila.
-
-**Fluxo:**
-- O Vitor aprova pelo Telegram (`/aprovar N`, `/refazer N o que mudar`, `/pendentes`) ou na conversa com o Claude. O registro fica em `data/aprovacoes.json` e o quadro "Mesa do Gerente" (https://claude.ai/artifact/6fLXTMtRQiX4XvTNFcg92f) mostra o histórico.
-- Roteiro aprovado → o render começa sozinho. Vídeo aprovado → entra na fila sozinho.
-- **Nenhum agente põe vídeo na fila sem aprovação.**
-- Para propor algo, os agentes usam `gh workflow run aprovacao.yml` (veja cada agente).
+**MODO AUTÔNOMO (ordem do Vitor, 06/12): a equipe produz e publica SEM esperar aprovação**, como o E Se Fosse Real?. A meta é **monetizar até 01/02/2027** (1.000 inscritos + 4.000 h de exibição, ou 10 milhões de views de Shorts em 90 dias). O canal não pode ficar parado: de 29/11 a 06/12 ficou sem post porque tudo esperava aprovação.
+- **O Revisor é o portão de qualidade.** Só vai para a fila o vídeo que passa no checklist inteiro do revisor.md. As regras da seção 3 ("Gosto do Vitor") continuam sendo lei.
+- **Fluxo:**
+  1. O Roteirista escreve e propõe (`aprovacao.yml acao=propor tipo=roteiro`). Logo em seguida, aprova ele mesmo (`acao=decidir id=N decisao=aprovar`), e o render começa.
+  2. O Revisor confere o renderizado. Se passar, o Publicador propõe o vídeo (`tipo=video`) e aprova (`decidir ... aprovar`), e ele entra na fila.
+  3. Às 11h31 e 18h31 a fila agenda direto no YouTube.
+- **O Vitor continua podendo vetar** qualquer coisa a qualquer momento: `/refazer N motivo` no Telegram ou na conversa. Veto dele vale mais que tudo. O registro continua em `data/aprovacoes.json` e na Mesa do Gerente (https://claude.ai/artifact/6fLXTMtRQiX4XvTNFcg92f), para ele acompanhar.
+- **Avisos ao Vitor:** só o que importa (marco, problema ou um vídeo especial pronto). Não é preciso pedir aprovação.
+- **Vídeo longo:** também é autônomo, mas a prévia vai ao Vitor no Telegram antes do post (no máximo 1 por semana).
 
 **Rodadas da equipe (tarefas agendadas):**
-- **7h23:** Analista → Roteirista (e Diretor de Arte se precisar) → roteiros para aprovação.
-- **10h53 e 15h23:** Revisor confere o que foi renderizado → Publicador manda o vídeo para aprovação. Os roteiros devolvidos com /refazer voltam ao Roteirista.
+- **7h23:** Analista → Roteirista (e Diretor de Arte se precisar). Os roteiros saem e são aprovados pela equipe; os renders são disparados um por vez.
+- **10h53 e 15h53:** o Revisor confere o que foi renderizado; o Publicador põe na fila o que passou. Mantém a fila cobrindo 3 dias.
 
 ## Canal 2 (E Se Fosse Real?) é SEPARADO
 Este documento é só do Você Escaparia? (terror). O canal de ciência E Se Fosse Real? tem regras próprias em `docs/ESFR.md`. **A equipe do terror não lê, não usa e não mexe em nada dele:**
@@ -47,7 +47,7 @@ Também não usa os números do canal 2 nas decisões do terror. O contrário ta
   - uma pergunta que puxe comentário.
 
   Use as iscas para apresentar as séries novas. Modelo: `roteiros/iscas/isca_06_farmacia.json`.
-- **Constância (ordem do Vitor, 20/11): 2 posts TODO dia, sem faixa vazia.** A fila aprovada precisa cobrir os **próximos 3 dias**: 3 iscas e 3 principais. A equipe trabalha 3 dias à frente. Se faltar, a pauta do dia é fechar o buraco antes de qualquer outra coisa: o Roteirista entrega roteiros a mais e o Revisor/Publicador manda os vídeos ao Vitor com a data da faixa. Volume não justifica queda de qualidade: as regras da seção 3 continuam valendo.
+- **Constância (ordem do Vitor, 20/11): 2 posts TODO dia, sem faixa vazia.** A fila aprovada precisa cobrir os **próximos 3 dias**: 3 iscas e 3 principais. A equipe trabalha 3 dias à frente. Se faltar, a pauta do dia é fechar o buraco antes de qualquer outra coisa: o Roteirista entrega roteiros a mais, a equipe renderiza, o Revisor confere e o Publicador põe na fila (modo autônomo). Volume não justifica queda de qualidade: as regras da seção 3 continuam valendo.
 - **No máximo 2 posts por dia.** Postar demais derruba a distribuição de cada vídeo.
 
 ## 2. O que funciona (dados do canal até 17/11/2026)
