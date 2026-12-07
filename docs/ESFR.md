@@ -53,3 +53,12 @@
 - **Cena de número** leva o cenário do vídeo atrás (`"atras": {"quadro": ..., "modo": ...}`), não fundo azul liso.
 - **O motor já faz sozinho:** brilho suave (bloom), vinheta, câmera deslizando em toda cena e um soco de zoom na 1ª cena (gancho de 1 segundo).
 - **Para prender:** o 1º segundo tem que ter o objeto em perigo e você reagindo (medo), e cada cena precisa mudar o que se vê. Antes de renderizar, olhe a folha de prova perguntando: "isso está no nível do vídeo longo?". Se não estiver, melhore antes.
+
+## Palavra do Vitor (06/12): CONSTÂNCIA E ALTA QUALIDADE
+- **Jamais deixar o canal parado.** Todo vídeo sai sozinho, com thumb, no horário. Se o Vitor não gostar de algo, ele avisa e a correção vale para os vídeos seguintes. Não esperar a opinião dele para publicar.
+- **O objetivo é clique e vídeo assistido até o fim:** gancho forte nos primeiros 2 segundos, conteúdo que dá vontade de ver inteiro e thumb que chama a atenção.
+- **Autoavaliação permanente:** toda semana, ver o que rendeu mais views e engajamento (curtidas, comentários, % assistida) e o que fracassou. Fazer mais do que o público quer e cortar o que ele não quer. Registrar a leitura no diário com números, e não por impressão.
+- **Meta:** monetizar até 01/02/2027. Pelo menos um dos dois canais.
+
+## Elenco (06/12)
+Quando aparece mais de uma pessoa no mesmo quadro, cada uma é diferente, sozinha: a 1ª é o "você" e as outras seguem `ORDEM_ELENCO` em `src/voce.py` (cientista de óculos e jaleco, pesquisadora de cachos, cientista de coque, guia de boné e barba, jovem de cabelo comprido, idoso). Para escolher, use `"elenco": ["cientista_coque", "guia_bone"]` na cena. **Nunca dois personagens iguais lado a lado** (o Vitor reclamou de dois pesquisadores com o mesmo modelo).

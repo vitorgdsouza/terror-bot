@@ -183,3 +183,9 @@ Também não usa os números do canal 2 nas decisões do terror. O contrário ta
 
 ## 8. Diário
 Registre em `data/diario_direcao.md`, a cada dia: o que foi feito, o porquê, números relevantes e o que testar depois. Essa é a memória entre os dias.
+
+## Palavra do Vitor (06/12): CONSTÂNCIA E ALTA QUALIDADE
+- **Jamais deixar o canal parado.** Todo vídeo sai sozinho, com thumb, no horário. Se o Vitor não gostar de algo, ele avisa e a correção vale para os vídeos seguintes. Não esperar a opinião dele para publicar.
+- **O objetivo é clique e vídeo assistido até o fim:** gancho forte nos primeiros 2 segundos, conteúdo que dá vontade de ver inteiro e thumb que chama a atenção.
+- **Autoavaliação permanente:** toda semana, ver o que rendeu mais views e engajamento (curtidas, comentários, % assistida) e o que fracassou. Fazer mais do que o público quer e cortar o que ele não quer. Registrar a leitura no diário com números, e não por impressão.
+- **Meta:** monetizar até 01/02/2027. Pelo menos um dos dois canais.
