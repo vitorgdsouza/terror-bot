@@ -44,7 +44,12 @@
       "som": {
         "busca": "cat meow outside at night",
         "palavra": "gato"
-      }
+      },
+      "foco": [
+        0.5,
+        0.78,
+        1.4
+      ]
     },
     {
       "narracao": "Corrida com pet. Embarque: aqui.",
@@ -93,7 +98,12 @@
       "som": {
         "busca": "car door close",
         "palavra": "entrou"
-      }
+      },
+      "foco": [
+        0.5,
+        0.78,
+        1.4
+      ]
     },
     {
       "narracao": "E o cinto ao lado clicou.",
