@@ -896,3 +896,17 @@
 
 ## 06/12 (18h41): conferência do agendamento da tarde (Publicador)
 - Fila `itens` vazia e a execução das 18h31 ainda não tinha rodado. Nenhum protocolo/história aprovado, então a faixa das 18h47 ficou vazia; não pus outro tipo no lugar. Avisei o Vitor (push + Telegram, run 47705403797): /aprovar 25, 28 ou 31 (roteiros; precisam de render).
+
+## 07/12 (07h24): rodada da manhã da equipe (modo autônomo)
+- **Situação:** ontem à noite (06/12, ~22h) a equipe aprovou em modo autônomo os roteiros nº 25 a 28, 30 e 31, renderizou e pôs na fila os vídeos nº 32 a 37. **Hoje o canal volta a postar** depois de 9 dias parado. Nada com status "refazer"; nenhum veto do Vitor.
+- **Analista** (papel feito por mim; relatório run 47799867324): pauta em `data/pauta/2026-12-07.md`. Canal com 19.815 views (+2) e 61 inscritos (+0). Turno Ep. 1 (história, 41% assistido) cai de 103% para 59% entre ~5 e 9 s; iscas VHS/CFTV de 20 a 27 s seguem em 60–70%; protocolos trazem até 8 inscritos. Sem pesquisa de tendência nova.
+- **Roteirista** (subagente roteirista): 2 roteiros para **qui 10/12** (dia de história): isca `roteiros/iscas/isca_17_rua.json` (CAM Rua Sem Saída 04:01, gato chama carro de app, nº 38) e `roteiros/corrida_01.json` (Corrida Noturna Ep. 1, estreia da série em história, gato em perigo e nunca ferido, nº 39). Propostos e aprovados pela equipe; renders um por vez.
+- **Revisor:**
+  - Isca: 1º render (47801080788) com a legenda em cima do rosto do gato (cenas 1 e 4, gato "perto" no centro). Corrigido com `foco [0.5, 0.78, 1.4]` (testado com quadro de prova). 2º render (47804203437) saiu com 27 s; 3º e último (47808017130) com ritmo 1.15 e pausa do susto 0.4: **23 s, voz Enceladus 97%**. Passou.
+  - História: 1º render (47802458521) com o mesmo problema nas cenas 1 e 5; corrigido igual. 2º render (47805485184): **58 s, voz Enceladus 95%**, cenários dentro do limite, esp_passageiro no susto. Passou. Ressalva: na cena 11 (gato escondido) a legenda encosta nas orelhas, sem tapar o rosto.
+- **Publicador:** vídeos nº 40 (Corrida Ep. 1) e nº 41 (CAM Rua Sem Saída) propostos e aprovados. **Fila com 8 itens: cobre seg 7/12 a qui 10/12**, 2 por dia, alternando protocolo e história.
+- **Diretor de Arte:** sem imagem nova (só arte existente). A cena `esp_loira_espelho` segue pedida; o Loira já está renderizado com a reserva.
+- **Mesa do Gerente:** "Aguardando" ficou só com o nº 29 (longo, sem data); os nº 25 a 28, 30 e 31 saíram de lá. No Histórico entraram as linhas de 06/12 (roteiros 25 a 31 e vídeos 32 a 37) e de 07/12 (38 a 41).
+- **Aviso no Telegram:** não mandado (sem problema, sem imagem faltando).
+- **Aprendizado (Revisor):** o gato em `tamanho: perto` e `posicao: centro` fica com o rosto na altura da legenda (y ≈ 0,72). Nas cenas com gato de perto, use `foco [0.5, 0.78, 1.4]` para levantar o rosto; no carro o motor força "perto" mesmo pedindo "medio".
+- **Ferramenta:** clone novo em /home/claude/terror-bot-git (add_repo não existe na sessão; o clone funcionou direto). Roteirista como subagente; os outros papéis em sequência.
