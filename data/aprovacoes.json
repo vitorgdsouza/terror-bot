@@ -1,5 +1,5 @@
 {
- "proximo": 32,
+ "proximo": 33,
  "itens": [
   {
    "id": 1,
@@ -495,6 +495,22 @@
    "status": "pendente",
    "motivo": "",
    "criado": "2026-11-29 10:30",
+   "decidido": ""
+  },
+  {
+   "id": 32,
+   "tipo": "video",
+   "agente": "Publicador",
+   "titulo": "Fita da Farmácia 03:17 (Fita 00)",
+   "arquivo": "roteiros/iscas/isca_14_farmacia0.json",
+   "run_id": "47723989801",
+   "resumo": "Fita da Farmácia 03:17 (Fita 00), revisada: VHS ok, Cliente aparece só no corte, 20 s. Faixa: seg 7/12 11h47.",
+   "titulo_youtube": "Fita 00: a câmera gravou a venda das 3h17... mas o balcão estava vazio 📼 #shorts",
+   "legenda": "Fita 00 (história de ficção). A primeira noite do Cliente das 3h17: a Bia vendeu hortelã e esparadrapo, sorriu, deu o troco... e na câmera não tinha ninguém no balcão. Você daria boa noite? 👇",
+   "tipo_video": "isca",
+   "status": "pendente",
+   "motivo": "",
+   "criado": "2026-12-07 00:47",
    "decidido": ""
   }
  ]
