@@ -1813,6 +1813,14 @@ def _acabamento(img: Image.Image) -> Image.Image:
     return Image.fromarray(b.clip(0, 255).astype(np.uint8))
 
 
+def _conversa(img, cena, t, dur, n, p):
+    from .astros_falam import q_conversa      # formato "Os astros conversam" (ESFR)
+    q_conversa(img, cena, t, dur, n, p)
+
+
+QUADROS["conversa"] = _conversa
+
+
 def quadro(cena: dict, t: float, dur: float, n: int) -> Image.Image:
     p = PALETAS.get(cena.get("_paleta", "noite"), PALETAS["noite"])
     tipo = cena.get("quadro", "texto")

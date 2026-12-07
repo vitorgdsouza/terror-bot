@@ -27,21 +27,28 @@ ESTILOS = {
     "curioso": ("Leia em português do Brasil como um apresentador jovem de vídeos de ciência e curiosidades: "
                 "voz animada, curiosa e clara, ritmo rápido e envolvente, com ênfase nas palavras e números surpreendentes, "
                 "pausas curtas só nas reticências"),
+    "conversa": ("Leia em português do Brasil esta conversa entre dois astros personagens de um vídeo curto de ciência: "
+                 "vozes expressivas e emotivas, como desenho animado para todas as idades, ritmo rápido, "
+                 "reagindo de verdade ao que o outro diz (surpresa, tristeza, carinho). Não leia os nomes antes dos dois-pontos"),
     "dramatica": ("Leia em português do Brasil, como narrador de uma história de terror: voz grave, intensa e "
                   "dramática, aumentando a tensão a cada frase e enfatizando as palavras fortes"),
 }
 
 
-def sintetizar(texto: str, destino: Path, voz: str = "Enceladus", estilo: str = "calma") -> Path:
-    """Gera um .wav (24 kHz mono) com a voz pedida. Devolve o caminho."""
+def sintetizar(texto: str, destino: Path, voz: str = "Enceladus", estilo: str = "calma",
+               falantes: dict | None = None) -> Path:
+    """Gera um .wav (24 kHz mono) com a voz pedida. Devolve o caminho.
+    falantes = {"Terra": "Puck", "Lua": "Kore"} (até 2): diálogo; o texto vem em linhas "Terra: ..."."""
     chave = env("GEMINI_API_KEY")
     instrucao = ESTILOS.get(estilo, estilo)
+    if falantes:
+        fala = {"multiSpeakerVoiceConfig": {"speakerVoiceConfigs": [
+            {"speaker": nome, "voiceConfig": {"prebuiltVoiceConfig": {"voiceName": v}}} for nome, v in falantes.items()]}}
+    else:
+        fala = {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": voz}}}
     corpo = {
         "contents": [{"parts": [{"text": f"{instrucao}:\n\n{texto}"}]}],
-        "generationConfig": {
-            "responseModalities": ["AUDIO"],
-            "speechConfig": {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": voz}}},
-        },
+        "generationConfig": {"responseModalities": ["AUDIO"], "speechConfig": fala},
     }
     erros = []
     for modelo in MODELOS:
@@ -235,7 +242,12 @@ def narrar_roteiro(roteiro: dict, cfg: dict, pasta: Path) -> list[dict]:
         bruto = pasta / f"narracao_bruta_{tomada}.wav"
         candidato = pasta / f"narracao_{tomada}.wav"
         try:
-            sintetizar(" ".join(cenas), bruto, voz, estilo)
+            falantes = roteiro.get("falantes")
+            if falantes:                                   # "Os astros conversam": diálogo com 2 vozes
+                texto = "\n".join(f"{c.get('fala')}: {t}" for c, t in zip(roteiro["cenas"], cenas))
+                sintetizar(texto, bruto, voz, "conversa", falantes)
+            else:
+                sintetizar(" ".join(cenas), bruto, voz, estilo)
         except Exception as e:
             if melhor is None:
                 raise

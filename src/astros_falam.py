@@ -75,9 +75,14 @@ EXPRESSOES = {
 }
 
 
-def rosto(img: Image.Image, cx: float, cy: float, R: float, expr: str = "fala", olhar=(0.0, 0.0)) -> None:
+def rosto(img: Image.Image, cx: float, cy: float, R: float, expr: str = "fala", olhar=(0.0, 0.0),
+          boca_amp: float = 1.0, piscar: float = 0.0) -> None:
     """Desenha olhos, sobrancelhas e boca de desenho sobre o astro (centro cx,cy e raio R)."""
     aberto, (ang, alt), (boca, ab), lagrima = EXPRESSOES[expr]
+    if boca in ("aberta", "o"):
+        ab = ab * (0.12 + 0.88 * boca_amp)
+    if piscar > 0:
+        aberto = min(aberto, 0.79 - 0.7 * piscar)
     camada = Image.new("RGBA", img.size, (0, 0, 0, 0))
     d = ImageDraw.Draw(camada)
     ro = R * 0.2                       # raio do olho
@@ -118,7 +123,6 @@ def rosto(img: Image.Image, cx: float, cy: float, R: float, expr: str = "fala", 
         d.arc((cx - bw * 0.6, by, cx + bw * 0.6, by + bw * 0.8), 200, 340, fill=(50, 15, 30, 255), width=int(R * 0.04))
     elif boca == "torto":
         d.arc((cx - bw * 0.9, by - bw * 0.5, cx + bw * 0.5, by + bw * 0.3), 20, 120, fill=(50, 15, 30, 255), width=int(R * 0.04))
-    sombra = camada.split()[3].filter(ImageFilter.GaussianBlur(R * 0.01))
     img.alpha_composite(camada)
 
 
@@ -148,6 +152,78 @@ def rotulo(img: Image.Image, titulo: str, pilula: str, y: int, cor=AMARELO) -> N
 
 
 # ---------- quadros ----------
+_CACHE: dict = {}
+
+
+def _sprite(nome: str, R: int) -> Image.Image:
+    k = (nome, R)
+    if k not in _CACHE:
+        _CACHE[k] = astro(nome, R)
+    return _CACHE[k]
+
+
+def _ceu_cache() -> Image.Image:
+    if "ceu" not in _CACHE:
+        _CACHE["ceu"] = _ceu(W, H).convert("RGBA")
+    return _CACHE["ceu"]
+
+
+def _amp_boca(palavras: list, t: float) -> float:
+    """Abertura da boca agora: abre e fecha enquanto há palavra sendo dita (sílabas ~ 7 por segundo)."""
+    for w in palavras or []:
+        if w["inicio"] - 0.03 <= t <= w["fim"]:
+            return 0.35 + 0.65 * abs(math.sin((t - w["inicio"]) * math.pi * 7))
+    return 0.0
+
+
+def _piscada(t: float, n: int) -> float:
+    ciclo = 3.1 + (n % 7) * 0.13
+    f = (t + (n % 5) * 0.4) % ciclo
+    return max(0.0, 1 - abs(f - 0.09) / 0.09) if f < 0.18 else 0.0
+
+
+NOMES = {"terra": "terra", "lua": "lua", "sol": "sol", "gigante": "gigante"}
+
+
+def q_conversa(img: Image.Image, cena: dict, t: float, dur: float, n: int, p=None) -> None:
+    tela = _ceu_cache().copy()
+    _desenha(tela, cena, t, dur, n)
+    img.paste(tela.convert(img.mode))
+
+
+def _desenha(img: Image.Image, cena: dict, t: float, dur: float, n: int) -> None:
+    """Quadro "conversa" do motor (src/voce.py). Campos da cena:
+      fala      nome de quem fala (casa com "falantes" do roteiro; define a voz)
+      quem      astro na tela (terra | lua | sol | gigante); padrão: o nome de "fala" em minúsculas
+      expr      fala | choque | triste | feliz | tedio | malicia;  "olhar": [x, y] de -1 a 1;  "lado": -1..1
+      ouvindo   true = close de reação de quem NÃO está falando (boca parada)
+      modo      "aberto": plano no espaço com "astros": [[nome, x, y, raio, expr|null], ...], "titulo", "pilula", "cor"
+    """
+    palavras = cena.get("_palavras") or []
+    if cena.get("modo") == "aberto":
+        for i, (nome, x, y, R, expr) in enumerate(cena.get("astros", [])):
+            boia = math.sin(t * 1.3 + i) * 8
+            a = _sprite(nome, int(R))
+            img.alpha_composite(a, (int(x - a.width / 2), int(y + boia - a.height / 2)))
+            if expr:
+                fal = NOMES.get(str(cena.get("fala", "")).lower()) == nome
+                rosto(img, x, y + boia, R, expr, boca_amp=_amp_boca(palavras, t) if fal else 0.0, piscar=_piscada(t, n + i))
+        if cena.get("titulo"):
+            cor = {"amarelo": AMARELO, "vermelho": VERMELHO, "ciano": CIANO}.get(cena.get("cor", "amarelo"), AMARELO)
+            entra = min(1.0, t / 0.35)
+            rotulo(img, str(cena["titulo"]).upper(), cena.get("pilula", ""), int(H * 0.52 + (1 - entra) * 40), cor)
+        return
+    quem = cena.get("quem") or NOMES.get(str(cena.get("fala", "")).lower(), "terra")
+    R = 820
+    a = _sprite(quem, R)
+    lado = float(cena.get("lado", 0))
+    cx = W / 2 + lado * 180
+    cy = H * 0.62 + math.sin(t * 1.1) * 10
+    img.alpha_composite(a, (int(cx - a.width / 2), int(cy - a.height / 2)))
+    amp = 0.0 if cena.get("ouvindo") else _amp_boca(palavras, t)
+    rosto(img, cx, cy, R, cena.get("expr", "fala"), tuple(cena.get("olhar", (0, 0))), amp, _piscada(t, n))
+
+
 def quadro_fala(quem: str, expr: str, linhas, olhar=(0, 0), lado: int = 0) -> Image.Image:
     """Close gigante: o astro ocupa a tela e vaza pelas bordas."""
     img = _ceu(W, H).convert("RGBA")

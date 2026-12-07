@@ -58,7 +58,7 @@ def _ceu(W: int, H: int) -> Image.Image:
     return img
 
 
-ARTE_HORIZONTAL = {"venus", "lua_some", "sem_traje", "buraco_negro", "fermi", "bussola", "sinal", "megatsunami", "raio", "tunguska"}                               # artes que têm composição própria em 16:9
+ARTE_HORIZONTAL = {"conversa", "venus", "lua_some", "sem_traje", "buraco_negro", "fermi", "bussola", "sinal", "megatsunami", "raio", "tunguska"}                               # artes que têm composição própria em 16:9
 
 
 def arte(r: dict, W: int = 1080, H: int = 1920) -> Image.Image:
@@ -89,6 +89,25 @@ def arte(r: dict, W: int = 1080, H: int = 1920) -> Image.Image:
         d.ellipse((cx - rr, cy - rr, cx + rr, cy + rr), fill=(225, 30, 40), outline=(255, 255, 255), width=12)
         for dx in (-42, 22):
             d.rounded_rectangle((cx + dx, cy - 58, cx + dx + 22, cy + 58), radius=6, fill=(255, 255, 255))
+    elif tipo == "conversa":                                    # "Os astros conversam": Terra chorando, Lua indo embora
+        from .astros_falam import rosto
+        deitada = W > H
+        R = int(H * 0.36) if deitada else int(min(W, H * 0.62) * 0.44)
+        t = terra(R)
+        cx, cy = (int(W * 0.72), int(H * 0.64)) if deitada else (int(W * 0.40), int(H * 0.66))
+        img.alpha_composite(t, (cx - t.width // 2, cy - t.height // 2))
+        rosto(img, cx, cy, R, "choque", (0.6, -0.5))
+        r2 = int(R * 0.36)
+        lx, ly = (int(W * 0.91), int(H * 0.2)) if deitada else (int(W * 0.80), int(H * 0.40))
+        rastro = Image.new("RGBA", img.size, (0, 0, 0, 0))
+        dr = ImageDraw.Draw(rastro)
+        for k in range(3):                                      # linhas de movimento: ela está se afastando
+            yy = ly - r2 * 0.5 + k * r2 * 0.5
+            dr.line((lx - r2 * 2.6, yy, lx - r2 * 1.25, yy), fill=(200, 220, 255, 170), width=max(4, r2 // 10))
+        img.alpha_composite(rastro)
+        lu = lua(r2)
+        img.alpha_composite(lu, (lx - lu.width // 2, ly - lu.height // 2))
+        rosto(img, lx, ly, r2, "triste", (-0.7, 0.3))
     elif tipo == "lua_some":
         _lua_some(img, W, H)
     elif tipo == "sem_traje":
