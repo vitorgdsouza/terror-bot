@@ -115,8 +115,10 @@ def rosto(img: Image.Image, cx: float, cy: float, R: float, expr: str = "fala", 
         d.chord((cx - bw, by - bw * ab * 0.6, cx + bw, by + bw * ab * 1.4), 0, 180, fill=(70, 15, 30, 255))
         d.chord((cx - bw * 0.55, by + bw * ab * 0.5, cx + bw * 0.55, by + bw * ab * 1.35), 180, 360, fill=(255, 130, 160, 255))
     elif boca == "o":
-        d.ellipse((cx - bw * 0.55, by - bw * 0.5, cx + bw * 0.55, by + bw * ab * 1.2), fill=(70, 15, 30, 255))
-        d.chord((cx - bw * 0.35, by + bw * 0.3, cx + bw * 0.35, by + bw * ab * 1.15), 180, 360, fill=(255, 130, 160, 255))
+        fundo = by + bw * max(ab * 1.2, 0.0)
+        d.ellipse((cx - bw * 0.55, by - bw * 0.5, cx + bw * 0.55, max(fundo, by - bw * 0.2)), fill=(70, 15, 30, 255))
+        if ab > 0.4:
+            d.chord((cx - bw * 0.35, by + bw * 0.3, cx + bw * 0.35, by + bw * ab * 1.15), 180, 360, fill=(255, 130, 160, 255))
     elif boca == "sorriso":
         d.arc((cx - bw, by - bw * 0.8, cx + bw, by + bw * 0.6), 20, 160, fill=(50, 15, 30, 255), width=int(R * 0.045))
     elif boca == "triste":
