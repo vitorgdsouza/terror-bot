@@ -931,3 +931,6 @@
 - **Mesa do Gerente:** sem mudança (nada entrou na fila nesta rodada).
 - **Aviso no Telegram:** não mandado.
 - **Para a rodada das 07h23 de amanhã:** produzir **sex 11/12** (isca + protocolo).
+
+## 07/12 (18h41): conferência do agendamento da tarde (Publicador)
+- O cron das 18h31 não tinha rodado até 18h40 (atraso do GitHub, igual ao da manhã). Disparei `agendar` turno tarde (run 47925640678): **Protocolo 13º Andar** subiu (QYbvBWFSRBY) e foi agendado para **18h47**. Se o cron atrasado rodar depois, a trava `_ja_postou` impede post duplo.
