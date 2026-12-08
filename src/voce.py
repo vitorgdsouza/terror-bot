@@ -9549,8 +9549,8 @@ def _chuva(img, cena, t, dur, n, p):
             d.line((cx_ - 280, cy_ - 60 + k * 50, cx_ + 280, cy_ - 60 + k * 50), fill=(190, 176, 150), width=3)
         if cena.get("medida"):
             _centro_texto(d, cx_, cy_ - 140, str(cena["medida"]).upper(), _fit_larg(d, str(cena["medida"]).upper(), 84, 600), (60, 50, 40))
-        if u > 0.45 and not cena.get("sem_carimbo"):
-            k_ = _suave((u - 0.45) / 0.15)
+        if u > 0.6 and not cena.get("sem_carimbo"):
+            k_ = _suave((u - 0.6) / 0.12)
             s = 1.6 - 0.6 * k_
             d.rounded_rectangle((cx_ - 230 * s, cy_ + 40 - 90 * s, cx_ + 230 * s, cy_ + 40 + 90 * s), radius=20, outline=(220, 30, 40, int(255 * k_)), width=14)
             _centro_texto(d, cx_, cy_ + 40, "ERRO", _f(int(130 * s)), (220, 30, 40, int(255 * k_)))
