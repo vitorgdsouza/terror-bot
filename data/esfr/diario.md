@@ -616,3 +616,4 @@
 - **Testar depois:** "Os astros conversam" 46 x 49 contra a média (se os dois passarem, vira série fixa com mais 1 por semana); se "objeto curioso + número" (piche) repete; se os inscritos voltam a subir. **Ideias sem uso:** Son Doong, Parker Solar Probe (pesquisa no diário de 07/12), Júpiter guarda-costas e Plutão rebaixado (para a série dos astros), Atacama, raio globular, vulcão de lama.
 - **Vídeo longo:** hoje é terça; segue o plano de domingo (06/12).
 - 08/12 12h03: Monte Olimpo agendado para 12h17 (run 48088951300, id xiE-7rs6FOY, thumb ok; o run esperou ficar público e reaplicou a thumb). Hoje: 1 de 3. Fila com 6 (Lua conversa, rajada, baleia, chuva, Marte, andorinha). Próximo: Lua conversa às 16h17.
+- 08/12 16h03: Lua conversa ("Os astros conversam" nº 1) agendada para 16h17 (run 48137637734, id TJSsvueOIXk, thumb ok; reaplicada no vídeo público às 16h18, 200). Hoje: 2 de 3. Fila com 5 (rajada, baleia, chuva, Marte, andorinha). Próximo: rajada às 20h17.
