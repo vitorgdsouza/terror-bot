@@ -1,5 +1,5 @@
 {
- "proximo": 42,
+ "proximo": 43,
  "itens": [
   {
    "id": 1,
@@ -656,6 +656,22 @@
    "motivo": "",
    "criado": "2026-12-07 11:20",
    "decidido": "2026-12-07 11:21"
+  },
+  {
+   "id": 42,
+   "tipo": "roteiro",
+   "agente": "Roteirista",
+   "titulo": "CAM Garagem 03:58",
+   "arquivo": "roteiros/iscas/isca_18_garagem_app.json",
+   "run_id": "",
+   "resumo": "Isca CFTV/dashcam de sex 11/12 11h47 que puxa o Protocolo do Banco de Trás: gato no 1º quadro encara um carro de app, o cinto de trás clica sozinho; susto esp_passageiro e virada. Pergunta: Você avisaria o motorista?",
+   "titulo_youtube": "3h58: esse gato encara o mesmo carro toda noite... e o cinto de trás clicou 🐈 #shorts",
+   "legenda": "Câmera da garagem, 3h58 (história de ficção). Toda noite o gato encara o mesmo carro de aplicativo. Ninguém dentro... até o cinto de trás clicar. Às quatro, o dono saiu dirigindo. Hoje às 18h47, o Protocolo do Banco de Trás. Você avisaria o motorista? 👇",
+   "tipo_video": "isca",
+   "status": "pendente",
+   "motivo": "",
+   "criado": "2026-12-08 10:28",
+   "decidido": ""
   }
  ]
 }
