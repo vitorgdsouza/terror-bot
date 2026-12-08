@@ -611,7 +611,7 @@
   - 50 chuva: run **48065835039**, 49 s, Puck **98%**.
   - 51 andorinha: run **48067035008**, 50 s, Puck **96%**.
   - Prévias conferidas: números na tela = narração (4,3 bi, 19%, 17%, 1,6 km, 87%, 100 g; 1966, 1.825 mm, 1,8 m, 1.144 mm em 12 h, 650 mm, 1952: 1.870 mm, 2007, quase 4 m; ~100 g, 29, 96.000 km, 91.000, 34 anos, 3 milhões de km, quase 4 idas e voltas). Texto dentro da tela e fora da faixa da legenda. **Detalhes aceitos:** no 50, o carimbo "ERRO" entra um pouco antes da palavra "erro" (já ajustado no motor para entrar mais tarde); no 51, o explorador do gancho aponta em vez de reagir com medo.
-  - Cota de voz hoje: 7 chamadas de TTS (3 do 49, 2 do 50, 1 do 51 + nenhum 429).
+  - Cota de voz hoje: 6 chamadas de TTS (3 do 49, 2 do 50, 1 do 51), nenhum 429.
 - **Fila: 7** (Monte Olimpo hoje 12h17, Lua conversa, rajada, baleia, chuva, Marte, andorinha). Meta batida (6 depois do post das 12h17). Lua conversa (hoje 16h17) e Marte conversa (amanhã 20h17) ficaram separados por 1 dia e meio; os dois bichos (baleia e andorinha) separados.
 - **Testar depois:** "Os astros conversam" 46 x 49 contra a média (se os dois passarem, vira série fixa com mais 1 por semana); se "objeto curioso + número" (piche) repete; se os inscritos voltam a subir. **Ideias sem uso:** Son Doong, Parker Solar Probe (pesquisa no diário de 07/12), Júpiter guarda-costas e Plutão rebaixado (para a série dos astros), Atacama, raio globular, vulcão de lama.
 - **Vídeo longo:** hoje é terça; segue o plano de domingo (06/12).
