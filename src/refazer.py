@@ -56,10 +56,13 @@ def main():
                         "-frames:v", "1", "-q:v", "4", str(destino)])
     import time
     canal = {"esfr": "[E Se Fosse Real?] "}.get(r.get("canal", ""), "")
-    telegram.enviar_video(final, f"{canal}{r['titulo']} ({'versão ajustada ' if not arq else ''}{time.strftime('%H:%M', time.localtime(time.time() - 3 * 3600))})")
-    telegram.enviar_textos_post(r, cfg, canal)
-    from .thumb import enviar_thumbs
-    enviar_thumbs(r, TRAB / "thumbs")
+    try:                                                # o Telegram às vezes derruba a conexão; o vídeo já está pronto e
+        telegram.enviar_video(final, f"{canal}{r['titulo']} ({'versão ajustada ' if not arq else ''}{time.strftime('%H:%M', time.localtime(time.time() - 3 * 3600))})")
+        telegram.enviar_textos_post(r, cfg, canal)       # precisa virar artifact mesmo assim (senão o render se perde)
+        from .thumb import enviar_thumbs
+        enviar_thumbs(r, TRAB / "thumbs")
+    except Exception as e:
+        log(f"Envio ao Telegram falhou ({e}); o vídeo segue pronto no artifact")
     if canal:                                           # o canal 2 é separado: nunca vira o "pendente" do /postar do terror
         telegram.enviar_mensagem(f"{canal}Este vídeo é do canal E Se Fosse Real? e sai pela fila dele (12h17 e 20h17).")
         return
