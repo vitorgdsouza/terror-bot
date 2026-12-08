@@ -1,0 +1,117 @@
+{
+  "formato": "voce",
+  "paleta": "ciencia",
+  "parte": "E SE...",
+  "tipo": "historia",
+  "clima": "curioso",
+  "voz": "Puck",
+  "canal": "esfr",
+  "personagem": "explorador",
+  "trilha": "propria",
+  "trilha_volume": 0.3,
+  "titulo": "E se você voasse o que esse passarinho voa num ano?",
+  "titulo_youtube": "Esse PASSARINHO de 100 g voou 96 MIL KM em 1 ano 🐦 #shorts",
+  "thumb_arte": "andorinha",
+  "thumb_texto": "E SE VOCÊ VOASSE|O QUE ELA VOA?",
+  "legenda_post": "A andorinha-do-ártico pesa só uns 100 gramas (Universidade de Newcastle; IFLScience) e faz a migração mais longa já registrada entre as aves. Em 2015, pesquisadores prenderam geolocalizadores em 29 andorinhas nas Ilhas Farne, na costa de Northumberland, na Inglaterra (Universidade de Newcastle). Uma delas saiu em 25 de julho de 2015, desceu pela costa oeste da África, cruzou o sul do Oceano Índico, chegou à Antártida e seguiu até o Mar de Weddell, onde ficou de fevereiro a março de 2016. Depois voltou subindo pela costa oeste da África. No total: 96.000 km de ida e volta em um ano, o recorde de migração. O recorde anterior era de 91.000 km, de uma ave dos Países Baixos (Universidade de Newcastle; IFLScience). Já se viu uma andorinha-do-ártico viver 34 anos (National Wildlife Federation). Na vida toda, a recordista pode voar até 3 milhões de km, o equivalente a quase quatro idas e voltas até a Lua (Universidade de Newcastle). Você acompanharia ela? 👇\n\nFontes: Universidade de Newcastle (\"Arctic terns' record-breaking migration\", jun/2016); IFLScience (\"Arctic Tern Smashes Record For Longest Migration Ever By Flying 96,000 Kilometers\", jun/2016); National Wildlife Federation (\"Arctic Tern\").\n#ciencia #animais #aves #migracao #recorde #antartida #curiosidades #ese",
+  "cenas": [
+    {
+      "narracao": "E se você tivesse que voar o que esse passarinho voa num ano?",
+      "quadro": "andorinha",
+      "thumb": true
+    },
+    {
+      "narracao": "É a andorinha-do-ártico. Ela pesa só uns cem gramas.",
+      "quadro": "andorinha",
+      "modo": "apresenta",
+      "medida": "~100 G"
+    },
+    {
+      "narracao": "Em dois mil e quinze, cientistas puseram rastreadores em vinte e nove delas, numa ilha da Inglaterra.",
+      "quadro": "andorinha",
+      "modo": "rastreador",
+      "ate": 29,
+      "medida": "29 ANDORINHAS"
+    },
+    {
+      "narracao": "Uma saiu em julho e desceu pela costa da África.",
+      "quadro": "andorinha",
+      "modo": "mapa",
+      "de": 0,
+      "ate": 0.27
+    },
+    {
+      "narracao": "Cruzou o Oceano Índico e chegou na Antártida.",
+      "quadro": "andorinha",
+      "modo": "mapa",
+      "de": 0.27,
+      "ate": 0.6
+    },
+    {
+      "narracao": "Depois, voltou pra casa.",
+      "quadro": "andorinha",
+      "modo": "mapa",
+      "de": 0.6,
+      "ate": 1.0
+    },
+    {
+      "narracao": "No total: noventa e seis mil quilômetros em um ano.",
+      "quadro": "numero",
+      "de": 0,
+      "ate": 96000,
+      "unidade": "KM",
+      "rotulo": "EM 1 ANO",
+      "atras": {
+        "quadro": "andorinha",
+        "modo": "mapa",
+        "de": 1.0,
+        "ate": 1.0
+      }
+    },
+    {
+      "narracao": "O recorde anterior era de noventa e um mil.",
+      "quadro": "andorinha",
+      "modo": "compara",
+      "itens": [
+        [
+          "Recorde anterior",
+          91000
+        ],
+        [
+          "Ela",
+          96000
+        ]
+      ]
+    },
+    {
+      "narracao": "Foi a maior migração de ave já registrada.",
+      "quadro": "andorinha",
+      "modo": "recorde"
+    },
+    {
+      "narracao": "E uma andorinha dessas já chegou a viver trinta e quatro anos.",
+      "quadro": "andorinha",
+      "modo": "anos",
+      "ate": 34
+    },
+    {
+      "narracao": "Na vida toda, ela pode voar até três milhões de quilômetros.",
+      "quadro": "andorinha",
+      "modo": "lua",
+      "ate": 3.8,
+      "medida": "ATÉ 3 MILHÕES DE KM"
+    },
+    {
+      "narracao": "Quase quatro idas e voltas até a Lua!",
+      "quadro": "andorinha",
+      "modo": "lua",
+      "ate": 3.8,
+      "medida": "QUASE 4 IDAS E VOLTAS"
+    },
+    {
+      "narracao": "Você teria fôlego pra acompanhar ela? Sim ou não?",
+      "quadro": "andorinha",
+      "pergunta": true
+    }
+  ]
+}

@@ -62,6 +62,8 @@ Ciência (paleta "ciencia", canal E Se Fosse Real?):
   tardigrado   o tardígrado (urso-d'água) que voltou vivo do espaço; ele flutuando sobre a Terra e você ("pergunta"); modos "apresenta", "tamanho", "patas", "seca", "tun", "foguete", "orbita", "gota", "acorda", "uv", "ovos"; "medida"
   vento        a rajada de vento recorde (408 km/h, Ilha Barrow, 1996); você na ilha no ciclone ("pergunta"); modos "mapa" ("ciclone"), "ciclone", "anemometro" ("medida"), "escala" ("itens"), "redemoinho", "checagem", "estrago", "sonda", "recorde"
   baleia       a baleia-azul (o maior animal que já existiu); você mergulhando e ela passando ("pergunta"); modos "dino", "tamanho", "elefantes" ("ate"), "lingua", "coracao", "batida", "krill", "filhote", "cresce", "canto", "caca", "hoje"; "medida"
+  chuva        a maior chuva em 24 h (Foc-Foc, ilha da Reunião, 1966); você na trilha no temporal, a água subindo ("pergunta"); modos "mapa", "ciclone" ("medida"), "tanque" ("ate"/"altura" em metros; você dentro e a água subindo), "relogio" (12 h + tanque), "montanha" (o ar do mar sobe o morro e chove), "compara" ("itens": [[nome, mm], ...]), "erro" ("medida": a ficha carimbada), "recorde"; "medida"
+  andorinha    a andorinha-do-ártico (96 mil km num ano); você no penhasco e as aves passando ("pergunta"); modos "apresenta", "rastreador" ("ate"), "mapa" ("de"/"ate" 0 a 1 da rota ida e volta), "compara" ("itens"), "anos" ("ate"), "lua" ("ate" viagens), "recorde"; "medida"
 Em qualquer cena: "foco": [x, y, zoom] (close fixo), "seguir": true (close acompanhando quem cai, no terra_corte), "alerta": true (borda vermelha piscando), "susto": true (tremor), "texto_topo": "aviso no alto".
 """
 import math
@@ -9330,3 +9332,465 @@ def _baleia(img, cena, t, dur, n, p):
 
 
 QUADROS.update({"baleia": _baleia})
+
+
+# ---------------------------------------------------------------- chuva (a maior chuva em 24 h: Foc-Foc, ilha da Reunião, 1966)
+def _fit_larg(d, txt, px, larg):
+    """Fonte que cabe em "larg" pixels."""
+    while px > 24 and d.textlength(txt, font=_f(px)) > larg:
+        px -= 3
+    return _f(px)
+
+
+def _chuva_forte(d, t, forca=1.0, n=120, y0=0.0, y1=1.0, cor=(210, 228, 245)):
+    """Chuva torrencial quase vertical, em camadas (gotas longas na frente, finas atrás)."""
+    for k in range(int(n * forca)):
+        rnd = random.Random(k + 9100)
+        perto = rnd.random()
+        vel = 2200 + 1600 * perto
+        x = (rnd.random() * (W + 200) + t * 160) % (W + 200) - 100
+        y = (rnd.random() * H + t * vel) % (H * (y1 - y0) + 200) + H * y0 - 100
+        comp = 50 + 90 * perto
+        d.line((x, y, x + comp * 0.12, y + comp), fill=cor + (int(70 + 90 * perto),), width=2 + int(2 * perto))
+
+
+def _respingos(d, chao, t, n=26):
+    """Respingos das gotas batendo no chão ou na água."""
+    for k in range(n):
+        rnd = random.Random(k + 9200)
+        f = (t * 3 + rnd.random()) % 1
+        x = rnd.random() * W
+        y = chao + rnd.random() * 30
+        r = 6 + 26 * f
+        _el(d, x, y, r, r * 0.3, outline=(220, 236, 250, int(200 * (1 - f))), width=3)
+
+
+def _morros_reuniao(img, d, chao, t, nevoa=1.0):
+    """Ilha da Reunião vista de dentro: céu de chuva, paredões verdes íngremes com cachoeiras e nuvens presas no alto."""
+    img.paste(_gradiente([(54, 66, 84), (96, 112, 126), (140, 152, 160)], 0, int(chao)), (0, 0))
+    camadas = [((70, 98, 92), 0.18, 7), ((48, 84, 64), 0.30, 3), ((30, 66, 44), 0.44, 11)]
+    for cor, alt, sd in camadas:
+        rnd = random.Random(sd)
+        pts = [(-20, chao)]
+        for k in range(13):
+            x = -20 + k * (W + 40) / 12
+            pico = chao - H * alt * (0.55 + 0.45 * rnd.random())
+            pts.append((x, pico))
+        pts.append((W + 20, chao))
+        d.polygon(pts, fill=cor)
+        for k in range(1, len(pts) - 2, 3):                          # cachoeiras descendo os paredões
+            x, y = pts[k]
+            for j in range(3):
+                yy = y + 30 + ((t * 420 + j * 60) % (chao - y - 30 if chao - y > 60 else 60))
+                d.line((x + 6, y + 30, x + 6, chao), fill=(220, 236, 244, 60), width=7)
+                d.line((x + 6, yy, x + 6, yy + 40), fill=(240, 248, 255, 140), width=7)
+    for k in range(9):                                               # nuvens presas no topo dos morros
+        rnd = random.Random(k + 9300)
+        x = (rnd.random() * (W + 400) + t * 30) % (W + 400) - 200
+        y = chao - H * (0.32 + 0.16 * rnd.random())
+        _el(d, x, y, 300, 70, fill=(120, 132, 146, int(120 * nevoa)))
+        _el(d, x + 80, y - 30, 200, 50, fill=(170, 180, 190, int(70 * nevoa)))
+
+
+def _chao_lama(d, chao, t, agua=0.0):
+    """Trilha de lama com poças; "agua" (0 a 1) sobe uma lâmina de água barrenta."""
+    img = d._image
+    img.paste(_gradiente([(92, 70, 50), (64, 46, 34), (34, 24, 18)], 0, int(H - chao)), (0, int(chao)))
+    for k in range(12):
+        rnd = random.Random(k + 9400)
+        _el(d, rnd.random() * W, chao + 40 + rnd.random() * (H - chao) * 0.4, 90 + 60 * rnd.random(), 16, fill=(120, 140, 150, 120))
+    if agua > 0:
+        y = chao - agua * H * 0.12
+        d.rectangle((0, y, W, H), fill=(120, 96, 64, 170))
+        for k in range(8):
+            x = (k * 160 + t * 80) % (W + 160) - 80
+            d.arc((x - 70, y - 10, x + 70, y + 10), 200, 340, fill=(220, 210, 190, 160), width=4)
+
+
+def _madagascar(d, ox, oy, s, cor=(120, 160, 90)):
+    """Contorno simples de Madagascar (comprida, inclinada), s = altura em pixels."""
+    pts = [(0.62, 0.0), (0.72, 0.08), (0.8, 0.25), (0.84, 0.42), (0.76, 0.62), (0.64, 0.82), (0.5, 1.0), (0.3, 0.97),
+           (0.22, 0.82), (0.2, 0.62), (0.26, 0.46), (0.36, 0.3), (0.48, 0.14)]
+    poli = [(ox + x * s * 0.42, oy + y * s) for x, y in pts]
+    d.polygon([(x + 8, y + 10) for x, y in poli], fill=(6, 24, 50, 140))
+    d.polygon(poli, fill=cor)
+    d.line(poli + [poli[0]], fill=(220, 236, 200), width=4)
+
+
+def _tanque(d, x, chao, larg, alt, frac, p, marcas=None, cor_agua=(70, 150, 230)):
+    """Tanque de vidro (pluviômetro gigante) com água subindo até "frac" (0 a 1 da altura). marcas: [(frac, txt)]."""
+    topo = chao - alt
+    nivel = chao - alt * max(0.0, min(1.0, frac))
+    d.rectangle((x - larg / 2, nivel, x + larg / 2, chao), fill=cor_agua + (150,))
+    d.rectangle((x - larg / 2, nivel, x + larg / 2, nivel + 10), fill=(200, 230, 255, 200))
+    d.rectangle((x - larg / 2, topo, x + larg / 2, chao), outline=(230, 240, 250, 220), width=6)
+    d.line((x - larg / 2 + 16, topo + 20, x - larg / 2 + 16, chao - 20), fill=(255, 255, 255, 90), width=8)
+    for k in range(11):                                              # régua na lateral
+        y = chao - alt * k / 10
+        d.line((x + larg / 2, y, x + larg / 2 + (34 if k % 5 == 0 else 18), y), fill=(255, 255, 255), width=4)
+    for f, txt in (marcas or []):
+        y = chao - alt * f
+        d.line((x - larg / 2 - 20, y, x + larg / 2 + 40, y), fill=p["acento"], width=5)
+        d.text((x + larg / 2 + 48, y - 30), txt, font=_f(46, True), fill=p["acento"])
+    return nivel
+
+
+def _chuva(img, cena, t, dur, n, p):
+    """A maior chuva já medida em 24 h (Foc-Foc, ilha da Reunião, ciclone Denise, 1966). Sem modo: você na trilha
+    dos paredões verdes debaixo do temporal, a água subindo ("pergunta"). Modos: "mapa" (Oceano Índico com Madagascar
+    e a ilha piscando), "ciclone" (a espiral girando sobre a ilha vista de cima; "medida"), "tanque" (você dentro de um
+    tanque de vidro e a água subindo até passar da cabeça; "ate" em metros, "altura" do tanque em metros; "medida"),
+    "relogio" (o relógio de 12 horas girando e o tanque enchendo; "medida"), "montanha" (corte: o vento do mar sobe o
+    morro, a nuvem se forma e despeja no alto), "compara" (dois tanques: "itens": [[nome, mm], [nome, mm]]), "erro" (a
+    ficha antiga carimbada "ERRO"; "medida"), "recorde" (a medalha na chuva). "rotulo" em todos."""
+    d = ImageDraw.Draw(img, "RGBA")
+    modo = cena.get("modo", "")
+    u = t / max(0.1, dur)
+    chao = H * 0.74
+    if modo == "mapa":
+        img.paste(_gradiente([(8, 40, 86), (16, 72, 130), (8, 40, 86)]), (0, 0))
+        for k in range(30):
+            y = (k * 70 + t * 20) % H
+            d.line((0, y, W, y + 20), fill=(255, 255, 255, 10), width=2)
+        d.polygon([(0, 0), (W * 0.36, 0), (W * 0.3, H * 0.12), (W * 0.12, H * 0.2), (0, H * 0.22)], fill=(150, 120, 80))   # costa da África
+        _madagascar(d, W * 0.06, H * 0.26, H * 0.42)
+        ix, iy = W * 0.66, H * 0.46                                  # a ilha da Reunião, a leste
+        _el(d, ix, iy, 22, 18, fill=(60, 130, 70))
+        pul = 1 + 0.25 * math.sin(t * 6)
+        _el(d, ix, iy, 60 * pul, 60 * pul, outline=p["acento"], width=10)
+        d.line((ix + 20, iy - 60, ix + 60, iy - 170), fill=p["acento"], width=6)
+        _centro_texto(d, min(W * 0.74, ix + 60), iy - 230, "ILHA DA REUNIÃO", _f(56), p["acento"])
+        _centro_texto(d, W * 0.62, H * 0.64, "OCEANO ÍNDICO", _f(58), (120, 170, 220))
+    elif modo == "ciclone":
+        img.paste(_gradiente([(6, 30, 60), (12, 50, 90)]), (0, 0))
+        ix, iy = W * 0.5, H * 0.4
+        _el(d, ix, iy, 40, 32, fill=(70, 130, 70))
+        chega = _suave(u / 0.7)
+        _ciclone_cima(d, ix - W * 0.45 * (1 - chega), iy + H * 0.08 * (1 - chega), W * 0.44, t)
+        if cena.get("medida"):
+            _rotulo_caixa(d, H * 0.68, str(cena["medida"]).upper(), p)
+    elif modo in ("tanque", "relogio"):
+        _morros_reuniao(img, d, chao, t, 0.8)
+        _chao_lama(d, chao, t)
+        _chuva_forte(d, t, 1.0, 110)
+        ate, alt_m = float(cena.get("ate", 1.825)), float(cena.get("altura", 2.0))
+        enche = _suave(u / 0.75)
+        if modo == "tanque":
+            alt_px = H * 0.56
+            px_m = alt_px / alt_m
+            x = W * 0.42
+            pessoa_alt = 1.75 * px_m * 0.97
+            _pessoa(d, x, chao - 6, pessoa_alt, p["fig"], t, "tremendo" if enche > 0.5 else "parado", fundo=p["fundo"])
+            _tanque(d, x, chao, W * 0.5, alt_px, enche * ate / alt_m, p)
+            for k in range(4):                                       # bolhas: você embaixo d'água
+                if enche > 0.8:
+                    f = (t * 0.8 + k / 4) % 1
+                    _el(d, x + 20 + math.sin(f * 8) * 8, chao - pessoa_alt * 0.9 - f * 120, 9, 9, outline=(230, 245, 255, 220), width=3)
+        else:
+            cx_, cy_, r = W * 0.68, H * 0.36, 190
+            _el(d, cx_, cy_, r + 16, r + 16, fill=(240, 240, 236))
+            _el(d, cx_, cy_, r + 16, r + 16, outline=(40, 50, 70), width=12)
+            d.pieslice((cx_ - r, cy_ - r, cx_ + r, cy_ + r), -90, -90 + 360 * enche, fill=p["acento"] + (110,))
+            for k in range(12):
+                a = math.radians(k * 30 - 90)
+                d.line((cx_ + math.cos(a) * (r - 28), cy_ + math.sin(a) * (r - 28), cx_ + math.cos(a) * r, cy_ + math.sin(a) * r), fill=(40, 50, 70), width=8)
+            a = math.radians(-90 + 360 * enche)
+            d.line((cx_, cy_, cx_ + math.cos(a) * (r - 40), cy_ + math.sin(a) * (r - 40)), fill=(40, 50, 70), width=14)
+            _el(d, cx_, cy_, 16, 16, fill=(40, 50, 70))
+            _tanque(d, W * 0.24, chao, W * 0.24, H * 0.5, enche * ate / alt_m, p)
+        if cena.get("medida"):
+            _rotulo_caixa(d, H * 0.16, str(cena["medida"]).upper(), p)
+    elif modo == "montanha":
+        img.paste(_gradiente([(90, 130, 170), (150, 180, 200)], 0, int(chao)), (0, 0))
+        d.rectangle((0, chao - 40, W * 0.4, H), fill=(30, 80, 130))           # o mar à esquerda
+        _mar_bravo(d, chao - 40, t, cor=(30, 80, 130))
+        d.polygon([(W * 0.3, chao + 20), (W * 0.62, H * 0.32), (W * 0.78, H * 0.28), (W + 20, chao - 80), (W + 20, H), (W * 0.3, H)], fill=(40, 96, 60))
+        d.polygon([(W * 0.62, H * 0.32), (W * 0.78, H * 0.28), (W * 0.74, H * 0.36)], fill=(70, 120, 80))
+        for k in range(5):                                           # o ar úmido sendo empurrado morro acima
+            f = (t * 0.45 + k / 5) % 1
+            x0 = W * 0.02 + f * W * 0.6
+            y0 = chao - 60 - max(0, f - 0.35) * H * 0.62
+            d.line((x0 - 90, y0 + 30 * (f > 0.35), x0, y0), fill=(255, 255, 255, 220), width=12)
+            d.polygon([(x0 + 26, y0 - 8), (x0 - 10, y0 - 30), (x0 - 4, y0 + 20)], fill=(255, 255, 255, 220))
+        forma = _suave(u / 0.5)
+        for k in range(6):                                           # a nuvem se forma presa no topo
+            _el(d, W * (0.56 + k * 0.07), H * 0.2 + math.sin(t + k) * 10, 140 * forma, 70 * forma, fill=(70, 80, 96, 235))
+        if forma > 0.6:
+            for k in range(40):
+                rnd = random.Random(k + 9500)
+                x = W * (0.5 + 0.48 * rnd.random())
+                y = H * 0.24 + (rnd.random() * 200 + t * 1600) % (H * 0.16)
+                d.line((x, y, x + 4, y + 40), fill=(200, 220, 245, 200), width=3)
+        _pessoa(d, W * 0.84, H * 0.5, 200, p["fig"], t, "tremendo", fundo=p["fundo"])
+    elif modo == "compara":
+        _morros_reuniao(img, d, chao, t, 0.6)
+        _chao_lama(d, chao, t)
+        _chuva_forte(d, t, 0.6, 80)
+        itens = cena.get("itens") or [["", 1]]
+        maior = max(float(v) for _, v in itens)
+        for k, (nome, v) in enumerate(itens):
+            x = W * (0.28 + 0.44 * k)
+            enche = _suave((u - 0.08 * k) / 0.55)
+            _tanque(d, x, chao, W * 0.26, H * 0.45, enche * float(v) / maior, p,
+                    cor_agua=(70, 150, 230) if k == len(itens) - 1 else (120, 170, 210))
+            d.rounded_rectangle((x - W * 0.2, H * 0.13, x + W * 0.2, H * 0.2), radius=20, fill=(8, 18, 46, 200))
+            _centro_texto(d, x, H * 0.165, str(nome).upper(), _fit_larg(d, str(nome).upper(), 46, W * 0.36), p["fig"])
+            num = f"{float(v) * enche:,.0f}".replace(",", ".") + " MM"
+            _centro_texto(d, x, chao - H * 0.45 * enche * float(v) / maior - 50, num, _f(56, True), p["acento"] if k == len(itens) - 1 else p["fig"])
+    elif modo == "erro":
+        _morros_reuniao(img, d, chao, t, 0.9)
+        _chao_lama(d, chao, t)
+        _chuva_forte(d, t, 0.7, 80)
+        cx_, cy_ = W / 2, H * 0.42
+        ang = math.sin(t * 1.5) * 2
+        d.rounded_rectangle((cx_ - 330, cy_ - 230, cx_ + 330, cy_ + 230), radius=16, fill=(236, 226, 196))
+        d.rounded_rectangle((cx_ - 330, cy_ - 230, cx_ + 330, cy_ + 230), radius=16, outline=(150, 130, 100), width=6)
+        for k in range(5):
+            d.line((cx_ - 280, cy_ - 60 + k * 50, cx_ + 280, cy_ - 60 + k * 50), fill=(190, 176, 150), width=3)
+        if cena.get("medida"):
+            _centro_texto(d, cx_, cy_ - 140, str(cena["medida"]).upper(), _fit_larg(d, str(cena["medida"]).upper(), 84, 600), (60, 50, 40))
+        if u > 0.45 and not cena.get("sem_carimbo"):
+            k_ = _suave((u - 0.45) / 0.15)
+            s = 1.6 - 0.6 * k_
+            d.rounded_rectangle((cx_ - 230 * s, cy_ + 40 - 90 * s, cx_ + 230 * s, cy_ + 40 + 90 * s), radius=20, outline=(220, 30, 40, int(255 * k_)), width=14)
+            _centro_texto(d, cx_, cy_ + 40, "ERRO", _f(int(130 * s)), (220, 30, 40, int(255 * k_)))
+        _pessoa(d, W * 0.16, chao + 60, 300, p["fig"], t, "apontando", fundo=p["fundo"])
+    elif modo == "recorde":
+        _morros_reuniao(img, d, chao, t, 0.8)
+        _chao_lama(d, chao, t, 0.4)
+        _chuva_forte(d, t, 1.2, 130)
+        k_ = _suave(u / 0.5)
+        mx, my = W * 0.5, H * 0.36
+        d.polygon([(mx - 70, my - 200), (mx - 10, my - 200), (mx + 20, my - 60), (mx - 40, my - 60)], fill=(40, 110, 220))
+        d.polygon([(mx + 70, my - 200), (mx + 10, my - 200), (mx - 20, my - 60), (mx + 40, my - 60)], fill=(220, 50, 60))
+        r = 120 * k_
+        _el(d, mx, my + 50, r + 12, r + 12, fill=(200, 140, 20))
+        _el(d, mx, my + 50, r, r, fill=(255, 200, 50))
+        if k_ > 0.6:
+            _centro_texto(d, mx, my + 50, "Nº1", _f(86), (120, 70, 10))
+        _pessoa(d, W * 0.2, chao + 40, 320, p["fig"], t, "apontando", fundo=p["fundo"])
+        if cena.get("medida"):
+            _rotulo_caixa(d, H * 0.6, str(cena["medida"]).upper(), p)
+    else:                                                            # você na trilha, debaixo do temporal
+        _morros_reuniao(img, d, chao, t)
+        sobe = _suave(u) if not cena.get("pergunta") else 0.5
+        _chao_lama(d, chao, t, sobe)
+        _chuva_forte(d, t, 1.3, 140)
+        _respingos(d, chao - sobe * H * 0.12, t)
+        if (t * 0.8) % 2.6 < 0.07:                                  # relâmpago
+            d.rectangle((0, 0, W, H), fill=(230, 236, 255, 70))
+        bal = math.sin(t * 9) * 5
+        _pessoa(d, W * 0.48 + bal, H * 0.72, 420, p["fig"], t, "apontando" if cena.get("pergunta") else "tremendo", fundo=p["fundo"])
+        if cena.get("pergunta"):
+            s = 1 + 0.08 * math.sin(t * 4)
+            _centro_texto(d, W * 0.5, H * 0.3, "?", _f(int(160 * s)), p["acento"])
+    if cena.get("rotulo"):
+        _rotulo_caixa(d, H * 0.14, str(cena["rotulo"]).upper(), p)
+
+
+QUADROS.update({"chuva": _chuva})
+
+
+# ---------------------------------------------------------------- andorinha (a andorinha-do-ártico, a maior migração já medida)
+def _andorinha_ave(d, x, y, s, t=0.0, olha=1, bate=True, pousada=False, rastreador=False):
+    """Andorinha-do-ártico de lado: corpo branco com contorno, boné preto, bico vermelho, asas cinza compridas e
+    cauda em tesoura. (x, y) = centro do corpo; s = envergadura."""
+    o = olha
+    lw = max(2, int(s * 0.012))
+    cont = (50, 56, 72)
+    fase = math.sin(t * 12) if bate else 0.25
+    cauda = [(x - o * s * 0.14, y - s * 0.01), (x - o * s * 0.46, y - s * 0.03), (x - o * s * 0.3, y + s * 0.03),
+             (x - o * s * 0.46, y + s * 0.1), (x - o * s * 0.14, y + s * 0.05)]
+    d.polygon(cauda, fill=(226, 230, 238), outline=cont, width=lw)
+    def asa(lado, tom):
+        ponta_y = y - s * 0.03 - fase * s * 0.4 * (1 if lado else 0.75)
+        recuo = s * (0.2 if lado else 0.14)
+        pts = [(x + o * s * 0.08, y - s * 0.03), (x - o * s * 0.02, ponta_y - s * 0.04), (x - o * (recuo + s * 0.16), ponta_y + s * 0.02),
+               (x - o * s * 0.12, y + s * 0.01)]
+        d.polygon(pts, fill=tom, outline=cont, width=lw)
+        d.line((pts[1], pts[2]), fill=(40, 44, 56), width=lw * 2)          # ponta escura das penas
+    if pousada:
+        d.polygon([(x + o * s * 0.1, y - s * 0.03), (x - o * s * 0.42, y + s * 0.01), (x - o * s * 0.05, y + s * 0.07)],
+                  fill=(150, 160, 178), outline=cont, width=lw)
+        for k in (-1, 1):
+            d.line((x + k * s * 0.03, y + s * 0.07, x + k * s * 0.03, y + s * 0.14), fill=(220, 40, 40), width=max(3, int(s * 0.014)))
+    else:
+        asa(False, (120, 130, 150))
+    _el(d, x, y + s * 0.02, s * 0.21, s * 0.07, fill=(246, 248, 252), outline=cont, width=lw)
+    _el(d, x - o * s * 0.03, y + s * 0.055, s * 0.13, s * 0.025, fill=(196, 204, 220))
+    if not pousada:
+        asa(True, (168, 178, 196))
+    hx = x + o * s * 0.2
+    _el(d, hx, y - s * 0.01, s * 0.075, s * 0.065, fill=(246, 248, 252), outline=cont, width=lw)
+    d.chord((hx - s * 0.08, y - s * 0.08, hx + s * 0.08, y + s * 0.035), 180, 360, fill=(20, 20, 26))   # boné preto
+    _el(d, hx + o * s * 0.035, y - s * 0.025, s * 0.014, s * 0.014, fill=(250, 250, 255))
+    d.polygon([(hx + o * s * 0.065, y - s * 0.02), (hx + o * s * 0.2, y + s * 0.005), (hx + o * s * 0.065, y + s * 0.025)], fill=(226, 40, 40), outline=(140, 20, 20))
+    if rastreador:                                                   # o geolocalizador na pata
+        px_ = x - o * s * 0.02
+        d.rounded_rectangle((px_ - s * 0.03, y + s * 0.085, px_ + s * 0.03, y + s * 0.13), radius=max(2, int(s * 0.01)), fill=(40, 44, 56))
+        _el(d, px_, y + s * 0.108, s * 0.01, s * 0.01, fill=(80, 230, 120))
+
+
+_ROTA_IDA = [(0.33, 0.13), (0.22, 0.24), (0.26, 0.4), (0.44, 0.61), (0.62, 0.69), (0.86, 0.7), (0.88, 0.83), (0.62, 0.87), (0.33, 0.86)]
+_ROTA_VOLTA = [(0.33, 0.86), (0.5, 0.7), (0.4, 0.55), (0.27, 0.38), (0.2, 0.24), (0.33, 0.13)]
+
+
+def _mapa_rota(img, d, t, de, ate, p, ave=True):
+    """Mapa do Atlântico Sul/Índico em pé (Europa em cima, África no meio, Antártida embaixo) e a rota da ave
+    desenhada de "de" a "ate" (0 a 1 do caminho todo, ida e volta)."""
+    y0, alt = H * 0.08, H * 0.62
+    P = lambda fx, fy: (W * fx, y0 + alt * fy)
+    img.paste(_gradiente([(8, 40, 86), (16, 72, 130), (8, 40, 86)]), (0, 0))
+    for k in range(30):
+        yy = (k * 70 + t * 20) % H
+        d.line((0, yy, W, yy + 20), fill=(255, 255, 255, 10), width=2)
+    terra_c = (150, 132, 92)
+    d.polygon([P(*q) for q in [(0.28, 0.0), (1.0, 0.0), (1.0, 0.16), (0.7, 0.17), (0.52, 0.14), (0.4, 0.17), (0.36, 0.1)]], fill=terra_c)   # Europa
+    d.polygon([P(*q) for q in [(0.31, 0.1), (0.35, 0.09), (0.36, 0.15), (0.32, 0.16)]], fill=(120, 160, 90))                                # Grã-Bretanha
+    africa = [(0.36, 0.21), (0.6, 0.19), (0.72, 0.26), (0.82, 0.33), (0.76, 0.42), (0.68, 0.52), (0.6, 0.63), (0.52, 0.65), (0.47, 0.55),
+              (0.44, 0.42), (0.34, 0.36), (0.3, 0.28)]
+    d.polygon([(x + 10, y + 12) for x, y in (P(*q) for q in africa)], fill=(6, 24, 50, 140))
+    d.polygon([P(*q) for q in africa], fill=terra_c)
+    ant = [(0.0, 0.9), (0.18, 0.92), (0.28, 0.95), (0.4, 0.92), (0.55, 0.9), (0.75, 0.88), (0.9, 0.89), (1.0, 0.88), (1.0, 1.04), (0.0, 1.04)]
+    d.polygon([P(*q) for q in ant], fill=(236, 242, 250))
+    _centro_texto(d, *P(0.62, 0.38), "ÁFRICA", _f(44), (96, 80, 52))
+    _centro_texto(d, *P(0.68, 0.97), "ANTÁRTIDA", _f(44), (70, 96, 140))
+    rota = _ROTA_IDA + _ROTA_VOLTA[1:]
+    seg = [math.dist(P(*rota[k]), P(*rota[k + 1])) for k in range(len(rota) - 1)]
+    tot = sum(seg)
+    def ponto(f):
+        alvo, acc = f * tot, 0.0
+        for k, s_ in enumerate(seg):
+            if acc + s_ >= alvo:
+                a, b = P(*rota[k]), P(*rota[k + 1])
+                g = (alvo - acc) / max(1e-6, s_)
+                return (a[0] + (b[0] - a[0]) * g, a[1] + (b[1] - a[1]) * g), (b[0] - a[0])
+            acc += s_
+        return P(*rota[-1]), 1
+    pts = [ponto(de + (ate - de) * k / 120)[0] for k in range(121)]
+    for k in range(0, 120, 2):                                       # linha tracejada da rota
+        d.line(pts[k] + pts[k + 1], fill=p["acento"], width=9)
+    _el(d, *P(0.33, 0.13), 16, 16, fill=(230, 50, 50))
+    if ave:
+        (ax, ay), dx = ponto(ate)
+        _andorinha_ave(d, ax, ay - 10, 150, t, olha=1 if dx >= 0 else -1)
+
+
+def _andorinha(img, cena, t, dur, n, p):
+    """A andorinha-do-ártico (a maior migração já medida, 96 mil km num ano). Sem modo: você no penhasco da ilha e as
+    andorinhas voando em volta ("pergunta"). Modos: "apresenta" (a ave de perto pousada na pedra e a balança; "medida"),
+    "rastreador" (as aves pousadas com o aparelhinho na pata e o contador; "ate"), "mapa" (a rota da ida e da volta de
+    "de" a "ate", 0 a 1), "compara" (barras "itens": [[nome, km]]), "anos" (o contador de anos subindo até "ate"),
+    "lua" (a Terra e a Lua e a ave fazendo idas e voltas; "ate" = nº de viagens), "recorde" (a medalha). "medida" e
+    "rotulo" em todos."""
+    from .planetas import planeta
+    d = ImageDraw.Draw(img, "RGBA")
+    modo = cena.get("modo", "")
+    u = t / max(0.1, dur)
+    chao = H * 0.72
+    if modo == "mapa":
+        de, ate = float(cena.get("de", 0)), float(cena.get("ate", 1))
+        _mapa_rota(img, d, t, 0.0, de + (ate - de) * _suave(u / 0.85), p)
+    elif modo == "lua":
+        img.paste(_gradiente([(4, 8, 24), (12, 20, 50)]), (0, 0))
+        _estrelas(d, t)
+        tr = planeta("terra", 230, t)
+        img.paste(tr, (int(W * 0.24 - tr.width / 2), int(H * 0.56 - tr.height / 2)), tr)
+        lu = planeta("lua", 90, t)
+        img.paste(lu, (int(W * 0.8 - lu.width / 2), int(H * 0.2 - lu.height / 2)), lu)
+        ate = float(cena.get("ate", 4))
+        f = ate * _suave(u / 0.85)
+        a, b = (W * 0.24 + 200, H * 0.56 - 160), (W * 0.8 - 70, H * 0.2 + 60)
+        for k in range(int(math.ceil(f))):                           # os arcos das idas e voltas já feitas
+            frac = min(1.0, f - k)
+            curva = 90 + k * 45
+            pts = []
+            for j in range(int(40 * frac) + 1):
+                g = j / 40
+                ida = g < 0.5
+                gg = g * 2 if ida else (g - 0.5) * 2
+                pa, pb = (a, b) if ida else (b, a)
+                x = pa[0] + (pb[0] - pa[0]) * gg
+                y = pa[1] + (pb[1] - pa[1]) * gg + math.sin(gg * math.pi) * curva * (1 if ida else -1)
+                pts.append((x, y))
+            if len(pts) > 1:
+                d.line(pts, fill=p["acento"] + (200,), width=6)
+            if k == int(math.ceil(f)) - 1 and pts:
+                _andorinha_ave(d, pts[-1][0], pts[-1][1], 120, t)
+    else:
+        # cenário: penhasco da ilha no mar do norte, céu claro de verão, ondas e as aves
+        img.paste(_gradiente([(40, 90, 160), (86, 140, 200), (150, 186, 220)], 0, int(chao)), (0, 0))
+        _brilho_sol(d, W * 0.84, H * 0.1, 50)
+        for k in range(5):                                           # nuvens de verão
+            rnd = random.Random(k + 9650)
+            nx = (rnd.random() * (W + 400) + t * 25) % (W + 400) - 200
+            _el(d, nx, H * (0.1 + 0.3 * rnd.random()), 170, 46, fill=(240, 244, 250, 110))
+        d.rectangle((0, chao - H * 0.06, W, H), fill=(40, 90, 130))
+        _mar_bravo(d, chao - H * 0.06, t, cor=(40, 90, 130))
+        d.polygon([(0, H), (0, chao - 60), (W * 0.18, chao - 120), (W * 0.62, chao - 90), (W * 0.8, chao), (W * 0.76, H)], fill=(90, 84, 76))
+        d.polygon([(0, chao - 60), (W * 0.18, chao - 120), (W * 0.62, chao - 90), (W * 0.64, chao - 60), (0, chao - 30)], fill=(96, 140, 70))
+        for k in range(10):
+            rnd = random.Random(k + 9600)
+            d.line((rnd.random() * W * 0.6, chao - 70 - rnd.random() * 40, rnd.random() * W * 0.6, chao - 30), fill=(120, 112, 100, 90), width=3)
+        if modo == "apresenta":
+            _el(d, W * 0.46, chao - 96, W * 0.3, 34, fill=(110, 104, 96))          # a pedra onde ela pousa
+            _andorinha_ave(d, W * 0.46, chao - 96 - W * 0.95 * 0.15, W * 0.95, t, pousada=True)
+        elif modo == "rastreador":
+            ate = int(cena.get("ate", 29))
+            vis = int(ate * _suave(u / 0.8))
+            for k in range(min(vis, 12)):
+                rnd = random.Random(k + 9700)
+                _andorinha_ave(d, W * (0.08 + 0.08 * k) + rnd.random() * 20, chao - 110 - (k % 3) * 30, 150, t + k, olha=1 if k % 2 else -1,
+                               pousada=True, rastreador=True)
+            _andorinha_ave(d, W * 0.5, H * 0.36, W * 0.7, t, pousada=True, rastreador=True, bate=False)
+            d.rounded_rectangle((W * 0.34, H * 0.1, W * 0.66, H * 0.22), radius=30, fill=(8, 18, 46, 200))
+            _centro_texto(d, W * 0.5, H * 0.16, f"{vis}", _f(130, True), p["acento"])
+        elif modo == "compara":
+            itens = cena.get("itens") or []
+            maior = max([float(v) for _, v in itens] or [1])
+            y = H * 0.2
+            for k, (nome, v) in enumerate(itens):
+                cresce = _suave((t - k * 0.15) / max(0.2, min(0.8, dur * 0.45)))
+                w_ = W * 0.76 * float(v) / maior * cresce
+                cor = p["acento"] if k == len(itens) - 1 else (150, 170, 210)
+                d.rounded_rectangle((W * 0.08, y - 10, W * 0.92, y + 230), radius=30, fill=(8, 18, 46, 190))
+                d.text((W * 0.12, y), str(nome).upper(), font=_f(44), fill=p["fig"])
+                d.rounded_rectangle((W * 0.12, y + 66, W * 0.12 + max(20, w_), y + 140), radius=20, fill=cor)
+                d.text((W * 0.12, y + 152), f"{float(v) * cresce:,.0f}".replace(",", ".") + " KM", font=_f(52, True), fill=cor)
+                y += 300
+        elif modo == "anos":
+            ate = int(cena.get("ate", 34))
+            v = int(ate * _suave(u / 0.8))
+            for k in range(5):
+                _andorinha_ave(d, (W * (0.1 + 0.2 * k) + t * 120) % (W + 200) - 100, H * (0.42 + 0.05 * (k % 2)), 130, t + k)
+            d.rounded_rectangle((W * 0.22, H * 0.12, W * 0.78, H * 0.34), radius=30, fill=(8, 18, 46, 200))
+            _centro_texto(d, W * 0.5, H * 0.2, str(v), _f(170, True), p["acento"])
+            _centro_texto(d, W * 0.5, H * 0.3, "ANOS", _f(56), p["fig"])
+        elif modo == "recorde":
+            k_ = _suave(u / 0.5)
+            mx, my = W * 0.62, H * 0.3
+            d.polygon([(mx - 70, my - 200), (mx - 10, my - 200), (mx + 20, my - 60), (mx - 40, my - 60)], fill=(40, 110, 220))
+            d.polygon([(mx + 70, my - 200), (mx + 10, my - 200), (mx - 20, my - 60), (mx + 40, my - 60)], fill=(220, 50, 60))
+            r = 120 * k_
+            _el(d, mx, my + 50, r + 12, r + 12, fill=(200, 140, 20))
+            _el(d, mx, my + 50, r, r, fill=(255, 200, 50))
+            if k_ > 0.6:
+                _centro_texto(d, mx, my + 50, "Nº1", _f(86), (120, 70, 10))
+            _andorinha_ave(d, W * 0.26, H * 0.4, 300, t)
+        else:                                                        # você no penhasco, as andorinhas passando
+            for k in range(6):
+                rnd = random.Random(k + 9800)
+                x = (rnd.random() * W + t * (180 + 120 * rnd.random())) % (W + 300) - 150
+                _andorinha_ave(d, x, H * (0.14 + 0.3 * rnd.random()), 140 + 120 * rnd.random(), t + k)
+            _andorinha_ave(d, W * 0.25 + math.sin(t * 2) * 30, H * 0.3, 380, t)
+            _pessoa(d, W * 0.56, chao - 90, 380, p["fig"], t, "apontando", fundo=p["fundo"])
+            if cena.get("pergunta"):
+                s = 1 + 0.08 * math.sin(t * 4)
+                _centro_texto(d, W * 0.56, H * 0.12 + 60, "?", _f(int(150 * s)), p["acento"])
+    if cena.get("medida"):
+        _rotulo_caixa(d, H * 0.68, str(cena["medida"]).upper(), p)
+    if cena.get("rotulo"):
+        _rotulo_caixa(d, H * 0.14, str(cena["rotulo"]).upper(), p)
+
+
+QUADROS.update({"andorinha": _andorinha})

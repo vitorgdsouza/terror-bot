@@ -260,6 +260,10 @@ def arte(r: dict, W: int = 1080, H: int = 1920) -> Image.Image:
         _vento_thumb(img, W, H)
     elif tipo == "baleia":
         _baleia_thumb(img, W, H)
+    elif tipo == "andorinha":
+        _andorinha_thumb(img, W, H)
+    elif tipo == "chuva":
+        _chuva_thumb(img, W, H)
     elif tipo == "conversa_marte":
         _conversa_marte_thumb(img, W, H)
     elif tipo == "tardigrado":
@@ -2023,3 +2027,72 @@ def _conversa_marte_thumb(img, W, H):
     if not deitado:
         d = ImageDraw.Draw(img)
         _numero_selo(d, W, H, "87%", "DA ÁGUA FOI PRO ESPAÇO", int(H * 0.695), int(H * 0.815))
+
+
+def _chuva_thumb(img, W, H):
+    """A maior chuva em 24 h: nuvem de temporal despejando sobre a Terra, um tanque de vidro gigante em cima do planeta
+    com você dentro e a água já no queixo, a seta vermelha na água, "1,8 METRO" e o selo "DE CHUVA EM 24 HORAS"."""
+    import random
+    from .voce import _pessoa
+    ex, ey, R = _terra_baixo(img, W, H, seed=59, desce=1.2)
+    chao = int(ey - R) + 40
+    nuv = Image.new("RGBA", img.size, (0, 0, 0, 0))
+    dn = ImageDraw.Draw(nuv)
+    for k in range(34):                                              # nuvem de temporal
+        rnd = random.Random(k + 31)
+        x, y = rnd.random() * W * 1.2 - W * 0.1, H * (0.33 + rnd.random() * 0.06)
+        rr = 120 + rnd.random() * 120
+        c = 46 + int(40 * rnd.random())
+        dn.ellipse((x - rr, y - rr * 0.45, x + rr, y + rr * 0.45), fill=(c, c + 8, c + 24, 240))
+    img.alpha_composite(nuv.filter(ImageFilter.GaussianBlur(5)))
+    rgb = img.convert("RGB")
+    dr = ImageDraw.Draw(rgb, "RGBA")
+    for k in range(150):                                             # chuva torrencial
+        rnd = random.Random(k + 77)
+        x = rnd.random() * W
+        y = H * (0.38 + rnd.random() * 0.4)
+        comp = 60 + rnd.random() * 90
+        dr.line((x, y, x + comp * 0.12, y + comp), fill=(200, 225, 250, int(110 + 120 * rnd.random())), width=3 + int(3 * rnd.random()))
+    tx, larg, alt = W // 2, int(W * 0.5), int(H * 0.3)
+    topo = chao - alt
+    pessoa = int(alt * 0.86)
+    _pessoa(dr, tx, chao - 8, pessoa, (245, 245, 250), 0.0, "tremendo", fundo=(10, 16, 40))
+    nivel = chao - int(pessoa * 0.86)
+    dr.rectangle((tx - larg / 2, nivel, tx + larg / 2, chao), fill=(60, 150, 235, 150))
+    dr.rectangle((tx - larg / 2, nivel, tx + larg / 2, nivel + 12), fill=(210, 235, 255, 220))
+    for k in range(6):                                               # bolhas
+        dr.ellipse((tx + 150 + k * 6, nivel - 40 - k * 36, tx + 172 + k * 6, nivel - 18 - k * 36), outline=(230, 245, 255, 230), width=4)
+    dr.rectangle((tx - larg / 2, topo, tx + larg / 2, chao), outline=(235, 244, 252), width=8)
+    dr.line((tx - larg / 2 + 22, topo + 24, tx - larg / 2 + 22, chao - 24), fill=(255, 255, 255, 110), width=10)
+    for k in range(11):
+        y = chao - alt * k / 10
+        dr.line((tx + larg / 2, y, tx + larg / 2 + (40 if k % 5 == 0 else 22), y), fill=(255, 255, 255), width=5)
+    img.paste(rgb.convert("RGBA"))
+    d = ImageDraw.Draw(img, "RGBA")
+    _seta(d, int(W * 0.08), int(H * 0.47), tx - larg // 2 - 10, nivel + 30, larg=30)
+    _numero_selo(d, W, H, "1,8 METRO", "DE CHUVA EM 24 HORAS", int(H * 0.235), int(H * 0.345))
+
+
+def _andorinha_thumb(img, W, H):
+    """Andorinha-do-ártico: a ave gigante voando sobre a Terra com o rastro da rota em volta do planeta, você pequeno
+    com medo embaixo, a seta vermelha na ave, "96 MIL KM" e o selo "EM 1 ANO, COM SÓ 100 GRAMAS"."""
+    from .voce import _andorinha_ave
+    ex, ey, R = _terra_baixo(img, W, H, seed=83, desce=1.2)
+    rgb = img.convert("RGB")
+    dr = ImageDraw.Draw(rgb, "RGBA")
+    pts = []                                                         # o rastro amarelo da viagem, dando a volta
+    import math
+    for k in range(80):
+        a = math.pi * (1.05 + 0.9 * k / 79)
+        pts.append((ex + math.cos(a) * R * 1.25, ey + math.sin(a) * R * 1.12))
+    for k in range(0, 78, 2):
+        dr.line(pts[k] + pts[k + 1], fill=(255, 214, 40, 230), width=12)
+    bx, by = int(W * 0.52), int(H * 0.5)
+    for k in range(6, 0, -1):
+        dr.ellipse((bx - 380 - k * 30, by - 170 - k * 30, bx + 380 + k * 30, by + 170 + k * 30), fill=(255, 255, 255, 12))
+    _andorinha_ave(dr, bx, by, int(W * 0.95), 0.2)
+    img.paste(rgb.convert("RGBA"))
+    d = ImageDraw.Draw(img, "RGBA")
+    _voce_na_terra(d, ex, ey, R, int(W * 0.24), alt=300)
+    _seta(d, int(W * 0.95), int(H * 0.68), int(W * 0.72), by + 90, larg=30)
+    _numero_selo(d, W, H, "96 MIL KM", "EM 1 ANO, COM SÓ 100 GRAMAS", int(H * 0.235), int(H * 0.345))
