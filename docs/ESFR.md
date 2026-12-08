@@ -122,3 +122,6 @@ Plano do teste: **3 vídeos nessa semana**, em uma faixa por dia. Comparar views
 - **Título:** "A ___ está ___? 🥲🌙", em pergunta e com emoji. A legenda do post começa repetindo a cena ("A Lua contou pra Terra que...") e traz os fatos em emojis.
 - **Cada um é único:** personagens, conflito e fatos diferentes. Nunca troque só o nome do astro num roteiro já feito, porque o YouTube não monetiza conteúdo repetitivo.
 - O formato antigo "E se você..." continua nas outras faixas, com objeto curioso + UM número (piche, Hoba, falcão), que é o que ainda funciona.
+
+## Personagem do "você" (Vitor, 08/12)
+O explorador de chapéu e jaqueta amarela (o "fazendeiro") saiu. Nos temas da Terra, o "você" é alguém do elenco (`PROTAGONISTAS` em `src/voce.py`). O roteiro escolhe com `"protagonista": "pesquisadora_cachos"`; sem isso, sai sorteado pelo título. Vídeo e thumb usam sempre o mesmo personagem. Varie entre os vídeos seguidos.
