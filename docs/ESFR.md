@@ -96,3 +96,29 @@ Plano do teste: **3 vídeos nessa semana**, em uma faixa por dia. Comparar views
   - a boca abre e fecha com o volume da voz;
   - cada personagem tem sua voz no Gemini (Terra = Puck, Lua/Sol = outra);
   - a cena ganha o campo `"falante"`.
+
+## Decisão de 08/12: "Os astros conversam" vira o carro-chefe
+**Dados:** o nº 1 ("A Lua está INDO EMBORA?", 16h17 de 08/12) fez **732 views em ~3h20**, cerca de 220 por hora. O melhor começo de antes era a gota de piche, com 853 views em 22 h (~40 por hora). No mesmo dia, o Monte Olimpo, no formato antigo "E se você...", fez 38 views em 7 h. Os inscritos foram de 83 para **94 no dia**; na véspera não tinha entrado nenhum. O Vitor viu o impacto e pediu para explorar o gênero.
+**Regra nova (vale até os números dizerem o contrário):**
+- **Pelo menos 1 conversa por dia** na fila (faixa das 16h17 ou 20h17). Se o nº 2 (Marte, adiantado para 09/12 às 12h17) também passar de 3x a média, são **2 por dia**.
+- **Os personagens não precisam ser só astros.** O Vitor falou em "conversação entre os elementos". Pode ser qualquer coisa da natureza com rosto (realista com rosto de desenho):
+  - o Raio e o Trovão ("por que você sempre chega antes?");
+  - a Gota d'água e o Sol (o ciclo da água);
+  - o Vulcão e o Oceano (ilha nascendo);
+  - o Iceberg e o Mar;
+  - Júpiter, o guarda-costas da Terra;
+  - Plutão rebaixado;
+  - Saturno perdendo os anéis;
+  - o Sol virando gigante vermelha;
+  - Vênus, o gêmeo que deu errado.
+- **Molde:**
+  - 1ª fala com emoção e um conflito ("eu preciso te contar uma coisa", "eu vou embora", "eu já fui azul");
+  - reação forte do outro;
+  - 2 ou 3 fatos com número, cada um no plano aberto com título e pílula;
+  - pedido de like dentro da emoção ("quem aí também ama a ___? deixa um like pra ela"), por volta de 1/3 do vídeo;
+  - final fofo ou com virada.
+
+  São de 35 a 45 s, no máximo ~110 palavras, números em algarismo.
+- **Título:** "A ___ está ___? 🥲🌙", em pergunta e com emoji. A legenda do post começa repetindo a cena ("A Lua contou pra Terra que...") e traz os fatos em emojis.
+- **Cada um é único:** personagens, conflito e fatos diferentes. Nunca troque só o nome do astro num roteiro já feito, porque o YouTube não monetiza conteúdo repetitivo.
+- O formato antigo "E se você..." continua nas outras faixas, com objeto curioso + UM número (piche, Hoba, falcão), que é o que ainda funciona.
