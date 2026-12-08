@@ -5939,5 +5939,109 @@
    ]
   },
   "thumb_reaplicada": false
+ },
+ {
+  "id": "xiE-7rs6FOY",
+  "publicar_em": "2026-12-08T15:17:00Z",
+  "canal": "esfr",
+  "roteiro": {
+   "formato": "voce",
+   "paleta": "ciencia",
+   "parte": "E SE...",
+   "tipo": "historia",
+   "clima": "curioso",
+   "voz": "Puck",
+   "canal": "esfr",
+   "trilha": "propria",
+   "trilha_volume": 0.3,
+   "titulo": "E se você tentasse escalar o maior vulcão do Sistema Solar?",
+   "titulo_youtube": "O MAIOR VULCÃO do Sistema Solar tem quase 3x o Everest 🌋 #shorts",
+   "legenda_post": "Ele se chama Monte Olimpo (Olympus Mons) e fica em Marte. Sobe cerca de 25 km acima das planícies em volta, quase três vezes a altura do Everest, que tem 8,8 km (Space.com e Astronomy). Medido a partir do \"nível do mar\" de Marte, são uns 21 km (Sky at Night e IFLScience). A base tem uns 600 km de largura, mais ou menos o tamanho do estado do Arizona, nos EUA (Space.com, Astronomy e IFLScience). Em volta da borda, um paredão chega a 10 km de altura, e a encosta tem inclinação média de só 5%: quem está em cima veria quase uma planície (Space.com). No topo, seis crateras afundadas, uma sobre a outra, formam uma depressão de 85 km (Space.com). Ele é tão grande porque Marte quase não tem movimento de placas: o ponto quente e a crosta ficam parados, e a lava foi se empilhando no mesmo lugar; a gravidade menor também ajudou (Space.com, Astronomy e Sky at Night). O volume é cerca de cem vezes o do Mauna Loa, o maior vulcão do Havaí (Space.com e Astronomy). E a última erupção pode ter sido há uns 25 milhões de anos (Space.com e Sky at Night), talvez até mais recente (IFLScience). Você subiria até o topo? 👇\n\nFontes: Space.com (\"Olympus Mons: The largest volcano in the solar system\", jan/2023); Astronomy (\"Olympus Mons: Mars' mega volcano\", nov/2023); BBC Sky at Night Magazine (\"Olympus Mons\", jul/2025); IFLScience (mai/2026).\n#ciencia #espaco #marte #vulcao #astronomia #curiosidades #ese",
+   "thumb_arte": "olimpo",
+   "thumb_texto": "E SE VOCÊ TENTASSE|ESCALAR ISSO?",
+   "cenas": [
+    {
+     "narracao": "E se você tentasse escalar o maior vulcão do Sistema Solar?",
+     "quadro": "olimpo",
+     "thumb": true
+    },
+    {
+     "narracao": "Ele fica em Marte e se chama Monte Olimpo.",
+     "quadro": "olimpo",
+     "modo": "apresenta",
+     "rotulo": "MONTE OLIMPO"
+    },
+    {
+     "narracao": "Ele sobe uns vinte e cinco quilômetros acima da planície.",
+     "quadro": "numero",
+     "de": 0,
+     "ate": 25,
+     "antes": "UNS",
+     "unidade": "KM",
+     "atras": {
+      "quadro": "olimpo",
+      "modo": "lava"
+     }
+    },
+    {
+     "narracao": "É quase três vezes a altura do Everest.",
+     "quadro": "olimpo",
+     "modo": "everest",
+     "medida": "QUASE 3 VEZES"
+    },
+    {
+     "narracao": "E a base tem uns seiscentos quilômetros de largura.",
+     "quadro": "olimpo",
+     "modo": "largura",
+     "medida": "~600 KM"
+    },
+    {
+     "narracao": "Na borda, um paredão de até dez quilômetros.",
+     "quadro": "olimpo",
+     "modo": "paredao",
+     "medida": "ATÉ 10 KM"
+    },
+    {
+     "narracao": "Mas depois a subida é tão suave que parece uma planície.",
+     "quadro": "olimpo",
+     "modo": "rampa"
+    },
+    {
+     "narracao": "No topo, seis crateras afundadas formam um buraco de oitenta e cinco quilômetros.",
+     "quadro": "olimpo",
+     "modo": "caldeira",
+     "medida": "85 KM"
+    },
+    {
+     "narracao": "Por que ele é tão grande? Em Marte, a crosta fica parada.",
+     "quadro": "olimpo",
+     "modo": "crosta"
+    },
+    {
+     "narracao": "Então a lava saiu no mesmo lugar e foi se empilhando.",
+     "quadro": "olimpo",
+     "modo": "crosta",
+     "empilha": true
+    },
+    {
+     "narracao": "O volume é umas cem vezes o do maior vulcão do Havaí.",
+     "quadro": "olimpo",
+     "modo": "volume",
+     "medida": "~100 VEZES"
+    },
+    {
+     "narracao": "E a última lava pode ter saído há uns vinte e cinco milhões de anos.",
+     "quadro": "olimpo",
+     "modo": "lava",
+     "medida": "~25 MILHÕES DE ANOS"
+    },
+    {
+     "narracao": "Você subiria até o topo? Sim ou não?",
+     "quadro": "olimpo",
+     "pergunta": true
+    }
+   ]
+  },
+  "thumb_reaplicada": true
  }
 ]
