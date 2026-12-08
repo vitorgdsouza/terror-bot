@@ -968,3 +968,6 @@
 - **Mesa do Gerente:** sem mudança (nada entrou na fila nesta rodada).
 - **Aviso no Telegram:** não mandado.
 - **Para a rodada das 07h23 de amanhã:** produzir **sáb 12/12** (isca + história).
+
+## 08/12 (18h53): conferência do agendamento da tarde (Publicador)
+- O cron das 18h31 não rodou até 18h41 (só houve o da manhã, às 00h41). Disparei `agendar` turno tarde (run 48167991027): **Férias na Roça, Ep. 1** subiu (LeVhlLYIFRY) e ficou agendado para **18h52** (a faixa das 18h47 já tinha passado quando o vídeo subiu). Se o cron atrasado rodar depois, a trava `_ja_postou` impede post duplo.
