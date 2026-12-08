@@ -67,6 +67,17 @@ def textura(nome: str) -> np.ndarray:
         cor = _mistura(cor, [236, 170, 120], olimpo)
         cor = _mistura(cor, [248, 244, 240], np.clip((alat - 1.3 - (n3 - 0.5) * 0.15) * 18, 0, 1))
         cor += ((n3 - 0.5) * 26)[..., None]
+    elif nome == "marte_azul":                                      # Marte antigo (~4 bi de anos): oceano nas planícies do norte
+        cor = textura("marte").astype(np.float32)
+        costa = LAT - 0.52 + (n2 - 0.5) * 0.36 + (n3 - 0.5) * 0.08
+        mar = np.clip(costa * 14, 0, 1)
+        fundo = np.clip(costa * 3.5, 0, 1)
+        agua = _mistura([40, 110, 190], [16, 58, 132], fundo)
+        cor = _mistura(cor, agua, mar * 0.95)
+        praia = np.clip(1 - np.abs(costa) * 22, 0, 1)
+        cor = _mistura(cor, [222, 176, 120], praia * 0.5)
+        nuvem = np.clip((n1 - 0.6) * 4, 0, 1) * np.clip((n3 - 0.35) * 2, 0, 1)
+        cor = _mistura(cor, [244, 240, 236], nuvem * 0.55)
     elif nome in ("jupiter", "saturno"):
         y = LAT + (n2 - 0.5) * (0.06 if nome == "jupiter" else 0.03) + np.sin(LON * 3 + LAT * 20) * 0.006
         if nome == "jupiter":
@@ -99,9 +110,9 @@ def textura(nome: str) -> np.ndarray:
     return cor.clip(0, 255).astype(np.uint8)
 
 
-ATMOSFERA = {"venus": (255, 230, 170, 150), "marte": (255, 160, 120, 70), "jupiter": (255, 230, 200, 70),
+ATMOSFERA = {"venus": (255, 230, 170, 150), "marte": (255, 160, 120, 70), "marte_azul": (150, 200, 255, 110), "jupiter": (255, 230, 200, 70),
              "saturno": (255, 230, 180, 70), "urano": (170, 240, 255, 120), "netuno": (90, 150, 255, 140)}
-GIRO = {"mercurio": 0.05, "lua": 0.05, "venus": 0.08, "marte": 0.3, "jupiter": 0.5, "saturno": 0.45,
+GIRO = {"mercurio": 0.05, "lua": 0.05, "venus": 0.08, "marte": 0.3, "marte_azul": 0.3, "jupiter": 0.5, "saturno": 0.45,
         "urano": 0.3, "netuno": 0.35}
 
 

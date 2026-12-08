@@ -60,6 +60,9 @@ def astro(nome: str, R: int) -> Image.Image:
         return sol(R)
     if nome == "gigante":
         return sol(R, 1.0)
+    if nome in ("marte", "marte_azul"):                     # textura do vídeo longo (planetas.py), com o norte para cima
+        from .planetas import _globo
+        return _globo(nome, R, 0.0, inclina=0.35)
     raise ValueError(nome)
 
 
@@ -187,7 +190,7 @@ def _piscada(t: float, n: int) -> float:
     return max(0.0, 1 - abs(f - 0.09) / 0.09) if f < 0.18 else 0.0
 
 
-NOMES = {"terra": "terra", "lua": "lua", "sol": "sol", "gigante": "gigante"}
+NOMES = {"terra": "terra", "lua": "lua", "sol": "sol", "gigante": "gigante", "marte": "marte"}
 
 
 def q_conversa(img: Image.Image, cena: dict, t: float, dur: float, n: int, p=None) -> None:
@@ -199,7 +202,7 @@ def q_conversa(img: Image.Image, cena: dict, t: float, dur: float, n: int, p=Non
 def _desenha(img: Image.Image, cena: dict, t: float, dur: float, n: int) -> None:
     """Quadro "conversa" do motor (src/voce.py). Campos da cena:
       fala      nome de quem fala (casa com "falantes" do roteiro; define a voz)
-      quem      astro na tela (terra | lua | sol | gigante); padrão: o nome de "fala" em minúsculas
+      quem      astro na tela (terra | lua | sol | gigante | marte | marte_azul); padrão: o nome de "fala" em minúsculas
       expr      fala | choque | triste | feliz | tedio | malicia;  "olhar": [x, y] de -1 a 1;  "lado": -1..1
       ouvindo   true = close de reação de quem NÃO está falando (boca parada)
       modo      "aberto": plano no espaço com "astros": [[nome, x, y, raio, expr|null], ...], "titulo", "pilula", "cor"
@@ -214,7 +217,7 @@ def _desenha(img: Image.Image, cena: dict, t: float, dur: float, n: int) -> None
             a = _sprite(nome, int(R))
             img.alpha_composite(a, (int(x - a.width / 2), int(y + boia - a.height / 2)))
             if expr:
-                fal = NOMES.get(str(cena.get("fala", "")).lower()) == nome
+                fal = NOMES.get(str(cena.get("fala", "")).lower()) == nome.split("_")[0]
                 rosto(img, x, y + boia, R, expr, boca_amp=_amp_boca(palavras, t) if fal else 0.0, piscar=_piscada(t, n + i))
         if cena.get("titulo"):
             cor = {"amarelo": AMARELO, "vermelho": VERMELHO, "ciano": CIANO}.get(cena.get("cor", "amarelo"), AMARELO)

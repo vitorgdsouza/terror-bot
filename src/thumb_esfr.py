@@ -260,6 +260,8 @@ def arte(r: dict, W: int = 1080, H: int = 1920) -> Image.Image:
         _vento_thumb(img, W, H)
     elif tipo == "baleia":
         _baleia_thumb(img, W, H)
+    elif tipo == "conversa_marte":
+        _conversa_marte_thumb(img, W, H)
     elif tipo == "tardigrado":
         _tardigrado_thumb(img, W, H)
     elif tipo == "hyperion":
@@ -1979,3 +1981,45 @@ def _baleia_thumb(img, W, H):
     _voce_na_terra(d, ex, ey, R, int(W * 0.3), alt=330)
     _seta(d, int(W * 0.95), int(H * 0.43), int(W * 0.7), by - 50, larg=30)
     _numero_selo(d, W, H, "200 TONELADAS", "O MAIOR ANIMAL QUE JÁ EXISTIU", int(H * 0.235), int(H * 0.345))
+
+
+def _conversa_marte_thumb(img, W, H):
+    """"Os astros conversam" (Marte já foi azul): Marte enorme chorando, a água escapando em gotas para o espaço,
+    o Marte azul de antigamente pequeno (a lembrança) e a Terra em choque; UM número (87%) e o selo vermelho."""
+    import random
+    from .astros_falam import astro, rosto
+    deitado = W > H
+    R = int(H * 0.34) if deitado else int(W * 0.335)
+    cx, cy = (int(W * 0.70), int(H * 0.62)) if deitado else (int(W * 0.60), int(H * 0.50))
+    # gotas azuis subindo de Marte para o espaço (a água que foi embora)
+    gotas = Image.new("RGBA", img.size, (0, 0, 0, 0))
+    dg = ImageDraw.Draw(gotas)
+    rnd = random.Random(8)
+    for k in range(26):
+        f = k / 26
+        x = cx + R * (0.45 + 0.9 * f) + rnd.uniform(-30, 30)
+        y = cy - R * (0.7 + 0.5 * f) + rnd.uniform(-30, 30)
+        rr = max(6, int(R * (0.075 - 0.05 * f)))
+        dg.ellipse((x - rr, y - rr * 0.8, x + rr, y + rr * 1.2), fill=(90, 190, 255, int(235 - 150 * f)))
+        dg.polygon([(x - rr * 0.8, y - rr * 0.3), (x + rr * 0.8, y - rr * 0.3), (x - rr * 0.4, y - rr * 2.2)],
+                   fill=(90, 190, 255, int(235 - 150 * f)))
+    img.alpha_composite(gotas.filter(ImageFilter.GaussianBlur(1.5)))
+    m = astro("marte", R)
+    img.alpha_composite(m, (cx - m.width // 2, cy - m.height // 2))
+    rosto(img, cx, cy, R, "triste", (0.5, -0.4))
+    # a lembrança: o Marte azul pequeno, feliz, num balão
+    r2 = int(R * 0.30)
+    bx, by = (int(W * 0.30), int(H * 0.28)) if deitado else (int(W * 0.17), int(H * 0.37))
+    bal = Image.new("RGBA", img.size, (0, 0, 0, 0))
+    db = ImageDraw.Draw(bal)
+    db.ellipse((bx - r2 * 1.55, by - r2 * 1.55, bx + r2 * 1.55, by + r2 * 1.55), fill=(255, 255, 255, 60), outline=(255, 255, 255, 200), width=6)
+    for k, (dx, dy, rr) in enumerate([(1.25, 1.45, 0.2), (1.7, 1.85, 0.13)]):
+        db.ellipse((bx + r2 * dx - r2 * rr, by + r2 * dy - r2 * rr, bx + r2 * dx + r2 * rr, by + r2 * dy + r2 * rr),
+                   fill=(255, 255, 255, 120), outline=(255, 255, 255, 200), width=4)
+    img.alpha_composite(bal)
+    ma = astro("marte_azul", r2)
+    img.alpha_composite(ma, (bx - ma.width // 2, by - ma.height // 2))
+    rosto(img, bx, by, r2, "feliz")
+    if not deitado:
+        d = ImageDraw.Draw(img)
+        _numero_selo(d, W, H, "87%", "DA ÁGUA FOI PRO ESPAÇO", int(H * 0.695), int(H * 0.815))
