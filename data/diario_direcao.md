@@ -934,3 +934,19 @@
 
 ## 07/12 (18h41): conferência do agendamento da tarde (Publicador)
 - O cron das 18h31 não tinha rodado até 18h40 (atraso do GitHub, igual ao da manhã). Disparei `agendar` turno tarde (run 47925640678): **Protocolo 13º Andar** subiu (QYbvBWFSRBY) e foi agendado para **18h47**. Se o cron atrasado rodar depois, a trava `_ja_postou` impede post duplo.
+
+## 08/12 (07h24): rodada da manhã da equipe (modo autônomo)
+- **Vetos do Vitor:** nenhum (nada com status "refazer").
+- **Analista** (papel feito por mim; relatório de hoje em `data/analise/ultima.json`, sem retenção por vídeo): pauta em `data/pauta/2026-12-08.md`. Canal com 19.817 views (+2) e 61 inscritos (+0); os posts de ontem ainda sem views no relatório. Iscas VHS/CFTV de 20 a 27 s seguem acima de 1.100 views; protocolos com gato em ~1.200. A dashcam de 35 s sem bicho no gancho ficou em 585. Sem pesquisa de tendência nova.
+- **Dia do principal:** último principal postado foi o Protocolo 13º Andar, então hoje é história (Roça Ep. 1, na fila). Sexta 11/12 é dia de protocolo.
+- **Roteirista** (subagente roteirista, skills protocolo-analog-horror e video-making carregadas): `roteiros/iscas/isca_18_garagem_app.json` (CAM Garagem 03:58: gato encara carro de app, cinto de trás clica; esp_passageiro; nº 42) e `roteiros/protocolo_09_banco_tras.json` (Protocolo do Banco de Trás, da Corrida Noturna, com o gato como sinal e nunca ferido; "PARADA 2 DE 7"; nº 43). Propostos e aprovados pela equipe; renders um por vez.
+- **Revisor:**
+  - Isca (run 48040289348): **24 s, voz Enceladus 97%**, 7 cenas, garagem 2x, rosto do gato acima da legenda, sons de cinto e chiado certos. Passou de primeira. Ressalva: o 1º plano do gato dura ~4 s (com animação).
+  - Protocolo: 1º render (48041536235) **caiu na voz reserva** (o gemini-2.5-flash-preview-tts não respondeu por ~2 min e o pro-preview dá 429 sem cota) e saiu com 58 s: reprovado. Refeito 1x (48043245166): **44 s, voz Enceladus 97%**, pictogramas legíveis, esp_passageiro na virada. Passou.
+- **Publicador:** vídeos nº 44 (CAM Garagem 03:58) e nº 45 (Protocolo do Banco de Trás) propostos e aprovados. A 1ª proposta do nº 44 falhou por conflito de push com o render que gravava ao mesmo tempo (run 48041520165); repetida e ok. **Fila com 7 itens: cobre ter 8/12 (18h47) a sex 11/12**, 2 por dia, alternando história e protocolo.
+- **Diretor de Arte:** sem imagem nova (só arte existente).
+- **Mesa do Gerente:** 3 linhas novas no Histórico (roteiros 42 e 43; vídeos 44 e 45).
+- **Aviso no Telegram:** não mandado (sem marco, problema pendente ou imagem faltando).
+- **Aprendizado (Revisor):** quando o flash TTS demora, o motor cai na voz reserva sem avisar no fim; sempre conferir no log "Voz Enceladus ... gerada" antes de passar. Não propor vídeo enquanto um render grava em `data/aprovacoes.json` (dá conflito de push no aprovacao.yml).
+- **Para a rodada das 07h23 de amanhã:** produzir **sáb 12/12** (isca + história).
+- **Ferramenta:** clone novo em /home/claude/terror-bot-git (add_repo não existe na sessão; o clone funcionou direto). Roteirista como subagente; os outros papéis em sequência.
