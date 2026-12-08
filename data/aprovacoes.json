@@ -1,5 +1,5 @@
 {
- "proximo": 44,
+ "proximo": 45,
  "itens": [
   {
    "id": 1,
@@ -688,6 +688,22 @@
    "motivo": "",
    "criado": "2026-12-08 10:30",
    "decidido": "2026-12-08 10:37"
+  },
+  {
+   "id": 44,
+   "tipo": "video",
+   "agente": "Publicador",
+   "titulo": "CAM Garagem 03:58",
+   "arquivo": "roteiros/iscas/isca_18_garagem_app.json",
+   "run_id": "48040289348",
+   "resumo": "Revisor: 24 s, voz Enceladus (Gemini) 97%, 7 cenas, garagem 2x, esp_passageiro no susto, rosto do gato acima da legenda, sons de cinto e chiado certos. Ressalva: 1º plano do gato fica ~4 s, com animação. Faixa: sex 11/12 11h47.",
+   "titulo_youtube": "3h58: esse gato encara o mesmo carro toda noite... e o cinto de trás clicou 🐈 #shorts",
+   "legenda": "Câmera da garagem, 3h58 (história de ficção). Toda noite o gato encara o mesmo carro de aplicativo. Ninguém dentro... até o cinto de trás clicar. Às quatro, o dono saiu dirigindo. Hoje às 18h47, o Protocolo do Banco de Trás. Você avisaria o motorista? 👇",
+   "tipo_video": "isca",
+   "status": "pendente",
+   "motivo": "",
+   "criado": "2026-12-08 10:39",
+   "decidido": ""
   }
  ]
 }
