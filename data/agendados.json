@@ -6540,5 +6540,140 @@
    ]
   },
   "thumb_reaplicada": true
+ },
+ {
+  "id": "RJ6vvvijpqI",
+  "publicar_em": "2026-12-08T23:17:00Z",
+  "canal": "esfr",
+  "roteiro": {
+   "formato": "voce",
+   "paleta": "ciencia",
+   "parte": "E SE...",
+   "tipo": "historia",
+   "clima": "curioso",
+   "voz": "Puck",
+   "canal": "esfr",
+   "personagem": "explorador",
+   "trilha": "propria",
+   "trilha_volume": 0.3,
+   "titulo": "E se você enfrentasse o vento mais forte já medido na Terra?",
+   "titulo_youtube": "O VENTO MAIS FORTE já medido chegou a 408 KM/H 🌪️ #shorts",
+   "thumb_arte": "vento",
+   "thumb_texto": "E SE VOCÊ ENFRENTASSE|ESSE VENTO?",
+   "legenda_post": "Em 10 de abril de 1996, o ciclone tropical Olivia passou pela Ilha Barrow, na costa noroeste da Austrália. Um anemômetro de três conchas, num mastro de 10 metros, registrou uma rajada de 408 km/h (113 m/s, 253 mph). É o recorde mundial de rajada de vento medida na superfície, reconhecido pela Organização Meteorológica Mundial (OMM), que revisou o caso e concluiu que o aparelho estava em bom estado (OMM; Guinness). Para comparar: ventos a partir de uns 323 km/h já são de um tornado de nível máximo na escala (The Weather Network). O mais estranho é que o Olivia era um ciclone de categoria 4, com ventos médios estimados em uns 220 km/h (Bureau of Meteorology da Austrália; The Weather Network). A análise da OMM aponta que algum processo além da turbulência comum, como um redemoinho menor dentro do ciclone, deve ter causado o pico. Estações e cidades da costa tiveram estragos grandes (Bureau of Meteorology). O recorde vale para ventos medidos por anemômetro fora de tornados (Guinness). E em outubro de 2025, uma sonda lançada dentro do furacão Melissa mediu 406 km/h, só 2 km/h a menos (The Weather Network). Você ficaria de pé nesse vento? 👇\n\nFontes: Organização Meteorológica Mundial, arquivo de extremos (\"Maximum Surface Wind Gust (3-Second)\"); Guinness World Records (\"Fastest wind speed (recorded by an anemometer)\"); Bureau of Meteorology, Austrália (\"Tropical Cyclone Olivia\"); The Weather Network (\"408 km/h: The island that saw the world's strongest wind gust\").\n#ciencia #clima #vento #ciclone #recorde #curiosidades #ese",
+   "cenas": [
+    {
+     "narracao": "E se você enfrentasse o vento mais forte já medido na Terra?",
+     "quadro": "vento",
+     "thumb": true
+    },
+    {
+     "narracao": "Foi numa ilha da Austrália, a Ilha Barrow.",
+     "quadro": "vento",
+     "modo": "mapa"
+    },
+    {
+     "narracao": "Em abril de mil novecentos e noventa e seis, passou um ciclone.",
+     "quadro": "vento",
+     "modo": "mapa",
+     "ciclone": true,
+     "rotulo": "ABRIL DE 1996"
+    },
+    {
+     "narracao": "E um anemômetro, o medidor de vento, registrou...",
+     "quadro": "vento",
+     "modo": "anemometro"
+    },
+    {
+     "narracao": "quatrocentos e oito quilômetros por hora.",
+     "quadro": "numero",
+     "de": 0,
+     "ate": 408,
+     "unidade": "KM/H",
+     "atras": {
+      "quadro": "vento",
+      "modo": "anemometro"
+     }
+    },
+    {
+     "narracao": "Um tornado de nível máximo começa em uns trezentos e vinte e três.",
+     "quadro": "vento",
+     "modo": "escala",
+     "itens": [
+      [
+       "Tornado nível máximo",
+       323
+      ],
+      [
+       "Rajada da ilha",
+       408
+      ]
+     ]
+    },
+    {
+     "narracao": "E o ciclone tinha ventos médios de uns duzentos e vinte.",
+     "quadro": "vento",
+     "modo": "escala",
+     "itens": [
+      [
+       "Média do ciclone",
+       220
+      ],
+      [
+       "Rajada da ilha",
+       408
+      ]
+     ]
+    },
+    {
+     "narracao": "Especialistas checaram o aparelho, e ele estava funcionando direitinho.",
+     "quadro": "vento",
+     "modo": "checagem"
+    },
+    {
+     "narracao": "A suspeita é um redemoinho menor girando dentro do ciclone.",
+     "quadro": "vento",
+     "modo": "redemoinho"
+    },
+    {
+     "narracao": "Na costa, cidades e fazendas tiveram estragos enormes.",
+     "quadro": "vento",
+     "modo": "estrago"
+    },
+    {
+     "narracao": "Hoje é o recorde mundial de rajada medida fora de tornados.",
+     "quadro": "vento",
+     "modo": "recorde",
+     "rotulo": "RECORDE MUNDIAL"
+    },
+    {
+     "narracao": "Em dois mil e vinte e cinco, uma sonda mediu quatrocentos e seis num furacão.",
+     "quadro": "vento",
+     "modo": "sonda",
+     "rotulo": "2025: 406 KM/H"
+    },
+    {
+     "narracao": "Quase empatou.",
+     "quadro": "vento",
+     "modo": "escala",
+     "itens": [
+      [
+       "Furacão de 2025",
+       406
+      ],
+      [
+       "Rajada da ilha",
+       408
+      ]
+     ]
+    },
+    {
+     "narracao": "Você ficaria de pé nesse vento? Sim ou não?",
+     "quadro": "vento",
+     "pergunta": true
+    }
+   ]
+  },
+  "thumb_reaplicada": true
  }
 ]
