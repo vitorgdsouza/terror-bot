@@ -341,6 +341,9 @@ def montar_video(roteiro: dict, vozes: list, cfg: dict, pasta: Path) -> Path:
             from .voce import renderizar_cena_voce
             cena.update(_paleta=roteiro.get("paleta", "noite"), _hora=roteiro.get("hora"), _parte=roteiro.get("parte"),
                         _personagem=roteiro.get("personagem"), _t0=sum(duracoes))
+            if roteiro.get("personagem") == "explorador":     # o "você" da Terra é alguém do elenco (Vitor, 08/12)
+                from .voce import protagonista_de
+                cena["_protagonista"] = protagonista_de(roteiro)
             duracoes.append(renderizar_cena_voce(cena, voz, destino, pausa, i))
             cenas.append(destino)
             continue

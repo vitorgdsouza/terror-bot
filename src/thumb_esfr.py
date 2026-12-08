@@ -39,6 +39,9 @@ def quadro_do_video(r: dict) -> Image.Image:
     c, i = _cena(r)
     c = dict(c, _paleta=r.get("paleta", "ciencia"), _hora=None, _parte=None, alerta=False, susto=False, texto_topo=None,
              _personagem=r.get("personagem"))
+    if r.get("personagem") == "explorador":
+        from .voce import protagonista_de
+        c["_protagonista"] = protagonista_de(r)
     dur = float(c.get("thumb_t", 3.0))
     img = quadro(c, dur * float(c.get("thumb_momento", 0.7)), dur, 7 + i).convert("RGB")
     return ImageEnhance.Contrast(ImageEnhance.Brightness(img).enhance(1.12)).enhance(1.08)
@@ -66,6 +69,13 @@ def arte(r: dict, W: int = 1080, H: int = 1920) -> Image.Image:
     from .voce import _ESTILO
     _ESTILO["astro"] = True                                   # o "você" das thumbs: astronauta (espaço) ou explorador (Terra)
     _ESTILO["personagem"] = r.get("personagem") or "astronauta"
+    _ESTILO["_n"] = 0
+    _ESTILO["elenco"] = None
+    if _ESTILO["personagem"] == "explorador":            # o mesmo protagonista do vídeo
+        from .voce import protagonista_de
+        _ESTILO["protagonista"] = protagonista_de(r)
+    else:
+        _ESTILO["protagonista"] = None
     tipo = r.get("thumb_arte", "")
     if not tipo:
         img = quadro_do_video(r)

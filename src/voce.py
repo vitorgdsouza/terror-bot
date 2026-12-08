@@ -134,7 +134,18 @@ ELENCO = {
     "idoso": {"pele": (232, 190, 160), "cabelo": (225, 225, 230), "estilo": "careca", "roupa": (110, 90, 160), "oculos": True, "barba": True, "chapeu": False, "mochila": False},
     "jovem_longo": {"pele": (205, 150, 110), "cabelo": (20, 16, 14), "estilo": "longo", "roupa": (80, 130, 230), "chapeu": False, "mochila": True},
 }
-ORDEM_ELENCO = ["cientista_oculos", "pesquisadora_cachos", "cientista_coque", "guia_bone", "jovem_longo", "idoso"]   # "astro" ligado no quadro() quando a paleta é "ciencia"
+ORDEM_ELENCO = ["cientista_oculos", "pesquisadora_cachos", "cientista_coque", "guia_bone", "jovem_longo", "idoso"]
+PROTAGONISTAS = ["cientista_oculos", "pesquisadora_cachos", "cientista_coque", "guia_bone", "jovem_longo"]
+
+
+def protagonista_de(r: dict) -> str:
+    """Quem é o "você" dos temas da Terra (no lugar do antigo explorador de chapéu, o "fazendeiro").
+    O roteiro escolhe com "protagonista"; sem isso, cada vídeo sorteia um do elenco pelo título (vídeo e thumb iguais)."""
+    if r.get("protagonista") in ELENCO:
+        return r["protagonista"]
+    import zlib
+    chave = (r.get("titulo") or r.get("titulo_youtube") or "").encode()
+    return PROTAGONISTAS[zlib.crc32(chave) % len(PROTAGONISTAS)]   # "astro" ligado no quadro() quando a paleta é "ciencia"
 
 
 def _escurece(c, f=0.85):
@@ -338,12 +349,13 @@ def _pessoa(d, cx, chao, alt, cor, t=0.0, acao="parado", oco=False, fundo=(0, 0,
     if _ESTILO["astro"] and not oco:
         k = _ESTILO["_n"]
         _ESTILO["_n"] = k + 1
+        prot = _ESTILO.get("protagonista") if _ESTILO.get("personagem") == "explorador" else None
         if k > 0:                                     # 2ª pessoa em diante no mesmo quadro: alguém diferente
-            lista = _ESTILO.get("elenco") or ORDEM_ELENCO
+            lista = [x for x in (_ESTILO.get("elenco") or ORDEM_ELENCO) if x != prot] or ORDEM_ELENCO
             nome = lista[(k - 1) % len(lista)]
             return _explorador(d, cx, chao, alt, t, acao, look=ELENCO.get(nome, ELENCO[ORDEM_ELENCO[0]]))
         if _ESTILO.get("personagem") == "explorador":
-            return _explorador(d, cx, chao, alt, t, acao)
+            return _explorador(d, cx, chao, alt, t, acao, look=ELENCO.get(prot) if prot else None)
         return _astronauta(d, cx, chao, alt, t, acao)
     if oco:
         alt *= 1.12
@@ -1834,6 +1846,7 @@ def quadro(cena: dict, t: float, dur: float, n: int) -> Image.Image:
     _ESTILO["astro"] = ciencia
     _ESTILO["personagem"] = cena.get("_personagem") or "astronauta"   # "explorador" nos temas da Terra
     _ESTILO["_n"] = 0                                                  # conta as pessoas deste quadro (elenco)
+    _ESTILO["protagonista"] = cena.get("_protagonista")
     _ESTILO["elenco"] = cena.get("elenco")
     img = _fundo(p).copy()
     QUADROS.get(tipo, _texto)(img, cena, t, dur, n, p)
