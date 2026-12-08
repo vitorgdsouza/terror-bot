@@ -1,0 +1,147 @@
+{
+  "titulo": "CAM Garagem 03:58",
+  "tipo": "isca",
+  "serie": "Corrida Noturna",
+  "estilo": "vhs",
+  "pixel": 6,
+  "data_fita": "DEZ 11 2026",
+  "hora_fita": [
+    3,
+    58,
+    0
+  ],
+  "protagonista": null,
+  "clima": "suspense",
+  "ritmo": 1.15,
+  "selo": "CFTV",
+  "pergunta_thumb": "Você avisaria?",
+  "trilha": "dark ambient drone hum",
+  "trilha_volume": 0.45,
+  "final": true,
+  "titulo_youtube": "3h58: esse gato encara o mesmo carro toda noite... e o cinto de trás clicou 🐈 #shorts",
+  "legenda_post": "Câmera da garagem, 3h58 (história de ficção). Toda noite o gato encara o mesmo carro de aplicativo. Ninguém dentro... até o cinto de trás clicar. Às quatro, o dono saiu dirigindo. Hoje às 18h47, o Protocolo do Banco de Trás. Você avisaria o motorista? 👇",
+  "hashtags": [
+    "#analoghorror",
+    "#cftv",
+    "#foundfootage",
+    "#terror",
+    "#gato"
+  ],
+  "resumo": "Isca CFTV/dashcam para Sex 11/12 11h47, puxa o Protocolo do Banco de Trás (18h47). Gato no 1º quadro encarando um carro de app parado na garagem; o cinto de trás clica sozinho, o gato chia pro banco vazio; susto esp_passageiro ('não estava vazio'); virada: às quatro o dono saiu dirigindo com ele atrás. Gato nunca ferido.",
+  "cenas": [
+    {
+      "narracao": "Esse gato encara o mesmo carro toda noite.",
+      "cenario": "garagem",
+      "personagem": null,
+      "gato": {
+        "acao": "sentado",
+        "posicao": "esquerda",
+        "tamanho": "perto"
+      },
+      "camera": "zoom_in",
+      "efeito": "luz_piscando",
+      "texto_tela": "CAM 01 | GARAGEM | 03:58",
+      "som": {
+        "busca": "cat meow outside at night",
+        "palavra": "gato"
+      },
+      "foco": [
+        0.45,
+        0.75,
+        1.3
+      ]
+    },
+    {
+      "narracao": "Carro de aplicativo. Vazio.",
+      "cenario": "carro_dentro",
+      "personagem": null,
+      "camera": "zoom_in",
+      "foco": [
+        0.5,
+        0.44,
+        2.2
+      ],
+      "texto_tela": "APP | OFFLINE",
+      "som": {
+        "busca": "car idling at night",
+        "palavra": "Vazio"
+      }
+    },
+    {
+      "narracao": "De madrugada, o cinto de trás clicou.",
+      "cenario": "carro_banco_tras",
+      "personagem": null,
+      "camera": "zoom_in",
+      "foco": [
+        0.58,
+        0.42,
+        2.0
+      ],
+      "efeito": "luz_piscando",
+      "texto_tela": "DASHCAM | 03:58",
+      "som": {
+        "busca": "seatbelt click",
+        "palavra": "clicou"
+      }
+    },
+    {
+      "narracao": "O gato chiou pro banco vazio.",
+      "cenario": "garagem",
+      "personagem": null,
+      "gato": {
+        "acao": "assustado",
+        "posicao": "esquerda",
+        "tamanho": "perto"
+      },
+      "camera": "zoom_in",
+      "efeito": "tremor",
+      "texto_tela": "CAM 01 | 03:59",
+      "som": {
+        "busca": "cat hissing",
+        "palavra": "chiou"
+      },
+      "foco": [
+        0.45,
+        0.75,
+        1.3
+      ]
+    },
+    {
+      "narracao": "Não estava vazio.",
+      "cenario": "esp_passageiro",
+      "personagem": null,
+      "camera": "zoom_in",
+      "efeito": "tremor",
+      "thumb": true,
+      "pausa_extra": 0.4,
+      "som": {
+        "busca": "horror stinger hit",
+        "palavra": "vazio"
+      }
+    },
+    {
+      "narracao": "Às quatro, o dono saiu dirigindo.",
+      "cenario": "estrada_noite",
+      "personagem": null,
+      "camera": "zoom_in",
+      "texto_tela": "04:00 | CORRIDA ACEITA",
+      "som": {
+        "busca": "car engine start",
+        "palavra": "dirigindo"
+      }
+    },
+    {
+      "narracao": "Você avisaria o motorista?",
+      "cenario": "tv_estatica2",
+      "personagem": null,
+      "camera": "zoom_in",
+      "efeito": "tv_chiando",
+      "corte_preto": true,
+      "texto_tela": "HOJE 18H47 | PROTOCOLO",
+      "som": {
+        "busca": "vhs tape static",
+        "palavra": "avisaria"
+      }
+    }
+  ]
+}

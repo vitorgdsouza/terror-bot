@@ -1,0 +1,168 @@
+{
+  "titulo": "Protocolo do Banco de Trás",
+  "tipo": "protocolo",
+  "formato": "protocolo",
+  "serie": "Corrida Noturna",
+  "rotulo": "PROTOCOLO BANCO DE TRÁS",
+  "selo": "PROTOCOLO",
+  "pergunta_thumb": "...e o banco está vazio?",
+  "clima": "alerta",
+  "ritmo": 1.15,
+  "final": true,
+  "trilha": "dark ambient drone hum car interior driving at night",
+  "trilha_volume": 0.6,
+  "titulo_youtube": "Se o seu gato chiar pro banco de trás vazio... não olhe o retrovisor 🐈 Protocolo do Banco de Trás #shorts",
+  "legenda_post": "Protocolo do Banco de Trás, da Corrida Noturna (história de ficção). Se você dirige de madrugada e o seu gato encara o banco de trás vazio, siga cada passo. Faz quantas noites o seu gato não chia mais? 👇",
+  "hashtags": [
+    "#analoghorror",
+    "#protocolo",
+    "#terror",
+    "#gato",
+    "#corridanoturna"
+  ],
+  "resumo": "Protocolo do Passageiro do Banco de Trás (Corrida Noturna), dia seguinte à estreia do Ep. 1. Gato no gancho encarando o banco vazio. 3 regras do cânone (o cinto clica e você nunca olha o retrovisor, sem deixar ele perceber; flor de velório + não aceitar o desvio do app; confiar no gato: se ele chiar, alguém chegou mais perto) e a virada: quando o gato para de chiar, ele não desceu, o gato só se acostumou com ele (esp_passageiro, corte seco, PARADA 2 DE 7 para quem revê). Não resolve o voto do Ep. 1 nem revela o cemitério. Gato nunca ferido.",
+  "cenas": [
+    {
+      "narracao": "Se o seu gato encarar o banco vazio...",
+      "ambiente": "nenhum",
+      "icones": [
+        "gato:assustado",
+        "alerta"
+      ],
+      "thumb": true,
+      "som": {
+        "busca": "emergency alert beep",
+        "palavra": "Se"
+      }
+    },
+    {
+      "narracao": "...no carro, de madrugada, siga cada passo.",
+      "ambiente": "nenhum",
+      "destaque": "siga cada passo"
+    },
+    {
+      "narracao": "Primeiro: ninguém entrou. O cinto clicou.",
+      "ambiente": "nenhum",
+      "icones": [
+        "porta",
+        "som"
+      ],
+      "som": {
+        "busca": "seatbelt click",
+        "palavra": "clicou"
+      }
+    },
+    {
+      "narracao": "Daí em diante, nunca olhe o retrovisor.",
+      "ambiente": "nenhum",
+      "icones": [
+        "olho",
+        "parar"
+      ]
+    },
+    {
+      "narracao": "Não deixe ele perceber que você ouviu.",
+      "ambiente": "nenhum",
+      "destaque": "não deixe ele perceber"
+    },
+    {
+      "narracao": "Segundo: cheiro de flor de velório.",
+      "ambiente": "nenhum",
+      "destaque": "cheiro de flor de velório",
+      "som": {
+        "busca": "eerie wind chime",
+        "palavra": "velório"
+      }
+    },
+    {
+      "narracao": "O aplicativo vai sugerir um desvio.",
+      "ambiente": "nenhum",
+      "icones": [
+        "celular",
+        "alerta"
+      ],
+      "som": {
+        "busca": "phone notification ping",
+        "palavra": "desvio"
+      }
+    },
+    {
+      "narracao": "Não aceite. Siga a sua rota.",
+      "ambiente": "nenhum",
+      "icones": [
+        "celular",
+        "parar"
+      ]
+    },
+    {
+      "narracao": "Terceiro: confie no seu gato.",
+      "ambiente": "nenhum",
+      "icones": [
+        "gato:sentado",
+        "olho"
+      ]
+    },
+    {
+      "narracao": "Se ele chiar, alguém chegou mais perto.",
+      "ambiente": "nenhum",
+      "icones": [
+        "gato:assustado",
+        "som"
+      ],
+      "som": {
+        "busca": "cat hissing",
+        "palavra": "chiar"
+      }
+    },
+    {
+      "narracao": "E a parte mais importante.",
+      "ambiente": "nenhum",
+      "destaque": "a parte mais importante"
+    },
+    {
+      "narracao": "Quando o seu gato parar de chiar...",
+      "ambiente": "nenhum",
+      "icones": [
+        "gato:deitado",
+        "relogio"
+      ]
+    },
+    {
+      "narracao": "...ele não desceu.",
+      "ambiente": "nenhum",
+      "destaque": "ele não desceu",
+      "som": {
+        "busca": "radio static",
+        "palavra": "desceu"
+      }
+    },
+    {
+      "narracao": "Seu gato só se acostumou com ele.",
+      "cenario": "esp_passageiro",
+      "personagem": null,
+      "camera": "zoom_in",
+      "efeito": "tremor",
+      "corte_preto": true,
+      "pausa_extra": 0.5,
+      "ambiente": "nenhum",
+      "texto_tela": "PARADA 2 DE 7",
+      "som": {
+        "busca": "horror stinger hit",
+        "palavra": "acostumou"
+      }
+    },
+    {
+      "narracao": "Faz quantas noites seu gato não chia?",
+      "ambiente": "nenhum",
+      "icones": [
+        "gato:sentado",
+        "alerta"
+      ],
+      "som": {
+        "busca": "emergency alert beep",
+        "palavra": "noites"
+      }
+    }
+  ],
+  "titulo_thumb": "Se o seu gato|encarar o banco"
+}
