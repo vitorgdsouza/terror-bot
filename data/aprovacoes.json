@@ -1,5 +1,5 @@
 {
- "proximo": 45,
+ "proximo": 46,
  "itens": [
   {
    "id": 1,
@@ -704,6 +704,22 @@
    "motivo": "",
    "criado": "2026-12-08 10:39",
    "decidido": "2026-12-08 10:39"
+  },
+  {
+   "id": 45,
+   "tipo": "video",
+   "agente": "Publicador",
+   "titulo": "Protocolo do Banco de Trás",
+   "arquivo": "roteiros/protocolo_09_banco_tras.json",
+   "run_id": "48043245166",
+   "resumo": "Revisor: 44 s, voz Enceladus (Gemini) 97% (1º render caiu na voz reserva por timeout do Gemini e foi descartado), 15 cenas de pictogramas legíveis, gato no gancho, esp_passageiro na virada com PARADA 2 DE 7, gato nunca ferido. Faixa: sex 11/12 18h47.",
+   "titulo_youtube": "Se o seu gato chiar pro banco de trás vazio... não olhe o retrovisor 🐈 Protocolo do Banco de Trás #shorts",
+   "legenda": "Protocolo do Banco de Trás, da Corrida Noturna (história de ficção). Se você dirige de madrugada e o seu gato encara o banco de trás vazio, siga cada passo. Faz quantas noites o seu gato não chia mais? 👇",
+   "tipo_video": "protocolo",
+   "status": "pendente",
+   "motivo": "",
+   "criado": "2026-12-08 10:51",
+   "decidido": ""
   }
  ]
 }
