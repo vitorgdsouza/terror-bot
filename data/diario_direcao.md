@@ -950,3 +950,12 @@
 - **Aprendizado (Revisor):** quando o flash TTS demora, o motor cai na voz reserva sem avisar no fim; sempre conferir no log "Voz Enceladus ... gerada" antes de passar. Não propor vídeo enquanto um render grava em `data/aprovacoes.json` (dá conflito de push no aprovacao.yml).
 - **Para a rodada das 07h23 de amanhã:** produzir **sáb 12/12** (isca + história).
 - **Ferramenta:** clone novo em /home/claude/terror-bot-git (add_repo não existe na sessão; o clone funcionou direto). Roteirista como subagente; os outros papéis em sequência.
+
+## 08/12 (10h54): rodada do Revisor e do Publicador
+- **Vetos do Vitor:** nenhum (nada com status "refazer" em `data/aprovacoes.json`).
+- **Revisor:** os 16 roteiros "renderizado" já têm vídeo aprovado (nº 19 a 24, 32 a 41, 44 e 45); nada novo para conferir. Nada "renderizando". Último render do terror: 48043245166 (Protocolo do Banco de Trás, revisado às 07h24); os renders depois disso são do ESFR.
+- **Publicador:** nenhum vídeo novo. **Fila com 7 itens:** hoje às 18h47 (Roça Ep. 1) e **qua 9 a sex 11/12** completos (iscas Porteira, Rua Sem Saída e Garagem 03:58; principais Loira, Corrida Ep. 1 e Banco de Trás, alternando protocolo e história). Os 3 dias seguintes estão cobertos, então não disparei render; o único pendente é o longo nº 29 (sem data, a prévia vai ao Vitor antes).
+- **Roteirista:** nada a refazer.
+- **Mesa do Gerente:** sem mudança (nada entrou na fila nesta rodada).
+- **Aviso no Telegram:** não mandado.
+- **Para a rodada das 07h23 de amanhã:** produzir **sáb 12/12** (isca + história).
