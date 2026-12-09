@@ -172,6 +172,7 @@ EXPRESSOES = {
     "feliz":    (1.00, (0.10, 0.05), ("sorriso", 0.0), False),
     "tedio":    (0.45, (0.00, -0.05), ("aberta", 0.75), False),
     "malicia":  (0.55, (-0.20, -0.05), ("torto", 0.0), False),
+    "raiva":    (0.80, (0.38, -0.08), ("aberta", 0.42), False),
 }
 
 
@@ -349,7 +350,9 @@ def _desenha(img: Image.Image, cena: dict, t: float, dur: float, n: int) -> None
     palavras = cena.get("_palavras") or []
     if cena.get("modo") == "aberto":
         dx, dy = cena.get("deriva", (0, 0))                  # px/s: quem se afasta (ex.: a Lua indo embora)
-        for i, (nome, x, y, R, expr) in enumerate(cena.get("astros", [])):
+        for i, item in enumerate(cena.get("astros", [])):
+            nome, x, y, R, expr = item[:5]
+            olh = tuple(item[5]) if len(item) > 5 else (0.0, 0.0)          # 6º campo opcional: para onde olha
             boia = math.sin(t * 1.3 + i) * 8
             if i == len(cena.get("astros", [])) - 1:
                 x, y = x + dx * t, y + dy * t
@@ -357,7 +360,7 @@ def _desenha(img: Image.Image, cena: dict, t: float, dur: float, n: int) -> None
             img.alpha_composite(a, (int(x - a.width / 2), int(y + boia - a.height / 2)))
             if expr:
                 fal = NOMES.get(str(cena.get("fala", "")).lower()) == nome.split("_")[0]
-                rosto(img, x, y + boia, R, expr, boca_amp=_amp_boca(palavras, t) if fal else 0.0, piscar=_piscada(t, n + i))
+                rosto(img, x, y + boia, R, expr, olh, boca_amp=_amp_boca(palavras, t) if fal else 0.0, piscar=_piscada(t, n + i))
         if cena.get("galhos"):
             galhos(img, t, dur)
         _extras_aberto(img, cena, t, dur)
@@ -397,7 +400,7 @@ def _extras_aberto(img: Image.Image, cena: dict, t: float, dur: float) -> None:
     astros = cena.get("astros") or []
     if not astros:
         return
-    _, ax, ay, aR, _ = astros[0]
+    _, ax, ay, aR, _ = astros[0][:5]
     camada = Image.new("RGBA", img.size, (0, 0, 0, 0))
     d = ImageDraw.Draw(camada)
     u = min(1.0, t / max(0.4, dur * 0.85))

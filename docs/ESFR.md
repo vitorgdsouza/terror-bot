@@ -147,3 +147,4 @@ O Vitor gostou das falas que "piscam" para quem assiste, como "o destino é crue
   - `terra_teia`: a Terra-surpresa;
   - `terra2`: a outra Terra, roxa;
   - `galhos`: os galhos verdes do tempo.
+- **Tom das Incursões (Vitor, 09/12): tensão, não amizade.** Incursão é Terra se chocando, então as Terras se ameaçam: expressão `raiva`, "só cabe uma de nós aqui", "e não vai ser eu". Nas cenas com várias Terras, cada uma pode olhar para a outra (6º campo do astro: `[x, y]` do olhar). Confrontos que só aparecem em rumores do filme ficam no máximo como olhares entre as Terras, nunca contados como fato.

@@ -18,23 +18,24 @@
   "tomadas": 3,
   "titulo": "A Terra dos Vingadores apareceu no céu",
   "titulo_youtube": "INCURSÃO: a outra TERRA chegou. Você aperta o botão? 🌍🌍 #DoutorDestino",
-  "legenda_post": "SEM SPOILERS de Vingadores: Doutor Destino: só quadrinhos e ciência 🌍🌍\n\nA Terra dos Vingadores apareceu no nosso céu… e a nossa Terra não gostou nada 😨\n\n🌌 Incursão: nos quadrinhos da Marvel (Jonathan Hickman, 2012–2015), duas Terras de universos diferentes passam a ocupar o mesmo lugar. Em cerca de 8 horas, uma delas precisa ser destruída. Se nenhuma for, os dois universos acabam.\n🔬 Na vida real, ninguém sabe se existe multiverso: muitos mundos, branas e inflação eterna são hipóteses sérias, mas sem prova.\n🌊 Se uma Terra inteira chegasse mais perto que a Lua, as marés ficariam dezenas de vezes mais fortes: a Terra tem cerca de 81 vezes a massa da Lua.\n🌀 E não seriam só duas: nos quadrinhos, Terras de vários universos se chocam umas com as outras.\n\nVocê apertaria o botão? Responde aqui embaixo 👇\nO vídeo completo, com as 8 horas no Brasil, sai hoje às 19h no canal.\n\n#DoutorDestino #Multiverso #ESeFosseReal #incursao #marvel #ciencia #espaco #terra #shorts",
+  "legenda_post": "SEM SPOILERS de Vingadores: Doutor Destino: só quadrinhos e ciência 🌍🌍\n\nA Terra dos Vingadores apareceu no nosso céu… e avisou que só cabe uma 😨\n\n🌌 Incursão: nos quadrinhos da Marvel (Jonathan Hickman, 2012–2015), duas Terras de universos diferentes passam a ocupar o mesmo lugar. Em cerca de 8 horas, uma delas precisa ser destruída. Se nenhuma for, os dois universos acabam.\n🔬 Na vida real, ninguém sabe se existe multiverso: muitos mundos, branas e inflação eterna são hipóteses sérias, mas sem prova.\n🌊 Se uma Terra inteira chegasse mais perto que a Lua, as marés ficariam dezenas de vezes mais fortes: a Terra tem cerca de 81 vezes a massa da Lua.\n🌀 E não seriam só duas: nos quadrinhos, Terras de vários universos se chocam umas com as outras.\n\nVocê apertaria o botão? Responde aqui embaixo 👇\nO vídeo completo, com as 8 horas no Brasil, sai hoje às 19h no canal.\n\n#DoutorDestino #Multiverso #ESeFosseReal #incursao #marvel #ciencia #espaco #terra #shorts",
   "thumb_arte": "incursao",
   "thumb_texto": "INCURSÃO:|8 HORAS",
   "cenas": [
     {
       "fala": "Vingadores",
       "quem": "terra_616",
-      "narracao": "Oi, vizinha. Eu sou a Terra dos Vingadores.",
+      "narracao": "Eu sou a Terra dos Vingadores. E só cabe uma de nós aqui.",
       "quadro": "conversa",
-      "expr": "feliz",
+      "expr": "raiva",
       "olhar": [
         -0.5,
         0.3
       ],
       "thumb": true,
       "fortes": [
-        "Vingadores"
+        "Vingadores",
+        "uma"
       ]
     },
     {
@@ -52,7 +53,7 @@
     },
     {
       "fala": "Vingadores",
-      "narracao": "Lá no meu universo, isso tem nome: Incursão. Duas Terras no mesmo lugar.",
+      "narracao": "No meu universo, isso tem nome: Incursão. Duas Terras no mesmo lugar.",
       "quadro": "conversa",
       "modo": "aberto",
       "astros": [
@@ -61,14 +62,22 @@
           330,
           840,
           270,
-          "choque"
+          "choque",
+          [
+            0.7,
+            -0.5
+          ]
         ],
         [
           "terra_616",
           820,
           520,
           230,
-          "fala"
+          "raiva",
+          [
+            -0.7,
+            0.5
+          ]
         ]
       ],
       "deriva": [
@@ -84,7 +93,7 @@
     },
     {
       "fala": "Vingadores",
-      "narracao": "E não somos só nós duas. Tem Terra de todo jeito aí fora, batendo uma na outra.",
+      "narracao": "E não sou só eu. Tem Terra de todo jeito vindo pra cima.",
       "quadro": "conversa",
       "modo": "aberto",
       "astros": [
@@ -93,47 +102,67 @@
           200,
           430,
           130,
-          "tedio"
+          "raiva",
+          [
+            0.8,
+            0.2
+          ]
         ],
         [
           "terra2",
           540,
           330,
           140,
-          "choque"
+          "raiva",
+          [
+            0,
+            0.6
+          ]
         ],
         [
           "terra_quarteto",
           880,
           430,
           130,
-          "choque"
+          "raiva",
+          [
+            -0.8,
+            0.2
+          ]
         ],
         [
           "terra",
           320,
           880,
           210,
-          "choque"
+          "choque",
+          [
+            0.8,
+            0
+          ]
         ],
         [
           "terra_616",
           800,
           880,
           190,
-          "fala"
+          "raiva",
+          [
+            -0.8,
+            0
+          ]
         ]
       ],
       "titulo": "universos colidindo",
       "pilula": "cada Terra é de um universo",
       "cor": "amarelo",
       "fortes": [
-        "universo"
+        "Terra"
       ]
     },
     {
       "fala": "Vingadores",
-      "narracao": "Tem até galhos do tempo tentando desfazer as Incursões. Mas o destino é cruel. E olha quem acabou de chegar.",
+      "narracao": "Tem até galhos do tempo tentando segurar a gente. Mas o destino é cruel. E olha quem chegou.",
       "quadro": "conversa",
       "modo": "aberto",
       "astros": [
@@ -142,43 +171,71 @@
           200,
           430,
           130,
-          "triste"
+          "raiva",
+          [
+            0.6,
+            0.4
+          ]
         ],
         [
           "terra2",
           540,
           330,
           140,
-          "triste"
+          "raiva",
+          [
+            0,
+            0.6
+          ]
         ],
         [
           "terra_quarteto",
           880,
           430,
           130,
-          "triste"
+          "raiva",
+          [
+            -0.8,
+            0.2
+          ]
         ],
         [
           "terra",
           320,
           880,
           210,
-          "choque"
+          "choque",
+          [
+            0.8,
+            0
+          ]
         ],
         [
           "terra_616",
           800,
           880,
           190,
-          "malicia"
+          "malicia",
+          [
+            -0.8,
+            0
+          ]
         ],
         [
           "terra_teia",
           540,
           -160,
           110,
-          "feliz"
+          "raiva",
+          [
+            -0.6,
+            -0.3
+          ]
         ]
+      ],
+      "deriva": [
+        0,
+        170
       ],
       "galhos": true,
       "titulo": "o destino é cruel",
@@ -187,33 +244,29 @@
       "fortes": [
         "destino",
         "cruel"
-      ],
-      "deriva": [
-        0,
-        170
       ]
     },
     {
       "fala": "Vingadores",
       "quem": "terra_616",
-      "narracao": "Em 8 horas, uma de nós precisa sumir.",
+      "narracao": "Em 8 horas, uma de nós some. E não vai ser eu.",
       "quadro": "conversa",
-      "expr": "triste",
+      "expr": "malicia",
       "olhar": [
         -0.4,
-        0.4
+        0.3
       ],
       "fortes": [
         "8",
         "horas",
-        "sumir"
+        "eu"
       ]
     },
     {
       "fala": "Terra",
-      "narracao": "Senão?",
+      "narracao": "E se nenhuma sumir?",
       "quadro": "conversa",
-      "expr": "choque",
+      "expr": "raiva",
       "olhar": [
         0.5,
         -0.2
@@ -222,9 +275,9 @@
     {
       "fala": "Vingadores",
       "quem": "terra_616",
-      "narracao": "Senão os dois universos acabam. Tudo.",
+      "narracao": "Aí os dois universos acabam. Tudo.",
       "quadro": "conversa",
-      "expr": "triste",
+      "expr": "raiva",
       "olhar": [
         -0.3,
         0.5
@@ -236,17 +289,20 @@
     },
     {
       "fala": "Terra",
-      "narracao": "E na vida real?",
+      "narracao": "Na vida real, você nem existe.",
       "quadro": "conversa",
-      "expr": "fala",
+      "expr": "malicia",
       "olhar": [
         0.4,
         -0.3
+      ],
+      "fortes": [
+        "existe"
       ]
     },
     {
       "fala": "Vingadores",
-      "narracao": "Ninguém sabe. Mas se eu chegasse mais perto que a sua Lua, as suas marés iam ficar dezenas de vezes mais fortes.",
+      "narracao": "Ninguém sabe. Mas se eu chegasse mais perto que a sua Lua, suas marés iam ficar dezenas de vezes mais fortes.",
       "quadro": "conversa",
       "modo": "aberto",
       "astros": [
@@ -255,7 +311,11 @@
           360,
           840,
           280,
-          "choque"
+          "choque",
+          [
+            0.6,
+            -0.5
+          ]
         ],
         [
           "lua",
@@ -269,7 +329,11 @@
           790,
           500,
           220,
-          "fala"
+          "malicia",
+          [
+            -0.6,
+            0.5
+          ]
         ]
       ],
       "deriva": [
@@ -299,20 +363,20 @@
     {
       "fala": "Vingadores",
       "quem": "terra_616",
-      "narracao": "Do lado de cá também tem gente. Com cachorro, com mãe, com medo.",
+      "narracao": "Do lado de cá também tem gente. E eles tão com o dedo num botão.",
       "quadro": "conversa",
-      "expr": "triste",
+      "expr": "raiva",
       "olhar": [
         -0.5,
         0.2
       ],
       "fortes": [
-        "medo"
+        "botão"
       ]
     },
     {
       "fala": "Terra",
-      "narracao": "E do lado de cá... tem um botão.",
+      "narracao": "Engraçado... do lado de cá também tem um botão.",
       "quadro": "conversa",
       "expr": "malicia",
       "olhar": [
@@ -326,9 +390,9 @@
     },
     {
       "fala": "Terra",
-      "narracao": "Espera. Antes de eu decidir... quem é você, afinal?",
+      "narracao": "Então vem. Mas antes... quem é você, afinal?",
       "quadro": "conversa",
-      "expr": "fala",
+      "expr": "raiva",
       "olhar": [
         0.6,
         -0.4
