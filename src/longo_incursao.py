@@ -115,17 +115,17 @@ def _ceu_noite(t):
     return img
 
 
-def _cidade(img, t, pessoas=True, apagar=0.0):
+def _cidade(img, t, pessoas=True, apagar=0.0, altura=1.0):
     """Cidade em camada pronta (desenhada uma vez por combinação), colada a cada quadro; a luz das antenas pisca."""
-    k = ("cidade", bool(pessoas), round(float(apagar), 2))
+    k = ("cidade", bool(pessoas), round(float(apagar), 2), altura)
     if k not in _spr:
         cam = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-        _cidade_desenho(cam, 0.0, pessoas, apagar)
+        _cidade_desenho(cam, 0.0, pessoas, apagar, altura)
         _spr[k] = cam
     img.paste(_spr[k], (0, 0), _spr[k])
 
 
-def _cidade_desenho(img, t, pessoas=True, apagar=0.0):
+def _cidade_desenho(img, t, pessoas=True, apagar=0.0, altura=1.0):
     """Skyline genérico com janelas acesas, torres de antena e a avenida com gente olhando para cima."""
     d = ImageDraw.Draw(img, "RGBA")
     rnd = random.Random(3)
@@ -133,7 +133,7 @@ def _cidade_desenho(img, t, pessoas=True, apagar=0.0):
     x = -20
     while x < W + 40:
         bw = rnd.randint(90, 190)
-        bh = rnd.randint(int(H * 0.18), int(H * 0.52))
+        bh = int(rnd.randint(int(H * 0.18), int(H * 0.52)) * altura)
         cor = (18 + rnd.randint(0, 10), 20 + rnd.randint(0, 10), 40 + rnd.randint(0, 16))
         d.rectangle((x, base - bh, x + bw, base), fill=cor)
         for wy in range(int(base - bh + 18), int(base - 14), 26):
@@ -142,7 +142,7 @@ def _cidade_desenho(img, t, pessoas=True, apagar=0.0):
                 if rr.random() < 0.55 and rr.random() > apagar:
                     pisca = 0.8 + 0.2 * math.sin(t * 1.5 + wx)
                     d.rectangle((wx, wy, wx + 10, wy + 14), fill=(255, 214, 140, int(200 * pisca)))
-        if rnd.random() < 0.12:                           # torre de antena com luz vermelha
+        if rnd.random() < 0.12 and altura >= 1:           # torre de antena com luz vermelha
             ax = x + bw / 2
             d.line((ax, base - bh, ax, base - bh - 160), fill=(60, 60, 80), width=6)
             for k in range(1, 5):
@@ -852,16 +852,37 @@ def thumb(r: dict, destino: Path) -> Path:
         y = H * 0.45 + k * H * 0.0125
         df.rectangle((0, y, W, y + H * 0.0125), fill=(230, 70, 30, int(4 + k * 4.2)))
     rgba.alpha_composite(fogo)
-    R = int(H * 0.36)
-    cx, cy = W * 0.71, H * 0.40
+    from .astros_falam import rosto
+    R = int(H * 0.32)
+    cx, cy = W * 0.83, H * 0.33
     _brilho(rgba, cx, cy, R * 1.35, (110, 255, 140), 110)
     _colar(rgba, _terra("terra2", R), cx, cy)
-    _cidade(rgba, 1.0, True, 0.15)
+    rosto(rgba, cx + R * 0.08, cy - R * 0.02, R * 0.9, "raiva", (-0.8, 0.5))
+    r2 = int(H * 0.2)                                        # a NOSSA Terra sendo esmagada pela Latvéria
+    ox, oy = cx - (R + r2 * 0.82) * 0.99, cy + (R + r2 * 0.82) * 0.08
+    _brilho(rgba, ox, oy, r2 * 1.3, (90, 170, 255), 90)
+    _colar(rgba, _terra("terra", r2), ox, oy)
+    rosto(rgba, ox - r2 * 0.12, oy + r2 * 0.05, r2 * 0.85, "choque", (0.8, -0.5))
+    mx, my = cx + (ox - cx) * R / (R + r2 * 0.82), cy + (oy - cy) * R / (R + r2 * 0.82)
+    for rr, cor, a in ((r2 * 0.95, (255, 70, 20), 120), (r2 * 0.6, (255, 130, 40), 200), (r2 * 0.32, (255, 200, 100), 240),
+                       (r2 * 0.14, (255, 250, 230), 255)):
+        _brilho(rgba, mx, my, rr, cor, a)
+    dl = ImageDraw.Draw(rgba)
+    rnd0 = random.Random(8)
+    for k in range(16):                                      # destroços e raios saindo do impacto
+        a = rnd0.uniform(0, 2 * math.pi)
+        px, py = mx, my
+        for _ in range(5):
+            a += rnd0.uniform(-0.6, 0.6)
+            nx, ny = px + math.cos(a) * r2 * 0.12, py + math.sin(a) * r2 * 0.12
+            dl.line((px, py, nx, ny), fill=(255, 235, 180), width=5)
+            px, py = nx, ny
+    _cidade(rgba, 1.0, True, 0.15, 0.62)                    # prédios mais baixos: as Terras e os rostos aparecem
     raios = Image.new("RGBA", (W, H), (0, 0, 0, 0))           # raios verdes de magia descendo na cidade
     dr = ImageDraw.Draw(raios)
     rnd = random.Random(4)
-    for k, alvo in enumerate((W * 0.46, W * 0.62, W * 0.88)):
-        sx, sy = cx + (-0.75 + k * 0.45) * R, cy + R * (0.05 + k * 0.05)
+    for k, alvo in enumerate((W * 0.66, W * 0.80, W * 0.95)):
+        sx, sy = cx + (-0.25 + k * 0.32) * R, cy + R * (0.55 + k * 0.05)
         ty = H * (0.66 + k * 0.03)
         pts = [(sx, sy)]
         for q in range(1, 10):
@@ -871,7 +892,7 @@ def thumb(r: dict, destino: Path) -> Path:
             dr.line(pts, fill=(150, 255, 160, a), width=w_, joint="curve")
     rgba.alpha_composite(raios.filter(ImageFilter.GaussianBlur(2)))
     rgba.alpha_composite(raios)
-    for k, alvo in enumerate((W * 0.46, W * 0.62, W * 0.88)):   # pontos de impacto pegando fogo
+    for k, alvo in enumerate((W * 0.66, W * 0.80, W * 0.95)):   # pontos de impacto pegando fogo
         _brilho(rgba, alvo, H * (0.66 + k * 0.03), 110, (150, 255, 160), 230)
         _brilho(rgba, alvo, H * (0.67 + k * 0.03), 70, (255, 140, 50), 220)
     som = Image.new("RGBA", (W, H), (0, 0, 0, 0))             # escurece a esquerda para o texto
@@ -887,7 +908,7 @@ def thumb(r: dict, destino: Path) -> Path:
     limpo = [re.sub(r"[{}]", "", x) for x in linhas]       # {TRECHO} = trecho em verde (cor do Doutor Destino)
     for txt in limpo:                                       # cada linha no maior tamanho que cabe na metade esquerda
         px = 200
-        while d.textlength(txt, font=_f(px)) > W * 0.58 and px > 60:
+        while d.textlength(txt, font=_f(px)) > W * float(r.get("thumb_largura", 0.58)) and px > 60:
             px -= 4
         tams.append(px)
     if len(linhas) > 2:                                     # várias linhas: tamanho parecido entre elas (mais limpo)
