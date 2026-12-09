@@ -852,17 +852,48 @@ def thumb(r: dict, destino: Path) -> Path:
         y = H * 0.45 + k * H * 0.0125
         df.rectangle((0, y, W, y + H * 0.0125), fill=(230, 70, 30, int(4 + k * 4.2)))
     rgba.alpha_composite(fogo)
-    R = int(H * 0.44)                                        # sem rostos: a Latvéria baixa, colada na cidade
-    cx, cy = W * 0.70, H * 0.52
+    R = int(H * 0.40)                                        # sem rostos: a Latvéria baixa, colada na cidade
+    cx, cy = W * 0.70, H * 0.65
     _brilho(rgba, cx, cy, R * 1.3, (110, 255, 140), 120)
     _colar(rgba, _terra("terra2", R), cx, cy)
+    # trono de pedra genérico (gótico) no topo da Latvéria, com brilho verde
+    th = H * 0.22
+    tx0, tb = cx, cy - R + R * 0.04
+    tr = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    dt = ImageDraw.Draw(tr)
+    pedra, aresta = (38, 34, 48, 255), (90, 255, 130, 255)
+    enc = [(tx0 - th * 0.22, tb - th * 0.42), (tx0 - th * 0.22, tb - th * 0.86), (tx0 - th * 0.15, tb - th * 0.80),
+           (tx0 - th * 0.10, tb - th * 1.02), (tx0 - th * 0.05, tb - th * 0.88), (tx0, tb - th * 1.12),
+           (tx0 + th * 0.05, tb - th * 0.88), (tx0 + th * 0.10, tb - th * 1.02), (tx0 + th * 0.15, tb - th * 0.80),
+           (tx0 + th * 0.22, tb - th * 0.86), (tx0 + th * 0.22, tb - th * 0.42)]
+    for poly in (enc,
+                 [(tx0 - th * 0.30, tb - th * 0.42), (tx0 + th * 0.30, tb - th * 0.42), (tx0 + th * 0.27, tb - th * 0.30),
+                  (tx0 - th * 0.27, tb - th * 0.30)],
+                 [(tx0 - th * 0.36, tb - th * 0.58), (tx0 - th * 0.24, tb - th * 0.58), (tx0 - th * 0.24, tb - th * 0.36),
+                  (tx0 - th * 0.36, tb - th * 0.36)],
+                 [(tx0 + th * 0.24, tb - th * 0.58), (tx0 + th * 0.36, tb - th * 0.58), (tx0 + th * 0.36, tb - th * 0.36),
+                  (tx0 + th * 0.24, tb - th * 0.36)],
+                 [(tx0 - th * 0.26, tb - th * 0.30), (tx0 - th * 0.18, tb - th * 0.30), (tx0 - th * 0.20, tb),
+                  (tx0 - th * 0.30, tb)],
+                 [(tx0 + th * 0.18, tb - th * 0.30), (tx0 + th * 0.26, tb - th * 0.30), (tx0 + th * 0.30, tb),
+                  (tx0 + th * 0.20, tb)],
+                 [(tx0 - th * 0.40, tb), (tx0 + th * 0.40, tb), (tx0 + th * 0.46, tb + th * 0.08), (tx0 - th * 0.46, tb + th * 0.08)]):
+        dt.polygon(poly, fill=pedra, outline=aresta, width=4)
+    dt.ellipse((tx0 - th * 0.05, tb - th * 0.78, tx0 + th * 0.05, tb - th * 0.68), fill=(140, 255, 160, 255))  # gema verde
+    glow = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    glow.putalpha(tr.getchannel("A"))
+    gl = Image.new("RGBA", (W, H), (110, 255, 140, 0))
+    gl.putalpha(tr.getchannel("A").filter(ImageFilter.GaussianBlur(22)).point(lambda v: min(255, v * 2)))
+    rgba.alpha_composite(gl)
+    rgba.alpha_composite(tr)
     _cidade(rgba, 1.0, True, 0.15, 0.62)
     raios = Image.new("RGBA", (W, H), (0, 0, 0, 0))           # raios verdes de magia descendo na cidade
     dr = ImageDraw.Draw(raios)
     rnd = random.Random(4)
-    for k, alvo in enumerate((W * 0.52, W * 0.72, W * 0.92)):
-        sx, sy = cx + (-0.5 + k * 0.45) * R, cy + R * (0.02 + k * 0.04)
-        ty = H * (0.80 + k * 0.02)
+    alvos = (W * 0.40, W * 0.50, W * 0.60, W * 0.70, W * 0.80, W * 0.90, W * 0.98)
+    for k, alvo in enumerate(alvos):
+        sx, sy = cx + (-0.66 + k * 0.22) * R, cy - R * (0.5 - abs(k - 3) * 0.07)
+        ty = H * (0.78 + (k % 3) * 0.03)
         pts = [(sx, sy)]
         for q in range(1, 8):
             u = q / 7
@@ -871,9 +902,9 @@ def thumb(r: dict, destino: Path) -> Path:
             dr.line(pts, fill=(150, 255, 160, al), width=w_, joint="curve")
     rgba.alpha_composite(raios.filter(ImageFilter.GaussianBlur(2)))
     rgba.alpha_composite(raios)
-    for k, alvo in enumerate((W * 0.52, W * 0.72, W * 0.92)):
-        _brilho(rgba, alvo, H * (0.80 + k * 0.02), 100, (150, 255, 160), 230)
-        _brilho(rgba, alvo, H * (0.81 + k * 0.02), 64, (255, 140, 50), 220)
+    for k, alvo in enumerate(alvos):
+        _brilho(rgba, alvo, H * (0.78 + (k % 3) * 0.03), 90, (150, 255, 160), 230)
+        _brilho(rgba, alvo, H * (0.79 + (k % 3) * 0.03), 58, (255, 140, 50), 220)
     som = Image.new("RGBA", (W, H), (0, 0, 0, 0))             # escurece a esquerda para o texto
     ds = ImageDraw.Draw(som)
     for k in range(60):
@@ -900,7 +931,7 @@ def thumb(r: dict, destino: Path) -> Path:
     while d.textlength(palavra, font=_f(px)) > W * 0.37 and px > 60:
         px -= 4
     larg = d.textlength(palavra, font=_f(px))
-    tx, ty = 60, H * 0.47
+    tx, ty = 60, H * 0.52
     mx_t = tx + larg / 2
     d.text((tx + 8, ty + 10), palavra, font=_f(px), fill=(120, 0, 0), stroke_width=px // 12, stroke_fill=(120, 0, 0))
     d.text((tx, ty), palavra, font=_f(px), fill=(255, 205, 0), stroke_width=px // 12, stroke_fill=(10, 10, 20))
@@ -916,36 +947,42 @@ def thumb(r: dict, destino: Path) -> Path:
     by0 = ty + px * 1.55 - 40
     d.rounded_rectangle((mx_t - lw / 2, by0, mx_t + lw / 2, by0 + 80), radius=40, fill=(40, 120, 230))
     d.text((mx_t, by0 + 40), "E SE FOSSE REAL?", font=_f(44), fill=BRANCO, anchor="mm")
-    # balão de grito (estouro) saindo da Latvéria, com brilho verde de magia
-    bal = str(r.get("thumb_balao") or "DOUTOR DESTINO|CHEGOU").split("|")
-    fp = [_f(70), _f(96)]
+    # balão de grito: estouro limpo, contorno grosso, levemente inclinado, com brilho verde
+    bal = str(r.get("thumb_balao") or "DOUTOR DESTINO|CHEGOU!").split("|")
+    fp = [_f(74), _f(118)]
     lb = max(d.textlength(t, font=f) for t, f in zip(bal, fp))
-    bxc, byc = 70 + lb / 2 + 60, H * 0.17
-    ex, ey = lb / 2 + 95, 150
-    rnd2 = random.Random(11)
-    n = 26
-    pts = []
-    for k in range(n * 2):
-        a_ = 2 * math.pi * k / (n * 2)
-        f_ = 1.0 if k % 2 == 0 else rnd2.uniform(0.78, 0.86)
-        pts.append((bxc + math.cos(a_) * ex * f_ * (1.0 if k % 2 == 0 else 1), byc + math.sin(a_) * ey * f_))
-    alvo_x, alvo_y = cx - R * 0.80, cy - R * 0.52          # ponta do balão encostando na Latvéria
-    base = [(bxc + ex * 0.55, byc + ey * 0.55), (bxc + ex * 0.86, byc + ey * 0.1)]
+    bxc, byc = 70 + lb / 2 + 90, H * 0.20
+    ex, ey = lb / 2 + 165, 200
+    n = 16
+
+    def estouro(esc):
+        pts = []
+        for k in range(n * 2):
+            a_ = 2 * math.pi * k / (n * 2) - 0.07
+            f_ = 1.0 if k % 2 == 0 else 0.80
+            pts.append((bxc + math.cos(a_) * ex * f_ * esc, byc + math.sin(a_) * ey * f_ * esc))
+        return pts
+    alvo_x, alvo_y = cx - R * 0.72, cy - R * 0.70            # ponta do balão encostando na Latvéria
+    cauda = [(bxc + ex * 0.45, byc + ey * 0.55), (bxc + ex * 0.80, byc + ey * 0.12), (alvo_x, alvo_y)]
     halo = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     dh = ImageDraw.Draw(halo)
-    dh.polygon(pts, fill=(110, 255, 140, 200))
-    dh.polygon(base + [(alvo_x, alvo_y)], fill=(110, 255, 140, 200))
-    rgba.alpha_composite(halo.filter(ImageFilter.GaussianBlur(28)))
-    d = ImageDraw.Draw(rgba)
-    d.polygon(base + [(alvo_x + 10, alvo_y + 8)], fill=(15, 15, 20))
-    d.polygon([(bxc + ex * 1.08 * math.cos(a_ := 2 * math.pi * k / (n * 2))
-                if False else x_ + (x_ - bxc) * 0.06, y_ + (y_ - byc) * 0.09) for k, (x_, y_) in enumerate(pts)], fill=(15, 15, 20))
-    d.polygon(pts, fill=BRANCO)
-    d.polygon([(base[0][0] - 8, base[0][1] - 18), (base[1][0] - 18, base[1][1] - 4), (alvo_x, alvo_y)], fill=BRANCO)
-    yy = byc - (fp[0].size + fp[1].size + 8) / 2
-    for t, f, c in zip(bal, fp, [(30, 150, 60), (200, 20, 20)]):
-        d.text((bxc, yy + f.size / 2), t, font=f, fill=c, anchor="mm", stroke_width=3, stroke_fill=(15, 15, 20))
-        yy += f.size + 8
+    dh.polygon(estouro(1.08), fill=(110, 255, 140, 230))
+    dh.polygon(cauda, fill=(110, 255, 140, 230))
+    rgba.alpha_composite(halo.filter(ImageFilter.GaussianBlur(30)))
+    bl = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    db = ImageDraw.Draw(bl)
+    db.polygon([(x + 10, y + 14) for x, y in estouro(1.0)], fill=(0, 0, 0, 160))        # sombra
+    db.polygon(estouro(1.0), fill=(15, 15, 20), outline=(15, 15, 20))
+    db.polygon(cauda, fill=(15, 15, 20))
+    db.polygon(estouro(0.94), fill=(255, 250, 225))
+    cx2, cy2 = bxc + ex * 0.6, byc + ey * 0.33
+    db.polygon([(cx2 - 40, cy2 + 6), (cx2 + 30, cy2 - 18), (alvo_x - 14, alvo_y - 6)], fill=(255, 250, 225))
+    yy = byc - (fp[0].size + fp[1].size) / 2 - 6
+    for t, f, c in zip(bal, fp, [(25, 140, 55), (215, 25, 25)]):
+        db.text((bxc, yy + f.size / 2), t, font=f, fill=c, anchor="mm", stroke_width=5, stroke_fill=(15, 15, 20))
+        yy += f.size + 4
+    bl = bl.rotate(4, center=(bxc, byc), resample=Image.BICUBIC)
+    rgba.alpha_composite(bl)
     destino.parent.mkdir(parents=True, exist_ok=True)
     rgba.convert("RGB").resize((1280, 720), Image.LANCZOS).save(destino, quality=92)
     return destino
