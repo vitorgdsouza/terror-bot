@@ -883,7 +883,9 @@ def thumb(r: dict, destino: Path) -> Path:
     linhas = (r.get("thumb_texto") or "OUTRA TERRA|NO CÉU").split("|")
     cores = [BRANCO, AMARELO] if len(linhas) == 2 else [BRANCO, AMARELO, BRANCO, AMARELO]
     tams = []
-    for txt in linhas:                                      # cada linha no maior tamanho que cabe na metade esquerda
+    import re
+    limpo = [re.sub(r"[{}]", "", x) for x in linhas]       # {TRECHO} = trecho em verde (cor do Doutor Destino)
+    for txt in limpo:                                       # cada linha no maior tamanho que cabe na metade esquerda
         px = 200
         while d.textlength(txt, font=_f(px)) > W * 0.58 and px > 60:
             px -= 4
@@ -894,7 +896,13 @@ def thumb(r: dict, destino: Path) -> Path:
     altura = sum(int(t * 1.08) for t in tams)
     y = max(270, (H - altura) / 2 + 40)
     for txt, px, cor in zip(linhas, tams, cores):
-        d.text((70, y), txt, font=_f(px), fill=cor, stroke_width=max(8, px // 14), stroke_fill=(10, 10, 20))
+        x = 70
+        for k, parte in enumerate(re.split(r"[{}]", txt)):  # partes ímpares estavam entre chaves: verde
+            if not parte:
+                continue
+            c = (90, 235, 120) if k % 2 == 1 else cor
+            d.text((x, y), parte, font=_f(px), fill=c, stroke_width=max(8, px // 14), stroke_fill=(10, 10, 20))
+            x += d.textlength(parte, font=_f(px))
         y += int(px * 1.08)
     selo = str(r.get("thumb_selo") or "DOUTOR DESTINO · SEM SPOILER")
     lw = d.textlength(selo, font=_f(54)) + 80
