@@ -971,3 +971,20 @@
 
 ## 08/12 (18h53): conferência do agendamento da tarde (Publicador)
 - O cron das 18h31 não rodou até 18h41 (só houve o da manhã, às 00h41). Disparei `agendar` turno tarde (run 48167991027): **Férias na Roça, Ep. 1** subiu (LeVhlLYIFRY) e ficou agendado para **18h52** (a faixa das 18h47 já tinha passado quando o vídeo subiu). Se o cron atrasado rodar depois, a trava `_ja_postou` impede post duplo.
+
+## 09/12 (07h24): rodada da manhã da equipe (modo autônomo)
+- **Vetos do Vitor:** nenhum (nada com status "refazer").
+- **Analista** (papel feito por mim; relatório run 48280711456, só views públicas): pauta em `data/pauta/2026-12-09.md`. Canal com **20.150 views (+333 em um dia, depois de dias com +2)** e 61 inscritos (+0). Posts da volta: Protocolo 13º Andar 271 em ~36 h (o maior), Fita 00 105, Fita do Canil 40, Roça Ep. 1 6 (menos de 1 dia). Sem pesquisa de tendência nova.
+- **Dia do principal:** último principal postado foi a Roça Ep. 1 (história), então hoje é protocolo (Loira, na fila). Sábado 12/12 é dia de história.
+- **Roteirista** (subagente roteirista, skills video-making e protocolo-analog-horror): `roteiros/iscas/isca_19_campet.json` (CAM Pet 03:13, nº 46) e `roteiros/campet_01.json` (**série nova "A Câmera do Pet", Ep. 1: Ele Lembra Dela**, no prédio da Câmera 4, com a Moradora do 13º e o gato da Nina, que nunca é ferido; voto A escada / B porteiro; nº 47). Escolheu série nova porque a Roça Ep. 2 depende do voto do Ep. 1, que ainda não veio. Só cenários existentes. Propostos e aprovados pela equipe; renders um por vez (esperei o render do ESFR que estava rodando).
+- **Revisor:**
+  - Isca: 1º render (48282033390) com a legenda nos olhos do gato deitado de perto na cena 6 (sala). Corrigido para gato sentado (testado com quadro de prova). 2º render (48285531002): **21 s, voz Enceladus 89%** nas 3 tomadas por causa do número "3h13" (a legenda saiu certa). Passou, com ressalva: a legenda passa na altura da boca do gato na cena 6, olhos livres.
+  - História: 1º render (48283846649, 53 s, 96%) com a cena 9 ("e a porta abriu") na sala, escura demais no VHS e com o gato sumindo. Trocada para `porta_entrada`. 2º render (48287990905): **50 s, voz Enceladus 96%**. Passou. Ressalva: gato pequeno nas cenas do elevador, mas visível.
+- **Publicador:** vídeos nº 48 (CAM Pet 03:13) e nº 49 (A Câmera do Pet Ep. 1) propostos e aprovados. **Fila com 7 itens: cobre hoje 18h47 a sáb 12/12**, 2 por dia, alternando protocolo e história.
+- **Diretor de Arte:** sem imagem nova (só arte existente).
+- **Mesa do Gerente:** 3 linhas novas no Histórico (roteiros 46 e 47; vídeos 48 e 49).
+- **Aviso no Telegram:** não mandado (sem marco, problema pendente ou imagem faltando).
+- **Atenção:** no 2º render da isca (10h59 UTC) a 3ª tomada deu "quota exceeded" no Gemini TTS; o render da história logo depois saiu normal com a Enceladus. Se as rodadas seguintes caírem na voz reserva, é a cota do dia (o ESFR também usa).
+- **Aprendizado (Revisor):** gato `deitado` + `perto` deixa os olhos na altura da legenda mesmo com `foco [0.5, 0.78, 1.4]`; use `sentado`. A `sala` no estilo VHS fica escura demais para um gato `medio`; prefira `porta_entrada` ou um cenário mais claro.
+- **Para a rodada das 07h23 de amanhã:** produzir **dom 13/12** (isca + protocolo).
+- **Ferramenta:** clone novo em /home/claude/terror-bot-git (add_repo não existe na sessão; o clone funcionou direto). Roteirista como subagente; os outros papéis em sequência.
