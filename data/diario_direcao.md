@@ -996,3 +996,12 @@
 - **Mesa do Gerente:** sem mudança (nada entrou na fila).
 - **Aviso no Telegram:** não mandado.
 - **Para a rodada das 07h23 de amanhã:** produzir **dom 13/12** (isca + protocolo).
+
+## 09/12 (15h54): rodada de revisão e fila (modo autônomo)
+- **Vetos do Vitor:** nenhum (nada com status "refazer").
+- **Revisor:** nenhum render novo do terror. Todos os roteiros "renderizado" já têm vídeo na fila ou postado (os últimos, nº 46 e 47, são os vídeos 48 e 49). Nada "renderizando"; os runs do `refazer-video.yml` desde a manhã são todos do ESFR e já terminaram.
+- **Publicador:** nada novo para pôr na fila. **Fila com 7 itens (3 iscas e 4 principais): cobre hoje às 18h47 (Protocolo Loira) até sáb 12/12.** Os 3 dias seguintes estão cobertos, então não disparei render. Único pendente: o longo nº 29 (sem faixa; a prévia vai ao Vitor antes).
+- **Roteirista:** nada a refazer.
+- **Mesa do Gerente:** sem mudança (nada entrou na fila).
+- **Aviso no Telegram:** não mandado.
+- **Para a rodada das 07h23 de amanhã:** produzir **dom 13/12** (isca + protocolo). Conferir se o agendamento das 18h31 de hoje rodou (ontem atrasou).
