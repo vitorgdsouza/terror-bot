@@ -163,6 +163,44 @@
           "quadro": "multiverso"
         },
         {
+          "narracao": "E tem fã jurando que, no filme, chega uma Terra-surpresa, coberta de teia. Por enquanto, é só rumor.",
+          "quadro": "multiverso",
+          "surpresa": true,
+          "teoria": true,
+          "terras": [
+            [
+              "terra_mutante",
+              0.18,
+              0.32,
+              0.15
+            ],
+            [
+              "terra_quarteto",
+              0.8,
+              0.3,
+              0.16
+            ],
+            [
+              "terra",
+              0.36,
+              0.68,
+              0.2
+            ],
+            [
+              "terra2",
+              0.62,
+              0.66,
+              0.19
+            ],
+            [
+              "terra_teia",
+              0.5,
+              0.3,
+              0.12
+            ]
+          ]
+        },
+        {
           "narracao": "A regra é simples e cruel. Duas Terras de universos diferentes começam a ocupar o mesmo lugar.",
           "quadro": "duas_terras",
           "dist": [
@@ -656,7 +694,39 @@
           "narracao": "E as Incursões seriam a cobrança.",
           "quadro": "multiverso",
           "galhos": true,
-          "teoria": true
+          "teoria": true,
+          "terras": [
+            [
+              "terra_mutante",
+              0.18,
+              0.32,
+              0.15
+            ],
+            [
+              "terra_quarteto",
+              0.8,
+              0.3,
+              0.16
+            ],
+            [
+              "terra",
+              0.36,
+              0.68,
+              0.2
+            ],
+            [
+              "terra2",
+              0.62,
+              0.66,
+              0.19
+            ],
+            [
+              "terra_teia",
+              0.5,
+              0.28,
+              0.11
+            ]
+          ]
         },
         {
           "narracao": "Repara no que muda. No quadrinho, a pergunta era: você destruiria outro mundo pra salvar o seu?",
@@ -745,7 +815,39 @@
         {
           "narracao": "Dá pra tentar de tudo: juntar heróis de vários mundos, cortar os galhos do tempo... mas, como o próprio nome avisa, o Destino é cruel.",
           "quadro": "multiverso",
-          "galhos": true
+          "galhos": true,
+          "terras": [
+            [
+              "terra_mutante",
+              0.18,
+              0.32,
+              0.15
+            ],
+            [
+              "terra_quarteto",
+              0.8,
+              0.3,
+              0.16
+            ],
+            [
+              "terra",
+              0.36,
+              0.68,
+              0.2
+            ],
+            [
+              "terra2",
+              0.62,
+              0.66,
+              0.19
+            ],
+            [
+              "terra_teia",
+              0.5,
+              0.28,
+              0.11
+            ]
+          ]
         },
         {
           "narracao": "Então fica a pergunta pro dia 17: quando o Destino diz que as vidas são roubadas, ele está sendo o vilão... ou o único disposto a pagar a conta?",

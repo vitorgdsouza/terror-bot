@@ -767,7 +767,7 @@ def q_pergunta(img, c, t, dur):
 
 def q_multiverso(img, c, t, dur):
     """Várias Terras, cada uma com as cores de um universo (sem logo nem personagem), se chocando;
-    "galhos": true põe os galhos dourados do tempo se enroscando entre elas."""
+    "surpresa": true faz a Terra de teia (terra_teia) chegar no meio da cena; "galhos": true põe os galhos verdes do tempo se enroscando entre elas."""
     lista = c.get("terras") or [["terra_mutante", 0.18, 0.32, 0.15], ["terra_quarteto", 0.80, 0.30, 0.16],
                                  ["terra", 0.36, 0.68, 0.2], ["terra2", 0.62, 0.66, 0.19], ["terra_mutante", 0.93, 0.78, 0.07],
                                  ["terra_quarteto", 0.07, 0.80, 0.08]]
@@ -776,7 +776,13 @@ def q_multiverso(img, c, t, dur):
         R = int(H * r)
         bx = W * x + math.sin(t * 0.7 + i * 1.7) * 18
         by = H * y + math.cos(t * 0.6 + i) * 14
-        cor = {"terra_mutante": (250, 205, 40), "terra_quarteto": (90, 170, 255), "terra2": ROXO}.get(nome, CIANO)
+        cor = {"terra_mutante": (250, 205, 40), "terra_quarteto": (200, 225, 255), "terra2": ROXO,
+               "terra_teia": (245, 245, 255)}.get(nome, CIANO)
+        if nome == "terra_teia" and c.get("surpresa"):      # a Terra-surpresa chega de cima no meio da cena
+            g = _suave((t - dur * 0.35) / max(0.1, dur * 0.4))
+            if g <= 0:
+                continue
+            by = -R * 1.5 + (by + R * 1.5) * g
         _brilho(img2, bx, by, R * 1.25, cor, 70)
         sp = _terra(nome, R)
         img2.alpha_composite(sp, (int(bx - sp.width / 2), int(by - sp.height / 2)))

@@ -79,15 +79,65 @@ def astro(nome: str, R: int) -> Image.Image:
         nuvem = (rgb.min(-1, keepdims=True) > 175)
         if nome == "terra_mutante":                        # amarelo e azul-marinho
             chao, mar = np.array([250, 205, 40]), np.array([22, 40, 120])
-        else:                                              # azul brilhante com um continente de pedra laranja
-            chao, mar = np.array([205, 110, 50]), np.array([40, 120, 240])
+        else:                                              # azul e branco
+            chao, mar = np.array([238, 242, 252]), np.array([30, 95, 225])
         novo = np.where(terra_m, chao * (0.35 + lum * 1.3), mar * (0.45 + lum * 1.4))
         novo = np.where(nuvem, rgb, novo)
-        return Image.fromarray(np.concatenate([novo.clip(0, 255), al], -1).astype("uint8"), "RGBA")
+        out = Image.fromarray(np.concatenate([novo.clip(0, 255), al], -1).astype("uint8"), "RGBA")
+        if nome == "terra_mutante":                        # rachaduras irregulares brilhando (falhas, não um símbolo)
+            _rachaduras(out, R)
+        return out
+    if nome == "terra_teia":                               # a Terra-surpresa: coberta por uma teia branca
+        out = terra(R).copy()
+        _teia(out, R)
+        return out
     if nome in ("marte", "marte_azul"):                     # textura do vídeo longo (planetas.py), com o norte para cima
         from .planetas import _globo
         return _globo(nome, R, 0.0, inclina=0.35)
     raise ValueError(nome)
+
+
+def _rachaduras(img: Image.Image, R: float) -> None:
+    S = img.width
+    c = S / 2
+    rnd = random.Random(12)
+    cam = Image.new("RGBA", img.size, (0, 0, 0, 0))
+    d = ImageDraw.Draw(cam)
+    for k in range(4):                                     # 4 falhas tortas que atravessam o planeta
+        a = rnd.uniform(0, math.pi)
+        x, y = c + math.cos(a) * R * 0.95, c + math.sin(a) * R * 0.95
+        alvo = a + math.pi + rnd.uniform(-0.7, 0.7)
+        tx, ty = c + math.cos(alvo) * R * 0.95, c + math.sin(alvo) * R * 0.95
+        pts = [(x, y)]
+        for i in range(1, 12):
+            u = i / 11
+            pts.append((x + (tx - x) * u + rnd.uniform(-1, 1) * R * 0.07, y + (ty - y) * u + rnd.uniform(-1, 1) * R * 0.07))
+        for w_, cor in ((R * 0.06, (255, 120, 30, 90)), (R * 0.025, (255, 200, 80, 220)), (R * 0.009, (255, 250, 220, 255))):
+            d.line(pts, fill=cor, width=max(1, int(w_)), joint="curve")
+    cam = Image.composite(cam, Image.new("RGBA", img.size, (0, 0, 0, 0)), img.getchannel("A"))
+    img.alpha_composite(cam)
+
+
+def _teia(img: Image.Image, R: float) -> None:
+    S = img.width
+    c = S / 2
+    cam = Image.new("RGBA", img.size, (0, 0, 0, 0))
+    d = ImageDraw.Draw(cam)
+    ox, oy = c - R * 0.25, c - R * 0.2                    # centro da teia um pouco fora do meio
+    n = 14
+    angs = [k * 2 * math.pi / n + 0.1 * math.sin(k * 3) for k in range(n)]
+    w_ = max(1, int(R * 0.012))
+    for a in angs:
+        d.line((ox, oy, ox + math.cos(a) * R * 2.2, oy + math.sin(a) * R * 2.2), fill=(245, 248, 255, 210), width=w_)
+    for j in range(1, 11):
+        r = R * 0.12 * j * (1 + 0.04 * j)
+        pts = []
+        for k, a in enumerate(angs + [angs[0]]):
+            rr = r * (0.92 if k % 2 else 1.0)
+            pts.append((ox + math.cos(a) * rr, oy + math.sin(a) * rr))
+        d.line(pts, fill=(245, 248, 255, 190), width=w_)
+    cam = Image.composite(cam, Image.new("RGBA", img.size, (0, 0, 0, 0)), img.getchannel("A"))
+    img.alpha_composite(cam)
 
 
 # ---------- rosto ----------
@@ -206,7 +256,7 @@ def _sprite(nome: str, R: int) -> Image.Image:
 
 
 def galhos(img: Image.Image, t: float, dur: float, seed: int = 3) -> None:
-    """Galhos dourados do tempo crescendo e se enroscando entre as Terras (linhas do tempo se ramificando)."""
+    """Galhos verdes do tempo crescendo e se enroscando entre as Terras (linhas do tempo se ramificando)."""
     rnd = random.Random(seed)
     camada = Image.new("RGBA", img.size, (0, 0, 0, 0))
     d = ImageDraw.Draw(camada)
@@ -222,8 +272,8 @@ def galhos(img: Image.Image, t: float, dur: float, seed: int = 3) -> None:
                 return
             a = ang + math.sin(k * 0.9 + t * 1.5 + prof) * 0.25
             nx, ny = px + math.cos(a) * comp / n, py + math.sin(a) * comp / n
-            for w_, al in ((34, 50), (16, 120), (6, 255)):
-                d.line((px, py, nx, ny), fill=(255, 205, 70, al), width=max(2, int(w_ * prof / 5)))
+            for w_, al, cor in ((34, 50, (60, 230, 110)), (16, 120, (90, 245, 140)), (6, 255, (200, 255, 210))):
+                d.line((px, py, nx, ny), fill=cor + (al,), width=max(2, int(w_ * prof / 5)))
             px, py = nx, ny
         ramo(px, py, ang - 0.55 + rnd.uniform(-0.2, 0.2), comp * 0.72, prof - 1, idade + 0.18)
         ramo(px, py, ang + 0.5 + rnd.uniform(-0.2, 0.2), comp * 0.72, prof - 1, idade + 0.18)

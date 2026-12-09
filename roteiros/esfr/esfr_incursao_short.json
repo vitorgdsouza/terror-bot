@@ -127,7 +127,7 @@
     },
     {
       "fala": "Outra",
-      "narracao": "Tem até galhos do tempo tentando desfazer as Incursões. Mas o destino é cruel.",
+      "narracao": "Tem até galhos do tempo tentando desfazer as Incursões. Mas o destino é cruel. E olha quem acabou de chegar.",
       "quadro": "conversa",
       "modo": "aberto",
       "astros": [
@@ -158,6 +158,13 @@
           880,
           190,
           "malicia"
+        ],
+        [
+          "terra_teia",
+          540,
+          -160,
+          110,
+          "feliz"
         ]
       ],
       "galhos": true,
@@ -167,6 +174,10 @@
       "fortes": [
         "destino",
         "cruel"
+      ],
+      "deriva": [
+        0,
+        190
       ]
     },
     {
