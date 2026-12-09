@@ -71,7 +71,7 @@
           "de": "08:00:00"
         },
         {
-          "narracao": "Sem spoiler de Vingadores: Doutor Destino. Tudo aqui é quadrinho, ciência de verdade ou trailer oficial.",
+          "narracao": "Sem spoiler de Vingadores: Doutor Destino. Tudo aqui é quadrinho, ciência de verdade ou o que a Marvel já mostrou.",
           "quadro": "selo"
         },
         {
@@ -89,7 +89,7 @@
           ]
         },
         {
-          "narracao": "Logo no começo do trailer oficial, o Professor Xavier assiste a um mundo inteiro morrer.",
+          "narracao": "Nas imagens que a Marvel já mostrou, o Professor Xavier assiste a um mundo inteiro morrer.",
           "quadro": "duas_terras",
           "dist": [
             3.0,
@@ -708,18 +708,18 @@
           ]
         },
         {
-          "narracao": "Agora olha o trailer final.",
+          "narracao": "Agora olha o que a Marvel já mostrou.",
           "quadro": "cartoes",
           "itens": [
             [
               "claquete",
-              "Trailer final",
-              "23 de novembro"
+              "Já mostrado",
+              "pela Marvel"
             ]
           ]
         },
         {
-          "narracao": "Ele abre com Steve Rogers vivendo no passado com Peggy Carter. Eles têm um filho.",
+          "narracao": "Steve Rogers aparece vivendo no passado com Peggy Carter. Eles têm um filho.",
           "quadro": "retrato"
         },
         {
@@ -744,7 +744,7 @@
           ]
         },
         {
-          "narracao": "E o trailer já mostra: antes de enfrentar o Destino, heróis de universos diferentes vão se enfrentar entre si.",
+          "narracao": "E as imagens já mostram: antes de enfrentar o Destino, heróis de universos diferentes vão se enfrentar entre si.",
           "quadro": "multiverso",
           "terras": [
             [

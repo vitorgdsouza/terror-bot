@@ -705,7 +705,7 @@ def q_selo(img, c, t, dur):
     d.rounded_rectangle((W / 2 - larg / 2, H * 0.3 - alt / 2, W / 2 + larg / 2, H * 0.3 + alt / 2), radius=40,
                         fill=(20, 130, 80, int(240 * f)), outline=BRANCO, width=8)
     _texto(d, W / 2, H * 0.3, "SEM SPOILERS", int(110 * s), BRANCO)
-    for i, (ic, nome) in enumerate((("livro", "QUADRINHOS"), ("atomo", "CIÊNCIA"), ("claquete", "TRAILER OFICIAL"))):
+    for i, (ic, nome) in enumerate((("livro", "QUADRINHOS"), ("atomo", "CIÊNCIA"), ("claquete", "MATERIAL OFICIAL"))):
         g = _suave((t - 0.6 - i * 0.5) / 0.4)
         if g <= 0:
             continue
