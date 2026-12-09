@@ -840,25 +840,8 @@ def quadro(c: dict, t: float, dur: float, n: int) -> Image.Image:
     return Image.fromarray(a.clip(0, 255).astype(np.uint8))
 
 
-def thumb(r: dict, destino: Path) -> Path:
-    """Thumb 16:9 de estreia: a Latvéria (Terra do Destino) gigante sobre a cidade, raios verdes de magia atingindo
-    os prédios, céu pegando fogo; texto no padrão do canal e selo vermelho com o gancho do filme."""
-    img = Image.new("RGB", (W, H), FUNDO)
-    img.paste(_ceu_noite(1.0))
-    rgba = img.convert("RGBA")
-    fogo = Image.new("RGBA", (W, H), (0, 0, 0, 0))            # horizonte vermelho de incêndio
-    df = ImageDraw.Draw(fogo)
-    for k in range(40):
-        y = H * 0.45 + k * H * 0.0125
-        df.rectangle((0, y, W, y + H * 0.0125), fill=(230, 70, 30, int(4 + k * 4.2)))
-    rgba.alpha_composite(fogo)
-    R = int(H * 0.40)                                        # sem rostos: a Latvéria baixa, colada na cidade
-    cx, cy = W * 0.70, H * 0.65
-    _brilho(rgba, cx, cy, R * 1.3, (110, 255, 140), 120)
-    _colar(rgba, _terra("terra2", R), cx, cy)
-    # trono de pedra genérico (gótico) no topo da Latvéria, com brilho verde
-    th = H * 0.22
-    tx0, tb = cx, cy - R + R * 0.04
+def _trono(rgba, tx0, tb, th):
+    """Trono de pedra genérico (gótico) com gema e brilho verde; tb = base, th = altura."""
     tr = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     dt = ImageDraw.Draw(tr)
     pedra, aresta = (38, 34, 48, 255), (90, 255, 130, 255)
@@ -886,103 +869,69 @@ def thumb(r: dict, destino: Path) -> Path:
     gl.putalpha(tr.getchannel("A").filter(ImageFilter.GaussianBlur(22)).point(lambda v: min(255, v * 2)))
     rgba.alpha_composite(gl)
     rgba.alpha_composite(tr)
-    _cidade(rgba, 1.0, True, 0.15, 0.62)
+
+
+def thumb(r: dict, destino: Path) -> Path:
+    """Thumb 16:9 de estreia: a Latvéria (Terra do Destino) gigante sobre a cidade, raios verdes de magia atingindo
+    os prédios, céu pegando fogo; texto no padrão do canal e selo vermelho com o gancho do filme."""
+    img = Image.new("RGB", (W, H), FUNDO)
+    img.paste(_ceu_noite(1.0))
+    rgba = img.convert("RGBA")
+    fogo = Image.new("RGBA", (W, H), (0, 0, 0, 0))            # horizonte vermelho de incêndio
+    df = ImageDraw.Draw(fogo)
+    for k in range(40):
+        y = H * 0.45 + k * H * 0.0125
+        df.rectangle((0, y, W, y + H * 0.0125), fill=(230, 70, 30, int(4 + k * 4.2)))
+    rgba.alpha_composite(fogo)
+    R = int(H * 0.36)
+    cx, cy = W * 0.71, H * 0.40
+    _brilho(rgba, cx, cy, R * 1.35, (110, 255, 140), 110)
+    _colar(rgba, _terra("terra2", R), cx, cy)
+    _trono(rgba, cx, cy - R * 0.56, H * 0.13)              # trono pequeno sentado no alto da Latvéria
+    _cidade(rgba, 1.0, True, 0.15)
     raios = Image.new("RGBA", (W, H), (0, 0, 0, 0))           # raios verdes de magia descendo na cidade
     dr = ImageDraw.Draw(raios)
     rnd = random.Random(4)
-    alvos = (W * 0.52, W * 0.72, W * 0.92)
-    for k, alvo in enumerate(alvos):
-        sx, sy = cx + (-0.5 + k * 0.45) * R, cy - R * (0.25 - k * 0.04)
-        ty = H * (0.80 + k * 0.02)
+    for k, alvo in enumerate((W * 0.46, W * 0.62, W * 0.88)):
+        sx, sy = cx + (-0.75 + k * 0.45) * R, cy + R * (0.05 + k * 0.05)
+        ty = H * (0.66 + k * 0.03)
         pts = [(sx, sy)]
-        for q in range(1, 8):
-            u = q / 7
-            pts.append((sx + (alvo - sx) * u + (rnd.uniform(-30, 30) if q < 7 else 0), sy + (ty - sy) * u))
-        for w_, al in ((36, 60), (16, 150), (6, 255)):
-            dr.line(pts, fill=(150, 255, 160, al), width=w_, joint="curve")
+        for q in range(1, 10):
+            u = q / 9
+            pts.append((sx + (alvo - sx) * u + (rnd.uniform(-38, 38) if q < 9 else 0), sy + (ty - sy) * u))
+        for w_, a in ((40, 60), (18, 150), (7, 255)):
+            dr.line(pts, fill=(150, 255, 160, a), width=w_, joint="curve")
     rgba.alpha_composite(raios.filter(ImageFilter.GaussianBlur(2)))
     rgba.alpha_composite(raios)
-    for k, alvo in enumerate(alvos):
-        _brilho(rgba, alvo, H * (0.80 + k * 0.02), 100, (150, 255, 160), 230)
-        _brilho(rgba, alvo, H * (0.81 + k * 0.02), 64, (255, 140, 50), 220)
+    for k, alvo in enumerate((W * 0.46, W * 0.62, W * 0.88)):   # pontos de impacto pegando fogo
+        _brilho(rgba, alvo, H * (0.66 + k * 0.03), 110, (150, 255, 160), 230)
+        _brilho(rgba, alvo, H * (0.67 + k * 0.03), 70, (255, 140, 50), 220)
     som = Image.new("RGBA", (W, H), (0, 0, 0, 0))             # escurece a esquerda para o texto
     ds = ImageDraw.Draw(som)
-    for k in range(60):
-        ds.rectangle((k * 13, 0, k * 13 + 13, H), fill=(4, 6, 20, int(235 * (1 - k / 60))))
+    for k in range(70):
+        ds.rectangle((k * 13, 0, k * 13 + 13, H), fill=(4, 6, 20, int(235 * (1 - k / 70))))
     rgba.alpha_composite(som)
-
-    def alerta(img, x, y, lado, giro=0.0):                  # placa de atenção: triângulo amarelo com "!"
-        t = int(lado * 1.4)
-        pl = Image.new("RGBA", (t, t), (0, 0, 0, 0))
-        dp = ImageDraw.Draw(pl)
-        c, h_ = t / 2, lado * 0.866
-        tri = [(c, c - h_ * 0.62), (c + lado / 2, c + h_ * 0.38), (c - lado / 2, c + h_ * 0.38)]
-        dp.polygon(tri, fill=(255, 205, 0), outline=(15, 15, 20), width=max(6, int(lado * 0.07)))
-        dp.text((c, c + h_ * 0.05), "!", font=_f(int(lado * 0.62)), fill=(15, 15, 20), anchor="mm")
-        pl = pl.rotate(giro, resample=Image.BICUBIC)
-        sombra = Image.new("RGBA", (t, t), (0, 0, 0, 0))
-        sombra.putalpha(pl.getchannel("A").point(lambda v: int(v * 0.6)))
-        img.alpha_composite(sombra.filter(ImageFilter.GaussianBlur(8)), (int(x - t / 2 + 6), int(y - t / 2 + 8)))
-        img.alpha_composite(pl, (int(x - t / 2), int(y - t / 2)))
-
     d = ImageDraw.Draw(rgba)
-    palavra = str(r.get("thumb_texto") or "INCURSÃO").replace("{", "").replace("}", "").replace("|", " ")
-    px = 230
-    while d.textlength(palavra, font=_f(px)) > W * 0.37 and px > 60:
-        px -= 4
-    larg = d.textlength(palavra, font=_f(px))
-    tx, ty = 60, H * 0.52
-    mx_t = tx + larg / 2
-    d.text((tx + 8, ty + 10), palavra, font=_f(px), fill=(120, 0, 0), stroke_width=px // 12, stroke_fill=(120, 0, 0))
-    d.text((tx, ty), palavra, font=_f(px), fill=(255, 205, 0), stroke_width=px // 12, stroke_fill=(10, 10, 20))
-    lado = int(px * 0.85)                                   # fileira de placas de atenção sobre a palavra
-    for k in range(3):
-        alerta(rgba, mx_t + (k - 1) * lado * 1.35, ty - lado * 0.62, lado if k == 1 else int(lado * 0.82),
-               (k - 1) * -8)
-    alerta(rgba, mx_t - larg * 0.36, ty + px * 1.55, int(lado * 0.6), 12)   # placas espalhadas
-    alerta(rgba, mx_t + larg * 0.36, ty + px * 1.55, int(lado * 0.6), -12)
-    alerta(rgba, W * 0.95, H * 0.08, int(lado * 0.6), -14)
-    d = ImageDraw.Draw(rgba)
-    lw = d.textlength("E SE FOSSE REAL?", font=_f(44)) + 68     # selo do canal entre as placas de baixo
-    by0 = ty + px * 1.55 - 40
-    d.rounded_rectangle((mx_t - lw / 2, by0, mx_t + lw / 2, by0 + 80), radius=40, fill=(40, 120, 230))
-    d.text((mx_t, by0 + 40), "E SE FOSSE REAL?", font=_f(44), fill=BRANCO, anchor="mm")
-    # balão de grito: estouro limpo, contorno grosso, levemente inclinado, com brilho verde
-    bal = str(r.get("thumb_balao") or "DOUTOR DESTINO|CHEGOU!").split("|")
-    fp = [_f(74), _f(118)]
-    lb = max(d.textlength(t, font=f) for t, f in zip(bal, fp))
-    bxc, byc = 70 + lb / 2 + 90, H * 0.20
-    ex, ey = lb / 2 + 165, 200
-    n = 16
-
-    def estouro(esc):
-        pts = []
-        for k in range(n * 2):
-            a_ = 2 * math.pi * k / (n * 2) - 0.07
-            f_ = 1.0 if k % 2 == 0 else 0.80
-            pts.append((bxc + math.cos(a_) * ex * f_ * esc, byc + math.sin(a_) * ey * f_ * esc))
-        return pts
-    alvo_x, alvo_y = cx - R * 0.72, cy - R * 0.70            # ponta do balão encostando na Latvéria
-    cauda = [(bxc + ex * 0.45, byc + ey * 0.55), (bxc + ex * 0.80, byc + ey * 0.12), (alvo_x, alvo_y)]
-    halo = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-    dh = ImageDraw.Draw(halo)
-    dh.polygon(estouro(1.08), fill=(110, 255, 140, 230))
-    dh.polygon(cauda, fill=(110, 255, 140, 230))
-    rgba.alpha_composite(halo.filter(ImageFilter.GaussianBlur(30)))
-    bl = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-    db = ImageDraw.Draw(bl)
-    db.polygon([(x + 10, y + 14) for x, y in estouro(1.0)], fill=(0, 0, 0, 160))        # sombra
-    db.polygon(estouro(1.0), fill=(15, 15, 20), outline=(15, 15, 20))
-    db.polygon(cauda, fill=(15, 15, 20))
-    db.polygon(estouro(0.94), fill=(255, 250, 225))
-    cx2, cy2 = bxc + ex * 0.6, byc + ey * 0.33
-    db.polygon([(cx2 - 40, cy2 + 6), (cx2 + 30, cy2 - 18), (alvo_x - 14, alvo_y - 6)], fill=(255, 250, 225))
-    yy = byc - (fp[0].size + fp[1].size) / 2 - 6
-    for t, f, c in zip(bal, fp, [(25, 140, 55), (215, 25, 25)]):
-        db.text((bxc, yy + f.size / 2), t, font=f, fill=c, anchor="mm", stroke_width=5, stroke_fill=(15, 15, 20))
-        yy += f.size + 4
-    bl = bl.rotate(4, center=(bxc, byc), resample=Image.BICUBIC)
-    rgba.alpha_composite(bl)
+    l1, l2 = (r.get("thumb_texto") or "OUTRA TERRA|NO CÉU").split("|")
+    for (txt, y, cor) in ((l1, 300, BRANCO), (l2, 500, AMARELO)):
+        px = 200
+        while d.textlength(txt, font=_f(px)) > W * 0.56 and px > 80:
+            px -= 6
+        d.text((70, y), txt, font=_f(px), fill=cor, stroke_width=12, stroke_fill=(10, 10, 20))
+    selo = str(r.get("thumb_selo") or "{DOUTOR DESTINO} - [INCURSÃO]")   # {verde} [amarelo]
+    import re
+    partes = [(t, (90, 235, 120) if t.startswith("{") else AMARELO if t.startswith("[") else BRANCO)
+              for t in re.findall(r"\{[^}]*\}|\[[^\]]*\]|[^{\[]+", selo)]
+    partes = [(t.strip("{}[]"), c) for t, c in partes]
+    lw = sum(d.textlength(t, font=_f(54)) for t, _ in partes) + 80
+    d.rounded_rectangle((70, 150, 70 + lw, 250), radius=26, fill=(215, 35, 35))
+    x = 110
+    for t, c in partes:
+        d.text((x, 164), t, font=_f(54), fill=c, stroke_width=4, stroke_fill=(60, 0, 0))
+        x += d.textlength(t, font=_f(54))
+    lw = d.textlength("E SE FOSSE REAL?", font=_f(44)) + 68
+    d.rounded_rectangle((70, 800, 70 + lw, 880), radius=40, fill=(40, 120, 230))
+    d.text((104, 810), "E SE FOSSE REAL?", font=_f(44), fill=BRANCO)
     destino.parent.mkdir(parents=True, exist_ok=True)
     rgba.convert("RGB").resize((1280, 720), Image.LANCZOS).save(destino, quality=92)
     return destino
