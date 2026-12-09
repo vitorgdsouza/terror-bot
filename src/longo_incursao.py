@@ -887,7 +887,7 @@ def thumb(r: dict, destino: Path) -> Path:
     cx, cy = W * 0.71, H * 0.40
     _brilho(rgba, cx, cy, R * 1.35, (110, 255, 140), 110)
     _colar(rgba, _terra("terra2", R), cx, cy)
-    _trono(rgba, cx, cy - R * 0.56, H * 0.13)              # trono pequeno sentado no alto da Latvéria
+    _trono(rgba, cx + R * 0.12, cy - R * 0.16, H * 0.13)              # trono pequeno sentado no alto da Latvéria
     _cidade(rgba, 1.0, True, 0.15)
     raios = Image.new("RGBA", (W, H), (0, 0, 0, 0))           # raios verdes de magia descendo na cidade
     dr = ImageDraw.Draw(raios)
