@@ -306,91 +306,6 @@
       ]
     },
     {
-      "fala": "Teia",
-      "narracao": "Ei! Alguém me explica o que tá acontecendo?",
-      "quadro": "conversa",
-      "modo": "aberto",
-      "astros": [
-        [
-          "terra_mutante",
-          200,
-          430,
-          140,
-          "raiva",
-          [
-            0.6,
-            -0.6
-          ]
-        ],
-        [
-          "terra2",
-          540,
-          300,
-          120,
-          "choque",
-          [
-            0,
-            -0.6
-          ]
-        ],
-        [
-          "terra_quarteto",
-          880,
-          430,
-          140,
-          "choque",
-          [
-            -0.6,
-            -0.6
-          ]
-        ],
-        [
-          "terra",
-          320,
-          880,
-          210,
-          "choque",
-          [
-            0.5,
-            -0.8
-          ]
-        ],
-        [
-          "terra_616",
-          800,
-          880,
-          190,
-          "malicia",
-          [
-            -0.5,
-            -0.8
-          ]
-        ],
-        [
-          "terra_teia",
-          540,
-          -160,
-          110,
-          "feliz",
-          [
-            -0.5,
-            0.4
-          ]
-        ]
-      ],
-      "deriva": [
-        0,
-        190
-      ],
-      "galhos": true,
-      "titulo": "chegou mais uma",
-      "pilula": "e a festa nem começou",
-      "cor": "amarelo",
-      "fortes": [
-        "Ei"
-      ]
-    },
-    {
       "fala": "Vingadores",
       "quem": "terra_616",
       "narracao": "Em 8 horas, uma de nós some. E não vai ser eu.",
@@ -533,16 +448,173 @@
       ]
     },
     {
-      "fala": "Terra",
-      "narracao": "Então vem. Mas antes... quem é você, afinal?",
+      "fala": "Teia",
+      "narracao": "Ei! Alguém me explica o que tá acontecendo?",
       "quadro": "conversa",
-      "expr": "raiva",
-      "olhar": [
-        0.6,
-        -0.4
+      "modo": "aberto",
+      "astros": [
+        [
+          "terra2",
+          880,
+          300,
+          110,
+          "choque",
+          [
+            -0.6,
+            0.3
+          ]
+        ],
+        [
+          "terra_quarteto",
+          880,
+          560,
+          120,
+          "choque",
+          [
+            -0.7,
+            0
+          ]
+        ],
+        [
+          "terra",
+          300,
+          1000,
+          190,
+          "choque",
+          [
+            0.4,
+            -0.8
+          ]
+        ],
+        [
+          "terra_616",
+          780,
+          1000,
+          170,
+          "malicia",
+          [
+            -0.4,
+            -0.8
+          ]
+        ],
+        [
+          "terra_mutante",
+          200,
+          470,
+          140,
+          "raiva",
+          [
+            0.7,
+            -0.4
+          ]
+        ],
+        [
+          "terra_teia",
+          500,
+          -160,
+          120,
+          "feliz",
+          [
+            -0.6,
+            0.5
+          ]
+        ]
       ],
+      "deriva": [
+        0,
+        200
+      ],
+      "galhos": true,
+      "titulo": "chegou mais uma",
+      "pilula": "e alguém não gostou nada",
+      "cor": "amarelo",
       "fortes": [
-        "quem"
+        "Ei"
+      ]
+    },
+    {
+      "fala": "Mutante",
+      "narracao": "Você não devia ter vindo.",
+      "quadro": "conversa",
+      "modo": "aberto",
+      "astros": [
+        [
+          "terra2",
+          880,
+          330,
+          100,
+          "choque",
+          [
+            -0.6,
+            0.4
+          ]
+        ],
+        [
+          "terra_quarteto",
+          200,
+          330,
+          100,
+          "choque",
+          [
+            0.6,
+            0.4
+          ]
+        ],
+        [
+          "terra",
+          250,
+          1450,
+          130,
+          "choque",
+          [
+            0.6,
+            -0.6
+          ]
+        ],
+        [
+          "terra_616",
+          830,
+          1450,
+          120,
+          "choque",
+          [
+            -0.6,
+            -0.6
+          ]
+        ],
+        [
+          "terra_teia",
+          720,
+          880,
+          170,
+          "choque",
+          [
+            -0.9,
+            0
+          ]
+        ],
+        [
+          "terra_mutante",
+          -180,
+          880,
+          210,
+          "raiva",
+          [
+            0.9,
+            0
+          ]
+        ]
+      ],
+      "deriva": [
+        520,
+        0
+      ],
+      "impacto": true,
+      "titulo": "",
+      "pilula": "",
+      "cor": "vermelho",
+      "fortes": [
+        "vindo"
       ]
     }
   ]

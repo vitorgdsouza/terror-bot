@@ -255,6 +255,8 @@ def rotulo(img: Image.Image, titulo: str, pilula: str, y: int, cor=AMARELO) -> N
     f = ImageFont.truetype(str(FONTE), px)
     x = (W - f.getlength(titulo)) / 2
     d.text((x, y), titulo, font=f, fill=cor, stroke_width=8, stroke_fill=(15, 10, 25))
+    if not pilula:
+        return
     fp = ImageFont.truetype(str(FONTE), 40)
     lw = fp.getlength(pilula) + 70
     d.rounded_rectangle(((W - lw) / 2, y + 128, (W + lw) / 2, y + 196), 34, fill=(20, 25, 50, 230), outline=(90, 110, 170), width=2)
@@ -329,7 +331,7 @@ NOMES = {"terra": "terra", "lua": "lua", "sol": "sol", "gigante": "gigante", "ma
 def q_conversa(img: Image.Image, cena: dict, t: float, dur: float, n: int, p=None) -> None:
     tela = _ceu_cache().copy()
     _desenha(tela, cena, t, dur, n)
-    tela = _edicao(tela, cena, t)
+    tela = _edicao(tela, dict(cena, _dur=dur), t)
     img.paste(tela.convert(img.mode))
 
 
@@ -349,6 +351,10 @@ def _edicao(tela: Image.Image, cena: dict, t: float) -> Image.Image:
         x0 = (W - cw) / 2 + dx
         y0 = (H - ch) / 2 + dy
         tela = tela.resize((W, H), Image.BICUBIC, box=(x0, y0, x0 + cw, y0 + ch))
+    if cena.get("impacto") and cena.get("_dur"):         # fim com pancada: clarão branco crescendo nos últimos 0,35 s
+        resta = cena["_dur"] - t
+        if resta < 0.35:
+            tela = Image.blend(tela.convert("RGBA"), Image.new("RGBA", tela.size, (255, 255, 255, 255)), min(1.0, (0.35 - resta) / 0.3))
     if aberto and t < 0.12:
         tela = Image.blend(tela.convert("RGBA"), Image.new("RGBA", tela.size, (255, 255, 255, 255)), 0.55 * (1 - t / 0.12))
     return tela
