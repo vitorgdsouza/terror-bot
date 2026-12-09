@@ -148,3 +148,13 @@ O Vitor gostou das falas que "piscam" para quem assiste, como "o destino é crue
   - `terra2`: a outra Terra, roxa;
   - `galhos`: os galhos verdes do tempo.
 - **Tom das Incursões (Vitor, 09/12): tensão, não amizade.** Incursão é Terra se chocando, então as Terras se ameaçam: expressão `raiva`, "só cabe uma de nós aqui", "e não vai ser eu". Nas cenas com várias Terras, cada uma pode olhar para a outra (6º campo do astro: `[x, y]` do olhar). Confrontos que só aparecem em rumores do filme ficam no máximo como olhares entre as Terras, nunca contados como fato.
+- **Elenco do universo das Incursões (09/12):**
+  - `terra`: a nossa Terra;
+  - `terra_616`: a dos Vingadores, vermelha e dourada com circuitos;
+  - `terra2`: **Latvéria**, o reino do Doutor Destino, onde nasce o vilão. Roxa e verde (cores de magia), comandada pelas bruxas da Latvéria;
+  - `terra_mutante`: amarela com rachaduras (X-Men);
+  - `terra_quarteto`: azul e branca (Quarteto Fantástico);
+  - `terra_teia`: a Terra-surpresa de teia (aceno ao Homem-Aranha dos anos 2000; rumor);
+  - galhos verdes do tempo.
+
+  A referência fica só nas cores, sem nome de personagem nem logo.

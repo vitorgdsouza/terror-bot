@@ -61,16 +61,7 @@ def astro(nome: str, R: int) -> Image.Image:
         return sol(R)
     if nome == "gigante":
         return sol(R, 1.0)
-    if nome == "terra2":                                      # a Terra de OUTRO universo: mesma Terra, tons roxo-azulados
-        t = terra(R)
-        a = t.getchannel("A")
-        h, s_, v = t.convert("RGB").convert("HSV").split()
-        h = h.point(lambda x: (x + 34) % 256)                 # azul -> violeta, verde -> ciano
-        s_ = s_.point(lambda x: min(255, int(x * 1.15)))
-        out = Image.merge("HSV", (h, s_, v)).convert("RGB").transpose(Image.FLIP_LEFT_RIGHT)
-        out.putalpha(a.transpose(Image.FLIP_LEFT_RIGHT))
-        return out
-    if nome in ("terra_mutante", "terra_quarteto", "terra_616"):        # Terras de outros universos, só nas CORES (sem logo, sem personagem)
+    if nome in ("terra_mutante", "terra_quarteto", "terra_616", "terra2"):        # Terras de outros universos, só nas CORES (sem logo, sem personagem)
         t = terra(R)
         a = np.asarray(t).astype(np.float32)
         rgb, al = a[..., :3], a[..., 3:]
@@ -79,6 +70,8 @@ def astro(nome: str, R: int) -> Image.Image:
         nuvem = (rgb.min(-1, keepdims=True) > 175)
         if nome == "terra_mutante":                        # amarelo e azul-marinho
             chao, mar = np.array([250, 205, 40]), np.array([22, 40, 120])
+        elif nome == "terra2":                             # Latvéria: o reino do Doutor Destino (roxo e verde, magia)
+            chao, mar = np.array([70, 205, 95]), np.array([78, 32, 140])
         elif nome == "terra_616":                          # a Terra dos heróis do cinema: vermelho e dourado (NÃO é a nossa)
             chao, mar = np.array([205, 40, 40]), np.array([20, 30, 70])
         else:                                              # azul e branco

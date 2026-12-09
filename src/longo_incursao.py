@@ -49,7 +49,7 @@ from . import longo
 from .longo import AMARELO, BRANCO, CIANO, FUNDO, H, VERMELHO, W, _colar, _f, _fundo_espaco, _suave, _texto
 from .util import RAIZ
 
-ROXO = (170, 120, 255)
+ROXO = (120, 230, 140)                                     # brilho da terra2 (Latvéria): verde de magia
 _spr: dict = {}
 
 
