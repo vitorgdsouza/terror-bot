@@ -62,7 +62,7 @@ def _ceu(W: int, H: int) -> Image.Image:
     return img
 
 
-ARTE_HORIZONTAL = {"incursao", "conversa", "venus", "lua_some", "sem_traje", "buraco_negro", "fermi", "bussola", "sinal", "megatsunami", "raio", "tunguska"}                               # artes que têm composição própria em 16:9
+ARTE_HORIZONTAL = {"conversa_jupiter", "incursao", "conversa", "venus", "lua_some", "sem_traje", "buraco_negro", "fermi", "bussola", "sinal", "megatsunami", "raio", "tunguska"}                               # artes que têm composição própria em 16:9
 
 
 def arte(r: dict, W: int = 1080, H: int = 1920) -> Image.Image:
@@ -307,6 +307,8 @@ def arte(r: dict, W: int = 1080, H: int = 1920) -> Image.Image:
         _chuva_thumb(img, W, H)
     elif tipo == "conversa_marte":
         _conversa_marte_thumb(img, W, H)
+    elif tipo == "conversa_jupiter":
+        _conversa_jupiter_thumb(img, W, H)
     elif tipo == "tardigrado":
         _tardigrado_thumb(img, W, H)
     elif tipo == "hyperion":
@@ -1363,6 +1365,46 @@ def _tunguska_thumb(img, W, H):
     chao = int(ey - math.sqrt(max(0, R * R - (px - ex) ** 2))) + 14
     _pessoa(d, px, chao, int(H * 0.14) if deitado else 160, (245, 245, 250), 0.0, "parado", fundo=(10, 16, 40))
     _seta(d, int(W * 0.12), int(H * 0.5), bx - rc - 40, by - 10, larg=30)
+
+
+def _conversa_jupiter_thumb(img, W, H):
+    """"Os astros conversam" (Júpiter protege a Terra?): Júpiter enorme com cara de malícia, a fila de pedaços do
+    cometa caindo nele, uma pedra saindo dele em direção à Terra pequena em choque, a seta vermelha na pedra,
+    UM número (21 pedaços) e o selo vermelho."""
+    from .astros_falam import astro, rosto, _pedra
+    import math
+    deitado = W > H
+    if deitado:
+        R, cx, cy = int(H * 0.36), int(W * 0.74), int(H * 0.60)
+        tx, ty, r2 = int(W * 0.93), int(H * 0.17), int(H * 0.09)
+        orig = (W * 0.5, -H * 0.2)
+    else:
+        R, cx, cy = int(W * 0.31), int(W * 0.42), int(H * 0.51)
+        tx, ty, r2 = int(W * 0.84), int(H * 0.61), int(W * 0.085)
+        orig = (-W * 0.2, H * 0.36)
+    j = astro("jupiter", R)
+    img.alpha_composite(j, (cx - j.width // 2, cy - j.height // 2))
+    rosto(img, cx, cy, R, "malicia", (0.6, 0.2))
+    cam = Image.new("RGBA", img.size, (0, 0, 0, 0))
+    d = ImageDraw.Draw(cam)
+    ang = math.atan2(cy - orig[1], cx - orig[0])                  # pedaços do cometa chegando
+    for k in range(8):
+        dist = R * (1.05 + 0.17 * k)
+        _pedra(d, cx - math.cos(ang) * dist, cy - math.sin(ang) * dist, max(9, int(R * (0.075 - 0.005 * k))), ang)
+    px, py = cx + (tx - cx) * 0.66, cy + (ty - cy) * 0.66         # a pedra que ele joga pro lado da Terra
+    for k in range(9):
+        g = 0.24 + 0.045 * k
+        x, y = cx + (tx - cx) * g, cy + (ty - cy) * g
+        d.ellipse((x - 6, y - 6, x + 6, y + 6), fill=(255, 214, 40, 210))
+    _pedra(d, px, py, int(R * 0.09), math.atan2(ty - cy, tx - cx))
+    img.alpha_composite(cam)
+    tr = astro("terra", r2)
+    img.alpha_composite(tr, (tx - tr.width // 2, ty - tr.height // 2))
+    rosto(img, tx, ty, r2, "choque", (-0.6, 0.3))
+    d = ImageDraw.Draw(img)
+    if not deitado:
+        _seta(d, int(W * 0.96), int(H * 0.44), int(px + 18), int(py - 22), larg=24)
+        _numero_selo(d, W, H, "21 PEDAÇOS", "ELE RASGOU UM COMETA", int(H * 0.69), int(H * 0.80))
 
 
 def _numero_selo(d, W, H, num, selo, y_num, y_selo, x_num=None):

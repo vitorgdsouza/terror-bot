@@ -95,9 +95,9 @@ def astro(nome: str, R: int) -> Image.Image:
         out = terra(R).copy()
         _teia(out, R)
         return out
-    if nome in ("marte", "marte_azul"):                     # textura do vídeo longo (planetas.py), com o norte para cima
+    if nome in ("marte", "marte_azul", "jupiter"):          # textura do vídeo longo (planetas.py), com o norte para cima
         from .planetas import _globo
-        return _globo(nome, R, 0.0, inclina=0.35)
+        return _globo(nome, R, 0.0, inclina=0.35 if nome != "jupiter" else 0.15)
     raise ValueError(nome)
 
 
@@ -328,7 +328,8 @@ def _piscada(t: float, n: int) -> float:
     return max(0.0, 1 - abs(f - 0.09) / 0.09) if f < 0.18 else 0.0
 
 
-NOMES = {"terra": "terra", "lua": "lua", "sol": "sol", "gigante": "gigante", "marte": "marte", "outra terra": "terra2", "outra": "terra2", "vingadores": "terra_616"}
+NOMES = {"terra": "terra", "lua": "lua", "sol": "sol", "gigante": "gigante", "marte": "marte", "outra terra": "terra2", "outra": "terra2", "vingadores": "terra_616",
+         "júpiter": "jupiter", "jupiter": "jupiter"}
 
 
 def q_conversa(img: Image.Image, cena: dict, t: float, dur: float, n: int, p=None) -> None:
@@ -359,6 +360,7 @@ def _desenha(img: Image.Image, cena: dict, t: float, dur: float, n: int) -> None
                 rosto(img, x, y + boia, R, expr, boca_amp=_amp_boca(palavras, t) if fal else 0.0, piscar=_piscada(t, n + i))
         if cena.get("galhos"):
             galhos(img, t, dur)
+        _extras_aberto(img, cena, t, dur)
         if cena.get("titulo"):
             cor = {"amarelo": AMARELO, "vermelho": VERMELHO, "ciano": CIANO}.get(cena.get("cor", "amarelo"), AMARELO)
             entra = min(1.0, t / 0.35)
@@ -375,6 +377,63 @@ def _desenha(img: Image.Image, cena: dict, t: float, dur: float, n: int) -> None
     rosto(img, cx, cy, R, cena.get("expr", "fala"), tuple(cena.get("olhar", (0, 0))), amp, _piscada(t, n))
     if cena.get("botao"):                                   # o botão vermelho do dilema sobe do pé da tela
         _botao(img, W / 2, H - 135 + max(0.0, 1 - t / 0.5) * 300, t)
+
+
+def _pedra(d, x, y, r, ang, brilho=True):
+    """Pedaço de cometa: núcleo de rocha com cauda clara apontando para trás."""
+    cx, cy = math.cos(ang), math.sin(ang)
+    if brilho:
+        for k in range(6, 0, -1):
+            L = r * (1.2 + k * 0.9)
+            w = max(2, int(r * 0.25 * k))
+            d.line((x, y, x - cx * L, y - cy * L), fill=(200, 230, 255, 30 + 12 * (6 - k)), width=w)
+    d.ellipse((x - r, y - r * 0.85, x + r, y + r * 0.85), fill=(150, 140, 130))
+    d.ellipse((x - r * 0.6, y - r * 0.6, x + r * 0.2, y), fill=(200, 192, 180))
+
+
+def _extras_aberto(img: Image.Image, cena: dict, t: float, dur: float) -> None:
+    """Efeitos do plano aberto. "fragmentos": a fila de pedaços do cometa descendo até o 1º astro;
+    "impactos": clarões e manchas escuras no 1º astro; "pedra": [x0, y0, x1, y1] uma rocha atravessando a tela."""
+    astros = cena.get("astros") or []
+    if not astros:
+        return
+    _, ax, ay, aR, _ = astros[0]
+    camada = Image.new("RGBA", img.size, (0, 0, 0, 0))
+    d = ImageDraw.Draw(camada)
+    u = min(1.0, t / max(0.4, dur * 0.85))
+    if cena.get("fragmentos"):
+        ang = math.atan2(ay - (-60), ax - (W * 1.02))                # vêm de cima à direita até o planeta
+        n = int(cena.get("fragmentos")) if isinstance(cena.get("fragmentos"), int) and cena.get("fragmentos") > 1 else 21
+        for k in range(n):
+            dist = aR * (1.05 + 0.13 * k) - u * aR * 0.6
+            if dist < aR * 0.98:
+                continue
+            x = ax - math.cos(ang) * dist + math.sin(k * 2.3) * 14
+            y = ay - math.sin(ang) * dist + math.cos(k * 1.7) * 14
+            _pedra(d, x, y, max(9, int(aR * (0.085 - 0.03 * (k % 3) / 2))), ang)
+    if cena.get("impactos"):
+        rnd = random.Random(5)
+        for k in range(7):
+            px = ax + rnd.uniform(-0.5, 0.5) * aR
+            py = ay + aR * (0.58 + rnd.uniform(0, 0.16))
+            ini = k * 0.12
+            if u < ini:
+                continue
+            g = min(1.0, (u - ini) / 0.15)
+            rr = aR * (0.07 + 0.04 * (k % 3))
+            d.ellipse((px - rr * 1.3, py - rr * 0.6, px + rr * 1.3, py + rr * 0.6), fill=(40, 24, 20, int(200 * g)))
+            fl = max(0.0, 1 - (u - ini) / 0.2)
+            if fl > 0:
+                d.ellipse((px - rr * 2.5, py - rr * 2.5, px + rr * 2.5, py + rr * 2.5), fill=(255, 240, 200, int(220 * fl)))
+    if cena.get("pedra"):
+        x0, y0, x1, y1 = cena["pedra"]
+        x, y = x0 + (x1 - x0) * u, y0 + (y1 - y0) * u
+        _pedra(d, x, y, 26, math.atan2(y1 - y0, x1 - x0))
+        for k in range(14):                                          # rastro curvo de onde veio
+            g = k / 14 * u
+            d.ellipse((x0 + (x1 - x0) * g - 4, y0 + (y1 - y0) * g - 4, x0 + (x1 - x0) * g + 4, y0 + (y1 - y0) * g + 4),
+                      fill=(255, 214, 40, 160))
+    img.alpha_composite(camada.filter(ImageFilter.GaussianBlur(0.6)))
 
 
 def _botao(img: Image.Image, x: float, y: float, t: float) -> None:
