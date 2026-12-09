@@ -765,7 +765,29 @@ def q_pergunta(img, c, t, dur):
     _texto(d, W / 2, H * 0.5, str(c.get("texto", "SIM ou NÃO?")), int(150 * (0.8 + 0.2 * f)), AMARELO)
 
 
+def q_multiverso(img, c, t, dur):
+    """Várias Terras, cada uma com as cores de um universo (sem logo nem personagem), se chocando;
+    "galhos": true põe os galhos dourados do tempo se enroscando entre elas."""
+    lista = c.get("terras") or [["terra_mutante", 0.18, 0.32, 0.15], ["terra_quarteto", 0.80, 0.30, 0.16],
+                                 ["terra", 0.36, 0.68, 0.2], ["terra2", 0.62, 0.66, 0.19], ["terra_mutante", 0.93, 0.78, 0.07],
+                                 ["terra_quarteto", 0.07, 0.80, 0.08]]
+    img2 = img.convert("RGBA")
+    for i, (nome, x, y, r) in enumerate(lista):
+        R = int(H * r)
+        bx = W * x + math.sin(t * 0.7 + i * 1.7) * 18
+        by = H * y + math.cos(t * 0.6 + i) * 14
+        cor = {"terra_mutante": (250, 205, 40), "terra_quarteto": (90, 170, 255), "terra2": ROXO}.get(nome, CIANO)
+        _brilho(img2, bx, by, R * 1.25, cor, 70)
+        sp = _terra(nome, R)
+        img2.alpha_composite(sp, (int(bx - sp.width / 2), int(by - sp.height / 2)))
+    if c.get("galhos"):
+        from .astros_falam import galhos
+        galhos(img2, t, dur)
+    img.paste(img2.convert("RGB"))
+
+
 QUADROS = {
+    "multiverso": q_multiverso,
     "ceu_cidade": q_ceu_cidade, "duas_terras": q_duas_terras, "relogio": q_relogio, "timeline": q_timeline,
     "mapa_brasil": q_mapa_brasil, "cartoes": q_cartoes, "radiacao": q_radiacao, "numero": q_numero, "mares": q_mares,
     "satelites": q_satelites, "telescopio": q_telescopio, "balanca": q_balanca, "botao": q_botao, "mesa": q_mesa,

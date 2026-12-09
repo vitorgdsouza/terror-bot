@@ -159,6 +159,10 @@
           ]
         },
         {
+          "narracao": "E nos quadrinhos, isso não acontece uma vez só. Acontece com Terra atrás de Terra, universo atrás de universo.",
+          "quadro": "multiverso"
+        },
+        {
           "narracao": "A regra é simples e cruel. Duas Terras de universos diferentes começam a ocupar o mesmo lugar.",
           "quadro": "duas_terras",
           "dist": [
@@ -650,12 +654,8 @@
         },
         {
           "narracao": "E as Incursões seriam a cobrança.",
-          "quadro": "duas_terras",
-          "dist": [
-            2.4,
-            2.0
-          ],
-          "faiscas": true,
+          "quadro": "multiverso",
+          "galhos": true,
           "teoria": true
         },
         {
@@ -741,6 +741,11 @@
         {
           "narracao": "Ele salvou bilhões. E transformou todo mundo em súdito.",
           "quadro": "colcha"
+        },
+        {
+          "narracao": "Dá pra tentar de tudo: juntar heróis de vários mundos, cortar os galhos do tempo... mas, como o próprio nome avisa, o Destino é cruel.",
+          "quadro": "multiverso",
+          "galhos": true
         },
         {
           "narracao": "Então fica a pergunta pro dia 17: quando o Destino diz que as vidas são roubadas, ele está sendo o vilão... ou o único disposto a pagar a conta?",

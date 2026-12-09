@@ -18,7 +18,7 @@
   "tomadas": 3,
   "titulo": "A Terra de outro universo apareceu no céu",
   "titulo_youtube": "INCURSÃO: a outra TERRA chegou. Você aperta o botão? 🌍🌍 #DoutorDestino",
-  "legenda_post": "SEM SPOILERS de Vingadores: Doutor Destino: só quadrinhos e ciência 🌍🌍\n\nA Terra de outro universo apareceu no céu… e a nossa Terra não gostou nada 😨\n\n🌌 Incursão: nos quadrinhos da Marvel (Jonathan Hickman, 2012–2015), duas Terras de universos diferentes passam a ocupar o mesmo lugar. Em cerca de 8 horas, uma delas precisa ser destruída. Se nenhuma for, os dois universos acabam.\n🔬 Na vida real, ninguém sabe se existe multiverso: muitos mundos, branas e inflação eterna são hipóteses sérias, mas sem prova.\n🌊 Se uma Terra inteira chegasse mais perto que a Lua, as marés ficariam dezenas de vezes mais fortes: a Terra tem cerca de 81 vezes a massa da Lua.\n🛰️ E os satélites, inclusive os do GPS, sairiam da rota.\n\nVocê apertaria o botão? Responde aqui embaixo 👇\nO vídeo completo, com as 8 horas no Brasil, sai hoje às 19h no canal.\n\n#DoutorDestino #Multiverso #ESeFosseReal #incursao #marvel #ciencia #espaco #terra #shorts",
+  "legenda_post": "SEM SPOILERS de Vingadores: Doutor Destino: só quadrinhos e ciência 🌍🌍\n\nA Terra de outro universo apareceu no céu… e a nossa Terra não gostou nada 😨\n\n🌌 Incursão: nos quadrinhos da Marvel (Jonathan Hickman, 2012–2015), duas Terras de universos diferentes passam a ocupar o mesmo lugar. Em cerca de 8 horas, uma delas precisa ser destruída. Se nenhuma for, os dois universos acabam.\n🔬 Na vida real, ninguém sabe se existe multiverso: muitos mundos, branas e inflação eterna são hipóteses sérias, mas sem prova.\n🌊 Se uma Terra inteira chegasse mais perto que a Lua, as marés ficariam dezenas de vezes mais fortes: a Terra tem cerca de 81 vezes a massa da Lua.\n🌀 E não seriam só duas: nos quadrinhos, Terras de vários universos se chocam umas com as outras.\n\nVocê apertaria o botão? Responde aqui embaixo 👇\nO vídeo completo, com as 8 horas no Brasil, sai hoje às 19h no canal.\n\n#DoutorDestino #Multiverso #ESeFosseReal #incursao #marvel #ciencia #espaco #terra #shorts",
   "thumb_arte": "incursao",
   "thumb_texto": "INCURSÃO:|8 HORAS",
   "cenas": [
@@ -85,6 +85,92 @@
     },
     {
       "fala": "Outra",
+      "narracao": "E não somos só nós duas. Tem Terra de todo jeito aí fora, batendo uma na outra.",
+      "quadro": "conversa",
+      "modo": "aberto",
+      "astros": [
+        [
+          "terra_mutante",
+          250,
+          470,
+          150,
+          "tedio"
+        ],
+        [
+          "terra_quarteto",
+          830,
+          430,
+          160,
+          "choque"
+        ],
+        [
+          "terra",
+          320,
+          900,
+          210,
+          "choque"
+        ],
+        [
+          "terra2",
+          800,
+          880,
+          190,
+          "fala"
+        ]
+      ],
+      "titulo": "universos colidindo",
+      "pilula": "cada Terra é de um universo",
+      "cor": "amarelo",
+      "fortes": [
+        "universo"
+      ]
+    },
+    {
+      "fala": "Outra",
+      "narracao": "Tem até galhos do tempo tentando desfazer as Incursões. Mas o destino é cruel.",
+      "quadro": "conversa",
+      "modo": "aberto",
+      "astros": [
+        [
+          "terra_mutante",
+          250,
+          470,
+          150,
+          "triste"
+        ],
+        [
+          "terra_quarteto",
+          830,
+          430,
+          160,
+          "triste"
+        ],
+        [
+          "terra",
+          320,
+          900,
+          210,
+          "choque"
+        ],
+        [
+          "terra2",
+          800,
+          880,
+          190,
+          "malicia"
+        ]
+      ],
+      "galhos": true,
+      "titulo": "o destino é cruel",
+      "pilula": "nem os galhos do tempo seguram",
+      "cor": "vermelho",
+      "fortes": [
+        "destino",
+        "cruel"
+      ]
+    },
+    {
+      "fala": "Outra",
       "quem": "terra2",
       "narracao": "Em 8 horas, uma de nós precisa sumir.",
       "quadro": "conversa",
@@ -136,7 +222,7 @@
     },
     {
       "fala": "Outra",
-      "narracao": "Ninguém sabe se existe multiverso. Mas se eu chegasse mais perto que a sua Lua, as suas marés iam ficar dezenas de vezes mais fortes.",
+      "narracao": "Ninguém sabe. Mas se eu chegasse mais perto que a sua Lua, as suas marés iam ficar dezenas de vezes mais fortes.",
       "quadro": "conversa",
       "modo": "aberto",
       "astros": [
@@ -171,38 +257,6 @@
       "cor": "ciano",
       "fortes": [
         "marés"
-      ]
-    },
-    {
-      "fala": "Outra",
-      "narracao": "E os satélites do seu GPS iam sair do lugar.",
-      "quadro": "conversa",
-      "modo": "aberto",
-      "astros": [
-        [
-          "terra",
-          420,
-          860,
-          300,
-          "choque"
-        ],
-        [
-          "terra2",
-          820,
-          470,
-          200,
-          "malicia"
-        ]
-      ],
-      "deriva": [
-        -6,
-        4
-      ],
-      "titulo": "sem GPS",
-      "pilula": "os satélites saem da rota",
-      "cor": "vermelho",
-      "fortes": [
-        "GPS"
       ]
     },
     {

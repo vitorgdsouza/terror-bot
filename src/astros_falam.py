@@ -10,6 +10,7 @@ Astros com textura REALISTA (a mesma das thumbs do canal) e rosto de desenho por
 from __future__ import annotations
 
 import math
+import random
 import sys
 
 import numpy as np
@@ -69,6 +70,20 @@ def astro(nome: str, R: int) -> Image.Image:
         out = Image.merge("HSV", (h, s_, v)).convert("RGB").transpose(Image.FLIP_LEFT_RIGHT)
         out.putalpha(a.transpose(Image.FLIP_LEFT_RIGHT))
         return out
+    if nome in ("terra_mutante", "terra_quarteto"):        # Terras de outros universos, só nas CORES (sem logo, sem personagem)
+        t = terra(R)
+        a = np.asarray(t).astype(np.float32)
+        rgb, al = a[..., :3], a[..., 3:]
+        lum = rgb.mean(-1, keepdims=True) / 255.0
+        terra_m = ((rgb[..., 1] > rgb[..., 2] * 0.95) & (rgb[..., 1] > 60))[..., None]
+        nuvem = (rgb.min(-1, keepdims=True) > 175)
+        if nome == "terra_mutante":                        # amarelo e azul-marinho
+            chao, mar = np.array([250, 205, 40]), np.array([22, 40, 120])
+        else:                                              # azul brilhante com um continente de pedra laranja
+            chao, mar = np.array([205, 110, 50]), np.array([40, 120, 240])
+        novo = np.where(terra_m, chao * (0.35 + lum * 1.3), mar * (0.45 + lum * 1.4))
+        novo = np.where(nuvem, rgb, novo)
+        return Image.fromarray(np.concatenate([novo.clip(0, 255), al], -1).astype("uint8"), "RGBA")
     if nome in ("marte", "marte_azul"):                     # textura do vídeo longo (planetas.py), com o norte para cima
         from .planetas import _globo
         return _globo(nome, R, 0.0, inclina=0.35)
@@ -190,6 +205,36 @@ def _sprite(nome: str, R: int) -> Image.Image:
     return _CACHE[k]
 
 
+def galhos(img: Image.Image, t: float, dur: float, seed: int = 3) -> None:
+    """Galhos dourados do tempo crescendo e se enroscando entre as Terras (linhas do tempo se ramificando)."""
+    rnd = random.Random(seed)
+    camada = Image.new("RGBA", img.size, (0, 0, 0, 0))
+    d = ImageDraw.Draw(camada)
+    cresce = min(1.0, 0.25 + t / max(0.6, dur * 0.7))
+
+    def ramo(x, y, ang, comp, prof, idade):
+        if prof == 0 or idade > cresce:
+            return
+        n = 7
+        px, py = x, y
+        for k in range(n):
+            if idade + k / n * 0.18 > cresce:
+                return
+            a = ang + math.sin(k * 0.9 + t * 1.5 + prof) * 0.25
+            nx, ny = px + math.cos(a) * comp / n, py + math.sin(a) * comp / n
+            for w_, al in ((34, 50), (16, 120), (6, 255)):
+                d.line((px, py, nx, ny), fill=(255, 205, 70, al), width=max(2, int(w_ * prof / 5)))
+            px, py = nx, ny
+        ramo(px, py, ang - 0.55 + rnd.uniform(-0.2, 0.2), comp * 0.72, prof - 1, idade + 0.18)
+        ramo(px, py, ang + 0.5 + rnd.uniform(-0.2, 0.2), comp * 0.72, prof - 1, idade + 0.18)
+    LW, LH = img.size
+    esc = max(LW, LH) / 1920
+    ramo(-40, LH * 0.62, -0.35, 520 * esc * (1.6 if LW > LH else 1), 5, 0.0)
+    ramo(LW + 40, LH * 0.30, math.pi + 0.3, 480 * esc * (1.6 if LW > LH else 1), 5, 0.05)
+    img.alpha_composite(camada.filter(ImageFilter.GaussianBlur(1.5)))
+    img.alpha_composite(camada)
+
+
 def _ceu_cache() -> Image.Image:
     if "ceu" not in _CACHE:
         _CACHE["ceu"] = _ceu(W, H).convert("RGBA")
@@ -239,6 +284,8 @@ def _desenha(img: Image.Image, cena: dict, t: float, dur: float, n: int) -> None
             if expr:
                 fal = NOMES.get(str(cena.get("fala", "")).lower()) == nome.split("_")[0]
                 rosto(img, x, y + boia, R, expr, boca_amp=_amp_boca(palavras, t) if fal else 0.0, piscar=_piscada(t, n + i))
+        if cena.get("galhos"):
+            galhos(img, t, dur)
         if cena.get("titulo"):
             cor = {"amarelo": AMARELO, "vermelho": VERMELHO, "ciano": CIANO}.get(cena.get("cor", "amarelo"), AMARELO)
             entra = min(1.0, t / 0.35)
