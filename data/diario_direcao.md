@@ -1005,3 +1005,8 @@
 - **Mesa do Gerente:** sem mudança (nada entrou na fila).
 - **Aviso no Telegram:** não mandado.
 - **Para a rodada das 07h23 de amanhã:** produzir **dom 13/12** (isca + protocolo). Conferir se o agendamento das 18h31 de hoje rodou (ontem atrasou).
+
+## 09/12 (18h55): conferência do agendamento da tarde (Publicador)
+- O cron das 18h31 não rodou (o GitHub atrasa o `schedule`). Às 18h33 houve um disparo manual com `acao=postar` e `turno=manha` (run 48410514608) que tentou postar a isca CAM Rua Sem Saída 04:01 pelo Upload-Post e **falhou: limite mensal de 10 uploads do Upload-Post atingido** (renova ~17/12). A fila não mudou.
+- Disparei `agendar` + `tarde` (run 48412008826): **Protocolo Loira do Banheiro subiu (u2Eklft2tOY) e sai às 18h52** (a faixa das 18h47 já tinha passado).
+- Atenção: até ~17/12 o caminho `postar` (Upload-Post) não funciona; usar só `agendar` ou `telegram`.
