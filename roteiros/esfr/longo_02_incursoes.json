@@ -744,6 +744,37 @@
           ]
         },
         {
+          "narracao": "E o trailer já mostra: antes de enfrentar o Destino, heróis de universos diferentes vão se enfrentar entre si.",
+          "quadro": "multiverso",
+          "terras": [
+            [
+              "terra_mutante",
+              0.18,
+              0.45,
+              0.17
+            ],
+            [
+              "terra_616",
+              0.62,
+              0.4,
+              0.17
+            ],
+            [
+              "terra_quarteto",
+              0.84,
+              0.55,
+              0.15
+            ],
+            [
+              "terra2",
+              0.4,
+              0.72,
+              0.12
+            ]
+          ],
+          "faiscas": true
+        },
+        {
           "narracao": "A teoria mais forte entre os fãs é esta:",
           "quadro": "desvio",
           "teoria": true,
