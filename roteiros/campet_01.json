@@ -153,14 +153,14 @@
     },
     {
       "narracao": "e a porta abriu.",
-      "cenario": "sala",
+      "cenario": "porta_entrada",
       "personagem": null,
       "gato": {
         "acao": "correndo",
         "posicao": "centro",
         "tamanho": "medio"
       },
-      "camera": "pan_esquerda",
+      "camera": "zoom_in",
       "efeito": "luz_piscando",
       "som": {
         "busca": "door creak open",
