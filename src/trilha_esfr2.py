@@ -6,6 +6,9 @@ Três estilos para o Vitor escolher:
   laboratorio 100 BPM. Marimba de FM em síncope, contra-melodia aguda, estalo seco no 2 e no 4. Curiosa e leve.
   gravidade   76 BPM, meio-tempo. Batida de coração no bumbo, sub-grave longo, sino de FM espaçado e subida de
               ruído a cada 8 compassos. Tensão para os temas de ameaça (asteroide, sol apagando, megatsunami).
+  incursao    88 BPM, ré menor harmônico. Pacote "Incursões" (12/2026): ostinato grave em semicolcheias (cordas
+              sintéticas), tique-taque de relógio (as 8 horas), "braam" de metais e tímpano a cada 2 compassos,
+              coro sintético no fundo e subida antes de cada virada. Épico e sombrio, original (nenhum tema conhecido).
 Cada uma tem 16 compassos (intro, corpo, respiro e subida) e emenda sem corte no loop.
     python -m src.trilha_esfr2 <estilo> saida.wav
 """
@@ -104,7 +107,53 @@ ESTILOS = {
                                           [41, 57, 60, 65, 69, 72], [43, 59, 62, 65, 67, 71]]),  # Cmaj9 Am9 F G7
     "gravidade": dict(bpm=76, acordes=[[38, 50, 57, 62, 65, 69], [34, 50, 58, 62, 65, 70],
                                        [31, 50, 55, 58, 62, 67], [33, 49, 57, 61, 64, 69]]),   # Dm Bb Gm A
+    "incursao": dict(bpm=88, acordes=[[38, 50, 53, 57, 62, 65], [34, 46, 53, 58, 62, 65],
+                                      [36, 48, 52, 55, 60, 64], [33, 45, 49, 52, 57, 61]]),    # Dm Bb C A (harmônico)
 }
+
+
+def _corda(f, dur):
+    """Nota curta de "cordas" sintéticas: dente de serra suave com filtro que fecha (ostinato tenso)."""
+    t = _t(dur)
+    s = np.zeros_like(t)
+    for h in range(1, 9):
+        s += np.sin(2 * np.pi * f * h * t) / h * np.exp(-t * (6 + h * 3))
+    return s * np.minimum(1, t / 0.006)
+
+
+def _braam(f, dur):
+    """Pancada grave de metais (o "BRAAM" de trailer): várias oitavas, ataque lento, saturado."""
+    t = _t(dur)
+    s = np.zeros_like(t)
+    for mult, a in ((0.5, 1.0), (1, 0.8), (1.5, 0.35), (2, 0.4)):
+        for det in (-0.08, 0.0, 0.08):
+            s += a * np.sin(2 * np.pi * f * mult * 2 ** (det / 12) * t)
+    env = np.minimum(1, t / 0.09) * np.exp(-t * 0.9)
+    return np.tanh(s * 0.6) * env
+
+
+def _timpano(dur=1.2):
+    t = _t(dur)
+    fase = np.cumsum(2 * np.pi * (58 + 40 * np.exp(-t * 18))) / SR
+    return (np.sin(fase) + 0.3 * np.sin(fase * 1.5)) * np.exp(-t * 3.2)
+
+
+def _tique(rnd, agudo=True):
+    t = _t(0.05)
+    f = 2600 if agudo else 1900
+    return np.sin(2 * np.pi * f * t) * np.exp(-t * 160) * 0.6 + rnd.randn(len(t)) * np.exp(-t * 300) * 0.15
+
+
+def _coro(f, dur, rnd):
+    """Coro sintético: vogal "a" aproximada com formantes, vibrato lento."""
+    t = _t(dur)
+    vib = 1 + 0.004 * np.sin(2 * np.pi * 5.2 * t)
+    s = np.zeros_like(t)
+    for h in range(1, 12):
+        fh = f * h
+        peso = np.exp(-((fh - 750) / 260) ** 2) + 0.6 * np.exp(-((fh - 1150) / 300) ** 2) + 0.25 / h
+        s += peso * np.sin(2 * np.pi * fh * np.cumsum(vib) / SR + rnd.rand() * 6.28)
+    return s * np.minimum(1, t / 1.5) * np.minimum(1, (dur - t) / 1.5)
 
 
 def gerar(destino: Path, estilo: str = "orbita", seed: int = 11) -> Path:
@@ -163,6 +212,29 @@ def gerar(destino: Path, estilo: str = "orbita", seed: int = 11) -> Path:
                     _soma(perc, _estalo(rnd) * 0.3, t0 + b * tempo)
                 _soma(baixo, _sub(_hz(ac[0]), tempo * 1.5) * 0.18, t0)
                 _soma(baixo, _sub(_hz(ac[0] + 7), tempo * 0.9) * 0.14, t0 + 2.5 * tempo)
+        elif estilo == "incursao":
+            raiz = ac[0]
+            if not intro or c >= 2:                                           # ostinato grave em semicolcheias
+                padrao = [0, 0, 12, 0, 0, 7, 0, 12, 0, 0, 12, 0, 3, 0, 7, 12]
+                for j in range(16):
+                    vel = 0.11 if j % 4 == 0 else 0.07
+                    _soma(baixo, _corda(_hz(raiz + 12 + padrao[j]), tempo / 4 * 0.95) * vel, t0 + j * tempo / 4)
+            for b in range(8):                                                # tique-taque: as 8 horas correndo
+                if not respiro:
+                    _soma(perc, _tique(rnd, b % 2 == 0) * 0.13, t0 + b * tempo / 2)
+            if c % 2 == 0 and (corpo or subida):                              # BRAAM + tímpano no começo de cada acorde
+                _soma(melo, _braam(_hz(raiz + 12), 2 * compasso) * 0.16, t0)
+                _soma(perc, _timpano() * 0.55, t0)
+                bumbos.append(t0)
+            if corpo or subida:
+                for b in (1, 2, 3) if c % 2 == 0 else (0, 1.5, 2, 3):        # pulso de tímpano mais fraco
+                    _soma(perc, _timpano(0.6) * 0.22, t0 + b * tempo)
+            if c % 4 == 0:                                                    # coro no fundo, 4 compassos por nota
+                for m in (ac[2], ac[4]):
+                    _soma(pad, _coro(_hz(m), 4 * compasso + 1.0, rnd) * 0.045, t0)
+            if c in (6, 14):                                                  # frase de 3 notas no agudo antes da virada
+                for j, idx in enumerate((5, 4, 3)):
+                    _soma(melo, _fm(_hz(ac[idx] + 12), 1.4, 2.0, 1.8, 2.2) * 0.06, t0 + 2 * tempo + j * tempo * 0.66)
         else:  # gravidade
             if not intro or c >= 2:
                 _soma(baixo, _sub(_hz(ac[0]), compasso * 0.98) * 0.24, t0)
@@ -175,7 +247,7 @@ def gerar(destino: Path, estilo: str = "orbita", seed: int = 11) -> Path:
                 for j, idx in enumerate((4, 3, 1)):
                     _soma(melo, _fm(_hz(ac[idx] + 12), 3.0, 3.5, 2.5, 1.4) * 0.07, t0 + j * tempo * 1.5)
         if c in (7, 15):                                                      # subida de ruído antes de cada virada
-            _soma(fx, _subida(compasso, rnd) * (0.35 if estilo == "gravidade" else 0.22), t0)
+            _soma(fx, _subida(compasso, rnd) * (0.35 if estilo in ("gravidade", "incursao") else 0.22), t0)
     # bombeamento: pad e baixo abaixam a cada bumbo (o "respirar" das músicas modernas)
     bomba = np.ones(N)
     tt = _t(0.35)
@@ -188,9 +260,9 @@ def gerar(destino: Path, estilo: str = "orbita", seed: int = 11) -> Path:
     n = int(total * SR)
     mix[:N - n] += mix[n:]                                                    # o que passa do fim volta ao começo
     mix = mix[:n]
-    mix = _reverb(mix, 3.5 if estilo == "gravidade" else 2.2, 0.3, rnd)
+    mix = _reverb(mix, 3.5 if estilo in ("gravidade", "incursao") else 2.2, 0.3, rnd)
     mix += fx[:n]                                                             # a subida fica seca: não vaza para o começo do loop
-    mix = _passa_baixa(mix, 5200 if estilo != "gravidade" else 3800)          # nada agudo brigando com a voz
+    mix = _passa_baixa(mix, {"gravidade": 3800, "incursao": 4400}.get(estilo, 5200))          # nada agudo brigando com a voz
     mix /= np.abs(mix).max() + 1e-9
     mix *= 0.85
     est = np.stack([mix, np.roll(mix, int(0.011 * SR))], -1)
