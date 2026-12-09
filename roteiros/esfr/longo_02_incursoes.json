@@ -262,9 +262,12 @@
       "cenas": [
         {
           "narracao": "Resposta curta: ninguém sabe.",
-          "quadro": "numero",
-          "valor": "?",
-          "legenda": "ninguém sabe"
+          "quadro": "duas_terras",
+          "dist": [
+            3.4,
+            3.1
+          ],
+          "rotulo": "ninguém sabe"
         },
         {
           "narracao": "Mas o multiverso não é só coisa de filme. Existem pelo menos três ideias sérias.",
@@ -433,9 +436,12 @@
       "cenas": [
         {
           "narracao": "Hora 1. A ONU convoca uma reunião de emergência, mas ninguém sabe o que votar.",
-          "quadro": "relogio",
-          "de": "07:00:00",
-          "legenda": "hora 1"
+          "quadro": "ceu_cidade",
+          "tam": [
+            0.3,
+            0.33
+          ],
+          "rotulo": "hora 1"
         },
         {
           "narracao": "Hora 2. As bolsas fecham. O dólar não tem mais preço, porque ninguém sabe se vai existir amanhã.",

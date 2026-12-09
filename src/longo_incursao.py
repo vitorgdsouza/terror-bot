@@ -503,7 +503,7 @@ def q_mares(img, c, t, dur):
         d.rounded_rectangle((px - 10, py - 38, px + 10, py), radius=6, fill=(30, 26, 30))
         d.rectangle((px + 10, py - 60, px + 20, py - 44), fill=(200, 230, 255))
     if c.get("texto"):
-        _texto(d, W / 2, H * 0.1, str(c["texto"]).upper(), 64, AMARELO)
+        _texto(d, W / 2, H * 0.17, str(c["texto"]).upper(), 64, AMARELO)
 
 
 def q_satelites(img, c, t, dur):
