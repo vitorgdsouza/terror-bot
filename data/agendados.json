@@ -6675,5 +6675,133 @@
    ]
   },
   "thumb_reaplicada": true
+ },
+ {
+  "id": "K0j7yW69GNc",
+  "publicar_em": "2026-12-09T14:47:00Z",
+  "canal": "terror",
+  "roteiro": {
+   "titulo": "Fita da Porteira 23:40",
+   "tipo": "isca",
+   "serie": "Férias na Roça",
+   "estilo": "vhs",
+   "pixel": 6,
+   "data_fita": "JUN 12 1998",
+   "hora_fita": [
+    23,
+    40,
+    5
+   ],
+   "protagonista": null,
+   "clima": "suspense",
+   "ritmo": 1.05,
+   "selo": "FITA 1998",
+   "pergunta_thumb": "Você responderia?",
+   "trilha": "dark ambient drone hum night crickets",
+   "trilha_volume": 0.45,
+   "final": true,
+   "titulo_youtube": "23h40: alguém assobiou da porteira... e quem filmava respondeu 📼 #shorts",
+   "legenda_post": "Fita de 1998 achada no sítio da Dona Cida (história de ficção, inspirada no folclore brasileiro). Alguém assobiou da porteira, quem filmava respondeu, e o assobio foi ficando mais longe... só que o microfone gravou ele do lado. A fita acaba aí. Você responderia o assobio? 👇",
+   "hashtags": [
+    "#analoghorror",
+    "#vhs",
+    "#foundfootage",
+    "#terror",
+    "#assobiador"
+   ],
+   "resumo": "Isca VHS para Ter 1/12 11h47: fita de 1998 do sítio da Dona Cida, prequel das Férias na Roça (o Ep. 1 sai na véspera e termina com o mato assobiando). Quem filmava responde a um assobio na porteira; o assobio vai ficando mais longe, mas o microfone grava ele do lado (a regra do cânone: quanto mais longe parece, mais perto está). Susto esp_assobiador. Não revela o trato da vó nem diz quem filmava; ninguém se machuca. Puxa o folclore do dia (Protocolo Loira das 18h47) e o Assobiador, protocolo que mais trouxe inscritos.",
+   "cenas": [
+    {
+     "narracao": "Alguém assobiou lá da porteira.",
+     "cenario": "porteira_estrada",
+     "personagem": null,
+     "camera": "zoom_in",
+     "texto_tela": "SÍTIO | JUN 1998 | 23:40",
+     "som": {
+      "busca": "long eerie whistle at night",
+      "palavra": "assobiou"
+     }
+    },
+    {
+     "narracao": "Quem filmava assobiou de volta.",
+     "cenario": "terreiro_noite",
+     "personagem": null,
+     "camera": "pan_esquerda",
+     "foco": [
+      0.5,
+      0.6,
+      1.5
+     ],
+     "som": {
+      "busca": "human whistle",
+      "palavra": "volta"
+     }
+    },
+    {
+     "narracao": "O assobio respondeu. Mais longe.",
+     "cenario": "mato_trilha",
+     "personagem": null,
+     "camera": "zoom_in",
+     "efeito": "luz_piscando",
+     "som": {
+      "busca": "distant whistle in forest",
+      "palavra": "respondeu"
+     }
+    },
+    {
+     "narracao": "E mais longe. E mais longe.",
+     "cenario": "floresta_noite",
+     "personagem": null,
+     "camera": "zoom_out",
+     "texto_tela": "23:41",
+     "som": {
+      "busca": "night crickets",
+      "palavra": "longe"
+     }
+    },
+    {
+     "narracao": "Mas o microfone gravou ele do lado.",
+     "cenario": "tv_estatica2",
+     "personagem": null,
+     "camera": "zoom_in",
+     "efeito": "tv_chiando",
+     "texto_tela": "MIC | 0,5 m",
+     "som": {
+      "busca": "close whisper whistle",
+      "palavra": "lado"
+     }
+    },
+    {
+     "narracao": "Quanto mais longe, mais perto.",
+     "cenario": "esp_assobiador",
+     "personagem": null,
+     "camera": "zoom_in",
+     "efeito": "tremor",
+     "thumb": true,
+     "pausa_extra": 0.8,
+     "som": {
+      "busca": "horror stinger hit",
+      "palavra": "perto"
+     }
+    },
+    {
+     "narracao": "Você responderia o assobio?",
+     "cenario": "porteira_estrada",
+     "personagem": null,
+     "camera": "zoom_in",
+     "corte_preto": true,
+     "foco": [
+      0.5,
+      0.5,
+      1.6
+     ],
+     "som": {
+      "busca": "vhs tape static",
+      "palavra": "assobio"
+     }
+    }
+   ]
+  },
+  "thumb_reaplicada": false
  }
 ]
