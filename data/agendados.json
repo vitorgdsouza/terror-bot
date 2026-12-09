@@ -7402,5 +7402,119 @@
    ]
   },
   "thumb_reaplicada": true
+ },
+ {
+  "id": "Ri0wGVEgjPo",
+  "publicar_em": "2026-12-09T23:17:00Z",
+  "canal": "esfr",
+  "roteiro": {
+   "formato": "voce",
+   "paleta": "ciencia",
+   "parte": "E SE...",
+   "tipo": "historia",
+   "clima": "curioso",
+   "voz": "Puck",
+   "canal": "esfr",
+   "personagem": "explorador",
+   "trilha": "propria",
+   "trilha_volume": 0.3,
+   "titulo": "E se você estivesse na chuva mais forte já medida?",
+   "titulo_youtube": "Em 24 HORAS choveu 1,8 METRO de água 🌧️ #shorts",
+   "thumb_arte": "chuva",
+   "thumb_texto": "E SE CHOVESSE|ISSO EM 1 DIA?",
+   "legenda_post": "A maior chuva já medida em 24 horas caiu em Foc-Foc, na ilha da Reunião (território francês no Oceano Índico, a leste de Madagascar): 1.825 mm entre 7 e 8 de janeiro de 1966, durante a passagem do ciclone tropical Denise (Organização Meteorológica Mundial; Guinness; NOAA). São 1,825 metro de água. Só nas 12 horas mais fortes foram 1.144 mm, outro recorde mundial (OMM; NOAA).\nA ilha junta duas coisas: montanhas altas e íngremes e a passagem de ciclones tropicais, que costumam fazer a curva justamente nessa região do oceano (NOAA/AOML; Meteored). Pra comparar: Saint-Denis, a capital, no litoral norte, recebe em média uns 650 mm de chuva num ano inteiro (Meteored).\nUm recorde mais antigo, de 1.870 mm em Cilaos, em março de 1952, hoje é considerado \"um erro antigo\" pelos meteorologistas (Guinness).\nE a ilha tem mais: entre 24 e 26 de fevereiro de 2007, durante o ciclone Gamede, Cratère Commerson recebeu 3.930 mm em 72 horas, o recorde mundial para 3 dias (OMM; a NOAA registra 3.929 mm).\nVocê aguentaria um dia nessa chuva? 👇\n\nFontes: Organização Meteorológica Mundial (tabela de recordes extremos, jul/2025); Guinness World Records (\"Greatest rainfall in 24 hours\"); NOAA/NWS (\"World record point precipitation measurements\"); NOAA/AOML (Hurricane FAQ E4); Meteored/Tameteo (jan/2023).\n#ciencia #chuva #recorde #clima #ciclone #reuniao #curiosidades #ese",
+   "cenas": [
+    {
+     "narracao": "E se você estivesse na chuva mais forte já medida?",
+     "quadro": "chuva",
+     "thumb": true
+    },
+    {
+     "narracao": "Foi na ilha da Reunião, no Oceano Índico.",
+     "quadro": "chuva",
+     "modo": "mapa"
+    },
+    {
+     "narracao": "Em mil novecentos e sessenta e seis, o ciclone Denise passou por lá.",
+     "quadro": "chuva",
+     "modo": "ciclone",
+     "medida": "JANEIRO DE 1966"
+    },
+    {
+     "narracao": "Em vinte e quatro horas, choveu mil oitocentos e vinte e cinco milímetros.",
+     "quadro": "numero",
+     "de": 0,
+     "ate": 1825,
+     "unidade": "MM",
+     "rotulo": "EM 24 HORAS",
+     "atras": {
+      "quadro": "chuva",
+      "modo": "recorde"
+     }
+    },
+    {
+     "narracao": "É água pra passar da sua cabeça!",
+     "quadro": "chuva",
+     "modo": "tanque",
+     "ate": 1.825,
+     "altura": 2.2,
+     "medida": "1,8 METRO"
+    },
+    {
+     "narracao": "E mais da metade caiu em só doze horas.",
+     "quadro": "chuva",
+     "modo": "relogio",
+     "ate": 1.144,
+     "altura": 1.9,
+     "medida": "1.144 MM EM 12 H"
+    },
+    {
+     "narracao": "A culpa é das montanhas da ilha e dos ciclones.",
+     "quadro": "chuva",
+     "modo": "montanha"
+    },
+    {
+     "narracao": "Na capital da ilha, chove uns seiscentos e cinquenta milímetros... no ano inteiro.",
+     "quadro": "chuva",
+     "modo": "compara",
+     "itens": [
+      [
+       "Capital: 1 ano",
+       650
+      ],
+      [
+       "Foc-Foc: 1 dia",
+       1825
+      ]
+     ]
+    },
+    {
+     "narracao": "Um recorde antigo era ainda maior... mas hoje dizem que foi um erro.",
+     "quadro": "chuva",
+     "modo": "erro",
+     "medida": "1952: 1.870 MM"
+    },
+    {
+     "narracao": "Em dois mil e sete, a ilha bateu outro recorde:",
+     "quadro": "chuva",
+     "modo": "ciclone",
+     "medida": "FEVEREIRO DE 2007"
+    },
+    {
+     "narracao": "quase quatro metros de chuva em três dias.",
+     "quadro": "chuva",
+     "modo": "tanque",
+     "ate": 3.93,
+     "altura": 4.4,
+     "medida": "QUASE 4 M EM 3 DIAS"
+    },
+    {
+     "narracao": "Você aguentaria um dia nessa chuva? Sim ou não?",
+     "quadro": "chuva",
+     "pergunta": true
+    }
+   ]
+  },
+  "thumb_reaplicada": true
  }
 ]
