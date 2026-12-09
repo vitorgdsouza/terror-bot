@@ -651,3 +651,6 @@
 
 ## Qua 09/12/2026 (rodada das 12h03)
 - **Agendado 12h17:** Marte ("MARTE já foi AZUL?", conversa nº 2), id **Eri6mMDbGhQ**, run 48331572223 (Subiu, Agendado, thumb ok; thumb reaplicada depois de pública: 200). Fila: 6 (baleia, chuva, andorinha, Incursão [sex], terremoto, Júpiter). Hoje 1/3; faltam 16h17 (baleia) e 20h17.
+
+## Qua 09/12/2026 (rodada das 16h03)
+- **Agendado 16h17:** baleia ("E se você nadasse ao lado do maior animal que já existiu?"), id **nfqNwjXdZGI**, run 48381390430 (Subiu, Agendado, thumb ok; thumb reaplicada depois de pública: 200). Fila: 5 (chuva, andorinha, Incursão [sex], terremoto, Júpiter). Hoje 2/3; falta 20h17 (chuva).
