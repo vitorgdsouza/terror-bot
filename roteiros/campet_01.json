@@ -1,0 +1,279 @@
+{
+  "titulo": "A Câmera do Pet, Ep. 1: Ele Lembra Dela",
+  "tipo": "historia",
+  "serie": "A Câmera do Pet",
+  "parte": 1,
+  "final": false,
+  "estilo": "vhs",
+  "pixel": 6,
+  "data_fita": "DEZ 12 2026",
+  "hora_fita": [
+    3,
+    16,
+    0
+  ],
+  "protagonista": "mulher",
+  "clima": "suspense",
+  "ritmo": 1.08,
+  "selo": "EP. 1",
+  "pergunta_thumb": "Escada ou porteiro?",
+  "trilha": "dark ambient drone hum",
+  "trilha_volume": 0.45,
+  "titulo_youtube": "O gato abriu a porta pra ela... mas ela só existe na câmera 🐈 A Câmera do Pet Ep. 1 #shorts",
+  "legenda_post": "A Câmera do Pet, Ep. 1: Ele Lembra Dela (história de ficção, no prédio da Câmera 4). Continua da CAM Pet 03:13: o gato da Nina ronronava pra porta. O interfone tocou do 1301, num prédio de 12 andares. O gato pulou na maçaneta, correu pro corredor e entrou no elevador... e alguém apertou o 13. A Nina sobe a escada atrás dele (A) ou chama o porteiro da noite (B)? Comenta A ou B 👇",
+  "hashtags": [
+    "#analoghorror",
+    "#vhs",
+    "#foundfootage",
+    "#terror",
+    "#gato"
+  ],
+  "resumo": "Série nova no prédio da Câmera 4, em 2026 (não toca no voto do Ep. 1 do Seu Joaquim). Começa onde a isca CAM Pet 03:13 parou: o gato ronronando pra porta. Nina vê pela câmera do pet e pelo app do prédio; o interfone toca do 1301 ('Ele lembra de mim'); o gato pula na maçaneta e foge pro corredor; na tela ela espera por ele (esp_moradora), no corredor de verdade ninguém (regra: ela só existe em tela); o gato entra no elevador, alguém aperta o 13. Voto: escada ou porteiro. Gato em perigo, nunca ferido.",
+  "opcao_a": "Subir a escada atrás do gato até o 13º.",
+  "opcao_b": "Chamar o porteiro da noite.",
+  "cenas": [
+    {
+      "narracao": "O gato ronronava... pra porta trancada.",
+      "cenario": "porta_entrada",
+      "personagem": null,
+      "gato": {
+        "acao": "sentado",
+        "posicao": "centro",
+        "tamanho": "perto"
+      },
+      "foco": [
+        0.5,
+        0.78,
+        1.4
+      ],
+      "camera": "zoom_in",
+      "efeito": "luz_piscando",
+      "texto_tela": "CAM PET | SALA | 03:16",
+      "som": {
+        "busca": "cat purring",
+        "palavra": "ronronava"
+      }
+    },
+    {
+      "narracao": "A Nina assistia do quarto.",
+      "cenario": "quarto",
+      "personagem": {
+        "pose": "celular",
+        "acao": "parado",
+        "posicao": "centro",
+        "tamanho": "medio"
+      },
+      "camera": "zoom_in",
+      "som": {
+        "busca": "phone notification ping",
+        "palavra": "Nina"
+      }
+    },
+    {
+      "narracao": "No app do prédio...",
+      "cenario": "celular_cftv",
+      "tela": "corredor_camera4",
+      "personagem": null,
+      "camera": "zoom_in",
+      "texto_tela": "APP DO PRÉDIO | CAM 04",
+      "som": {
+        "busca": "static noise",
+        "palavra": "app"
+      }
+    },
+    {
+      "narracao": "alguém no fim do corredor.",
+      "cenario": "corredor_camera4",
+      "personagem": null,
+      "foco": [
+        0.5,
+        0.42,
+        2.0
+      ],
+      "camera": "zoom_in",
+      "efeito": "luz_piscando",
+      "texto_tela": "CAM 04 | 03:16",
+      "som": {
+        "busca": "fluorescent light buzz",
+        "palavra": "alguém"
+      }
+    },
+    {
+      "narracao": "O interfone tocou. Do 1301.",
+      "cenario": "telefone_casa",
+      "personagem": null,
+      "camera": "zoom_in",
+      "efeito": "tremor",
+      "texto_tela": "INTERFONE | 1301",
+      "som": {
+        "busca": "intercom buzzer",
+        "palavra": "interfone"
+      }
+    },
+    {
+      "narracao": "O prédio tem doze andares.",
+      "cenario": "elevador_dentro",
+      "personagem": null,
+      "foco": [
+        0.5,
+        0.55,
+        1.8
+      ],
+      "camera": "zoom_in",
+      "efeito": "luz_piscando",
+      "texto_tela": "12 ANDARES"
+    },
+    {
+      "narracao": "\"Ele lembra de mim.\"",
+      "cenario": "tv_estatica2",
+      "personagem": null,
+      "camera": "zoom_in",
+      "efeito": "tv_chiando",
+      "som": {
+        "busca": "woman whisper",
+        "palavra": "lembra"
+      }
+    },
+    {
+      "narracao": "O gato pulou na maçaneta...",
+      "cenario": "porta_entrada",
+      "personagem": null,
+      "foco": [
+        0.47,
+        0.49,
+        3.2
+      ],
+      "chacoalha": true,
+      "camera": "zoom_in",
+      "texto_tela": "CAM PET | 03:17",
+      "som": {
+        "busca": "door handle rattle",
+        "palavra": "maçaneta"
+      }
+    },
+    {
+      "narracao": "e a porta abriu.",
+      "cenario": "sala",
+      "personagem": null,
+      "gato": {
+        "acao": "correndo",
+        "posicao": "centro",
+        "tamanho": "medio"
+      },
+      "camera": "pan_esquerda",
+      "efeito": "luz_piscando",
+      "som": {
+        "busca": "door creak open",
+        "palavra": "abriu"
+      }
+    },
+    {
+      "narracao": "Na tela, ela esperava por ele.",
+      "cenario": "esp_moradora",
+      "personagem": null,
+      "camera": "zoom_in",
+      "efeito": "tremor",
+      "thumb": true,
+      "pausa_extra": 0.6,
+      "texto_tela": "CAM 04 | 03:17",
+      "som": {
+        "busca": "horror stinger hit",
+        "palavra": "esperava"
+      }
+    },
+    {
+      "narracao": "A Nina correu pro corredor.",
+      "cenario": "corredor_camera4",
+      "personagem": {
+        "pose": "medo",
+        "acao": "entrando",
+        "posicao": "centro",
+        "tamanho": "medio"
+      },
+      "camera": "zoom_in",
+      "som": {
+        "busca": "footsteps running hallway",
+        "palavra": "correu"
+      }
+    },
+    {
+      "narracao": "De verdade... ninguém. Só o gato.",
+      "cenario": "elevador_porta",
+      "personagem": null,
+      "gato": {
+        "acao": "sentado",
+        "posicao": "centro",
+        "tamanho": "medio"
+      },
+      "camera": "zoom_in",
+      "efeito": "luz_piscando"
+    },
+    {
+      "narracao": "Ele entrou no elevador.",
+      "cenario": "elevador_dentro",
+      "personagem": null,
+      "gato": {
+        "acao": "sentado",
+        "posicao": "centro",
+        "tamanho": "medio"
+      },
+      "camera": "zoom_in",
+      "som": {
+        "busca": "elevator ding",
+        "palavra": "elevador"
+      }
+    },
+    {
+      "narracao": "E alguém apertou o treze.",
+      "cenario": "elevador_porta",
+      "personagem": null,
+      "foco": [
+        0.48,
+        0.66,
+        2.4
+      ],
+      "camera": "zoom_in",
+      "efeito": "tremor",
+      "texto_tela": "SUBINDO | 13",
+      "som": {
+        "busca": "elevator doors closing",
+        "palavra": "treze"
+      }
+    },
+    {
+      "narracao": "Nina sobe atrás dele...",
+      "cenario": "escada",
+      "personagem": null,
+      "camera": "zoom_in",
+      "efeito": "luz_piscando",
+      "texto_tela": "A | SOBE A ESCADA",
+      "som": {
+        "busca": "footsteps on stairs",
+        "palavra": "sobe"
+      }
+    },
+    {
+      "narracao": "ou chama o porteiro?",
+      "cenario": "portaria",
+      "personagem": null,
+      "camera": "zoom_in",
+      "texto_tela": "B | CHAMA O PORTEIRO",
+      "som": {
+        "busca": "intercom buzzer",
+        "palavra": "porteiro"
+      }
+    },
+    {
+      "narracao": "Comenta A ou B.",
+      "cenario": "tv_estatica2",
+      "personagem": null,
+      "camera": "zoom_in",
+      "efeito": "tv_chiando",
+      "corte_preto": true,
+      "som": {
+        "busca": "vhs tape static",
+        "palavra": "Comenta"
+      }
+    }
+  ]
+}
