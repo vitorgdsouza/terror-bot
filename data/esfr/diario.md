@@ -655,3 +655,6 @@
 ## Qua 09/12/2026 (rodada das 16h03)
 - **Agendado 16h17:** baleia ("E se você nadasse ao lado do maior animal que já existiu?"), id **nfqNwjXdZGI**, run 48381390430 (Subiu, Agendado, thumb ok; thumb reaplicada depois de pública: 200). Fila: 5 (chuva, andorinha, Incursão [sex], terremoto, Júpiter). Hoje 2/3; falta 20h17 (chuva).
 - 09/12 18h35: **122 inscritos** (fila-esfr testar, run 48410509336). Eram 100 de manhã: **+22 no dia**, recorde. Ontem foram +17. A Lua conversa e o Marte conversa estão puxando.
+
+## Qua 09/12/2026 (rodada das 20h03)
+- **Agendado 20h17:** chuva ("E se você estivesse na chuva mais forte já medida?"), id **Ri0wGVEgjPo**, run 48426720347 (Subiu, Agendado, thumb ok; thumb reaplicada depois de pública: 200). Fila: 4 (andorinha, Incursão [sex 12h17], terremoto, Júpiter). **Hoje 3/3.** Amanhã (10/12): andorinha, terremoto, Júpiter.
