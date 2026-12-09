@@ -894,9 +894,11 @@ def thumb(r: dict, destino: Path) -> Path:
         base = min(tams[:-1])
         tams = [min(t, int(base * 1.15)) for t in tams[:-1]] + [min(tams[-1], int(base * 1.35))]
     altura = sum(int(t * 1.08) for t in tams)
-    y = max(270, (H - altura) / 2 + 40)
-    for txt, px, cor in zip(linhas, tams, cores):
-        x = 70
+    y = max(250, (H - altura) / 2 + 20)
+    larg_max = max(d.textlength(t, font=_f(px)) for t, px in zip(limpo, tams))
+    cx = 70 + larg_max / 2                                  # bloco centralizado: cada linha centrada no mesmo eixo
+    for txt, px, cor, lp in zip(linhas, tams, cores, limpo):
+        x = cx - d.textlength(lp, font=_f(px)) / 2
         for k, parte in enumerate(re.split(r"[{}]", txt)):  # partes ímpares estavam entre chaves: verde
             if not parte:
                 continue
@@ -906,11 +908,12 @@ def thumb(r: dict, destino: Path) -> Path:
         y += int(px * 1.08)
     selo = str(r.get("thumb_selo") or "DOUTOR DESTINO · SEM SPOILER")
     lw = d.textlength(selo, font=_f(54)) + 80
-    d.rounded_rectangle((70, 120, 70 + lw, 220), radius=26, fill=(215, 35, 35))
-    d.text((110, 134), selo, font=_f(54), fill=BRANCO)
+    sy = y - altura - 140                                   # selo logo acima do bloco, no mesmo eixo
+    d.rounded_rectangle((cx - lw / 2, sy, cx + lw / 2, sy + 100), radius=26, fill=(215, 35, 35))
+    d.text((cx, sy + 50), selo, font=_f(54), fill=BRANCO, anchor="mm")
     lw = d.textlength("E SE FOSSE REAL?", font=_f(44)) + 68
-    d.rounded_rectangle((70, H - 120, 70 + lw, H - 40), radius=40, fill=(40, 120, 230))
-    d.text((104, H - 110), "E SE FOSSE REAL?", font=_f(44), fill=BRANCO)
+    d.rounded_rectangle((cx - lw / 2, y + 30, cx + lw / 2, y + 110), radius=40, fill=(40, 120, 230))
+    d.text((cx, y + 70), "E SE FOSSE REAL?", font=_f(44), fill=BRANCO, anchor="mm")
     destino.parent.mkdir(parents=True, exist_ok=True)
     rgba.convert("RGB").resize((1280, 720), Image.LANCZOS).save(destino, quality=92)
     return destino
