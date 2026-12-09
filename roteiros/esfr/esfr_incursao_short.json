@@ -10,9 +10,9 @@
     "Terra": "Puck",
     "Vingadores": "Kore",
     "Mutante": "Orus",
-    "Quarteto": "Zephyr",
+    "Quarteto": "Alnilam",
     "Latveria": "Algenib",
-    "Teia": "Sadachbia"
+    "Teia": "Fenrir"
   },
   "legenda_topo": true,
   "canal": "esfr",
@@ -604,5 +604,6 @@
         950
       ]
     }
-  ]
+  ],
+  "estilo_dialogo": "confronto"
 }

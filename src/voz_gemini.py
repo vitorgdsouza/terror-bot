@@ -30,6 +30,10 @@ ESTILOS = {
     "conversa": ("Leia em português do Brasil esta conversa entre dois astros personagens de um vídeo curto de ciência: "
                  "vozes expressivas e emotivas, como desenho animado para todas as idades, ritmo rápido, "
                  "reagindo de verdade ao que o outro diz (surpresa, tristeza, carinho). Não leia os nomes antes dos dois-pontos"),
+    "confronto": ("Leia em português do Brasil este confronto entre planetas personagens de um vídeo curto: é VIDA OU MORTE, "
+                  "só um mundo vai sobreviver. Vozes tensas, firmes, ameaçadoras, com raiva contida ou medo de verdade, "
+                  "como um trailer de filme épico. NADA de voz doce, fofa ou infantil. Ritmo rápido e cortante. "
+                  "Não leia os nomes antes dos dois-pontos"),
     "dramatica": ("Leia em português do Brasil, como narrador de uma história de terror: voz grave, intensa e "
                   "dramática, aumentando a tensão a cada frase e enfatizando as palavras fortes"),
 }
@@ -215,7 +219,8 @@ def escolher_estilo(roteiro: dict, cfg_voz: dict) -> str:
     return clima if clima in estilos else cfg_voz.get("estilo_padrao", estilos[-1])
 
 
-def _dialogo_varias_vozes(cenas_r: list, textos: list, falantes: dict, bruto: Path, pasta: Path, tomada: int) -> None:
+def _dialogo_varias_vozes(cenas_r: list, textos: list, falantes: dict, bruto: Path, pasta: Path, tomada: int,
+                          estilo: str = "conversa") -> None:
     """Diálogo com 3 ou mais personagens: junta cenas seguidas em trechos de no máximo 2 vozes, narra cada trecho
     num pedido (multi-voz quando são 2, voz única quando é 1) e emenda tudo com um respiro curto entre os trechos."""
     trechos, atual, quem = [], [], []
@@ -233,9 +238,9 @@ def _dialogo_varias_vozes(cenas_r: list, textos: list, falantes: dict, bruto: Pa
     for k, (linhas, quem) in enumerate(trechos):
         arq = pasta / f"trecho_{tomada}_{k}.wav"
         if len(quem) == 2:
-            sintetizar("\n".join(f"{f}: {t}" for f, t in linhas), arq, "", "conversa", {q: falantes[q] for q in quem})
+            sintetizar("\n".join(f"{f}: {t}" for f, t in linhas), arq, "", estilo, {q: falantes[q] for q in quem})
         else:
-            sintetizar(" ".join(t for _, t in linhas), arq, falantes[quem[0]], "conversa")
+            sintetizar(" ".join(t for _, t in linhas), arq, falantes[quem[0]], estilo)
         partes.append(arq)
     lista = pasta / f"trechos_{tomada}.txt"
     silencio = pasta / "respiro.wav"
@@ -281,10 +286,11 @@ def narrar_roteiro(roteiro: dict, cfg: dict, pasta: Path) -> list[dict]:
         try:
             falantes = roteiro.get("falantes")
             if falantes and len(falantes) > 2:             # mais de 2 vozes: o Gemini aceita só 2 por pedido
-                _dialogo_varias_vozes(roteiro["cenas"], cenas, falantes, bruto, pasta, tomada)
+                _dialogo_varias_vozes(roteiro["cenas"], cenas, falantes, bruto, pasta, tomada,
+                                      roteiro.get("estilo_dialogo", "conversa"))
             elif falantes:                                 # "Os astros conversam": diálogo com 2 vozes
                 texto = "\n".join(f"{c.get('fala')}: {t}" for c, t in zip(roteiro["cenas"], cenas))
-                sintetizar(texto, bruto, voz, "conversa", falantes)
+                sintetizar(texto, bruto, voz, roteiro.get("estilo_dialogo", "conversa"), falantes)
             else:
                 sintetizar(" ".join(cenas), bruto, voz, estilo)
         except Exception as e:
