@@ -648,3 +648,6 @@
 - **Atenção (sessão das Incursões):** hoje saiu o commit "Short Incursão com tensão" (3d92bae). O item da fila ainda aponta para o run 48292415109; se o Short foi refeito, quem refez precisa trocar o `run_id` na fila. Não mexi.
 - **Testar depois:** Júpiter (3ª conversa) contra Lua e Marte; terremoto (recorde + ameaça, no molde da rajada) contra rajada/raio; lula (bicho + UM número concreto em cm) contra baleia e falcão. **1º da próxima rodada:** renderizar `esfr_54_lula.json` antes de qualquer outro (evitar 4 renders de voz no mesmo dia em que a sessão das Incursões também usa a cota). Ideias sem uso: Son Doong, Parker Solar Probe, Plutão rebaixado e Saturno perdendo os anéis (conversas), Atacama, raio globular.
 - **Vídeo longo:** hoje é quarta; segue o plano de domingo (06/12). O longo das Incursões sai sexta às 19h (sessão do Vitor).
+
+## Qua 09/12/2026 (rodada das 12h03)
+- **Agendado 12h17:** Marte ("MARTE já foi AZUL?", conversa nº 2), id **Eri6mMDbGhQ**, run 48331572223 (Subiu, Agendado, thumb ok; thumb reaplicada depois de pública: 200). Fila: 6 (baleia, chuva, andorinha, Incursão [sex], terremoto, Júpiter). Hoje 1/3; faltam 16h17 (baleia) e 20h17.
