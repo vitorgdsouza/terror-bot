@@ -1,5 +1,5 @@
 {
- "proximo": 48,
+ "proximo": 49,
  "itens": [
   {
    "id": 1,
@@ -752,6 +752,22 @@
    "motivo": "",
    "criado": "2026-12-09 10:31",
    "decidido": "2026-12-09 10:42"
+  },
+  {
+   "id": 48,
+   "tipo": "video",
+   "agente": "Publicador",
+   "titulo": "CAM Pet 03:13",
+   "arquivo": "roteiros/iscas/isca_19_campet.json",
+   "run_id": "48285531002",
+   "resumo": "Revisor: 21 s, voz Enceladus (Gemini) 89% nas 3 tomadas por causa do número '3h13' (legenda certa), 7 cenas, esp_moradora no susto, porta_entrada 2x, virada do ronronar e pergunta no fim. Refeito 1x: no 1º render a legenda ficava nos olhos do gato deitado na cena 6; agora ele está sentado. Ressalva: na cena 6 a legenda passa na altura da boca do gato, com os olhos livres.",
+   "titulo_youtube": "3h13: o gato dela encara a porta toda noite... a câmera do prédio mostrou quem 🐈 #shorts",
+   "legenda": "Câmera do pet, 3h13 (história de ficção). Toda noite o gato da Nina acorda e encara a porta. Pelo olho mágico, ninguém. Na câmera do corredor do prédio... ela. E o gato começou a ronronar. Hoje às 18h47, A Câmera do Pet. Por que o gato não tem medo dela? 👇",
+   "tipo_video": "isca",
+   "status": "pendente",
+   "motivo": "",
+   "criado": "2026-12-09 11:05",
+   "decidido": ""
   }
  ]
 }
