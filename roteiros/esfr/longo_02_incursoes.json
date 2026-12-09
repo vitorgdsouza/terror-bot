@@ -634,14 +634,8 @@
       "cenas": [
         {
           "narracao": "Nos quadrinhos, a culpa das Incursões é cósmica. Ninguém na Terra causou aquilo.",
-          "quadro": "cartoes",
-          "itens": [
-            [
-              "livro",
-              "Quadrinhos",
-              "a culpa é cósmica"
-            ]
-          ]
+          "quadro": "multiverso",
+          "rotulo": "nos quadrinhos: culpa cósmica"
         },
         {
           "narracao": "Agora olha o trailer final.",
