@@ -307,6 +307,10 @@ def arte(r: dict, W: int = 1080, H: int = 1920) -> Image.Image:
         _chuva_thumb(img, W, H)
     elif tipo == "conversa_marte":
         _conversa_marte_thumb(img, W, H)
+    elif tipo == "lula":
+        _lula_thumb(img, W, H)
+    elif tipo == "terremoto":
+        _terremoto_thumb(img, W, H)
     elif tipo == "conversa_jupiter":
         _conversa_jupiter_thumb(img, W, H)
     elif tipo == "tardigrado":
@@ -1501,6 +1505,80 @@ def _voce_na_terra(d, ex, ey, R, px, acao="tremendo", alt=160):
     chao = int(ey - math.sqrt(max(0, R * R - (px - ex) ** 2))) + 12
     _pessoa(d, px, chao, alt, (245, 245, 250), 0.0, acao, fundo=(10, 16, 40))
     return chao
+
+
+def _lula_thumb(img, W, H):
+    """Lula-colossal: o mar escuro, a lula enorme com o olho gigante aceso olhando para você, a bola de futebol do
+    lado do olho para dar a escala, você pequeno com medo na luz da lanterna, a seta vermelha no olho, "27 CM" e o selo."""
+    import math
+    from .voce import _lula_colossal, _olho_colossal, _pessoa, _el
+    rgb = img.convert("RGB")
+    fundo = Image.new("RGB", (W, H))
+    dfun = ImageDraw.Draw(fundo)
+    for y in range(H):                                                  # mar escuro em degradê
+        g = y / H
+        dfun.line((0, y, W, y), fill=(int(6 + 10 * (1 - g)), int(20 + 30 * (1 - g)), int(46 + 40 * (1 - g))))
+    rgb.paste(fundo)
+    d = ImageDraw.Draw(rgb, "RGBA")
+    deitado = W > H
+    s = int(H * 0.42) if deitado else int(W * 0.5)
+    lx, ly = (int(W * 0.52), int(H * 0.56)) if deitado else (int(W * 0.18), int(H * 0.54))
+    _lula_colossal(d, lx, ly, s, 0.6, olha=1, luz=True)
+    cx = lx + s * 0.5 + s * 0.12
+    ox, oy, rr = cx, ly - s * 0.02, (H * 0.13 if deitado else W * 0.15)
+    for k in range(6, 0, -1):
+        _el(d, ox, oy, rr * (1.3 + 0.12 * k), rr * (1.3 + 0.12 * k), fill=(255, 220, 120, 10))
+    _el(d, ox, oy, rr * 1.25, rr * 1.25, fill=(176, 52, 48))
+    _olho_colossal(d, ox, oy, rr, 0.4, luz=True, olha=(0.5, 0.6))
+    px, chao = (int(W * 0.88), int(H * 0.92)) if deitado else (int(W * 0.8), int(H * 0.8))
+    d.polygon([(px - 20, chao - 150), (ox + rr, oy + rr * 0.6), (ox + rr * 0.2, oy + rr * 1.1)], fill=(255, 250, 210, 40))
+    _pessoa(d, px, chao, 200 if deitado else 260, (245, 245, 250), 0.0, "tremendo", fundo=(10, 16, 40))
+    img.paste(rgb.convert("RGBA"))
+    d = ImageDraw.Draw(img)
+    if not deitado:
+        _seta(d, int(W * 0.12), int(H * 0.72), int(ox - rr * 0.9), int(oy + rr * 0.9), larg=26)
+        _numero_selo(d, W, H, "27 CM", "O MAIOR OLHO DO PLANETA", int(H * 0.235), int(H * 0.345))
+
+
+def _terremoto_thumb(img, W, H):
+    """Terremoto de 1960: a Terra embaixo rachando em brasa com ondas de choque, casas tombando na curva do planeta,
+    a linha do sismógrafo enorme cruzando o céu, você com medo, a seta vermelha na rachadura, "9,5" e o selo."""
+    import math
+    import random
+    from .astros_falam import _rachaduras
+    from .voce import _casa_tremendo
+    ex, ey, R = _terra_baixo(img, W, H, seed=91, desce=1.12)
+    cam = Image.new("RGBA", img.size, (0, 0, 0, 0))
+    S = 2 * R + 40
+    base = Image.new("RGBA", (S, S), (0, 0, 0, 0))
+    ImageDraw.Draw(base).ellipse((20, 20, S - 20, S - 20), fill=(0, 0, 0, 255))
+    _rachaduras(base, R)
+    arr = __import__("numpy").asarray(base).copy()                    # só o brilho das rachaduras, sem o disco preto
+    preto = (arr[..., 0] < 20) & (arr[..., 1] < 20) & (arr[..., 2] < 20)
+    arr[preto, 3] = 0
+    rach = Image.fromarray(arr, "RGBA")
+    cam.alpha_composite(rach, (ex - S // 2, ey - S // 2))
+    d = ImageDraw.Draw(cam)
+    for k, rr in enumerate((R + 40, R + 110, R + 190)):                # ondas de choque
+        d.ellipse((ex - rr, ey - rr, ex + rr, ey + rr), outline=(255, 120, 40, 200 - k * 55), width=12 - k * 3)
+    img.alpha_composite(cam)
+    d = ImageDraw.Draw(img, "RGBA")
+    for k, a in enumerate((-0.42, -0.25, 0.22, 0.4)):                  # casas tombando na curva do planeta
+        hx = ex + math.sin(a) * R
+        hy = ey - math.cos(a) * R + 8
+        _casa_tremendo(d, hx, hy, 46 if W < H else 34, 0.3 + k, k, forte=1.0)
+    yl = H * (0.46 if W < H else 0.42)                                 # a linha do sismógrafo cruzando o céu
+    pts = []
+    rnd = random.Random(4)
+    for k in range(90):
+        x = W * k / 89
+        env = math.exp(-((k - 50) / 18) ** 2)
+        pts.append((x, yl + math.sin(k * 2.1) * H * 0.11 * env * (0.6 + 0.4 * rnd.random()) + math.sin(k * 0.9) * 6))
+    d.line(pts, fill=(255, 60, 50), width=9 if W < H else 6)
+    chao = _voce_na_terra(d, ex, ey, R, int(W * 0.5), alt=300 if W < H else 200)
+    if W < H:
+        _seta(d, int(W * 0.9), int(H * 0.62), int(W * 0.68), int(H * 0.79), larg=26)
+        _numero_selo(d, W, H, "9,5", "O TERREMOTO MAIS FORTE JÁ MEDIDO", int(H * 0.235), int(H * 0.345))
 
 
 def _granizo_thumb(img, W, H):

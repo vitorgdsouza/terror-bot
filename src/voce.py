@@ -9809,3 +9809,438 @@ def _andorinha(img, cena, t, dur, n, p):
 
 
 QUADROS.update({"andorinha": _andorinha})
+
+
+# ---------------------------------------------------------------- terremoto (o mais forte já medido: Chile, 1960)
+def _casa_tremendo(d, x, chao, s, t, k, forte=1.0, cor=(214, 196, 168), telhado=(170, 70, 50)):
+    """Casinha de cidade do sul do Chile, balançando; com "forte" alto ela inclina e solta pedaços."""
+    sx = math.sin(t * 31 + k * 1.7) * 9 * forte
+    inc = math.sin(t * 19 + k) * 0.05 * forte
+    pts = lambda q: [(x + sx + (px - x) + (chao - py) * inc, py) for px, py in q]
+    d.polygon(pts([(x - s, chao), (x + s, chao), (x + s, chao - s * 1.25), (x - s, chao - s * 1.25)]), fill=cor)
+    d.polygon(pts([(x - s * 1.18, chao - s * 1.22), (x + s * 1.18, chao - s * 1.22), (x, chao - s * 2.0)]), fill=telhado)
+    d.polygon(pts([(x + s * 0.2, chao - s * 1.22), (x + s * 1.18, chao - s * 1.22), (x, chao - s * 2.0)]), fill=_escurece(telhado, 0.8))
+    d.polygon(pts([(x - s * 0.22, chao), (x + s * 0.22, chao), (x + s * 0.22, chao - s * 0.7), (x - s * 0.22, chao - s * 0.7)]), fill=(90, 60, 42))
+    for wx in (-0.62, 0.62):
+        d.polygon(pts([(x + s * (wx - 0.2), chao - s * 0.75), (x + s * (wx + 0.2), chao - s * 0.75), (x + s * (wx + 0.2), chao - s * 1.05),
+                       (x + s * (wx - 0.2), chao - s * 1.05)]), fill=(255, 220, 130))
+    if forte > 0.6:                                                   # rachadura na parede e reboco caindo
+        d.line(pts([(x - s * 0.5, chao - s * 1.2), (x - s * 0.3, chao - s * 0.9), (x - s * 0.55, chao - s * 0.6)]), fill=(80, 60, 50), width=4)
+        for j in range(3):
+            fy = (t * 600 + j * 170 + k * 90) % (s * 1.3)
+            _el(d, x - s * 0.4 + j * s * 0.35 + sx, chao - s * 1.25 + fy, 7, 6, fill=(190, 172, 146))
+
+
+def _rachadura_chao(d, x0, y, larg, abre, seed=3):
+    rnd = random.Random(seed)
+    pts = [(x0, y)]
+    for k in range(14):
+        pts.append((x0 + larg * (k + 1) / 14, y + rnd.uniform(-1, 1) * 18))
+    w = max(2, int(22 * abre))
+    d.line(pts, fill=(30, 20, 18), width=w, joint="curve")
+    if abre > 0.3:
+        d.line([(px, py + w * 0.4) for px, py in pts], fill=(70, 50, 40), width=max(2, w // 3))
+
+
+def _america_sul(d, P, cor=(150, 132, 92)):
+    """Contorno simples da América do Sul (P converte fração -> pixel) com o Chile em destaque na costa oeste."""
+    am = [(0.42, 0.0), (0.62, -0.02), (0.82, 0.06), (1.0, 0.14), (1.06, 0.26), (0.98, 0.4), (0.86, 0.5), (0.76, 0.6),
+          (0.66, 0.7), (0.58, 0.8), (0.5, 0.92), (0.46, 1.0), (0.4, 1.0), (0.38, 0.88), (0.36, 0.74), (0.35, 0.6),
+          (0.33, 0.46), (0.3, 0.34), (0.26, 0.24), (0.3, 0.12)]
+    d.polygon([P(x + 0.012, y + 0.01) for x, y in am], fill=(6, 24, 50, 140))
+    d.polygon([P(*q) for q in am], fill=cor)
+    chile = [(0.33, 0.46), (0.36, 0.46), (0.39, 0.6), (0.41, 0.74), (0.43, 0.88), (0.47, 1.0), (0.4, 1.0), (0.38, 0.88),
+             (0.36, 0.74), (0.35, 0.6)]
+    d.polygon([P(*q) for q in chile], fill=(200, 120, 80))
+
+
+def _terremoto(img, cena, t, dur, n, p):
+    """O terremoto mais forte já medido (Chile, 22/05/1960, magnitude 9,5). Sem modo: você na rua de uma cidadezinha
+    do sul do Chile com as casas balançando e o chão rachando ("pergunta"). Modos: "mapa" (a América do Sul com o ponto
+    pulsando perto de Valdivia; "rompe": a falha vermelha se abrindo pela costa), "sismografo" (o papel correndo e a
+    agulha riscando; "ate" 0 a 1 = tamanho do tremor, acima de 0,8 a agulha sai do papel), "relogio" (o relógio
+    correndo na parede rachada), "onda" (a onda do tsunami subindo na costa até "ate" metros, com a régua),
+    "pacifico" (o oceano Pacífico com os anéis da onda saindo do Chile; "ate" 0 a 1; Havaí e Japão acendem quando a
+    onda chega), "vulcao" (o vulcão dos Andes acordando com a coluna de cinza), "recorde" (a medalha). "medida" e
+    "rotulo" em todos."""
+    d = ImageDraw.Draw(img, "RGBA")
+    modo = cena.get("modo", "")
+    u = t / max(0.1, dur)
+    chao = H * 0.72
+    if modo == "mapa":
+        img.paste(_gradiente([(8, 40, 86), (16, 72, 130), (8, 40, 86)]), (0, 0))
+        for k in range(30):
+            yy = (k * 70 + t * 20) % H
+            d.line((0, yy, W, yy + 20), fill=(255, 255, 255, 10), width=2)
+        P = lambda fx, fy: (W * (0.05 + 0.95 * fx), H * (0.06 + 0.6 * fy))
+        _america_sul(d, P)
+        _centro_texto(d, *P(0.7, 0.3), "AMÉRICA", _f(44), (96, 80, 52))
+        _centro_texto(d, *P(0.7, 0.36), "DO SUL", _f(44), (96, 80, 52))
+        _centro_texto(d, *P(0.17, 0.62), "CHILE", _f(46), (255, 214, 120))
+        ex, ey = P(0.39, 0.74)
+        if cena.get("rompe"):
+            g = _suave(u / 0.8)
+            a, b = P(0.375, 0.64), P(0.425, 0.92)
+            d.line((a[0] - 14, a[1], a[0] - 14 + (b[0] - a[0]) * g, a[1] + (b[1] - a[1]) * g), fill=(255, 50, 40), width=16)
+        for k in range(3):                                            # o ponto pulsando (epicentro)
+            r = ((t * 120 + k * 60) % 180)
+            _el(d, ex, ey, r, r, outline=(255, 70, 60, int(255 * (1 - r / 180))), width=6)
+        _el(d, ex, ey, 18, 18, fill=(255, 60, 50))
+    elif modo == "sismografo":
+        img.paste(_gradiente([(40, 46, 60), (24, 28, 40)]), (0, 0))
+        d.rounded_rectangle((W * 0.06, H * 0.2, W * 0.94, H * 0.6), radius=30, fill=(244, 238, 222))
+        for k in range(12):
+            gx = W * 0.06 + ((k * 90 - t * 260) % (W * 0.88))
+            d.line((gx, H * 0.2, gx, H * 0.6), fill=(200, 190, 170), width=2)
+        ate = float(cena.get("ate", 1.0))
+        meio = H * 0.4
+        pts = []
+        for k in range(160):
+            x = W * 0.08 + W * 0.66 * k / 159
+            idade = (159 - k) / 159                                   # mais à esquerda = mais antigo
+            amp_t = ate * _suave((u - idade * 0.6) / 0.5)
+            amp = H * 0.22 * amp_t
+            pts.append((x, meio + math.sin(k * 1.9 + t * 30) * amp * (0.5 + 0.5 * math.sin(k * 0.7))))
+        d.line(pts, fill=(200, 30, 40), width=5)
+        nx, ny = pts[-1]
+        d.line((nx, ny, W * 0.9, H * 0.12), fill=(70, 70, 80), width=10)   # o braço da agulha
+        _el(d, nx, ny, 12, 12, fill=(40, 40, 50))
+        if ate > 0.8 and u > 0.5:
+            _centro_texto(d, W * 0.5, H * 0.15, "SAIU DO PAPEL!", _f(64), (255, 90, 70))
+    elif modo == "pacifico":
+        img.paste(_gradiente([(10, 48, 100), (18, 80, 140), (10, 48, 100)]), (0, 0))
+        P = lambda fx, fy: (W * fx, H * fy)
+        _america_sul(d, lambda fx, fy: (W * (0.78 + 0.4 * fx), H * (0.34 + 0.34 * fy)))
+        d.polygon([P(*q) for q in [(0.0, 0.08), (0.06, 0.06), (0.14, 0.1), (0.1, 0.16), (0.04, 0.2), (0.0, 0.2)]], fill=(150, 132, 92))   # Japão
+        d.polygon([P(*q) for q in [(0.0, 0.62), (0.2, 0.6), (0.28, 0.66), (0.24, 0.74), (0.08, 0.74), (0.0, 0.72)]], fill=(150, 132, 92))  # Austrália
+        hx, hy = P(0.42, 0.24)
+        for k in range(4):
+            _el(d, hx + k * 16, hy + k * 10, 9 - k, 7 - k, fill=(150, 132, 92))
+        ox, oy = W * 0.92, H * 0.6
+        ate = float(cena.get("ate", 1.0))
+        de = float(cena.get("de", max(0.0, ate - 0.35)))
+        f = de + (ate - de) * _suave(u / 0.85)
+        R = f * H * 0.78
+        for k in range(4):                                            # os anéis da onda saindo do Chile
+            rr = R - k * 40
+            if rr > 10:
+                _el(d, ox, oy, rr, rr * 0.92, outline=(255, 214, 40, max(40, 230 - k * 60)), width=10 - k * 2)
+        for (px, py, nome) in ((hx, hy, "HAVAÍ"), (W * 0.08, H * 0.13, "JAPÃO")):
+            chegou = math.hypot((px - ox), (py - oy) / 0.92) < R
+            _el(d, px, py, 26, 26, outline=(255, 70, 60) if chegou else (200, 210, 230), width=6)
+            _centro_texto(d, px + (60 if nome == "JAPÃO" else 0), py + 56, nome, _f(42), (255, 214, 40) if chegou else (200, 210, 230))
+        _centro_texto(d, W * 0.86, H * 0.53, "CHILE", _f(40), (255, 214, 120))
+        _centro_texto(d, W * 0.5, H * 0.45, "OCEANO PACÍFICO", _f(44), (120, 170, 220))
+    elif modo == "onda":
+        img.paste(_gradiente([(120, 140, 160), (170, 180, 190)], 0, int(chao)), (0, 0))
+        ate = float(cena.get("ate", 25))
+        esc = H * 0.5 / max(ate, 1) * 0.92                            # px por metro: a onda cheia ocupa ~46% da tela
+        d.rectangle((0, chao, W, H), fill=(120, 106, 84))
+        for k in range(4):
+            _casa_tremendo(d, W * (0.58 + 0.12 * k), chao, 3.2 * esc * 0.6, 0.0, k, forte=0.0)
+        alt = ate * esc * _suave(u / 0.8)
+        frente = W * (0.5 - 0.06 * _suave(u / 0.8))
+        crista = []
+        for k in range(60):
+            x = k / 59 * frente
+            crista.append((x, chao - alt * (0.75 + 0.25 * math.sin(k / 59 * math.pi * 0.5)) + math.sin(t * 5 + k) * 6))
+        d.polygon([(0, chao + 40)] + crista + [(frente + 60, chao - alt * 0.5), (frente + 120, chao + 40)], fill=(30, 90, 130))
+        d.line(crista, fill=(230, 245, 255), width=10)
+        for k in range(18):                                           # espuma na frente da onda
+            rnd = random.Random(k + 31)
+            _el(d, frente + 40 + rnd.uniform(-40, 60), chao - alt * rnd.random(), 16, 12, fill=(235, 248, 255, 200))
+        rx = W * 0.92                                                 # régua em metros
+        d.line((rx, chao, rx, chao - ate * esc), fill=(255, 255, 255), width=6)
+        for m in range(0, int(ate) + 1, 5):
+            d.line((rx - 22, chao - m * esc, rx, chao - m * esc), fill=(255, 255, 255), width=4)
+            d.text((rx - 100, chao - m * esc - 22), f"{m}", font=_f(36), fill=(255, 255, 255))
+        _pessoa(d, W * 0.8, chao, 1.7 * esc, p["fig"], t, "tremendo", fundo=p["fundo"])
+    elif modo == "vulcao":
+        img.paste(_gradiente([(70, 80, 100), (150, 140, 130)], 0, int(chao)), (0, 0))
+        d.polygon([(0, chao), (W * 0.12, H * 0.5), (W * 0.3, chao)], fill=(90, 96, 110))
+        d.polygon([(W * 0.62, chao), (W * 0.9, H * 0.48), (W * 1.1, chao)], fill=(96, 100, 116))
+        d.polygon([(W * 0.18, chao), (W * 0.42, H * 0.38), (W * 0.58, H * 0.38), (W * 0.82, chao)], fill=(70, 62, 66))
+        d.polygon([(W * 0.42, H * 0.38), (W * 0.58, H * 0.38), (W * 0.62, H * 0.46), (W * 0.38, H * 0.46)], fill=(54, 48, 52))
+        sobe = _suave(u / 0.9)
+        for j in range(14):                                           # coluna de cinza
+            g = _suave(sobe * 1.4 - j * 0.06)
+            if g <= 0:
+                continue
+            y = H * 0.38 - j * H * 0.03 * g
+            rr = W * (0.05 + j * 0.012) * g
+            _el(d, W * 0.5 + math.sin(t * 2 + j) * 12, y, rr, rr * 0.8, fill=(110, 100, 96, 235))
+        _el(d, W * 0.5, H * 0.385, W * 0.07, 16, fill=(255, 120, 40, int(200 * sobe)))
+        d.rectangle((0, chao, W, H), fill=(60, 90, 70))
+        _el(d, W * 0.3, chao + 60, W * 0.22, 30, fill=(60, 110, 150))  # lago dos Andes
+    elif modo == "recorde":
+        img.paste(_gradiente([(20, 30, 60), (40, 60, 100)]), (0, 0))
+        k_ = _suave(u / 0.5)
+        mx, my = W * 0.5, H * 0.36
+        d.polygon([(mx - 70, my - 220), (mx - 10, my - 220), (mx + 20, my - 80), (mx - 40, my - 80)], fill=(40, 110, 220))
+        d.polygon([(mx + 70, my - 220), (mx + 10, my - 220), (mx - 20, my - 80), (mx + 40, my - 80)], fill=(220, 50, 60))
+        r = 170 * k_
+        _el(d, mx, my + 60, r + 14, r + 14, fill=(200, 140, 20))
+        _el(d, mx, my + 60, r, r, fill=(255, 200, 50))
+        if k_ > 0.6:
+            _centro_texto(d, mx, my + 60, "9,5", _f(110), (120, 70, 10))
+        for k in range(5):
+            _casa_tremendo(d, W * (0.1 + 0.2 * k), chao, 60, t, k, forte=0.4)
+        d.rectangle((0, chao, W, H), fill=(110, 96, 78))
+    else:
+        # cenário: rua de uma cidadezinha do sul do Chile no fim da tarde, morros e um vulcão nevado ao fundo
+        img.paste(_gradiente([(70, 110, 170), (190, 160, 140), (230, 180, 120)], 0, int(chao)), (0, 0))
+        _brilho_sol(d, W * 0.82, H * 0.22, 46)
+        d.polygon([(W * 0.4, chao - H * 0.12), (W * 0.62, H * 0.3), (W * 0.84, chao - H * 0.12)], fill=(120, 120, 140))
+        d.polygon([(W * 0.56, H * 0.34), (W * 0.62, H * 0.3), (W * 0.68, H * 0.34), (W * 0.64, H * 0.36), (W * 0.6, H * 0.35)], fill=(245, 248, 255))
+        d.polygon([(0, chao - H * 0.06), (W * 0.3, chao - H * 0.16), (W * 0.6, chao - H * 0.08), (W, chao - H * 0.14), (W, chao), (0, chao)], fill=(70, 110, 80))
+        forte = 0.4 + 0.6 * _suave(u / 0.4)
+        tre = math.sin(t * 37) * 8 * forte
+        for k in range(5):
+            _casa_tremendo(d, W * (0.08 + 0.21 * k), chao - 30, 80, t, k, forte=forte,
+                           cor=[(214, 196, 168), (180, 200, 214), (230, 210, 150), (200, 170, 160), (190, 214, 180)][k])
+        d.rectangle((0, chao - 30, W, H), fill=(96, 90, 86))
+        d.rectangle((0, chao - 34, W, chao - 26), fill=(150, 146, 140))
+        _rachadura_chao(d, W * 0.02 + tre, chao + 40, W * 0.96, forte * _suave(u / 0.7), seed=n % 7)
+        poste_x = W * 0.86
+        inc = math.sin(t * 9) * 0.12 * forte
+        d.line((poste_x, chao - 30, poste_x + math.sin(inc) * 420, chao - 30 - math.cos(inc) * 420), fill=(60, 56, 54), width=14)
+        for k in range(10):                                           # poeira subindo
+            rnd = random.Random(k + 77)
+            yy = chao - 40 - ((t * 120 + rnd.random() * 200) % 200)
+            _el(d, rnd.random() * W, yy, 40, 18, fill=(200, 186, 160, 70))
+        _pessoa(d, W * 0.5 + tre, chao + 10, 380, p["fig"], t, "tremendo", fundo=p["fundo"])
+        if cena.get("pergunta"):
+            s = 1 + 0.08 * math.sin(t * 4)
+            _centro_texto(d, W * 0.5, H * 0.14 + 60, "?", _f(int(150 * s)), p["acento"])
+    if modo == "relogio":                                             # o relógio correndo por cima da rua tremendo
+        tre = math.sin(t * 41) * 10
+        d.rectangle((0, 0, W, H), fill=(6, 12, 32, 110))
+        _relogio_parede(d, W * 0.5 + tre, H * 0.36, 230, t, vel=12.0, p=p)
+    if cena.get("medida"):
+        _rotulo_caixa(d, H * 0.68, str(cena["medida"]).upper(), p)
+    if cena.get("rotulo"):
+        _rotulo_caixa(d, H * 0.14, str(cena["rotulo"]).upper(), p)
+
+
+QUADROS.update({"terremoto": _terremoto})
+
+
+# ---------------------------------------------------------------- lula-colossal (o maior olho do planeta)
+def _olho_colossal(d, x, y, r, t, luz=True, olha=(0.0, 0.0)):
+    """O olho da lula-colossal: globo escuro com íris dourada, pupila enorme, reflexo e o farol (fotóforo)."""
+    _el(d, x, y, r * 1.08, r * 1.08, fill=(90, 30, 34))
+    _el(d, x, y, r, r, fill=(30, 26, 36))
+    _el(d, x + olha[0] * r * 0.1, y + olha[1] * r * 0.1, r * 0.82, r * 0.82, fill=(150, 120, 60))
+    _el(d, x + olha[0] * r * 0.14, y + olha[1] * r * 0.14, r * 0.62, r * 0.62, fill=(8, 8, 14))
+    _el(d, x - r * 0.3, y - r * 0.34, r * 0.16, r * 0.12, fill=(255, 255, 255, 220))
+    _el(d, x + r * 0.22, y + r * 0.2, r * 0.06, r * 0.05, fill=(255, 255, 255, 150))
+    if luz:
+        b = 0.6 + 0.4 * math.sin(t * 3)
+        fx, fy = x + r * 0.15, y + r * 1.0
+        for k in range(5, 0, -1):
+            _el(d, fx, fy, r * 0.1 * k, r * 0.06 * k, fill=(120, 230, 255, int(26 * b)))
+        _el(d, fx, fy, r * 0.12, r * 0.07, fill=(190, 245, 255))
+
+
+def _lula_colossal(d, x, y, s, t, olha=1, luz=True, filhote=False):
+    """Lula-colossal de lado: manto comprido com nadadeiras na ponta, cabeça com o olho enorme, 8 braços e 2
+    tentáculos com ganchos ondulando. s = comprimento do manto em px; olha = 1 (braços para a direita) ou -1."""
+    o = olha
+    pele = (200, 230, 240, 150) if filhote else (176, 52, 48)
+    escuro = (150, 200, 220, 120) if filhote else (120, 30, 34)
+    claro = (230, 250, 255, 170) if filhote else (214, 96, 80)
+    bx = x - o * s * 0.5                                              # base do manto (ponta com nadadeiras)
+    hx = x + o * s * 0.5                                              # onde começa a cabeça
+    d.polygon([(bx - o * s * 0.1, y), (bx + o * s * 0.12, y - s * 0.26), (bx + o * s * 0.3, y - s * 0.08),
+               (bx + o * s * 0.3, y + s * 0.08), (bx + o * s * 0.12, y + s * 0.26)], fill=escuro)     # nadadeiras
+    d.polygon([(bx, y - s * 0.04), (bx + o * s * 0.3, y - s * 0.17), (hx, y - s * 0.2), (hx, y + s * 0.2),
+               (bx + o * s * 0.3, y + s * 0.17), (bx, y + s * 0.04)], fill=pele)
+    d.polygon([(bx + o * s * 0.1, y - s * 0.08), (hx - o * s * 0.05, y - s * 0.17), (hx - o * s * 0.05, y - s * 0.08)], fill=claro)
+    if not filhote:
+        for k in range(14):                                           # manchas da pele (cromatóforos)
+            rnd = random.Random(k + 5400)
+            _el(d, bx + o * s * (0.2 + 0.75 * rnd.random()), y + s * rnd.uniform(-0.13, 0.13), s * 0.02, s * 0.015, fill=(130, 34, 38))
+    cx = hx + o * s * 0.12
+    _el(d, cx, y, s * 0.16, s * 0.17, fill=pele)                      # cabeça
+    for k in range(10):                                               # 8 braços e 2 tentáculos mais longos
+        tent = k >= 8
+        comp = s * (1.05 if tent else 0.62)
+        ang0 = (k - 4.5) * 0.09
+        pts = []
+        for j in range(18):
+            g = j / 17
+            a = ang0 + math.sin(t * 2.2 + k * 0.9 - g * 3) * 0.35 * g
+            px = cx + o * (s * 0.12 + comp * g) * math.cos(a)
+            py = y + (s * 0.12 + comp * g) * math.sin(a) + (k - 4.5) * s * 0.012
+            pts.append((px, py))
+        w = max(3, int(s * (0.035 if tent else 0.045)))
+        d.line(pts, fill=pele if not tent else escuro, width=w, joint="curve")
+        if tent and not filhote:                                      # a ponta do tentáculo com ganchos
+            ex, ey = pts[-1]
+            _el(d, ex, ey, s * 0.06, s * 0.035, fill=escuro)
+            for g in range(3):
+                gx = ex - o * s * 0.03 * g
+                d.arc((gx - 12, ey - 14, gx + 12, ey + 10), 180, 330, fill=(240, 230, 210), width=4)
+    _olho_colossal(d, cx, y - s * 0.02, s * 0.075, t, luz=luz and not filhote, olha=(o * 0.4, 0.1))
+
+
+def _lula_quadro(img, cena, t, dur, n, p):
+    """A lula-colossal (o maior olho do reino animal). Sem modo: você no fundo escuro com a lanterna e o olho enorme
+    acendendo na sua frente ("pergunta"). Modos: "apresenta" (ela inteira passando no escuro), "fundo" (a descida
+    com o medidor de "de" a "ate" metros e a luz do Sol sumindo), "olho" (o olho gigante de perto com a régua;
+    "bola": a bola de futebol do lado para comparar), "lente" (a lente do olho do lado de uma laranja), "farol" (os
+    olhos com a luz própria acesa no escuro), "ganchos" (a ponta do tentáculo com os ganchos girando), "tamanho"
+    (ela inteira com a régua e você pequeno), "cachalote" (a briga com o cachalote), "achado" (1925: o pedaço achado
+    na barriga de um cachalote), "filhote" (o robô com as luzes filmando o filhote transparente). "medida" e "rotulo"."""
+    d = ImageDraw.Draw(img, "RGBA")
+    modo = cena.get("modo", "")
+    u = t / max(0.1, dur)
+    img.paste(_gradiente([(4, 14, 34), (2, 6, 18), (0, 2, 8)]), (0, 0))
+    for k in range(40):                                               # neve marinha caindo
+        rnd = random.Random(k + 5500)
+        yy = (rnd.random() * H + t * (20 + 30 * rnd.random())) % H
+        _el(d, rnd.random() * W, yy, 3, 3, fill=(200, 220, 240, 70))
+    if modo == "fundo":
+        de, ate = float(cena.get("de", 0)), float(cena.get("ate", 1000))
+        prof = de + (ate - de) * _suave(u / 0.85)
+        luz = max(0.0, 1 - prof / 600)
+        img.paste(_gradiente([(int(20 + 60 * luz), int(60 + 120 * luz), int(110 + 110 * luz)), (2, 6, 18)]), (0, 0))
+        for k in range(7):                                            # raios de sol sumindo
+            x0 = W * (0.1 + 0.13 * k)
+            d.polygon([(x0, 0), (x0 + 60, 0), (x0 + 220, H * 0.7), (x0 + 120, H * 0.7)], fill=(255, 255, 230, int(40 * luz)))
+        _submarino(d, W * 0.45, H * 0.36, p, t, luz=True, esc=0.8)
+        d.rounded_rectangle((W * 0.72, H * 0.14, W * 0.94, H * 0.62), radius=20, fill=(8, 18, 46, 200))
+        for k in range(6):
+            yy = H * (0.16 + 0.44 * k / 5)
+            d.line((W * 0.74, yy, W * 0.79, yy), fill=(200, 210, 230), width=4)
+        yv = H * (0.16 + 0.44 * min(1.0, prof / max(ate, 1)))
+        d.polygon([(W * 0.8, yv), (W * 0.86, yv - 20), (W * 0.86, yv + 20)], fill=p["acento"])
+        _centro_texto(d, W * 0.42, H * 0.64, f"{prof:,.0f} M".replace(",", "."), _f(90, True), p["acento"])
+        if prof > 500:
+            _centro_texto(d, W * 0.42, H * 0.2, "SEM LUZ DO SOL", _f(50), (150, 170, 200))
+        if u > 0.6 and ate >= 900:
+            _lula_colossal(d, W * 0.2, H * 0.5, 260, t, olha=1)
+    elif modo == "olho":
+        rr = W * (0.2 if cena.get("bola") else 0.3) * (0.8 + 0.2 * _suave(u / 0.6))
+        ox = W * (0.3 if cena.get("bola") else 0.5)
+        oy = H * 0.38
+        _el(d, ox, oy, rr * 1.5, rr * 1.4, fill=(150, 44, 44))        # a pele em volta
+        for k in range(20):
+            rnd = random.Random(k + 5600)
+            a = rnd.random() * 6.283
+            _el(d, ox + math.cos(a) * rr * 1.3, oy + math.sin(a) * rr * 1.2, 16, 12, fill=(110, 28, 32))
+        _olho_colossal(d, ox, oy, rr, t, luz=False, olha=(math.sin(t), 0.2))
+        d.line((ox - rr, oy + rr * 1.25, ox + rr, oy + rr * 1.25), fill=(255, 255, 255), width=6)    # régua
+        for k in range(5):
+            xx = ox - rr + 2 * rr * k / 4
+            d.line((xx, oy + rr * 1.25 - 14, xx, oy + rr * 1.25 + 14), fill=(255, 255, 255), width=4)
+        if cena.get("bola"):
+            bx, by, br = W * 0.76, oy, rr * 0.85 * _suave(u / 0.5)
+            if br > 4:
+                _el(d, bx, by, br, br, fill=(245, 245, 245))
+                for k in range(5):
+                    a = k / 5 * 6.283 + 0.3
+                    _el(d, bx + math.cos(a) * br * 0.55, by + math.sin(a) * br * 0.55, br * 0.2, br * 0.2, fill=(30, 30, 36))
+                _el(d, bx, by, br * 0.22, br * 0.22, fill=(30, 30, 36))
+                _centro_texto(d, (ox + rr * 1.5 + bx - br) / 2, oy, "=", _f(110), p["acento"])
+    elif modo == "lente":
+        lx, ly, lr = W * 0.32, H * 0.38, W * 0.17
+        _el(d, lx, ly, lr * 1.3, lr * 1.3, fill=(60, 120, 160, 60))
+        _el(d, lx, ly, lr, lr, fill=(200, 225, 240, 200))
+        _el(d, lx - lr * 0.3, ly - lr * 0.35, lr * 0.25, lr * 0.18, fill=(255, 255, 255, 230))
+        _centro_texto(d, lx, ly + lr + 60, "LENTE", _f(48), p["fig"])
+        g = _suave(u / 0.5)
+        ox, oy, orr = W * 0.72, H * 0.38, lr * 1.02 * g
+        if orr > 4:
+            _el(d, ox, oy, orr, orr, fill=(245, 140, 30))
+            for k in range(30):
+                rnd = random.Random(k + 5700)
+                a, rr_ = rnd.random() * 6.283, rnd.random() * orr * 0.85
+                _el(d, ox + math.cos(a) * rr_, oy + math.sin(a) * rr_, 4, 4, fill=(220, 110, 20))
+            _el(d, ox - orr * 0.3, oy - orr * 0.35, orr * 0.2, orr * 0.14, fill=(255, 200, 130))
+            d.polygon([(ox, oy - orr), (ox + 30, oy - orr - 50), (ox + 60, oy - orr - 30)], fill=(70, 150, 60))
+            _centro_texto(d, ox, oy + lr + 60, "LARANJA", _f(48), p["fig"])
+    elif modo == "farol":
+        _lula_colossal(d, W * 0.3, H * 0.42, 400, t, olha=1, luz=True)
+        for k in range(8):                                            # peixinhos fugindo da luz
+            rnd = random.Random(k + 5800)
+            fx = (W * 0.7 + rnd.random() * W * 0.3 + t * 140) % W
+            _el(d, fx, H * (0.2 + 0.4 * rnd.random()), 22, 8, fill=(180, 200, 220, 140))
+    elif modo == "ganchos":
+        cx, cy = W * 0.5, H * 0.4
+        d.line([(0, cy + 120), (W * 0.3, cy + 60), (cx - 120, cy)], fill=(120, 30, 34), width=60, joint="curve")
+        _el(d, cx, cy, 260, 150, fill=(120, 30, 34))
+        for k in range(10):                                           # ventosas
+            _el(d, cx - 200 + k * 44, cy + 90, 16, 12, fill=(214, 96, 80))
+        for k in range(5):                                            # os ganchos girando
+            gx = cx - 180 + k * 90
+            gy = cy - 40 + (k % 2) * 40
+            a = t * 3 + k
+            pts = [(gx + math.cos(a + j * 0.25) * (30 + j * 6), gy + math.sin(a + j * 0.25) * (30 + j * 6)) for j in range(8)]
+            _el(d, gx, gy, 18, 18, fill=(90, 26, 30))
+            d.line(pts, fill=(245, 236, 214), width=12, joint="curve")
+            _el(d, pts[-1][0], pts[-1][1], 6, 6, fill=(255, 255, 255))
+        if u > 0.4:
+            _centro_texto(d, W * 0.5, H * 0.18, "GIRAM!", _f(80), p["acento"])
+    elif modo == "tamanho":
+        g = _suave(u / 0.6)
+        _lula_colossal(d, W * 0.36, H * 0.36, 360, t, olha=1, luz=True)
+        x0, x1 = W * 0.16, W * 0.16 + W * 0.79 * g
+        d.line((x0, H * 0.52, x1, H * 0.52), fill=(255, 255, 255), width=6)
+        d.line((x0, H * 0.5, x0, H * 0.54), fill=(255, 255, 255), width=6)
+        d.line((x1, H * 0.5, x1, H * 0.54), fill=(255, 255, 255), width=6)
+        _pessoa(d, W * 0.86, H * 0.62, 150, p["fig"], t, "tremendo", fundo=p["fundo"])
+    elif modo == "cachalote":
+        cx = W * 0.5 + math.sin(t * 1.5) * 30
+        _cachalote(d, cx - 40, H * 0.4, 330, (70, 74, 90))
+        _lula_colossal(d, cx + 150, H * 0.48, 300, t, olha=-1, luz=False)
+        for k in range(12):                                           # bolhas da briga
+            rnd = random.Random(k + 5900)
+            yy = H * 0.5 - ((t * 200 + rnd.random() * 400) % 400)
+            _el(d, cx + rnd.uniform(-200, 200), yy, 10, 10, outline=(200, 230, 255, 150), width=3)
+    elif modo == "achado":
+        _cachalote(d, W * 0.48, H * 0.34, 380, (70, 74, 90))
+        d.ellipse((W * 0.3, H * 0.32, W * 0.56, H * 0.44), outline=p["acento"], width=8)
+        for k in range(6):                                            # o pedaço de braços achado lá dentro
+            a = -0.6 + k * 0.24
+            d.line((W * 0.43, H * 0.38, W * 0.43 + math.cos(a) * 90, H * 0.38 + math.sin(a) * 50), fill=(176, 52, 48), width=12)
+        d.rounded_rectangle((W * 0.3, H * 0.5, W * 0.7, H * 0.62), radius=24, fill=(240, 236, 226))
+        _centro_texto(d, W * 0.5, H * 0.56, "1925", _f(110, True), (180, 40, 40))
+    elif modo == "filhote":
+        rx, ry = W * 0.74, H * 0.24                                   # o robô com as luzes
+        d.rounded_rectangle((rx - 120, ry - 70, rx + 120, ry + 70), radius=20, fill=(240, 200, 40))
+        d.rectangle((rx - 120, ry + 40, rx + 120, ry + 70), fill=(60, 60, 70))
+        for k in (-60, 60):
+            _el(d, rx + k, ry + 90, 20, 14, fill=(255, 255, 230))
+        d.polygon([(rx - 80, ry + 100), (rx + 80, ry + 100), (W * 0.62, H * 0.66), (W * 0.06, H * 0.66)], fill=(255, 255, 220, 40))
+        _lula_colossal(d, W * 0.36, H * 0.48, 250 + 60 * _suave(u / 0.6), t, olha=1, filhote=True)
+        _el(d, rx - 60, ry - 10, 26, 26, fill=(30, 30, 40))           # câmera
+        if math.sin(t * 6) > 0:
+            _el(d, rx + 80, ry - 40, 10, 10, fill=(255, 50, 50))
+            d.text((rx + 96, ry - 58), "REC", font=_f(34), fill=(255, 80, 80))
+    elif modo == "apresenta":
+        _lula_colossal(d, W * 0.3 + math.sin(t * 0.8) * 30, H * 0.4, 380, t, olha=1)
+    else:                                                             # você com a lanterna e o olho acendendo
+        lx, ly = W * 0.3, H * 0.58
+        d.polygon([(lx + 40, ly - 160), (W * 1.05, H * 0.16), (W * 1.05, H * 0.62)], fill=(255, 250, 210, 34))
+        acende = _suave((u - 0.15) / 0.4)
+        rr = W * 0.2
+        ox, oy = W * 0.68, H * 0.36
+        if acende > 0:
+            _el(d, ox, oy, rr * 1.6, rr * 1.5, fill=(140, 40, 40, int(200 * acende)))
+            for k in range(6):
+                a = -0.5 + k * 0.2
+                d.line([(ox + rr * 0.9, oy + rr * 0.6), (ox + rr * 1.6 + math.cos(a + t) * 80, oy + rr * 1.3 + k * 30)],
+                       fill=(140, 40, 40, int(200 * acende)), width=40)
+            _olho_colossal(d, ox, oy, rr * acende, t, luz=True, olha=(-0.7, 0.4))
+        _pessoa(d, lx, H * 0.72, 380, p["fig"], t, "tremendo", fundo=p["fundo"])
+        if cena.get("pergunta"):
+            s = 1 + 0.08 * math.sin(t * 4)
+            _centro_texto(d, W * 0.3, H * 0.14 + 60, "?", _f(int(150 * s)), p["acento"])
+    if cena.get("medida"):
+        _rotulo_caixa(d, H * 0.68, str(cena["medida"]).upper(), p)
+    if cena.get("rotulo"):
+        _rotulo_caixa(d, H * 0.14, str(cena["rotulo"]).upper(), p)
+
+
+QUADROS.update({"lula": _lula_quadro})
