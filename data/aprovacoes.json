@@ -1,5 +1,5 @@
 {
- "proximo": 49,
+ "proximo": 50,
  "itens": [
   {
    "id": 1,
@@ -768,6 +768,22 @@
    "motivo": "",
    "criado": "2026-12-09 11:05",
    "decidido": "2026-12-09 11:06"
+  },
+  {
+   "id": 49,
+   "tipo": "video",
+   "agente": "Publicador",
+   "titulo": "A Câmera do Pet, Ep. 1: Ele Lembra Dela",
+   "arquivo": "roteiros/campet_01.json",
+   "run_id": "48287990905",
+   "resumo": "Revisor: 50 s, voz Enceladus (Gemini) 96%, 17 cenas, nenhum cenário mais de 2x seguidas ou 3x no vídeo, esp_moradora no susto, gato legível e sempre sem ferimento, voto A escada / B porteiro no fim. Refeito 1x: no 1º render a cena 9 (sala) ficava escura demais e o gato sumia; agora é na porta de entrada. Ressalva: gato pequeno nas cenas do elevador, mas visível.",
+   "titulo_youtube": "O gato abriu a porta pra ela... mas ela só existe na câmera 🐈 A Câmera do Pet Ep. 1 #shorts",
+   "legenda": "A Câmera do Pet, Ep. 1: Ele Lembra Dela (história de ficção, no prédio da Câmera 4). Continua da CAM Pet 03:13: o gato da Nina ronronava pra porta. O interfone tocou do 1301, num prédio de 12 andares. O gato pulou na maçaneta, correu pro corredor e entrou no elevador... e alguém apertou o 13. A Nina sobe a escada atrás dele (A) ou chama o porteiro da noite (B)? Comenta A ou B 👇",
+   "tipo_video": "historia",
+   "status": "pendente",
+   "motivo": "",
+   "criado": "2026-12-09 11:14",
+   "decidido": ""
   }
  ]
 }
