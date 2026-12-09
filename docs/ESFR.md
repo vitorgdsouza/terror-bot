@@ -205,3 +205,4 @@ Personagens novos entram aos poucos.
 21. **Temas de época (como as Incursões):** estreias de filmes de espaço, eclipses, chuvas de meteoros, lançamentos de missões. Os astros comentam o assunto do momento.
 
 **Ritmo:** 1 conversa por dia, intercalada com os outros formatos. Medir toda semana. Se a média por vídeo cair 2 semanas seguidas, mudar o enquadramento (dupla nova, conflito novo) antes de mudar o formato.
+- **Voz das Incursões (Vitor, 09/12): "não deve existir voz doce entre as Terras, é vida ou morte".** Use `"estilo_dialogo": "confronto"` no roteiro (instrução de voz tensa, firme e ameaçadora, como trailer épico). O estilo `conversa` (fofo) fica só para os temas leves, como a Lua indo embora.
