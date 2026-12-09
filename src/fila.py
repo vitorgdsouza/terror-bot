@@ -49,7 +49,13 @@ def _lista(f: dict) -> str:
 def _do_turno(f: dict, turno: str) -> int | None:
     """11h47 = isca; 18h47 = o vídeo principal (protocolo ou história). Faixa vazia = não posta (nunca adianta o principal)."""
     if CANAL:                                           # canais novos não têm faixa de isca: sai o próximo
-        return 0 if f["itens"] else None
+        # "nao_antes" (UTC, "2026-12-11T15:00"): vídeo com data marcada; só sai a partir dela e, quando chega, fura a fila
+        agora = time.strftime("%Y-%m-%dT%H:%M", time.gmtime())
+        datados = [i for i, it in enumerate(f["itens"]) if it.get("nao_antes") and it["nao_antes"] <= agora]
+        if datados:
+            return datados[0]
+        livres = [i for i, it in enumerate(f["itens"]) if not it.get("nao_antes")]
+        return livres[0] if livres else None
     quer_isca = turno == "manha"
     for i, it in enumerate(f["itens"]):
         if (it.get("tipo", "isca") == "isca") == quer_isca:
