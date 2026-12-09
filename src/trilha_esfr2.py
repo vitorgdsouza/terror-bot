@@ -6,9 +6,9 @@ Três estilos para o Vitor escolher:
   laboratorio 100 BPM. Marimba de FM em síncope, contra-melodia aguda, estalo seco no 2 e no 4. Curiosa e leve.
   gravidade   76 BPM, meio-tempo. Batida de coração no bumbo, sub-grave longo, sino de FM espaçado e subida de
               ruído a cada 8 compassos. Tensão para os temas de ameaça (asteroide, sol apagando, megatsunami).
-  incursao    88 BPM, ré menor harmônico. Pacote "Incursões" (12/2026): ostinato grave em semicolcheias (cordas
-              sintéticas), tique-taque de relógio (as 8 horas), "braam" de metais e tímpano a cada 2 compassos,
-              coro sintético no fundo e subida antes de cada virada. Épico e sombrio, original (nenhum tema conhecido).
+  incursao    96 BPM, ré dórico. Pacote "Incursões" (12/2026), "épico mas curioso" (Vitor): pizzicato misterioso em
+              3+3+2 por cima, ostinato grave em semicolcheias, tique-taque leve (as 8 horas), "braam" e tímpano a cada
+              4 compassos, coro no fundo e subida antes de cada virada. Original (nenhum tema conhecido).
 Cada uma tem 16 compassos (intro, corpo, respiro e subida) e emenda sem corte no loop.
     python -m src.trilha_esfr2 <estilo> saida.wav
 """
@@ -107,8 +107,8 @@ ESTILOS = {
                                           [41, 57, 60, 65, 69, 72], [43, 59, 62, 65, 67, 71]]),  # Cmaj9 Am9 F G7
     "gravidade": dict(bpm=76, acordes=[[38, 50, 57, 62, 65, 69], [34, 50, 58, 62, 65, 70],
                                        [31, 50, 55, 58, 62, 67], [33, 49, 57, 61, 64, 69]]),   # Dm Bb Gm A
-    "incursao": dict(bpm=88, acordes=[[38, 50, 53, 57, 62, 65], [34, 46, 53, 58, 62, 65],
-                                      [36, 48, 52, 55, 60, 64], [33, 45, 49, 52, 57, 61]]),    # Dm Bb C A (harmônico)
+    "incursao": dict(bpm=96, acordes=[[38, 50, 53, 57, 62, 64], [43, 47, 55, 59, 62, 64],
+                                      [34, 46, 53, 58, 62, 65], [33, 45, 49, 52, 57, 61]]),    # Dm(9) G Bb A: dórico, épico e curioso
 }
 
 
@@ -221,9 +221,14 @@ def gerar(destino: Path, estilo: str = "orbita", seed: int = 11) -> Path:
                     _soma(baixo, _corda(_hz(raiz + 12 + padrao[j]), tempo / 4 * 0.95) * vel, t0 + j * tempo / 4)
             for b in range(8):                                                # tique-taque: as 8 horas correndo
                 if not respiro:
-                    _soma(perc, _tique(rnd, b % 2 == 0) * 0.13, t0 + b * tempo / 2)
-            if c % 2 == 0 and (corpo or subida):                              # BRAAM + tímpano no começo de cada acorde
-                _soma(melo, _braam(_hz(raiz + 12), 2 * compasso) * 0.16, t0)
+                    _soma(perc, _tique(rnd, b % 2 == 0) * 0.08, t0 + b * tempo / 2)
+            if corpo or subida:                                               # o lado CURIOSO: pizzicato misterioso em 3+3+2
+                notas = [ac[2], ac[4], ac[5], ac[3], ac[5] + 2, ac[4]]
+                for q, j in enumerate((0, 3, 6, 8, 11, 14)):
+                    m = notas[(q + c) % len(notas)] + 12
+                    _soma(melo, _fm(_hz(m), 0.55, 3.0, 2.0, 8.5) * (0.12 if q in (0, 3) else 0.085), t0 + j * tempo / 4)
+            if c % 4 == 0 and (corpo or subida):                              # BRAAM + tímpano a cada 4 compassos (épico, sem cansar)
+                _soma(melo, _braam(_hz(raiz + 12), 2 * compasso) * 0.13, t0)
                 _soma(perc, _timpano() * 0.55, t0)
                 bumbos.append(t0)
             if corpo or subida:
