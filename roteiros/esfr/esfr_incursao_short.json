@@ -64,7 +64,7 @@
         [
           "terra",
           330,
-          840,
+          960,
           270,
           "choque",
           [
@@ -75,7 +75,7 @@
         [
           "terra_616",
           820,
-          520,
+          600,
           230,
           "raiva",
           [
@@ -104,7 +104,7 @@
         [
           "terra_mutante",
           200,
-          430,
+          650,
           140,
           "raiva",
           [
@@ -115,7 +115,7 @@
         [
           "terra2",
           540,
-          300,
+          520,
           120,
           "malicia",
           [
@@ -126,7 +126,7 @@
         [
           "terra_quarteto",
           880,
-          430,
+          650,
           140,
           "raiva",
           [
@@ -137,7 +137,7 @@
         [
           "terra",
           320,
-          880,
+          1000,
           210,
           "choque",
           [
@@ -148,7 +148,7 @@
         [
           "terra_616",
           800,
-          880,
+          1000,
           190,
           "raiva",
           [
@@ -173,7 +173,7 @@
         [
           "terra_mutante",
           200,
-          430,
+          650,
           140,
           "raiva",
           [
@@ -184,7 +184,7 @@
         [
           "terra2",
           540,
-          300,
+          520,
           120,
           "malicia",
           [
@@ -195,7 +195,7 @@
         [
           "terra_quarteto",
           880,
-          430,
+          650,
           140,
           "raiva",
           [
@@ -206,7 +206,7 @@
         [
           "terra",
           320,
-          880,
+          1000,
           210,
           "choque",
           [
@@ -217,7 +217,7 @@
         [
           "terra_616",
           800,
-          880,
+          1000,
           190,
           "malicia",
           [
@@ -242,7 +242,7 @@
         [
           "terra_mutante",
           200,
-          430,
+          650,
           140,
           "choque",
           [
@@ -253,7 +253,7 @@
         [
           "terra2",
           540,
-          300,
+          520,
           120,
           "malicia",
           [
@@ -264,7 +264,7 @@
         [
           "terra_quarteto",
           880,
-          430,
+          650,
           140,
           "choque",
           [
@@ -275,7 +275,7 @@
         [
           "terra",
           320,
-          880,
+          1000,
           210,
           "choque",
           [
@@ -286,7 +286,7 @@
         [
           "terra_616",
           800,
-          880,
+          1000,
           190,
           "raiva",
           [
@@ -367,7 +367,7 @@
         [
           "terra",
           360,
-          840,
+          960,
           280,
           "choque",
           [
@@ -378,14 +378,14 @@
         [
           "lua",
           880,
-          930,
+          1010,
           46,
           "choque"
         ],
         [
           "terra_616",
           790,
-          500,
+          600,
           220,
           "malicia",
           [
@@ -406,44 +406,31 @@
       ]
     },
     {
-      "fala": "Terra",
-      "narracao": "Quem aí tá do meu lado? Deixa um like pra mim.",
-      "quadro": "conversa",
-      "expr": "triste",
-      "olhar": [
-        0,
-        0.6
-      ],
-      "fortes": [
-        "like"
-      ]
-    },
-    {
       "fala": "Vingadores",
       "quem": "terra_616",
-      "narracao": "Do lado de cá também tem gente. E eles tão com o dedo num botão.",
+      "narracao": "E do meu lado tem heróis que lutam por mim.",
       "quadro": "conversa",
-      "expr": "raiva",
+      "expr": "malicia",
       "olhar": [
         -0.5,
         0.2
       ],
       "fortes": [
-        "botão"
+        "heróis"
       ]
     },
     {
       "fala": "Terra",
-      "narracao": "Engraçado... do lado de cá também tem um botão.",
+      "narracao": "Os meus heróis são vocês. Quem aí tá do meu lado? Deixa um like pra mim.",
       "quadro": "conversa",
-      "expr": "malicia",
+      "expr": "feliz",
       "olhar": [
         0,
-        0.7
+        0.15
       ],
-      "botao": true,
       "fortes": [
-        "botão"
+        "vocês",
+        "like"
       ]
     },
     {
@@ -454,8 +441,8 @@
       "astros": [
         [
           "terra2",
-          880,
-          300,
+          860,
+          500,
           110,
           "choque",
           [
@@ -466,7 +453,7 @@
         [
           "terra_quarteto",
           880,
-          560,
+          780,
           120,
           "choque",
           [
@@ -477,7 +464,7 @@
         [
           "terra",
           300,
-          1000,
+          1010,
           190,
           "choque",
           [
@@ -488,7 +475,7 @@
         [
           "terra_616",
           780,
-          1000,
+          1010,
           170,
           "malicia",
           [
@@ -499,7 +486,7 @@
         [
           "terra_mutante",
           200,
-          470,
+          690,
           140,
           "raiva",
           [
@@ -519,16 +506,16 @@
           ]
         ]
       ],
-      "deriva": [
-        0,
-        170
-      ],
       "galhos": true,
       "titulo": "chegou mais uma",
       "pilula": "e alguém não gostou nada",
       "cor": "amarelo",
       "fortes": [
         "Ei"
+      ],
+      "alvo": [
+        500,
+        560
       ]
     },
     {
@@ -540,7 +527,7 @@
         [
           "terra2",
           880,
-          330,
+          550,
           100,
           "choque",
           [
@@ -551,7 +538,7 @@
         [
           "terra_quarteto",
           200,
-          330,
+          550,
           100,
           "choque",
           [
@@ -584,7 +571,7 @@
         [
           "terra_teia",
           720,
-          880,
+          1000,
           170,
           "choque",
           [
@@ -595,7 +582,7 @@
         [
           "terra_mutante",
           120,
-          880,
+          1000,
           200,
           "raiva",
           [
@@ -614,7 +601,7 @@
       ],
       "alvo": [
         640,
-        880
+        950
       ]
     }
   ]

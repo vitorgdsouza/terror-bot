@@ -304,6 +304,16 @@ def galhos(img: Image.Image, t: float, dur: float, seed: int = 3) -> None:
     img.alpha_composite(camada)
 
 
+def _halo(img: Image.Image, x: float, y: float, R: float, forca: float) -> None:
+    """Anel de luz atrás de quem está falando no plano aberto (para o público saber quem fala)."""
+    b = int(R * 1.6)
+    cam = Image.new("RGBA", (2 * b, 2 * b), (0, 0, 0, 0))
+    ImageDraw.Draw(cam).ellipse((b - R * 1.22, b - R * 1.22, b + R * 1.22, b + R * 1.22), fill=(255, 235, 150, int(170 * forca)))
+    cam = cam.filter(ImageFilter.GaussianBlur(R * 0.14))
+    img.alpha_composite(cam, (int(x - b), int(y - b))) if x - b >= 0 and y - b >= 0 and x + b <= img.width and y + b <= img.height \
+        else img.paste(cam, (int(x - b), int(y - b)), cam)
+
+
 def _ceu_cache() -> Image.Image:
     if "ceu" not in _CACHE:
         _CACHE["ceu"] = _ceu(W, H).convert("RGBA")
@@ -383,11 +393,16 @@ def _desenha(img: Image.Image, cena: dict, t: float, dur: float, n: int) -> None
                     x, y = x + (tx - x) * f, y + (ty - y) * f
                 else:
                     x, y = x + dx * t, y + dy * t
+            quem = NOMES.get(str(cena.get("fala", "")).lower())
+            fal = bool(expr) and (nome == quem or (quem == "marte" and nome.startswith("marte")))
+            amp = _amp_boca(palavras, t) if fal else 0.0
+            if fal:                                        # quem fala: halo pulsando e pulinho no ritmo da voz
+                boia -= amp * R * 0.06
+                _halo(img, x, y + boia, R, 0.55 + 0.45 * amp)
             a = _sprite(nome, int(R))
             img.alpha_composite(a, (int(x - a.width / 2), int(y + boia - a.height / 2)))
             if expr:
-                fal = NOMES.get(str(cena.get("fala", "")).lower()) == nome.split("_")[0]
-                rosto(img, x, y + boia, R, expr, olh, boca_amp=_amp_boca(palavras, t) if fal else 0.0, piscar=_piscada(t, n + i))
+                rosto(img, x, y + boia, R, expr, olh, boca_amp=amp, piscar=_piscada(t, n + i))
         if cena.get("galhos"):
             galhos(img, t, dur)
         _extras_aberto(img, cena, t, dur)
