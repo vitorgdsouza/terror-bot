@@ -6,9 +6,10 @@ Três estilos para o Vitor escolher:
   laboratorio 100 BPM. Marimba de FM em síncope, contra-melodia aguda, estalo seco no 2 e no 4. Curiosa e leve.
   gravidade   76 BPM, meio-tempo. Batida de coração no bumbo, sub-grave longo, sino de FM espaçado e subida de
               ruído a cada 8 compassos. Tensão para os temas de ameaça (asteroide, sol apagando, megatsunami).
-  incursao    96 BPM, ré dórico. Pacote "Incursões" (12/2026), "épico mas curioso" (Vitor): intro de 4 compassos com
-              pizzicato misterioso e relógio; depois entram taikos, tema heroico de trompas, "braam" + tímpano a cada
-              acorde, coro grande e ostinato grave; rufo de taiko no fim. Original (nenhum tema conhecido).
+  incursao    96 BPM, ré dórico. Pacote "Incursões" (12/2026), "épico mas curioso", no clima de trilha de série de
+              agência do tempo (Vitor pediu "algo próximo" a uma trilha conhecida: só o CLIMA, melodia 100% nossa):
+              cravo em arpejo, teremim cantando um tema original, taikos, trompas graves, braam + tímpano, coro
+              sustentado e em batidas, ostinato grave; rufo de taiko no fim.
 Cada uma tem 16 compassos (intro, corpo, respiro e subida) e emenda sem corte no loop.
     python -m src.trilha_esfr2 <estilo> saida.wav
 """
@@ -159,6 +160,36 @@ def _trompa(f, dur):
     return np.tanh(s * 0.7) * env
 
 
+def _teremim(notas, dur_nota, total):
+    """Teremim: seno puro com portamento (desliza entre as notas) e vibrato largo. notas = lista de MIDI (None = pausa)."""
+    t = _t(total)
+    alvo = np.zeros_like(t)
+    vol = np.zeros_like(t)
+    for i, m in enumerate(notas):
+        a, b = int(i * dur_nota * SR), int((i + 1) * dur_nota * SR)
+        if m is None:
+            continue
+        alvo[a:b] = _hz(m)
+        vol[a:b] = 1
+    ult = _hz(next(m for m in notas if m is not None))
+    for i in range(len(alvo)):                                  # segura a última nota nas pausas (o teremim não "solta")
+        if alvo[i] == 0:
+            alvo[i] = ult
+        else:
+            ult = alvo[i]
+    k = int(0.09 * SR)                                          # portamento: suaviza a frequência ~90 ms
+    alvo = np.convolve(np.pad(alvo, (k, k), mode="edge"), np.ones(k) / k, "same")[k:-k]
+    vol = np.convolve(vol, np.ones(int(0.06 * SR)) / int(0.06 * SR), "same")
+    vib = 1 + 0.012 * np.sin(2 * np.pi * 5.6 * t)
+    fase = 2 * np.pi * np.cumsum(alvo * vib) / SR
+    return (np.sin(fase) + 0.12 * np.sin(2 * fase)) * vol
+
+
+def _cravo(f, dur=0.5):
+    """Cravo: pluck brilhante e seco (FM com índice alto que cai rápido)."""
+    return _fm(f, dur, 3.0, 3.5, 9.0, 0.001) * 0.8 + _fm(f * 2, dur, 1.0, 1.0, 12.0, 0.001) * 0.25
+
+
 def _tique(rnd, agudo=True):
     t = _t(0.05)
     f = 2600 if agudo else 1900
@@ -243,10 +274,13 @@ def gerar(destino: Path, estilo: str = "orbita", seed: int = 11) -> Path:
             if not respiro:                                                   # tique-taque leve: as 8 horas
                 for b in range(8):
                     _soma(perc, _tique(rnd, b % 2 == 0) * 0.06, t0 + b * tempo / 2)
-            notas = [ac[2], ac[4], ac[5], ac[3], ac[5] + 2, ac[4]]            # o lado CURIOSO: pizzicato misterioso 3+3+2
-            for q, jj in enumerate((0, 3, 6, 8, 11, 14)):
-                m = notas[(q + c) % len(notas)] + 12
-                _soma(melo, _fm(_hz(m), 0.55, 3.0, 2.0, 8.5) * (0.09 if q in (0, 3) else 0.06), t0 + jj * tempo / 4)
+            arpejo = [ac[1], ac[2], ac[3], ac[4], ac[5], ac[4], ac[3], ac[2]]  # o lado CURIOSO: cravo em arpejo (ar de
+            for jj in range(16):                                              # "agência do tempo", relógio antigo)
+                m = arpejo[jj % 8] + 12
+                _soma(melo, _cravo(_hz(m)) * (0.075 if jj % 4 == 0 else 0.05), t0 + jj * tempo / 4)
+            if c in (4, 8):                                                   # o TEREMIM canta o tema (original), 4 compassos
+                frase = [62, None, 65, 64, 62, 60, 62, None, 69, None, 67, 65, 64, None, 61, None]
+                _soma(melo, _teremim(frase, compasso / 4, 4 * compasso) * 0.11, t0)
             if epico or subida:
                 for b in (0, 1.5, 2, 3, 3.5):                                 # taikos: o motor épico
                     _soma(perc, _taiko(rnd, 0.7, 58 if b in (0, 2) else 72) * (0.6 if b in (0, 2) else 0.38), t0 + b * tempo)
@@ -254,17 +288,19 @@ def gerar(destino: Path, estilo: str = "orbita", seed: int = 11) -> Path:
                         bumbos.append(t0 + b * tempo)
                 tema = {0: [62, 65], 1: [69, 67], 2: [65, 64], 3: [61, 64]}[(c // 2) % 4]   # tema heroico nas trompas
                 if c % 2 == 0:
-                    _soma(melo, _trompa(_hz(tema[0]), compasso * 0.98) * 0.13, t0)
-                    _soma(melo, _trompa(_hz(tema[0] - 12), compasso * 0.98) * 0.09, t0)
+                    _soma(melo, _trompa(_hz(tema[0] - 12), compasso * 0.98) * 0.11, t0)
                 else:
-                    _soma(melo, _trompa(_hz(tema[1]), compasso * 0.98) * 0.13, t0)
-                    _soma(melo, _trompa(_hz(tema[1] - 12), compasso * 0.98) * 0.09, t0)
+                    _soma(melo, _trompa(_hz(tema[1] - 12), compasso * 0.98) * 0.11, t0)
             if c % 2 == 0 and (epico or subida or c == 2):                    # BRAAM + tímpano a cada acorde
                 _soma(melo, _braam(_hz(raiz + 12), 2 * compasso) * 0.17, t0)
                 _soma(perc, _timpano() * 0.6, t0)
             if c % 4 == 0:                                                    # coro grande no fundo
                 for m in (ac[1] + 12, ac[2] + 12, ac[4]):
                     _soma(pad, _coro(_hz(m), 4 * compasso + 1.0, rnd) * (0.06 if c >= 4 else 0.035), t0)
+            if epico and c % 2 == 1:                                          # coro em batidas: "AH!" curto no 1 e no 3
+                for b in (0, 2):
+                    for m in (ac[1] + 12, ac[3] + 12):
+                        _soma(melo, _coro(_hz(m), tempo * 0.7, rnd) * np.exp(-_t(tempo * 0.7) * 3) * 0.05, t0 + b * tempo)
             if c == 15:                                                       # final: rufo de taiko e pancada no 1 do loop
                 for k in range(8):
                     _soma(perc, _taiko(rnd, 0.4, 70) * (0.25 + k * 0.05), t0 + 2 * tempo + k * tempo / 4)
