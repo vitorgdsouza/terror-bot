@@ -6803,5 +6803,293 @@
    ]
   },
   "thumb_reaplicada": false
+ },
+ {
+  "id": "Eri6mMDbGhQ",
+  "publicar_em": "2026-12-09T15:17:00Z",
+  "canal": "esfr",
+  "roteiro": {
+   "formato": "voce",
+   "paleta": "ciencia",
+   "parte": "E SE...",
+   "tipo": "conversa",
+   "serie": "Os astros conversam",
+   "clima": "curioso",
+   "voz": "Puck",
+   "falantes": {
+    "Terra": "Puck",
+    "Marte": "Fenrir"
+   },
+   "legenda_topo": true,
+   "canal": "esfr",
+   "trilha": "propria",
+   "trilha_estilo": "laboratorio",
+   "trilha_volume": 0.22,
+   "tomadas": 3,
+   "titulo": "E se Marte contasse pra Terra que já foi azul?",
+   "titulo_youtube": "MARTE já foi AZUL? 🥲🔴 #shorts",
+   "legenda_post": "Marte contou pra Terra que já foi azul… e a Terra não acreditou 🥲🔴🌍\n\n🌊 Há uns 4,3 bilhões de anos, Marte tinha água suficiente pra formar um oceano com pelo menos 20 milhões de km³, mais água do que o Oceano Ártico da Terra (NASA, 2015).\n🗺️ Esse oceano cobriria 19% da superfície de Marte, quase metade do hemisfério norte, nas planícies do norte. Pra comparar: o Atlântico ocupa 17% da superfície da Terra (NASA).\n📏 Em algumas regiões, ele teria mais de 1,6 km de profundidade (NASA).\n💨 Marte perdeu 87% dessa água para o espaço; os 13% que sobraram estão presos no gelo das calotas polares (NASA).\n☀️ A sonda MAVEN mostrou que o vento solar e a radiação foram os principais culpados por Marte perder a maior parte do ar (NASA, 2017). E ainda hoje o vento solar arranca uns 100 gramas de gás por segundo da atmosfera de Marte (NASA, 2015).\n\nQuem aí também sente saudade do Marte azul? Deixa um like pra ele! 💙\n\nFontes: NASA (\"NASA Research Suggests Mars Once Had More Water than Earth's Arctic Ocean\", mar/2015); NASA Scientific Visualization Studio (\"A Once-Blue Planet\", 2015); NASA (\"NASA Mission Reveals Speed of Solar Wind Stripping Martian Atmosphere\", nov/2015); NASA (\"NASA's MAVEN Reveals Most of Mars' Atmosphere Was Lost to Space\", mar/2017).\n#ciencia #espaco #marte #terra #astronomia #nasa #curiosidades #shorts #ese",
+   "thumb_arte": "conversa_marte",
+   "thumb_texto": "MARTE JÁ|FOI AZUL?",
+   "cenas": [
+    {
+     "fala": "Marte",
+     "narracao": "Terra... sabia que eu já fui azul igual você?",
+     "quadro": "conversa",
+     "expr": "triste",
+     "olhar": [
+      -0.5,
+      0.3
+     ],
+     "fortes": [
+      "azul"
+     ],
+     "thumb": true
+    },
+    {
+     "fala": "Terra",
+     "narracao": "Você? Azul?!",
+     "quadro": "conversa",
+     "expr": "choque",
+     "olhar": [
+      0.5,
+      -0.2
+     ],
+     "fortes": [
+      "Azul"
+     ]
+    },
+    {
+     "fala": "Marte",
+     "narracao": "Há uns 4,3 bilhões de anos, eu tinha um oceano.",
+     "quadro": "conversa",
+     "modo": "aberto",
+     "astros": [
+      [
+       "terra",
+       330,
+       820,
+       250,
+       "choque"
+      ],
+      [
+       "marte_azul",
+       770,
+       520,
+       200,
+       "feliz"
+      ]
+     ],
+     "titulo": "um oceano em Marte",
+     "pilula": "há uns 4,3 bilhões de anos",
+     "cor": "ciano",
+     "fortes": [
+      "oceano"
+     ],
+     "deriva": [
+      0,
+      0
+     ]
+    },
+    {
+     "fala": "Terra",
+     "narracao": "Do tamanho de quê?",
+     "quadro": "conversa",
+     "expr": "fala",
+     "olhar": [
+      0.4,
+      -0.3
+     ]
+    },
+    {
+     "fala": "Marte",
+     "narracao": "Com mais água que o seu Oceano Ártico. Cobria 19% de mim.",
+     "quadro": "conversa",
+     "modo": "aberto",
+     "astros": [
+      [
+       "terra",
+       320,
+       840,
+       230,
+       "choque"
+      ],
+      [
+       "marte_azul",
+       760,
+       560,
+       250,
+       "feliz"
+      ]
+     ],
+     "titulo": "19% da superfície",
+     "pilula": "mais água que o Oceano Ártico",
+     "fortes": [
+      "Ártico"
+     ],
+     "deriva": [
+      -6,
+      0
+     ]
+    },
+    {
+     "fala": "Terra",
+     "narracao": "O meu Atlântico só ocupa 17% de mim!",
+     "quadro": "conversa",
+     "expr": "choque",
+     "olhar": [
+      0.5,
+      -0.3
+     ],
+     "fortes": [
+      "Atlântico"
+     ]
+    },
+    {
+     "fala": "Terra",
+     "narracao": "Quem aí sente saudade do Marte azul? Deixa um like pra ele.",
+     "quadro": "conversa",
+     "expr": "triste",
+     "olhar": [
+      0,
+      0.6
+     ],
+     "fortes": [
+      "like"
+     ]
+    },
+    {
+     "fala": "Marte",
+     "narracao": "Em alguns lugares, ele passava de 1,6 quilômetro de fundo.",
+     "quadro": "conversa",
+     "quem": "marte_azul",
+     "expr": "feliz",
+     "olhar": [
+      -0.3,
+      0.2
+     ],
+     "fortes": [
+      "fundo"
+     ]
+    },
+    {
+     "fala": "Terra",
+     "narracao": "E pra onde foi essa água toda?",
+     "quadro": "conversa",
+     "expr": "triste",
+     "olhar": [
+      0.6,
+      -0.2
+     ],
+     "fortes": [
+      "água"
+     ]
+    },
+    {
+     "fala": "Marte",
+     "narracao": "O vento do Sol levou o meu ar. E 87% da minha água foi pro espaço.",
+     "quadro": "conversa",
+     "modo": "aberto",
+     "astros": [
+      [
+       "sol",
+       170,
+       400,
+       150,
+       null
+      ],
+      [
+       "marte",
+       740,
+       860,
+       230,
+       "triste"
+      ]
+     ],
+     "titulo": "87% foi pro espaço",
+     "pilula": "o vento solar arrancou o ar de Marte",
+     "cor": "vermelho",
+     "fortes": [
+      "espaço"
+     ],
+     "deriva": [
+      0,
+      0
+     ]
+    },
+    {
+     "fala": "Terra",
+     "narracao": "E ele ainda tá levando?!",
+     "quadro": "conversa",
+     "expr": "choque",
+     "olhar": [
+      0.5,
+      -0.3
+     ],
+     "fortes": [
+      "levando"
+     ]
+    },
+    {
+     "fala": "Marte",
+     "narracao": "Uns 100 gramas por segundo. Até hoje.",
+     "quadro": "conversa",
+     "modo": "aberto",
+     "astros": [
+      [
+       "sol",
+       170,
+       400,
+       150,
+       null
+      ],
+      [
+       "marte",
+       760,
+       860,
+       220,
+       "tedio"
+      ]
+     ],
+     "titulo": "100 g por segundo",
+     "pilula": "de ar arrancado pelo vento solar",
+     "cor": "amarelo",
+     "fortes": [
+      "segundo"
+     ],
+     "deriva": [
+      8,
+      4
+     ]
+    },
+    {
+     "fala": "Marte",
+     "narracao": "O pouco que sobrou virou gelo nos meus polos.",
+     "quadro": "conversa",
+     "expr": "triste",
+     "olhar": [
+      0,
+      -0.6
+     ],
+     "fortes": [
+      "gelo"
+     ]
+    },
+    {
+     "fala": "Marte",
+     "narracao": "E aí... você toparia morar comigo um dia?",
+     "quadro": "conversa",
+     "expr": "malicia",
+     "olhar": [
+      0,
+      0.3
+     ],
+     "fortes": [
+      "morar"
+     ]
+    }
+   ]
+  },
+  "thumb_reaplicada": true
  }
 ]
