@@ -8,7 +8,7 @@
   "voz": "Puck",
   "falantes": {
     "Terra": "Puck",
-    "Outra": "Kore"
+    "Vingadores": "Kore"
   },
   "legenda_topo": true,
   "canal": "esfr",
@@ -16,16 +16,16 @@
   "trilha_estilo": "laboratorio",
   "trilha_volume": 0.22,
   "tomadas": 3,
-  "titulo": "A Terra de outro universo apareceu no céu",
+  "titulo": "A Terra dos Vingadores apareceu no céu",
   "titulo_youtube": "INCURSÃO: a outra TERRA chegou. Você aperta o botão? 🌍🌍 #DoutorDestino",
-  "legenda_post": "SEM SPOILERS de Vingadores: Doutor Destino: só quadrinhos e ciência 🌍🌍\n\nA Terra de outro universo apareceu no céu… e a nossa Terra não gostou nada 😨\n\n🌌 Incursão: nos quadrinhos da Marvel (Jonathan Hickman, 2012–2015), duas Terras de universos diferentes passam a ocupar o mesmo lugar. Em cerca de 8 horas, uma delas precisa ser destruída. Se nenhuma for, os dois universos acabam.\n🔬 Na vida real, ninguém sabe se existe multiverso: muitos mundos, branas e inflação eterna são hipóteses sérias, mas sem prova.\n🌊 Se uma Terra inteira chegasse mais perto que a Lua, as marés ficariam dezenas de vezes mais fortes: a Terra tem cerca de 81 vezes a massa da Lua.\n🌀 E não seriam só duas: nos quadrinhos, Terras de vários universos se chocam umas com as outras.\n\nVocê apertaria o botão? Responde aqui embaixo 👇\nO vídeo completo, com as 8 horas no Brasil, sai hoje às 19h no canal.\n\n#DoutorDestino #Multiverso #ESeFosseReal #incursao #marvel #ciencia #espaco #terra #shorts",
+  "legenda_post": "SEM SPOILERS de Vingadores: Doutor Destino: só quadrinhos e ciência 🌍🌍\n\nA Terra dos Vingadores apareceu no nosso céu… e a nossa Terra não gostou nada 😨\n\n🌌 Incursão: nos quadrinhos da Marvel (Jonathan Hickman, 2012–2015), duas Terras de universos diferentes passam a ocupar o mesmo lugar. Em cerca de 8 horas, uma delas precisa ser destruída. Se nenhuma for, os dois universos acabam.\n🔬 Na vida real, ninguém sabe se existe multiverso: muitos mundos, branas e inflação eterna são hipóteses sérias, mas sem prova.\n🌊 Se uma Terra inteira chegasse mais perto que a Lua, as marés ficariam dezenas de vezes mais fortes: a Terra tem cerca de 81 vezes a massa da Lua.\n🌀 E não seriam só duas: nos quadrinhos, Terras de vários universos se chocam umas com as outras.\n\nVocê apertaria o botão? Responde aqui embaixo 👇\nO vídeo completo, com as 8 horas no Brasil, sai hoje às 19h no canal.\n\n#DoutorDestino #Multiverso #ESeFosseReal #incursao #marvel #ciencia #espaco #terra #shorts",
   "thumb_arte": "incursao",
   "thumb_texto": "INCURSÃO:|8 HORAS",
   "cenas": [
     {
-      "fala": "Outra",
-      "quem": "terra2",
-      "narracao": "Oi. Eu sou você. De outro universo.",
+      "fala": "Vingadores",
+      "quem": "terra_616",
+      "narracao": "Oi, vizinha. Eu sou a Terra dos Vingadores.",
       "quadro": "conversa",
       "expr": "feliz",
       "olhar": [
@@ -34,8 +34,7 @@
       ],
       "thumb": true,
       "fortes": [
-        "outro",
-        "universo"
+        "Vingadores"
       ]
     },
     {
@@ -52,8 +51,8 @@
       ]
     },
     {
-      "fala": "Outra",
-      "narracao": "Nos quadrinhos da Marvel, isso tem nome: Incursão. Duas Terras no mesmo lugar.",
+      "fala": "Vingadores",
+      "narracao": "Lá no meu universo, isso tem nome: Incursão. Duas Terras no mesmo lugar.",
       "quadro": "conversa",
       "modo": "aberto",
       "astros": [
@@ -65,7 +64,7 @@
           "choque"
         ],
         [
-          "terra2",
+          "terra_616",
           820,
           520,
           230,
@@ -84,8 +83,8 @@
       ]
     },
     {
-      "fala": "Outra",
-      "narracao": "E não somos só nós duas. Até a Terra dos Vingadores tá no meio, batendo em todas as outras.",
+      "fala": "Vingadores",
+      "narracao": "E não somos só nós duas. Tem Terra de todo jeito aí fora, batendo uma na outra.",
       "quadro": "conversa",
       "modo": "aberto",
       "astros": [
@@ -97,10 +96,10 @@
           "tedio"
         ],
         [
-          "terra_616",
+          "terra2",
           540,
           330,
-          150,
+          140,
           "choque"
         ],
         [
@@ -118,7 +117,7 @@
           "choque"
         ],
         [
-          "terra2",
+          "terra_616",
           800,
           880,
           190,
@@ -126,14 +125,14 @@
         ]
       ],
       "titulo": "universos colidindo",
-      "pilula": "a nossa NÃO é a dos Vingadores",
+      "pilula": "cada Terra é de um universo",
       "cor": "amarelo",
       "fortes": [
         "universo"
       ]
     },
     {
-      "fala": "Outra",
+      "fala": "Vingadores",
       "narracao": "Tem até galhos do tempo tentando desfazer as Incursões. Mas o destino é cruel. E olha quem acabou de chegar.",
       "quadro": "conversa",
       "modo": "aberto",
@@ -146,10 +145,10 @@
           "triste"
         ],
         [
-          "terra_616",
+          "terra2",
           540,
           330,
-          150,
+          140,
           "triste"
         ],
         [
@@ -167,7 +166,7 @@
           "choque"
         ],
         [
-          "terra2",
+          "terra_616",
           800,
           880,
           190,
@@ -195,8 +194,8 @@
       ]
     },
     {
-      "fala": "Outra",
-      "quem": "terra2",
+      "fala": "Vingadores",
+      "quem": "terra_616",
       "narracao": "Em 8 horas, uma de nós precisa sumir.",
       "quadro": "conversa",
       "expr": "triste",
@@ -221,8 +220,8 @@
       ]
     },
     {
-      "fala": "Outra",
-      "quem": "terra2",
+      "fala": "Vingadores",
+      "quem": "terra_616",
       "narracao": "Senão os dois universos acabam. Tudo.",
       "quadro": "conversa",
       "expr": "triste",
@@ -246,7 +245,7 @@
       ]
     },
     {
-      "fala": "Outra",
+      "fala": "Vingadores",
       "narracao": "Ninguém sabe. Mas se eu chegasse mais perto que a sua Lua, as suas marés iam ficar dezenas de vezes mais fortes.",
       "quadro": "conversa",
       "modo": "aberto",
@@ -266,7 +265,7 @@
           "choque"
         ],
         [
-          "terra2",
+          "terra_616",
           790,
           500,
           220,
@@ -298,8 +297,8 @@
       ]
     },
     {
-      "fala": "Outra",
-      "quem": "terra2",
+      "fala": "Vingadores",
+      "quem": "terra_616",
       "narracao": "Do lado de cá também tem gente. Com cachorro, com mãe, com medo.",
       "quadro": "conversa",
       "expr": "triste",

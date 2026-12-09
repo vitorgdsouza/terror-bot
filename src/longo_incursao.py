@@ -770,7 +770,7 @@ def q_multiverso(img, c, t, dur):
     "surpresa": true faz a Terra de teia (terra_teia) chegar no meio da cena; "galhos": true põe os galhos verdes do tempo se enroscando entre elas."""
     lista = c.get("terras") or [["terra_mutante", 0.15, 0.34, 0.14], ["terra_616", 0.50, 0.28, 0.15],
                                  ["terra_quarteto", 0.85, 0.32, 0.14], ["terra", 0.33, 0.70, 0.19], ["terra2", 0.67, 0.70, 0.17]]
-    if c.get("rotulos_terras", True):
+    if c.get("rotulos_terras", False):
         nomes = {"terra": "A NOSSA", "terra_616": "A DOS VINGADORES"}
     else:
         nomes = {}

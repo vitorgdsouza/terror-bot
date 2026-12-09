@@ -195,58 +195,6 @@
           ]
         },
         {
-          "narracao": "E repara: a nossa Terra, a de verdade, não é a dos Vingadores. É só mais uma no caminho das Incursões.",
-          "quadro": "multiverso",
-          "terras": [
-            [
-              "terra_mutante",
-              0.15,
-              0.34,
-              0.14
-            ],
-            [
-              "terra_616",
-              0.5,
-              0.28,
-              0.15
-            ],
-            [
-              "terra_quarteto",
-              0.85,
-              0.32,
-              0.14
-            ],
-            [
-              "terra",
-              0.33,
-              0.7,
-              0.19
-            ],
-            [
-              "terra2",
-              0.67,
-              0.7,
-              0.17
-            ]
-          ],
-          "camera": {
-            "zoom": [
-              1.0,
-              1.2
-            ],
-            "pan": [
-              [
-                0.5,
-                0.5
-              ],
-              [
-                0.36,
-                0.62
-              ]
-            ]
-          }
-        },
-        {
           "narracao": "E tem fã jurando que, no filme, chega uma Terra-surpresa, coberta de teia. Por enquanto, é só rumor.",
           "quadro": "multiverso",
           "surpresa": true,

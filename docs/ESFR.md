@@ -139,7 +139,7 @@ O Vitor gostou das falas que "piscam" para quem assiste, como "o destino é crue
 - Antes de cada roteiro de tema quente (estreia, trailer, notícia), pesquise o que está sendo falado: rumores, memes, teorias e reações ao trailer.
 - Use isso como alusão, nunca como fato: rumor sempre aparece marcado ("tem fã jurando que...", "é só rumor"), no máximo 2 por vídeo.
 - Nada de nome de ator nem logo e personagem desenhados. A referência fica nas cores, nos objetos e nos trocadilhos.
-- **Universo Marvel:** a NOSSA Terra (azul, a de verdade) é diferente da Terra-616 dos Vingadores (`terra_616`: vermelha e dourada, com veios de circuito). A nossa está sendo atingida pelas Incursões junto com as do cinema. Nunca trate as duas como a mesma.
+- **Universo Marvel:** a NOSSA Terra (azul, a de verdade) é diferente da Terra-616 dos Vingadores (`terra_616`: vermelha e dourada, com veios de circuito). A nossa está sendo atingida pelas Incursões junto com as do cinema. Nunca trate as duas como a mesma. **Sem rótulo explicando ("essa é a dos Vingadores"): o Vitor não gosta.** Quem conta é a própria Terra dos Vingadores, falando como personagem (no Short ela é a voz "Vingadores").
 - **Astros temáticos em `src/astros_falam.py`:**
   - `terra_616`: Vingadores;
   - `terra_mutante`: amarela com rachaduras;

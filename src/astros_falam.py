@@ -328,7 +328,7 @@ def _piscada(t: float, n: int) -> float:
     return max(0.0, 1 - abs(f - 0.09) / 0.09) if f < 0.18 else 0.0
 
 
-NOMES = {"terra": "terra", "lua": "lua", "sol": "sol", "gigante": "gigante", "marte": "marte", "outra terra": "terra2", "outra": "terra2"}
+NOMES = {"terra": "terra", "lua": "lua", "sol": "sol", "gigante": "gigante", "marte": "marte", "outra terra": "terra2", "outra": "terra2", "vingadores": "terra_616"}
 
 
 def q_conversa(img: Image.Image, cena: dict, t: float, dur: float, n: int, p=None) -> None:

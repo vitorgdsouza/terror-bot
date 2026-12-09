@@ -124,7 +124,7 @@ def arte(r: dict, W: int = 1080, H: int = 1920) -> Image.Image:
         from .astros_falam import astro, rosto
         deitada = W > H
         R = int(H * 0.235) if deitada else int(W * 0.30)
-        a, b = astro("terra", R), astro("terra2", R)
+        a, b = astro("terra", R), astro("terra_616", R)
         (ax, ay), (bx, by) = (((int(W * 0.64), int(H * 0.64)), (int(W * 0.85), int(H * 0.38))) if deitada
                               else ((int(W * 0.36), int(H * 0.72)), (int(W * 0.70), int(H * 0.45))))
         img.alpha_composite(b, (bx - b.width // 2, by - b.height // 2))
