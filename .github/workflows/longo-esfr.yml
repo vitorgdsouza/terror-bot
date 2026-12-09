@@ -56,7 +56,10 @@ jobs:
           ROTEIRO_ARQ: ${{ inputs.roteiro }}
           BLOCOS: ${{ inputs.blocos }}
           NARRACAO_CACHE: ${{ inputs.reusar_narracao != '' && 'cache_narracao' || '' }}
-        run: python -m src.longo
+        run: |
+          MOD=$(python -c "import json,os;print(json.load(open(os.environ['ROTEIRO_ARQ'])).get('modulo','src.longo'))")
+          echo "módulo: $MOD"
+          python -m "$MOD"
       - name: Guardar a narração (para refazer o visual sem gastar a cota)
         if: always()
         uses: actions/upload-artifact@v4

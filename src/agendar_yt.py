@@ -33,6 +33,8 @@ def subir_longo(run_dir: str, roteiro: str, quando: str):
     thumb = next(base.rglob("thumb_longo.jpg"), None)
     r = json.loads(Path(roteiro).read_text(encoding="utf-8"))
     cap = Path(roteiro.replace("roteiros/esfr/", "data/esfr/").replace(".json", "_capitulos.txt").replace("longo_01_planetas", "longo_01"))
+    if not cap.exists():                                  # capítulos do próprio render (artefato video-longo)
+        cap = next(base.rglob("capitulos.txt"), cap)
     desc = r.get("legenda_post", "").strip() + ("\n\nCapítulos:\n" + cap.read_text(encoding="utf-8").strip() if cap.exists() else "")
     corpo = {"snippet": {"title": r["titulo_youtube"][:100], "description": desc[:4900], "categoryId": "28",
                          "defaultLanguage": "pt-BR", "defaultAudioLanguage": "pt-BR"},

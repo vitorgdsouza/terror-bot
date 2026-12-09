@@ -1,0 +1,775 @@
+{
+  "formato": "longo",
+  "modulo": "src.longo_incursao",
+  "canal": "esfr",
+  "voz": "Puck",
+  "clima": "curioso",
+  "tomadas": 2,
+  "trilha": "propria",
+  "trilha_estilo": "gravidade",
+  "trilha_volume": 0.22,
+  "titulo": "E se as Incursões do Doutor Destino fossem reais?",
+  "titulo_youtube": "E se as INCURSÕES do Doutor Destino fossem REAIS? (sem spoiler)",
+  "thumb_texto": "OUTRA TERRA|NO CÉU",
+  "capitulos": [
+    "Hora zero",
+    "Incursões",
+    "Multiverso",
+    "8 horas",
+    "O dilema",
+    "Vidas roubadas",
+    "Mundo Bélico"
+  ],
+  "legenda_post": "SEM SPOILERS de Vingadores: Doutor Destino: tudo aqui vem dos quadrinhos, da ciência ou do trailer oficial.\n\nE se outra Terra aparecesse no céu e você tivesse só 8 horas? Nos quadrinhos da Marvel, isso se chama Incursão: duas Terras de universos diferentes no mesmo lugar, e só uma pode sobrar. Neste vídeo você entende o que são as Incursões, o dilema dos Illuminati e o que o Doutor Destino fez com o multiverso em Guerras Secretas. Também mostramos o que a física de verdade diz sobre multiverso e o que uma segunda Terra faria com as marés, os terremotos e o GPS. E imaginamos como seriam essas horas no Brasil.\n\nChegue ao cinema no dia 17/12 entendendo tudo.\n\nVocê apertaria o botão? Responda nos comentários.\n\nCenários com outra Terra são hipotéticos. Teorias sobre o filme estão marcadas como teoria.\nFontes: Jonathan Hickman (Vingadores e Novos Vingadores, 2012–2015; Guerras Secretas, 2015); NASA (massa da Lua e marés); Feeney et al. (2011), busca por colisões de universos-bolha na radiação cósmica de fundo; trailer oficial de Vingadores: Doutor Destino (23/11/2026).\n\n#VingadoresDoutorDestino #Multiverso #ESeFosseReal\n\nvingadores doutor destino, doutor destino, incursões marvel, multiverso, guerras secretas, avengers doomsday, mundo bélico",
+  "blocos": [
+    {
+      "capitulo": "Hora zero",
+      "cenas": [
+        {
+          "narracao": "Terça-feira, 19h47. Em São Paulo, alguém na Paulista olha pra cima e para de andar.",
+          "quadro": "ceu_cidade",
+          "tam": [
+            0.12,
+            0.2
+          ],
+          "rotulo": "São Paulo, 19h47",
+          "thumb": true
+        },
+        {
+          "narracao": "Tem outra Terra no céu. Com oceanos, nuvens... e luzes de cidade.",
+          "quadro": "ceu_cidade",
+          "tam": [
+            0.22,
+            0.34
+          ],
+          "camera": {
+            "zoom": [
+              1.0,
+              1.18
+            ],
+            "pan": [
+              [
+                0.5,
+                0.5
+              ],
+              [
+                0.62,
+                0.35
+              ]
+            ]
+          }
+        },
+        {
+          "narracao": "Daqui a 8 horas, uma das duas vai deixar de existir.",
+          "quadro": "relogio",
+          "de": "08:00:00",
+          "legenda": "até uma Terra sumir"
+        },
+        {
+          "narracao": "E a decisão pode ser sua.",
+          "quadro": "botao",
+          "de": "08:00:00"
+        },
+        {
+          "narracao": "Sem spoiler de Vingadores: Doutor Destino. Tudo aqui é quadrinho, ciência de verdade ou trailer oficial.",
+          "quadro": "selo"
+        },
+        {
+          "narracao": "Se você vai ao cinema no dia 17, sai daqui entendendo a maior ameaça que a Marvel já criou.",
+          "quadro": "calendario",
+          "dia": "17",
+          "mes": "DEZ"
+        },
+        {
+          "narracao": "E vai descobrir se ela poderia acontecer de verdade.",
+          "quadro": "duas_terras",
+          "dist": [
+            3.6,
+            3.0
+          ]
+        },
+        {
+          "narracao": "No teaser do filme, o Professor Xavier vê pela janela outra Terra se aproximar e bater na dele.",
+          "quadro": "duas_terras",
+          "dist": [
+            3.0,
+            2.05
+          ],
+          "faiscas": false
+        },
+        {
+          "narracao": "Agora imagine isso aqui. A primeira hora não seria de pânico. Seria de dúvida.",
+          "quadro": "ceu_cidade",
+          "tam": [
+            0.3,
+            0.33
+          ]
+        },
+        {
+          "narracao": "Num cenário hipotético, os astrônomos confirmariam em minutos: tem a mesma massa que a nossa, e está vindo. Em 20 minutos, a hashtag é a mais falada do mundo.",
+          "quadro": "timeline",
+          "itens": [
+            [
+              "0 min",
+              "telescópios confirmam"
+            ],
+            [
+              "20 min",
+              "a hashtag explode"
+            ]
+          ]
+        },
+        {
+          "narracao": "Em 30, aparecem os primeiros vídeos falsos dizendo que é holograma. E logo depois das 9 da manhã no Japão, a bolsa de Tóquio abre... e despenca.",
+          "quadro": "celular",
+          "itens": [
+            "#OutraTerra: assunto nº 1 do mundo",
+            "Vídeo: \"é holograma\" (falso)",
+            "Bolsa de Tóquio abre em queda"
+          ]
+        },
+        {
+          "narracao": "E aí alguém num observatório aponta um telescópio pra ela... e vê um litoral. O nosso litoral.",
+          "quadro": "telescopio",
+          "apaga": false
+        }
+      ]
+    },
+    {
+      "capitulo": "Incursões",
+      "cenas": [
+        {
+          "narracao": "Nos quadrinhos, isso tem nome: Incursão.",
+          "quadro": "duas_terras",
+          "dist": [
+            2.6,
+            2.1
+          ],
+          "rotulo": "Incursão"
+        },
+        {
+          "narracao": "Quem criou foi Jonathan Hickman, nas revistas dos Vingadores, entre 2012 e 2015.",
+          "quadro": "cartoes",
+          "itens": [
+            [
+              "livro",
+              "Jonathan Hickman",
+              "Vingadores e Novos Vingadores, 2012 a 2015"
+            ]
+          ]
+        },
+        {
+          "narracao": "A regra é simples e cruel. Duas Terras de universos diferentes começam a ocupar o mesmo lugar.",
+          "quadro": "duas_terras",
+          "dist": [
+            2.3,
+            1.7
+          ],
+          "faiscas": true
+        },
+        {
+          "narracao": "A partir daí, são cerca de 8 horas.",
+          "quadro": "relogio",
+          "de": "08:00:00",
+          "corre": 60,
+          "legenda": "cerca de 8 horas"
+        },
+        {
+          "narracao": "Se uma das duas Terras for destruída, o outro universo sobrevive.",
+          "quadro": "dividida"
+        },
+        {
+          "narracao": "Se ninguém fizer nada, os dois universos inteiros acabam. Não só os planetas: tudo.",
+          "quadro": "duas_terras",
+          "dist": [
+            2.1,
+            1.6
+          ],
+          "faiscas": true,
+          "some": true
+        },
+        {
+          "narracao": "E quem descobre isso primeiro é um grupo secreto, os Illuminati: Pantera Negra, Reed Richards, Tony Stark e outros.",
+          "quadro": "mesa"
+        },
+        {
+          "narracao": "Eles juram não contar pra ninguém. Porque a única saída é matar um mundo inteiro.",
+          "quadro": "mesa",
+          "camera": {
+            "zoom": [
+              1.0,
+              1.25
+            ]
+          }
+        },
+        {
+          "narracao": "Só que, antes de decidir quem morre, tem uma pergunta mais estranha: isso é possível na física de verdade?",
+          "quadro": "cartoes",
+          "itens": [
+            [
+              "atomo",
+              "Física de verdade",
+              "isso é possível?"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "capitulo": "Multiverso",
+      "cenas": [
+        {
+          "narracao": "Resposta curta: ninguém sabe.",
+          "quadro": "numero",
+          "valor": "?",
+          "legenda": "ninguém sabe"
+        },
+        {
+          "narracao": "Mas o multiverso não é só coisa de filme. Existem pelo menos três ideias sérias.",
+          "quadro": "cartoes",
+          "itens": [
+            [
+              "arvore",
+              "Muitos mundos",
+              "1957"
+            ],
+            [
+              "folhas",
+              "Branas",
+              "universos-membrana"
+            ],
+            [
+              "bolhas",
+              "Inflação eterna",
+              "universos-bolha"
+            ]
+          ]
+        },
+        {
+          "narracao": "Uma: a interpretação de muitos mundos, de 1957, diz que cada possibilidade da mecânica quântica acontece em algum ramo da realidade.",
+          "quadro": "cartoes",
+          "itens": [
+            [
+              "arvore",
+              "Muitos mundos",
+              "cada possibilidade acontece num ramo"
+            ]
+          ]
+        },
+        {
+          "narracao": "Duas: na cosmologia de branas, o nosso universo seria uma membrana flutuando num espaço maior.",
+          "quadro": "cartoes",
+          "itens": [
+            [
+              "folhas",
+              "Branas",
+              "o universo seria uma membrana"
+            ]
+          ]
+        },
+        {
+          "narracao": "E outras membranas poderiam estar pertinho, talvez a menos de um milímetro, numa direção que a gente não enxerga.",
+          "quadro": "cartoes",
+          "itens": [
+            [
+              "folhas",
+              "Logo ali",
+              "numa direção que não enxergamos"
+            ]
+          ],
+          "camera": {
+            "zoom": [
+              1.0,
+              1.3
+            ]
+          }
+        },
+        {
+          "narracao": "Três: na inflação eterna, universos nascem como bolhas numa panela fervendo.",
+          "quadro": "cartoes",
+          "itens": [
+            [
+              "bolhas",
+              "Inflação eterna",
+              "universos nascendo como bolhas"
+            ]
+          ]
+        },
+        {
+          "narracao": "E aqui vem a parte arrepiante: se duas bolhas se tocassem, isso deixaria uma marca no céu.",
+          "quadro": "radiacao",
+          "x": false
+        },
+        {
+          "narracao": "E os cientistas já procuraram essa marca na radiação mais antiga do universo. Por enquanto, não acharam nada.",
+          "quadro": "radiacao",
+          "texto": "procurado, não encontrado"
+        },
+        {
+          "narracao": "Então, se fosse real, o que uma segunda Terra faria com a nossa? Os físicos conseguem responder três coisas.",
+          "quadro": "duas_terras",
+          "dist": [
+            3.2,
+            2.8
+          ]
+        },
+        {
+          "narracao": "Primeira: as marés. A Lua tem 81 vezes menos massa que a Terra, e já mexe com os oceanos.",
+          "quadro": "numero",
+          "valor": "81x",
+          "legenda": "a Terra tem 81 vezes a massa da Lua",
+          "icone": "lua_terra"
+        },
+        {
+          "narracao": "Uma Terra inteira na mesma distância da Lua puxaria a água dezenas de vezes mais forte.",
+          "quadro": "mares",
+          "texto": "marés dezenas de vezes mais fortes"
+        },
+        {
+          "narracao": "Segunda: o chão. A mesma força que puxa o mar estica as rochas.",
+          "quadro": "cartoes",
+          "itens": [
+            [
+              "rachadura",
+              "O chão",
+              "as rochas também esticam"
+            ]
+          ],
+          "tremor": true
+        },
+        {
+          "narracao": "E os sismólogos especulam que isso dispararia terremotos em falhas que já estão no limite.",
+          "quadro": "duas_terras",
+          "dist": [
+            2.7,
+            2.5
+          ],
+          "tremor": true
+        },
+        {
+          "narracao": "Terceira: o céu. A nossa Lua poderia ser puxada para outra órbita.",
+          "quadro": "duas_terras",
+          "dist": [
+            3.2,
+            3.0
+          ],
+          "lua": true
+        },
+        {
+          "narracao": "E os satélites, incluindo os do GPS, sairiam de posição.",
+          "quadro": "satelites"
+        },
+        {
+          "narracao": "Sem GPS, aviões, navios e até os sistemas de bancos, que usam a hora do GPS, começam a falhar.",
+          "quadro": "satelites",
+          "camera": {
+            "zoom": [
+              1.0,
+              1.15
+            ],
+            "pan": [
+              [
+                0.5,
+                0.5
+              ],
+              [
+                0.62,
+                0.45
+              ]
+            ]
+          }
+        },
+        {
+          "narracao": "E isso tudo é só a física. O que as pessoas fariam em 8 horas é bem pior.",
+          "quadro": "relogio",
+          "de": "07:15:00"
+        }
+      ]
+    },
+    {
+      "capitulo": "8 horas",
+      "cenas": [
+        {
+          "narracao": "Hora 1. A ONU convoca uma reunião de emergência, mas ninguém sabe o que votar.",
+          "quadro": "relogio",
+          "de": "07:00:00",
+          "legenda": "hora 1"
+        },
+        {
+          "narracao": "Hora 2. As bolsas fecham. O dólar não tem mais preço, porque ninguém sabe se vai existir amanhã.",
+          "quadro": "celular",
+          "itens": [
+            "Bolsas suspensas no mundo todo",
+            "Dólar: sem cotação"
+          ]
+        },
+        {
+          "narracao": "Hora 3. Os templos lotam. E na internet tem gente vendendo kit Incursão por PIX.",
+          "quadro": "celular",
+          "itens": [
+            "Templos lotados no país inteiro",
+            "KIT INCURSÃO: R$ 499 no PIX",
+            "É golpe: não pague"
+          ]
+        },
+        {
+          "narracao": "Aqui no Brasil, às 22h47, Recife vê o mar recuar mais do que nunca.",
+          "quadro": "mapa_brasil",
+          "pinos": [
+            [
+              "Recife",
+              -8.05,
+              -34.9
+            ]
+          ]
+        },
+        {
+          "narracao": "As pessoas descem na areia pra filmar. Não deviam.",
+          "quadro": "mares",
+          "texto": "Recife, 22h47"
+        },
+        {
+          "narracao": "Hora 5. Os aeroportos param, porque sem GPS confiável ninguém quer decolar.",
+          "quadro": "relogio",
+          "de": "03:00:00",
+          "legenda": "aeroportos parados"
+        },
+        {
+          "narracao": "A BR-116 trava inteira, com gente tentando ir... pra onde?",
+          "quadro": "mapa_brasil",
+          "pinos": [
+            [
+              "São Paulo",
+              -23.55,
+              -46.63
+            ]
+          ],
+          "br116": true
+        },
+        {
+          "narracao": "Não existe longe de uma Terra no céu.",
+          "quadro": "ceu_cidade",
+          "tam": [
+            0.36,
+            0.4
+          ],
+          "apagar": 0.3
+        },
+        {
+          "narracao": "Hora 6. Um telescópio amador em Campos do Jordão dá zoom na outra Terra...",
+          "quadro": "telescopio",
+          "apaga": false
+        },
+        {
+          "narracao": "e vê luzes no mesmo formato da Grande São Paulo.",
+          "quadro": "telescopio",
+          "apaga": false,
+          "camera": {
+            "zoom": [
+              1.0,
+              1.25
+            ]
+          }
+        },
+        {
+          "narracao": "Só que lá, elas estão se apagando. Uma por uma.",
+          "quadro": "telescopio"
+        },
+        {
+          "narracao": "Não é pane. É gente desligando tudo e indo pra rua. Olhando pra cima. Pra nós.",
+          "quadro": "ceu_cidade",
+          "astro": "terra",
+          "tam": [
+            0.3,
+            0.36
+          ],
+          "apagar": 0.6
+        },
+        {
+          "narracao": "Do outro lado, alguém também está com o dedo num botão. A pergunta é: quem aperta primeiro?",
+          "quadro": "botao",
+          "de": "02:00:00"
+        }
+      ]
+    },
+    {
+      "capitulo": "O dilema",
+      "cenas": [
+        {
+          "narracao": "É aqui que a história do Hickman fica pesada.",
+          "quadro": "mesa"
+        },
+        {
+          "narracao": "Os Illuminati têm uma arma capaz de destruir a outra Terra.",
+          "quadro": "botao",
+          "de": "01:30:00"
+        },
+        {
+          "narracao": "Usar é salvar bilhões de pessoas do lado de cá e matar bilhões do lado de lá.",
+          "quadro": "balanca",
+          "inclina": [
+            0,
+            10
+          ]
+        },
+        {
+          "narracao": "Não usar é perder os dois universos.",
+          "quadro": "balanca",
+          "inclina": [
+            10,
+            0
+          ]
+        },
+        {
+          "narracao": "Nos quadrinhos, os heróis travam. Eles são heróis: não matam inocentes.",
+          "quadro": "mesa"
+        },
+        {
+          "narracao": "Então fazem o que gente desesperada faz: adiam, procuram outra saída e perdem tempo.",
+          "quadro": "relogio",
+          "de": "00:45:00",
+          "corre": 300
+        },
+        {
+          "narracao": "Incursão atrás de Incursão, o grupo racha.",
+          "quadro": "mesa",
+          "racha": true
+        },
+        {
+          "narracao": "E no fim, quem aceita fazer o trabalho sujo não é o herói mais forte. É o que tem menos medo de virar vilão.",
+          "quadro": "mesa",
+          "racha": true,
+          "camera": {
+            "zoom": [
+              1.0,
+              1.3
+            ]
+          }
+        },
+        {
+          "narracao": "Agora pensa em você. São 3h40 da manhã. Restam 7 minutos.",
+          "quadro": "botao",
+          "de": "00:07:00"
+        },
+        {
+          "narracao": "A outra Terra tem crianças, cachorros, a sua avó de outro universo.",
+          "quadro": "dividida"
+        },
+        {
+          "narracao": "E você tem um botão.",
+          "quadro": "botao",
+          "de": "00:06:30",
+          "camera": {
+            "zoom": [
+              1.0,
+              1.2
+            ]
+          }
+        },
+        {
+          "narracao": "Os filósofos chamam isso de dilema do bonde, só que em escala de universo.",
+          "quadro": "balanca",
+          "inclina": [
+            -6,
+            6
+          ]
+        },
+        {
+          "narracao": "E quase todo mundo responde rápido. Até a próxima pergunta. Porque o filme novo faz uma pergunta pior.",
+          "quadro": "pergunta",
+          "texto": "?"
+        }
+      ]
+    },
+    {
+      "capitulo": "Vidas roubadas",
+      "cenas": [
+        {
+          "narracao": "Nos quadrinhos, a culpa das Incursões é cósmica. Ninguém na Terra causou aquilo.",
+          "quadro": "cartoes",
+          "itens": [
+            [
+              "livro",
+              "Quadrinhos",
+              "a culpa é cósmica"
+            ]
+          ]
+        },
+        {
+          "narracao": "Agora olha o trailer final.",
+          "quadro": "cartoes",
+          "itens": [
+            [
+              "claquete",
+              "Trailer final",
+              "23 de novembro"
+            ]
+          ]
+        },
+        {
+          "narracao": "Ele abre com Steve Rogers vivendo no passado com Peggy Carter. Eles têm um filho.",
+          "quadro": "retrato"
+        },
+        {
+          "narracao": "E o Quarteto Fantástico vai buscá-lo.",
+          "quadro": "retrato",
+          "camera": {
+            "zoom": [
+              1.0,
+              1.2
+            ]
+          }
+        },
+        {
+          "narracao": "E o Doutor Destino aparece dizendo que os heróis estão vivendo vidas roubadas. E que é hora de devolver.",
+          "quadro": "cartoes",
+          "itens": [
+            [
+              "claquete",
+              "\"Vidas roubadas\"",
+              "e é hora de devolver"
+            ]
+          ]
+        },
+        {
+          "narracao": "A teoria mais forte entre os fãs é esta:",
+          "quadro": "desvio",
+          "teoria": true,
+          "rotulos": [
+            "o assalto no tempo"
+          ]
+        },
+        {
+          "narracao": "o Assalto no Tempo de Ultimato, quando os Vingadores mexeram no passado pra trazer metade do universo de volta, teria deixado uma conta.",
+          "quadro": "desvio",
+          "teoria": true,
+          "rotulos": [
+            "o assalto no tempo",
+            "uma conta a pagar?"
+          ]
+        },
+        {
+          "narracao": "E as Incursões seriam a cobrança.",
+          "quadro": "duas_terras",
+          "dist": [
+            2.4,
+            2.0
+          ],
+          "faiscas": true,
+          "teoria": true
+        },
+        {
+          "narracao": "Repara no que muda. No quadrinho, a pergunta era: você destruiria outro mundo pra salvar o seu?",
+          "quadro": "balanca",
+          "inclina": [
+            -4,
+            4
+          ]
+        },
+        {
+          "narracao": "No filme, ao que tudo indica, a pergunta vira: e se o problema fosse o seu mundo?",
+          "quadro": "balanca",
+          "inclina": [
+            0,
+            14
+          ]
+        },
+        {
+          "narracao": "Você devolveria a sua vida, o seu filho, tudo o que veio depois, pra salvar um universo que nunca viu?",
+          "quadro": "retrato",
+          "camera": {
+            "zoom": [
+              1.2,
+              1.0
+            ]
+          }
+        },
+        {
+          "narracao": "E é aí que entra o Doutor Destino. Porque nos quadrinhos, ele tinha uma terceira resposta. Que ninguém quis ouvir.",
+          "quadro": "colcha"
+        }
+      ]
+    },
+    {
+      "capitulo": "Mundo Bélico",
+      "cenas": [
+        {
+          "narracao": "Em Guerras Secretas, de 2015, o Destino não tenta salvar um universo. Ele junta o que sobrou de vários.",
+          "quadro": "colcha"
+        },
+        {
+          "narracao": "Ele rouba o poder dos Beyonders, os seres por trás da destruição do multiverso,",
+          "quadro": "cartoes",
+          "itens": [
+            [
+              "bolhas",
+              "Beyonders",
+              "os seres por trás das Incursões"
+            ]
+          ]
+        },
+        {
+          "narracao": "e costura os pedaços num planeta só: o Mundo Bélico.",
+          "quadro": "colcha",
+          "camera": {
+            "zoom": [
+              1.0,
+              1.15
+            ]
+          }
+        },
+        {
+          "narracao": "Cada região é um resto de realidade. E ele vira o deus de tudo.",
+          "quadro": "colcha",
+          "camera": {
+            "zoom": [
+              1.0,
+              1.35
+            ],
+            "pan": [
+              [
+                0.5,
+                0.5
+              ],
+              [
+                0.5,
+                0.3
+              ]
+            ]
+          }
+        },
+        {
+          "narracao": "Ele salvou bilhões. E transformou todo mundo em súdito.",
+          "quadro": "colcha"
+        },
+        {
+          "narracao": "Então fica a pergunta pro dia 17: quando o Destino diz que as vidas são roubadas, ele está sendo o vilão... ou o único disposto a pagar a conta?",
+          "quadro": "pergunta",
+          "texto": "VILÃO ou o ÚNICO?"
+        },
+        {
+          "narracao": "A resposta, só o cinema vai dar. E o próximo capítulo já tem data: Vingadores: Guerras Secretas, em dezembro de 2027.",
+          "quadro": "numero",
+          "valor": "2027",
+          "legenda": "Vingadores: Guerras Secretas"
+        },
+        {
+          "narracao": "Agora é sua vez. Se a culpa da Incursão fosse do nosso universo, você apagaria a sua vida pra salvar a outra Terra?",
+          "quadro": "pergunta",
+          "texto": "SIM ou NÃO?"
+        },
+        {
+          "narracao": "Sim ou não, e por quê, nos comentários. Eu leio todos.",
+          "quadro": "pergunta",
+          "texto": "SIM ou NÃO?"
+        },
+        {
+          "narracao": "E se você quer chegar no cinema entendendo tudo, se inscreve. O próximo E se... sai amanhã.",
+          "quadro": "pergunta",
+          "texto": "",
+          "inscricao": true
+        }
+      ]
+    }
+  ]
+}
