@@ -841,27 +841,60 @@ def quadro(c: dict, t: float, dur: float, n: int) -> Image.Image:
 
 
 def thumb(r: dict, destino: Path) -> Path:
-    """Thumb 16:9 no padrão do canal: a avenida à noite com a outra Terra enorme no céu, pergunta à esquerda."""
+    """Thumb 16:9 de estreia: a Latvéria (Terra do Destino) gigante sobre a cidade, raios verdes de magia atingindo
+    os prédios, céu pegando fogo; texto no padrão do canal e selo vermelho com o gancho do filme."""
     img = Image.new("RGB", (W, H), FUNDO)
-    q_ceu_cidade(img, {"tam": [0.37, 0.37], "x": 0.70, "y": 0.42}, 1.0, 2.0)
-    img = img.convert("RGBA")
-    som = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    img.paste(_ceu_noite(1.0))
+    rgba = img.convert("RGBA")
+    fogo = Image.new("RGBA", (W, H), (0, 0, 0, 0))            # horizonte vermelho de incêndio
+    df = ImageDraw.Draw(fogo)
+    for k in range(40):
+        y = H * 0.45 + k * H * 0.0125
+        df.rectangle((0, y, W, y + H * 0.0125), fill=(230, 70, 30, int(4 + k * 4.2)))
+    rgba.alpha_composite(fogo)
+    R = int(H * 0.36)
+    cx, cy = W * 0.71, H * 0.40
+    _brilho(rgba, cx, cy, R * 1.35, (110, 255, 140), 110)
+    _colar(rgba, _terra("terra2", R), cx, cy)
+    _cidade(rgba, 1.0, True, 0.15)
+    raios = Image.new("RGBA", (W, H), (0, 0, 0, 0))           # raios verdes de magia descendo na cidade
+    dr = ImageDraw.Draw(raios)
+    rnd = random.Random(4)
+    for k, alvo in enumerate((W * 0.46, W * 0.62, W * 0.88)):
+        sx, sy = cx + (-0.75 + k * 0.45) * R, cy + R * (0.05 + k * 0.05)
+        ty = H * (0.66 + k * 0.03)
+        pts = [(sx, sy)]
+        for q in range(1, 10):
+            u = q / 9
+            pts.append((sx + (alvo - sx) * u + (rnd.uniform(-38, 38) if q < 9 else 0), sy + (ty - sy) * u))
+        for w_, a in ((40, 60), (18, 150), (7, 255)):
+            dr.line(pts, fill=(150, 255, 160, a), width=w_, joint="curve")
+    rgba.alpha_composite(raios.filter(ImageFilter.GaussianBlur(2)))
+    rgba.alpha_composite(raios)
+    for k, alvo in enumerate((W * 0.46, W * 0.62, W * 0.88)):   # pontos de impacto pegando fogo
+        _brilho(rgba, alvo, H * (0.66 + k * 0.03), 110, (150, 255, 160), 230)
+        _brilho(rgba, alvo, H * (0.67 + k * 0.03), 70, (255, 140, 50), 220)
+    som = Image.new("RGBA", (W, H), (0, 0, 0, 0))             # escurece a esquerda para o texto
     ds = ImageDraw.Draw(som)
     for k in range(70):
-        ds.rectangle((k * 14, 0, k * 14 + 14, H), fill=(4, 6, 20, int(230 * (1 - k / 70))))
-    img.alpha_composite(som)
-    d = ImageDraw.Draw(img)
+        ds.rectangle((k * 13, 0, k * 13 + 13, H), fill=(4, 6, 20, int(235 * (1 - k / 70))))
+    rgba.alpha_composite(som)
+    d = ImageDraw.Draw(rgba)
     l1, l2 = (r.get("thumb_texto") or "OUTRA TERRA|NO CÉU").split("|")
-    for (txt, y, cor) in ((l1, 260, BRANCO), (l2, 470, AMARELO)):
-        px = 190
+    for (txt, y, cor) in ((l1, 300, BRANCO), (l2, 500, AMARELO)):
+        px = 200
         while d.textlength(txt, font=_f(px)) > W * 0.56 and px > 80:
             px -= 6
-        d.text((70, y), txt, font=_f(px), fill=cor, stroke_width=10, stroke_fill=(10, 10, 20))
+        d.text((70, y), txt, font=_f(px), fill=cor, stroke_width=12, stroke_fill=(10, 10, 20))
+    selo = str(r.get("thumb_selo") or "DOUTOR DESTINO · SEM SPOILER")
+    lw = d.textlength(selo, font=_f(54)) + 80
+    d.rounded_rectangle((70, 150, 70 + lw, 250), radius=26, fill=(215, 35, 35))
+    d.text((110, 164), selo, font=_f(54), fill=BRANCO)
     lw = d.textlength("E SE FOSSE REAL?", font=_f(44)) + 68
-    d.rounded_rectangle((70, 760, 70 + lw, 840), radius=40, fill=(40, 120, 230))
-    d.text((104, 770), "E SE FOSSE REAL?", font=_f(44), fill=BRANCO)
+    d.rounded_rectangle((70, 800, 70 + lw, 880), radius=40, fill=(40, 120, 230))
+    d.text((104, 810), "E SE FOSSE REAL?", font=_f(44), fill=BRANCO)
     destino.parent.mkdir(parents=True, exist_ok=True)
-    img.convert("RGB").resize((1280, 720), Image.LANCZOS).save(destino, quality=92)
+    rgba.convert("RGB").resize((1280, 720), Image.LANCZOS).save(destino, quality=92)
     return destino
 
 

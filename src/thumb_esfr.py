@@ -119,35 +119,60 @@ def arte(r: dict, W: int = 1080, H: int = 1920) -> Image.Image:
         lu = lua(r2)
         img.alpha_composite(lu, (lx - lu.width // 2, ly - lu.height // 2))
         rosto(img, lx, ly, r2, "triste", (-0.7, 0.3))
-    elif tipo == "incursao":                                    # duas Terras quase se tocando, faíscas no ponto de contato
+    elif tipo == "incursao":                                    # a Terra dos Vingadores ESMAGANDO a nossa: onda de choque, fogo, destroços
         import math
-        from .astros_falam import astro, rosto
-        deitada = W > H
-        R = int(H * 0.235) if deitada else int(W * 0.30)
-        a, b = astro("terra", R), astro("terra_616", R)
-        (ax, ay), (bx, by) = (((int(W * 0.64), int(H * 0.64)), (int(W * 0.85), int(H * 0.38))) if deitada
-                              else ((int(W * 0.36), int(H * 0.72)), (int(W * 0.70), int(H * 0.45))))
-        img.alpha_composite(b, (bx - b.width // 2, by - b.height // 2))
-        rosto(img, bx + (bx - ax) * 0.12, by + (by - ay) * 0.12, R * 0.85, "malicia", (-0.6, 0.5))
-        img.alpha_composite(a, (ax - a.width // 2, ay - a.height // 2))
-        rosto(img, ax - (bx - ax) * 0.12, ay - (by - ay) * 0.12, R * 0.85, "choque", (0.6, -0.6))
-        mx, my = (ax + bx) / 2, (ay + by) / 2                   # ponto de contato: fogo e raios
-        fogo = Image.new("RGBA", img.size, (0, 0, 0, 0))
-        df = ImageDraw.Draw(fogo)
-        df.ellipse((mx - R * 0.55, my - R * 0.55, mx + R * 0.55, my + R * 0.55), fill=(255, 90, 30, 170))
-        df.ellipse((mx - R * 0.3, my - R * 0.3, mx + R * 0.3, my + R * 0.3), fill=(255, 170, 60, 230))
-        df.ellipse((mx - R * 0.14, my - R * 0.14, mx + R * 0.14, my + R * 0.14), fill=(255, 245, 210, 255))
-        img.alpha_composite(fogo.filter(ImageFilter.GaussianBlur(R * 0.12)))
-        dr = ImageDraw.Draw(img)
         import random
+        from .astros_falam import astro, galhos, rosto
+        deitada = W > H
+        verm = Image.new("RGBA", img.size, (0, 0, 0, 0))        # céu de perigo: vermelho subindo do contato
+        dv = ImageDraw.Draw(verm)
+        R = int(H * 0.26) if deitada else int(W * 0.33)
+        (ax, ay), (bx, by) = (((int(W * 0.62), int(H * 0.70)), (int(W * 0.84), int(H * 0.36))) if deitada
+                              else ((int(W * 0.33), int(H * 0.73)), (int(W * 0.68), int(H * 0.46))))
+        mx, my = ax + (bx - ax) * 0.5, ay + (by - ay) * 0.5
+        for k in range(10, 0, -1):
+            rr = R * 0.35 * k
+            dv.ellipse((mx - rr, my - rr, mx + rr, my + rr), fill=(200, 30, 20, 9))
+        img.alpha_composite(verm)
+        galhos(img, 2.0, 3.0, seed=7)                             # os galhos verdes do tempo ao fundo
+        lat = astro("terra2", int(R * 0.32))                      # Latvéria espiando lá atrás
+        lx, ly = (int(W * 0.36), int(H * 0.2)) if deitada else (int(W * 0.18), int(H * 0.33))
+        img.alpha_composite(lat, (lx - lat.width // 2, ly - lat.height // 2))
+        rosto(img, lx, ly, R * 0.32, "malicia", (0.6, 0.5))
+        a, b = astro("terra", R), astro("terra_616", int(R * 1.05))
+        img.alpha_composite(b, (bx - b.width // 2, by - b.height // 2))
+        rosto(img, bx + (bx - ax) * 0.2, by + (by - ay) * 0.2, R * 0.82, "raiva", (-0.7, 0.6))
+        img.alpha_composite(a, (ax - a.width // 2, ay - a.height // 2))
+        rosto(img, ax - (bx - ax) * 0.2, ay - (by - ay) * 0.2, R * 0.82, "choque", (0.7, -0.6))
+        fogo = Image.new("RGBA", img.size, (0, 0, 0, 0))           # onda de choque + fogo no contato
+        df = ImageDraw.Draw(fogo)
+        for rr, cor in ((R * 0.6, (255, 60, 20, 90)), (R * 0.38, (255, 110, 30, 190)), (R * 0.22, (255, 190, 80, 240)),
+                        (R * 0.1, (255, 250, 230, 255))):
+            df.ellipse((mx - rr, my - rr, mx + rr, my + rr), fill=cor)
+        img.alpha_composite(fogo.filter(ImageFilter.GaussianBlur(R * 0.1)))
+        anel = Image.new("RGBA", img.size, (0, 0, 0, 0))
+        da = ImageDraw.Draw(anel)
+        for k, rr in enumerate((R * 0.75,)):
+            da.ellipse((mx - rr, my - rr * 0.42, mx + rr, my + rr * 0.42), outline=(255, 220, 160, 200 - k * 80), width=max(4, R // 40))
+        anel = anel.rotate(-30 if not deitada else -40, center=(mx, my), resample=Image.BICUBIC)
+        img.alpha_composite(anel.filter(ImageFilter.GaussianBlur(2)))
+        dr = ImageDraw.Draw(img)
         rnd = random.Random(5)
-        for k in range(9):
+        for k in range(14):                                     # destroços voando
+            ang = rnd.uniform(0, 2 * math.pi)
+            dist = rnd.uniform(0.3, 0.8) * R
+            px, py = mx + math.cos(ang) * dist, my + math.sin(ang) * dist
+            sz = rnd.uniform(0.015, 0.045) * R
+            dr.polygon([(px + math.cos(ang + q) * sz * rnd.uniform(0.6, 1.3), py + math.sin(ang + q) * sz * rnd.uniform(0.6, 1.3))
+                        for q in (0, 1.7, 3.3, 4.6)], fill=(90, 60, 50))
+            dr.line((px, py, px - math.cos(ang) * sz * 3, py - math.sin(ang) * sz * 3), fill=(255, 150, 60), width=max(2, int(sz * 0.5)))
+        for k in range(8):                                      # raios saindo do contato
             ang = rnd.uniform(0, 2 * math.pi)
             px, py = mx, my
-            for _ in range(5):
+            for _ in range(6):
                 ang += rnd.uniform(-0.6, 0.6)
-                nx, ny = px + math.cos(ang) * R * 0.1, py + math.sin(ang) * R * 0.1
-                dr.line((px, py, nx, ny), fill=(255, 230, 160), width=max(3, R // 70))
+                nx, ny = px + math.cos(ang) * R * 0.07, py + math.sin(ang) * R * 0.07
+                dr.line((px, py, nx, ny), fill=(255, 240, 190), width=max(3, R // 60))
                 px, py = nx, ny
     elif tipo == "lua_some":
         _lua_some(img, W, H)

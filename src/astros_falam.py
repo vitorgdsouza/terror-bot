@@ -329,7 +329,29 @@ NOMES = {"terra": "terra", "lua": "lua", "sol": "sol", "gigante": "gigante", "ma
 def q_conversa(img: Image.Image, cena: dict, t: float, dur: float, n: int, p=None) -> None:
     tela = _ceu_cache().copy()
     _desenha(tela, cena, t, dur, n)
+    tela = _edicao(tela, cena, t)
     img.paste(tela.convert(img.mode))
+
+
+def _edicao(tela: Image.Image, cena: dict, t: float) -> Image.Image:
+    """Ritmo de edição da referência (Shorts de astros falando): cada corte entra com um "soco" de zoom,
+    raiva e choque tremem a câmera, e o plano aberto entra com um clarão rápido."""
+    aberto = cena.get("modo") == "aberto"
+    soco = max(0.0, 1 - t / 0.22)
+    z = 1 + (0.06 if aberto else 0.14) * soco * soco
+    dx = dy = 0.0
+    if not aberto and cena.get("expr") in ("raiva", "choque"):
+        forca = 10 if cena.get("expr") == "raiva" else 7
+        dx, dy = math.sin(t * 41) * forca * (0.4 + soco), math.cos(t * 37) * forca * (0.4 + soco)
+        z = max(z, 1.03)
+    if z > 1.001 or dx or dy:
+        cw, ch = W / z, H / z
+        x0 = (W - cw) / 2 + dx
+        y0 = (H - ch) / 2 + dy
+        tela = tela.resize((W, H), Image.BICUBIC, box=(x0, y0, x0 + cw, y0 + ch))
+    if aberto and t < 0.12:
+        tela = Image.blend(tela.convert("RGBA"), Image.new("RGBA", tela.size, (255, 255, 255, 255)), 0.55 * (1 - t / 0.12))
+    return tela
 
 
 def _desenha(img: Image.Image, cena: dict, t: float, dur: float, n: int) -> None:

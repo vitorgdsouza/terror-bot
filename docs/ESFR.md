@@ -158,3 +158,5 @@ O Vitor gostou das falas que "piscam" para quem assiste, como "o destino é crue
   - galhos verdes do tempo.
 
   A referência fica só nas cores, sem nome de personagem nem logo.
+- **Edição dos "astros conversam" (referência do Vitor, 09/12):** em `_edicao` de `src/astros_falam.py`, cada corte entra com um soco de zoom, raiva e choque tremem a câmera e o plano aberto entra com um clarão. O tom das Incursões é tenso, diferente da referência fofa.
+- **Thumbs de estreia têm que ser FODAS (Vitor):** o hype do filme na thumb. Selo vermelho "DOUTOR DESTINO · SEM SPOILER", ameaça gigante (Terra do Destino sobre a cidade, raios verdes, fogo) e texto branco e amarelo enorme. No Short: a Terra dos Vingadores esmagando a nossa, com onda de choque e destroços.
