@@ -97,7 +97,7 @@
     },
     {
       "fala": "Mutante",
-      "narracao": "Duas? Olha em volta. Tem Terra de todo jeito vindo pra cima.",
+      "narracao": "Duas? Olha em volta. Aqui moram os mutantes, e tem Terra de todo jeito vindo pra cima.",
       "quadro": "conversa",
       "modo": "aberto",
       "astros": [
@@ -161,8 +161,7 @@
       "pilula": "heróis de universos diferentes, frente a frente",
       "cor": "amarelo",
       "fortes": [
-        "todo",
-        "jeito"
+        "mutantes"
       ]
     },
     {
@@ -534,7 +533,7 @@
     },
     {
       "fala": "Mutante",
-      "narracao": "Você não devia ter vindo.",
+      "narracao": "Nesta Terra, quem manda são os mutantes. Você não devia ter vindo.",
       "quadro": "conversa",
       "modo": "aberto",
       "astros": [
@@ -614,6 +613,7 @@
       "pilula": "",
       "cor": "vermelho",
       "fortes": [
+        "mutantes",
         "vindo"
       ]
     }
