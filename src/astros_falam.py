@@ -122,6 +122,17 @@ def rosto(img: Image.Image, cx: float, cy: float, R: float, expr: str = "fala", 
         d.ellipse((cx - bw * 0.55, by - bw * 0.5, cx + bw * 0.55, max(fundo, by - bw * 0.2)), fill=(70, 15, 30, 255))
         if ab > 0.4:
             d.chord((cx - bw * 0.35, by + bw * 0.3, cx + bw * 0.35, by + bw * ab * 1.15), 180, 360, fill=(255, 130, 160, 255))
+    elif boca in ("sorriso", "triste", "torto") and boca_amp > 0.05:
+        # falando com cara feliz/triste: a boca abre e fecha no ritmo da fala, sem perder a emoção
+        h = bw * (0.15 + 0.75 * boca_amp)
+        larg = bw * (0.85 if boca == "sorriso" else 0.6)
+        if boca == "triste":       # boca aberta "de choro": base reta embaixo, curva para cima
+            d.chord((cx - larg, by - h * 0.2, cx + larg, by + h * 1.6), 180, 360, fill=(70, 15, 30, 255))
+        else:                      # sorriso aberto (D deitado): topo reto, curva para baixo
+            dx = bw * 0.15 if boca == "torto" else 0
+            d.chord((cx - larg + dx, by - h * 0.9, cx + larg + dx, by + h), 0, 180, fill=(70, 15, 30, 255))
+            if h > bw * 0.35:
+                d.chord((cx - larg * 0.5 + dx, by + h * 0.25, cx + larg * 0.5 + dx, by + h * 0.95), 180, 360, fill=(255, 130, 160, 255))
     elif boca == "sorriso":
         d.arc((cx - bw, by - bw * 0.8, cx + bw, by + bw * 0.6), 20, 160, fill=(50, 15, 30, 255), width=int(R * 0.045))
     elif boca == "triste":

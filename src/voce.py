@@ -141,6 +141,8 @@ PROTAGONISTAS = ["cientista_oculos", "pesquisadora_cachos", "cientista_coque", "
 def protagonista_de(r: dict) -> str:
     """Quem é o "você" dos temas da Terra (no lugar do antigo explorador de chapéu, o "fazendeiro").
     O roteiro escolhe com "protagonista"; sem isso, cada vídeo sorteia um do elenco pelo título (vídeo e thumb iguais)."""
+    if r.get("protagonista") == "explorador":       # o "fazendeiro" de chapéu: só quando o tema pede (campo, mata, aventura)
+        return None
     if r.get("protagonista") in ELENCO:
         return r["protagonista"]
     import zlib

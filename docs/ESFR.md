@@ -125,3 +125,11 @@ Plano do teste: **3 vídeos nessa semana**, em uma faixa por dia. Comparar views
 
 ## Personagem do "você" (Vitor, 08/12)
 O explorador de chapéu e jaqueta amarela (o "fazendeiro") saiu. Nos temas da Terra, o "você" é alguém do elenco (`PROTAGONISTAS` em `src/voce.py`). O roteiro escolhe com `"protagonista": "pesquisadora_cachos"`; sem isso, sai sorteado pelo título. Vídeo e thumb usam sempre o mesmo personagem. Varie entre os vídeos seguidos.
+**Ajuste do Vitor (09/12): o explorador continua, mas só onde faz sentido.** Use `"protagonista": "explorador"` em temas de campo, mata, selva, fazenda, trilha, aventura ao ar livre e bicho no habitat. Use o elenco no resto:
+- cientistas de jaleco: laboratório, física, química, recordes medidos;
+- pesquisadora de cachos: natureza e oceano;
+- guia de boné: clima e montanha;
+- jovem: cidade e dia a dia.
+
+## Boca dos astros (Vitor, 09/12)
+"Quando a Terra e a Lua falam, a boca não se mexe." Antes, só as expressões fala e choque abriam a boca; com cara triste, feliz ou de malícia a boca ficava parada. Agora **toda boca de quem fala abre e fecha no ritmo das palavras**, mantendo a emoção (boca de choro aberta, sorriso aberto em D). Quem está só ouvindo (`"ouvindo": true` ou o outro astro no plano aberto) fica de boca parada.
