@@ -852,45 +852,17 @@ def thumb(r: dict, destino: Path) -> Path:
         y = H * 0.45 + k * H * 0.0125
         df.rectangle((0, y, W, y + H * 0.0125), fill=(230, 70, 30, int(4 + k * 4.2)))
     rgba.alpha_composite(fogo)
-    R = int(H * 0.30)                                        # sem rostos: só as duas Terras, quase se tocando
-    cx, cy = W * 0.80, H * 0.36
-    _brilho(rgba, cx, cy, R * 1.35, (110, 255, 140), 110)
+    R = int(H * 0.44)                                        # sem rostos: a Latvéria baixa, colada na cidade
+    cx, cy = W * 0.70, H * 0.52
+    _brilho(rgba, cx, cy, R * 1.3, (110, 255, 140), 120)
     _colar(rgba, _terra("terra2", R), cx, cy)
-    r2 = int(H * 0.19)
-    vao = H * 0.06                                          # o vão entre as Terras: está chegando
-    ox, oy = cx - (R + r2 + vao) * 0.97, cy + (R + r2 + vao) * 0.24
-    _brilho(rgba, ox, oy, r2 * 1.3, (90, 170, 255), 90)
-    _colar(rgba, _terra("terra", r2), ox, oy)
-    dist = math.hypot(cx - ox, cy - oy)
-    ux, uy = (ox - cx) / dist, (oy - cy) / dist
-    ax, ay = cx + ux * R, cy + uy * R                       # bordas que estão quase se encostando
-    bx, by = ox - ux * r2, oy - uy * r2
-    mx, my = (ax + bx) / 2, (ay + by) / 2
-    for rr, cor, al in ((r2 * 0.9, (255, 70, 20), 110), (r2 * 0.5, (150, 255, 160), 170), (r2 * 0.22, (240, 255, 240), 230)):
-        _brilho(rgba, mx, my, rr, cor, al)
-    arcos = Image.new("RGBA", (W, H), (0, 0, 0, 0))         # arcos elétricos pulando de uma Terra para a outra
-    da = ImageDraw.Draw(arcos)
-    rnd0 = random.Random(8)
-    for k in range(7):
-        off = (k - 3) * r2 * 0.13
-        px0, py0 = ax - uy * off, ay + ux * off
-        px1, py1 = bx - uy * off * 0.8, by + ux * off * 0.8
-        pts = [(px0, py0)]
-        for q in range(1, 6):
-            u = q / 6
-            pts.append((px0 + (px1 - px0) * u + rnd0.uniform(-6, 6), py0 + (py1 - py0) * u + rnd0.uniform(-6, 6)))
-        pts.append((px1, py1))
-        for w_, al in ((16, 70), (6, 200), (2, 255)):
-            da.line(pts, fill=(200, 255, 210, al), width=w_, joint="curve")
-    rgba.alpha_composite(arcos.filter(ImageFilter.GaussianBlur(3)))
-    rgba.alpha_composite(arcos)
     _cidade(rgba, 1.0, True, 0.15, 0.62)
     raios = Image.new("RGBA", (W, H), (0, 0, 0, 0))           # raios verdes de magia descendo na cidade
     dr = ImageDraw.Draw(raios)
     rnd = random.Random(4)
-    for k, alvo in enumerate((W * 0.74, W * 0.86, W * 0.97)):
-        sx, sy = cx + (-0.25 + k * 0.32) * R, cy + R * (0.75 + k * 0.05)
-        ty = H * (0.72 + k * 0.02)
+    for k, alvo in enumerate((W * 0.52, W * 0.72, W * 0.92)):
+        sx, sy = cx + (-0.5 + k * 0.45) * R, cy + R * (0.02 + k * 0.04)
+        ty = H * (0.80 + k * 0.02)
         pts = [(sx, sy)]
         for q in range(1, 8):
             u = q / 7
@@ -899,9 +871,9 @@ def thumb(r: dict, destino: Path) -> Path:
             dr.line(pts, fill=(150, 255, 160, al), width=w_, joint="curve")
     rgba.alpha_composite(raios.filter(ImageFilter.GaussianBlur(2)))
     rgba.alpha_composite(raios)
-    for k, alvo in enumerate((W * 0.74, W * 0.86, W * 0.97)):
-        _brilho(rgba, alvo, H * (0.72 + k * 0.02), 100, (150, 255, 160), 230)
-        _brilho(rgba, alvo, H * (0.73 + k * 0.02), 64, (255, 140, 50), 220)
+    for k, alvo in enumerate((W * 0.52, W * 0.72, W * 0.92)):
+        _brilho(rgba, alvo, H * (0.80 + k * 0.02), 100, (150, 255, 160), 230)
+        _brilho(rgba, alvo, H * (0.81 + k * 0.02), 64, (255, 140, 50), 220)
     som = Image.new("RGBA", (W, H), (0, 0, 0, 0))             # escurece a esquerda para o texto
     ds = ImageDraw.Draw(som)
     for k in range(60):
@@ -928,7 +900,7 @@ def thumb(r: dict, destino: Path) -> Path:
     while d.textlength(palavra, font=_f(px)) > W * 0.37 and px > 60:
         px -= 4
     larg = d.textlength(palavra, font=_f(px))
-    tx, ty = 60, H * 0.42
+    tx, ty = 60, H * 0.47
     mx_t = tx + larg / 2
     d.text((tx + 8, ty + 10), palavra, font=_f(px), fill=(120, 0, 0), stroke_width=px // 12, stroke_fill=(120, 0, 0))
     d.text((tx, ty), palavra, font=_f(px), fill=(255, 205, 0), stroke_width=px // 12, stroke_fill=(10, 10, 20))
@@ -938,27 +910,41 @@ def thumb(r: dict, destino: Path) -> Path:
                (k - 1) * -8)
     alerta(rgba, mx_t - larg * 0.36, ty + px * 1.55, int(lado * 0.6), 12)   # placas espalhadas
     alerta(rgba, mx_t + larg * 0.36, ty + px * 1.55, int(lado * 0.6), -12)
-    alerta(rgba, W * 0.97, H * 0.10, int(lado * 0.55), -14)
+    alerta(rgba, W * 0.95, H * 0.08, int(lado * 0.6), -14)
     d = ImageDraw.Draw(rgba)
     lw = d.textlength("E SE FOSSE REAL?", font=_f(44)) + 68     # selo do canal entre as placas de baixo
     by0 = ty + px * 1.55 - 40
     d.rounded_rectangle((mx_t - lw / 2, by0, mx_t + lw / 2, by0 + 80), radius=40, fill=(40, 120, 230))
     d.text((mx_t, by0 + 40), "E SE FOSSE REAL?", font=_f(44), fill=BRANCO, anchor="mm")
-    # balão de fala saindo da Latvéria
+    # balão de grito (estouro) saindo da Latvéria, com brilho verde de magia
     bal = str(r.get("thumb_balao") or "DOUTOR DESTINO|CHEGOU").split("|")
-    fp = [_f(64), _f(80)]
-    lb = max(d.textlength(t, font=f) for t, f in zip(bal, fp)) + 110
-    hb = 64 + 80 + 76
-    bx0, by0 = cx - R * 0.95 - lb, H * 0.03
-    ponta = (cx - R * 0.80, cy - R * 0.30)
-    d.polygon([(bx0 + lb * 0.66, by0 + hb - 6), (bx0 + lb + 6, by0 + hb * 0.45), (ponta[0] + 8, ponta[1] + 10)], fill=(15, 15, 20))
-    d.rounded_rectangle((bx0, by0, bx0 + lb, by0 + hb), radius=70, fill=(15, 15, 20))
-    d.polygon([(bx0 + lb * 0.70, by0 + hb - 30), (bx0 + lb - 24, by0 + hb * 0.5),
-               ponta], fill=BRANCO)
-    d.rounded_rectangle((bx0 + 10, by0 + 10, bx0 + lb - 10, by0 + hb - 10), radius=62, fill=BRANCO)
-    yy = by0 + 34
+    fp = [_f(70), _f(96)]
+    lb = max(d.textlength(t, font=f) for t, f in zip(bal, fp))
+    bxc, byc = 70 + lb / 2 + 60, H * 0.17
+    ex, ey = lb / 2 + 95, 150
+    rnd2 = random.Random(11)
+    n = 26
+    pts = []
+    for k in range(n * 2):
+        a_ = 2 * math.pi * k / (n * 2)
+        f_ = 1.0 if k % 2 == 0 else rnd2.uniform(0.78, 0.86)
+        pts.append((bxc + math.cos(a_) * ex * f_ * (1.0 if k % 2 == 0 else 1), byc + math.sin(a_) * ey * f_))
+    alvo_x, alvo_y = cx - R * 0.80, cy - R * 0.52          # ponta do balão encostando na Latvéria
+    base = [(bxc + ex * 0.55, byc + ey * 0.55), (bxc + ex * 0.86, byc + ey * 0.1)]
+    halo = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    dh = ImageDraw.Draw(halo)
+    dh.polygon(pts, fill=(110, 255, 140, 200))
+    dh.polygon(base + [(alvo_x, alvo_y)], fill=(110, 255, 140, 200))
+    rgba.alpha_composite(halo.filter(ImageFilter.GaussianBlur(28)))
+    d = ImageDraw.Draw(rgba)
+    d.polygon(base + [(alvo_x + 10, alvo_y + 8)], fill=(15, 15, 20))
+    d.polygon([(bxc + ex * 1.08 * math.cos(a_ := 2 * math.pi * k / (n * 2))
+                if False else x_ + (x_ - bxc) * 0.06, y_ + (y_ - byc) * 0.09) for k, (x_, y_) in enumerate(pts)], fill=(15, 15, 20))
+    d.polygon(pts, fill=BRANCO)
+    d.polygon([(base[0][0] - 8, base[0][1] - 18), (base[1][0] - 18, base[1][1] - 4), (alvo_x, alvo_y)], fill=BRANCO)
+    yy = byc - (fp[0].size + fp[1].size + 8) / 2
     for t, f, c in zip(bal, fp, [(30, 150, 60), (200, 20, 20)]):
-        d.text((bx0 + lb / 2, yy + f.size / 2), t, font=f, fill=c, anchor="mm")
+        d.text((bxc, yy + f.size / 2), t, font=f, fill=c, anchor="mm", stroke_width=3, stroke_fill=(15, 15, 20))
         yy += f.size + 8
     destino.parent.mkdir(parents=True, exist_ok=True)
     rgba.convert("RGB").resize((1280, 720), Image.LANCZOS).save(destino, quality=92)
