@@ -278,9 +278,15 @@ def gerar(destino: Path, estilo: str = "orbita", seed: int = 11) -> Path:
             for jj in range(16):                                              # "agência do tempo", relógio antigo)
                 m = arpejo[jj % 8] + 12
                 _soma(melo, _cravo(_hz(m)) * (0.075 if jj % 4 == 0 else 0.05), t0 + jj * tempo / 4)
-            if c in (4, 8):                                                   # o TEREMIM canta o tema (original), 4 compassos
-                frase = [62, None, 65, 64, 62, 60, 62, None, 69, None, 67, 65, 64, None, 61, None]
-                _soma(melo, _teremim(frase, compasso / 4, 4 * compasso) * 0.11, t0)
+            if c % 4 == 0:                                                    # o TEREMIM canta o loop inteiro (tema original)
+                frases = {0: [62, None, 65, 64, 62, 60, 62, None, 57, None, 60, 62, 64, None, 61, None],   # intro: pergunta
+                          4: [62, None, 65, 64, 62, 60, 62, None, 69, None, 67, 65, 64, None, 61, None],   # tema
+                          8: [69, None, 72, 71, 69, 67, 69, None, 74, None, 72, 69, 67, None, 64, None],   # tema no alto
+                          12: [74, 72, 69, None, 67, 65, 64, None, 65, 64, 62, None, 61, None, 62, None]}   # respiro: solo
+                vol = {0: 0.10, 4: 0.16, 8: 0.16, 12: 0.18}[c]
+                _soma(melo, _teremim(frases[c], compasso / 4, 4 * compasso) * vol, t0)
+                if c in (8, 12):                                              # oitava de baixo junto: teremim "dobrado", mais cheio
+                    _soma(melo, _teremim([m - 12 if m else None for m in frases[c]], compasso / 4, 4 * compasso) * 0.06, t0)
             if epico or subida:
                 for b in (0, 1.5, 2, 3, 3.5):                                 # taikos: o motor épico
                     _soma(perc, _taiko(rnd, 0.7, 58 if b in (0, 2) else 72) * (0.6 if b in (0, 2) else 0.38), t0 + b * tempo)
