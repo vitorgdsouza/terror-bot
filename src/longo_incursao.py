@@ -880,19 +880,29 @@ def thumb(r: dict, destino: Path) -> Path:
         ds.rectangle((k * 13, 0, k * 13 + 13, H), fill=(4, 6, 20, int(235 * (1 - k / 70))))
     rgba.alpha_composite(som)
     d = ImageDraw.Draw(rgba)
-    l1, l2 = (r.get("thumb_texto") or "OUTRA TERRA|NO CÉU").split("|")
-    for (txt, y, cor) in ((l1, 300, BRANCO), (l2, 500, AMARELO)):
+    linhas = (r.get("thumb_texto") or "OUTRA TERRA|NO CÉU").split("|")
+    cores = [BRANCO, AMARELO] if len(linhas) == 2 else [BRANCO, AMARELO, BRANCO, AMARELO]
+    tams = []
+    for txt in linhas:                                      # cada linha no maior tamanho que cabe na metade esquerda
         px = 200
-        while d.textlength(txt, font=_f(px)) > W * 0.56 and px > 80:
-            px -= 6
-        d.text((70, y), txt, font=_f(px), fill=cor, stroke_width=12, stroke_fill=(10, 10, 20))
+        while d.textlength(txt, font=_f(px)) > W * 0.58 and px > 60:
+            px -= 4
+        tams.append(px)
+    if len(linhas) > 2:                                     # várias linhas: tamanho parecido entre elas (mais limpo)
+        base = min(tams[:-1])
+        tams = [min(t, int(base * 1.15)) for t in tams[:-1]] + [min(tams[-1], int(base * 1.35))]
+    altura = sum(int(t * 1.08) for t in tams)
+    y = max(270, (H - altura) / 2 + 40)
+    for txt, px, cor in zip(linhas, tams, cores):
+        d.text((70, y), txt, font=_f(px), fill=cor, stroke_width=max(8, px // 14), stroke_fill=(10, 10, 20))
+        y += int(px * 1.08)
     selo = str(r.get("thumb_selo") or "DOUTOR DESTINO · SEM SPOILER")
     lw = d.textlength(selo, font=_f(54)) + 80
-    d.rounded_rectangle((70, 150, 70 + lw, 250), radius=26, fill=(215, 35, 35))
-    d.text((110, 164), selo, font=_f(54), fill=BRANCO)
+    d.rounded_rectangle((70, 120, 70 + lw, 220), radius=26, fill=(215, 35, 35))
+    d.text((110, 134), selo, font=_f(54), fill=BRANCO)
     lw = d.textlength("E SE FOSSE REAL?", font=_f(44)) + 68
-    d.rounded_rectangle((70, 800, 70 + lw, 880), radius=40, fill=(40, 120, 230))
-    d.text((104, 810), "E SE FOSSE REAL?", font=_f(44), fill=BRANCO)
+    d.rounded_rectangle((70, H - 120, 70 + lw, H - 40), radius=40, fill=(40, 120, 230))
+    d.text((104, H - 110), "E SE FOSSE REAL?", font=_f(44), fill=BRANCO)
     destino.parent.mkdir(parents=True, exist_ok=True)
     rgba.convert("RGB").resize((1280, 720), Image.LANCZOS).save(destino, quality=92)
     return destino
