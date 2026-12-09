@@ -890,10 +890,10 @@ def thumb(r: dict, destino: Path) -> Path:
     raios = Image.new("RGBA", (W, H), (0, 0, 0, 0))           # raios verdes de magia descendo na cidade
     dr = ImageDraw.Draw(raios)
     rnd = random.Random(4)
-    alvos = (W * 0.40, W * 0.50, W * 0.60, W * 0.70, W * 0.80, W * 0.90, W * 0.98)
+    alvos = (W * 0.52, W * 0.72, W * 0.92)
     for k, alvo in enumerate(alvos):
-        sx, sy = cx + (-0.66 + k * 0.22) * R, cy - R * (0.5 - abs(k - 3) * 0.07)
-        ty = H * (0.78 + (k % 3) * 0.03)
+        sx, sy = cx + (-0.5 + k * 0.45) * R, cy - R * (0.25 - k * 0.04)
+        ty = H * (0.80 + k * 0.02)
         pts = [(sx, sy)]
         for q in range(1, 8):
             u = q / 7
@@ -903,8 +903,8 @@ def thumb(r: dict, destino: Path) -> Path:
     rgba.alpha_composite(raios.filter(ImageFilter.GaussianBlur(2)))
     rgba.alpha_composite(raios)
     for k, alvo in enumerate(alvos):
-        _brilho(rgba, alvo, H * (0.78 + (k % 3) * 0.03), 90, (150, 255, 160), 230)
-        _brilho(rgba, alvo, H * (0.79 + (k % 3) * 0.03), 58, (255, 140, 50), 220)
+        _brilho(rgba, alvo, H * (0.80 + k * 0.02), 100, (150, 255, 160), 230)
+        _brilho(rgba, alvo, H * (0.81 + k * 0.02), 64, (255, 140, 50), 220)
     som = Image.new("RGBA", (W, H), (0, 0, 0, 0))             # escurece a esquerda para o texto
     ds = ImageDraw.Draw(som)
     for k in range(60):
