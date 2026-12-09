@@ -191,7 +191,7 @@ def rosto(img: Image.Image, cx: float, cy: float, R: float, expr: str = "fala", 
         d.ellipse((px - rp * 0.15 - rp * 0.4, py - rp * 0.55 - rp * 0.25, px - rp * 0.15 + rp * 0.1, py - rp * 0.55 + rp * 0.25),
                   fill=(255, 255, 255, 255))
         if aberto < 0.8:               # pálpebra caída, da cor do próprio astro
-            pele = img.getpixel((int(ox), int(oy - ro * 1.6)))[:3]
+            pele = img.getpixel((min(max(int(ox), 0), img.width - 1), min(max(int(oy - ro * 1.6), 0), img.height - 1)))[:3]
             topo = oy - ro - tr
             base = oy - ro + 2 * ro * (1 - aberto) * 0.75
             d.chord((ox - ro - tr, topo - (base - topo), ox + ro + tr, base), 0, 180, fill=pele + (255,))
