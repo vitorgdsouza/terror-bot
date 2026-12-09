@@ -376,7 +376,13 @@ def _desenha(img: Image.Image, cena: dict, t: float, dur: float, n: int) -> None
             olh = tuple(item[5]) if len(item) > 5 else (0.0, 0.0)          # 6º campo opcional: para onde olha
             boia = math.sin(t * 1.3 + i) * 8
             if i == len(cena.get("astros", [])) - 1:
-                x, y = x + dx * t, y + dy * t
+                if cena.get("alvo"):                       # investida: parte para cima do alvo e chega no fim da fala
+                    tx, ty = cena["alvo"]
+                    f = max(0.0, min(1.0, (t - dur * 0.35) / max(0.3, dur * 0.6)))
+                    f = f * f * f                          # começa devagar e acelera, como um soco
+                    x, y = x + (tx - x) * f, y + (ty - y) * f
+                else:
+                    x, y = x + dx * t, y + dy * t
             a = _sprite(nome, int(R))
             img.alpha_composite(a, (int(x - a.width / 2), int(y + boia - a.height / 2)))
             if expr:

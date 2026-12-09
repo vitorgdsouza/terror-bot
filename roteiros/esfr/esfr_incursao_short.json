@@ -521,7 +521,7 @@
       ],
       "deriva": [
         0,
-        200
+        170
       ],
       "galhos": true,
       "titulo": "chegou mais uma",
@@ -594,19 +594,15 @@
         ],
         [
           "terra_mutante",
-          -180,
+          120,
           880,
-          210,
+          200,
           "raiva",
           [
             0.9,
             0
           ]
         ]
-      ],
-      "deriva": [
-        520,
-        0
       ],
       "impacto": true,
       "titulo": "",
@@ -615,6 +611,10 @@
       "fortes": [
         "mutantes",
         "vindo"
+      ],
+      "alvo": [
+        640,
+        880
       ]
     }
   ]
