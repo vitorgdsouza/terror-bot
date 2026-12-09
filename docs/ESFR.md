@@ -133,3 +133,17 @@ O explorador de chapéu e jaqueta amarela (o "fazendeiro") saiu. Nos temas da Te
 
 ## Boca dos astros (Vitor, 09/12)
 "Quando a Terra e a Lua falam, a boca não se mexe." Antes, só as expressões fala e choque abriam a boca; com cara triste, feliz ou de malícia a boca ficava parada. Agora **toda boca de quem fala abre e fecha no ritmo das palavras**, mantendo a emoção (boca de choro aberta, sorriso aberto em D). Quem está só ouvindo (`"ouvindo": true` ou o outro astro no plano aberto) fica de boca parada.
+
+## Falas que brincam com o espectador (Vitor, 09/12)
+O Vitor gostou das falas que "piscam" para quem assiste, como "o destino é cruel" (alusão ao Doutor Destino) e a Terra-surpresa de teia. **Para isso, a equipe precisa estar atenta ao que a internet está comentando:**
+- Antes de cada roteiro de tema quente (estreia, trailer, notícia), pesquise o que está sendo falado: rumores, memes, teorias e reações ao trailer.
+- Use isso como alusão, nunca como fato: rumor sempre aparece marcado ("tem fã jurando que...", "é só rumor"), no máximo 2 por vídeo.
+- Nada de nome de ator nem logo e personagem desenhados. A referência fica nas cores, nos objetos e nos trocadilhos.
+- **Universo Marvel:** a NOSSA Terra (azul, a de verdade) é diferente da Terra-616 dos Vingadores (`terra_616`: vermelha e dourada, com veios de circuito). A nossa está sendo atingida pelas Incursões junto com as do cinema. Nunca trate as duas como a mesma.
+- **Astros temáticos em `src/astros_falam.py`:**
+  - `terra_616`: Vingadores;
+  - `terra_mutante`: amarela com rachaduras;
+  - `terra_quarteto`: azul e branca;
+  - `terra_teia`: a Terra-surpresa;
+  - `terra2`: a outra Terra, roxa;
+  - `galhos`: os galhos verdes do tempo.

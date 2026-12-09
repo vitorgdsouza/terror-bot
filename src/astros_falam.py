@@ -70,7 +70,7 @@ def astro(nome: str, R: int) -> Image.Image:
         out = Image.merge("HSV", (h, s_, v)).convert("RGB").transpose(Image.FLIP_LEFT_RIGHT)
         out.putalpha(a.transpose(Image.FLIP_LEFT_RIGHT))
         return out
-    if nome in ("terra_mutante", "terra_quarteto"):        # Terras de outros universos, só nas CORES (sem logo, sem personagem)
+    if nome in ("terra_mutante", "terra_quarteto", "terra_616"):        # Terras de outros universos, só nas CORES (sem logo, sem personagem)
         t = terra(R)
         a = np.asarray(t).astype(np.float32)
         rgb, al = a[..., :3], a[..., 3:]
@@ -79,6 +79,8 @@ def astro(nome: str, R: int) -> Image.Image:
         nuvem = (rgb.min(-1, keepdims=True) > 175)
         if nome == "terra_mutante":                        # amarelo e azul-marinho
             chao, mar = np.array([250, 205, 40]), np.array([22, 40, 120])
+        elif nome == "terra_616":                          # a Terra dos heróis do cinema: vermelho e dourado (NÃO é a nossa)
+            chao, mar = np.array([205, 40, 40]), np.array([20, 30, 70])
         else:                                              # azul e branco
             chao, mar = np.array([238, 242, 252]), np.array([30, 95, 225])
         novo = np.where(terra_m, chao * (0.35 + lum * 1.3), mar * (0.45 + lum * 1.4))
@@ -86,6 +88,8 @@ def astro(nome: str, R: int) -> Image.Image:
         out = Image.fromarray(np.concatenate([novo.clip(0, 255), al], -1).astype("uint8"), "RGBA")
         if nome == "terra_mutante":                        # rachaduras irregulares brilhando (falhas, não um símbolo)
             _rachaduras(out, R)
+        if nome == "terra_616":                            # veios dourados de tecnologia nos continentes
+            _veios(out, R)
         return out
     if nome == "terra_teia":                               # a Terra-surpresa: coberta por uma teia branca
         out = terra(R).copy()
@@ -114,6 +118,25 @@ def _rachaduras(img: Image.Image, R: float) -> None:
             pts.append((x + (tx - x) * u + rnd.uniform(-1, 1) * R * 0.07, y + (ty - y) * u + rnd.uniform(-1, 1) * R * 0.07))
         for w_, cor in ((R * 0.06, (255, 120, 30, 90)), (R * 0.025, (255, 200, 80, 220)), (R * 0.009, (255, 250, 220, 255))):
             d.line(pts, fill=cor, width=max(1, int(w_)), joint="curve")
+    cam = Image.composite(cam, Image.new("RGBA", img.size, (0, 0, 0, 0)), img.getchannel("A"))
+    img.alpha_composite(cam)
+
+
+def _veios(img: Image.Image, R: float) -> None:
+    S = img.width
+    c = S / 2
+    rnd = random.Random(21)
+    cam = Image.new("RGBA", img.size, (0, 0, 0, 0))
+    d = ImageDraw.Draw(cam)
+    for k in range(16):                                    # linhas retas em ângulo, como circuitos dourados
+        x, y = c + rnd.uniform(-0.8, 0.8) * R, c + rnd.uniform(-0.8, 0.8) * R
+        for _ in range(4):
+            dx, dy = rnd.choice([(1, 0), (0, 1), (0.7, 0.7), (-0.7, 0.7)])
+            L = rnd.uniform(0.1, 0.3) * R
+            nx, ny = x + dx * L, y + dy * L
+            d.line((x, y, nx, ny), fill=(255, 210, 90, 200), width=max(1, int(R * 0.012)))
+            x, y = nx, ny
+        d.ellipse((x - R * 0.02, y - R * 0.02, x + R * 0.02, y + R * 0.02), fill=(255, 230, 150, 230))
     cam = Image.composite(cam, Image.new("RGBA", img.size, (0, 0, 0, 0)), img.getchannel("A"))
     img.alpha_composite(cam)
 

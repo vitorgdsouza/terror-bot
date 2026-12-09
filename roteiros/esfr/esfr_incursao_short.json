@@ -85,28 +85,35 @@
     },
     {
       "fala": "Outra",
-      "narracao": "E não somos só nós duas. Tem Terra de todo jeito aí fora, batendo uma na outra.",
+      "narracao": "E não somos só nós duas. Até a Terra dos Vingadores tá no meio, batendo em todas as outras.",
       "quadro": "conversa",
       "modo": "aberto",
       "astros": [
         [
           "terra_mutante",
-          250,
-          470,
-          150,
+          200,
+          430,
+          130,
           "tedio"
         ],
         [
+          "terra_616",
+          540,
+          330,
+          150,
+          "choque"
+        ],
+        [
           "terra_quarteto",
-          830,
+          880,
           430,
-          160,
+          130,
           "choque"
         ],
         [
           "terra",
           320,
-          900,
+          880,
           210,
           "choque"
         ],
@@ -119,7 +126,7 @@
         ]
       ],
       "titulo": "universos colidindo",
-      "pilula": "cada Terra é de um universo",
+      "pilula": "a nossa NÃO é a dos Vingadores",
       "cor": "amarelo",
       "fortes": [
         "universo"
@@ -133,22 +140,29 @@
       "astros": [
         [
           "terra_mutante",
-          250,
-          470,
+          200,
+          430,
+          130,
+          "triste"
+        ],
+        [
+          "terra_616",
+          540,
+          330,
           150,
           "triste"
         ],
         [
           "terra_quarteto",
-          830,
+          880,
           430,
-          160,
+          130,
           "triste"
         ],
         [
           "terra",
           320,
-          900,
+          880,
           210,
           "choque"
         ],
@@ -177,7 +191,7 @@
       ],
       "deriva": [
         0,
-        190
+        170
       ]
     },
     {
