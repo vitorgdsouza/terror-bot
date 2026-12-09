@@ -881,7 +881,7 @@ def thumb(r: dict, destino: Path) -> Path:
     rgba.alpha_composite(som)
     d = ImageDraw.Draw(rgba)
     linhas = (r.get("thumb_texto") or "OUTRA TERRA|NO CÉU").split("|")
-    cores = [BRANCO, AMARELO] if len(linhas) == 2 else [BRANCO, AMARELO, BRANCO, AMARELO]
+    cores = {2: [BRANCO, AMARELO], 3: [BRANCO, BRANCO, AMARELO]}.get(len(linhas), [BRANCO, AMARELO, BRANCO, AMARELO])
     tams = []
     import re
     limpo = [re.sub(r"[{}]", "", x) for x in linhas]       # {TRECHO} = trecho em verde (cor do Doutor Destino)
