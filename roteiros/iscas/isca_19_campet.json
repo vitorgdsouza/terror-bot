@@ -113,7 +113,7 @@
       "cenario": "sala",
       "personagem": null,
       "gato": {
-        "acao": "deitado",
+        "acao": "sentado",
         "posicao": "centro",
         "tamanho": "perto"
       },
