@@ -161,3 +161,47 @@ O Vitor gostou das falas que "piscam" para quem assiste, como "o destino é crue
 - **Edição dos "astros conversam" (referência do Vitor, 09/12):** em `_edicao` de `src/astros_falam.py`, cada corte entra com um soco de zoom, raiva e choque tremem a câmera e o plano aberto entra com um clarão. O tom das Incursões é tenso, diferente da referência fofa.
 - **Thumbs de estreia têm que ser FODAS (Vitor):** o hype do filme na thumb. Selo vermelho "DOUTOR DESTINO · SEM SPOILER", ameaça gigante (Terra do Destino sobre a cidade, raios verdes, fogo) e texto branco e amarelo enorme. No Short: a Terra dos Vingadores esmagando a nossa, com onda de choque e destroços.
 - **Todas as Terras falam (Vitor, 09/12):** `"falantes"` pode ter mais de 2 vozes. O Gemini aceita no máximo 2 por pedido, então `_dialogo_varias_vozes` (em `src/voz_gemini.py`) junta cenas seguidas em trechos de até 2 vozes e emenda os trechos. São cerca de 4 pedidos por tomada; use `"tomadas": 2` para poupar a cota. Vozes das Incursões: Terra = Puck, Vingadores = Kore, Mutante = Orus, Quarteto = Zephyr, Latvéria = Algenib, Teia = Sadachbia. A boca de quem fala mexe (nomes em `NOMES` de `src/astros_falam.py`).
+
+## Banco de temas para "Os astros conversam" (09/12)
+Para não depender do efeito novidade, o formato vira uma **série com elenco fixo**. Cada personagem tem uma personalidade que o público reconhece de um vídeo para o outro:
+- **Terra:** a protagonista, emotiva;
+- **Lua:** carente, "indo embora";
+- **Sol:** o pai dramático, na metade da vida;
+- **Júpiter:** o grandão protetor;
+- **Marte:** a ex que "já foi azul";
+- **Plutão:** o excluído ressentido;
+- **Vênus:** a irmã gêmea que deu errado.
+
+Personagens novos entram aos poucos.
+**Regra contra conteúdo repetitivo (monetização):** cada vídeo tem um conflito diferente, fatos diferentes e um enquadramento diferente. Nunca o mesmo roteiro com outro astro.
+
+**Temas (cada um com conflito + 2 ou 3 fatos com número):**
+1. Plutão pede pra voltar a ser planeta (2006, a UAI, o que é "limpar a órbita").
+2. Júpiter conta que levou o cometa no lugar da Terra (Shoemaker-Levy 9 em 1994).
+3. Vênus, a gêmea que deu errado (efeito estufa, 465 °C, o dia mais longo que o ano).
+4. Saturno está perdendo os anéis (chuva de anel, ~100 a 300 milhões de anos).
+5. O Sol avisa que vai virar gigante vermelha (5 bilhões de anos, engolir Mercúrio e Vênus).
+6. Betelgeuse diz que vai explodir "a qualquer momento" (para uma estrela, isso pode ser 100 mil anos).
+7. Andrômeda avisa a Via Láctea: "a gente vai se fundir" (~4,5 bilhões de anos, as estrelas quase não batem).
+8. Um asteroide pede passagem (Apophis em 13/04/2029, 32 mil km).
+9. Fobos sabe que vai cair em Marte (~50 milhões de anos, vira anel).
+10. Netuno reclama que ninguém visita (só a Voyager 2, em 1989).
+11. Urano explica por que gira deitado (98° de inclinação, um impacto gigante).
+12. Mercúrio, o mais rápido, sem atmosfera (88 dias de ano, de 430 °C a −180 °C).
+13. O cometa Halley avisa que volta em 2061.
+14. A Voyager 1 conversa com a Terra lá do espaço interestelar (sinal de ~23 h).
+15. A ISS e a Terra (16 nasceres do sol por dia).
+16. Europa (lua de Júpiter) conta o segredo do oceano escondido.
+17. Titã chove metano.
+18. Um buraco negro explica a espaguetificação.
+19. Oumuamua, o visitante de outro sistema.
+20. **Fora do espaço (elementos da natureza, mesma regra):**
+    - Raio e Trovão ("por que você sempre chega antes?");
+    - Iceberg e Mar (só 10% aparece);
+    - Vulcão e Oceano (ilha nascendo, Hunga Tonga);
+    - Gota d'água e Sol (ciclo da água);
+    - Pangeia contando que os continentes eram um só;
+    - o Everest crescendo ~4 mm por ano.
+21. **Temas de época (como as Incursões):** estreias de filmes de espaço, eclipses, chuvas de meteoros, lançamentos de missões. Os astros comentam o assunto do momento.
+
+**Ritmo:** 1 conversa por dia, intercalada com os outros formatos. Medir toda semana. Se a média por vídeo cair 2 semanas seguidas, mudar o enquadramento (dupla nova, conflito novo) antes de mudar o formato.
