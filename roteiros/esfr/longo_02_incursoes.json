@@ -10,7 +10,7 @@
   "trilha_volume": 0.22,
   "titulo": "E se as Incursões do Doutor Destino fossem reais?",
   "titulo_youtube": "E se as INCURSÕES do Doutor Destino fossem REAIS? (sem spoiler)",
-  "thumb_texto": "{DOUTOR}|{DESTINO}",
+  "thumb_texto": "INCURSÃO",
   "capitulos": [
     "Hora zero",
     "Incursões",
@@ -993,5 +993,5 @@
     }
   ],
   "thumb_selo": "SEM SPOILER",
-  "thumb_largura": 0.4
+  "thumb_balao": "DOUTOR DESTINO|CHEGOU"
 }

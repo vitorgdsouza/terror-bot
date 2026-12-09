@@ -852,89 +852,114 @@ def thumb(r: dict, destino: Path) -> Path:
         y = H * 0.45 + k * H * 0.0125
         df.rectangle((0, y, W, y + H * 0.0125), fill=(230, 70, 30, int(4 + k * 4.2)))
     rgba.alpha_composite(fogo)
-    from .astros_falam import rosto
-    R = int(H * 0.32)
-    cx, cy = W * 0.83, H * 0.33
+    R = int(H * 0.30)                                        # sem rostos: só as duas Terras, quase se tocando
+    cx, cy = W * 0.80, H * 0.36
     _brilho(rgba, cx, cy, R * 1.35, (110, 255, 140), 110)
     _colar(rgba, _terra("terra2", R), cx, cy)
-    rosto(rgba, cx + R * 0.08, cy - R * 0.02, R * 0.9, "raiva", (-0.8, 0.5))
-    r2 = int(H * 0.2)                                        # a NOSSA Terra sendo esmagada pela Latvéria
-    ox, oy = cx - (R + r2 * 0.82) * 0.99, cy + (R + r2 * 0.82) * 0.08
+    r2 = int(H * 0.19)
+    vao = H * 0.06                                          # o vão entre as Terras: está chegando
+    ox, oy = cx - (R + r2 + vao) * 0.97, cy + (R + r2 + vao) * 0.24
     _brilho(rgba, ox, oy, r2 * 1.3, (90, 170, 255), 90)
     _colar(rgba, _terra("terra", r2), ox, oy)
-    rosto(rgba, ox - r2 * 0.12, oy + r2 * 0.05, r2 * 0.85, "choque", (0.8, -0.5))
-    mx, my = cx + (ox - cx) * R / (R + r2 * 0.82), cy + (oy - cy) * R / (R + r2 * 0.82)
-    for rr, cor, a in ((r2 * 0.95, (255, 70, 20), 120), (r2 * 0.6, (255, 130, 40), 200), (r2 * 0.32, (255, 200, 100), 240),
-                       (r2 * 0.14, (255, 250, 230), 255)):
-        _brilho(rgba, mx, my, rr, cor, a)
-    dl = ImageDraw.Draw(rgba)
+    dist = math.hypot(cx - ox, cy - oy)
+    ux, uy = (ox - cx) / dist, (oy - cy) / dist
+    ax, ay = cx + ux * R, cy + uy * R                       # bordas que estão quase se encostando
+    bx, by = ox - ux * r2, oy - uy * r2
+    mx, my = (ax + bx) / 2, (ay + by) / 2
+    for rr, cor, al in ((r2 * 0.9, (255, 70, 20), 110), (r2 * 0.5, (150, 255, 160), 170), (r2 * 0.22, (240, 255, 240), 230)):
+        _brilho(rgba, mx, my, rr, cor, al)
+    arcos = Image.new("RGBA", (W, H), (0, 0, 0, 0))         # arcos elétricos pulando de uma Terra para a outra
+    da = ImageDraw.Draw(arcos)
     rnd0 = random.Random(8)
-    for k in range(16):                                      # destroços e raios saindo do impacto
-        a = rnd0.uniform(0, 2 * math.pi)
-        px, py = mx, my
-        for _ in range(5):
-            a += rnd0.uniform(-0.6, 0.6)
-            nx, ny = px + math.cos(a) * r2 * 0.12, py + math.sin(a) * r2 * 0.12
-            dl.line((px, py, nx, ny), fill=(255, 235, 180), width=5)
-            px, py = nx, ny
-    _cidade(rgba, 1.0, True, 0.15, 0.62)                    # prédios mais baixos: as Terras e os rostos aparecem
+    for k in range(7):
+        off = (k - 3) * r2 * 0.13
+        px0, py0 = ax - uy * off, ay + ux * off
+        px1, py1 = bx - uy * off * 0.8, by + ux * off * 0.8
+        pts = [(px0, py0)]
+        for q in range(1, 6):
+            u = q / 6
+            pts.append((px0 + (px1 - px0) * u + rnd0.uniform(-6, 6), py0 + (py1 - py0) * u + rnd0.uniform(-6, 6)))
+        pts.append((px1, py1))
+        for w_, al in ((16, 70), (6, 200), (2, 255)):
+            da.line(pts, fill=(200, 255, 210, al), width=w_, joint="curve")
+    rgba.alpha_composite(arcos.filter(ImageFilter.GaussianBlur(3)))
+    rgba.alpha_composite(arcos)
+    _cidade(rgba, 1.0, True, 0.15, 0.62)
     raios = Image.new("RGBA", (W, H), (0, 0, 0, 0))           # raios verdes de magia descendo na cidade
     dr = ImageDraw.Draw(raios)
     rnd = random.Random(4)
-    for k, alvo in enumerate((W * 0.66, W * 0.80, W * 0.95)):
-        sx, sy = cx + (-0.25 + k * 0.32) * R, cy + R * (0.55 + k * 0.05)
-        ty = H * (0.66 + k * 0.03)
+    for k, alvo in enumerate((W * 0.74, W * 0.86, W * 0.97)):
+        sx, sy = cx + (-0.25 + k * 0.32) * R, cy + R * (0.75 + k * 0.05)
+        ty = H * (0.72 + k * 0.02)
         pts = [(sx, sy)]
-        for q in range(1, 10):
-            u = q / 9
-            pts.append((sx + (alvo - sx) * u + (rnd.uniform(-38, 38) if q < 9 else 0), sy + (ty - sy) * u))
-        for w_, a in ((40, 60), (18, 150), (7, 255)):
-            dr.line(pts, fill=(150, 255, 160, a), width=w_, joint="curve")
+        for q in range(1, 8):
+            u = q / 7
+            pts.append((sx + (alvo - sx) * u + (rnd.uniform(-30, 30) if q < 7 else 0), sy + (ty - sy) * u))
+        for w_, al in ((36, 60), (16, 150), (6, 255)):
+            dr.line(pts, fill=(150, 255, 160, al), width=w_, joint="curve")
     rgba.alpha_composite(raios.filter(ImageFilter.GaussianBlur(2)))
     rgba.alpha_composite(raios)
-    for k, alvo in enumerate((W * 0.66, W * 0.80, W * 0.95)):   # pontos de impacto pegando fogo
-        _brilho(rgba, alvo, H * (0.66 + k * 0.03), 110, (150, 255, 160), 230)
-        _brilho(rgba, alvo, H * (0.67 + k * 0.03), 70, (255, 140, 50), 220)
+    for k, alvo in enumerate((W * 0.74, W * 0.86, W * 0.97)):
+        _brilho(rgba, alvo, H * (0.72 + k * 0.02), 100, (150, 255, 160), 230)
+        _brilho(rgba, alvo, H * (0.73 + k * 0.02), 64, (255, 140, 50), 220)
     som = Image.new("RGBA", (W, H), (0, 0, 0, 0))             # escurece a esquerda para o texto
     ds = ImageDraw.Draw(som)
-    for k in range(70):
-        ds.rectangle((k * 13, 0, k * 13 + 13, H), fill=(4, 6, 20, int(235 * (1 - k / 70))))
+    for k in range(60):
+        ds.rectangle((k * 13, 0, k * 13 + 13, H), fill=(4, 6, 20, int(235 * (1 - k / 60))))
     rgba.alpha_composite(som)
+
+    def alerta(img, x, y, lado, giro=0.0):                  # placa de atenção: triângulo amarelo com "!"
+        t = int(lado * 1.4)
+        pl = Image.new("RGBA", (t, t), (0, 0, 0, 0))
+        dp = ImageDraw.Draw(pl)
+        c, h_ = t / 2, lado * 0.866
+        tri = [(c, c - h_ * 0.62), (c + lado / 2, c + h_ * 0.38), (c - lado / 2, c + h_ * 0.38)]
+        dp.polygon(tri, fill=(255, 205, 0), outline=(15, 15, 20), width=max(6, int(lado * 0.07)))
+        dp.text((c, c + h_ * 0.05), "!", font=_f(int(lado * 0.62)), fill=(15, 15, 20), anchor="mm")
+        pl = pl.rotate(giro, resample=Image.BICUBIC)
+        sombra = Image.new("RGBA", (t, t), (0, 0, 0, 0))
+        sombra.putalpha(pl.getchannel("A").point(lambda v: int(v * 0.6)))
+        img.alpha_composite(sombra.filter(ImageFilter.GaussianBlur(8)), (int(x - t / 2 + 6), int(y - t / 2 + 8)))
+        img.alpha_composite(pl, (int(x - t / 2), int(y - t / 2)))
+
     d = ImageDraw.Draw(rgba)
-    linhas = (r.get("thumb_texto") or "OUTRA TERRA|NO CÉU").split("|")
-    cores = {2: [BRANCO, AMARELO], 3: [BRANCO, BRANCO, AMARELO]}.get(len(linhas), [BRANCO, AMARELO, BRANCO, AMARELO])
-    tams = []
-    import re
-    limpo = [re.sub(r"[{}]", "", x) for x in linhas]       # {TRECHO} = trecho em verde (cor do Doutor Destino)
-    for txt in limpo:                                       # cada linha no maior tamanho que cabe na metade esquerda
-        px = 200
-        while d.textlength(txt, font=_f(px)) > W * float(r.get("thumb_largura", 0.58)) and px > 60:
-            px -= 4
-        tams.append(px)
-    if len(linhas) > 2:                                     # várias linhas: tamanho parecido entre elas (mais limpo)
-        base = min(tams[:-1])
-        tams = [min(t, int(base * 1.15)) for t in tams[:-1]] + [min(tams[-1], int(base * 1.35))]
-    altura = sum(int(t * 1.08) for t in tams)
-    y = max(250, (H - altura) / 2 + 20)
-    larg_max = max(d.textlength(t, font=_f(px)) for t, px in zip(limpo, tams))
-    cx = 70 + larg_max / 2                                  # bloco centralizado: cada linha centrada no mesmo eixo
-    for txt, px, cor, lp in zip(linhas, tams, cores, limpo):
-        x = cx - d.textlength(lp, font=_f(px)) / 2
-        for k, parte in enumerate(re.split(r"[{}]", txt)):  # partes ímpares estavam entre chaves: verde
-            if not parte:
-                continue
-            c = (90, 235, 120) if k % 2 == 1 else cor
-            d.text((x, y), parte, font=_f(px), fill=c, stroke_width=max(8, px // 14), stroke_fill=(10, 10, 20))
-            x += d.textlength(parte, font=_f(px))
-        y += int(px * 1.08)
-    selo = str(r.get("thumb_selo") or "DOUTOR DESTINO · SEM SPOILER")
-    lw = d.textlength(selo, font=_f(54)) + 80
-    sy = y - altura - 140                                   # selo logo acima do bloco, no mesmo eixo
-    d.rounded_rectangle((cx - lw / 2, sy, cx + lw / 2, sy + 100), radius=26, fill=(215, 35, 35))
-    d.text((cx, sy + 50), selo, font=_f(54), fill=BRANCO, anchor="mm")
-    lw = d.textlength("E SE FOSSE REAL?", font=_f(44)) + 68
-    d.rounded_rectangle((cx - lw / 2, y + 30, cx + lw / 2, y + 110), radius=40, fill=(40, 120, 230))
-    d.text((cx, y + 70), "E SE FOSSE REAL?", font=_f(44), fill=BRANCO, anchor="mm")
+    palavra = str(r.get("thumb_texto") or "INCURSÃO").replace("{", "").replace("}", "").replace("|", " ")
+    px = 230
+    while d.textlength(palavra, font=_f(px)) > W * 0.37 and px > 60:
+        px -= 4
+    larg = d.textlength(palavra, font=_f(px))
+    tx, ty = 60, H * 0.42
+    mx_t = tx + larg / 2
+    d.text((tx + 8, ty + 10), palavra, font=_f(px), fill=(120, 0, 0), stroke_width=px // 12, stroke_fill=(120, 0, 0))
+    d.text((tx, ty), palavra, font=_f(px), fill=(255, 205, 0), stroke_width=px // 12, stroke_fill=(10, 10, 20))
+    lado = int(px * 0.85)                                   # fileira de placas de atenção sobre a palavra
+    for k in range(3):
+        alerta(rgba, mx_t + (k - 1) * lado * 1.35, ty - lado * 0.62, lado if k == 1 else int(lado * 0.82),
+               (k - 1) * -8)
+    alerta(rgba, mx_t - larg * 0.36, ty + px * 1.55, int(lado * 0.6), 12)   # placas espalhadas
+    alerta(rgba, mx_t + larg * 0.36, ty + px * 1.55, int(lado * 0.6), -12)
+    alerta(rgba, W * 0.97, H * 0.10, int(lado * 0.55), -14)
+    d = ImageDraw.Draw(rgba)
+    lw = d.textlength("E SE FOSSE REAL?", font=_f(44)) + 68     # selo do canal entre as placas de baixo
+    by0 = ty + px * 1.55 - 40
+    d.rounded_rectangle((mx_t - lw / 2, by0, mx_t + lw / 2, by0 + 80), radius=40, fill=(40, 120, 230))
+    d.text((mx_t, by0 + 40), "E SE FOSSE REAL?", font=_f(44), fill=BRANCO, anchor="mm")
+    # balão de fala saindo da Latvéria
+    bal = str(r.get("thumb_balao") or "DOUTOR DESTINO|CHEGOU").split("|")
+    fp = [_f(64), _f(80)]
+    lb = max(d.textlength(t, font=f) for t, f in zip(bal, fp)) + 110
+    hb = 64 + 80 + 76
+    bx0, by0 = cx - R * 0.95 - lb, H * 0.03
+    ponta = (cx - R * 0.80, cy - R * 0.30)
+    d.polygon([(bx0 + lb * 0.66, by0 + hb - 6), (bx0 + lb + 6, by0 + hb * 0.45), (ponta[0] + 8, ponta[1] + 10)], fill=(15, 15, 20))
+    d.rounded_rectangle((bx0, by0, bx0 + lb, by0 + hb), radius=70, fill=(15, 15, 20))
+    d.polygon([(bx0 + lb * 0.70, by0 + hb - 30), (bx0 + lb - 24, by0 + hb * 0.5),
+               ponta], fill=BRANCO)
+    d.rounded_rectangle((bx0 + 10, by0 + 10, bx0 + lb - 10, by0 + hb - 10), radius=62, fill=BRANCO)
+    yy = by0 + 34
+    for t, f, c in zip(bal, fp, [(30, 150, 60), (200, 20, 20)]):
+        d.text((bx0 + lb / 2, yy + f.size / 2), t, font=f, fill=c, anchor="mm")
+        yy += f.size + 8
     destino.parent.mkdir(parents=True, exist_ok=True)
     rgba.convert("RGB").resize((1280, 720), Image.LANCZOS).save(destino, quality=92)
     return destino
