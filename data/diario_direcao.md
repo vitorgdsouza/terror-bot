@@ -988,3 +988,11 @@
 - **Aprendizado (Revisor):** gato `deitado` + `perto` deixa os olhos na altura da legenda mesmo com `foco [0.5, 0.78, 1.4]`; use `sentado`. A `sala` no estilo VHS fica escura demais para um gato `medio`; prefira `porta_entrada` ou um cenário mais claro.
 - **Para a rodada das 07h23 de amanhã:** produzir **dom 13/12** (isca + protocolo).
 - **Ferramenta:** clone novo em /home/claude/terror-bot-git (add_repo não existe na sessão; o clone funcionou direto). Roteirista como subagente; os outros papéis em sequência.
+
+## 09/12 (10h53): rodada de revisão e fila (modo autônomo)
+- **Revisor:** nenhum render novo. Todos os roteiros "renderizado" já têm vídeo na fila (os últimos, nº 46 e 47, viraram os vídeos 48 e 49 na rodada da manhã). Nada "renderizando"; os últimos runs do `refazer-video.yml` são do ESFR, todos concluídos.
+- **Publicador:** nada novo para pôr na fila. **Fila com 7 itens (3 iscas e 4 principais): cobre hoje às 18h47 até sáb 12/12.** Os 3 dias estão cobertos, então não disparei render. O único pendente continua sendo o longo nº 29 (sem faixa; a prévia vai ao Vitor antes).
+- **Roteirista:** nada a refazer (sem veto do Vitor).
+- **Mesa do Gerente:** sem mudança (nada entrou na fila).
+- **Aviso no Telegram:** não mandado.
+- **Para a rodada das 07h23 de amanhã:** produzir **dom 13/12** (isca + protocolo).
