@@ -8,14 +8,18 @@
   "voz": "Puck",
   "falantes": {
     "Terra": "Puck",
-    "Vingadores": "Kore"
+    "Vingadores": "Kore",
+    "Mutante": "Orus",
+    "Quarteto": "Zephyr",
+    "Latveria": "Algenib",
+    "Teia": "Sadachbia"
   },
   "legenda_topo": true,
   "canal": "esfr",
   "trilha": "propria",
   "trilha_estilo": "laboratorio",
   "trilha_volume": 0.22,
-  "tomadas": 3,
+  "tomadas": 2,
   "titulo": "A Terra dos Vingadores apareceu no céu",
   "titulo_youtube": "INCURSÃO: a Terra dos VINGADORES chegou. Só cabe UMA 🌍💥 #DoutorDestino",
   "legenda_post": "SEM SPOILERS de Vingadores: Doutor Destino: só quadrinhos e ciência 🌍🌍\n\nA Terra dos Vingadores apareceu no nosso céu… e avisou que só cabe uma 😨\n\n🌌 Incursão: nos quadrinhos da Marvel (Jonathan Hickman, 2012–2015), duas Terras de universos diferentes passam a ocupar o mesmo lugar. Em cerca de 8 horas, uma delas precisa ser destruída. Se nenhuma for, os dois universos acabam.\n🔬 Na vida real, ninguém sabe se existe multiverso: muitos mundos, branas e inflação eterna são hipóteses sérias, mas sem prova.\n🌊 Se uma Terra inteira chegasse mais perto que a Lua, as marés ficariam dezenas de vezes mais fortes: a Terra tem cerca de 81 vezes a massa da Lua.\n🌀 E não seriam só duas: nos quadrinhos, Terras de vários universos se chocam umas com as outras.\n\nVocê apertaria o botão? Responde aqui embaixo 👇\nO vídeo completo, com as 8 horas no Brasil, sai hoje às 19h no canal.\n\n#DoutorDestino #Multiverso #ESeFosseReal #incursao #marvel #ciencia #espaco #terra #shorts",
@@ -92,8 +96,8 @@
       ]
     },
     {
-      "fala": "Vingadores",
-      "narracao": "E não sou só eu. Tem Terra de todo jeito vindo pra cima.",
+      "fala": "Mutante",
+      "narracao": "Duas? Olha em volta. Tem Terra de todo jeito vindo pra cima.",
       "quadro": "conversa",
       "modo": "aberto",
       "astros": [
@@ -105,7 +109,7 @@
           "raiva",
           [
             0.9,
-            0.1
+            0.2
           ]
         ],
         [
@@ -113,7 +117,7 @@
           540,
           300,
           120,
-          "choque",
+          "malicia",
           [
             0,
             0.6
@@ -137,8 +141,8 @@
           210,
           "choque",
           [
-            0.8,
-            -0.3
+            -0.6,
+            -0.6
           ]
         ],
         [
@@ -157,12 +161,153 @@
       "pilula": "heróis de universos diferentes, frente a frente",
       "cor": "amarelo",
       "fortes": [
-        "Terra"
+        "todo",
+        "jeito"
       ]
     },
     {
-      "fala": "Vingadores",
-      "narracao": "Tem até galhos do tempo tentando segurar a gente. Mas o destino é cruel. E olha quem chegou.",
+      "fala": "Quarteto",
+      "narracao": "E ninguém aqui vai sumir sem briga.",
+      "quadro": "conversa",
+      "modo": "aberto",
+      "astros": [
+        [
+          "terra_mutante",
+          200,
+          430,
+          140,
+          "raiva",
+          [
+            0.9,
+            0.1
+          ]
+        ],
+        [
+          "terra2",
+          540,
+          300,
+          120,
+          "malicia",
+          [
+            0.3,
+            0.6
+          ]
+        ],
+        [
+          "terra_quarteto",
+          880,
+          430,
+          140,
+          "raiva",
+          [
+            -0.9,
+            0.1
+          ]
+        ],
+        [
+          "terra",
+          320,
+          880,
+          210,
+          "choque",
+          [
+            0.6,
+            -0.6
+          ]
+        ],
+        [
+          "terra_616",
+          800,
+          880,
+          190,
+          "malicia",
+          [
+            0.3,
+            -0.8
+          ]
+        ]
+      ],
+      "titulo": "ninguém quer sumir",
+      "pilula": "cada Terra quer salvar o próprio universo",
+      "cor": "vermelho",
+      "fortes": [
+        "briga"
+      ]
+    },
+    {
+      "fala": "Latveria",
+      "narracao": "Podem tentar segurar com os galhos do tempo... mas o destino é cruel.",
+      "quadro": "conversa",
+      "modo": "aberto",
+      "astros": [
+        [
+          "terra_mutante",
+          200,
+          430,
+          140,
+          "choque",
+          [
+            0.4,
+            -0.6
+          ]
+        ],
+        [
+          "terra2",
+          540,
+          300,
+          120,
+          "malicia",
+          [
+            0,
+            0.7
+          ]
+        ],
+        [
+          "terra_quarteto",
+          880,
+          430,
+          140,
+          "choque",
+          [
+            -0.4,
+            -0.6
+          ]
+        ],
+        [
+          "terra",
+          320,
+          880,
+          210,
+          "choque",
+          [
+            0.5,
+            -0.8
+          ]
+        ],
+        [
+          "terra_616",
+          800,
+          880,
+          190,
+          "raiva",
+          [
+            -0.5,
+            -0.8
+          ]
+        ]
+      ],
+      "galhos": true,
+      "titulo": "o destino é cruel",
+      "pilula": "nem os galhos do tempo seguram",
+      "cor": "vermelho",
+      "fortes": [
+        "destino",
+        "cruel"
+      ]
+    },
+    {
+      "fala": "Teia",
+      "narracao": "Ei! Alguém me explica o que tá acontecendo?",
       "quadro": "conversa",
       "modo": "aberto",
       "astros": [
@@ -235,15 +380,14 @@
       ],
       "deriva": [
         0,
-        170
+        190
       ],
       "galhos": true,
-      "titulo": "o destino é cruel",
-      "pilula": "nem os galhos do tempo seguram",
-      "cor": "vermelho",
+      "titulo": "chegou mais uma",
+      "pilula": "e a festa nem começou",
+      "cor": "amarelo",
       "fortes": [
-        "destino",
-        "cruel"
+        "Ei"
       ]
     },
     {

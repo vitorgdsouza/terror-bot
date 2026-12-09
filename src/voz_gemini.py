@@ -215,6 +215,43 @@ def escolher_estilo(roteiro: dict, cfg_voz: dict) -> str:
     return clima if clima in estilos else cfg_voz.get("estilo_padrao", estilos[-1])
 
 
+def _dialogo_varias_vozes(cenas_r: list, textos: list, falantes: dict, bruto: Path, pasta: Path, tomada: int) -> None:
+    """Diálogo com 3 ou mais personagens: junta cenas seguidas em trechos de no máximo 2 vozes, narra cada trecho
+    num pedido (multi-voz quando são 2, voz única quando é 1) e emenda tudo com um respiro curto entre os trechos."""
+    trechos, atual, quem = [], [], []
+    for c, t in zip(cenas_r, textos):
+        f = c.get("fala")
+        if f not in quem and len(quem) == 2:
+            trechos.append((atual, quem))
+            atual, quem = [], []
+        if f not in quem:
+            quem.append(f)
+        atual.append((f, t))
+    if atual:
+        trechos.append((atual, quem))
+    partes = []
+    for k, (linhas, quem) in enumerate(trechos):
+        arq = pasta / f"trecho_{tomada}_{k}.wav"
+        if len(quem) == 2:
+            sintetizar("\n".join(f"{f}: {t}" for f, t in linhas), arq, "", "conversa", {q: falantes[q] for q in quem})
+        else:
+            sintetizar(" ".join(t for _, t in linhas), arq, falantes[quem[0]], "conversa")
+        partes.append(arq)
+    lista = pasta / f"trechos_{tomada}.txt"
+    silencio = pasta / "respiro.wav"
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "lavfi", "-i", "anullsrc=r=24000:cl=mono", "-t", "0.3",
+                    str(silencio)], check=True)
+    linhas_txt = []
+    for i, a in enumerate(partes):
+        if i:
+            linhas_txt.append(f"file '{silencio.name}'")
+        linhas_txt.append(f"file '{a.name}'")
+    lista.write_text("\n".join(linhas_txt) + "\n", encoding="utf-8")
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", lista.name,
+                    "-ar", "24000", "-ac", "1", str(bruto.resolve())], check=True, cwd=pasta)
+    log(f"Diálogo com {len(falantes)} vozes em {len(trechos)} pedidos")
+
+
 def narrar_roteiro(roteiro: dict, cfg: dict, pasta: Path) -> list[dict]:
     """Narra o episódio num pedido só (economiza a cota grátis), alinha as palavras e corta por cena."""
     from .voz import _tratar
@@ -243,7 +280,9 @@ def narrar_roteiro(roteiro: dict, cfg: dict, pasta: Path) -> list[dict]:
         candidato = pasta / f"narracao_{tomada}.wav"
         try:
             falantes = roteiro.get("falantes")
-            if falantes:                                   # "Os astros conversam": diálogo com 2 vozes
+            if falantes and len(falantes) > 2:             # mais de 2 vozes: o Gemini aceita só 2 por pedido
+                _dialogo_varias_vozes(roteiro["cenas"], cenas, falantes, bruto, pasta, tomada)
+            elif falantes:                                 # "Os astros conversam": diálogo com 2 vozes
                 texto = "\n".join(f"{c.get('fala')}: {t}" for c, t in zip(roteiro["cenas"], cenas))
                 sintetizar(texto, bruto, voz, "conversa", falantes)
             else:
