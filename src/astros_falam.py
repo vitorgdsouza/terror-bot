@@ -60,6 +60,15 @@ def astro(nome: str, R: int) -> Image.Image:
         return sol(R)
     if nome == "gigante":
         return sol(R, 1.0)
+    if nome == "terra2":                                      # a Terra de OUTRO universo: mesma Terra, tons roxo-azulados
+        t = terra(R)
+        a = t.getchannel("A")
+        h, s_, v = t.convert("RGB").convert("HSV").split()
+        h = h.point(lambda x: (x + 34) % 256)                 # azul -> violeta, verde -> ciano
+        s_ = s_.point(lambda x: min(255, int(x * 1.15)))
+        out = Image.merge("HSV", (h, s_, v)).convert("RGB").transpose(Image.FLIP_LEFT_RIGHT)
+        out.putalpha(a.transpose(Image.FLIP_LEFT_RIGHT))
+        return out
     if nome in ("marte", "marte_azul"):                     # textura do vídeo longo (planetas.py), com o norte para cima
         from .planetas import _globo
         return _globo(nome, R, 0.0, inclina=0.35)
@@ -201,7 +210,7 @@ def _piscada(t: float, n: int) -> float:
     return max(0.0, 1 - abs(f - 0.09) / 0.09) if f < 0.18 else 0.0
 
 
-NOMES = {"terra": "terra", "lua": "lua", "sol": "sol", "gigante": "gigante", "marte": "marte"}
+NOMES = {"terra": "terra", "lua": "lua", "sol": "sol", "gigante": "gigante", "marte": "marte", "outra terra": "terra2", "outra": "terra2"}
 
 
 def q_conversa(img: Image.Image, cena: dict, t: float, dur: float, n: int, p=None) -> None:
@@ -244,6 +253,20 @@ def _desenha(img: Image.Image, cena: dict, t: float, dur: float, n: int) -> None
     img.alpha_composite(a, (int(cx - a.width / 2), int(cy - a.height / 2)))
     amp = 0.0 if cena.get("ouvindo") else _amp_boca(palavras, t)
     rosto(img, cx, cy, R, cena.get("expr", "fala"), tuple(cena.get("olhar", (0, 0))), amp, _piscada(t, n))
+    if cena.get("botao"):                                   # o botão vermelho do dilema sobe do pé da tela
+        _botao(img, W / 2, H - 135 + max(0.0, 1 - t / 0.5) * 300, t)
+
+
+def _botao(img: Image.Image, x: float, y: float, t: float) -> None:
+    d = ImageDraw.Draw(img)
+    brilho = 0.5 + 0.5 * math.sin(t * 6)
+    halo = Image.new("RGBA", img.size, (0, 0, 0, 0))
+    ImageDraw.Draw(halo).ellipse((x - 260, y - 150, x + 260, y + 130), fill=(255, 40, 40, int(70 + 60 * brilho)))
+    img.alpha_composite(halo.filter(ImageFilter.GaussianBlur(40)))
+    d.rounded_rectangle((x - 210, y + 10, x + 210, y + 110), 30, fill=(60, 62, 72), outline=(20, 20, 26), width=6)
+    d.ellipse((x - 150, y - 70, x + 150, y + 60), fill=(150, 15, 20), outline=(20, 10, 12), width=6)
+    d.ellipse((x - 150, y - 110, x + 150, y + 30), fill=(235, 40, 40), outline=(20, 10, 12), width=6)
+    d.ellipse((x - 90, y - 92, x - 10, y - 60), fill=(255, 150, 150))
 
 
 def quadro_fala(quem: str, expr: str, linhas, olhar=(0, 0), lado: int = 0) -> Image.Image:

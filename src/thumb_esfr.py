@@ -3,6 +3,7 @@
 Usa um quadro do próprio vídeo (a cena marcada com "thumb": true, ou a primeira cena com desenho) e escreve por cima
 a frase curta de "thumb_texto" (ex.: "PULARIA|NESSE BURACO?"), em branco e amarelo, com o selo do canal embaixo.
 """
+import math
 from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageEnhance, ImageFilter, ImageFont
@@ -61,7 +62,7 @@ def _ceu(W: int, H: int) -> Image.Image:
     return img
 
 
-ARTE_HORIZONTAL = {"conversa", "venus", "lua_some", "sem_traje", "buraco_negro", "fermi", "bussola", "sinal", "megatsunami", "raio", "tunguska"}                               # artes que têm composição própria em 16:9
+ARTE_HORIZONTAL = {"incursao", "conversa", "venus", "lua_some", "sem_traje", "buraco_negro", "fermi", "bussola", "sinal", "megatsunami", "raio", "tunguska"}                               # artes que têm composição própria em 16:9
 
 
 def arte(r: dict, W: int = 1080, H: int = 1920) -> Image.Image:
@@ -118,6 +119,36 @@ def arte(r: dict, W: int = 1080, H: int = 1920) -> Image.Image:
         lu = lua(r2)
         img.alpha_composite(lu, (lx - lu.width // 2, ly - lu.height // 2))
         rosto(img, lx, ly, r2, "triste", (-0.7, 0.3))
+    elif tipo == "incursao":                                    # duas Terras quase se tocando, faíscas no ponto de contato
+        import math
+        from .astros_falam import astro, rosto
+        deitada = W > H
+        R = int(H * 0.235) if deitada else int(W * 0.30)
+        a, b = astro("terra", R), astro("terra2", R)
+        (ax, ay), (bx, by) = (((int(W * 0.64), int(H * 0.64)), (int(W * 0.85), int(H * 0.38))) if deitada
+                              else ((int(W * 0.36), int(H * 0.72)), (int(W * 0.70), int(H * 0.45))))
+        img.alpha_composite(b, (bx - b.width // 2, by - b.height // 2))
+        rosto(img, bx + (bx - ax) * 0.12, by + (by - ay) * 0.12, R * 0.85, "malicia", (-0.6, 0.5))
+        img.alpha_composite(a, (ax - a.width // 2, ay - a.height // 2))
+        rosto(img, ax - (bx - ax) * 0.12, ay - (by - ay) * 0.12, R * 0.85, "choque", (0.6, -0.6))
+        mx, my = (ax + bx) / 2, (ay + by) / 2                   # ponto de contato: fogo e raios
+        fogo = Image.new("RGBA", img.size, (0, 0, 0, 0))
+        df = ImageDraw.Draw(fogo)
+        df.ellipse((mx - R * 0.55, my - R * 0.55, mx + R * 0.55, my + R * 0.55), fill=(255, 90, 30, 170))
+        df.ellipse((mx - R * 0.3, my - R * 0.3, mx + R * 0.3, my + R * 0.3), fill=(255, 170, 60, 230))
+        df.ellipse((mx - R * 0.14, my - R * 0.14, mx + R * 0.14, my + R * 0.14), fill=(255, 245, 210, 255))
+        img.alpha_composite(fogo.filter(ImageFilter.GaussianBlur(R * 0.12)))
+        dr = ImageDraw.Draw(img)
+        import random
+        rnd = random.Random(5)
+        for k in range(9):
+            ang = rnd.uniform(0, 2 * math.pi)
+            px, py = mx, my
+            for _ in range(5):
+                ang += rnd.uniform(-0.6, 0.6)
+                nx, ny = px + math.cos(ang) * R * 0.1, py + math.sin(ang) * R * 0.1
+                dr.line((px, py, nx, ny), fill=(255, 230, 160), width=max(3, R // 70))
+                px, py = nx, ny
     elif tipo == "lua_some":
         _lua_some(img, W, H)
     elif tipo == "sem_traje":

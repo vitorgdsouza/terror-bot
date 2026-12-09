@@ -1,0 +1,263 @@
+{
+  "formato": "voce",
+  "paleta": "ciencia",
+  "parte": "E SE...",
+  "tipo": "conversa",
+  "serie": "Os astros conversam",
+  "clima": "tenso",
+  "voz": "Puck",
+  "falantes": {
+    "Terra": "Puck",
+    "Outra": "Kore"
+  },
+  "legenda_topo": true,
+  "canal": "esfr",
+  "trilha": "propria",
+  "trilha_estilo": "laboratorio",
+  "trilha_volume": 0.22,
+  "tomadas": 3,
+  "titulo": "A Terra de outro universo apareceu no céu",
+  "titulo_youtube": "INCURSÃO: a outra TERRA chegou. Você aperta o botão? 🌍🌍 #DoutorDestino",
+  "legenda_post": "SEM SPOILERS de Vingadores: Doutor Destino: só quadrinhos e ciência 🌍🌍\n\nA Terra de outro universo apareceu no céu… e a nossa Terra não gostou nada 😨\n\n🌌 Incursão: nos quadrinhos da Marvel (Jonathan Hickman, 2012–2015), duas Terras de universos diferentes passam a ocupar o mesmo lugar. Em cerca de 8 horas, uma delas precisa ser destruída. Se nenhuma for, os dois universos acabam.\n🔬 Na vida real, ninguém sabe se existe multiverso: muitos mundos, branas e inflação eterna são hipóteses sérias, mas sem prova.\n🌊 Se uma Terra inteira chegasse mais perto que a Lua, as marés ficariam dezenas de vezes mais fortes: a Terra tem cerca de 81 vezes a massa da Lua.\n🛰️ E os satélites, inclusive os do GPS, sairiam da rota.\n\nVocê apertaria o botão? Responde aqui embaixo 👇\nO vídeo completo, com as 8 horas no Brasil, sai hoje às 19h no canal.\n\n#DoutorDestino #Multiverso #ESeFosseReal #incursao #marvel #ciencia #espaco #terra #shorts",
+  "thumb_arte": "incursao",
+  "thumb_texto": "INCURSÃO:|8 HORAS",
+  "cenas": [
+    {
+      "fala": "Outra",
+      "quem": "terra2",
+      "narracao": "Oi. Eu sou você. De outro universo.",
+      "quadro": "conversa",
+      "expr": "feliz",
+      "olhar": [
+        -0.5,
+        0.3
+      ],
+      "thumb": true,
+      "fortes": [
+        "outro",
+        "universo"
+      ]
+    },
+    {
+      "fala": "Terra",
+      "narracao": "Como assim?! Por que você tá tão perto?",
+      "quadro": "conversa",
+      "expr": "choque",
+      "olhar": [
+        0.5,
+        -0.3
+      ],
+      "fortes": [
+        "perto"
+      ]
+    },
+    {
+      "fala": "Outra",
+      "narracao": "Nos quadrinhos da Marvel, isso tem nome: Incursão. Duas Terras no mesmo lugar.",
+      "quadro": "conversa",
+      "modo": "aberto",
+      "astros": [
+        [
+          "terra",
+          330,
+          840,
+          270,
+          "choque"
+        ],
+        [
+          "terra2",
+          820,
+          520,
+          230,
+          "fala"
+        ]
+      ],
+      "deriva": [
+        -14,
+        10
+      ],
+      "titulo": "incursão",
+      "pilula": "duas Terras no mesmo lugar",
+      "cor": "vermelho",
+      "fortes": [
+        "Incursão"
+      ]
+    },
+    {
+      "fala": "Outra",
+      "quem": "terra2",
+      "narracao": "Em 8 horas, uma de nós precisa sumir.",
+      "quadro": "conversa",
+      "expr": "triste",
+      "olhar": [
+        -0.4,
+        0.4
+      ],
+      "fortes": [
+        "8",
+        "horas",
+        "sumir"
+      ]
+    },
+    {
+      "fala": "Terra",
+      "narracao": "Senão?",
+      "quadro": "conversa",
+      "expr": "choque",
+      "olhar": [
+        0.5,
+        -0.2
+      ]
+    },
+    {
+      "fala": "Outra",
+      "quem": "terra2",
+      "narracao": "Senão os dois universos acabam. Tudo.",
+      "quadro": "conversa",
+      "expr": "triste",
+      "olhar": [
+        -0.3,
+        0.5
+      ],
+      "fortes": [
+        "dois",
+        "universos"
+      ]
+    },
+    {
+      "fala": "Terra",
+      "narracao": "E na vida real?",
+      "quadro": "conversa",
+      "expr": "fala",
+      "olhar": [
+        0.4,
+        -0.3
+      ]
+    },
+    {
+      "fala": "Outra",
+      "narracao": "Ninguém sabe se existe multiverso. Mas se eu chegasse mais perto que a sua Lua, as suas marés iam ficar dezenas de vezes mais fortes.",
+      "quadro": "conversa",
+      "modo": "aberto",
+      "astros": [
+        [
+          "terra",
+          360,
+          840,
+          280,
+          "choque"
+        ],
+        [
+          "lua",
+          880,
+          930,
+          46,
+          "choque"
+        ],
+        [
+          "terra2",
+          790,
+          500,
+          220,
+          "fala"
+        ]
+      ],
+      "deriva": [
+        -8,
+        6
+      ],
+      "titulo": "marés muito mais fortes",
+      "pilula": "uma Terra tem 81 vezes a massa da Lua",
+      "cor": "ciano",
+      "fortes": [
+        "marés"
+      ]
+    },
+    {
+      "fala": "Outra",
+      "narracao": "E os satélites do seu GPS iam sair do lugar.",
+      "quadro": "conversa",
+      "modo": "aberto",
+      "astros": [
+        [
+          "terra",
+          420,
+          860,
+          300,
+          "choque"
+        ],
+        [
+          "terra2",
+          820,
+          470,
+          200,
+          "malicia"
+        ]
+      ],
+      "deriva": [
+        -6,
+        4
+      ],
+      "titulo": "sem GPS",
+      "pilula": "os satélites saem da rota",
+      "cor": "vermelho",
+      "fortes": [
+        "GPS"
+      ]
+    },
+    {
+      "fala": "Terra",
+      "narracao": "Quem aí tá do meu lado? Deixa um like pra mim.",
+      "quadro": "conversa",
+      "expr": "triste",
+      "olhar": [
+        0,
+        0.6
+      ],
+      "fortes": [
+        "like"
+      ]
+    },
+    {
+      "fala": "Outra",
+      "quem": "terra2",
+      "narracao": "Do lado de cá também tem gente. Com cachorro, com mãe, com medo.",
+      "quadro": "conversa",
+      "expr": "triste",
+      "olhar": [
+        -0.5,
+        0.2
+      ],
+      "fortes": [
+        "medo"
+      ]
+    },
+    {
+      "fala": "Terra",
+      "narracao": "E do lado de cá... tem um botão.",
+      "quadro": "conversa",
+      "expr": "malicia",
+      "olhar": [
+        0,
+        0.7
+      ],
+      "botao": true,
+      "fortes": [
+        "botão"
+      ]
+    },
+    {
+      "fala": "Terra",
+      "narracao": "Espera. Antes de eu decidir... quem é você, afinal?",
+      "quadro": "conversa",
+      "expr": "fala",
+      "olhar": [
+        0.6,
+        -0.4
+      ],
+      "fortes": [
+        "quem"
+      ]
+    }
+  ]
+}
