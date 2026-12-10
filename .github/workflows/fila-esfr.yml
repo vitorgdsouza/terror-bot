@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
     inputs:
       acao:
-        description: "postar (padrão) | aviso (manda o texto abaixo no Telegram) | telegram (manda o próximo da fila no Telegram para postar à mão, sem postar) | testar (confere a conexão com o canal) | thumbs (troca a thumb dos vídeos cujo título contém o texto abaixo) | agendar (sobe o próximo da fila direto no YouTube, agendado para o horário em texto, ex.: 2026-11-26T19:17:00Z) | escopo | analise (raio-X: impressões e cliques da thumb, retenção, origem)"
+        description: "postar (padrão) | aviso (manda o texto abaixo no Telegram) | telegram (manda o próximo da fila no Telegram para postar à mão, sem postar) | testar (confere a conexão com o canal) | thumbs (troca a thumb dos vídeos cujo título contém o texto abaixo) | agendar (sobe o próximo da fila direto no YouTube, agendado para o horário em texto, ex.: 2026-11-26T19:17:00Z) | escopo | assistir (manda no Telegram o vídeo do render cujo run_id está em texto, só para ver) | analise (raio-X: impressões e cliques da thumb, retenção, origem)"
         default: postar
       turno:
         description: "postar: manha (isca) ou tarde (principal)"
@@ -118,7 +118,7 @@ jobs:
         run: python -m src.fila aviso
       - name: Qual é o próximo
         id: prox
-        if: github.event.inputs.acao != 'aviso' && github.event.inputs.acao != 'testar' && github.event.inputs.acao != 'thumbs' && github.event.inputs.acao != 'escopo' && github.event.inputs.acao != 'status' && github.event.inputs.acao != 'thumb_id' && github.event.inputs.acao != 'agendar_longo' && github.event.inputs.acao != 'analise'
+        if: github.event.inputs.acao != 'aviso' && github.event.inputs.acao != 'testar' && github.event.inputs.acao != 'thumbs' && github.event.inputs.acao != 'escopo' && github.event.inputs.acao != 'status' && github.event.inputs.acao != 'thumb_id' && github.event.inputs.acao != 'agendar_longo' && github.event.inputs.acao != 'analise' && github.event.inputs.acao != 'assistir'
         env:
           TURNO: ${{ github.event.inputs.turno }}
           AGENDADO: ${{ github.event_name == 'schedule' && '1' || '0' }}
@@ -129,6 +129,14 @@ jobs:
           fi
           echo "turno: $TURNO"
           python -m src.fila proximo
+      - name: Mandar um vídeo já pronto no Telegram só para assistir (texto = run_id do render)
+        if: github.event.inputs.acao == 'assistir'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          SO_ASSISTIR: "1"
+        run: |
+          gh run download "${{ github.event.inputs.texto }}" -D baixado
+          python -m src.postar telegram
       - name: Baixar o vídeo
         if: steps.prox.outputs.run_id != ''
         env:

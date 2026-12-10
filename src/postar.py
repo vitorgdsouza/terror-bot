@@ -181,6 +181,9 @@ def enviar_telegram():
     if os.environ.get("LEGENDA_POST", "").strip():
         r["legenda_post"] = os.environ["LEGENDA_POST"].strip()
     prefixo = "[E Se Fosse Real?] " if r.get("canal") == "esfr" else "[Você Escaparia?] "
+    if os.environ.get("SO_ASSISTIR"):                     # só para o Vitor assistir (não é para postar à mão)
+        telegram.enviar_video(videos[-1], f"{prefixo}Prévia para assistir (já agendado, não precisa postar): {r.get('titulo', '')}")
+        return
     telegram.enviar_video(videos[-1], f"{prefixo}Para postar: {r.get('titulo', '')}")
     telegram.enviar_textos_post(r, carregar_config(), prefixo)
     enviar_thumbs(r, RAIZ / "trabalho" / "thumbs")
