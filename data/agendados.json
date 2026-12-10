@@ -13214,5 +13214,309 @@
    ]
   },
   "thumb_reaplicada": true
+ },
+ {
+  "id": "bCVteiaxS_A",
+  "publicar_em": "2026-12-10T21:47:00Z",
+  "canal": "terror",
+  "roteiro": {
+   "titulo": "Corrida Noturna, Ep. 1: Corrida com Pet",
+   "tipo": "historia",
+   "serie": "Corrida Noturna",
+   "parte": 1,
+   "final": false,
+   "estilo": "vhs",
+   "pixel": 6,
+   "data_fita": "DEZ 10 2026",
+   "hora_fita": [
+    4,
+    11,
+    0
+   ],
+   "protagonista": null,
+   "clima": "suspense",
+   "ritmo": 1.08,
+   "selo": "EP. 1",
+   "pergunta_thumb": "Deixa ou acelera?",
+   "trilha": "dark ambient drone hum",
+   "trilha_volume": 0.45,
+   "titulo_youtube": "Por que o gato chiava pro banco vazio? 🐈 Corrida Noturna Ep. 1 #shorts",
+   "legenda_post": "Corrida Noturna, Ep. 1: Corrida com Pet (história de ficção). 4h da manhã, uma corrida com pet numa rua sem saída: ninguém saiu das casas, só um gato entrou no carro do Rafa. Aí o cinto de trás clicou, o carro cheirou a flor de velório e uma voz disse: ele é meu. O destino mudou sozinho para o portão do cemitério... e a corrida não terminou. O Rafa deixa ele descer com o gato (A) ou acelera com os dois lá atrás (B)? Comenta A ou B 👇",
+   "hashtags": [
+    "#analoghorror",
+    "#dashcam",
+    "#foundfootage",
+    "#terror",
+    "#gato"
+   ],
+   "resumo": "Estreia em história da Corrida Noturna (Rafa x O Passageiro do Banco de Trás), continua a isca CAM Rua Sem Saída das 11h47. Gancho no 1º segundo: o gato chiando para o banco vazio + pergunta; o cinto clica antes de 9 s. Susto esp_passageiro no retrovisor; o Passageiro quer o gato ('ele é meu'); destino muda para o cemitério e a corrida não termina (parada 1 de 7: os endereços formam um caminho, segredo do cânone). Voto A deixa descer com o gato / B acelera. O gato nunca se machuca.",
+   "opcao_a": "Deixar o passageiro descer no cemitério com o gato.",
+   "opcao_b": "Acelerar com o gato e o passageiro ainda no banco de trás.",
+   "cenas": [
+    {
+     "narracao": "Por que o gato chiava pro banco vazio?",
+     "cenario": "carro_banco_tras",
+     "personagem": null,
+     "gato": {
+      "acao": "assustado",
+      "posicao": "centro",
+      "tamanho": "perto"
+     },
+     "camera": "zoom_in",
+     "efeito": "tremor",
+     "texto_tela": "DASHCAM | 04:11",
+     "som": {
+      "busca": "cat hissing",
+      "palavra": "chiava"
+     },
+     "foco": [
+      0.5,
+      0.78,
+      1.4
+     ]
+    },
+    {
+     "narracao": "Corrida com pet. Veio só o pet.",
+     "cenario": "carro_dentro",
+     "personagem": null,
+     "camera": "zoom_in",
+     "foco": [
+      0.5,
+      0.44,
+      2.2
+     ],
+     "texto_tela": "APP | 1 PASSAGEIRO + PET",
+     "som": {
+      "busca": "phone notification ping",
+      "palavra": "pet"
+     }
+    },
+    {
+     "narracao": "Aí o cinto de trás clicou.",
+     "cenario": "carro_banco_tras",
+     "personagem": null,
+     "camera": "zoom_in",
+     "foco": [
+      0.58,
+      0.42,
+      2.0
+     ],
+     "efeito": "luz_piscando",
+     "som": {
+      "busca": "seatbelt click",
+      "palavra": "clicou"
+     }
+    },
+    {
+     "narracao": "Cheiro de flor de velório.",
+     "cenario": "carro_dentro",
+     "personagem": null,
+     "camera": "zoom_in",
+     "foco": [
+      0.5,
+      0.3,
+      2.2
+     ],
+     "efeito": "luz_piscando",
+     "som": {
+      "busca": "eerie wind chime",
+      "palavra": "velório"
+     }
+    },
+    {
+     "narracao": "Achou o gato numa rua sem saída.",
+     "cenario": "rua_sem_saida",
+     "personagem": null,
+     "gato": {
+      "acao": "sentado",
+      "posicao": "centro",
+      "tamanho": "perto"
+     },
+     "camera": "zoom_in",
+     "texto_tela": "04:02 | EMBARQUE",
+     "som": {
+      "busca": "cat meow outside at night",
+      "palavra": "gato"
+     },
+     "foco": [
+      0.5,
+      0.78,
+      1.4
+     ]
+    },
+    {
+     "narracao": "Ninguém nas casas. Só ele.",
+     "cenario": "rua_sem_saida",
+     "personagem": null,
+     "camera": "pan_esquerda",
+     "foco": [
+      0.72,
+      0.47,
+      2.0
+     ],
+     "efeito": "luz_piscando"
+    },
+    {
+     "narracao": "O app iniciou a corrida sozinho.",
+     "cenario": "estrada_noite",
+     "personagem": null,
+     "camera": "zoom_in",
+     "texto_tela": "CORRIDA INICIADA | 04:03",
+     "som": {
+      "busca": "car interior driving at night",
+      "palavra": "corrida"
+     }
+    },
+    {
+     "narracao": "Regra: depois do clique, não olhe.",
+     "cenario": "tv_estatica2",
+     "personagem": null,
+     "camera": "zoom_in",
+     "efeito": "tv_chiando",
+     "texto_tela": "NÃO OLHE | O RETROVISOR",
+     "som": {
+      "busca": "vhs tape static",
+      "palavra": "Regra"
+     }
+    },
+    {
+     "narracao": "O gato miou. Rafa olhou.",
+     "cenario": "carro_dentro",
+     "personagem": null,
+     "camera": "zoom_in",
+     "foco": [
+      0.5,
+      0.24,
+      2.6
+     ],
+     "efeito": "tremor",
+     "som": {
+      "busca": "cat meow scared",
+      "palavra": "miou"
+     }
+    },
+    {
+     "narracao": "Tinha alguém atrás. Sorrindo.",
+     "cenario": "esp_passageiro",
+     "personagem": null,
+     "camera": "zoom_in",
+     "efeito": "tremor",
+     "thumb": true,
+     "pausa_extra": 0.8,
+     "som": {
+      "busca": "horror stinger hit",
+      "palavra": "alguém"
+     }
+    },
+    {
+     "narracao": "Uma voz: ele é meu.",
+     "cenario": "carro_banco_tras",
+     "personagem": null,
+     "gato": {
+      "acao": "escondido",
+      "posicao": "centro",
+      "tamanho": "perto"
+     },
+     "camera": "zoom_in",
+     "efeito": "luz_piscando",
+     "texto_tela": "ÁUDIO | BANCO DE TRÁS",
+     "som": {
+      "busca": "creepy whisper",
+      "palavra": "meu"
+     }
+    },
+    {
+     "narracao": "O destino mudou.",
+     "cenario": "estrada_noite",
+     "personagem": null,
+     "camera": "zoom_in",
+     "foco": [
+      0.72,
+      0.4,
+      2.4
+     ],
+     "texto_tela": "DESTINO ATUALIZADO",
+     "som": {
+      "busca": "phone notification ping",
+      "palavra": "destino"
+     }
+    },
+    {
+     "narracao": "O portão do cemitério.",
+     "cenario": "cemiterio_portao",
+     "personagem": null,
+     "camera": "zoom_in",
+     "texto_tela": "04:20 | CHEGOU",
+     "som": {
+      "busca": "iron gate creak",
+      "palavra": "portão"
+     }
+    },
+    {
+     "narracao": "Quer descer. Com o gato.",
+     "cenario": "cemiterio_portao",
+     "personagem": null,
+     "camera": "zoom_in",
+     "foco": [
+      0.3,
+      0.5,
+      1.8
+     ],
+     "efeito": "luz_piscando",
+     "som": {
+      "busca": "car door unlock",
+      "palavra": "descer"
+     }
+    },
+    {
+     "narracao": "E a corrida... não terminou.",
+     "cenario": "tv_estatica2",
+     "personagem": null,
+     "camera": "zoom_in",
+     "efeito": "tv_chiando",
+     "texto_tela": "PARADA 1 DE 7",
+     "som": {
+      "busca": "vhs tape static",
+      "palavra": "terminou"
+     }
+    },
+    {
+     "narracao": "Deixa descer com o gato...",
+     "cenario": "cemiterio_portao",
+     "personagem": null,
+     "camera": "zoom_in",
+     "foco": [
+      0.7,
+      0.42,
+      2.2
+     ],
+     "texto_tela": "A | DEIXA DESCER"
+    },
+    {
+     "narracao": "ou acelera com os dois atrás?",
+     "cenario": "estrada_noite",
+     "personagem": null,
+     "camera": "zoom_out",
+     "texto_tela": "B | ACELERA",
+     "som": {
+      "busca": "car engine revving",
+      "palavra": "acelera"
+     }
+    },
+    {
+     "narracao": "Comenta A ou B.",
+     "cenario": "tv_estatica2",
+     "personagem": null,
+     "camera": "zoom_in",
+     "efeito": "tremor",
+     "corte_preto": true,
+     "som": {
+      "busca": "seatbelt click",
+      "palavra": "Comenta"
+     }
+    }
+   ]
+  },
+  "thumb_reaplicada": true
  }
 ]
