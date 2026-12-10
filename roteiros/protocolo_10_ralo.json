@@ -1,0 +1,181 @@
+{
+  "titulo": "Protocolo do Ralo",
+  "tipo": "protocolo",
+  "formato": "protocolo",
+  "serie": "O Guizo na Escada",
+  "rotulo": "PROTOCOLO DO RALO",
+  "selo": "PROTOCOLO",
+  "sombra": "abismo",
+  "pergunta_thumb": "...e o ralo respirar?",
+  "clima": "alerta",
+  "ritmo": 1.15,
+  "final": true,
+  "trilha": "dark ambient drone hum heavy breathing low",
+  "trilha_volume": 0.6,
+  "titulo_youtube": "Se o seu gato encarar o ralo de madrugada... não chame ele pelo nome 🐈 Protocolo do Ralo #shorts",
+  "legenda_post": "Protocolo do Ralo, de O Guizo na Escada (história de ficção). Se o seu gato encarar o ralo de madrugada e você ouvir alguém respirando lá embaixo, siga cada passo. Em 1987, os Duarte não seguiram. Pra onde o seu gato está olhando agora? 👇",
+  "hashtags": [
+    "#analoghorror",
+    "#protocolo",
+    "#terror",
+    "#gato",
+    "#oguizonaescada"
+  ],
+  "titulo_thumb": "Se o seu gato|encarar o ralo",
+  "resumo": "Protocolo do Abismo (O Guizo na Escada) para Dom 13/12 18h47, puxado pela isca Fita do Porão 03:16. Gato no gancho encarando o ralo que respira. 3 regras do cânone (contar as respirações e prender o ar se o ritmo for igual ao seu; não chamar o gato pelo nome, porque ele aprende o nome com a sua voz; lanterna no ralo, que o faz recuar só por segundos, para tirar o gato dali) e a virada: quando o gato para de encarar o ralo e olha para cima, ele já subiu: não olhe junto (esp_abismo_teto, corte seco). Fecho liga aos Duarte de 1987 e acusa quem assiste. Não revela o segredo dos desenhos. Gato nunca ferido.",
+  "cenas": [
+    {
+      "narracao": "Se o seu gato encarar o ralo de madrugada...",
+      "ambiente": "nenhum",
+      "icones": [
+        "gato:sentado",
+        "alerta"
+      ],
+      "thumb": true,
+      "som": {
+        "busca": "emergency alert beep",
+        "palavra": "Se"
+      }
+    },
+    {
+      "narracao": "...e o ralo respirar, siga cada passo.",
+      "ambiente": "nenhum",
+      "destaque": "o ralo respira",
+      "som": {
+        "busca": "heavy breathing creepy",
+        "palavra": "respirar"
+      }
+    },
+    {
+      "narracao": "Primeiro: conte as respirações.",
+      "ambiente": "nenhum",
+      "icones": [
+        "som",
+        "relogio"
+      ]
+    },
+    {
+      "narracao": "Se o ritmo for igual ao seu...",
+      "ambiente": "nenhum",
+      "icones": [
+        "pessoa:parado",
+        "som"
+      ]
+    },
+    {
+      "narracao": "...prenda o ar. Ele está escutando você.",
+      "ambiente": "nenhum",
+      "destaque": "prenda o ar"
+    },
+    {
+      "narracao": "Segundo: vai subir um miado lá de baixo.",
+      "ambiente": "nenhum",
+      "icones": [
+        "gato:miando",
+        "som"
+      ],
+      "som": {
+        "busca": "cat meow echo",
+        "palavra": "miado"
+      }
+    },
+    {
+      "narracao": "Não chame o seu gato pelo nome.",
+      "ambiente": "nenhum",
+      "icones": [
+        "gato:sentado",
+        "parar"
+      ]
+    },
+    {
+      "narracao": "Ele aprende o nome com a sua voz.",
+      "ambiente": "nenhum",
+      "destaque": "ele aprende o nome"
+    },
+    {
+      "narracao": "Terceiro: aponte a lanterna para o ralo.",
+      "ambiente": "nenhum",
+      "icones": [
+        "pessoa:lanterna",
+        "alerta"
+      ]
+    },
+    {
+      "narracao": "Ele recua. Mas só por alguns segundos.",
+      "ambiente": "nenhum",
+      "icones": [
+        "relogio",
+        "olho"
+      ]
+    },
+    {
+      "narracao": "Use esses segundos para tirar o gato dali.",
+      "ambiente": "nenhum",
+      "icones": [
+        "pessoa:com_gato",
+        "porta"
+      ]
+    },
+    {
+      "narracao": "E a parte mais importante.",
+      "ambiente": "nenhum",
+      "destaque": "a parte mais importante"
+    },
+    {
+      "narracao": "Se o seu gato parar de encarar o ralo...",
+      "ambiente": "nenhum",
+      "icones": [
+        "gato:assustado",
+        "relogio"
+      ]
+    },
+    {
+      "narracao": "...e olhar para o teto...",
+      "ambiente": "nenhum",
+      "destaque": "e olhar para cima",
+      "som": {
+        "busca": "radio static",
+        "palavra": "teto"
+      }
+    },
+    {
+      "narracao": "não olhe junto.",
+      "cenario": "esp_abismo_teto",
+      "personagem": null,
+      "camera": "zoom_in",
+      "efeito": "tremor",
+      "corte_preto": true,
+      "pausa_extra": 0.5,
+      "ambiente": "nenhum",
+      "texto_tela": "ELE JÁ SUBIU",
+      "som": {
+        "busca": "horror stinger hit",
+        "palavra": "junto"
+      }
+    },
+    {
+      "narracao": "Os Duarte olharam. Em oitenta e sete.",
+      "ambiente": "nenhum",
+      "icones": [
+        "casa",
+        "olho"
+      ],
+      "som": {
+        "busca": "vhs tape static",
+        "palavra": "olharam"
+      }
+    },
+    {
+      "narracao": "Pra onde o seu gato está olhando agora?",
+      "ambiente": "nenhum",
+      "icones": [
+        "gato:sentado",
+        "alerta"
+      ],
+      "som": {
+        "busca": "emergency alert beep",
+        "palavra": "agora"
+      }
+    }
+  ]
+}
