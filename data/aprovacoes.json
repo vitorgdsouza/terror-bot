@@ -1,5 +1,5 @@
 {
- "proximo": 55,
+ "proximo": 56,
  "itens": [
   {
    "id": 1,
@@ -864,6 +864,22 @@
    "motivo": "",
    "criado": "2026-12-10 12:19",
    "decidido": "2026-12-10 12:20"
+  },
+  {
+   "id": 55,
+   "tipo": "video",
+   "agente": "Publicador",
+   "titulo": "Fita 5: Sem Etiqueta",
+   "arquivo": "roteiros/iscas/isca_21_fita5.json",
+   "run_id": "48574483319",
+   "resumo": "Isca-trailer Fita 5 para sex 11/12 11h47 (o longo sai 20h). Revisor: 23 s, Enceladus 100%, VHS com contador, texto legível, sem gore. Ressalva: no plano 'é a sua' o símbolo ● do REC saiu como quadradinho; o re-render corrigido (48580029930) teve voz 84% e foi reprovado, e a cota de voz acabou. Fica o 1º render.",
+   "titulo_youtube": "A 5ª fita VHS do brechó não tinha etiqueta... ela filma quem assiste 📼 #shorts",
+   "legenda": "Cinco fitas VHS achadas num brechó. A quinta não tem etiqueta, e filma a casa de quem está assistindo (história de ficção). As 5 fitas inteiras estão no canal: As Fitas da Madrugada (estreia sex 11/12, às 20h). Que horas são aí? 👇",
+   "tipo_video": "isca",
+   "status": "pendente",
+   "motivo": "",
+   "criado": "2026-12-10 17:10",
+   "decidido": ""
   }
  ]
 }
