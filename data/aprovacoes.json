@@ -1,5 +1,5 @@
 {
- "proximo": 53,
+ "proximo": 54,
  "itens": [
   {
    "id": 1,
@@ -832,6 +832,22 @@
    "motivo": "",
    "criado": "2026-12-10 10:50",
    "decidido": "2026-12-10 10:50"
+  },
+  {
+   "id": 53,
+   "tipo": "video",
+   "agente": "Publicador",
+   "titulo": "Fita do Porão 03:16",
+   "arquivo": "roteiros/iscas/isca_20_ralo.json",
+   "run_id": "48530701130",
+   "resumo": "Revisor: 24 s, voz Enceladus (Gemini) 100% na 1ª tomada, 7 cenas VHS 1987, gato no 1º quadro, poco_sorriso no susto, virada (trancado por dentro) e chamada para o protocolo das 18h47. Refeito 2x: saiu com 31 s e depois 27 s; cortei a cena da filmadora, encurtei a virada e subi o ritmo para 1.35. Ressalvas: a legenda passa na altura da boca do gato (olhos livres); o plano do ralo (corda_poco) é escuro de propósito, com o buraco visível. Faixa: dom 13/12 às 11h47.",
+   "titulo_youtube": "Fita de 1987: o gato encarava o ralo do porão toda noite... até o ralo chamar o nome dele 🐈 #shorts",
+   "legenda": "Fita encontrada no porão dos Duarte, 1987 (história de ficção). Toda noite o gato encarava o ralo. A filmadora gravou alguém respirando lá embaixo, depois um miado igual ao dele. De manhã, o porão estava trancado por dentro. Hoje às 18h47, o Protocolo do Ralo. Quem trancou o porão por dentro? 👇",
+   "tipo_video": "isca",
+   "status": "pendente",
+   "motivo": "",
+   "criado": "2026-12-10 11:07",
+   "decidido": ""
   }
  ]
 }
