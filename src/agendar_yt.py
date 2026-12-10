@@ -23,8 +23,30 @@ def escopo():
     print("escopos do token:", r.json().get("scope"))
 
 
+def _capitulos_do_log(base: Path) -> str:
+    """Capítulos tirados do log do render (linhas "0:00 A caixa" depois de "Capítulos:"), se o capitulos.txt faltar."""
+    import re
+    for arq in sorted(base.rglob("*.log")) + sorted(base.rglob("*.txt")):
+        linhas, dentro = [], False
+        for ln in arq.read_text(encoding="utf-8", errors="ignore").splitlines():
+            if "Capítulos:" in ln:
+                linhas, dentro = [], True
+                continue
+            m = re.search(r"\s(\d{1,2}:\d{2}) (\S.*)$", " " + ln) if dentro else None
+            if m:
+                linhas.append(f"{m.group(1)} {m.group(2).strip()}")
+            elif dentro and linhas:
+                dentro = False
+        if linhas and linhas[0].startswith("0:00"):
+            return "\n".join(linhas)
+    return ""
+
+
 def subir_longo(run_dir: str, roteiro: str, quando: str):
-    """Vídeo longo: baixado/<run>/longo/video_longo.mp4 + thumb_longo.jpg, descrição = legenda_post + capítulos."""
+    """Vídeo longo: baixado/<run>/longo/video_longo.mp4 + thumb_longo.jpg, descrição = legenda_post + capítulos.
+    Serve aos dois canais: o terror (roteiros/longo_terror_*.json, categoria 24) e o E Se Fosse Real? (categoria 28).
+    O token é o do workflow que chama (fila.yml = terror, fila-esfr.yml = E Se Fosse Real?)."""
+    import re
     from . import telegram
     from .analise import _token
     from .thumb_youtube import definir
@@ -32,11 +54,25 @@ def subir_longo(run_dir: str, roteiro: str, quando: str):
     video = next(base.rglob("video_longo.mp4"))
     thumb = next(base.rglob("thumb_longo.jpg"), None)
     r = json.loads(Path(roteiro).read_text(encoding="utf-8"))
-    cap = Path(roteiro.replace("roteiros/esfr/", "data/esfr/").replace(".json", "_capitulos.txt").replace("longo_01_planetas", "longo_01"))
-    if not cap.exists():                                  # capítulos do próprio render (artefato video-longo)
-        cap = next(base.rglob("capitulos.txt"), cap)
-    desc = r.get("legenda_post", "").strip() + ("\n\nCapítulos:\n" + cap.read_text(encoding="utf-8").strip() if cap.exists() else "")
-    corpo = {"snippet": {"title": r["titulo_youtube"][:100], "description": desc[:4900], "categoryId": "28",
+    esfr = r.get("canal") == "esfr" or "roteiros/esfr/" in roteiro
+    if esfr:
+        cap = Path(roteiro.replace("roteiros/esfr/", "data/esfr/").replace(".json", "_capitulos.txt").replace("longo_01_planetas", "longo_01"))
+        if not cap.exists():                              # capítulos do próprio render (artefato video-longo)
+            cap = next(base.rglob("capitulos.txt"), cap)
+        caps = cap.read_text(encoding="utf-8").strip() if cap.exists() else ""
+        legenda = r.get("legenda_post", "").strip()
+    else:
+        cap = next(base.rglob("capitulos.txt"), None)     # capítulos reais do render (artefato video-longo-terror)
+        caps = cap.read_text(encoding="utf-8").strip() if cap else _capitulos_do_log(base)
+        # a legenda do roteiro traz uma lista de tempos ESTIMADOS: sai, para valer só a lista real do render
+        legenda = re.sub(r"\n{3,}", "\n\n", "\n".join(l for l in r.get("legenda_post", "").splitlines()
+                                                    if not re.match(r"^\d{1,2}:\d{2} ", l.strip()))).strip()
+        if not caps:
+            log("AVISO: sem capítulos (nem capitulos.txt nem log): descrição sem capítulos")
+    desc = legenda + ("\n\nCapítulos:\n" + caps if caps else "")
+    if not esfr and r.get("hashtags"):
+        desc += "\n\n" + " ".join(r["hashtags"])
+    corpo = {"snippet": {"title": r["titulo_youtube"][:100], "description": desc[:4900], "categoryId": "28" if esfr else "24",
                          "defaultLanguage": "pt-BR", "defaultAudioLanguage": "pt-BR"},
              "status": {"privacyStatus": "private", "publishAt": quando, "selfDeclaredMadeForKids": False, "containsSyntheticMedia": True}}
     tok = _token()
@@ -57,14 +93,22 @@ def subir_longo(run_dir: str, roteiro: str, quando: str):
     if thumb:
         from PIL import Image
         t2 = thumb.with_name("thumb_yt.jpg")
-        Image.open(thumb).convert("RGB").save(t2, quality=85)
+        im = Image.open(thumb).convert("RGB")
+        log(f"Thumb: {im.size[0]}x{im.size[1]}")
+        im.save(t2, quality=85)
         st = f"thumb {definir(vid, t2, tok).get('_status')}"
-    _registrar(vid, quando, roteiro, r)               # para a thumb ser reaplicada depois de pública
+    reg = r
+    if not esfr:                                      # para reaplicar a thumb 16:9 certa (a do motor do terror) depois de público
+        from .longo_terror import preparar
+        reg = dict(preparar(r), modulo="src.longo_terror")
+    _registrar(vid, quando, roteiro, reg)             # para a thumb ser reaplicada depois de pública
     from datetime import datetime, timedelta
     brt = (datetime.fromisoformat(quando.replace("Z", "+00:00")) - timedelta(hours=3)).strftime("%d/%m às %Hh%M")
-    msg = (f"[E Se Fosse Real?] VÍDEO LONGO agendado: \"{r['titulo_youtube']}\"\nSai sozinho às {quando} (UTC; {brt} de Brasília), "
+    pre = "[E Se Fosse Real?]" if esfr else "[Você Escaparia?]"
+    msg = (f"{pre} VÍDEO LONGO agendado: \"{r['titulo_youtube']}\"\nSai sozinho às {quando} (UTC; {brt} de Brasília), "
            f"com descrição e capítulos. {st}\nhttps://studio.youtube.com/video/{vid}/edit")
     telegram.enviar_mensagem(msg)
+    Path(os.environ.get("GITHUB_OUTPUT", "/dev/null")).open("a").write(f"video_id={vid}\n")
     print(msg)
 
 

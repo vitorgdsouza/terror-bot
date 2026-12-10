@@ -6,13 +6,13 @@ on:
   workflow_dispatch:
     inputs:
       acao:
-        description: "agendar (padrão: sobe direto no YouTube agendado para a faixa) | postar (Upload-Post) | aviso (manda o texto abaixo no Telegram) | telegram (manda o próximo da fila no Telegram para postar à mão, sem postar)"
+        description: "agendar (padrão: sobe direto no YouTube agendado para a faixa) | postar (Upload-Post) | aviso (manda o texto abaixo no Telegram) | telegram (manda o próximo da fila no Telegram para postar à mão, sem postar) | agendar_longo (vídeo longo do terror; texto = \"<run_id> <roteiro> <publishAt>\")"
         default: agendar
       turno:
         description: "postar: manha (isca) ou tarde (principal)"
         default: manha
       texto:
-        description: "aviso: o texto"
+        description: "aviso: o texto | agendar_longo: <run_id> <roteiro> <publishAt>"
         default: ""
 
 permissions:
@@ -53,9 +53,23 @@ jobs:
         env:
           AVISO: ${{ github.event.inputs.texto }}
         run: python -m src.fila aviso
+      - name: Agendar o vídeo longo do terror (texto = "<run_id> <roteiro> <publishAt>")
+        if: github.event.inputs.acao == 'agendar_longo'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TEXTO: ${{ github.event.inputs.texto }}
+        run: |
+          set -- $TEXTO
+          gh run download "$1" -n video-longo-terror -D longo_baixado
+          if ! find longo_baixado -name capitulos.txt | grep -q .; then
+            echo "sem capitulos.txt no artefato: capítulos a partir do log do render"
+            gh run view "$1" --log > longo_baixado/render.log || true
+          fi
+          find longo_baixado -type f | sort
+          python -m src.agendar_yt longo longo_baixado "$2" "$3"
       - name: Qual é o próximo
         id: prox
-        if: github.event.inputs.acao != 'aviso'
+        if: github.event.inputs.acao != 'aviso' && github.event.inputs.acao != 'agendar_longo'
         env:
           TURNO: ${{ github.event.inputs.turno }}
           AGENDADO: ${{ github.event_name == 'schedule' && '1' || '0' }}
