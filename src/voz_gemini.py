@@ -257,6 +257,59 @@ def _dialogo_varias_vozes(cenas_r: list, textos: list, falantes: dict, bruto: Pa
     log(f"Diálogo com {len(falantes)} vozes em {len(trechos)} pedidos")
 
 
+def _dialogo_por_falante(cenas_r: list, textos: list, falantes: dict, bruto: Path, pasta: Path, tomada: int,
+                         estilo: str = "confronto") -> None:
+    """Diálogo com 3 ou mais personagens SEM troca de voz: cada personagem é narrado num pedido só, de VOZ ÚNICA,
+    com todas as falas dele (um parágrafo por fala). Assim a voz de cada um é sempre a mesma do começo ao fim
+    (o modo multi-voz do Gemini às vezes troca ou "engrossa" a voz no meio). Depois o Whisper acha onde cada fala
+    termina, as falas são recortadas e montadas na ordem do roteiro, com um respiro curto entre elas."""
+    from .util import duracao
+    ordem = list(dict.fromkeys(c.get("fala") for c in cenas_r))
+    cortes: dict = {}                                    # (falante, k-ésima fala dele) -> arquivo
+    for f in ordem:
+        idx = [i for i, c in enumerate(cenas_r) if c.get("fala") == f]
+        falas = [textos[i] for i in idx]
+        arq = pasta / f"falante_{tomada}_{_norm(f)}.wav"
+        sintetizar("\n\n".join(falas), arq, falantes[f], estilo)
+        total = duracao(arq)
+        palavras = [p for t in falas for p in t.split()]
+        tempos = alinhar(palavras, _tempos_whisper(arq), total)
+        pos, limites = 0, []
+        for t in falas:
+            n = len(t.split())
+            limites.append((tempos[pos][0], tempos[pos + n - 1][1]))
+            pos += n
+        for k, (ini, fim) in enumerate(limites):
+            a = 0.0 if k == 0 else (limites[k - 1][1] + ini) / 2           # corta no meio da pausa entre as falas
+            b = total if k == len(limites) - 1 else (fim + limites[k + 1][0]) / 2
+            saida = pasta / f"fala_{tomada}_{_norm(f)}_{k}.wav"
+            subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(arq), "-ss", f"{max(0.0, a):.3f}",
+                            "-to", f"{b:.3f}", "-af", "silenceremove=start_periods=1:start_threshold=-45dB,"
+                            "areverse,silenceremove=start_periods=1:start_threshold=-45dB,areverse",
+                            "-ar", "24000", "-ac", "1", str(saida)], check=True)
+            cortes[(f, k)] = saida
+    vistos: dict = {}
+    sequencia = []
+    for c in cenas_r:
+        f = c.get("fala")
+        k = vistos.get(f, 0)
+        vistos[f] = k + 1
+        sequencia.append(cortes[(f, k)])
+    silencio = pasta / "respiro.wav"
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "lavfi", "-i", "anullsrc=r=24000:cl=mono", "-t", "0.3",
+                    str(silencio)], check=True)
+    lista = pasta / f"falas_{tomada}.txt"
+    linhas = []
+    for i, a in enumerate(sequencia):
+        if i:
+            linhas.append(f"file '{silencio.name}'")
+        linhas.append(f"file '{a.name}'")
+    lista.write_text("\n".join(linhas) + "\n", encoding="utf-8")
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", lista.name,
+                    "-ar", "24000", "-ac", "1", str(bruto.resolve())], check=True, cwd=pasta)
+    log(f"Diálogo com {len(falantes)} vozes fixas: {len(ordem)} pedidos de voz única (1 por personagem)")
+
+
 def narrar_roteiro(roteiro: dict, cfg: dict, pasta: Path) -> list[dict]:
     """Narra o episódio num pedido só (economiza a cota grátis), alinha as palavras e corta por cena."""
     from .voz import _tratar
@@ -286,8 +339,12 @@ def narrar_roteiro(roteiro: dict, cfg: dict, pasta: Path) -> list[dict]:
         try:
             falantes = roteiro.get("falantes")
             if falantes and len(falantes) > 2:             # mais de 2 vozes: o Gemini aceita só 2 por pedido
-                _dialogo_varias_vozes(roteiro["cenas"], cenas, falantes, bruto, pasta, tomada,
-                                      roteiro.get("estilo_dialogo", "conversa"))
+                if roteiro.get("voz_multi_antiga"):            # modo antigo (trechos de 2 vozes): pode trocar a voz
+                    _dialogo_varias_vozes(roteiro["cenas"], cenas, falantes, bruto, pasta, tomada,
+                                          roteiro.get("estilo_dialogo", "conversa"))
+                else:
+                    _dialogo_por_falante(roteiro["cenas"], cenas, falantes, bruto, pasta, tomada,
+                                         roteiro.get("estilo_dialogo", "conversa"))
             elif falantes:                                 # "Os astros conversam": diálogo com 2 vozes
                 texto = "\n".join(f"{c.get('fala')}: {t}" for c, t in zip(roteiro["cenas"], cenas))
                 sintetizar(texto, bruto, voz, roteiro.get("estilo_dialogo", "conversa"), falantes)
