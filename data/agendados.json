@@ -13518,5 +13518,297 @@
    ]
   },
   "thumb_reaplicada": true
+ },
+ {
+  "id": "xWdU3xfmRg4",
+  "publicar_em": "2026-12-10T23:17:00Z",
+  "canal": "esfr",
+  "roteiro": {
+   "formato": "voce",
+   "paleta": "ciencia",
+   "parte": "E SE...",
+   "tipo": "conversa",
+   "serie": "Os astros conversam",
+   "clima": "curioso",
+   "voz": "Puck",
+   "falantes": {
+    "Terra": "Puck",
+    "Júpiter": "Charon"
+   },
+   "legenda_topo": true,
+   "canal": "esfr",
+   "trilha": "propria",
+   "trilha_estilo": "orbita",
+   "trilha_volume": 0.22,
+   "tomadas": 3,
+   "titulo": "E se Júpiter contasse pra Terra que não é bem o escudo dela?",
+   "titulo_youtube": "JÚPITER protege a Terra? 🥲🪐 #shorts",
+   "legenda_post": "A Terra agradeceu Júpiter por proteger ela dos cometas… e ele respondeu \"mais ou menos\" 🥲🪐🌍\n\n☄️ Em julho de 1994, um cometa capturado por Júpiter chegou perto demais e foi rasgado pela gravidade em pedaços, alguns com até 1 km. Foram uns 21 fragmentos caindo em Júpiter ao longo de 6 dias (NASA).\n💥 Os pedaços entraram a cerca de 60 km por segundo, esquentaram a pelo menos 30.000 °C e levantaram plumas de até 3.000 km acima das nuvens (NASA).\n🌑 As batidas deixaram manchas escuras que ficaram visíveis por meses, algumas maiores que a Terra (NASA; The Planetary Society).\n🎯 Estima-se que cometas batam em Júpiter mais de 2.000 vezes mais do que na Terra (The Planetary Society).\n🤔 Mas Júpiter é escudo? As pesquisas dizem que ele age dos dois lados: às vezes puxa os objetos para si, às vezes arremessa eles para dentro do Sistema Solar. Para asteroides e cometas de período curto, ter um planeta assim pode até aumentar a chance de impacto; a fama de protetor \"não é tão clara\" (The Planetary Society; Scientific American).\n\nQuem aí também agradece o Júpiter? Deixa um like pra ele! 🪐\n\nFontes: NASA Science (\"The Lasting Impacts of Comet Shoemaker-Levy 9\"); NASA/NSSDC (\"Shoemaker-Levy 9 Collision with Jupiter\"); The Planetary Society (\"Does Jupiter protect Earth from asteroids and comets?\", jul/2024); Scientific American (\"Jupiter: No Comet Blocker\").\n#ciencia #espaco #jupiter #terra #astronomia #cometa #curiosidades #shorts #ese",
+   "thumb_arte": "conversa_jupiter",
+   "thumb_texto": "JÚPITER PROTEGE|A TERRA?",
+   "cenas": [
+    {
+     "fala": "Terra",
+     "narracao": "Júpiter, obrigada por me proteger dos cometas!",
+     "quadro": "conversa",
+     "expr": "feliz",
+     "olhar": [
+      0.5,
+      -0.2
+     ],
+     "fortes": [
+      "proteger"
+     ],
+     "thumb": true
+    },
+    {
+     "fala": "Júpiter",
+     "narracao": "Proteger? Hmm... mais ou menos.",
+     "quadro": "conversa",
+     "expr": "malicia",
+     "olhar": [
+      -0.5,
+      0.2
+     ],
+     "fortes": [
+      "mais ou menos"
+     ]
+    },
+    {
+     "fala": "Terra",
+     "narracao": "Como assim, mais ou menos?!",
+     "quadro": "conversa",
+     "expr": "choque",
+     "olhar": [
+      0.5,
+      -0.3
+     ],
+     "fortes": [
+      "Como assim"
+     ]
+    },
+    {
+     "fala": "Júpiter",
+     "narracao": "Em 1994, um cometa chegou perto e eu rasguei ele em uns 21 pedaços.",
+     "quadro": "conversa",
+     "modo": "aberto",
+     "astros": [
+      [
+       "jupiter",
+       470,
+       760,
+       375,
+       "malicia"
+      ]
+     ],
+     "titulo": "21 pedaços",
+     "pilula": "julho de 1994",
+     "cor": "ciano",
+     "deriva": [
+      0,
+      0
+     ],
+     "fortes": [
+      "21"
+     ],
+     "fragmentos": 21
+    },
+    {
+     "fala": "Júpiter",
+     "narracao": "Eles caíram em mim a 60 quilômetros por segundo.",
+     "quadro": "conversa",
+     "modo": "aberto",
+     "astros": [
+      [
+       "jupiter",
+       540,
+       800,
+       412,
+       "choque"
+      ]
+     ],
+     "titulo": "60 km por segundo",
+     "pilula": "os pedaços batendo em Júpiter",
+     "cor": "vermelho",
+     "deriva": [
+      0,
+      0
+     ],
+     "fortes": [
+      "60"
+     ],
+     "impactos": true
+    },
+    {
+     "fala": "Terra",
+     "narracao": "Quem aí também agradece o Júpiter? Deixa um like pra ele.",
+     "quadro": "conversa",
+     "expr": "triste",
+     "olhar": [
+      0,
+      0.6
+     ],
+     "fortes": [
+      "like"
+     ]
+    },
+    {
+     "fala": "Júpiter",
+     "narracao": "E deixaram manchas maiores que você, Terra.",
+     "quadro": "conversa",
+     "modo": "aberto",
+     "astros": [
+      [
+       "jupiter",
+       420,
+       760,
+       412,
+       "tedio"
+      ],
+      [
+       "terra",
+       880,
+       560,
+       70,
+       "choque"
+      ]
+     ],
+     "titulo": "maiores que a Terra",
+     "pilula": "as manchas escuras ficaram meses",
+     "cor": "amarelo",
+     "deriva": [
+      0,
+      0
+     ],
+     "fortes": [
+      "maiores"
+     ],
+     "impactos": true
+    },
+    {
+     "fala": "Terra",
+     "narracao": "Então você é o meu escudo!",
+     "quadro": "conversa",
+     "expr": "feliz",
+     "olhar": [
+      0.5,
+      -0.2
+     ],
+     "fortes": [
+      "escudo"
+     ]
+    },
+    {
+     "fala": "Júpiter",
+     "narracao": "Cometa bate em mim mais de 2.000 vezes mais que em você.",
+     "quadro": "conversa",
+     "modo": "aberto",
+     "astros": [
+      [
+       "jupiter",
+       400,
+       780,
+       362,
+       "tedio"
+      ],
+      [
+       "terra",
+       860,
+       520,
+       80,
+       "feliz"
+      ]
+     ],
+     "titulo": "2.000 vezes mais",
+     "pilula": "cometas batem mais em Júpiter que na Terra",
+     "cor": "ciano",
+     "deriva": [
+      0,
+      0
+     ],
+     "fortes": [
+      "2.000"
+     ]
+    },
+    {
+     "fala": "Júpiter",
+     "narracao": "Mas às vezes... eu puxo as pedras e jogo pro seu lado.",
+     "quadro": "conversa",
+     "expr": "malicia",
+     "olhar": [
+      -0.4,
+      0.2
+     ],
+     "fortes": [
+      "seu lado"
+     ]
+    },
+    {
+     "fala": "Terra",
+     "narracao": "Você O QUÊ?!",
+     "quadro": "conversa",
+     "expr": "choque",
+     "olhar": [
+      0.6,
+      -0.3
+     ],
+     "fortes": [
+      "O QUÊ"
+     ]
+    },
+    {
+     "fala": "Júpiter",
+     "narracao": "Os cientistas ainda discutem: eu sou escudo... ou estilingue?",
+     "quadro": "conversa",
+     "modo": "aberto",
+     "astros": [
+      [
+       "jupiter",
+       300,
+       820,
+       325,
+       "malicia"
+      ],
+      [
+       "terra",
+       850,
+       500,
+       95,
+       "choque"
+      ]
+     ],
+     "titulo": "escudo ou estilingue?",
+     "pilula": "pesquisas dizem que ele faz os dois",
+     "cor": "vermelho",
+     "deriva": [
+      0,
+      0
+     ],
+     "fortes": [
+      "estilingue"
+     ],
+     "pedra": [
+      430,
+      700,
+      780,
+      540
+     ]
+    },
+    {
+     "fala": "Júpiter",
+     "narracao": "E você, acha que eu te protejo ou não?",
+     "quadro": "conversa",
+     "expr": "malicia",
+     "olhar": [
+      0,
+      0.3
+     ],
+     "fortes": [
+      "protejo"
+     ]
+    }
+   ]
+  },
+  "thumb_reaplicada": true
  }
 ]
