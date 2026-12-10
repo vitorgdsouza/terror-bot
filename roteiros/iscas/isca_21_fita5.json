@@ -1,0 +1,87 @@
+{
+  "titulo": "Fita 5: Sem Etiqueta",
+  "tipo": "isca",
+  "serie": "As Fitas da Madrugada",
+  "estilo": "vhs",
+  "pixel": 6,
+  "data_fita": "SEM DATA",
+  "hora_fita": [0, 0, 0],
+  "protagonista": null,
+  "clima": "suspense",
+  "ritmo": 1.35,
+  "selo": "FITA 5",
+  "pergunta_thumb": "Que horas são aí?",
+  "trilha": "dark ambient drone hum vhs",
+  "trilha_volume": 0.45,
+  "final": true,
+  "titulo_youtube": "A 5ª fita VHS do brechó não tinha etiqueta... ela filma quem assiste 📼 #shorts",
+  "legenda_post": "Cinco fitas VHS achadas num brechó. A quinta não tem etiqueta, e filma a casa de quem está assistindo (história de ficção). As 5 fitas inteiras estão no canal: As Fitas da Madrugada (estreia sex 11/12, às 20h). Que horas são aí? 👇",
+  "hashtags": ["#analoghorror", "#vhs", "#foundfootage", "#terror", "#creepypasta"],
+  "resumo": "Short-trailer do 1º vídeo longo (As Fitas da Madrugada, sex 11/12 20h), na faixa das 11h47 da mesma sexta (plano de docs/LONGO_TERROR.md). Recorta a Fita 5 (sem etiqueta): filma o brechó, a casa, entra sem abrir a porta e para atrás da poltrona; virada: a poltrona é a sua. Termina com 'a fita inteira está no canal' e a pergunta do longo ('que horas são aí?'). Susto na poltrona (tv_estatica), a mesma reserva que o longo usa enquanto o esp_gravador não chega; não mostra o Gravador (segredo do longo). Sem gore, sem bicho.",
+  "cenas": [
+    {
+      "narracao": "A quinta fita não tinha etiqueta.",
+      "cenario": "tv_estatica2",
+      "personagem": null,
+      "camera": "zoom_in",
+      "efeito": "tv_chiando",
+      "texto_tela": "FITA 5 | SEM ETIQUETA",
+      "som": {"busca": "vhs tape insert", "palavra": "fita"}
+    },
+    {
+      "narracao": "Filma o brechó onde ela foi achada.",
+      "cenario": "ponto_onibus",
+      "personagem": null,
+      "camera": "pan_direita",
+      "efeito": "luz_piscando",
+      "texto_tela": "00:00:12"
+    },
+    {
+      "narracao": "Depois, uma casa. Uma TV ligada.",
+      "cenario": "casa_fora",
+      "personagem": null,
+      "camera": "zoom_in",
+      "texto_tela": "00:00:58"
+    },
+    {
+      "narracao": "A câmera entra. Sem abrir a porta.",
+      "cenario": "corredor",
+      "personagem": null,
+      "camera": "zoom_in",
+      "efeito": "luz_piscando",
+      "texto_tela": "00:01:40",
+      "som": {"busca": "slow footsteps wooden floor", "palavra": "entra"}
+    },
+    {
+      "narracao": "Para atrás da poltrona.",
+      "cenario": "tv_estatica",
+      "personagem": null,
+      "camera": "zoom_in",
+      "foco": [0.3, 0.6, 1.5],
+      "texto_tela": "00:02:13",
+      "som": {"busca": "heavy breathing creepy", "palavra": "poltrona"}
+    },
+    {
+      "narracao": "Essa poltrona... é a sua.",
+      "cenario": "tv_estatica",
+      "personagem": null,
+      "camera": "zoom_in",
+      "foco": [0.3, 0.62, 2.1],
+      "efeito": "tremor",
+      "thumb": true,
+      "pausa_extra": 0.4,
+      "texto_tela": "REC ●",
+      "som": {"busca": "horror stinger hit", "palavra": "sua"}
+    },
+    {
+      "narracao": "A fita inteira está no canal. Que horas são aí?",
+      "cenario": "tv_estatica2",
+      "personagem": null,
+      "camera": "zoom_in",
+      "efeito": "tv_chiando",
+      "corte_preto": true,
+      "texto_tela": "FITA COMPLETA NO CANAL",
+      "som": {"busca": "vhs tape static", "palavra": "canal"}
+    }
+  ]
+}
