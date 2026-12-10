@@ -1,5 +1,5 @@
 {
- "proximo": 51,
+ "proximo": 52,
  "itens": [
   {
    "id": 1,
@@ -800,6 +800,22 @@
    "motivo": "",
    "criado": "2026-12-10 10:29",
    "decidido": "2026-12-10 10:30"
+  },
+  {
+   "id": 51,
+   "tipo": "roteiro",
+   "agente": "Roteirista",
+   "titulo": "Protocolo do Ralo",
+   "arquivo": "roteiros/protocolo_10_ralo.json",
+   "run_id": "",
+   "resumo": "Protocolo dom 13/12 18h47: Protocolo do Ralo (Abismo, O Guizo na Escada), puxado pela isca da fita de 1987. Gato no gancho; 3 regras (contar respirações, não chamar o gato pelo nome, lanterna no ralo) e virada esp_abismo_teto ('não olhe junto'). Protocolo com gato e regra clara é o que mais rende.",
+   "titulo_youtube": "Se o seu gato encarar o ralo de madrugada... não chame ele pelo nome 🐈 Protocolo do Ralo #shorts",
+   "legenda": "Protocolo do Ralo, de O Guizo na Escada (história de ficção). Se o seu gato encarar o ralo de madrugada e você ouvir alguém respirando lá embaixo, siga cada passo. Em 1987, os Duarte não seguiram. Pra onde o seu gato está olhando agora? 👇",
+   "tipo_video": "protocolo",
+   "status": "pendente",
+   "motivo": "",
+   "criado": "2026-12-10 10:32",
+   "decidido": ""
   }
  ]
 }
