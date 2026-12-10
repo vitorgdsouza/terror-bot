@@ -10380,16 +10380,16 @@ def _tornado(img, cena, t, dur, n, p):
         _planicie(img, d, chao, t, 0.45)
         _funil(img, W * 0.5, chao + 10, W * 0.9, W * 1.05, t)
         ab = _suave(u / 0.5)
-        y = H * 0.8
+        y = H * 0.56                                                 # tudo acima da faixa da legenda (75 a 88%)
         x0, x1 = W * 0.04, W * 0.04 + W * 0.92 * ab
-        d.rounded_rectangle((0, y - 70, W, y + 200), radius=0, fill=(8, 18, 46, 190))
+        d.rounded_rectangle((0, y - 60, W, y + 230), radius=0, fill=(8, 18, 46, 190))
         d.line((x0, y, x1, y), fill=p["acento"], width=12)
         d.line((x0, y - 34, x0, y + 34), fill=p["acento"], width=10)
         if ab > 0.95:
             d.line((x1, y - 34, x1, y + 34), fill=p["acento"], width=10)
         if cena.get("campos"):
             tot = int(cena.get("ate", 40))
-            cont = int(tot * _suave((u - 0.3) / 0.55))
+            cont = int(round(tot * _suave((u - 0.15) / 0.45)))
             larg = W * 0.92 / tot
             for k in range(cont):
                 xx = x0 + k * larg
@@ -10426,14 +10426,14 @@ def _tornado(img, cena, t, dur, n, p):
         _el(d, x, y, 30, 30, fill=(40, 42, 50))
         if i >= 4:
             d.polygon([(W * 0.74, H * 0.1), (W * 0.68, H * 0.17), (W * 0.8, H * 0.17)], fill=p["acento"])
-            _centro_texto(d, W * 0.5, H * 0.86, "VIROU PRO NORTE!", _f(70), p["acento"])
+            _centro_texto(d, W * 0.5, H * 0.64, "VIROU PRO NORTE!", _f(70), p["acento"])
     elif modo == "estrada":
         _planicie(img, d, chao, t, 0.55)
         _funil(img, W * 0.6 - W * 0.15 * u, chao - 10, W * 0.5, W * 0.72, t)
-        d.polygon([(0, H * 0.78), (W, H * 0.72), (W, H * 0.8), (0, H * 0.88)], fill=(52, 56, 64))
+        d.polygon([(0, H * 0.67), (W, H * 0.645), (W, H * 0.7), (0, H * 0.735)], fill=(52, 56, 64))   # acima da legenda
         for k in range(4):
             x = (W * 0.1 + k * W * 0.3 - t * 160) % (W + 300) - 150
-            yy = H * 0.84 - x / W * H * 0.07
+            yy = H * 0.72 - x / W * H * 0.03
             _carro(d, x, yy, 180, [(200, 60, 50), (230, 230, 236), (60, 90, 160), (220, 180, 60)][k], freio=True)
     elif modo == "nota":
         _planicie(img, d, chao, t, 0.7)
@@ -10463,7 +10463,7 @@ def _tornado(img, cena, t, dur, n, p):
         _casa(d, W * 0.9, chao + 8, 70, cor=(190, 170, 140), telhado=(120, 60, 50), luz=False)
         k_ = _suave((u - 0.3) / 0.3)
         if k_ > 0:
-            _centro_texto(d, W * 0.5, H * 0.78, "SEM CASAS = SEM ESTRAGO", _fit_larg(d, "SEM CASAS = SEM ESTRAGO", 66, W * 0.9), p["acento"])
+            _rotulo_caixa(d, H * 0.3, "SEM CASAS = SEM ESTRAGO", p)
     elif modo == "recorde":
         _planicie(img, d, chao, t, 0.3)
         _funil(img, W * 0.42, chao, W * 0.55, W * 0.78, t)
@@ -10486,7 +10486,7 @@ def _tornado(img, cena, t, dur, n, p):
             s = 1 + 0.08 * math.sin(t * 4)
             _centro_texto(d, W * 0.3, H * 0.5, "?", _f(int(160 * s)), p["acento"])
     if cena.get("medida"):
-        _rotulo_caixa(d, H * 0.68, str(cena["medida"]).upper(), p)
+        _rotulo_caixa(d, H * (0.64 if modo == "largura" else 0.68), str(cena["medida"]).upper(), p)
     if cena.get("rotulo"):
         _rotulo_caixa(d, H * 0.14, str(cena["rotulo"]).upper(), p)
 
