@@ -7516,5 +7516,167 @@
    ]
   },
   "thumb_reaplicada": true
+ },
+ {
+  "id": "XLQBOfax5B4",
+  "publicar_em": "2026-12-10T14:47:00Z",
+  "canal": "terror",
+  "roteiro": {
+   "titulo": "CAM Rua Sem Saída 04:01",
+   "tipo": "isca",
+   "serie": "Corrida Noturna",
+   "estilo": "vhs",
+   "pixel": 6,
+   "data_fita": "DEZ 10 2026",
+   "hora_fita": [
+    4,
+    1,
+    0
+   ],
+   "protagonista": null,
+   "clima": "suspense",
+   "ritmo": 1.15,
+   "selo": "CFTV",
+   "pergunta_thumb": "Você aceitaria?",
+   "trilha": "dark ambient drone hum",
+   "trilha_volume": 0.45,
+   "final": true,
+   "titulo_youtube": "4h01: um gato chamou um carro de aplicativo... e o cinto de trás clicou 🐈 #shorts",
+   "legenda_post": "Câmera da rua, 4h01 (história de ficção). Uma corrida com pet chamada de uma rua sem saída. Ninguém saiu das casas: só o gato entrou no carro do Rafa... e o cinto do lado dele clicou. Hoje às 18h47, o resto da corrida. Você aceitaria essa corrida? 👇",
+   "hashtags": [
+    "#analoghorror",
+    "#cftv",
+    "#foundfootage",
+    "#terror",
+    "#gato"
+   ],
+   "resumo": "Isca CFTV/dashcam para Qui 10/12 11h47, prequel da Corrida Noturna Ep. 1 (18h47). Gancho: um gato chamou um carro de app. Rua sem saída vazia, só o gato entra; o cinto do lado dele clica; susto esp_passageiro; virada: o passageiro não era o gato. Bicho de estimação em perigo sem nunca se machucar.",
+   "cenas": [
+    {
+     "narracao": "Esse gato chamou um carro de aplicativo.",
+     "cenario": "rua_sem_saida",
+     "personagem": null,
+     "gato": {
+      "acao": "sentado",
+      "posicao": "centro",
+      "tamanho": "perto"
+     },
+     "camera": "zoom_in",
+     "efeito": "luz_piscando",
+     "texto_tela": "CAM 02 | RUA SEM SAÍDA | 04:01",
+     "som": {
+      "busca": "cat meow outside at night",
+      "palavra": "gato"
+     },
+     "foco": [
+      0.5,
+      0.78,
+      1.4
+     ]
+    },
+    {
+     "narracao": "Corrida com pet. Embarque: aqui.",
+     "cenario": "carro_dentro",
+     "personagem": null,
+     "camera": "zoom_in",
+     "foco": [
+      0.5,
+      0.44,
+      2.2
+     ],
+     "texto_tela": "APP | 1 PASSAGEIRO + PET",
+     "som": {
+      "busca": "phone notification ping",
+      "palavra": "pet"
+     }
+    },
+    {
+     "narracao": "Ninguém saiu das casas.",
+     "cenario": "rua_sem_saida",
+     "personagem": null,
+     "camera": "zoom_in",
+     "foco": [
+      0.72,
+      0.47,
+      2.0
+     ],
+     "efeito": "luz_piscando",
+     "texto_tela": "CAM 02 | 04:02",
+     "som": {
+      "busca": "car idling at night",
+      "palavra": "Ninguém"
+     }
+    },
+    {
+     "narracao": "Só o gato entrou.",
+     "cenario": "carro_banco_tras",
+     "personagem": null,
+     "gato": {
+      "acao": "sentado",
+      "posicao": "centro",
+      "tamanho": "perto"
+     },
+     "camera": "zoom_in",
+     "texto_tela": "DASHCAM | 04:02",
+     "som": {
+      "busca": "car door close",
+      "palavra": "entrou"
+     },
+     "foco": [
+      0.5,
+      0.78,
+      1.4
+     ]
+    },
+    {
+     "narracao": "E o cinto ao lado clicou.",
+     "cenario": "carro_banco_tras",
+     "personagem": null,
+     "camera": "zoom_in",
+     "foco": [
+      0.58,
+      0.42,
+      2.0
+     ],
+     "efeito": "tremor",
+     "som": {
+      "busca": "seatbelt click",
+      "palavra": "clicou"
+     }
+    },
+    {
+     "narracao": "O passageiro não era o gato.",
+     "cenario": "esp_passageiro",
+     "personagem": null,
+     "camera": "zoom_in",
+     "efeito": "tremor",
+     "thumb": true,
+     "pausa_extra": 0.4,
+     "som": {
+      "busca": "horror stinger hit",
+      "palavra": "passageiro"
+     }
+    },
+    {
+     "narracao": "Você aceitaria essa corrida?",
+     "cenario": "rua_sem_saida",
+     "personagem": null,
+     "camera": "zoom_in",
+     "foco": [
+      0.5,
+      0.62,
+      1.6
+     ],
+     "efeito": "tv_chiando",
+     "corte_preto": true,
+     "texto_tela": "CORRIDA | EM ANDAMENTO",
+     "som": {
+      "busca": "vhs tape static",
+      "palavra": "corrida"
+     }
+    }
+   ]
+  },
+  "thumb_reaplicada": false
  }
 ]
