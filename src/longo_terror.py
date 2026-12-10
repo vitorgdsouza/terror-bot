@@ -230,6 +230,25 @@ def preparar(r: dict) -> dict:
     return r
 
 
+def _acelerar(vozes: list, ritmo: float) -> list:
+    """Acelera a narração já pronta (nova ou reaproveitada) sem mexer no áudio guardado para a próxima vez:
+    grava rap_<nome>.wav ao lado e escala a duração e o tempo das palavras."""
+    import subprocess
+    from .util import duracao
+    if abs(ritmo - 1) < 0.01:
+        return vozes
+    saida = []
+    for v in vozes:
+        src = Path(v["arquivo"])
+        dst = src.with_name(f"rap_{src.stem}.wav")
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(src), "-filter:a", f"atempo={ritmo:.3f}",
+                        "-ar", "24000", "-ac", "1", str(dst)], check=True)
+        pals = [dict(p, inicio=p.get("inicio", 0) / ritmo, fim=p.get("fim", 0) / ritmo) if isinstance(p, dict) else p
+                for p in v.get("palavras", [])]
+        saida.append(dict(v, arquivo=dst, duracao=duracao(dst), palavras=pals))
+    return saida
+
+
 def main():
     from . import longo
     longo.quadro = quadro                                        # mesma montagem do longo, com o quadro do terror
@@ -237,7 +256,27 @@ def main():
     longo._hud = lambda *a, **k: None
     longo.thumb = thumb
     arq = os.environ.get("ROTEIRO_ARQ", "").strip()
-    r = preparar(json.loads((RAIZ / arq).read_text(encoding="utf-8")))
+    bruto = json.loads((RAIZ / arq).read_text(encoding="utf-8"))
+    # ritmo e pausas do terror (o longo.py é compartilhado e fica como está): a Enceladus em suspense fala ~1,7
+    # palavra/s, e 1.301 palavras davam ~14 min. "ritmo" acelera a voz pronta; "pausa_cena"/"pausa_capitulo" encurtam
+    # o respiro entre cenas. A narração guardada continua a original (a assinatura é só o texto).
+    ritmo = float(bruto.get("ritmo") or 1.0)
+    p_cena, p_cap = float(bruto.get("pausa_cena", 0.35)), float(bruto.get("pausa_capitulo", 0.9))
+    narr_orig, cena_orig = longo._narracao, longo.renderizar_cena
+    def _narr(sub, cfg, pasta, bi, narrar):
+        vozes = narr_orig(sub, cfg, pasta, bi, narrar)
+        try:
+            nota = json.loads((pasta / "vozes.json").read_text(encoding="utf-8")).get("nota")
+            log(f"  Nota da voz do bloco {bi + 1}: {nota if nota is not None else '?'}")
+        except Exception:  # noqa: BLE001
+            pass
+        vozes = _acelerar(vozes, ritmo)
+        log(f"  Voz do bloco {bi + 1} no ritmo {ritmo}: {sum(v['duracao'] for v in vozes):.1f}s")
+        return vozes
+    def _cena(c, voz, destino, pausa, n):
+        return cena_orig(c, voz, destino, p_cap if pausa > 0.5 else p_cena, n)
+    longo._narracao, longo.renderizar_cena = _narr, _cena
+    r = preparar(bruto)
     tmp = RAIZ / "trabalho" / "roteiro_longo_terror.json"
     tmp.parent.mkdir(parents=True, exist_ok=True)
     tmp.write_text(json.dumps(r, ensure_ascii=False), encoding="utf-8")
