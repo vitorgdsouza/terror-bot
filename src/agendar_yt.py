@@ -59,7 +59,10 @@ def subir_longo(run_dir: str, roteiro: str, quando: str):
         t2 = thumb.with_name("thumb_yt.jpg")
         Image.open(thumb).convert("RGB").save(t2, quality=85)
         st = f"thumb {definir(vid, t2, tok).get('_status')}"
-    msg = (f"[E Se Fosse Real?] VÍDEO LONGO agendado: \"{r['titulo_youtube']}\"\nSai sozinho às {quando} (UTC; 11h de Brasília), "
+    _registrar(vid, quando, roteiro, r)               # para a thumb ser reaplicada depois de pública
+    from datetime import datetime, timedelta
+    brt = (datetime.fromisoformat(quando.replace("Z", "+00:00")) - timedelta(hours=3)).strftime("%d/%m às %Hh%M")
+    msg = (f"[E Se Fosse Real?] VÍDEO LONGO agendado: \"{r['titulo_youtube']}\"\nSai sozinho às {quando} (UTC; {brt} de Brasília), "
            f"com descrição e capítulos. {st}\nhttps://studio.youtube.com/video/{vid}/edit")
     telegram.enviar_mensagem(msg)
     print(msg)
@@ -178,6 +181,16 @@ def _esperar_e_reaplicar(vid: str, quando: str, r: dict):
 AGENDADOS = RAIZ / "data" / "agendados.json"
 
 
+def _thumb_longo(r: dict) -> Path:
+    """Thumb do vídeo longo. Se o roteiro tem "modulo" próprio (ex.: src.longo_incursao), usa o thumb DELE;
+    o src.longo.thumb é o dos 8 planetas e trocaria a thumb certa por outra."""
+    import importlib
+    mod = importlib.import_module(r["modulo"]) if r.get("modulo") else None
+    if mod is None or not hasattr(mod, "thumb"):
+        from . import longo as mod
+    return mod.thumb(r, RAIZ / "trabalho" / "thumbs" / "thumb_longo.jpg")
+
+
 def _registrar(vid: str, quando: str, arq: str, r: dict):
     """Guarda o vídeo agendado: depois de público, a thumb é aplicada de novo (no privado o YouTube às vezes não mostra)."""
     lst = json.loads(AGENDADOS.read_text(encoding="utf-8")) if AGENDADOS.exists() else []
@@ -204,8 +217,7 @@ def reaplicar():
         tok = tok or _token()
         a["roteiro"] = _versao_do_repo(a["roteiro"])
         if a["roteiro"].get("blocos"):
-            from .longo import thumb as thumb_longo
-            img = thumb_longo(a["roteiro"], RAIZ / "trabalho" / "thumbs" / "thumb_longo.jpg")
+            img = _thumb_longo(a["roteiro"])
         else:
             img = _gerar_thumb(a["roteiro"], RAIZ / "trabalho" / "thumbs")
         st = definir(a["id"], img, tok).get("_status", 500) if img else 0
@@ -232,9 +244,8 @@ if __name__ == "__main__":
     elif sys.argv[1:2] == ["thumb"]:                 # thumb <video_id> <roteiro.json>
         from .thumb_youtube import _gerar_thumb, definir
         rr = json.loads(Path(sys.argv[3]).read_text(encoding="utf-8"))
-        if rr.get("blocos"):                          # vídeo longo: thumb 16:9 própria
-            from .longo import thumb as thumb_longo
-            img = thumb_longo(rr, RAIZ / "trabalho" / "thumbs" / "thumb_longo.jpg")
+        if rr.get("blocos"):                          # vídeo longo: thumb 16:9 própria (a do "modulo" do roteiro)
+            img = _thumb_longo(rr)
         else:
             img = _gerar_thumb(rr, RAIZ / "trabalho" / "thumbs")
         print("THUMB", sys.argv[2], definir(sys.argv[2], img).get("_status"))
