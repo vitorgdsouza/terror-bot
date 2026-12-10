@@ -277,7 +277,7 @@ def main():
         return cena_orig(c, voz, destino, p_cap if pausa > 0.5 else p_cena, n)
     longo._narracao, longo.renderizar_cena = _narr, _cena
     r = preparar(bruto)
-    tmp = RAIZ / "trabalho" / "roteiro_longo_terror.json"
+    tmp = RAIZ / "trabalho" / Path(arq).name             # mesmo nome do roteiro: a prévia sai como data/previas/<roteiro>.jpg
     tmp.parent.mkdir(parents=True, exist_ok=True)
     tmp.write_text(json.dumps(r, ensure_ascii=False), encoding="utf-8")
     os.environ["ROTEIRO_ARQ"] = str(tmp.relative_to(RAIZ))
