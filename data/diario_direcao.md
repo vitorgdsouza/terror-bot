@@ -1067,3 +1067,13 @@
   - O símbolo "●" não existe na fonte do `texto_tela`.
   - O grupo `video` é dividido com o ESFR. Disparo novo cancela o pendente.
 - **Para sex 11/12 (depois das 20h):** conferir se o longo ficou público com a thumb 16:9 (`fila-esfr` não mexe; `thumbs-pos` reaplica) e ligar o longo como vídeo relacionado nas iscas das Fitas no Studio.
+
+## 10/12 (15h53): rodada de revisão e fila (modo autônomo)
+- **Vetos do Vitor:** nenhum (nada com status "refazer").
+- **Revisor:** nenhum render novo para conferir. Todos os roteiros "renderizado" já têm vídeo na fila ou postado (o último, nº 54 Fita 5, é o vídeo nº 55). Nenhum render rodando ou na espera (`gh run list`).
+- **"Renderizando" há mais de 40 min:** só o nº 29 (longo As Fitas da Madrugada). O render final terminou (run 48577377288) e o longo já está agendado para sex 11/12 20h (6DUuYXQ4Oc0). O status em `aprovacoes.json` ficou "renderizando" porque o longo não passa pelo fluxo de vídeo da Mesa; não mexi à mão.
+- **Publicador:** nada novo para pôr na fila. **Fila com 8 itens:** hoje 18h47 Corrida Ep. 1; sex 11/12 Fita 5 + Banco de Trás; sáb 12/12 CAM Pet + Câmera do Pet; dom 13/12 Fita do Porão + Protocolo do Ralo; seg 14/12 11h47 CAM Garagem. **Os 3 dias estão cobertos.** Não há roteiro "pendente" ou "aprovado" sem render.
+- **Roteirista:** nada a refazer.
+- **Mesa do Gerente:** 2 linhas novas no Histórico (Fita 5 nº 54/55 na fila de sex 11h47; longo nº 29 agendado sex 20h). Tirei o nº 29 da tabela "Aguardando", porque já foi decidido.
+- **Aviso no Telegram:** não mandado (sem problema novo nem vídeo especial pronto nesta rodada).
+- **Para a rodada das 07h23 de amanhã:** falta só a **história de seg 14/12** (até ~50 s, bicho ou criatura no 1º quadro). Lembrete: o Upload-Post segue no limite até ~17/12; usar `agendar`.
