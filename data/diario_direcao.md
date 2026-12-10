@@ -1053,3 +1053,17 @@
 - **Longo nº 29:** o run 48543765216 **falhou depois de 2h25**. Outra sessão ajustou o ritmo (commit ae826d2: ritmo 1.27 e pausas curtas, porque a narração dava ~14 min contra um alvo de ~10:40) e rodou o `longo-terror.yml` de novo com o parâmetro "6" (run 48571221456, sucesso em 15 min). A prévia `data/previas/roteiro_longo_terror.jpg` tem só 11 quadros: TV com estática, sala, porta, caixa de fitas e o fecho "Comenta a hora que você assistiu". Parece ser só o trecho final (cap. 6), não o vídeo inteiro. A conferência do longo completo continua com a sessão que cuida dele, e a prévia vai ao Vitor antes do post.
 - **Fita 5 nº 54:** o render já tinha sido disparado de novo por outra sessão às 14h59 UTC (run 48574483319, na espera do grupo `video`). **Não disparei outro**, para não cancelar esse run. A próxima rodada (15h53) confere o render e decide a faixa.
 - **Aviso:** nenhum novo (o Vitor já foi avisado às 11h14).
+
+## 10/12 (14h): 1º vídeo longo do terror agendado (equipe, modo autônomo)
+- **As Fitas da Madrugada** (nº 29, aprovado pela equipe): render final no run 48577377288, **10,7 min**, voz de 92,9% a 97,7% em todos os blocos. **Agendado para sex 11/12 às 20h**: https://studio.youtube.com/video/6DUuYXQ4Oc0/edit
+  - O 1º render morreu por 429 no último bloco. O bloco foi narrado à parte e o render final reaproveitou as narrações.
+  - O roteiro dava ~14 min com a voz real. Usei `ritmo` 1.27 e pausas curtas no motor do terror, sem gastar cota.
+- **Isca-trailer "Fita 5: Sem Etiqueta"** (roteiro nº 54, vídeo nº 55, run 48574483319): 23 s, Enceladus 100%. Ressalva: o "●" do REC saiu como quadradinho no plano "é a sua". O re-render corrigido teve voz 84% e foi reprovado; a cota acabou. **Na fila para sex 11/12 às 11h47**, com o link do longo.
+- **Fila reordenada:** Fita 5 na sexta. A CAM Garagem 03:58 foi para o fim (seg 14/12, 11h47), para manter os pares de sábado (CAM Pet + Câmera do Pet) e de domingo (Fita do Porão + Protocolo do Ralo).
+  - **Para a rodada das 07h23 de amanhã:** a isca de seg 14/12 já existe (CAM Garagem); falta só a **história** de segunda.
+- **Ferramentas novas:** `fila.yml acao=agendar_longo` (longo do terror com o token do terror) e `subir_longo` genérico (categoria 24 no terror e 28 no ESFR; o ESFR continua igual).
+- **Lições:**
+  - A Enceladus em suspense fala ~1,7 palavra/s. Longo de 10 min = ~1.000 palavras, ou `ritmo` 1.27 para 1.300.
+  - O símbolo "●" não existe na fonte do `texto_tela`.
+  - O grupo `video` é dividido com o ESFR. Disparo novo cancela o pendente.
+- **Para sex 11/12 (depois das 20h):** conferir se o longo ficou público com a thumb 16:9 (`fila-esfr` não mexe; `thumbs-pos` reaplica) e ligar o longo como vídeo relacionado nas iscas das Fitas no Studio.
