@@ -1077,3 +1077,6 @@
 - **Mesa do Gerente:** 2 linhas novas no Histórico (Fita 5 nº 54/55 na fila de sex 11h47; longo nº 29 agendado sex 20h). Tirei o nº 29 da tabela "Aguardando", porque já foi decidido.
 - **Aviso no Telegram:** não mandado (sem problema novo nem vídeo especial pronto nesta rodada).
 - **Para a rodada das 07h23 de amanhã:** falta só a **história de seg 14/12** (até ~50 s, bicho ou criatura no 1º quadro). Lembrete: o Upload-Post segue no limite até ~17/12; usar `agendar`.
+
+## 10/12 (18h41): conferência da faixa das 18h47 (Publicador)
+- O cron das 18h31 do `fila.yml` **não tinha rodado** até 18h40 (atraso do GitHub). Disparei `agendar` turno tarde (run 48654137006): **Corrida Noturna Ep. 1** subiu (bCVteiaxS_A) e ficou agendada para hoje 18h47. Se o cron atrasado rodar depois, a trava `_ja_postou` segura.
