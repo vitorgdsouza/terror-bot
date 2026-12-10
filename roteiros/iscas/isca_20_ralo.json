@@ -12,7 +12,7 @@
   ],
   "protagonista": null,
   "clima": "suspense",
-  "ritmo": 1.15,
+  "ritmo": 1.25,
   "selo": "VHS 1987",
   "pergunta_thumb": "Quem trancou por dentro?",
   "trilha": "dark ambient drone hum",
@@ -49,18 +49,6 @@
       "som": {
         "busca": "cat meow at night",
         "palavra": "gato"
-      }
-    },
-    {
-      "narracao": "A filmadora gravou o que ele escutava.",
-      "cenario": "tv_estatica",
-      "personagem": null,
-      "camera": "zoom_in",
-      "efeito": "tv_chiando",
-      "texto_tela": "ÁUDIO +12 dB",
-      "som": {
-        "busca": "vhs tape static",
-        "palavra": "filmadora"
       }
     },
     {
