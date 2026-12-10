@@ -673,6 +673,9 @@
   - O aviso do longo dizia sempre "11h de Brasília". Agora calcula a hora (o de hoje saiu errado no Telegram: 22:00Z = 19h).
 - Cota de voz hoje: 10 chamadas de TTS (5 do Short, 5 do longo), nenhum 429. Uploads hoje: só o longo (sexta fica livre para o Short e os da fila). **Pendente:** o render do `esfr_54_lula.json` (não é desta sessão).
 
+## Qui 10/12/2026 (rodada das 16h03)
+- **Agendado 16h17:** terremoto ("E se você sentisse o terremoto mais forte já medido?"), id **v4Ve5-CQVX0**, run 48623731164 (Subiu, Agendado, thumb ok; thumb reaplicada depois de pública: 200). Fila: 4 (Incursão [sex 12h17], Júpiter [hoje 20h17], olho, Saturno). Hoje 2/3; falta 20h17 (Júpiter).
+
 ## Qui 10/12/2026 (rodada das 12h03)
 - **Agendado 12h17:** andorinha ("E se você voasse o que esse passarinho voa num ano?"), id **IiC1YRliJzg**, run 48575549856 (Subiu, Agendado, thumb ok; thumb reaplicada depois de pública: 200). Fila: 5 (Incursão [sex 12h17], terremoto, Júpiter, olho, Saturno). Hoje 1/3; faltam 16h17 e 20h17 (terremoto e Júpiter; a Incursão só sai sex).
 
