@@ -338,6 +338,10 @@ def arte(r: dict, W: int = 1080, H: int = 1920) -> Image.Image:
         _terremoto_thumb(img, W, H)
     elif tipo == "conversa_jupiter":
         _conversa_jupiter_thumb(img, W, H)
+    elif tipo == "tornado":
+        _tornado_thumb(img, W, H)
+    elif tipo == "conversa_saturno":
+        _conversa_saturno_thumb(img, W, H)
     elif tipo == "tardigrado":
         _tardigrado_thumb(img, W, H)
     elif tipo == "hyperion":
@@ -1436,6 +1440,46 @@ def _conversa_jupiter_thumb(img, W, H):
         _numero_selo(d, W, H, "21 PEDAÇOS", "ELE RASGOU UM COMETA", int(H * 0.69), int(H * 0.80))
 
 
+def _conversa_saturno_thumb(img, W, H):
+    """"Os astros conversam" (Saturno está perdendo os anéis?): Saturno enorme chorando, com o anel da direita
+    se desfazendo em gelo que chove nele, a Terra pequena em choque, a seta vermelha no anel sumindo,
+    UM número (100 milhões de anos) e o selo vermelho."""
+    from .astros_falam import astro, rosto
+    import math, random
+    R, cx, cy = int(W * 0.27), int(W * 0.47), int(H * 0.50)
+    s = astro("saturno", R)
+    S = s.width                                                   # apaga o anel da metade direita, como se sumisse
+    a = np.asarray(s.getchannel("A")).astype(np.float32)
+    xs = np.arange(S, dtype=np.float32)[None, :] - S / 2
+    ys = np.arange(S, dtype=np.float32)[:, None] - S / 2
+    fora = np.sqrt(xs ** 2 + ys ** 2) > R * 1.02
+    some = np.clip((xs - R * 0.9) / (R * 1.0), 0, 1)
+    a = np.where(fora, a * (1 - 0.9 * some), a)
+    s.putalpha(Image.fromarray(a.clip(0, 255).astype(np.uint8)))
+    img.alpha_composite(s, (cx - S // 2, cy - S // 2))
+    rosto(img, cx, cy, R, "triste", (0.5, 0.2))
+    cam = Image.new("RGBA", img.size, (0, 0, 0, 0))
+    d = ImageDraw.Draw(cam)
+    rnd = random.Random(4)
+    for k in range(26):                                           # o gelo do anel chovendo no planeta
+        x0 = cx + R * rnd.uniform(1.25, 2.1)
+        y0 = cy + R * rnd.uniform(-0.25, 0.15)
+        f = rnd.uniform(0.15, 0.85)
+        x1, y1 = cx + R * 0.55, cy + R * (0.55 if k % 2 else -0.55)
+        x, y = x0 + (x1 - x0) * f, y0 + (y1 - y0) * f
+        xb, yb = x0 + (x1 - x0) * (f - 0.1), y0 + (y1 - y0) * (f - 0.1)
+        d.line((xb, yb, x, y), fill=(170, 230, 255, 230), width=8)
+        d.ellipse((x - 9, y - 9, x + 9, y + 9), fill=(230, 248, 255, 255))
+    img.alpha_composite(cam)
+    tx, ty, r2 = int(W * 0.84), int(H * 0.25), int(W * 0.085)
+    tr = astro("terra", r2)
+    img.alpha_composite(tr, (tx - tr.width // 2, ty - tr.height // 2))
+    rosto(img, tx, ty, r2, "choque", (-0.6, 0.4))
+    d = ImageDraw.Draw(img)
+    _seta(d, int(W * 0.97), int(H * 0.36), int(cx + R * 1.75), int(cy - R * 0.12), larg=24)
+    _numero_selo(d, W, H, "100 MI ANOS", "OS ANÉIS ESTÃO CAINDO NELE", int(H * 0.69), int(H * 0.80))
+
+
 def _numero_selo(d, W, H, num, selo, y_num, y_selo, x_num=None):
     """UM número grande em amarelo e um selo vermelho com o fato mais chocante."""
     fb = _fonte(num, W * 0.9, 190)                         # número largo encolhe para não sair da tela
@@ -2153,6 +2197,26 @@ def _vento_thumb(img, W, H):
     _voce_na_terra(d, ex, ey, R, int(W * 0.24), alt=380)
     _seta(d, int(W * 0.96), int(H * 0.44), cx + 70, cy - 10, larg=30)
     _numero_selo(d, W, H, "408 KM/H", "O VENTO MAIS FORTE JÁ MEDIDO", int(H * 0.235), int(H * 0.345))
+
+
+def _tornado_thumb(img, W, H):
+    """Tornado mais largo (El Reno, 2013): o funil de cunha gigante em pé sobre a Terra, com a nuvem escura em cima,
+    você pequeno com medo na frente, a seta vermelha no funil, "4,2 KM" e o selo."""
+    import math
+    from .voce import _funil
+    ex, ey, R = _terra_baixo(img, W, H, seed=71, desce=1.12)
+    rgb = img.convert("RGB")
+    dr = ImageDraw.Draw(rgb, "RGBA")
+    cx = int(W * 0.56)
+    chao = int(ey - math.sqrt(max(0, R * R - (cx - ex) ** 2))) + 30
+    for k in range(6, 0, -1):                                        # brilho frio atrás do funil
+        dr.ellipse((cx - 470 - k * 26, chao - 900 - k * 26, cx + 470 + k * 26, chao + k * 26), fill=(190, 215, 240, 16))
+    _funil(rgb, cx, chao, int(W * 0.42), int(W * 0.95), 0.6, cor=(112, 118, 132))
+    img.paste(rgb.convert("RGBA"))
+    d = ImageDraw.Draw(img, "RGBA")
+    _voce_na_terra(d, ex, ey, R, int(W * 0.17), alt=330)
+    _seta(d, int(W * 0.97), int(H * 0.42), cx + 200, chao - 420, larg=30)
+    _numero_selo(d, W, H, "4,2 KM", "O MAIS LARGO JÁ REGISTRADO", int(H * 0.235), int(H * 0.345))
 
 
 def _baleia_thumb(img, W, H):

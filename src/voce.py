@@ -64,6 +64,7 @@ Ciência (paleta "ciencia", canal E Se Fosse Real?):
   baleia       a baleia-azul (o maior animal que já existiu); você mergulhando e ela passando ("pergunta"); modos "dino", "tamanho", "elefantes" ("ate"), "lingua", "coracao", "batida", "krill", "filhote", "cresce", "canto", "caca", "hoje"; "medida"
   chuva        a maior chuva em 24 h (Foc-Foc, ilha da Reunião, 1966); você na trilha no temporal, a água subindo ("pergunta"); modos "mapa", "ciclone" ("medida"), "tanque" ("ate"/"altura" em metros; você dentro e a água subindo), "relogio" (12 h + tanque), "montanha" (o ar do mar sobe o morro e chove), "compara" ("itens": [[nome, mm], ...]), "erro" ("medida": a ficha carimbada), "recorde"; "medida"
   andorinha    a andorinha-do-ártico (96 mil km num ano); você no penhasco e as aves passando ("pergunta"); modos "apresenta", "rastreador" ("ate"), "mapa" ("de"/"ate" 0 a 1 da rota ida e volta), "compara" ("itens"), "anos" ("ate"), "lua" ("ate" viagens), "recorde"; "medida"
+  tornado      o tornado mais largo já registrado (El Reno, Oklahoma, 2013); você na planície e o funil vindo ("pergunta"); modos "mapa", "cresce", "largura" ("campos" + "ate"), "radar", "curva", "estrada", "nota" ("de"/"para"), "campo", "recorde"; "medida"
 Em qualquer cena: "foco": [x, y, zoom] (close fixo), "seguir": true (close acompanhando quem cai, no terra_corte), "alerta": true (borda vermelha piscando), "susto": true (tremor), "texto_topo": "aviso no alto".
 """
 import math
@@ -10244,3 +10245,250 @@ def _lula_quadro(img, cena, t, dur, n, p):
 
 
 QUADROS.update({"lula": _lula_quadro})
+
+
+# ---------------------------------------------------------------- tornado (o tornado mais largo já registrado: El Reno, Oklahoma, 2013)
+def _planicie(img, d, chao, t, escuro=0.3):
+    """Planície de Oklahoma: céu de supercélula (base escura e baixa), campo de trigo e cerca até o horizonte."""
+    _ceu_tempestade(img, d, chao, t, escuro=escuro)
+    for k in range(24):                                              # faixa clara no horizonte (luz embaixo da tempestade)
+        f = k / 23
+        d.rectangle((0, chao - H * 0.16 * (1 - f) - 8, W, chao), fill=(200, 196, 170, int(18 + 6 * f)))
+    _el(d, W * 0.5, chao - H * 0.38, W * 0.95, H * 0.08, fill=(26, 32, 40, 170))          # base da supercélula
+    img.paste(_gradiente([(150, 140, 86), (120, 112, 64), (70, 64, 40)], 0, int(H - chao)), (0, int(chao)))
+    d.line((0, chao, W, chao), fill=(60, 70, 70), width=4)
+    for k in range(70):                                              # trigo balançando
+        rnd = random.Random(k + 9900)
+        x, f = rnd.random() * W, rnd.random()
+        y = chao + 10 + f * (H - chao) * 0.7
+        bal = math.sin(t * 6 + k) * (6 + 10 * f)
+        d.line((x, y, x + bal, y - 18 - 26 * f), fill=(200, 184, 110), width=3 + int(2 * f))
+    for k in range(9):                                               # cerca até o horizonte
+        f = k / 8
+        x = W * (0.02 + 0.3 * f)
+        y = H - (H - chao) * (0.15 + 0.85 * f ** 0.6)
+        h_ = 120 * (1 - f * 0.8)
+        d.line((x, y, x, y - h_), fill=(80, 60, 40), width=max(3, int(10 * (1 - f))))
+        if k:
+            d.line((xa, ya - ha * 0.7, x, y - h_ * 0.7), fill=(90, 80, 70), width=2)
+        xa, ya, ha = x, y, h_
+
+
+def _funil(img, cx, chao, base, topo, t, cor=(44, 48, 58), poeira=True):
+    """Tornado de cunha: o funil girando do chão até a base da nuvem (mais largo em cima, como os de verdade).
+    "base"/"topo" = larguras em pixels."""
+    cam = Image.new("RGBA", img.size, (0, 0, 0, 0))
+    d = ImageDraw.Draw(cam)
+    ytop = chao - H * 0.4
+    lados_e, lados_d = [], []
+    for k in range(31):                                              # lados levemente côncavos e tremendo
+        f = k / 30
+        y = chao - (chao - ytop) * f
+        w_ = base + (topo - base) * (f ** 1.6)
+        ond = math.sin(t * 2.5 + f * 5) * 10
+        lados_e.append((cx - w_ / 2 + ond + math.sin(t * 7 + k) * 4, y))
+        lados_d.append((cx + w_ / 2 + ond - math.sin(t * 6 + k) * 4, y))
+    d.polygon(lados_e + lados_d[::-1], fill=cor + (240,))
+    for k in range(31):                                              # lado iluminado à esquerda (volume)
+        xe, y = lados_e[k]
+        xd, _ = lados_d[k]
+        d.line((xe + 4, y, xe + (xd - xe) * 0.22, y), fill=tuple(min(255, c + 22) for c in cor) + (240,), width=int((chao - ytop) / 30) + 3)
+    for k in range(34):                                              # estrias girando (curvas, passam pela frente)
+        rnd = random.Random(k + 9950)
+        f = rnd.random()
+        y = chao - (chao - ytop) * f
+        w_ = base + (topo - base) * (f ** 1.6)
+        fase = (t * 0.8 + rnd.random()) % 1.0
+        x0 = cx - w_ / 2 + w_ * fase
+        comp = w_ * 0.25
+        d.arc((x0 - comp, y - 22, x0 + comp, y + 22), 20, 160, fill=(92, 98, 108, 240), width=6)
+    _el(d, cx, ytop, topo * 0.75, 70, fill=(52, 58, 68, 230))       # nuvem-parede em cima
+    if poeira:                                                       # nuvem de poeira e destroços na base
+        for k in range(18):
+            rnd = random.Random(k + 9970)
+            a = t * 2.5 + k * 0.35
+            x = cx + math.cos(a) * base * (0.45 + 0.25 * rnd.random())
+            y = chao - 30 - rnd.random() * 110
+            _el(d, x, y, 110 + 60 * rnd.random(), 56, fill=(126, 106, 80, 150))
+        for k in range(16):
+            rnd = random.Random(k + 9990)
+            a = t * 4 + k
+            x = cx + math.cos(a) * base * (0.4 + 0.3 * rnd.random())
+            y = chao - 60 - ((t * 220 + rnd.random() * 500) % 500)
+            r = 6 + 6 * rnd.random()
+            d.polygon([(x - r, y), (x, y - r * 0.6), (x + r, y + r * 0.3)], fill=(56, 40, 28))
+    cam = cam.filter(ImageFilter.GaussianBlur(4))
+    img.paste(cam, (0, 0), cam)
+
+
+def _oklahoma(d, ox, oy, s, cor=(196, 168, 110)):
+    """Contorno do estado de Oklahoma (com a "panela" no oeste). s = largura em pixels. Devolve lon/lat -> pixel."""
+    pts = [(-103, 37), (-94.62, 37), (-94.43, 36.5), (-94.43, 35.4), (-94.48, 33.64), (-95.3, 33.88), (-96, 33.84),
+           (-96.9, 33.95), (-97.6, 33.86), (-98.1, 34.12), (-98.6, 34.15), (-99.2, 34.4), (-99.7, 34.4),
+           (-100, 34.56), (-100, 36.5), (-103, 36.5)]
+    k = s / 8.6
+    pos = lambda lon, lat: (ox + (lon + 103) * k, oy + (37 - lat) * k)
+    poli = [pos(*q) for q in pts]
+    d.polygon([(x + 10, y + 12) for x, y in poli], fill=(10, 30, 50, 140))
+    d.polygon(poli, fill=cor)
+    d.line(poli + [poli[0]], fill=(250, 230, 180), width=5)
+    return pos
+
+
+def _radar_caminhao(d, x, chao, s, t):
+    """Caminhão de radar móvel com a antena (prato) girando em cima."""
+    _carro(d, x, chao, s, (236, 238, 242))
+    d.rectangle((x - s * 0.5, chao - s * 0.42, x - s * 0.05, chao - s * 0.2), fill=(220, 222, 228))
+    a = math.sin(t * 2) * 0.35
+    px, py = x - s * 0.25, chao - s * 0.42
+    d.line((px, py, px, py - s * 0.22), fill=(80, 84, 92), width=max(4, int(s * 0.03)))
+    cx_, cy_ = px + math.sin(a) * s * 0.05, py - s * 0.36
+    _el(d, cx_, cy_, s * 0.3 * (0.6 + 0.4 * abs(math.cos(a))), s * 0.3, fill=(245, 246, 250), outline=(120, 124, 134), width=5)
+    _el(d, cx_, cy_, s * 0.04, s * 0.04, fill=(120, 124, 134))
+    return cx_, cy_
+
+
+def _tornado(img, cena, t, dur, n, p):
+    """O tornado mais largo já registrado (El Reno, Oklahoma, 31/05/2013). Sem modo: você na planície e o funil
+    gigante vindo ("pergunta"). Modos: "mapa" (Oklahoma com El Reno piscando), "cresce" (o funil fino virando cunha),
+    "largura" (a régua embaixo do funil; "campos": campos de futebol enfileirados contando até "ate"), "radar" (o
+    caminhão de radar e o mostrador subindo; "medida"), "curva" (vista de cima: o caminho para leste e a virada
+    para o norte), "estrada" (carros na estrada e o funil cruzando), "nota" (cartões EF0 a EF5: "de" acende e depois
+    "para"), "campo" (o funil passando por campo vazio, sem casas), "recorde" (o funil com a medalha). "medida" e
+    "rotulo" em todos."""
+    d = ImageDraw.Draw(img, "RGBA")
+    modo = cena.get("modo", "")
+    u = t / max(0.1, dur)
+    chao = H * 0.64
+    if modo == "mapa":
+        img.paste(_gradiente([(16, 46, 80), (26, 70, 110), (16, 46, 80)]), (0, 0))
+        pos = _oklahoma(d, W * 0.04, H * 0.34, W * 0.92)
+        ex, ey = pos(-97.95, 35.53)                                  # El Reno
+        pul = 1 + 0.25 * math.sin(t * 6)
+        _el(d, ex, ey, 46 * pul, 46 * pul, outline=p["acento"], width=10)
+        _el(d, ex, ey, 14, 14, fill=(230, 50, 50))
+        d.line((ex, ey - 50, ex - 40, ey - 190), fill=p["acento"], width=6)
+        _centro_texto(d, ex - 40, ey - 230, "EL RENO", _f(60), p["acento"])
+        _centro_texto(d, W * 0.5, H * 0.6, "OKLAHOMA", _f(76), (240, 220, 170))
+        _centro_texto(d, W * 0.5, H * 0.65, "ESTADOS UNIDOS", _f(48), (200, 220, 240))
+    elif modo == "cresce":
+        _planicie(img, d, chao, t, 0.4)
+        g = _suave(u / 0.85)
+        _funil(img, W * 0.55, chao + 10, 40 + g * W * 0.62, 180 + g * W * 0.72, t, poeira=g > 0.3)
+        _pessoa(d, W * 0.16, H * 0.8, 230, p["fig"], t, "tremendo", fundo=p["fundo"])
+    elif modo == "largura":
+        _planicie(img, d, chao, t, 0.45)
+        _funil(img, W * 0.5, chao + 10, W * 0.9, W * 1.05, t)
+        ab = _suave(u / 0.5)
+        y = H * 0.8
+        x0, x1 = W * 0.04, W * 0.04 + W * 0.92 * ab
+        d.rounded_rectangle((0, y - 70, W, y + 200), radius=0, fill=(8, 18, 46, 190))
+        d.line((x0, y, x1, y), fill=p["acento"], width=12)
+        d.line((x0, y - 34, x0, y + 34), fill=p["acento"], width=10)
+        if ab > 0.95:
+            d.line((x1, y - 34, x1, y + 34), fill=p["acento"], width=10)
+        if cena.get("campos"):
+            tot = int(cena.get("ate", 40))
+            cont = int(tot * _suave((u - 0.3) / 0.55))
+            larg = W * 0.92 / tot
+            for k in range(cont):
+                xx = x0 + k * larg
+                d.rectangle((xx + 1, y + 40, xx + larg - 1, y + 110), fill=(60, 160, 70), outline=(240, 250, 240), width=2)
+            if cont:
+                _centro_texto(d, W / 2, y + 160, f"{cont} CAMPOS DE FUTEBOL", _f(54), p["fig"])
+    elif modo == "radar":
+        _planicie(img, d, chao, t, 0.5)
+        _funil(img, W * 0.72, chao, W * 0.42, W * 0.62, t)
+        rx, ry = _radar_caminhao(d, W * 0.3, H * 0.8, 360, t)
+        for k in range(4):                                           # o feixe do radar
+            f = (t * 0.9 + k / 4) % 1
+            r = 60 + f * W * 0.5
+            d.arc((rx - r, ry - r, rx + r, ry + r), -40, 10, fill=(120, 230, 255, int(220 * (1 - f))), width=7)
+        _mostrador(d, W * 0.5, H * 0.3, 200, _suave(u / 0.7), p, cena.get("medida"))
+    elif modo == "curva":
+        img.paste(_gradiente([(150, 140, 86), (128, 120, 74)]), (0, 0))
+        for k in range(1, 6):                                        # estradas de terra em quadriculado
+            d.line((W * k / 6, 0, W * k / 6, H), fill=(170, 150, 110), width=10)
+            d.line((0, H * k / 6, W, H * k / 6), fill=(170, 150, 110), width=10)
+        pts = [(W * 0.08, H * 0.32), (W * 0.3, H * 0.4), (W * 0.52, H * 0.48), (W * 0.62, H * 0.5), (W * 0.7, H * 0.44),
+               (W * 0.72, H * 0.3), (W * 0.74, H * 0.18)]
+        g = _suave(u / 0.85) * (len(pts) - 1)
+        i = int(min(g, len(pts) - 2))
+        f = g - i
+        cam = pts[: i + 1] + [(pts[i][0] + (pts[i + 1][0] - pts[i][0]) * f, pts[i][1] + (pts[i + 1][1] - pts[i][1]) * f)]
+        d.line(cam, fill=(90, 70, 50, 200), width=90, joint="curve")
+        d.line(cam, fill=(230, 50, 50), width=14, joint="curve")
+        x, y = cam[-1]
+        for k in range(14):                                          # o tornado visto de cima (espiral)
+            a = -t * 6 + k * 0.6
+            r = 18 + k * 7
+            _el(d, x + math.cos(a) * r * 0.4, y + math.sin(a) * r * 0.4, r * 0.5, r * 0.5, fill=(60, 64, 72, 90))
+        _el(d, x, y, 30, 30, fill=(40, 42, 50))
+        if i >= 4:
+            d.polygon([(W * 0.74, H * 0.1), (W * 0.68, H * 0.17), (W * 0.8, H * 0.17)], fill=p["acento"])
+            _centro_texto(d, W * 0.5, H * 0.86, "VIROU PRO NORTE!", _f(70), p["acento"])
+    elif modo == "estrada":
+        _planicie(img, d, chao, t, 0.55)
+        _funil(img, W * 0.6 - W * 0.15 * u, chao - 10, W * 0.5, W * 0.72, t)
+        d.polygon([(0, H * 0.78), (W, H * 0.72), (W, H * 0.8), (0, H * 0.88)], fill=(52, 56, 64))
+        for k in range(4):
+            x = (W * 0.1 + k * W * 0.3 - t * 160) % (W + 300) - 150
+            yy = H * 0.84 - x / W * H * 0.07
+            _carro(d, x, yy, 180, [(200, 60, 50), (230, 230, 236), (60, 90, 160), (220, 180, 60)][k], freio=True)
+    elif modo == "nota":
+        _planicie(img, d, chao, t, 0.7)
+        _funil(img, W * 0.5, chao, W * 0.55, W * 0.8, t)
+        d.rectangle((0, 0, W, H), fill=(6, 12, 30, 140))
+        de, para = int(cena.get("de", 5)), cena.get("para")
+        atual = de if (para is None or u < 0.45) else int(para)
+        cores = [(110, 200, 110), (170, 210, 80), (240, 200, 50), (250, 150, 40), (240, 80, 40), (200, 30, 60)]
+        for k in range(6):
+            x = W * (0.12 + k * 0.152)
+            y = H * 0.5
+            on = k == atual
+            s = 1.25 + 0.06 * math.sin(t * 6) if on else 1.0
+            w_, h_ = 62 * s, 110 * s
+            d.rounded_rectangle((x - w_, y - h_, x + w_, y + h_), radius=20, fill=cores[k] if on else (60, 66, 80),
+                                outline=(255, 255, 255) if on else None, width=6)
+            _centro_texto(d, x, y - h_ * 0.35, "EF", _f(int(40 * s)), (255, 255, 255))
+            _centro_texto(d, x, y + h_ * 0.2, str(k), _f(int(90 * s)), (255, 255, 255))
+        if para is not None and u >= 0.45:                           # seta descendo de EF5 para a nota nova
+            x0, x1 = W * (0.12 + 5 * 0.152), W * (0.12 + int(para) * 0.152)
+            yy = H * 0.5 + 190
+            d.line((x0, yy, x1, yy), fill=(255, 80, 70), width=12)
+            d.polygon([(x1 - 10, yy), (x1 + 30, yy - 26), (x1 + 30, yy + 26)], fill=(255, 80, 70))
+    elif modo == "campo":
+        _planicie(img, d, chao, t, 0.35)
+        _funil(img, W * 0.3 + W * 0.4 * u, chao, W * 0.4, W * 0.6, t)
+        _casa(d, W * 0.9, chao + 8, 70, cor=(190, 170, 140), telhado=(120, 60, 50), luz=False)
+        k_ = _suave((u - 0.3) / 0.3)
+        if k_ > 0:
+            _centro_texto(d, W * 0.5, H * 0.78, "SEM CASAS = SEM ESTRAGO", _fit_larg(d, "SEM CASAS = SEM ESTRAGO", 66, W * 0.9), p["acento"])
+    elif modo == "recorde":
+        _planicie(img, d, chao, t, 0.3)
+        _funil(img, W * 0.42, chao, W * 0.55, W * 0.78, t)
+        k_ = _suave(u / 0.5)
+        mx, my = W * 0.78, H * 0.3
+        d.polygon([(mx - 70, my - 200), (mx - 10, my - 200), (mx + 20, my - 60), (mx - 40, my - 60)], fill=(40, 110, 220))
+        d.polygon([(mx + 70, my - 200), (mx + 10, my - 200), (mx - 20, my - 60), (mx + 40, my - 60)], fill=(220, 50, 60))
+        r = 110 * k_
+        _el(d, mx, my + 40, r + 12, r + 12, fill=(200, 140, 20))
+        _el(d, mx, my + 40, r, r, fill=(255, 200, 50))
+        if k_ > 0.6:
+            _centro_texto(d, mx, my + 40, "Nº1", _f(80), (120, 70, 10))
+    else:                                                            # você na planície e o funil gigante vindo
+        _planicie(img, d, chao, t, 0.45)
+        vem = _suave(u)
+        _funil(img, W * 0.6, chao + 10, W * (0.36 + 0.2 * vem), W * (0.72 + 0.2 * vem), t)
+        bal = math.sin(t * 10) * 6
+        _pessoa(d, W * 0.3 + bal, H * 0.84, 420, p["fig"], t, "apontando" if cena.get("pergunta") else "tremendo", fundo=p["fundo"])
+        if cena.get("pergunta"):
+            s = 1 + 0.08 * math.sin(t * 4)
+            _centro_texto(d, W * 0.3, H * 0.5, "?", _f(int(160 * s)), p["acento"])
+    if cena.get("medida"):
+        _rotulo_caixa(d, H * 0.68, str(cena["medida"]).upper(), p)
+    if cena.get("rotulo"):
+        _rotulo_caixa(d, H * 0.14, str(cena["rotulo"]).upper(), p)
+
+
+QUADROS.update({"tornado": _tornado})

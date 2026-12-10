@@ -88,10 +88,35 @@ def astro(nome: str, R: int) -> Image.Image:
         out = terra(R).copy()
         _teia(out, R)
         return out
+    if nome.startswith("saturno"):                         # Saturno com anéis: "saturno" (abertos), "saturno_fino" (de lado,
+        return _saturno(nome, R)                           # como em mar/2025), "saturno_fraco" (anéis sumindo), "saturno_nu"
     if nome in ("marte", "marte_azul", "jupiter"):          # textura do vídeo longo (planetas.py), com o norte para cima
         from .planetas import _globo
         return _globo(nome, R, 0.0, inclina=0.35 if nome != "jupiter" else 0.15)
     raise ValueError(nome)
+
+
+def _saturno(nome: str, R: int) -> Image.Image:
+    """Saturno com a textura do vídeo longo. Os anéis são calculados num raio de até 360 px e ampliados
+    (de perto, o sprite teria 5x o raio: pesado demais para calcular direto)."""
+    from .planetas import _aneis, _globo
+    corpo = _globo("saturno", R, 0.0, inclina=0.35)
+    if nome == "saturno_nu":
+        return corpo
+    abre = {"saturno_fino": 0.035}.get(nome, 0.24)
+    rb = min(R, 360)
+    tras, frente = _aneis(rb, True, abre=abre, ang=-0.12)
+    if rb != R:
+        S = int(R * 5.0)
+        tras, frente = tras.resize((S, S), Image.BICUBIC), frente.resize((S, S), Image.BICUBIC)
+    if nome == "saturno_fraco":                            # anéis apagando (a chuva de anel levando o gelo)
+        for camada in (tras, frente):
+            a = camada.getchannel("A").point(lambda v: int(v * 0.3))
+            camada.putalpha(a)
+    out = tras.copy()
+    out.alpha_composite(corpo, (int((out.width - corpo.width) / 2), int((out.height - corpo.height) / 2)))
+    out.alpha_composite(frente)
+    return out
 
 
 def _rachaduras(img: Image.Image, R: float) -> None:
@@ -335,7 +360,7 @@ def _piscada(t: float, n: int) -> float:
 
 
 NOMES = {"terra": "terra", "lua": "lua", "sol": "sol", "gigante": "gigante", "marte": "marte", "outra terra": "terra2", "outra": "terra2", "vingadores": "terra_616", "mutante": "terra_mutante", "quarteto": "terra_quarteto", "latveria": "terra2", "teia": "terra_teia",
-         "júpiter": "jupiter", "jupiter": "jupiter"}
+         "júpiter": "jupiter", "jupiter": "jupiter", "saturno": "saturno"}
 
 
 def q_conversa(img: Image.Image, cena: dict, t: float, dur: float, n: int, p=None) -> None:
@@ -394,7 +419,7 @@ def _desenha(img: Image.Image, cena: dict, t: float, dur: float, n: int) -> None
                 else:
                     x, y = x + dx * t, y + dy * t
             quem = NOMES.get(str(cena.get("fala", "")).lower())
-            fal = bool(expr) and (nome == quem or (quem == "marte" and nome.startswith("marte")))
+            fal = bool(expr) and (nome == quem or (quem in ("marte", "saturno") and nome.startswith(quem)))
             amp = _amp_boca(palavras, t) if fal else 0.0
             if fal:                                        # quem fala: halo pulsando e pulinho no ritmo da voz
                 boia -= amp * R * 0.06
@@ -470,6 +495,23 @@ def _extras_aberto(img: Image.Image, cena: dict, t: float, dur: float) -> None:
             fl = max(0.0, 1 - (u - ini) / 0.2)
             if fl > 0:
                 d.ellipse((px - rr * 2.5, py - rr * 2.5, px + rr * 2.5, py + rr * 2.5), fill=(255, 240, 200, int(220 * fl)))
+    if cena.get("chuva_anel"):                             # chuva de anel: gelo descendo dos anéis para o planeta
+        rnd = random.Random(9)
+        for k in range(30):
+            lado = -1 if k % 2 else 1
+            x_ini = ax + lado * aR * rnd.uniform(1.25, 1.75)
+            y_ini = ay + aR * rnd.uniform(-0.12, 0.1)
+            lat = rnd.uniform(0.35, 0.75)                  # cai em latitudes médias (norte e sul)
+            x_fim = ax + lado * aR * rnd.uniform(0.35, 0.6)
+            y_fim = ay + (-1 if k % 4 < 2 else 1) * aR * lat * 0.85
+            fase = (t * 0.7 + k / 30 + (k % 5) * 0.13) % 1.0
+            x = x_ini + (x_fim - x_ini) * fase
+            y = y_ini + (y_fim - y_ini) * fase
+            x2 = x_ini + (x_fim - x_ini) * max(0, fase - 0.07)
+            y2 = y_ini + (y_fim - y_ini) * max(0, fase - 0.07)
+            d.line((x2, y2, x, y), fill=(170, 230, 255, int(240 * (1 - fase * 0.4))), width=max(4, int(aR * 0.025)))
+            rg = max(5, aR * 0.022)
+            d.ellipse((x - rg, y - rg, x + rg, y + rg), fill=(225, 248, 255, 250))
     if cena.get("pedra"):
         x0, y0, x1, y1 = cena["pedra"]
         x, y = x0 + (x1 - x0) * u, y0 + (y1 - y0) * u
