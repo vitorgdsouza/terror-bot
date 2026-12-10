@@ -1,5 +1,5 @@
 {
- "proximo": 52,
+ "proximo": 53,
  "itens": [
   {
    "id": 1,
@@ -816,6 +816,22 @@
    "motivo": "",
    "criado": "2026-12-10 10:32",
    "decidido": "2026-12-10 10:42"
+  },
+  {
+   "id": 52,
+   "tipo": "video",
+   "agente": "Publicador",
+   "titulo": "Protocolo do Ralo",
+   "arquivo": "roteiros/protocolo_10_ralo.json",
+   "run_id": "48527834619",
+   "resumo": "Revisor: 53 s, voz Enceladus (Gemini) alerta 99% na 1ª tomada, 17 cenas, pictogramas legíveis, esp_abismo_teto na virada (ELE JÁ SUBIU) e corte seco, gato sempre sem ferimento, cânone do Guizo certo (Duarte, 1987, lanterna faz recuar). Faixa: dom 13/12 às 18h47.",
+   "titulo_youtube": "Se o seu gato encarar o ralo de madrugada... não chame ele pelo nome 🐈 Protocolo do Ralo #shorts",
+   "legenda": "Protocolo do Ralo, de O Guizo na Escada (história de ficção). Se o seu gato encarar o ralo de madrugada e você ouvir alguém respirando lá embaixo, siga cada passo. Em 1987, os Duarte não seguiram. Pra onde o seu gato está olhando agora? 👇",
+   "tipo_video": "protocolo",
+   "status": "pendente",
+   "motivo": "",
+   "criado": "2026-12-10 10:50",
+   "decidido": ""
   }
  ]
 }
