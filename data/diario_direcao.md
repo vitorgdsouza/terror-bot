@@ -1048,3 +1048,8 @@
 - **Aviso no Telegram:** mandado (render da Fita 5 cancelado e longo ainda rodando; pede decisão sobre a sexta).
 - **Para a próxima rodada (15h53):** se o longo e o ESFR já terminaram e o grupo `video` está livre, disparar o render da Fita 5 (`refazer-video.yml`, roteiro `roteiros/iscas/isca_21_fita5.json`) e conferir a prévia do longo. Antes de disparar, ver `gh run list --workflow refazer-video.yml` e os runs `longo-*` para não cancelar ninguém na espera.
 - **Aprendizado:** o grupo de concorrência `video` (Shorts, longo do terror e do ESFR) só segura **um** run na espera. Disparar um render enquanto outro espera cancela o que estava esperando. Antes de disparar, confira se já há algo "pending".
+
+## 10/12 (12h05): conferência da Fita 5 e do longo (continuação da rodada das 10h53)
+- **Longo nº 29:** o run 48543765216 **falhou depois de 2h25**. Outra sessão ajustou o ritmo (commit ae826d2: ritmo 1.27 e pausas curtas, porque a narração dava ~14 min contra um alvo de ~10:40) e rodou o `longo-terror.yml` de novo com o parâmetro "6" (run 48571221456, sucesso em 15 min). A prévia `data/previas/roteiro_longo_terror.jpg` tem só 11 quadros: TV com estática, sala, porta, caixa de fitas e o fecho "Comenta a hora que você assistiu". Parece ser só o trecho final (cap. 6), não o vídeo inteiro. A conferência do longo completo continua com a sessão que cuida dele, e a prévia vai ao Vitor antes do post.
+- **Fita 5 nº 54:** o render já tinha sido disparado de novo por outra sessão às 14h59 UTC (run 48574483319, na espera do grupo `video`). **Não disparei outro**, para não cancelar esse run. A próxima rodada (15h53) confere o render e decide a faixa.
+- **Aviso:** nenhum novo (o Vitor já foi avisado às 11h14).
