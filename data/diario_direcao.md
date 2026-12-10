@@ -1010,3 +1010,27 @@
 - O cron das 18h31 não rodou (o GitHub atrasa o `schedule`). Às 18h33 houve um disparo manual com `acao=postar` e `turno=manha` (run 48410514608) que tentou postar a isca CAM Rua Sem Saída 04:01 pelo Upload-Post e **falhou: limite mensal de 10 uploads do Upload-Post atingido** (renova ~17/12). A fila não mudou.
 - Disparei `agendar` + `tarde` (run 48412008826): **Protocolo Loira do Banheiro subiu (u2Eklft2tOY) e sai às 18h52** (a faixa das 18h47 já tinha passado).
 - Atenção: até ~17/12 o caminho `postar` (Upload-Post) não funciona; usar só `agendar` ou `telegram`.
+
+## 10/12 (07h24): rodada da manhã da equipe (modo autônomo)
+- **Vetos do Vitor:** nenhum (nada com status "refazer").
+- **Analista** (papel feito por mim; relatório novo, run 48524650501, só views públicas): pauta em `data/pauta/2026-12-10.md`.
+  - Canal com **20.470 views** (+320) e 61 inscritos (+0).
+  - **Fita da Porteira: 309 em 1 dia** (a melhor largada da volta). Protocolo 13º Andar 310, Fita 00 119, Loira 96 (menos de 1 dia), Canil 74.
+  - **Férias na Roça Ep. 1 (60 s): só 12 em 2 dias.** Decisão: histórias em até ~50 s, com bicho ou criatura no 1º quadro.
+- **Dia do principal:** o último principal postado foi o Protocolo Loira, então hoje é história (Corrida Ep. 1, na fila). Domingo 13/12 é dia de protocolo.
+- **Roteirista** (subagente roteirista, skills protocolo-analog-horror e video-making): escreveu a dupla do Abismo, que é o 1º protocolo do carro-chefe.
+  - `roteiros/iscas/isca_20_ralo.json` (nº 50): Fita do Porão 03:16, VHS 1987, porão dos Duarte, `poco_sorriso`.
+  - `roteiros/protocolo_10_ralo.json` (nº 51): Protocolo do Ralo, com as regras de contar as respirações, não chamar o gato pelo nome e usar a lanterna; `esp_abismo_teto` com "ELE JÁ SUBIU".
+  - Os dois batem com o cânone (1987, o porão trancado por dentro, a lanterna faz recuar e ele imita o miado). O gato nunca é ferido. Renders um por vez.
+- **Revisor:**
+  - Protocolo (run 48527834619): **53 s, Enceladus 99%**, pictogramas legíveis. Passou de primeira.
+  - Isca: 1º render (48525753443) com 31 s. Cortei a cena da filmadora e subi o ritmo para 1.25. O 2º render (48528997674) saiu com 27 s. Encurtei a virada ("De manhã, trancado. Por dentro."), subi o ritmo para 1.35 e troquei o som do ralo chamando (a busca "whisper echo" tinha virado um grito). O 3º render (48530701130) saiu com **24 s, Enceladus 100%** e passou. Ressalvas: a legenda fica na altura da boca do gato (olhos livres), e o plano do ralo é escuro de propósito.
+- **Publicador:** vídeos nº 52 (Protocolo do Ralo) e nº 53 (Fita do Porão 03:16) propostos e aprovados. **Fila com 7 itens: cobre hoje às 18h47 (Corrida Ep. 1) até dom 13/12**, 2 por dia, alternando história e protocolo.
+- **Diretor de Arte:** sem imagem nova (só arte existente).
+- **Mesa do Gerente:** 3 linhas novas no Histórico (roteiros 50 e 51; vídeos 52 e 53).
+- **Aviso no Telegram:** não mandado (sem marco, problema pendente ou imagem faltando).
+- **Aprendizado (Revisor):**
+  - Isca VHS com a voz em suspense fica em ~1,9 palavra/s mesmo com ritmo 1.15. Para caber em 25 s: no máximo ~40 palavras e ritmo 1.3 a 1.35.
+  - A busca de som "whisper echo" pode trazer um grito; prefira "creepy whisper".
+- **Para a rodada das 07h23 de amanhã:** produzir **seg 14/12** (isca + história, até ~50 s, com bicho no gancho).
+- **Ferramenta:** clone novo em /home/claude/terror-bot-git (o add_repo não existe na sessão). O Roteirista rodou como subagente; os outros papéis, em sequência.
