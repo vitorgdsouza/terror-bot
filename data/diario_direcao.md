@@ -1034,3 +1034,17 @@
   - A busca de som "whisper echo" pode trazer um grito; prefira "creepy whisper".
 - **Para a rodada das 07h23 de amanhã:** produzir **seg 14/12** (isca + história, até ~50 s, com bicho no gancho).
 - **Ferramenta:** clone novo em /home/claude/terror-bot-git (o add_repo não existe na sessão). O Roteirista rodou como subagente; os outros papéis, em sequência.
+
+## 10/12 (10h53): rodada de revisão e fila (modo autônomo)
+- **Vetos do Vitor:** nenhum (nada com status "refazer").
+- **Revisor:** nenhum render novo do terror para conferir. Todos os roteiros "renderizado" já têm vídeo na fila ou postado (os últimos, nº 50 e 51, são os vídeos 52 e 53).
+- **"Renderizando" há mais de 40 min:**
+  - **nº 29, longo As Fitas da Madrugada:** o `refazer-video.yml` (48543597767) falhou em 39 s porque o longo não passa por ele; o render certo é o `longo-terror.yml`, run 48543765216, **em andamento desde 12h16 UTC** (passo "Montar o vídeo longo", ~2 h até agora; timeout 300 min).
+  - **nº 54, isca-trailer Fita 5:** o render (48544534863) ficou na espera atrás do longo e foi **cancelado às 12h44 UTC** quando o render do ESFR (48548653871) entrou no mesmo grupo `video` (o GitHub só guarda 1 run na espera por grupo; o novo cancela o antigo). **A Fita 5 não tem render.** Não redisparei agora porque isso cancelaria o render do ESFR que está na espera (canal separado). Acompanhei até 14h12 UTC: longo ainda rodando, ESFR ainda na espera.
+- **Publicador:** nada novo para pôr na fila. **Fila com 7 itens: cobre hoje às 18h47 (Corrida Ep. 1) até dom 13/12.** Os 3 dias estão cobertos.
+  - **Problema de agenda:** a Fita 5 era para sex 11/12 às 11h47 (mesmo dia do longo, sex 20h), mas a fila é por ordem de chegada: aprovada agora, cairia em seg 14/12, e a legenda dela fala em "estreia sex 11/12". A faixa de sex 11h47 está com a CAM Garagem 03:58. Sem reordenar a fila (regra do Publicador: não mexer à mão), o trailer não sai na sexta.
+- **Roteirista:** nada a refazer.
+- **Mesa do Gerente:** sem mudança (nada entrou na fila).
+- **Aviso no Telegram:** mandado (render da Fita 5 cancelado e longo ainda rodando; pede decisão sobre a sexta).
+- **Para a próxima rodada (15h53):** se o longo e o ESFR já terminaram e o grupo `video` está livre, disparar o render da Fita 5 (`refazer-video.yml`, roteiro `roteiros/iscas/isca_21_fita5.json`) e conferir a prévia do longo. Antes de disparar, ver `gh run list --workflow refazer-video.yml` e os runs `longo-*` para não cancelar ninguém na espera.
+- **Aprendizado:** o grupo de concorrência `video` (Shorts, longo do terror e do ESFR) só segura **um** run na espera. Disparar um render enquanto outro espera cancela o que estava esperando. Antes de disparar, confira se já há algo "pending".
