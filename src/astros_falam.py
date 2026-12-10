@@ -212,7 +212,14 @@ def rosto(img: Image.Image, cx: float, cy: float, R: float, expr: str = "fala", 
         d.ellipse((ox - ro, oy - h, ox + ro, oy + h), fill=(255, 255, 255, 255), outline=(30, 20, 30, 255), width=tr)
         px, py = ox + olhar[0] * ro * 0.35, oy + olhar[1] * ro * 0.3
         rp = ro * 0.48 * min(1, aberto + 0.2)
-        d.ellipse((px - rp, py - rp, px + rp, py + rp), fill=(25, 18, 30, 255))
+        if _V2["on"]:                  # v2: sombra da pálpebra no branco, íris com cor e dois brilhos
+            d.chord((ox - ro + tr, oy - h + tr, ox + ro - tr, oy - h + 2 * h * 0.4), 180, 360, fill=(222, 226, 240, 255))
+            d.ellipse((ox - ro + tr, oy - h * 0.8, ox + ro - tr, oy + h - tr), fill=(255, 255, 255, 255))
+            d.ellipse((px - rp * 1.22, py - rp * 1.22, px + rp * 1.22, py + rp * 1.22), fill=IRIS.get(_IRIS_ATUAL[0], (70, 55, 120, 255)))
+            d.ellipse((px - rp * 0.78, py - rp * 0.78, px + rp * 0.78, py + rp * 0.78), fill=(18, 12, 24, 255))
+            d.ellipse((px + rp * 0.35, py + rp * 0.3, px + rp * 0.65, py + rp * 0.6), fill=(255, 255, 255, 200))
+        else:
+            d.ellipse((px - rp, py - rp, px + rp, py + rp), fill=(25, 18, 30, 255))
         d.ellipse((px - rp * 0.15 - rp * 0.4, py - rp * 0.55 - rp * 0.25, px - rp * 0.15 + rp * 0.1, py - rp * 0.55 + rp * 0.25),
                   fill=(255, 255, 255, 255))
         if aberto < 0.8:               # pálpebra caída, da cor do próprio astro
@@ -225,13 +232,34 @@ def rosto(img: Image.Image, cx: float, cy: float, R: float, expr: str = "fala", 
         sy = oy - h - ro * (0.45 + alt * 2)
         dx = ro * 0.9
         inc = ang * ro * lado
-        d.line((ox - dx, sy + inc, ox + dx, sy - inc), fill=(40, 25, 25, 255), width=int(ro * 0.22))
+        if _V2["on"]:                  # v2: sobrancelha grossa por dentro, fina por fora, levemente arqueada
+            esp = ro * 0.26
+            de_x, de_y = ox - lado * dx, sy + lado * inc
+            fo_x, fo_y = ox + lado * dx, sy - lado * inc
+            cima, baixo = [], []
+            for k in range(9):
+                u = k / 8
+                x_ = de_x + (fo_x - de_x) * u
+                y_ = de_y + (fo_y - de_y) * u - math.sin(u * math.pi) * ro * 0.12
+                e = esp * (1 - 0.6 * u)
+                cima.append((x_, y_ - e / 2))
+                baixo.append((x_, y_ + e / 2))
+            d.polygon(cima + baixo[::-1], fill=(40, 25, 25, 255))
+        else:
+            d.line((ox - dx, sy + inc, ox + dx, sy - inc), fill=(40, 25, 25, 255), width=int(ro * 0.22))
         if lagrima and lado == 1:
             d.ellipse((ox + ro * 0.2, oy + h, ox + ro * 0.55, oy + h + ro * 0.6), fill=(150, 220, 255, 230))
     by = cy + R * 0.38
     bw = R * 0.26
+    if _V2["on"] and expr in ("fala", "feliz", "malicia", "choque"):      # bochechas rosadas suaves
+        for lado in (-1, 1):
+            bx_, by_ = cx + lado * R * 0.52, cy + R * 0.2
+            for k, a_ in ((1.0, 22), (0.75, 22), (0.5, 22)):          # 3 camadas = borda suave sem blur
+                d.ellipse((bx_ - R * 0.11 * k, by_ - R * 0.06 * k, bx_ + R * 0.11 * k, by_ + R * 0.06 * k), fill=(255, 110, 140, a_))
     if boca == "aberta":
         d.chord((cx - bw, by - bw * ab * 0.6, cx + bw, by + bw * ab * 1.4), 0, 180, fill=(70, 15, 30, 255))
+        if _V2["on"] and ab > 0.25:                       # dentes de cima
+            d.chord((cx - bw * 0.82, by - bw * 0.5, cx + bw * 0.82, by + bw * min(0.32, ab * 0.4)), 0, 180, fill=(250, 248, 240, 255))
         d.chord((cx - bw * 0.55, by + bw * ab * 0.5, cx + bw * 0.55, by + bw * ab * 1.35), 180, 360, fill=(255, 130, 160, 255))
     elif boca == "o":
         fundo = by + bw * max(ab * 1.2, 0.0)
@@ -255,6 +283,17 @@ def rosto(img: Image.Image, cx: float, cy: float, R: float, expr: str = "fala", 
         d.arc((cx - bw * 0.6, by, cx + bw * 0.6, by + bw * 0.8), 200, 340, fill=(50, 15, 30, 255), width=int(R * 0.04))
     elif boca == "torto":
         d.arc((cx - bw * 0.9, by - bw * 0.5, cx + bw * 0.5, by + bw * 0.3), 20, 120, fill=(50, 15, 30, 255), width=int(R * 0.04))
+    if _V2["on"]:                      # sombra suave do rosto sobre o astro: o rosto "assenta" no planeta
+        bb = camada.getbbox()
+        if bb:
+            m = int(R * 0.06)
+            x0, y0 = max(0, bb[0] - m), max(0, bb[1] - m)
+            x1, y1 = min(img.width, bb[2] + m), min(img.height, bb[3] + m)
+            al = camada.crop((x0, y0, x1, y1)).getchannel("A").filter(ImageFilter.GaussianBlur(max(2, R * 0.012)))
+            sombra = Image.new("RGBA", al.size, (10, 5, 20, 0))
+            sombra.putalpha(al.point(lambda v: int(v * 0.45)))
+            off = max(2, int(R * 0.012))
+            img.alpha_composite(sombra, (max(0, min(img.width - sombra.width, x0 + off)), max(0, min(img.height - sombra.height, y0 + off))))
     img.alpha_composite(camada)
 
 
@@ -295,8 +334,16 @@ _CACHE: dict = {}
 def _sprite(nome: str, R: int) -> Image.Image:
     k = (nome, R)
     if k not in _CACHE:
-        _CACHE[k] = astro(nome, R)
+        _CACHE[k] = _iluminar(astro(nome, R), nome, R) if _V2["on"] else astro(nome, R)
     return _CACHE[k]
+
+
+_V2 = {"on": True}
+IRIS = {"terra": (40, 110, 200, 255), "lua": (110, 115, 140, 255), "marte": (170, 70, 40, 255), "marte_azul": (40, 110, 200, 255),
+        "jupiter": (150, 90, 50, 255), "saturno": (170, 130, 60, 255), "terra2": (40, 160, 70, 255), "terra_616": (190, 40, 40, 255),
+        "terra_mutante": (210, 160, 20, 255), "terra_quarteto": (40, 110, 220, 255), "terra_teia": (120, 130, 150, 255),
+        "sol": (220, 120, 20, 255), "gigante": (200, 50, 30, 255)}
+_IRIS_ATUAL = ["terra"]                                         # cenário v2 (céu com profundidade, luz nos astros)
 
 
 def galhos(img: Image.Image, t: float, dur: float, seed: int = 3) -> None:
@@ -345,6 +392,167 @@ def _ceu_cache() -> Image.Image:
     return _CACHE["ceu"]
 
 
+# ---------- cenário v2: espaço com profundidade ----------
+TEMAS_CEU = {                                              # cores da nebulosa (duas manchas) por clima do vídeo
+    "padrao": ((90, 40, 160), (20, 120, 170)),
+    "incursao": ((120, 30, 150), (30, 170, 90)),
+    "quente": ((170, 60, 40), (120, 40, 140)),
+    "gelo": ((40, 110, 190), (120, 170, 220)),
+}
+MARGEM = 90                                                # folga para a câmera deslizar (paralaxe)
+
+
+def _nebulosa(tema: str) -> Image.Image:
+    """Fundo fixo do vídeo: degradê do espaço + nebulosa de duas cores + faixa de Via Láctea + estrelas distantes."""
+    k = ("neb", tema)
+    if k not in _CACHE:
+        from .thumb_esfr import _ruido
+        w, h = W + 2 * MARGEM, H + 2 * MARGEM
+        q = 4                                              # calculada a 1/4 e ampliada (rápido e já suave)
+        sw, sh = w // q, h // q
+        yy, xx = np.mgrid[0:sh, 0:sw].astype("float32")
+        base = np.array([4, 6, 20], np.float32) + np.array([14, 22, 60], np.float32) * \
+            np.exp(-np.sqrt(((xx / sw - 0.5) * 1.2) ** 2 + (yy / sh - 0.55) ** 2) * 2.6)[..., None]
+        c1, c2 = (np.array(c, np.float32) for c in TEMAS_CEU.get(tema, TEMAS_CEU["padrao"]))
+        n1 = _ruido(sw, sh, 60, 5) ** 2.2
+        n2 = _ruido(sw, sh, 50, 9) ** 2.4
+        m1 = np.exp(-(((xx / sw - 0.25) ** 2) / 0.10 + ((yy / sh - 0.28) ** 2) / 0.06))
+        m2 = np.exp(-(((xx / sw - 0.78) ** 2) / 0.12 + ((yy / sh - 0.72) ** 2) / 0.08))
+        banda = np.exp(-((yy / sh - 0.15 - xx / sw * 0.7) ** 2) / 0.012) * (0.5 + _ruido(sw, sh, 18, 4))
+        rgb = base + c1 * (n1 * m1 * 1.6)[..., None] + c2 * (n2 * m2 * 1.6)[..., None] + \
+            np.array([60, 60, 80], np.float32) * (banda * 0.45)[..., None]
+        img = Image.fromarray(rgb.clip(0, 255).astype("uint8")).resize((w, h), Image.BICUBIC).convert("RGBA")
+        d = ImageDraw.Draw(img)
+        rnd = random.Random(7)
+        for _ in range(900):                               # poeira de estrelas bem distante (fixa)
+            x, y = rnd.random() * w, rnd.random() * h
+            c = rnd.randint(90, 200)
+            d.point((x, y), fill=(c, c, min(255, c + 30)))
+        _CACHE[k] = img
+    return _CACHE[k]
+
+
+def _estrela_spr(r: int, cor) -> Image.Image:
+    k = ("est", r, cor)
+    if k not in _CACHE:
+        S = r * 8
+        im = Image.new("RGBA", (S, S), (0, 0, 0, 0))
+        d = ImageDraw.Draw(im)
+        c = S / 2
+        d.ellipse((c - r * 2.2, c - r * 2.2, c + r * 2.2, c + r * 2.2), fill=cor + (70,))
+        im = im.filter(ImageFilter.GaussianBlur(r * 1.2))
+        d = ImageDraw.Draw(im)
+        if r >= 3:                                         # brilho em cruz nas estrelas grandes
+            d.line((c - r * 3.6, c, c + r * 3.6, c), fill=cor + (150,), width=1)
+            d.line((c, c - r * 3.6, c, c + r * 3.6), fill=cor + (150,), width=1)
+        d.ellipse((c - r * 0.7, c - r * 0.7, c + r * 0.7, c + r * 0.7), fill=(255, 255, 255, 255))
+        _CACHE[k] = im
+    return _CACHE[k]
+
+
+def _poeira_spr(r: int) -> Image.Image:
+    k = ("poe", r)
+    if k not in _CACHE:
+        S = r * 4
+        im = Image.new("RGBA", (S, S), (0, 0, 0, 0))
+        ImageDraw.Draw(im).ellipse((r, r, 3 * r, 3 * r), fill=(210, 225, 255, 38))
+        _CACHE[k] = im.filter(ImageFilter.GaussianBlur(r * 0.35))
+    return _CACHE[k]
+
+
+def _vinheta() -> Image.Image:
+    if "vin" not in _CACHE:
+        q = 8
+        yy, xx = np.mgrid[0:H // q, 0:W // q].astype("float32")
+        d = np.sqrt(((xx / (W / q) - 0.5) * 1.1) ** 2 + (yy / (H / q) - 0.5) ** 2)
+        a = (np.clip((d - 0.35) / 0.45, 0, 1) ** 1.6 * 170).astype("uint8")
+        cam = np.zeros(a.shape + (4,), "uint8")
+        cam[..., 3] = a
+        _CACHE["vin"] = Image.fromarray(cam, "RGBA").resize((W, H), Image.BICUBIC)
+    return _CACHE["vin"]
+
+
+def ceu_v2(t: float, tema: str = "padrao", n: int = 0) -> Image.Image:
+    """Espaço com profundidade: a nebulosa desliza devagar, duas camadas de estrelas cintilam e andam
+    mais rápido (paralaxe) e, de vez em quando, passa uma estrela cadente."""
+    neb = _nebulosa(tema)
+    fase = n * 3.7 + t
+    ox = MARGEM + math.sin(fase * 0.11) * MARGEM * 0.8
+    oy = MARGEM + math.cos(fase * 0.09) * MARGEM * 0.6
+    tela = neb.crop((int(ox), int(oy), int(ox) + W, int(oy) + H))
+    for camada, (qtd, r, vel) in enumerate(((70, 2, 1.8), (22, 3, 3.2))):
+        rnd = random.Random(100 + camada)
+        for i in range(qtd):
+            x0, y0 = rnd.random() * (W + 400) - 200, rnd.random() * H
+            cor = rnd.choice([(255, 255, 255), (200, 220, 255), (255, 230, 200)])
+            pis = 0.55 + 0.45 * math.sin(t * rnd.uniform(1.5, 3.5) + i)
+            x = (x0 - (ox - MARGEM) * vel) % (W + 200) - 100
+            y = (y0 - (oy - MARGEM) * vel) % H
+            sp = _estrela_spr(r, cor)
+            if pis < 0.98:
+                sp = sp.copy()
+                sp.putalpha(sp.getchannel("A").point(lambda v, p=pis: int(v * p)))
+            tela.alpha_composite(sp, (max(0, min(W - sp.width, int(x - sp.width / 2))),
+                                      max(0, min(H - sp.height, int(y - sp.height / 2)))))
+    ciclo = (t + n * 1.9) % 6.0                             # estrela cadente a cada ~6 s, rápida
+    if ciclo < 0.5:
+        rnd = random.Random(int((t + n * 1.9) // 6.0) + n * 31)
+        x0, y0 = rnd.uniform(W * 0.1, W * 0.9), rnd.uniform(H * 0.05, H * 0.35)
+        f = ciclo / 0.5
+        x, y = x0 + 420 * f, y0 + 200 * f
+        d = ImageDraw.Draw(tela)
+        for k in range(10):
+            a = int(200 * (1 - k / 10) * (1 - f))
+            d.line((x - 26 * k, y - 12.4 * k, x - 26 * (k + 1), y - 12.4 * (k + 1)), fill=(255, 255, 255, a), width=max(1, 4 - k // 3))
+    return tela
+
+
+def _primeiro_plano(img: Image.Image, t: float, n: int) -> None:
+    """Poeira cósmica desfocada passando na frente (profundidade) + vinheta."""
+    rnd = random.Random(500 + n)
+    for i in range(9):
+        r = rnd.choice([22, 32, 46])
+        x = (rnd.random() * W + t * rnd.uniform(14, 40)) % (W + 80) - 40
+        y = (rnd.random() * H - t * rnd.uniform(6, 18)) % (H + 80) - 40
+        sp = _poeira_spr(r)
+        img.alpha_composite(sp, (max(0, min(W - sp.width, int(x))), max(0, min(H - sp.height, int(y)))))
+    img.alpha_composite(_vinheta())
+
+
+BORDA_COR = {"terra": (110, 180, 255), "lua": (200, 210, 230), "marte": (255, 150, 110), "marte_azul": (120, 180, 255),
+             "jupiter": (255, 210, 160), "saturno": (255, 225, 170), "terra2": (150, 255, 160), "terra_616": (255, 120, 90),
+             "terra_mutante": (255, 220, 90), "terra_quarteto": (140, 190, 255), "terra_teia": (230, 235, 255)}
+
+
+def _iluminar(a: Image.Image, nome: str, R: int) -> Image.Image:
+    """Luz de cinema no astro: luz do lado esquerdo-alto, sombra suave do lado oposto e uma borda de
+    atmosfera (rim light) com a cor do astro. Não mexe no Sol (ele é a luz)."""
+    if nome in ("sol", "gigante"):
+        return a
+    S = a.width
+    c = S / 2
+    q = 4
+    s = S // q
+    yy, xx = np.mgrid[0:s, 0:s].astype("float32") * q
+    dx, dy = (xx - c) / R, (yy - c) / R
+    r = np.sqrt(dx ** 2 + dy ** 2)
+    luz = np.clip(-(dx * -0.62 + dy * -0.55), -1, 1)               # >0 = lado oposto à luz
+    sombra = (np.clip(luz, 0, 1) ** 1.3 * 0.55 * (r < 1.02)).astype("float32")
+    sombra_img = Image.fromarray((sombra * 255).astype("uint8")).resize((S, S), Image.BICUBIC)
+    escuro = Image.new("RGBA", (S, S), (4, 6, 22, 0))
+    escuro.putalpha(Image.fromarray(np.minimum(np.asarray(sombra_img), np.asarray(a.getchannel("A")))))
+    out = a.copy()
+    out.alpha_composite(escuro)
+    anel = np.exp(-((r - 1.0) / 0.035) ** 2) * np.clip(0.35 - luz * 0.6, 0.05, 1)    # borda acesa do lado da luz
+    cor = BORDA_COR.get(nome.split("_")[0] if nome not in BORDA_COR else nome, (180, 200, 255))
+    rim = np.zeros((s, s, 4), "uint8")
+    rim[..., :3] = cor
+    rim[..., 3] = (np.clip(anel, 0, 1) * 200).astype("uint8")
+    rim_img = Image.fromarray(rim, "RGBA").resize((S, S), Image.BICUBIC).filter(ImageFilter.GaussianBlur(max(1, R * 0.012)))
+    out.alpha_composite(rim_img)
+    return out
+
+
 def _amp_boca(palavras: list, t: float) -> float:
     """Abertura da boca agora: abre e fecha enquanto há palavra sendo dita (sílabas ~ 7 por segundo)."""
     for w in palavras or []:
@@ -364,8 +572,14 @@ NOMES = {"terra": "terra", "lua": "lua", "sol": "sol", "gigante": "gigante", "ma
 
 
 def q_conversa(img: Image.Image, cena: dict, t: float, dur: float, n: int, p=None) -> None:
-    tela = _ceu_cache().copy()
+    if _V2["on"] and not cena.get("ceu_antigo"):
+        tema = cena.get("ceu_tema") or (p.get("ceu_tema") if isinstance(p, dict) else None) or "padrao"
+        tela = ceu_v2(t, tema, n)
+    else:
+        tela = _ceu_cache().copy()
     _desenha(tela, cena, t, dur, n)
+    if _V2["on"]:
+        _primeiro_plano(tela, t, n)
     tela = _edicao(tela, dict(cena, _dur=dur), t)
     img.paste(tela.convert(img.mode))
 
@@ -427,6 +641,7 @@ def _desenha(img: Image.Image, cena: dict, t: float, dur: float, n: int) -> None
             a = _sprite(nome, int(R))
             img.alpha_composite(a, (int(x - a.width / 2), int(y + boia - a.height / 2)))
             if expr:
+                _IRIS_ATUAL[0] = nome if nome in IRIS else nome.split("_")[0]
                 rosto(img, x, y + boia, R, expr, olh, boca_amp=amp, piscar=_piscada(t, n + i))
         if cena.get("galhos"):
             galhos(img, t, dur)
@@ -444,6 +659,7 @@ def _desenha(img: Image.Image, cena: dict, t: float, dur: float, n: int) -> None
     cy = H * 0.62 + math.sin(t * 1.1) * 10
     img.alpha_composite(a, (int(cx - a.width / 2), int(cy - a.height / 2)))
     amp = 0.0 if cena.get("ouvindo") else _amp_boca(palavras, t)
+    _IRIS_ATUAL[0] = quem if quem in IRIS else quem.split("_")[0]
     rosto(img, cx, cy, R, cena.get("expr", "fala"), tuple(cena.get("olhar", (0, 0))), amp, _piscada(t, n))
     if cena.get("botao"):                                   # o botão vermelho do dilema sobe do pé da tela
         _botao(img, W / 2, H - 135 + max(0.0, 1 - t / 0.5) * 300, t)
