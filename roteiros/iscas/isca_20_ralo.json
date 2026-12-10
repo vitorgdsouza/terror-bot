@@ -12,7 +12,7 @@
   ],
   "protagonista": null,
   "clima": "suspense",
-  "ritmo": 1.25,
+  "ritmo": 1.35,
   "selo": "VHS 1987",
   "pergunta_thumb": "Quem trancou por dentro?",
   "trilha": "dark ambient drone hum",
@@ -121,7 +121,7 @@
       "efeito": "luz_piscando",
       "texto_tela": "PORÃO | 03:18",
       "som": {
-        "busca": "whisper echo",
+        "busca": "creepy whisper",
         "palavra": "nome"
       },
       "foco": [
@@ -131,7 +131,7 @@
       ]
     },
     {
-      "narracao": "De manhã, o porão estava trancado. Por dentro.",
+      "narracao": "De manhã, trancado. Por dentro.",
       "cenario": "porao_duarte",
       "personagem": null,
       "foco": [
