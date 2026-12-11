@@ -182,7 +182,10 @@ def subir():
               "Ficou PRIVADO, sem agendamento: abra o link e toque em Publicar.")
            + (" (O YouTube não aceitou o agendamento pela API.)" if travado else "")
            + f"\n{thumb}")
-    telegram.enviar_mensagem(msg[:3800])
+    try:                                              # o vídeo JÁ subiu: falha no aviso não pode impedir o "fila feito"
+        telegram.enviar_mensagem(msg[:3800])          # (11/12: o Telegram caiu e a Fita 5 ia subir duplicada)
+    except Exception as e:
+        log(f"Aviso no Telegram falhou (o vídeo já está agendado): {e}")
     print(msg)
     _registrar(vid, quando, os.environ.get("ROTEIRO_ARQ", ""), r)
     Path(os.environ.get("GITHUB_OUTPUT", "/dev/null")).open("a").write(f"video_id={vid}\n")
