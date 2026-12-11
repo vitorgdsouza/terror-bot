@@ -41,6 +41,8 @@ def main() -> None:
                 continue
             if tag == "replace":                      # mantém as palavras do roteiro que estão no começo do trecho
                 i1 = i1 + (j2 - j1)
+            while i1 > 0 and a[i1 - 1] == a[i2 - 1]:  # "cima E vida ... sobreviver E ninguém": o 1º "e" é o extra
+                i1, i2 = i1 - 1, i2 - 1
             t0 = (ouv[i1 - 1]["f"] + 0.05) if i1 > 0 else 0.0
             t1 = (ouv[i2]["i"] - 0.08) if i2 < len(ouv) else ouv[i2 - 1]["f"] + 0.3
             print(f"EXTRA: '{' '.join(a[i1:i2])}' de {t0:.2f}s a {t1:.2f}s")
