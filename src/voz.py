@@ -90,6 +90,10 @@ def gerar_narracao(roteiro: dict, cfg: dict, pasta: Path) -> list[dict]:
             from .voz_gemini import narrar_roteiro
             return narrar_roteiro(roteiro, cfg, pasta)
         except Exception as e:  # cota acabou ou Gemini fora do ar: o vídeo sai com a voz reserva do Edge
+            if len(roteiro.get("falantes") or {}) > 1:
+                # diálogo com personagens: a voz reserva é uma só e apagaria as vozes de cada um (Vitor, 11/12)
+                raise RuntimeError(f"voz do Gemini falhou num diálogo com personagens ({e}); render cancelado, "
+                                   "tente quando a cota voltar") from e
             log(f"AVISO: voz do Gemini falhou ({e}). Usando a voz reserva {cfg['voz']['nome']}.")
             roteiro["_voz"] = f"reserva {cfg['voz']['nome']} (Gemini falhou)"
     resultado = []
