@@ -23,8 +23,8 @@ const Camera: React.FC<{de: number[]; para: number[]; olha: number[]; dur: numbe
   return null;
 };
 
-const CAMA: [number, number, number] = [-1.0, 1.05, -0.4];
-const MESA: [number, number, number] = [1.25, 1.48, -0.9];
+const CAMA: [number, number, number] = [0.45, 1.6, -0.45];   // pés do Bolota deitado; a cabeça fica no travesseiro
+const MESA: [number, number, number] = [1.15, 1.48, -0.9];
 
 const Cena3D: React.FC<{c: Cena}> = ({c}) => {
   const f = useCurrentFrame();
@@ -38,20 +38,20 @@ const Cena3D: React.FC<{c: Cena}> = ({c}) => {
   switch (c.acao) {
     case "dormindo":
       return (<>
-        <Camera de={[0.2, 3.2, 9]} para={[-0.2, 2.4, 6]} olha={[-0.5, 1.2, -0.6]} dur={c.dur} />
+        <Camera de={[-0.1, 3.4, 9.6]} para={[-0.1, 2.9, 8.0]} olha={[-0.1, 1.9, -0.6]} dur={c.dur} />
         <Quarto luzDia={0.1} /><Luzes luzDia={0.1} />{deitado}
         <group position={MESA}><Despertador /></group>
       </>);
     case "toca":
       return (<>
-        <Camera de={[2.4, 2.2, 3.2]} para={[1.7, 1.8, 1.7]} olha={MESA} dur={c.dur} />
+        <Camera de={[1.9, 2.0, 4.2]} para={[1.5, 1.8, 3.0]} olha={[1.15, 1.9, -0.9]} dur={c.dur} />
         <Quarto luzDia={0.2} /><Luzes luzDia={0.2} />{deitado}
         <group position={MESA}><Despertador tocando forca={1} /></group>
       </>);
     case "soneca": {
       const braco = interpolate(f, [8, 22, 34, 48], [0, 1, 1, 0], suave);
       return (<>
-        <Camera de={[0.6, 2.8, 6]} para={[0.4, 2.5, 5]} olha={[0, 1.2, -0.7]} dur={c.dur} />
+        <Camera de={[0.0, 3.0, 8.2]} para={[0.0, 2.8, 7.2]} olha={[0.0, 1.9, -0.6]} dur={c.dur} />
         <Quarto luzDia={0.25} /><Luzes luzDia={0.25} />
         <group position={CAMA} rotation={[0, 0, Math.PI / 2]}><Bolota emocao="sono" braco={braco} /></group>
         <group position={MESA}><Despertador tocando={f < 22} /></group>
@@ -59,7 +59,7 @@ const Cena3D: React.FC<{c: Cena}> = ({c}) => {
     }
     case "de_novo":
       return (<>
-        <Camera de={[2.6, 2.4, 4]} para={[1.5, 1.8, 1.9]} olha={MESA} dur={c.dur} tremor={0.04} />
+        <Camera de={[2.0, 2.2, 4.4]} para={[1.4, 1.9, 2.8]} olha={[1.15, 1.95, -0.9]} dur={c.dur} tremor={0.04} />
         <Quarto luzDia={0.5} /><Luzes luzDia={0.5} />
         <group position={CAMA} rotation={[0, 0, Math.PI / 2]}><Bolota emocao="bravo" /></group>
         <group position={MESA}><Despertador tocando forca={2} /></group>
@@ -67,9 +67,9 @@ const Cena3D: React.FC<{c: Cena}> = ({c}) => {
     case "hora": {
       const levanta = interpolate(f, [0, 12], [0, 1], {...suave, easing: Easing.out(Easing.back(2))});
       return (<>
-        <Camera de={[0, 2.2, 4.5]} para={[-0.6, 1.9, 3.2]} olha={[-1, 1.5, -0.5]} dur={c.dur} tremor={0.02} />
+        <Camera de={[-0.4, 2.4, 6.2]} para={[-0.6, 2.3, 4.9]} olha={[-0.6, 2.2, -0.5]} dur={c.dur} tremor={0.02} />
         <Quarto luzDia={1} /><Luzes luzDia={1} />
-        <group position={[-1.0, 0.95 + levanta * 0.1, -0.4]} rotation={[0, 0, (1 - levanta) * Math.PI / 2]}>
+        <group position={[-0.6, 0.95 + levanta * 0.1, -0.4]} rotation={[0, 0, (1 - levanta) * Math.PI / 2]}>
           <Bolota emocao="panico" olharX={1} />
         </group>
         <group position={MESA}><Despertador tocando forca={1.5} /></group>
@@ -79,15 +79,15 @@ const Cena3D: React.FC<{c: Cena}> = ({c}) => {
       const x = interpolate(f, [0, c.dur], [-3.5, 4.5]);
       const pulo = Math.abs(Math.sin(f / 3)) * 0.35;
       return (<>
-        <Camera de={[x - 0.5, 2, 5.5]} para={[x - 0.5, 2, 5.5]} olha={[x, 1.2, 0]} dur={c.dur} tremor={0.03} />
+        <Camera de={[x - 0.3, 2.4, 6.6]} para={[x - 0.3, 2.4, 6.6]} olha={[x + 0.4, 1.9, 0.8]} dur={c.dur} tremor={0.03} />
         <Quarto luzDia={1} /><Luzes luzDia={1} /><LinhasVelocidade />
-        <group position={[x, pulo, 0.8]} rotation={[0, 0, -0.18]}><Bolota emocao="panico" /></group>
+        <group position={[x, pulo, 0.8]} rotation={[0, 0, -0.18]}><Bolota emocao="panico" correndo /></group>
       </>);
     }
     default: {
       const ang = interpolate(f, [0, c.dur], [-0.35, 0.35]);
       return (<>
-        <Camera de={[Math.sin(ang) * 5, 2.2, Math.cos(ang) * 5]} para={[Math.sin(ang) * 4.2, 2, Math.cos(ang) * 4.2]} olha={[0, 1.4, 0.8]} dur={c.dur} />
+        <Camera de={[Math.sin(ang) * 6, 2.5, 0.8 + Math.cos(ang) * 6]} para={[Math.sin(ang) * 5.2, 2.4, 0.8 + Math.cos(ang) * 5.2]} olha={[0, 2.0, 0.8]} dur={c.dur} />
         <Quarto luzDia={1} /><Luzes luzDia={1} />
         <group position={[0, 0, 0.8]}><Bolota emocao={emo === "neutro" ? "feliz" : emo} falando={falando} /></group>
       </>);
@@ -105,11 +105,11 @@ const Legenda: React.FC<{palavras: Palavra[]}> = ({palavras}) => {
   const grupo = palavras.slice(ini, ini + 3);
   const pulo = interpolate(f - palavras[ini].i, [0, 5], [0.85, 1], {extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: Easing.out(Easing.back(3))});
   return (
-    <AbsoluteFill style={{justifyContent: "flex-start", alignItems: "center", paddingTop: 300}}>
+    <AbsoluteFill style={{justifyContent: "flex-start", alignItems: "center", paddingTop: 170}}>
       <div style={{transform: `scale(${pulo})`, textAlign: "center", maxWidth: 940, lineHeight: 1.05}}>
         {grupo.map((p, k) => (
           <span key={k} style={{
-            fontFamily: "'DejaVu Sans', Arial, sans-serif", fontWeight: 900, fontSize: 104, margin: "0 14px",
+            fontFamily: "'DejaVu Sans', Arial, sans-serif", fontWeight: 900, fontSize: 96, margin: "0 14px",
             color: ini + k === idx ? "#ffd400" : "#ffffff", WebkitTextStroke: "10px #111", paintOrder: "stroke fill",
             textTransform: "uppercase", display: "inline-block",
           }}>{p.t}</span>

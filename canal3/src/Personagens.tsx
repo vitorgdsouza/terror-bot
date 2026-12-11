@@ -25,11 +25,12 @@ const Olho: React.FC<{x: number; emocao: Emocao; pisca: number; olharX: number}>
 };
 
 // Bolota: o protagonista. Corpo em cápsula laranja, olhos grandes, boca que abre ao falar.
-export const Bolota: React.FC<{emocao?: Emocao; falando?: boolean; olharX?: number; braco?: number}> = ({
+export const Bolota: React.FC<{emocao?: Emocao; falando?: boolean; olharX?: number; braco?: number; correndo?: boolean}> = ({
   emocao = "neutro",
   falando = false,
   olharX = 0,
   braco = 0,
+  correndo = false,
 }) => {
   const f = useCurrentFrame();
   const respira = 1 + Math.sin(f / 11) * 0.02;
@@ -75,8 +76,8 @@ export const Bolota: React.FC<{emocao?: Emocao; falando?: boolean; olharX?: numb
           <meshStandardMaterial color="#ff8a3d" roughness={0.55} />
         </mesh>
       </group>
-      {[-0.35, 0.35].map((x) => (
-        <mesh key={x} position={[x, 0.12, 0.1]}>
+      {[-0.35, 0.35].map((x, k) => (
+        <mesh key={x} position={[x, 0.12 + (correndo ? Math.max(0, Math.sin(f / 2 + k * Math.PI)) * 0.3 : 0), 0.1 + (correndo ? Math.sin(f / 2 + k * Math.PI) * 0.35 : 0)]}>
           <capsuleGeometry args={[0.16, 0.2, 6, 16]} />
           <meshStandardMaterial color="#d9682a" roughness={0.6} />
         </mesh>
