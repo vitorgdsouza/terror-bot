@@ -1,0 +1,17 @@
+{
+  "titulo": "A soneca mais cara do mundo",
+  "titulo_youtube": "Só MAIS 5 minutinhos... 😴⏰ #shorts #animação",
+  "descricao": "Quem nunca? Comenta quantas vezes você aperta a soneca. Animação 3D feita em código.",
+  "voz_narrador": "pt-BR-AntonioNeural",
+  "voz_personagem": "pt-BR-FranciscaNeural",
+  "ritmo": "+8%",
+  "cenas": [
+    {"fala": "Segunda-feira. Seis da manhã.", "acao": "dormindo", "emocao": "sono"},
+    {"fala": "O despertador toca pela primeira vez.", "acao": "toca", "emocao": "sono"},
+    {"fala": "Você aperta a soneca. Só mais cinco minutinhos.", "acao": "soneca", "emocao": "sono"},
+    {"fala": "Ele toca de novo. E de novo. E DE NOVO.", "acao": "de_novo", "emocao": "bravo"},
+    {"fala": "Até que você olha a hora...", "acao": "hora", "emocao": "panico"},
+    {"fala": "E começa a corrida mais rápida da sua vida.", "acao": "corrida", "emocao": "panico"},
+    {"fala": "E você? Quantas vezes aperta a soneca?", "acao": "pergunta", "emocao": "feliz", "fala_personagem": true}
+  ]
+}
