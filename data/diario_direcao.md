@@ -1098,3 +1098,15 @@
 - **Aprendizado (Roteirista/Revisor):** o cachorro do motor não cabe no VHS sem a cabeça cair na legenda (y ≈ 0,70); para pet em VHS, use gato `medio`. O `quarto_porta_fechada` força o bicho para `perto`.
 - **Para a rodada das 07h23 de amanhã:** produzir **ter 15/12** (isca + protocolo). Depois das 20h de hoje: conferir se o longo ficou público com a thumb 16:9.
 - **Ferramenta:** clone novo em /home/claude/terror-bot-git. Roteirista como subagente; os outros papéis em sequência.
+
+## 11/12 (10h53): rodada de revisão e fila (modo autônomo)
+- **Problema encontrado e corrigido:** o agendamento automático das 04h12 (cron atrasado) **subiu e agendou a Fita 5 no YouTube (73kKSSEtmrM, sai hoje 11h47)**, mas caiu no aviso do Telegram (conexão resetada) logo depois do upload. Com isso o `fila feito` não rodou e a Fita 5 continuou como 1º item: o cron das 11h31 ia subir a mesma Fita 5 de novo (vídeo duplicado).
+  - Correção: tirei a Fita 5 da fila e pus em "postados" (postado_em 11/12 07:13, com o video_id) e registrei em `data/agendados.json` para a thumb ser reaplicada depois de pública. Simulei o `fila proximo`: às 11h31 pula ("a faixa da isca já foi postada hoje"); às 18h31 sai o Protocolo do Banco de Trás.
+  - Causa tratada no código: `src/agendar_yt.py` agora não derruba o job se o aviso do Telegram falhar depois do upload.
+  - O Vitor não recebeu o "No YouTube, pronto" da Fita 5 (a mensagem caiu): mandei aviso.
+- **Revisor:** nenhum render novo para conferir. Todos os "renderizado" de `aprovacoes.json` já têm vídeo na fila ou postado (o último foi a Fita da Pipoca, conferida de manhã).
+  - Pendência de registro: o nº 29 (longo das Fitas) segue "renderizando" sem run_id, mas o longo já foi renderizado e agendado (6DUuYXQ4Oc0) em 10/12. Não há render rodando (`gh run list` só tem renders concluídos).
+- **Publicador:** nada novo entrou na fila. **Fila com 7 itens, cobre até seg 14/12:** sex 18h47 Banco de Trás; sáb CAM Pet 03:13 + Câmera do Pet Ep. 1; dom Fita do Porão + Protocolo do Ralo; seg CAM Garagem + Fita da Pipoca. Falta produzir ter 15/12 (isca + protocolo) na rodada das 07h23.
+- **Roteirista:** nenhum "refazer" (sem veto do Vitor).
+- **Mesa do Gerente:** sem linha nova (nada entrou na fila).
+- **Aprendizado:** depois de qualquer "Fila de postagem" com falha, conferir se o vídeo subiu ("Subiu:" no log) e se o item saiu da fila.
