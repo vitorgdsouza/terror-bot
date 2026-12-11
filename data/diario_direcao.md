@@ -1080,3 +1080,21 @@
 
 ## 10/12 (18h41): conferência da faixa das 18h47 (Publicador)
 - O cron das 18h31 do `fila.yml` **não tinha rodado** até 18h40 (atraso do GitHub). Disparei `agendar` turno tarde (run 48654137006): **Corrida Noturna Ep. 1** subiu (bCVteiaxS_A) e ficou agendada para hoje 18h47. Se o cron atrasado rodar depois, a trava `_ja_postou` segura.
+
+## 11/12 (07h24): rodada da manhã da equipe (modo autônomo)
+- **Vetos do Vitor:** nenhum (nada com status "refazer").
+- **Analista** (papel feito por mim; relatório run 48763311287, só views públicas nos posts recentes): pauta em `data/pauta/2026-12-11.md`.
+  - Canal com **20.776 views** (+306) e 61 inscritos (+0).
+  - Porteira 387 (era 309), 13º Andar 317, Fita 00 119, Loira 94, Canil 80.
+  - **Fracassos:** Férias na Roça Ep. 1 (60 s) 13 em 3 dias; Corrida Ep. 1 (59 s) 6 na largada; **CAM Rua Sem Saída 04:01 (CFTV de carro, sem bicho na thumb) só 1 view em 1 dia**. A CAM Garagem de seg 14/12 é do mesmo tipo: acompanhar.
+  - **Leitura:** o público quer fita VHS + bicho + regra. Histórias devem nascer com cara de fita e ficar em até ~45 s.
+- **Dia do principal:** o último principal postado foi a Corrida Ep. 1 (história), então hoje é protocolo (Banco de Trás, na fila). Seg 14/12 é história.
+- **Roteirista** (subagente roteirista, skills video-making e protocolo-analog-horror): `roteiros/pipoca_01.json` (nº 56), **A Fita da Pipoca 03:12**. Fita caseira de 1999: a gata Pipoca bufa para a porta, vem um miado igual ao dela e a "voz da mãe" (que mora em outra cidade); a Pipoca não deixa a Carol abrir; susto `esp_pele_corredor`; virada: a coisa chama a Pipoca com a voz da Carol. A janela / B esperar o dia. Trocou cachorro por gata porque o cachorro do motor fica com a cabeça na altura da legenda VHS em qualquer tamanho.
+- **Revisor:** render 48764779274 passou de primeira: **39 s, Enceladus 99%** (1ª tomada), 14 cenas, nenhum cenário mais de 3 vezes. Ressalvas: no gancho a legenda passa na boca da gata (pose `assustado` com a pata meio estranha); nas cenas 8 e 12 a legenda passa no queixo da Carol (olhos livres); gata pequena nas cenas 4 e 8. Não refiz para não gastar cota de voz num detalhe que já foi aceito antes (CAM Pet).
+- **Publicador:** vídeo nº 57 proposto e aprovado. **Fila com 8 itens: cobre hoje (Fita 5 + Banco de Trás) até seg 14/12** (CAM Garagem + Fita da Pipoca), 2 por dia, alternando protocolo e história.
+- **Diretor de Arte:** sem imagem nova (só arte existente).
+- **Mesa do Gerente:** 2 linhas novas no Histórico (roteiro 56 e vídeo 57).
+- **Aviso no Telegram:** não mandado (sem marco novo, problema pendente ou imagem faltando; o longo de hoje às 20h já foi avisado).
+- **Aprendizado (Roteirista/Revisor):** o cachorro do motor não cabe no VHS sem a cabeça cair na legenda (y ≈ 0,70); para pet em VHS, use gato `medio`. O `quarto_porta_fechada` força o bicho para `perto`.
+- **Para a rodada das 07h23 de amanhã:** produzir **ter 15/12** (isca + protocolo). Depois das 20h de hoje: conferir se o longo ficou público com a thumb 16:9.
+- **Ferramenta:** clone novo em /home/claude/terror-bot-git. Roteirista como subagente; os outros papéis em sequência.
