@@ -14832,5 +14832,314 @@
    "titulo_thumb": "Se o seu gato|encarar o banco"
   },
   "thumb_reaplicada": true
+ },
+ {
+  "id": "d69bX2p2nCI",
+  "publicar_em": "2026-12-11T23:17:00Z",
+  "canal": "esfr",
+  "roteiro": {
+   "formato": "voce",
+   "paleta": "ciencia",
+   "parte": "E SE...",
+   "tipo": "conversa",
+   "serie": "Os astros conversam",
+   "clima": "curioso",
+   "voz": "Puck",
+   "falantes": {
+    "Terra": "Puck",
+    "Saturno": "Fenrir"
+   },
+   "estilo_dialogo": "conversa",
+   "legenda_topo": true,
+   "canal": "esfr",
+   "trilha": "propria",
+   "trilha_estilo": "laboratorio",
+   "trilha_volume": 0.22,
+   "tomadas": 3,
+   "titulo": "E se Saturno contasse pra Terra que os anéis dele estão sumindo?",
+   "titulo_youtube": "SATURNO está perdendo os ANÉIS? 🥲🪐 #shorts",
+   "legenda_post": "Saturno correu pra contar pra Terra que os anéis dele sumiram… e a Terra tinha uma notícia boa e uma ruim 🥲🪐🌍\n\n👀 Em 23 de março de 2025, a Terra passou pelo plano dos anéis de Saturno: vistos daqui, eles ficaram de lado e quase sumiram. Isso acontece mais ou menos a cada 13 a 15 anos (Space.com; Scientific American).\n📏 É que os anéis principais têm uns 280.000 km de largura, mas em alguns pontos só uns 10 metros de altura (Scientific American).\n🔭 Em 2032 eles voltam a aparecer bem abertos, vistos da Terra (Space.com).\n🧊 A notícia ruim: Saturno está mesmo perdendo os anéis. A gravidade puxa o gelo deles para o planeta numa \"chuva de anel\" que encheria uma piscina olímpica em meia hora (NASA).\n⏳ Pelas contas da NASA, os anéis têm menos de 100 milhões de anos de vida pela frente. Saturno tem mais de 4 bilhões de anos, então a gente teve sorte de existir na época em que ele tem anéis (NASA).\n\nQuem aí também ama os anéis do Saturno? Deixa um like pra ele! 🪐\n\nFontes: NASA Science (\"NASA Research Reveals Saturn is Losing Its Rings at 'Worst-Case-Scenario' Rate\", 2018); Space.com (\"Saturn's iconic rings will 'disappear' this weekend\", mar/2025); Scientific American (\"Are Saturn's Rings Vanishing? That Depends on Your Point of View\").\n#ciencia #espaco #saturno #terra #astronomia #aneisdesaturno #curiosidades #shorts #ese",
+   "thumb_arte": "conversa_saturno",
+   "thumb_texto": "SATURNO ESTÁ|PERDENDO OS ANÉIS?",
+   "cenas": [
+    {
+     "fala": "Saturno",
+     "narracao": "Terra, socorro! Meus anéis sumiram!",
+     "quadro": "conversa",
+     "expr": "choque",
+     "olhar": [
+      -0.5,
+      0.2
+     ],
+     "fortes": [
+      "sumiram"
+     ],
+     "thumb": true
+    },
+    {
+     "fala": "Terra",
+     "narracao": "Sumiram?! Como assim?!",
+     "quadro": "conversa",
+     "expr": "choque",
+     "olhar": [
+      0.5,
+      -0.2
+     ],
+     "fortes": [
+      "Sumiram"
+     ]
+    },
+    {
+     "fala": "Saturno",
+     "narracao": "Em março de 2025, você me olhou... e eles sumiram!",
+     "quadro": "conversa",
+     "modo": "aberto",
+     "astros": [
+      [
+       "saturno_fino",
+       520,
+       800,
+       270,
+       "choque"
+      ],
+      [
+       "terra",
+       900,
+       470,
+       78,
+       "choque",
+       [
+        -0.6,
+        0.4
+       ]
+      ]
+     ],
+     "titulo": "março de 2025",
+     "pilula": "os anéis ficaram de lado pra Terra",
+     "cor": "ciano",
+     "deriva": [
+      0,
+      0
+     ],
+     "fortes": [
+      "sumiram"
+     ]
+    },
+    {
+     "fala": "Terra",
+     "narracao": "Calma! Foi só o ângulo.",
+     "quadro": "conversa",
+     "expr": "feliz",
+     "olhar": [
+      0.5,
+      -0.2
+     ],
+     "fortes": [
+      "ângulo"
+     ]
+    },
+    {
+     "fala": "Terra",
+     "narracao": "Eles têm uns 280 mil quilômetros de largura... e às vezes só 10 metros de altura.",
+     "quadro": "conversa",
+     "modo": "aberto",
+     "astros": [
+      [
+       "saturno_fino",
+       540,
+       790,
+       300,
+       "tedio"
+      ]
+     ],
+     "titulo": "280 mil km x 10 m",
+     "pilula": "largura e altura dos anéis",
+     "cor": "amarelo",
+     "deriva": [
+      0,
+      0
+     ],
+     "fortes": [
+      "10 metros"
+     ]
+    },
+    {
+     "fala": "Terra",
+     "narracao": "Quem aí ama os anéis do Saturno? Deixa um like pra ele.",
+     "quadro": "conversa",
+     "expr": "feliz",
+     "olhar": [
+      0,
+      0.6
+     ],
+     "fortes": [
+      "like"
+     ]
+    },
+    {
+     "fala": "Terra",
+     "narracao": "E em 2032 eles aparecem bem abertos de novo.",
+     "quadro": "conversa",
+     "modo": "aberto",
+     "astros": [
+      [
+       "saturno",
+       500,
+       780,
+       270,
+       "feliz"
+      ],
+      [
+       "terra",
+       900,
+       470,
+       78,
+       "feliz"
+      ]
+     ],
+     "titulo": "2032",
+     "pilula": "os anéis bem abertos de novo",
+     "cor": "amarelo",
+     "deriva": [
+      0,
+      0
+     ],
+     "fortes": [
+      "2032"
+     ]
+    },
+    {
+     "fala": "Saturno",
+     "narracao": "Ufa! Então tá tudo bem!",
+     "quadro": "conversa",
+     "expr": "feliz",
+     "olhar": [
+      -0.5,
+      0.2
+     ],
+     "fortes": [
+      "Ufa"
+     ]
+    },
+    {
+     "fala": "Terra",
+     "narracao": "É... quase. Tem uma notícia ruim.",
+     "quadro": "conversa",
+     "expr": "triste",
+     "olhar": [
+      0.4,
+      0.3
+     ],
+     "fortes": [
+      "ruim"
+     ]
+    },
+    {
+     "fala": "Terra",
+     "narracao": "O gelo dos seus anéis chove em você: uma piscina olímpica a cada meia hora.",
+     "quadro": "conversa",
+     "modo": "aberto",
+     "astros": [
+      [
+       "saturno",
+       470,
+       790,
+       260,
+       "choque"
+      ],
+      [
+       "terra",
+       900,
+       460,
+       78,
+       "triste"
+      ]
+     ],
+     "titulo": "1 piscina olímpica",
+     "pilula": "de gelo caindo a cada meia hora",
+     "cor": "ciano",
+     "deriva": [
+      0,
+      0
+     ],
+     "fortes": [
+      "piscina"
+     ],
+     "chuva_anel": true
+    },
+    {
+     "fala": "Saturno",
+     "narracao": "Então... eu vou ficar careca?!",
+     "quadro": "conversa",
+     "expr": "choque",
+     "olhar": [
+      -0.4,
+      0.2
+     ],
+     "fortes": [
+      "careca"
+     ]
+    },
+    {
+     "fala": "Terra",
+     "narracao": "Pela conta da NASA, em menos de 100 milhões de anos.",
+     "quadro": "conversa",
+     "modo": "aberto",
+     "astros": [
+      [
+       "saturno_fraco",
+       490,
+       790,
+       280,
+       "triste"
+      ],
+      [
+       "terra",
+       900,
+       460,
+       78,
+       "triste"
+      ]
+     ],
+     "titulo": "menos de 100 milhões de anos",
+     "pilula": "o tempo de vida dos anéis (NASA)",
+     "cor": "vermelho",
+     "deriva": [
+      0,
+      0
+     ],
+     "fortes": [
+      "100 milhões"
+     ]
+    },
+    {
+     "fala": "Saturno",
+     "narracao": "Pelo menos você chegou a tempo de me ver lindo.",
+     "quadro": "conversa",
+     "expr": "malicia",
+     "olhar": [
+      -0.5,
+      0.2
+     ],
+     "fortes": [
+      "lindo"
+     ]
+    },
+    {
+     "fala": "Saturno",
+     "narracao": "E você, prefere o Saturno com ou sem anéis?",
+     "quadro": "conversa",
+     "expr": "feliz",
+     "olhar": [
+      0,
+      0.3
+     ],
+     "fortes": [
+      "com ou sem"
+     ]
+    }
+   ]
+  },
+  "thumb_reaplicada": true
  }
 ]
