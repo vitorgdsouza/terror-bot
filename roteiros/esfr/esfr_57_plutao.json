@@ -1,0 +1,266 @@
+{
+  "formato": "voce",
+  "paleta": "ciencia",
+  "parte": "E SE...",
+  "tipo": "conversa",
+  "serie": "Os astros conversam",
+  "clima": "curioso",
+  "voz": "Puck",
+  "falantes": {
+    "Terra": "Puck",
+    "Plutão": "Umbriel"
+  },
+  "estilo_dialogo": "conversa",
+  "legenda_topo": true,
+  "canal": "esfr",
+  "trilha": "propria",
+  "trilha_estilo": "laboratorio",
+  "trilha_volume": 0.22,
+  "tomadas": 2,
+  "titulo": "E se Plutão pedisse pra Terra pra voltar a ser planeta?",
+  "titulo_youtube": "PLUTÃO quer voltar a ser PLANETA? 🥲🪐 #shorts",
+  "legenda_post": "Plutão foi pedir pra Terra pra voltar a ser planeta… e a Terra teve que contar a verdade 🥲🪐🌍\n\n🔭 Plutão foi descoberto em 1930 por um assistente de observatório de 24 anos (History).\n🗳️ Em 24 de agosto de 2006, a União Astronômica Internacional, reunida em Praga, decidiu que ele não era mais planeta. Foram 76 anos como planeta. Só cerca de um décimo dos 2.700 cientistas do congresso estava lá na hora da votação (History; Space.com).\n📏 As 3 regras para ser planeta: girar em volta do Sol, ter massa para ficar redondo e ter \"limpado a vizinhança\" da própria órbita. Plutão cumpre as duas primeiras e falha na terceira (EarthSky; Britannica).\n⚖️ Plutão tem só 0,07 vez a massa dos outros objetos que dividem a órbita com ele. A Terra tem 1,7 milhão de vezes a massa do que existe na órbita dela (EarthSky).\n🌑 Ele é menor que a nossa Lua (History). E em 2005 acharam Éris, com mais massa que Plutão (History; EarthSky).\n💗 Em 14 de julho de 2015, a sonda New Horizons passou por Plutão e achou uma região clara em forma de coração (History; EarthSky).\n⏳ Uma volta de Plutão em torno do Sol leva 248 anos (History).\n\nQuem aí ainda acha que Plutão é planeta? Deixa um like pra ele! 🥲\n\nFontes: EarthSky (\"Pluto demoted to dwarf planet on August 24, 2006\"); Britannica (\"Why Is Pluto No Longer a Planet?\"); History.com (\"The Rise and Fall of Planet Pluto\"); Space.com (\"On this day in space! Aug. 24, 2006: Pluto loses its planet status\").\n#ciencia #espaco #plutao #terra #astronomia #sistemasolar #curiosidades #shorts #ese",
+  "thumb_arte": "conversa_plutao",
+  "thumb_texto": "PLUTÃO QUER|VOLTAR?",
+  "cenas": [
+    {
+      "fala": "Plutão",
+      "narracao": "Terra, eu quero voltar a ser planeta!",
+      "quadro": "conversa",
+      "expr": "triste",
+      "olhar": [
+        -0.5,
+        0.2
+      ],
+      "fortes": [
+        "planeta"
+      ],
+      "thumb": true
+    },
+    {
+      "fala": "Terra",
+      "narracao": "Plutão?! Ainda tá chateado?",
+      "quadro": "conversa",
+      "expr": "choque",
+      "olhar": [
+        0.5,
+        -0.2
+      ],
+      "fortes": [
+        "chateado"
+      ]
+    },
+    {
+      "fala": "Plutão",
+      "narracao": "Fui planeta por 76 anos! Em 2006, me tiraram da lista!",
+      "quadro": "conversa",
+      "modo": "aberto",
+      "astros": [
+        [
+          "plutao",
+          520,
+          800,
+          260,
+          "raiva"
+        ],
+        [
+          "terra",
+          900,
+          440,
+          78,
+          "choque",
+          [
+            -0.6,
+            0.4
+          ]
+        ]
+      ],
+      "titulo": "1930 a 2006",
+      "pilula": "76 anos como planeta",
+      "cor": "amarelo",
+      "deriva": [
+        0,
+        0
+      ],
+      "fortes": [
+        "76 anos"
+      ]
+    },
+    {
+      "fala": "Terra",
+      "narracao": "Quem aí acha que Plutão é planeta? Deixa um like pra ele.",
+      "quadro": "conversa",
+      "expr": "feliz",
+      "olhar": [
+        0,
+        0.6
+      ],
+      "fortes": [
+        "like"
+      ]
+    },
+    {
+      "fala": "Terra",
+      "narracao": "Planeta tem que girar no Sol, ser redondo... e limpar a própria órbita.",
+      "quadro": "conversa",
+      "modo": "aberto",
+      "astros": [
+        [
+          "plutao",
+          540,
+          820,
+          240,
+          "choque"
+        ]
+      ],
+      "titulo": "3 regras",
+      "pilula": "girar no Sol, ser redondo, limpar a órbita",
+      "cor": "ciano",
+      "deriva": [
+        0,
+        0
+      ],
+      "fortes": [
+        "limpar"
+      ]
+    },
+    {
+      "fala": "Plutão",
+      "narracao": "Mas eu sou redondinho!",
+      "quadro": "conversa",
+      "expr": "raiva",
+      "olhar": [
+        -0.5,
+        0.2
+      ],
+      "fortes": [
+        "redondinho"
+      ]
+    },
+    {
+      "fala": "Terra",
+      "narracao": "Você tem 0,07 da massa do que tem no seu caminho. Eu, 1,7 milhão de vezes.",
+      "quadro": "conversa",
+      "modo": "aberto",
+      "astros": [
+        [
+          "plutao",
+          330,
+          820,
+          150,
+          "triste"
+        ],
+        [
+          "terra",
+          760,
+          760,
+          220,
+          "tedio",
+          [
+            -0.6,
+            0.2
+          ]
+        ]
+      ],
+      "titulo": "0,07 x 1,7 milhão",
+      "pilula": "a massa de cada um perto do resto da órbita",
+      "cor": "vermelho",
+      "deriva": [
+        0,
+        0
+      ],
+      "fortes": [
+        "0,07",
+        "1,7 milhão"
+      ]
+    },
+    {
+      "fala": "Terra",
+      "narracao": "E você é menor que a minha Lua.",
+      "quadro": "conversa",
+      "expr": "malicia",
+      "olhar": [
+        0.5,
+        -0.2
+      ],
+      "fortes": [
+        "Lua"
+      ]
+    },
+    {
+      "fala": "Plutão",
+      "narracao": "Ninguém me ama...",
+      "quadro": "conversa",
+      "expr": "triste",
+      "olhar": [
+        -0.3,
+        0.5
+      ],
+      "fortes": [
+        "Ninguém"
+      ]
+    },
+    {
+      "fala": "Terra",
+      "narracao": "Em 2015, uma sonda passou por você... e achou um coração.",
+      "quadro": "conversa",
+      "modo": "aberto",
+      "astros": [
+        [
+          "plutao_coracao",
+          540,
+          820,
+          290,
+          null
+        ],
+        [
+          "terra",
+          900,
+          400,
+          78,
+          "feliz",
+          [
+            -0.6,
+            0.4
+          ]
+        ]
+      ],
+      "titulo": "2015",
+      "pilula": "um coração gigante em Plutão",
+      "cor": "amarelo",
+      "deriva": [
+        0,
+        0
+      ],
+      "fortes": [
+        "coração"
+      ]
+    },
+    {
+      "fala": "Plutão",
+      "narracao": "Um coração?! Então eu sou o mais fofo do Sistema Solar!",
+      "quadro": "conversa",
+      "expr": "feliz",
+      "olhar": [
+        -0.5,
+        0.2
+      ],
+      "fortes": [
+        "fofo"
+      ]
+    },
+    {
+      "fala": "Plutão",
+      "narracao": "E você? Eu sou planeta ou não?",
+      "quadro": "conversa",
+      "expr": "malicia",
+      "olhar": [
+        0,
+        0.3
+      ],
+      "fortes": [
+        "planeta ou não"
+      ]
+    }
+  ]
+}

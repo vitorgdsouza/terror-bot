@@ -342,6 +342,8 @@ def arte(r: dict, W: int = 1080, H: int = 1920) -> Image.Image:
         _tornado_thumb(img, W, H)
     elif tipo == "conversa_saturno":
         _conversa_saturno_thumb(img, W, H)
+    elif tipo == "conversa_plutao":
+        _conversa_plutao_thumb(img, W, H)
     elif tipo == "tardigrado":
         _tardigrado_thumb(img, W, H)
     elif tipo == "hyperion":
@@ -1478,6 +1480,31 @@ def _conversa_saturno_thumb(img, W, H):
     d = ImageDraw.Draw(img)
     _seta(d, int(W * 0.97), int(H * 0.36), int(cx + R * 1.75), int(cy - R * 0.12), larg=24)
     _numero_selo(d, W, H, "100 MI ANOS", "OS ANÉIS ESTÃO CAINDO NELE", int(H * 0.69), int(H * 0.80))
+
+
+def _conversa_plutao_thumb(img, W, H):
+    """"Os astros conversam" (Plutão quer voltar a ser planeta): Plutão enorme chorando com o coração na bochecha,
+    a fila dos 8 planetas indo embora ao fundo sem ele, a Terra pequena em choque, a seta vermelha,
+    UM número (76 ANOS) e o selo vermelho."""
+    from .astros_falam import astro, rosto
+    from .planetas import planeta
+    d0 = ImageDraw.Draw(img)
+    for k, nome in enumerate(["mercurio", "venus", "marte", "jupiter", "saturno", "urano", "netuno"]):   # os planetas "indo embora"
+        r0 = [14, 22, 18, 46, 40, 28, 27][k]
+        x0, y0 = int(W * (0.1 + 0.115 * k)), int(H * 0.30 + k * 4)
+        p = planeta(nome, r0, 0.0) if nome != "saturno" else astro("saturno", r0)
+        img.alpha_composite(p, (x0 - p.width // 2, y0 - p.height // 2))
+    R, cx, cy = int(W * 0.30), int(W * 0.45), int(H * 0.52)
+    s = astro("plutao", R)
+    img.alpha_composite(s, (cx - s.width // 2, cy - s.height // 2))
+    rosto(img, cx, cy, R, "triste", (0.45, -0.3))
+    tx, ty, r2 = int(W * 0.84), int(H * 0.37), int(W * 0.085)
+    tr = astro("terra", r2)
+    img.alpha_composite(tr, (tx - tr.width // 2, ty - tr.height // 2))
+    rosto(img, tx, ty, r2, "choque", (-0.6, 0.4))
+    d = ImageDraw.Draw(img)
+    _seta(d, int(W * 0.98), int(H * 0.60), int(cx + R * 0.78), int(cy + R * 0.42), larg=24)
+    _numero_selo(d, W, H, "76 ANOS", "AÍ DEIXOU DE SER PLANETA", int(H * 0.69), int(H * 0.80))
 
 
 def _numero_selo(d, W, H, num, selo, y_num, y_selo, x_num=None):

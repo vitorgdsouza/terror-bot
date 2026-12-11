@@ -95,6 +95,18 @@ def textura(nome: str) -> np.ndarray:
             m = np.sqrt(((LAT + 0.39) / 0.085) ** 2 + ((LON - 0.6) / 0.22) ** 2)
             cor = _mistura(cor, [206, 92, 58], np.clip((1 - m) * 1.3, 0, 1))
             cor = _mistura(cor, [240, 220, 200], np.clip(1 - np.abs(m - 1.12) * 6, 0, 1) * 0.6)
+    elif nome == "plutao":                                          # Plutão: bege e caramelo, faixa escura no equador e o "coração" claro
+        cor = _mistura([176, 150, 122], [222, 200, 172], n1 * 1.4 - 0.2)
+        faixa = np.exp(-((LAT + 0.12 + (n2 - 0.5) * 0.25) / 0.2) ** 2) * np.clip((n3 - 0.3) * 2.5, 0.4, 1)
+        cor = _mistura(cor, [84, 42, 30], np.clip(faixa * 1.3, 0, 0.95))
+        u, v = (LON - 0.6) / 0.42, (LAT - 0.06) / 0.42             # coração: dois lóbulos em cima e a ponta para baixo
+        u = u + (n2 - 0.5) * 0.18
+        dl = np.minimum(np.sqrt((u + 0.48) ** 2 + (v - 0.22) ** 2), np.sqrt((u - 0.48) ** 2 + (v - 0.22) ** 2)) - 0.6
+        dt = np.maximum(np.abs(u) * 0.72 - (v + 1.1) * 0.62, np.maximum(v - 0.3, -1.1 - v))
+        dc = np.minimum(dl, dt)
+        cor = _mistura(cor, [248, 240, 230], np.clip(-dc * 9, 0, 1) * (0.88 + (n3 - 0.5) * 0.25))
+        cor = _mistura(cor, [240, 236, 230], np.clip((LAT - 1.2) * 4, 0, 0.6))
+        cor += ((n3 - 0.5) * 22)[..., None]
     elif nome == "urano":
         cor = _mistura([150, 214, 222], [178, 232, 236], 0.5 + np.sin(LAT * 6) * 0.15 + (n2 - 0.5) * 0.3)
     elif nome == "netuno":
@@ -112,7 +124,7 @@ def textura(nome: str) -> np.ndarray:
 
 ATMOSFERA = {"venus": (255, 230, 170, 150), "marte": (255, 160, 120, 70), "marte_azul": (150, 200, 255, 110), "jupiter": (255, 230, 200, 70),
              "saturno": (255, 230, 180, 70), "urano": (170, 240, 255, 120), "netuno": (90, 150, 255, 140)}
-GIRO = {"mercurio": 0.05, "lua": 0.05, "venus": 0.08, "marte": 0.3, "marte_azul": 0.3, "jupiter": 0.5, "saturno": 0.45,
+GIRO = {"plutao": 0.05, "mercurio": 0.05, "lua": 0.05, "venus": 0.08, "marte": 0.3, "marte_azul": 0.3, "jupiter": 0.5, "saturno": 0.45,
         "urano": 0.3, "netuno": 0.35}
 
 

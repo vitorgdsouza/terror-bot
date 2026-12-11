@@ -90,7 +90,10 @@ def astro(nome: str, R: int) -> Image.Image:
         return out
     if nome.startswith("saturno"):                         # Saturno com anéis: "saturno" (abertos), "saturno_fino" (de lado,
         return _saturno(nome, R)                           # como em mar/2025), "saturno_fraco" (anéis sumindo), "saturno_nu"
-    if nome in ("marte", "marte_azul", "jupiter"):          # textura do vídeo longo (planetas.py), com o norte para cima
+    if nome == "plutao_coracao":                           # Plutão virado com o coração (New Horizons, 2015) bem de frente
+        from .planetas import _globo
+        return _globo("plutao", R, 12.0, inclina=0.1)
+    if nome in ("marte", "marte_azul", "jupiter", "plutao"):          # textura do vídeo longo (planetas.py), com o norte para cima
         from .planetas import _globo
         return _globo(nome, R, 0.0, inclina=0.35 if nome != "jupiter" else 0.15)
     raise ValueError(nome)
@@ -342,7 +345,7 @@ _V2 = {"on": True}
 IRIS = {"terra": (40, 110, 200, 255), "lua": (110, 115, 140, 255), "marte": (170, 70, 40, 255), "marte_azul": (40, 110, 200, 255),
         "jupiter": (150, 90, 50, 255), "saturno": (170, 130, 60, 255), "terra2": (40, 160, 70, 255), "terra_616": (190, 40, 40, 255),
         "terra_mutante": (210, 160, 20, 255), "terra_quarteto": (40, 110, 220, 255), "terra_teia": (120, 130, 150, 255),
-        "sol": (220, 120, 20, 255), "gigante": (200, 50, 30, 255)}
+        "sol": (220, 120, 20, 255), "gigante": (200, 50, 30, 255), "plutao": (120, 80, 60, 255)}
 _IRIS_ATUAL = ["terra"]                                         # cenário v2 (céu com profundidade, luz nos astros)
 
 
@@ -521,7 +524,7 @@ def _primeiro_plano(img: Image.Image, t: float, n: int) -> None:
 
 BORDA_COR = {"terra": (110, 180, 255), "lua": (200, 210, 230), "marte": (255, 150, 110), "marte_azul": (120, 180, 255),
              "jupiter": (255, 210, 160), "saturno": (255, 225, 170), "terra2": (150, 255, 160), "terra_616": (255, 120, 90),
-             "terra_mutante": (255, 220, 90), "terra_quarteto": (140, 190, 255), "terra_teia": (230, 235, 255)}
+             "terra_mutante": (255, 220, 90), "terra_quarteto": (140, 190, 255), "terra_teia": (230, 235, 255), "plutao": (240, 215, 190)}
 
 
 def _iluminar(a: Image.Image, nome: str, R: int) -> Image.Image:
@@ -568,7 +571,7 @@ def _piscada(t: float, n: int) -> float:
 
 
 NOMES = {"terra": "terra", "lua": "lua", "sol": "sol", "gigante": "gigante", "marte": "marte", "outra terra": "terra2", "outra": "terra2", "vingadores": "terra_616", "mutante": "terra_mutante", "quarteto": "terra_quarteto", "latveria": "terra2", "teia": "terra_teia",
-         "júpiter": "jupiter", "jupiter": "jupiter", "saturno": "saturno"}
+         "júpiter": "jupiter", "jupiter": "jupiter", "saturno": "saturno", "plutão": "plutao", "plutao": "plutao"}
 
 
 def q_conversa(img: Image.Image, cena: dict, t: float, dur: float, n: int, p=None) -> None:
@@ -633,7 +636,7 @@ def _desenha(img: Image.Image, cena: dict, t: float, dur: float, n: int) -> None
                 else:
                     x, y = x + dx * t, y + dy * t
             quem = NOMES.get(str(cena.get("fala", "")).lower())
-            fal = bool(expr) and (nome == quem or (quem in ("marte", "saturno") and nome.startswith(quem)))
+            fal = bool(expr) and (nome == quem or (quem in ("marte", "saturno", "plutao") and nome.startswith(quem)))
             amp = _amp_boca(palavras, t) if fal else 0.0
             if fal:                                        # quem fala: halo pulsando e pulinho no ritmo da voz
                 boia -= amp * R * 0.06
