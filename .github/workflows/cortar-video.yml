@@ -1,0 +1,47 @@
+name: Cortar fala extra de um vídeo pronto
+
+on:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: "run_id do render (artefato video-refeito)"
+        required: true
+      perto:
+        description: "A fala do roteiro colada no trecho extra"
+        required: true
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  cortar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Instalar
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          pip install -q "faster-whisper>=1.0" numpy
+      - name: Baixar o vídeo
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh run download "${{ inputs.run_id }}" -n video-refeito -D baixado && find baixado -type f
+      - name: Cortar
+        run: |
+          mkdir -p trabalho/video
+          cp baixado/roteiro.json trabalho/roteiro.json
+          python -m src.cortar_extra baixado/video/video_final.mp4 baixado/roteiro.json "${{ inputs.perto }}" trabalho/video/video_final.mp4
+          ls -la trabalho/video/video_final.mp4
+      - name: Guardar
+        uses: actions/upload-artifact@v4
+        with:
+          name: video-refeito
+          path: |
+            trabalho/roteiro.json
+            trabalho/video/video_final.mp4
+          retention-days: 30
