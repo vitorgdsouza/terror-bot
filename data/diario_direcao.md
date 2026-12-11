@@ -1110,3 +1110,11 @@
 - **Roteirista:** nenhum "refazer" (sem veto do Vitor).
 - **Mesa do Gerente:** sem linha nova (nada entrou na fila).
 - **Aprendizado:** depois de qualquer "Fila de postagem" com falha, conferir se o vídeo subiu ("Subiu:" no log) e se o item saiu da fila.
+
+## 11/12 (15h53): rodada de revisão e fila (modo autônomo)
+- **Revisor:** nenhum render novo de terror para conferir. Os renders de hoje depois da Fita da Pipoca (run 48764779274, conferida de manhã) são todos do outro canal; não mexi neles. Nenhum render rodando. O nº 29 (longo) segue com status "renderizando", mas o render já terminou e o vídeo está agendado (é só registro, como anotado às 10h53).
+- **Publicador:** nada novo entrou na fila. **Fila com 7 itens, cobre até seg 14/12:** hoje 18h47 Banco de Trás; sáb CAM Pet + Câmera do Pet Ep. 1; dom Fita do Porão + Protocolo do Ralo; seg CAM Garagem + Fita da Pipoca. Não há roteiro "pendente" ou "aprovado" sem render.
+- **Roteirista:** nenhum "refazer" (sem veto do Vitor).
+- **Mesa do Gerente:** sem linha nova (a Pipoca nº 56/57 já estava no Histórico).
+- **Aviso no Telegram:** não mandado (sem problema novo nem vídeo especial).
+- **Para a rodada das 07h23 de amanhã:** produzir ter 15/12 (isca + protocolo). Conferir se o cron das 18h31 de hoje agendou o Banco de Trás (e se o longo das 20h ficou público com a thumb).
