@@ -1,0 +1,237 @@
+{
+  "titulo": "A Fita da Pipoca 03:12",
+  "tipo": "historia",
+  "serie": "A Fita da Pipoca",
+  "parte": 1,
+  "final": false,
+  "estilo": "vhs",
+  "pixel": 6,
+  "data_fita": "AGO 21 1999",
+  "hora_fita": [
+    3,
+    12,
+    4
+  ],
+  "protagonista": "mulher",
+  "clima": "suspense",
+  "ritmo": 1.25,
+  "selo": "FITA 1999",
+  "pergunta_thumb": "Você abriria?",
+  "trilha": "dark ambient drone hum",
+  "trilha_volume": 0.45,
+  "titulo_youtube": "3h da manhã: a voz da mãe pediu pra abrir... e a gata não deixou 🐈 #shorts",
+  "legenda_post": "A Fita da Pipoca, 1999 (história de ficção). Às 3h12, a gata Pipoca bufou pra porta do quarto. Do corredor veio um miado igualzinho ao dela, e depois a voz da mãe da Carol, que mora em outra cidade. A Pipoca não deixou ela abrir. No fim, repara: a Carol não abre a boca. Ela foge pela janela com a Pipoca (A) ou espera o dia nascer trancada (B)? Comenta A ou B 👇",
+  "hashtags": [
+    "#analoghorror",
+    "#vhs",
+    "#foundfootage",
+    "#gato",
+    "#terror"
+  ],
+  "resumo": "História curta em VHS (~45 s) para seg 14/12 18h47, avulsa com cara de série, no universo do Pele (o antagonista do Rufus, que imita o bicho que você ama e depois a sua voz ). Fita caseira de 1999: a gata Pipoca bufa pra porta do quarto às 3h12 antes da Carol perceber; do corredor vem um miado igual ao dela, com ela ali do lado; embaixo da porta, dois pés; a voz da mãe (que mora em outra cidade) pede pra abrir; a Pipoca não deixa. Susto esp_pele_corredor. Virada: a coisa chama a Pipoca com a voz da Carol, mas a Carol não disse nada; a Pipoca não sai da porta. Voto A janela com a Pipoca / B esperar o dia. A Pipoca nunca é ferida.",
+  "opcao_a": "Fugir pela janela com a Pipoca.",
+  "opcao_b": "Esperar o dia nascer trancada no quarto.",
+  "cenas": [
+    {
+      "narracao": "A Pipoca bufou pra porta.",
+      "cenario": "quarto_porta_fechada",
+      "personagem": null,
+      "camera": "zoom_in",
+      "efeito": "luz_piscando",
+      "texto_tela": "CASA DA CAROL | 03:12",
+      "som": {
+        "busca": "cat hissing",
+        "palavra": "bufou"
+      },
+      "gato": {
+        "acao": "assustado",
+        "posicao": "centro",
+        "tamanho": "perto"
+      }
+    },
+    {
+      "narracao": "A Carol ligou a filmadora.",
+      "cenario": "quarto",
+      "personagem": {
+        "pose": "celular",
+        "acao": "parado",
+        "posicao": "esquerda",
+        "tamanho": "medio"
+      },
+      "camera": "zoom_in",
+      "som": {
+        "busca": "camcorder beep",
+        "palavra": "filmadora"
+      }
+    },
+    {
+      "narracao": "No corredor... um miado.",
+      "cenario": "corredor",
+      "personagem": null,
+      "foco": [
+        0.5,
+        0.45,
+        2.0
+      ],
+      "camera": "zoom_in",
+      "efeito": "luz_piscando",
+      "som": {
+        "busca": "cat meow echo",
+        "palavra": "miado"
+      }
+    },
+    {
+      "narracao": "Igual ao da Pipoca. Mas ela estava ali.",
+      "cenario": "armario",
+      "personagem": null,
+      "camera": "zoom_in",
+      "efeito": "tremor",
+      "gato": {
+        "acao": "sentado",
+        "posicao": "centro",
+        "tamanho": "medio"
+      }
+    },
+    {
+      "narracao": "Embaixo da porta... dois pés.",
+      "cenario": "quarto_porta_fechada",
+      "personagem": null,
+      "foco": [
+        0.5,
+        0.55,
+        2.6
+      ],
+      "camera": "zoom_in",
+      "texto_tela": "03:13",
+      "som": {
+        "busca": "floorboard creak",
+        "palavra": "pés"
+      }
+    },
+    {
+      "narracao": "\"Filha... abre. É a mãe.\"",
+      "cenario": "tv_estatica2",
+      "personagem": null,
+      "camera": "zoom_in",
+      "efeito": "tv_chiando",
+      "som": {
+        "busca": "creepy whisper",
+        "palavra": "Filha"
+      }
+    },
+    {
+      "narracao": "A mãe dela mora em outra cidade.",
+      "cenario": "telefone_casa",
+      "personagem": null,
+      "camera": "zoom_in",
+      "efeito": "luz_piscando",
+      "som": {
+        "busca": "old telephone dial tone",
+        "palavra": "cidade"
+      }
+    },
+    {
+      "narracao": "A Pipoca pulou na frente dela.",
+      "cenario": "quarto",
+      "personagem": {
+        "pose": "abrindo_porta",
+        "acao": "parado",
+        "posicao": "esquerda",
+        "tamanho": "medio"
+      },
+      "gato": {
+        "acao": "assustado",
+        "posicao": "direita",
+        "tamanho": "medio"
+      },
+      "camera": "zoom_in",
+      "efeito": "tremor",
+      "som": {
+        "busca": "angry cat hiss growl",
+        "palavra": "pulou"
+      }
+    },
+    {
+      "narracao": "Pela fresta, a filmadora pegou ele.",
+      "cenario": "esp_pele_corredor",
+      "personagem": null,
+      "camera": "zoom_in",
+      "efeito": "tremor",
+      "thumb": true,
+      "pausa_extra": 0.6,
+      "som": {
+        "busca": "horror stinger hit",
+        "palavra": "pegou"
+      }
+    },
+    {
+      "narracao": "Aí chamou. Com a voz da Carol.",
+      "cenario": "corredor",
+      "personagem": null,
+      "foco": [
+        0.5,
+        0.6,
+        1.5
+      ],
+      "camera": "zoom_out",
+      "efeito": "luz_piscando"
+    },
+    {
+      "narracao": "\"Pipoca... vem com a mamãe.\"",
+      "cenario": "tv_estatica2",
+      "personagem": null,
+      "foco": [
+        0.48,
+        0.35,
+        1.6
+      ],
+      "camera": "zoom_in",
+      "efeito": "tv_chiando",
+      "som": {
+        "busca": "creepy whisper",
+        "palavra": "vem"
+      }
+    },
+    {
+      "narracao": "Mas a Carol não disse nada.",
+      "cenario": "quarto",
+      "personagem": {
+        "pose": "silencio",
+        "acao": "tremendo",
+        "posicao": "esquerda",
+        "tamanho": "medio"
+      },
+      "camera": "zoom_in",
+      "pausa_extra": 0.4
+    },
+    {
+      "narracao": "Fugir pela janela com a Pipoca...",
+      "cenario": "janela",
+      "personagem": null,
+      "camera": "zoom_in",
+      "efeito": "luz_piscando",
+      "texto_tela": "A | JANELA",
+      "som": {
+        "busca": "window sliding open",
+        "palavra": "janela"
+      }
+    },
+    {
+      "narracao": "ou esperar o dia? Comenta A ou B.",
+      "cenario": "quarto_porta_fechada",
+      "personagem": null,
+      "camera": "zoom_in",
+      "texto_tela": "B | ESPERA O DIA",
+      "corte_preto": true,
+      "som": {
+        "busca": "vhs tape static",
+        "palavra": "Comenta"
+      },
+      "foco": [
+        0.5,
+        0.5,
+        1.5
+      ]
+    }
+  ]
+}
