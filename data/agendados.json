@@ -13936,5 +13936,620 @@
    ]
   },
   "thumb_reaplicada": false
+ },
+ {
+  "id": "zEKYSBlwtkU",
+  "publicar_em": "2026-12-11T15:17:00Z",
+  "canal": "esfr",
+  "roteiro": {
+   "formato": "voce",
+   "paleta": "ciencia",
+   "parte": "E SE...",
+   "tipo": "conversa",
+   "serie": "Os astros conversam",
+   "clima": "tenso",
+   "voz": "Puck",
+   "falantes": {
+    "Terra": "Puck",
+    "Vingadores": "Kore",
+    "Mutante": "Orus",
+    "Quarteto": "Alnilam",
+    "Latveria": "Algenib",
+    "Teia": "Fenrir"
+   },
+   "legenda_topo": true,
+   "canal": "esfr",
+   "trilha": "propria",
+   "trilha_estilo": "incursao",
+   "trilha_volume": 0.22,
+   "tomadas": 1,
+   "titulo": "A Terra dos Vingadores apareceu no céu",
+   "titulo_youtube": "INCURSÃO: a Terra dos VINGADORES chegou. Só cabe UMA 🌍💥 #DoutorDestino",
+   "legenda_post": "SEM SPOILERS de Vingadores: Doutor Destino: só quadrinhos e ciência 🌍🌍\n\nA Terra dos Vingadores apareceu no nosso céu… e avisou que só cabe uma 😨\n\n🌌 Incursão: nos quadrinhos da Marvel (Jonathan Hickman, 2012–2015), duas Terras de universos diferentes passam a ocupar o mesmo lugar. Em cerca de 8 horas, uma delas precisa ser destruída. Se nenhuma for, os dois universos acabam.\n🔬 Na vida real, ninguém sabe se existe multiverso: muitos mundos, branas e inflação eterna são hipóteses sérias, mas sem prova.\n🌊 Se uma Terra inteira chegasse mais perto que a Lua, as marés ficariam dezenas de vezes mais fortes: a Terra tem cerca de 81 vezes a massa da Lua.\n🌀 E não seriam só duas: nos quadrinhos, Terras de vários universos se chocam umas com as outras.\n\nVocê apertaria o botão? Responde aqui embaixo 👇\nO vídeo completo, com as 8 horas no Brasil, sai hoje às 19h no canal.\n\n#DoutorDestino #Multiverso #ESeFosseReal #incursao #marvel #ciencia #espaco #terra #shorts",
+   "thumb_arte": "incursao",
+   "thumb_texto": "INCURSÃO:|SÓ CABE UMA",
+   "cenas": [
+    {
+     "fala": "Vingadores",
+     "quem": "terra_616",
+     "narracao": "Eu sou a Terra dos Vingadores. E só cabe uma de nós aqui.",
+     "quadro": "conversa",
+     "expr": "raiva",
+     "olhar": [
+      -0.5,
+      0.3
+     ],
+     "thumb": true,
+     "fortes": [
+      "Vingadores",
+      "uma"
+     ]
+    },
+    {
+     "fala": "Terra",
+     "narracao": "Como assim?! Por que você tá tão perto?",
+     "quadro": "conversa",
+     "expr": "choque",
+     "olhar": [
+      0.5,
+      -0.3
+     ],
+     "fortes": [
+      "perto"
+     ]
+    },
+    {
+     "fala": "Vingadores",
+     "narracao": "No meu universo, isso tem nome: Incursão. Duas Terras no mesmo lugar.",
+     "quadro": "conversa",
+     "modo": "aberto",
+     "astros": [
+      [
+       "terra",
+       330,
+       960,
+       270,
+       "choque",
+       [
+        0.7,
+        -0.5
+       ]
+      ],
+      [
+       "terra_616",
+       820,
+       600,
+       230,
+       "raiva",
+       [
+        -0.7,
+        0.5
+       ]
+      ]
+     ],
+     "deriva": [
+      -14,
+      10
+     ],
+     "titulo": "incursão",
+     "pilula": "duas Terras no mesmo lugar",
+     "cor": "vermelho",
+     "fortes": [
+      "Incursão"
+     ]
+    },
+    {
+     "fala": "Mutante",
+     "narracao": "Duas? Olha em volta. Aqui moram os mutantes, e tem Terra de todo jeito vindo pra cima.",
+     "quadro": "conversa",
+     "modo": "aberto",
+     "astros": [
+      [
+       "terra_mutante",
+       200,
+       650,
+       140,
+       "raiva",
+       [
+        0.9,
+        0.2
+       ]
+      ],
+      [
+       "terra2",
+       540,
+       520,
+       120,
+       "malicia",
+       [
+        0,
+        0.6
+       ]
+      ],
+      [
+       "terra_quarteto",
+       880,
+       650,
+       140,
+       "raiva",
+       [
+        -0.9,
+        0.1
+       ]
+      ],
+      [
+       "terra",
+       320,
+       1000,
+       210,
+       "choque",
+       [
+        -0.6,
+        -0.6
+       ]
+      ],
+      [
+       "terra_616",
+       800,
+       1000,
+       190,
+       "raiva",
+       [
+        -0.8,
+        -0.6
+       ]
+      ]
+     ],
+     "titulo": "universos colidindo",
+     "pilula": "heróis de universos diferentes, frente a frente",
+     "cor": "amarelo",
+     "fortes": [
+      "mutantes"
+     ]
+    },
+    {
+     "fala": "Quarteto",
+     "narracao": "E ninguém aqui vai sumir sem briga.",
+     "quadro": "conversa",
+     "modo": "aberto",
+     "astros": [
+      [
+       "terra_mutante",
+       200,
+       650,
+       140,
+       "raiva",
+       [
+        0.9,
+        0.1
+       ]
+      ],
+      [
+       "terra2",
+       540,
+       520,
+       120,
+       "malicia",
+       [
+        0.3,
+        0.6
+       ]
+      ],
+      [
+       "terra_quarteto",
+       880,
+       650,
+       140,
+       "raiva",
+       [
+        -0.9,
+        0.1
+       ]
+      ],
+      [
+       "terra",
+       320,
+       1000,
+       210,
+       "choque",
+       [
+        0.6,
+        -0.6
+       ]
+      ],
+      [
+       "terra_616",
+       800,
+       1000,
+       190,
+       "malicia",
+       [
+        0.3,
+        -0.8
+       ]
+      ]
+     ],
+     "titulo": "ninguém quer sumir",
+     "pilula": "cada Terra quer salvar o próprio universo",
+     "cor": "vermelho",
+     "fortes": [
+      "briga"
+     ]
+    },
+    {
+     "fala": "Latveria",
+     "narracao": "Podem tentar segurar com os galhos do tempo... mas o destino é cruel.",
+     "quadro": "conversa",
+     "modo": "aberto",
+     "astros": [
+      [
+       "terra_mutante",
+       200,
+       650,
+       140,
+       "choque",
+       [
+        0.4,
+        -0.6
+       ]
+      ],
+      [
+       "terra2",
+       540,
+       520,
+       120,
+       "malicia",
+       [
+        0,
+        0.7
+       ]
+      ],
+      [
+       "terra_quarteto",
+       880,
+       650,
+       140,
+       "choque",
+       [
+        -0.4,
+        -0.6
+       ]
+      ],
+      [
+       "terra",
+       320,
+       1000,
+       210,
+       "choque",
+       [
+        0.5,
+        -0.8
+       ]
+      ],
+      [
+       "terra_616",
+       800,
+       1000,
+       190,
+       "raiva",
+       [
+        -0.5,
+        -0.8
+       ]
+      ]
+     ],
+     "galhos": true,
+     "titulo": "o destino é cruel",
+     "pilula": "nem os galhos do tempo seguram",
+     "cor": "vermelho",
+     "fortes": [
+      "destino",
+      "cruel"
+     ]
+    },
+    {
+     "fala": "Vingadores",
+     "quem": "terra_616",
+     "narracao": "Em 8 horas, uma de nós some. E não vai ser eu.",
+     "quadro": "conversa",
+     "expr": "malicia",
+     "olhar": [
+      -0.4,
+      0.3
+     ],
+     "fortes": [
+      "8",
+      "horas",
+      "eu"
+     ]
+    },
+    {
+     "fala": "Terra",
+     "narracao": "E se nenhuma sumir?",
+     "quadro": "conversa",
+     "expr": "raiva",
+     "olhar": [
+      0.5,
+      -0.2
+     ]
+    },
+    {
+     "fala": "Vingadores",
+     "quem": "terra_616",
+     "narracao": "Aí os dois universos acabam. Tudo.",
+     "quadro": "conversa",
+     "expr": "raiva",
+     "olhar": [
+      -0.3,
+      0.5
+     ],
+     "fortes": [
+      "dois",
+      "universos"
+     ]
+    },
+    {
+     "fala": "Terra",
+     "narracao": "Na vida real, você nem existe.",
+     "quadro": "conversa",
+     "expr": "malicia",
+     "olhar": [
+      0.4,
+      -0.3
+     ],
+     "fortes": [
+      "existe"
+     ]
+    },
+    {
+     "fala": "Vingadores",
+     "narracao": "Ninguém sabe. Mas se eu chegasse mais perto que a sua Lua, suas marés iam ficar dezenas de vezes mais fortes.",
+     "quadro": "conversa",
+     "modo": "aberto",
+     "astros": [
+      [
+       "terra",
+       360,
+       960,
+       280,
+       "choque",
+       [
+        0.6,
+        -0.5
+       ]
+      ],
+      [
+       "lua",
+       880,
+       1010,
+       46,
+       "choque"
+      ],
+      [
+       "terra_616",
+       790,
+       600,
+       220,
+       "malicia",
+       [
+        -0.6,
+        0.5
+       ]
+      ]
+     ],
+     "deriva": [
+      -8,
+      6
+     ],
+     "titulo": "marés muito mais fortes",
+     "pilula": "uma Terra tem 81 vezes a massa da Lua",
+     "cor": "ciano",
+     "fortes": [
+      "marés"
+     ]
+    },
+    {
+     "fala": "Vingadores",
+     "quem": "terra_616",
+     "narracao": "E do meu lado tem heróis que lutam por mim.",
+     "quadro": "conversa",
+     "expr": "malicia",
+     "olhar": [
+      -0.5,
+      0.2
+     ],
+     "fortes": [
+      "heróis"
+     ]
+    },
+    {
+     "fala": "Terra",
+     "narracao": "Os meus heróis são vocês. Quem aí tá do meu lado? Deixa um like pra mim.",
+     "quadro": "conversa",
+     "expr": "feliz",
+     "olhar": [
+      0,
+      0.15
+     ],
+     "fortes": [
+      "vocês",
+      "like"
+     ]
+    },
+    {
+     "fala": "Teia",
+     "narracao": "Ei! Alguém me explica o que tá acontecendo?",
+     "quadro": "conversa",
+     "modo": "aberto",
+     "astros": [
+      [
+       "terra2",
+       860,
+       500,
+       110,
+       "choque",
+       [
+        -0.6,
+        0.3
+       ]
+      ],
+      [
+       "terra_quarteto",
+       880,
+       780,
+       120,
+       "choque",
+       [
+        -0.7,
+        0
+       ]
+      ],
+      [
+       "terra",
+       300,
+       1010,
+       190,
+       "choque",
+       [
+        0.4,
+        -0.8
+       ]
+      ],
+      [
+       "terra_616",
+       780,
+       1010,
+       170,
+       "malicia",
+       [
+        -0.4,
+        -0.8
+       ]
+      ],
+      [
+       "terra_mutante",
+       200,
+       690,
+       140,
+       "raiva",
+       [
+        0.7,
+        -0.4
+       ]
+      ],
+      [
+       "terra_teia",
+       500,
+       -160,
+       120,
+       "feliz",
+       [
+        -0.6,
+        0.5
+       ]
+      ]
+     ],
+     "galhos": true,
+     "titulo": "chegou mais uma",
+     "pilula": "e alguém não gostou nada",
+     "cor": "amarelo",
+     "fortes": [
+      "Ei"
+     ],
+     "alvo": [
+      500,
+      560
+     ]
+    },
+    {
+     "fala": "Mutante",
+     "narracao": "Nesta Terra, quem manda são os mutantes. Você não devia ter vindo.",
+     "quadro": "conversa",
+     "modo": "aberto",
+     "astros": [
+      [
+       "terra2",
+       880,
+       550,
+       100,
+       "choque",
+       [
+        -0.6,
+        0.4
+       ]
+      ],
+      [
+       "terra_quarteto",
+       200,
+       550,
+       100,
+       "choque",
+       [
+        0.6,
+        0.4
+       ]
+      ],
+      [
+       "terra",
+       250,
+       1450,
+       130,
+       "choque",
+       [
+        0.6,
+        -0.6
+       ]
+      ],
+      [
+       "terra_616",
+       830,
+       1450,
+       120,
+       "choque",
+       [
+        -0.6,
+        -0.6
+       ]
+      ],
+      [
+       "terra_teia",
+       720,
+       1000,
+       170,
+       "choque",
+       [
+        -0.9,
+        0
+       ]
+      ],
+      [
+       "terra_mutante",
+       120,
+       1000,
+       200,
+       "raiva",
+       [
+        0.9,
+        0
+       ]
+      ]
+     ],
+     "impacto": true,
+     "titulo": "",
+     "pilula": "",
+     "cor": "vermelho",
+     "fortes": [
+      "mutantes",
+      "vindo"
+     ],
+     "alvo": [
+      640,
+      950
+     ]
+    }
+   ],
+   "estilo_dialogo": "confronto"
+  },
+  "thumb_reaplicada": true
  }
 ]
