@@ -125,7 +125,7 @@ const Sobreposicao: React.FC<{c: Cena}> = ({c}) => {
     return (<AbsoluteFill>
       {[0, 1, 2].map((k) => {
         const t = ((f + k * 15) % 45) / 45;
-        return <div key={k} style={{position: "absolute", left: 380 + k * 40 + t * 60, top: 1050 - t * 220, opacity: 1 - t,
+        return <div key={k} style={{position: "absolute", left: 330 + k * 46 + t * 70, top: 720 - t * 240, opacity: 1 - t,
           fontSize: 70 + k * 18, fontWeight: 900, color: "#cfe0ff", fontFamily: "'DejaVu Sans', sans-serif"}}>Z</div>;
       })}
     </AbsoluteFill>);
