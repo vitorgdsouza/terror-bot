@@ -273,15 +273,20 @@ def _dialogo_por_falante(cenas_r: list, textos: list, falantes: dict, bruto: Pat
         sintetizar("\n\n".join(falas), arq, falantes[f], estilo)
         total = duracao(arq)
         palavras = [p for t in falas for p in t.split()]
-        tempos = alinhar(palavras, _tempos_whisper(arq), total)
+        ouvidas = _tempos_whisper(arq)
+        tempos = alinhar(palavras, ouvidas, total)
+        if len(ouvidas) > len(palavras) * 1.25 + 2:
+            log(f"Atenção: {f} falou {len(ouvidas)} palavras para {len(palavras)} do roteiro; o excesso é cortado")
         pos, limites = 0, []
         for t in falas:
             n = len(t.split())
             limites.append((tempos[pos][0], tempos[pos + n - 1][1]))
             pos += n
         for k, (ini, fim) in enumerate(limites):
-            a = 0.0 if k == 0 else (limites[k - 1][1] + ini) / 2           # corta no meio da pausa entre as falas
-            b = total if k == len(limites) - 1 else (fim + limites[k + 1][0]) / 2
+            # corta colado na fala que está no roteiro (o Gemini às vezes fala algo a mais antes ou depois):
+            # 0,15 s antes da 1ª palavra e 0,3 s depois da última, sem passar do meio da pausa com a fala vizinha
+            a = max(0.0, ini - 0.15) if k == 0 else max((limites[k - 1][1] + ini) / 2, ini - 0.15)
+            b = min(total, fim + 0.3) if k == len(limites) - 1 else min((fim + limites[k + 1][0]) / 2, fim + 0.3)
             saida = pasta / f"fala_{tomada}_{_norm(f)}_{k}.wav"
             subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(arq), "-ss", f"{max(0.0, a):.3f}",
                             "-to", f"{b:.3f}", "-af", "silenceremove=start_periods=1:start_threshold=-45dB,"
