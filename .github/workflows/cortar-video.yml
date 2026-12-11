@@ -26,7 +26,7 @@ jobs:
       - name: Instalar
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
-          pip install -q "faster-whisper>=1.0" numpy
+          pip install -q -r requirements.txt
       - name: Baixar o vídeo
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
