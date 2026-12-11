@@ -1,16 +1,6 @@
 {
  "itens": [
   {
-   "run_id": "48574483319",
-   "titulo": "Fita 5: Sem Etiqueta",
-   "titulo_youtube": "A 5ª fita VHS do brechó não tinha etiqueta... ela filma quem assiste 📼 #shorts",
-   "legenda": "Cinco fitas VHS achadas num brechó. A quinta não tem etiqueta, e filma a casa de quem está assistindo (história de ficção). As 5 fitas inteiras: As Fitas da Madrugada, hoje às 20h no canal 👉 https://youtu.be/6DUuYXQ4Oc0\n\nQue horas são aí? 👇 #analoghorror #vhs",
-   "tipo": "isca",
-   "adicionado": "2026-12-10 17:11",
-   "aprovacao": 55,
-   "video_relacionado": "6DUuYXQ4Oc0"
-  },
-  {
    "run_id": "48043245166",
    "titulo": "Protocolo do Banco de Trás",
    "titulo_youtube": "Se o seu gato chiar pro banco de trás vazio... não olhe o retrovisor 🐈 Protocolo do Banco de Trás #shorts",
@@ -317,6 +307,19 @@
    "adicionado": "2026-12-07 11:15",
    "aprovacao": 40,
    "postado_em": "2026-12-10 21:48"
+  },
+  {
+   "run_id": "48574483319",
+   "titulo": "Fita 5: Sem Etiqueta",
+   "titulo_youtube": "A 5ª fita VHS do brechó não tinha etiqueta... ela filma quem assiste 📼 #shorts",
+   "legenda": "Cinco fitas VHS achadas num brechó. A quinta não tem etiqueta, e filma a casa de quem está assistindo (história de ficção). As 5 fitas inteiras: As Fitas da Madrugada, hoje às 20h no canal 👉 https://youtu.be/6DUuYXQ4Oc0\n\nQue horas são aí? 👇 #analoghorror #vhs",
+   "tipo": "isca",
+   "adicionado": "2026-12-10 17:11",
+   "aprovacao": 55,
+   "video_relacionado": "6DUuYXQ4Oc0",
+   "postado_em": "2026-12-11 07:13",
+   "video_id": "73kKSSEtmrM",
+   "obs": "agendado pelo cron (sai 11/12 11h47); o job caiu no aviso do Telegram antes de tirar da fila; tirado à mão pela equipe às 10h55"
   }
  ]
 }
