@@ -54,11 +54,11 @@ jobs:
           n=0
           for q in $(node -e "const d=require('./src/gerado.json');console.log(d.cenas.map(c=>c.inicio+Math.floor(c.dur*0.55)).join(' '))"); do
             n=$((n+1))
-            npx remotion still Video "out/p$n.png" --frame=$q --gl=angle
+            npx remotion still Video "out/p$n.png" --frame=$q --gl=swangle
           done
           ffmpeg -y -loglevel error -framerate 1 -i out/p%d.png -vf "scale=270:480,tile=${n}x1" -frames:v 1 out/previa.jpg
       - name: Render
-        run: npx remotion render Video out/video.mp4 --gl=angle --crf=20 --concurrency=2
+        run: npx remotion render Video out/video.mp4 --gl=swangle --crf=20 --concurrency=2
       - name: Conferir o vídeo
         run: |
           ffprobe -v error -show_entries stream=codec_type,width,height -show_entries format=duration -of compact out/video.mp4

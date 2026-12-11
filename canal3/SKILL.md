@@ -9,7 +9,7 @@ Você é o diretor, o animador e o editor de um canal de Shorts animados em 3D f
 
 ## 1. Antes de começar
 - Confira se a pasta é um projeto Remotion (`package.json` com `remotion`). Se não for: `npx create-video@latest` (template em branco, TypeScript) e depois `npx remotion add @remotion/three`.
-- No `remotion.config.ts`: `Config.setChromiumOpenGlRenderer("angle")`. Sem isso, o 3D sai preto no render.
+- No `remotion.config.ts`: `Config.setChromiumOpenGlRenderer("angle")`. Sem isso, o 3D sai preto no render. Em máquina sem placa de vídeo (GitHub Actions, servidor), use `--gl=swangle`: com `angle` dá "Error creating WebGL context".
 - Formato padrão: **1080x1920, 30 fps**. Um Short tem de 30 a 60 s (900 a 1800 quadros).
 
 ## 2. O fluxo de um vídeo (sempre nesta ordem)
