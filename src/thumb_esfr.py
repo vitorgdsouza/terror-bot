@@ -342,6 +342,8 @@ def arte(r: dict, W: int = 1080, H: int = 1920) -> Image.Image:
         _tornado_thumb(img, W, H)
     elif tipo == "conversa_saturno":
         _conversa_saturno_thumb(img, W, H)
+    elif tipo == "onda_monstro":
+        _onda_monstro_thumb(img, W, H)
     elif tipo == "conversa_plutao":
         _conversa_plutao_thumb(img, W, H)
     elif tipo == "tardigrado":
@@ -1480,6 +1482,28 @@ def _conversa_saturno_thumb(img, W, H):
     d = ImageDraw.Draw(img)
     _seta(d, int(W * 0.97), int(H * 0.36), int(cx + R * 1.75), int(cy - R * 0.12), larg=24)
     _numero_selo(d, W, H, "100 MI ANOS", "OS ANÉIS ESTÃO CAINDO NELE", int(H * 0.69), int(H * 0.80))
+
+
+def _onda_monstro_thumb(img, W, H):
+    """A onda Draupner: a parede de água gigante dobrando sobre a plataforma no mar de tempestade, você no convés com
+    medo, a seta vermelha na crista, "25,6 M" e o selo "A 1ª ONDA MONSTRO COMPROVADA"."""
+    from . import voce
+    rgb = Image.new("RGB", (voce.W, voce.H))
+    d = ImageDraw.Draw(rgb, "RGBA")
+    voce._mar_noite_tempestade(rgb, d, voce.H * 0.5, 1.0, 0.3)
+    base = voce.H * 0.66
+    deck = voce.H * 0.52
+    voce._plataforma_mar(d, voce.W * 0.76, base, deck, voce.W * 0.4, 0.3)
+    voce._onda_monstro_desenho(rgb, voce.W * 0.2, base + 40, voce.H * 0.42, voce.W * 1.0, 1.0)
+    d = ImageDraw.Draw(rgb, "RGBA")
+    d.rectangle((0, 0, voce.W, voce.H), fill=(230, 236, 255, 18))
+    voce._ESTILO["_n"] = 0
+    voce._pessoa(d, voce.W * 0.88, deck - 40, 260, (245, 247, 252), 0.4, "tremendo", fundo=(8, 18, 46))
+    rgb = rgb.resize((W, H)) if (W, H) != rgb.size else rgb
+    img.paste(rgb.convert("RGBA"))
+    d = ImageDraw.Draw(img)
+    _seta(d, int(W * 0.98), int(H * 0.33), int(W * 0.6), int(H * 0.3), larg=26)
+    _numero_selo(d, W, H, "25,6 M", "A 1ª ONDA MONSTRO COMPROVADA", int(H * 0.69), int(H * 0.80))
 
 
 def _conversa_plutao_thumb(img, W, H):

@@ -1,0 +1,98 @@
+{
+  "formato": "voce",
+  "paleta": "ciencia",
+  "parte": "E SE...",
+  "tipo": "historia",
+  "clima": "curioso",
+  "voz": "Puck",
+  "canal": "esfr",
+  "personagem": "explorador",
+  "protagonista": "pesquisadora_cachos",
+  "trilha": "propria",
+  "trilha_estilo": "gravidade",
+  "trilha_volume": 0.3,
+  "tomadas": 2,
+  "titulo": "E se você visse uma onda que a ciência jurava que não existia?",
+  "titulo_youtube": "A ONDA que a ciência dizia que NÃO EXISTIA: 25,6 METROS 🌊 #shorts",
+  "thumb_arte": "onda_monstro",
+  "thumb_texto": "A ONDA QUE|NÃO EXISTIA",
+  "legenda_post": "Por séculos, marinheiros voltavam do mar contando de ondas gigantes, e os cientistas achavam que era mito: os modelos da época praticamente descartavam ondas assim (APS; Guinness).\n\n🌊 Em 1º de janeiro de 1995, um laser apontado para baixo na plataforma Draupner, no Mar do Norte, a cerca de 160 km do sul da Noruega, registrou uma onda de 25,6 metros (Wikipedia; Guinness; APS).\n📈 O mar em volta tinha ondas de cerca de 12 metros (altura significativa). A Draupner foi mais que o dobro das vizinhas (Wikipedia).\n🏗️ A plataforma tinha sido projetada para aguentar a onda de \"1 vez em 10 mil anos\", calculada em 20 metros (Wikipedia; APS). Ela teve danos pequenos e ninguém se feriu (Wikipedia).\n🥇 É a primeira onda monstro comprovada (Guinness).\n🔀 Pesquisadores de Oxford explicam: a onda gigante é a soma de dois grupos de ondas que viajavam quase em ângulo reto um com o outro (Universidade de Oxford).\n🌍 Hoje se estima que pode haver até 10 ondas monstro se formando nos oceanos do mundo a qualquer momento (APS).\n\nVocê ainda faria uma viagem de navio? 👇\n\nFontes: Guinness World Records (\"First proven rogue wave\"); APS News (\"This Month in Physics History: the existence of rogue waves\", jan/2018); Wikipedia (\"Draupner wave\"); Universidade de Oxford (Department of Engineering Science, sobre a onda Draupner e os mares cruzados); WHOI (\"What is a rogue wave?\").\n#ciencia #oceano #onda #ondamonstro #mar #recorde #curiosidades #shorts #ese",
+  "cenas": [
+    {
+      "narracao": "E se você visse uma onda que a ciência jurava que não existia?",
+      "quadro": "onda",
+      "pergunta": true,
+      "thumb": true,
+      "medo": true
+    },
+    {
+      "narracao": "Por séculos, marinheiros falavam de ondas gigantes.",
+      "quadro": "onda",
+      "modo": "lenda"
+    },
+    {
+      "narracao": "E os cientistas diziam: é lenda.",
+      "quadro": "onda",
+      "modo": "lenda",
+      "carimbo": true
+    },
+    {
+      "narracao": "Até o dia 1º de janeiro de 1995, no Mar do Norte.",
+      "quadro": "onda",
+      "modo": "mapa",
+      "medida": "1º/1/1995"
+    },
+    {
+      "narracao": "Uma plataforma a 160 quilômetros da Noruega media o mar com laser.",
+      "quadro": "onda",
+      "modo": "laser",
+      "medida": "160 KM DA NORUEGA"
+    },
+    {
+      "narracao": "As ondas em volta tinham uns 12 metros.",
+      "quadro": "onda",
+      "modo": "grafico"
+    },
+    {
+      "narracao": "Aí passou uma de 25,6 metros. Mais que o dobro.",
+      "quadro": "onda",
+      "modo": "grafico",
+      "pico": true
+    },
+    {
+      "narracao": "Ela foi feita pra aguentar a onda de 10 mil anos: 20 metros.",
+      "quadro": "onda",
+      "modo": "regua",
+      "ate": 25.6,
+      "medida": "1 VEZ EM 10 MIL ANOS"
+    },
+    {
+      "narracao": "Aguentou, com danos pequenos. Ninguém se feriu.",
+      "quadro": "onda",
+      "depois": true
+    },
+    {
+      "narracao": "Foi a primeira onda monstro comprovada.",
+      "quadro": "onda",
+      "modo": "recorde",
+      "medida": "A 1ª COMPROVADA"
+    },
+    {
+      "narracao": "O segredo? Dois grupos de ondas se cruzando quase em ângulo reto.",
+      "quadro": "onda",
+      "modo": "cruzado"
+    },
+    {
+      "narracao": "E pode ter até 10 se formando agora nos oceanos.",
+      "quadro": "onda",
+      "modo": "agora",
+      "ate": 10,
+      "medida": "ATÉ 10 AGORA"
+    },
+    {
+      "narracao": "Você ainda faria uma viagem de navio?",
+      "quadro": "onda",
+      "pergunta": true
+    }
+  ]
+}

@@ -57,6 +57,7 @@ Ciência (paleta "ciencia", canal E Se Fosse Real?):
   hoba         Hoba, o maior meteorito (Namíbia); o campo arado com o bloco de ferro meio enterrado e você ("cai", "pergunta"); modos "mapa", "arado", "cava", "tamanho", "queda", "cratera", "hoje"; "medida"
   camarao      o camarão-pistola (estalo e bolha quente); ele na areia estalando ("pergunta"); modos "apresenta", "garra", "jato", "bolha", "tempo", "sol", "luz", "presa", "sonar"; "medida"
   vidro        HD 189733 b, o planeta azul da chuva de vidro de lado; você no céu do planeta com os cacos voando ("pergunta"); modos "longe", "tamanho", "estrela", "dia_noite", "azul", "nuvens" ("gotas"), "vento"; "medida"
+  onda         a onda monstro Draupner (Mar do Norte, 1995, 25,6 m); você na plataforma e a parede de água ("pergunta", "depois"); modos "lenda" ("carimbo"), "mapa", "laser" ("sobe"), "grafico" ("pico"), "regua" ("ate"), "cruzado", "agora" ("ate"), "recorde"; "medida"
   piche        a gota de piche (o experimento mais longo, desde 1927); o funil na cúpula e você esperando ("pergunta"); modos "mapa", "funil", "compara", "corta", "gota", "ninguem", "apagao", "recorde", "proxima"; "medida"
   olimpo       o Monte Olimpo (Marte), o maior vulcão do Sistema Solar; você no pé do paredão ("pergunta"); modos "apresenta", "everest", "largura", "paredao", "rampa", "caldeira", "crosta" ("empilha"), "volume", "lava"; "medida"
   tardigrado   o tardígrado (urso-d'água) que voltou vivo do espaço; ele flutuando sobre a Terra e você ("pergunta"); modos "apresenta", "tamanho", "patas", "seca", "tun", "foguete", "orbita", "gota", "acorda", "uv", "ovos"; "medida"
@@ -10492,3 +10493,313 @@ def _tornado(img, cena, t, dur, n, p):
 
 
 QUADROS.update({"tornado": _tornado})
+
+
+# ---------------------------------------------------------------- onda monstro (Draupner, Mar do Norte, 1/1/1995)
+def _mar_noite_tempestade(img, d, horiz, t, escuro=0.0):
+    """Céu de tempestade no mar (chumbo com luz fraca no horizonte) e o mar escuro com ondulação e espuma."""
+    k_ = 1 - 0.35 * escuro
+    img.paste(_gradiente([tuple(int(v * k_) for v in c) for c in ((26, 34, 48), (58, 70, 86), (110, 120, 128))], 0, int(horiz)), (0, 0))
+    for k in range(10):                                              # nuvens baixas correndo
+        rnd = random.Random(k + 11000)
+        x = (rnd.random() * (W + 600) + t * 120 * (0.5 + rnd.random())) % (W + 600) - 300
+        y = horiz * (0.08 + 0.6 * rnd.random())
+        _el(d, x, y, 300 + 200 * rnd.random(), 50 + 30 * rnd.random(), fill=(20, 26, 38, 80))
+    _el(d, W * 0.2, horiz - 10, W * 0.5, 40, fill=(200, 210, 210, 40))           # luz no horizonte
+    img.paste(_gradiente([(40, 74, 86), (16, 40, 54), (6, 18, 28)], 0, H - int(horiz)), (0, int(horiz)))
+    for k in range(70):                                              # ondulação: arcos claros que andam
+        rnd = random.Random(k + 11100)
+        f = rnd.random()
+        y = horiz + (H - horiz) * f ** 1.6
+        x = (rnd.random() * (W + 300) + t * (30 + 90 * f)) % (W + 300) - 150
+        larg = 30 + 160 * f
+        d.arc((x - larg, y - larg * 0.16, x + larg, y + larg * 0.16), 200, 340, fill=(200, 226, 230, int(60 + 120 * f)), width=max(2, int(2 + 5 * f)))
+
+
+def _plataforma_mar(d, x, mar, deck, larg, t, laser=False):
+    """Plataforma de aço no mar: 4 pernas com treliça saindo da água, convés com módulo, guindaste e heliponto.
+    Devolve a altura do convés (y) e o x do laser (embaixo do convés)."""
+    aco, esc = (196, 186, 150), (70, 66, 56)
+    xs = [x - larg * 0.42, x - larg * 0.15, x + larg * 0.15, x + larg * 0.42]
+    for px in xs:                                                    # pernas
+        d.line((px, deck, px + (px - x) * 0.08, mar + 60), fill=esc, width=int(larg * 0.05) + 4)
+        d.line((px, deck, px + (px - x) * 0.08, mar + 60), fill=aco, width=int(larg * 0.05))
+    n = 4
+    for k in range(n):                                               # treliça em X
+        y0 = deck + (mar - deck) * k / n
+        y1 = deck + (mar - deck) * (k + 1) / n
+        for a, b in ((0, 1), (1, 2), (2, 3)):
+            d.line((xs[a], y0, xs[b], y1), fill=aco, width=6)
+            d.line((xs[b], y0, xs[a], y1), fill=aco, width=6)
+        d.line((xs[0], y1, xs[3], y1), fill=aco, width=6)
+    d.rectangle((x - larg * 0.55, deck - 26, x + larg * 0.55, deck + 10), fill=(60, 64, 72))          # convés
+    d.rectangle((x - larg * 0.55, deck - 26, x + larg * 0.55, deck - 18), fill=(250, 200, 40))
+    d.rectangle((x - larg * 0.45, deck - larg * 0.32, x + larg * 0.05, deck - 26), fill=(226, 230, 236))   # módulo
+    for k in range(4):
+        d.rectangle((x - larg * 0.41 + k * larg * 0.11, deck - larg * 0.26, x - larg * 0.35 + k * larg * 0.11, deck - larg * 0.2),
+                    fill=(255, 220, 120) if (k + int(t * 2)) % 5 else (120, 140, 160))
+    d.rectangle((x + larg * 0.12, deck - max(larg * 0.06, 44), x + larg * 0.55, deck - 26), fill=(90, 96, 104))   # heliponto
+    d.line((x + larg * 0.33, deck - larg * 0.06, x + larg * 0.33, deck - larg * 0.06), fill=(255, 255, 255))
+    d.line((x - larg * 0.1, deck - larg * 0.32, x - larg * 0.1, deck - larg * 0.62), fill=(250, 200, 40), width=10)  # guindaste
+    d.line((x - larg * 0.1, deck - larg * 0.62, x + larg * 0.4, deck - larg * 0.44), fill=(250, 200, 40), width=8)
+    if (t * 1.5) % 1 < 0.5:
+        _el(d, x - larg * 0.1, deck - larg * 0.64, 8, 8, fill=(255, 60, 60))
+    lx = x - larg * 0.28
+    if laser:
+        _el(d, lx, deck + 18, 16, 12, fill=(40, 40, 46))
+    return lx
+
+
+def _onda_monstro_desenho(img, x, base, alt, larg, t, cor=(28, 92, 110)):
+    """A parede de água: corpo escuro esverdeado, a face mais clara, a crista dobrando para a frente com espuma
+    e respingos. (x = centro, base = linha do mar, alt e larg em px)."""
+    if alt < 4:
+        return
+    cam = Image.new("RGBA", img.size, (0, 0, 0, 0))
+    d = ImageDraw.Draw(cam)
+    pts = []
+    for k in range(41):
+        f = k / 40
+        xx = x - larg / 2 + larg * f
+        lado = 0.34 if f < 0.62 else 0.09                            # costas longas e frente quase vertical
+        h = alt * math.exp(-((f - 0.62) / lado) ** 2) + math.sin(xx * 0.02 + t * 2) * 8
+        pts.append((xx, base - h))
+    corpo = [(x - larg / 2 - 60, base + 30)] + pts + [(x + larg / 2 + 60, base + 30)]
+    d.polygon(corpo, fill=cor + (255,))
+    for k in range(10):                                              # faixas de luz na face da onda
+        g = k / 10
+        face = [(px, py + (base - py) * g) for px, py in pts[10:26]]
+        d.line(face, fill=(120, 200, 200, int(40 * (1 - g))), width=10)
+    tx, ty = pts[25]                                                 # a crista dobrando para a frente (lábio caindo)
+    r = alt * 0.16
+    d.pieslice((tx - r * 0.4, ty - r * 0.25, tx + r * 1.6, ty + r * 1.5), 180, 330, fill=cor + (255,))
+    d.arc((tx - r * 0.4, ty - r * 0.25, tx + r * 1.6, ty + r * 1.5), 180, 330, fill=(235, 248, 250, 255), width=max(6, int(alt * 0.03)))
+    d.line(pts[14:26], fill=(235, 248, 250, 230), width=max(6, int(alt * 0.025)))
+    for k in range(18):                                              # espuma escorrendo pela frente
+        rnd = random.Random(k + 11200)
+        fy = rnd.random()
+        fx = tx + r * 1.2 + (1 - fy) * 0 + rnd.random() * 20
+        _el(d, fx + fy * alt * 0.05, ty + r + fy * (base - ty - r), 5 + 6 * rnd.random(), 3 + 3 * rnd.random(), fill=(235, 248, 250, 150))
+    for k in range(40):                                              # spray
+        rnd = random.Random(k + int(t * 10) * 7)
+        sx = tx + (rnd.random() - 0.3) * alt * 0.5
+        sy = ty - rnd.random() * alt * 0.25
+        r = 3 + rnd.random() * 7
+        _el(d, sx, sy, r, r, fill=(240, 250, 255, 180))
+    img.paste(cam, (0, 0), cam)
+
+
+def _veleiro(d, x, y, s, ang_t, t):
+    """Veleiro antigo de 3 mastros, de lado (casco de madeira, velas brancas sujas)."""
+    inc = math.sin(t * 1.6) * 0.18 + ang_t
+    def rot(px, py):
+        return (x + px * math.cos(inc) - py * math.sin(inc), y + px * math.sin(inc) + py * math.cos(inc))
+    casco = [rot(-s, -s * 0.12), rot(s * 1.05, -s * 0.2), rot(s * 0.8, s * 0.18), rot(-s * 0.85, s * 0.16)]
+    d.polygon(casco, fill=(92, 58, 34), outline=(40, 24, 14))
+    d.line([rot(-s * 0.95, -s * 0.02), rot(s * 0.95, -s * 0.08)], fill=(150, 110, 60), width=max(3, int(s * 0.03)))
+    for k, mx in enumerate((-0.45, 0.05, 0.55)):
+        alt = s * (0.95 if k == 1 else 0.8)
+        d.line([rot(s * mx, -s * 0.12), rot(s * mx, -s * 0.12 - alt)], fill=(60, 40, 24), width=max(3, int(s * 0.03)))
+        for j in range(2):
+            y0 = -s * 0.2 - alt * (0.15 + j * 0.42)
+            vela = [rot(s * mx - s * 0.2, y0 - alt * 0.32), rot(s * mx + s * 0.2, y0 - alt * 0.32), rot(s * mx + s * 0.24, y0), rot(s * mx - s * 0.16, y0)]
+            d.polygon(vela, fill=(226, 218, 196), outline=(120, 110, 90))
+
+
+def _onda(img, cena, t, dur, n, p):
+    """A onda Draupner (Mar do Norte, 1/1/1995), a 1ª onda monstro medida. Sem modo: a plataforma no mar de tempestade
+    com você no convés e a parede de água crescendo ("pergunta"; "depois": o mar baixo de novo, a plataforma de pé).
+    Modos: "lenda" (veleiro antigo numa onda gigante; "carimbo": carimbo vermelho "LENDA?"), "mapa" (Mar do Norte com a
+    Noruega e o ponto da plataforma), "laser" (embaixo do convés: o laser medindo a água), "grafico" (o registro da
+    superfície do mar com as ondas de ~12 m; "pico": a de 25,6 m), "regua" (a plataforma com a linha de projeto de 20 m
+    e a onda passando dela; "ate" em metros), "cruzado" (dois grupos de ondas se cruzando vistos de cima), "agora" (a
+    Terra com pontos acendendo; "ate" = quantos), "recorde" (a medalha). "medida" e "rotulo" em todos."""
+    d = ImageDraw.Draw(img, "RGBA")
+    modo = cena.get("modo", "")
+    u = t / max(0.1, dur)
+    horiz = H * 0.42
+    y_medida = H * 0.66
+    if modo == "lenda":
+        _mar_noite_tempestade(img, d, horiz, t, 0.4)
+        sobe = 0.75 + 0.25 * _suave(u / 0.6)
+        _onda_monstro_desenho(img, W * 0.46, H * 0.74, H * 0.4 * sobe, W * 1.3, t, cor=(24, 70, 86))
+        d = ImageDraw.Draw(img, "RGBA")
+        _veleiro(d, W * 0.36, H * 0.74 - H * 0.4 * sobe * 0.62, 170, -0.45, t)
+        if (t * 0.7) % 2.4 < 0.06:
+            d.rectangle((0, 0, W, H), fill=(230, 236, 255, 60))
+        if cena.get("carimbo") and u > 0.45:
+            k_ = _suave((u - 0.45) / 0.12)
+            s = 1.6 - 0.6 * k_
+            cx_, cy_ = W * 0.5, H * 0.24
+            d.rounded_rectangle((cx_ - 280 * s, cy_ - 95 * s, cx_ + 280 * s, cy_ + 95 * s), radius=20, outline=(230, 40, 50, int(255 * k_)), width=16)
+            _centro_texto(d, cx_, cy_, "LENDA?", _f(int(140 * s)), (230, 40, 50, int(255 * k_)))
+    elif modo == "mapa":
+        img.paste(_gradiente([(10, 48, 92), (18, 76, 128), (10, 48, 92)]), (0, 0))
+        for k in range(30):
+            y = (k * 70 + t * 18) % H
+            d.line((0, y, W, y + 18), fill=(255, 255, 255, 10), width=2)
+        terra_c = (120, 140, 96)
+        d.polygon([(W * 0.62, 0), (W, 0), (W, H * 0.5), (W * 0.9, H * 0.52), (W * 0.78, H * 0.5), (W * 0.7, H * 0.42),
+                   (W * 0.66, H * 0.3), (W * 0.6, H * 0.18)], fill=terra_c)                       # Noruega
+        d.polygon([(0, H * 0.1), (W * 0.2, H * 0.12), (W * 0.26, H * 0.3), (W * 0.22, H * 0.5), (W * 0.28, H * 0.62),
+                   (W * 0.18, H * 0.7), (0, H * 0.72)], fill=terra_c)                              # Grã-Bretanha
+        d.polygon([(W * 0.62, H * 0.6), (W * 0.74, H * 0.58), (W * 0.76, H * 0.72), (W * 0.6, H * 0.74)], fill=terra_c)   # Dinamarca
+        px_, py_ = W * 0.5, H * 0.47
+        sul = (W * 0.74, H * 0.5)
+        f_ = _suave(u / 0.6)
+        d.line((px_, py_, px_ + (sul[0] - px_) * f_, py_ + (sul[1] - py_) * f_), fill=p["acento"], width=8)
+        pul = 1 + 0.25 * math.sin(t * 6)
+        _el(d, px_, py_, 22, 22, fill=(232, 44, 56))
+        _el(d, px_, py_, 60 * pul, 60 * pul, outline=(232, 44, 56), width=8)
+        _centro_texto(d, W * 0.84, H * 0.22, "NORUEGA", _f(52), (235, 240, 220))
+        _centro_texto(d, W * 0.42, H * 0.34, "MAR DO NORTE", _f(60), (150, 200, 240))
+    elif modo == "laser":
+        img.paste(_gradiente([(40, 50, 64), (70, 84, 98)], 0, int(H * 0.5)), (0, 0))
+        mar = H * 0.6 - _suave((u - 0.5) / 0.4) * H * 0.18 * (1 if cena.get("sobe") else 0)
+        img.paste(_gradiente([(34, 84, 100), (10, 30, 44)], 0, H - int(mar)), (0, int(mar)))
+        crista = [(xx, mar + math.sin(xx * 0.01 + t * 2.5) * 30) for xx in range(0, W + 20, 20)]
+        d.polygon(crista + [(W, mar + 40), (0, mar + 40)], fill=(34, 84, 100))
+        d.line(crista, fill=(220, 240, 245), width=8)
+        deck = H * 0.2
+        for px in (W * 0.12, W * 0.88):                              # pernas grossas
+            d.rectangle((px - 34, deck, px + 34, H), fill=(170, 160, 130))
+            d.line((px - 34, deck, px - 34, H), fill=(110, 100, 80), width=8)
+        d.rectangle((0, deck - 120, W, deck + 30), fill=(60, 64, 72))
+        d.rectangle((0, deck + 10, W, deck + 30), fill=(250, 200, 40))
+        lx, ly = W * 0.5, deck + 50
+        d.rounded_rectangle((lx - 70, deck + 30, lx + 70, ly + 40), radius=12, fill=(36, 36, 42))
+        alvo = mar + math.sin(lx * 0.01 + t * 2.5) * 30
+        brilho = 0.7 + 0.3 * math.sin(t * 20)
+        d.line((lx, ly + 40, lx, alvo), fill=(255, 40, 40, int(200 * brilho)), width=10)
+        d.line((lx, ly + 40, lx, alvo), fill=(255, 200, 200, 255), width=3)
+        _el(d, lx, alvo, 34, 12, fill=(255, 60, 60, 160))
+        d.rounded_rectangle((W * 0.62, deck + 70, W * 0.88, deck + 150), radius=14, fill=(8, 18, 46, 210))
+        _centro_texto(d, W * 0.75, deck + 110, "LASER", _f(48, True), (255, 90, 90))
+        _pessoa(d, W * 0.3, deck - 120, 200, p["fig"], t, "apontando", fundo=p["fundo"])
+    elif modo == "grafico":
+        img.paste(_gradiente([(8, 22, 48), (14, 36, 70)]), (0, 0))
+        x0, x1, yb, yt = W * 0.1, W * 0.94, H * 0.6, H * 0.2
+        px_m = (yb - yt) / 28.0
+        d.rounded_rectangle((x0 - 40, yt - 60, x1 + 30, yb + 40), radius=26, fill=(4, 12, 30, 200))
+        for m in (0, 10, 20):
+            y = yb - m * px_m
+            d.line((x0, y, x1, y), fill=(80, 110, 150, 120), width=2)
+            d.text((x0 - 34, y - 34), str(m), font=_f(34), fill=(150, 180, 220))
+        y12 = yb - 12 * px_m
+        for xx in range(int(x0), int(x1), 40):
+            d.line((xx, y12, xx + 20, y12), fill=(255, 214, 40, 200), width=5)
+        d.text((x1 - 170, y12 - 58), "~12 M", font=_f(46), fill=(255, 214, 40))
+        pico = bool(cena.get("pico"))
+        desenha = _suave(u / 0.7) if not pico else 1.0
+        pts = []
+        npts = 160
+        for k in range(int(npts * desenha) + 1):
+            f = k / npts
+            rnd = random.Random(k // 8 + 400)
+            amp = (9 + 3 * rnd.random()) * px_m
+            y = yb - 6 * px_m - math.sin(f * 60) * amp * 0.55
+            if pico:
+                cresce = _suave((u - 0.15) / 0.45)
+                g_ = math.exp(-((f - 0.62) / 0.016) ** 2) * cresce
+                y = y * (1 - g_) + (yb - 25.6 * px_m) * g_
+            pts.append((x0 + (x1 - x0) * f, y))
+        if len(pts) > 1:
+            d.line(pts, fill=(90, 220, 255), width=6)
+        if pico and u > 0.5:
+            k_ = _suave((u - 0.5) / 0.15)
+            ppx, ppy = x0 + (x1 - x0) * 0.62, yb - 25.6 * px_m
+            _el(d, ppx, ppy - 6, 20 * k_, 20 * k_, fill=(232, 44, 56))
+            _centro_texto(d, ppx, yt - 10, "25,6 M", _f(int(80 * k_) + 1), (232, 44, 56))
+    elif modo == "regua":
+        _mar_noite_tempestade(img, d, horiz, t, 0.2)
+        base = H * 0.72
+        px_m = (base - H * 0.2) / 28.0
+        ate = float(cena.get("ate", 25.6))
+        sobe = _suave(u / 0.75)
+        _plataforma_mar(d, W * 0.72, base, base - 29 * px_m, W * 0.36, t)
+        y20 = base - 20 * px_m
+        for xx in range(0, int(W), 50):
+            d.line((xx, y20, xx + 28, y20), fill=(232, 44, 56, 230), width=7)
+        d.rounded_rectangle((W * 0.5, y20 + 14, W * 0.96, y20 + 80), radius=14, fill=(8, 18, 46, 210))
+        _centro_texto(d, W * 0.73, y20 + 47, "PROJETO: 20 M", _f(46), (255, 120, 120))
+        _onda_monstro_desenho(img, W * 0.22, base, ate * px_m * sobe, W * 0.8, t)
+        d = ImageDraw.Draw(img, "RGBA")
+        d.rectangle((W * 0.02, base - 28 * px_m, W * 0.06, base), fill=(250, 250, 250, 200))      # régua
+        for m in range(0, 29, 2):
+            d.line((W * 0.02, base - m * px_m, W * 0.08 if m % 10 == 0 else W * 0.06, base - m * px_m), fill=(20, 20, 30), width=4)
+        if sobe > 0.9:
+            _centro_texto(d, W * 0.25, base - ate * px_m - 70, f"{ate:.1f} M".replace(".", ",").replace(",0 ", " "), _f(70), p["acento"])
+    elif modo == "cruzado":
+        img.paste(_gradiente([(14, 60, 96), (8, 40, 70)]), (0, 0))
+        cx_, cy_ = W * 0.5, H * 0.42
+        for k in range(14):                                          # grupo 1 (desce) e grupo 2 (anda para a direita)
+            y = (k * 110 + t * 140) % (H * 0.72) - 40
+            d.line((W * 0.05, y, W * 0.95, y), fill=(170, 230, 245, 110), width=10)
+            x = (k * 110 + t * 140) % (W * 1.1) - 60
+            d.line((x, H * 0.02, x, H * 0.68), fill=(255, 230, 160, 110), width=10)
+        _seta_simples(d, cx_, H * 0.03, cx_, H * 0.14, (170, 230, 245), 14)        # grupo 1 descendo
+        _seta_simples(d, W * 0.03, cy_ - 200, W * 0.14, cy_ - 200, (255, 230, 160), 14)   # grupo 2 indo para a direita
+        g = _suave((u - 0.2) / 0.5)
+        pul = 1 + 0.15 * math.sin(t * 8)
+        for k in range(6, 0, -1):
+            _el(d, cx_, cy_, (40 + k * 26) * g * pul, (40 + k * 26) * g * pul, fill=(255, 255, 255, 18))
+        _el(d, cx_, cy_, 46 * g, 46 * g, fill=(255, 255, 255, 230))
+        if g > 0.5:
+            _centro_texto(d, cx_, cy_ + 150, "ONDA MONSTRO", _f(56), (255, 255, 255))
+    elif modo == "agora":
+        img.paste(_gradiente([(4, 8, 24), (10, 20, 50)]), (0, 0))
+        for k in range(80):
+            rnd = random.Random(k + 11500)
+            _el(d, rnd.random() * W, rnd.random() * H * 0.7, 2, 2, fill=(255, 255, 255, 120 + int(100 * rnd.random())))
+        from .planetas import planeta
+        R = int(W * 0.34)
+        tr = planeta("terra", R, t * 0.3)
+        cx_, cy_ = W / 2, H * 0.38
+        img.paste(tr, (int(cx_ - tr.width / 2), int(cy_ - tr.height / 2)), tr)
+        d = ImageDraw.Draw(img, "RGBA")
+        ate = int(cena.get("ate", 10))
+        pontos = [(-0.55, 0.1), (0.35, -0.45), (-0.2, 0.55), (0.6, 0.25), (-0.65, -0.35), (0.1, 0.1), (0.25, 0.65), (-0.35, -0.6), (0.7, -0.2), (-0.05, -0.3)]
+        mostra = int(ate * _suave(u / 0.8) + 0.999)
+        for k, (fx, fy) in enumerate(pontos[:max(0, min(ate, mostra))]):
+            px_, py_ = cx_ + fx * R * 0.85, cy_ + fy * R * 0.85
+            pul = 1 + 0.3 * math.sin(t * 6 + k)
+            _el(d, px_, py_, 14, 14, fill=(232, 44, 56))
+            _el(d, px_, py_, 34 * pul, 34 * pul, outline=(232, 44, 56, 200), width=6)
+    elif modo == "recorde":
+        _mar_noite_tempestade(img, d, horiz, t, 0.0)
+        _onda_monstro_desenho(img, W * 0.3, H * 0.72, H * 0.26, W * 0.9, t)
+        d = ImageDraw.Draw(img, "RGBA")
+        k_ = _suave(u / 0.5)
+        mx, my = W * 0.74, H * 0.28
+        d.polygon([(mx - 70, my - 200), (mx - 10, my - 200), (mx + 20, my - 60), (mx - 40, my - 60)], fill=(40, 110, 220))
+        d.polygon([(mx + 70, my - 200), (mx + 10, my - 200), (mx - 20, my - 60), (mx + 40, my - 60)], fill=(220, 50, 60))
+        r = 110 * k_
+        _el(d, mx, my + 40, r + 12, r + 12, fill=(200, 140, 20))
+        _el(d, mx, my + 40, r, r, fill=(255, 200, 50))
+        if k_ > 0.6:
+            _centro_texto(d, mx, my + 40, "Nº1", _f(80), (120, 70, 10))
+    else:                                                            # você no convés e a parede de água vindo
+        _mar_noite_tempestade(img, d, horiz, t, 0.3)
+        base = H * 0.72
+        depois = bool(cena.get("depois"))
+        deck = H * 0.47
+        lx = _plataforma_mar(d, W * 0.68, base, deck, W * 0.5, t)
+        if not depois:
+            cresce = (0.4 + 0.6 * _suave(u)) if cena.get("medo") else (0.55 if cena.get("pergunta") else _suave(u))
+            _onda_monstro_desenho(img, W * 0.05, base, H * (0.18 + 0.24 * cresce), W * 1.0, t)
+            d = ImageDraw.Draw(img, "RGBA")
+            if (t * 0.8) % 2.6 < 0.06:
+                d.rectangle((0, 0, W, H), fill=(230, 236, 255, 60))
+        bal = math.sin(t * 9) * 4
+        _pessoa(d, W * 0.86 + bal, deck - 40, 230, p["fig"], t,
+                "apontando" if ((cena.get("pergunta") and not cena.get("medo")) or depois) else "tremendo", fundo=p["fundo"])
+        if cena.get("pergunta"):
+            s = 1 + 0.08 * math.sin(t * 4)
+            _centro_texto(d, W * 0.86, H * 0.2, "?", _f(int(150 * s)), p["acento"])
+    if cena.get("medida"):
+        _rotulo_caixa(d, y_medida, str(cena["medida"]).upper(), p)
+    if cena.get("rotulo"):
+        _rotulo_caixa(d, H * 0.14, str(cena["rotulo"]).upper(), p)
+
+
+QUADROS.update({"onda": _onda})
