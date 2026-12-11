@@ -1118,3 +1118,6 @@
 - **Mesa do Gerente:** sem linha nova (a Pipoca nº 56/57 já estava no Histórico).
 - **Aviso no Telegram:** não mandado (sem problema novo nem vídeo especial).
 - **Para a rodada das 07h23 de amanhã:** produzir ter 15/12 (isca + protocolo). Conferir se o cron das 18h31 de hoje agendou o Banco de Trás (e se o longo das 20h ficou público com a thumb).
+
+## 11/12 (18h55): conferência do agendamento da tarde (Publicador)
+- O cron das 18h31 não rodou até as 18h40 (o fila.yml também não tinha rodado às 11h31; a Fita 5 já tinha saído pelo cron das 04h12). Disparei `agendar` turno `tarde` (run 48881690419): **Protocolo do Banco de Trás subiu (f4Ei0Gx7JR8) e saiu às 18h52**, thumb reaplicada, item tirado da fila. Se o cron atrasado rodar depois, o `fila proximo` pula (faixa já postada).
