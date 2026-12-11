@@ -1,5 +1,5 @@
 {
- "proximo": 57,
+ "proximo": 58,
  "itens": [
   {
    "id": 1,
@@ -896,6 +896,22 @@
    "motivo": "",
    "criado": "2026-12-11 10:32",
    "decidido": "2026-12-11 10:33"
+  },
+  {
+   "id": 57,
+   "tipo": "video",
+   "agente": "Publicador",
+   "titulo": "A Fita da Pipoca 03:12",
+   "arquivo": "roteiros/pipoca_01.json",
+   "run_id": "48764779274",
+   "resumo": "Revisor: 39 s, voz Enceladus 99% (1ª tomada), 14 cenas, nenhum cenário mais de 3 vezes, gata nunca ferida, susto esp_pele_corredor. Ressalvas: legenda na boca da gata no gancho e no queixo da Carol nas cenas 8 e 12 (olhos livres). Faixa: seg 14/12 às 18h47 (história).",
+   "titulo_youtube": "3h da manhã: a voz da mãe pediu pra abrir... e a gata não deixou 🐈 #shorts",
+   "legenda": "A Fita da Pipoca, 1999 (história de ficção). Às 3h12, a gata Pipoca bufou pra porta do quarto. Do corredor veio um miado igualzinho ao dela, e depois a voz da mãe da Carol, que mora em outra cidade. A Pipoca não deixou ela abrir. No fim, repara: a Carol não abre a boca. Ela foge pela janela com a Pipoca (A) ou espera o dia nascer trancada (B)? Comenta A ou B 👇",
+   "tipo_video": "historia",
+   "status": "pendente",
+   "motivo": "",
+   "criado": "2026-12-11 10:42",
+   "decidido": ""
   }
  ]
 }
