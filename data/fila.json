@@ -1,15 +1,6 @@
 {
  "itens": [
   {
-   "run_id": "48043245166",
-   "titulo": "Protocolo do Banco de Trás",
-   "titulo_youtube": "Se o seu gato chiar pro banco de trás vazio... não olhe o retrovisor 🐈 Protocolo do Banco de Trás #shorts",
-   "legenda": "Protocolo do Banco de Trás, da Corrida Noturna (história de ficção). Se você dirige de madrugada e o seu gato encara o banco de trás vazio, siga cada passo. Faz quantas noites o seu gato não chia mais? 👇",
-   "tipo": "protocolo",
-   "adicionado": "2026-12-08 10:52",
-   "aprovacao": 45
-  },
-  {
    "run_id": "48285531002",
    "titulo": "CAM Pet 03:13",
    "titulo_youtube": "3h13: o gato dela encara a porta toda noite... a câmera do prédio mostrou quem 🐈 #shorts",
@@ -320,6 +311,16 @@
    "postado_em": "2026-12-11 07:13",
    "video_id": "73kKSSEtmrM",
    "obs": "agendado pelo cron (sai 11/12 11h47); o job caiu no aviso do Telegram antes de tirar da fila; tirado à mão pela equipe às 10h55"
+  },
+  {
+   "run_id": "48043245166",
+   "titulo": "Protocolo do Banco de Trás",
+   "titulo_youtube": "Se o seu gato chiar pro banco de trás vazio... não olhe o retrovisor 🐈 Protocolo do Banco de Trás #shorts",
+   "legenda": "Protocolo do Banco de Trás, da Corrida Noturna (história de ficção). Se você dirige de madrugada e o seu gato encara o banco de trás vazio, siga cada passo. Faz quantas noites o seu gato não chia mais? 👇",
+   "tipo": "protocolo",
+   "adicionado": "2026-12-08 10:52",
+   "aprovacao": 45,
+   "postado_em": "2026-12-11 21:53"
   }
  ]
 }
