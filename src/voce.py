@@ -10950,9 +10950,9 @@ def _cachoeira(img, cena, t, dur, n, p):
         d.line((W * 0.36, y0, x, y0), fill=(255, 255, 255, 120), width=4)
     elif modo == "compara":
         img.paste(_gradiente([(40, 70, 120), (12, 30, 70), (4, 10, 30)]), (0, 0))
-        base = H * 0.72
+        base = H * 0.6                                               # nomes acima da faixa da legenda (75 a 88%)
         cresce = _suave(u / 0.6)
-        h_mar = H * 0.5 * cresce
+        h_mar = H * 0.44 * cresce
         h_ang = h_mar / 3.58                                         # 979 m x 3,5 km (mesma escala)
         _salto(d, W * 0.25, base, max(4, h_ang), 90, t)
         _centro_texto(d, W * 0.25, base + 60, "SALTO ANGEL", _f(46), p["fig"])
@@ -11014,7 +11014,7 @@ def _cachoeira(img, cena, t, dur, n, p):
         x, y = _cat_caminho(0.45 + 0.05 * u, 50)                     # a gotinha descendo devagar
         _el(d, x, y, 30, 30, fill=p["acento"])
         _el(d, x - 9, y - 9, 8, 8, fill=(255, 255, 255))
-        _centro_texto(d, x + 150, y - 60, "MEIO METRO", _f(44), p["acento"])
+        _centro_texto(d, x + 230, y + 30, "MEIO METRO", _f(44), p["acento"])
         _mostrador(d, W * 0.5, H * 0.3, 170, 0.08 * _suave(u / 0.5), p, None)
     elif modo == "sonda":
         _cat_corte(img, d, t, sup=H * 0.2)
