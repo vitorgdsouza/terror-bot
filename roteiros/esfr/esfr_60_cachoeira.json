@@ -1,0 +1,93 @@
+{
+  "formato": "voce",
+  "paleta": "ciencia",
+  "parte": "E SE...",
+  "tipo": "historia",
+  "clima": "curioso",
+  "voz": "Puck",
+  "canal": "esfr",
+  "personagem": "explorador",
+  "protagonista": "pesquisadora_cachos",
+  "trilha": "propria",
+  "trilha_estilo": "laboratorio",
+  "trilha_volume": 0.26,
+  "tomadas": 2,
+  "titulo": "E se você mergulhasse na maior cachoeira do mundo?",
+  "titulo_youtube": "A MAIOR CACHOEIRA do mundo fica DEBAIXO D'ÁGUA 🌊 #shorts",
+  "legenda_post": "A maior cachoeira do mundo não fica num rio: fica no fundo do mar, no Estreito da Dinamarca, entre a Groenlândia e a Islândia (NOAA).\nA água despenca cerca de 3,5 km (11.500 pés) pela encosta do fundo do mar (NOAA; Live Science; Discover). É mais de 3 vezes a altura do Salto Angel, na Venezuela, a maior cachoeira em terra, com 979 m (EarthSky; NOAA).\nPassam cerca de 3,5 milhões de metros cúbicos de água por segundo, quase o fluxo de 2 mil Cataratas do Niágara no pico (NOAA; EarthSky).\nO segredo é a densidade: a água gelada é mais pesada que a quente. A água fria dos mares nórdicos encontra a água mais quente do Mar de Irminger e afunda por baixo dela (NOAA).\nA corrente desce devagar, cerca de 0,5 m por segundo; no Niágara, a água cai a uns 30,5 m por segundo (Live Science).\nNa superfície não se vê nada: sem instrumentos científicos, ela passa totalmente despercebida (NOAA).\nObs.: as fontes medem a queda de jeitos diferentes; a parte mais íngreme tem cerca de 2 km (Live Science) e a descida toda, cerca de 3,5 km.\nVocê mergulharia até lá pra ver de perto? 👇\n\nFontes: NOAA Ocean Service (\"What is the largest waterfall in the world?\"); EarthSky (\"Earth's largest waterfall is underwater\", jun/2020); Live Science (\"Denmark Strait cataract: The world's largest waterfall, hidden underwater\"); Discover Magazine (\"The World's Tallest Waterfall Is Underwater and Crucial to the Atlantic Ocean\").\n#ciencia #oceano #cachoeira #curiosidades #natureza #recorde #shorts #ese",
+  "thumb_arte": "cachoeira_mar",
+  "thumb_texto": "A MAIOR CACHOEIRA|FICA NO FUNDO DO MAR",
+  "cenas": [
+    {
+      "narracao": "E se você mergulhasse na maior cachoeira do mundo?",
+      "quadro": "cachoeira",
+      "thumb": true
+    },
+    {
+      "narracao": "Ela não fica num rio. Fica escondida no fundo do mar.",
+      "quadro": "cachoeira",
+      "modo": "superficie"
+    },
+    {
+      "narracao": "Entre a Groenlândia e a Islândia.",
+      "quadro": "cachoeira",
+      "modo": "mapa",
+      "rotulo": "ESTREITO DA DINAMARCA"
+    },
+    {
+      "narracao": "Lá, a água despenca uns 3,5 quilômetros.",
+      "quadro": "cachoeira",
+      "modo": "queda",
+      "medida": "3,5 KM"
+    },
+    {
+      "narracao": "Mais de 3 vezes a altura do Salto Angel, a maior em terra.",
+      "quadro": "cachoeira",
+      "modo": "compara"
+    },
+    {
+      "narracao": "Passam 3,5 milhões de metros cúbicos de água por segundo.",
+      "quadro": "cachoeira",
+      "modo": "vazao",
+      "medida": "3,5 MILHÕES DE M³/S"
+    },
+    {
+      "narracao": "É quase o fluxo de 2 mil Cataratas do Niágara.",
+      "quadro": "cachoeira",
+      "modo": "niagara",
+      "ate": 2000
+    },
+    {
+      "narracao": "O segredo: água gelada é mais pesada que a quente.",
+      "quadro": "cachoeira",
+      "modo": "densidade"
+    },
+    {
+      "narracao": "A água fria do norte afunda por baixo da mais quente.",
+      "quadro": "cachoeira",
+      "modo": "afunda"
+    },
+    {
+      "narracao": "E desce devagar, a meio metro por segundo.",
+      "quadro": "cachoeira",
+      "modo": "devagar",
+      "medida": "0,5 M/S"
+    },
+    {
+      "narracao": "Lá em cima, no mar, ninguém vê nada.",
+      "quadro": "cachoeira",
+      "modo": "superficie"
+    },
+    {
+      "narracao": "Sem instrumentos, ninguém nem percebe que ela existe.",
+      "quadro": "cachoeira",
+      "modo": "sonda",
+      "rotulo": "SÓ COM SENSORES"
+    },
+    {
+      "narracao": "Você mergulharia até lá pra ver de perto?",
+      "quadro": "cachoeira",
+      "pergunta": true
+    }
+  ]
+}

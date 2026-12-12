@@ -1,0 +1,93 @@
+{
+  "formato": "voce",
+  "paleta": "ciencia",
+  "parte": "E SE...",
+  "tipo": "historia",
+  "clima": "curioso",
+  "voz": "Puck",
+  "canal": "esfr",
+  "personagem": "explorador",
+  "protagonista": "jovem_longo",
+  "trilha": "propria",
+  "trilha_estilo": "gravidade",
+  "trilha_volume": 0.28,
+  "tomadas": 2,
+  "titulo": "E se você morasse no lugar com mais raios do mundo?",
+  "titulo_youtube": "O LUGAR COM MAIS RAIOS do mundo: até 300 NOITES por ano ⚡ #shorts",
+  "legenda_post": "O lugar com mais raios do mundo fica na Venezuela: a foz do rio Catatumbo, no Lago de Maracaibo (Guinness World Records, recorde de 2013).\nOs raios aparecem até 300 noites por ano, em shows que podem durar 9 horas (Guinness World Records; AFP/phys.org).\nSão cerca de 28 raios visíveis por minuto na região (Al Jazeera).\nQuase 250 raios por quilômetro quadrado por ano (Guinness World Records). Pelos dados da NASA citados pela AFP, a média é de 233. O recordista anterior, Kifuka, no Congo, tinha 158 (Al Jazeera).\nO motivo: o lago é cercado de montanhas, que prendem os ventos quentes e úmidos do Mar do Caribe; eles encontram o ar frio que desce dos Andes e formam tempestades noite após noite (Royal Meteorological Society; Al Jazeera; AFP).\nHá séculos os pescadores usam os clarões como um \"farol\" para navegar no escuro (AFP/phys.org).\nEm 2010, os raios pararam de janeiro a abril, possivelmente por causa do El Niño/La Niña (Guinness World Records).\nVocê dormiria com esse show na janela? 👇\n\nFontes: Guinness World Records (\"Highest concentration of lightning\"); Royal Meteorological Society (\"Catatumbo 'Everlasting' Lightning\", 2019); AFP via phys.org (\"Venezuela's Lake Maracaibo, lightning capital of the world\", set/2021); Al Jazeera (\"Bright spark: Catatumbo claims record\", nov/2014).\n#ciencia #raio #tempestade #curiosidades #natureza #recorde #venezuela #shorts #ese",
+  "thumb_arte": "catatumbo",
+  "thumb_texto": "E SE VOCÊ MORASSE|NO LUGAR COM MAIS RAIOS?",
+  "cenas": [
+    {
+      "narracao": "E se você morasse no lugar com mais raios do mundo?",
+      "quadro": "catatumbo",
+      "thumb": true
+    },
+    {
+      "narracao": "Ele existe: o Lago de Maracaibo, na Venezuela.",
+      "quadro": "catatumbo",
+      "modo": "mapa"
+    },
+    {
+      "narracao": "Lá, os raios aparecem até 300 noites por ano.",
+      "quadro": "catatumbo",
+      "modo": "noites",
+      "ate": 300
+    },
+    {
+      "narracao": "E o show pode durar 9 horas seguidas.",
+      "quadro": "catatumbo",
+      "modo": "horas",
+      "medida": "ATÉ 9 HORAS"
+    },
+    {
+      "narracao": "Dá uns 28 raios por minuto.",
+      "quadro": "catatumbo",
+      "modo": "minuto",
+      "ate": 28
+    },
+    {
+      "narracao": "Quase 250 raios por quilômetro quadrado, por ano.",
+      "quadro": "catatumbo",
+      "modo": "km2",
+      "ate": 250
+    },
+    {
+      "narracao": "Mais que o antigo recorde, no Congo: 158.",
+      "quadro": "catatumbo",
+      "modo": "compara"
+    },
+    {
+      "narracao": "O motivo: o lago é cercado de montanhas.",
+      "quadro": "catatumbo",
+      "modo": "montanhas"
+    },
+    {
+      "narracao": "O vento quente do mar fica preso e bate no ar frio dos Andes.",
+      "quadro": "catatumbo",
+      "modo": "montanhas",
+      "ventos": true
+    },
+    {
+      "narracao": "Aí nascem tempestades noite após noite.",
+      "quadro": "catatumbo",
+      "modo": "nuvem"
+    },
+    {
+      "narracao": "Pescadores usam esses clarões como farol há séculos.",
+      "quadro": "catatumbo",
+      "modo": "farol",
+      "rotulo": "O FAROL DO CATATUMBO"
+    },
+    {
+      "narracao": "Em 2010, os raios sumiram de janeiro a abril... e voltaram.",
+      "quadro": "catatumbo",
+      "modo": "apagou"
+    },
+    {
+      "narracao": "Você dormiria com esse show na janela?",
+      "quadro": "catatumbo",
+      "pergunta": true
+    }
+  ]
+}

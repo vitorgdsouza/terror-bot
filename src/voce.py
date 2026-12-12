@@ -65,6 +65,8 @@ Ciência (paleta "ciencia", canal E Se Fosse Real?):
   baleia       a baleia-azul (o maior animal que já existiu); você mergulhando e ela passando ("pergunta"); modos "dino", "tamanho", "elefantes" ("ate"), "lingua", "coracao", "batida", "krill", "filhote", "cresce", "canto", "caca", "hoje"; "medida"
   chuva        a maior chuva em 24 h (Foc-Foc, ilha da Reunião, 1966); você na trilha no temporal, a água subindo ("pergunta"); modos "mapa", "ciclone" ("medida"), "tanque" ("ate"/"altura" em metros; você dentro e a água subindo), "relogio" (12 h + tanque), "montanha" (o ar do mar sobe o morro e chove), "compara" ("itens": [[nome, mm], ...]), "erro" ("medida": a ficha carimbada), "recorde"; "medida"
   andorinha    a andorinha-do-ártico (96 mil km num ano); você no penhasco e as aves passando ("pergunta"); modos "apresenta", "rastreador" ("ate"), "mapa" ("de"/"ate" 0 a 1 da rota ida e volta), "compara" ("itens"), "anos" ("ate"), "lua" ("ate" viagens), "recorde"; "medida"
+  cachoeira    a maior cachoeira do mundo, no fundo do mar (Estreito da Dinamarca); você mergulhando na beira da encosta ("pergunta"); modos "superficie", "mapa", "queda", "compara", "vazao", "niagara" ("ate"), "densidade", "afunda", "devagar", "sonda"; "medida"
+  catatumbo    o relâmpago do Catatumbo (Lago de Maracaibo), o lugar com mais raios do mundo; você na palafita ("pergunta"); modos "mapa", "noites" ("ate"), "horas", "minuto" ("ate"), "km2" ("ate"), "compara", "montanhas" ("ventos"), "nuvem", "farol", "apagou"; "medida"
   tornado      o tornado mais largo já registrado (El Reno, Oklahoma, 2013); você na planície e o funil vindo ("pergunta"); modos "mapa", "cresce", "largura" ("campos" + "ate"), "radar", "curva", "estrada", "nota" ("de"/"para"), "campo", "recorde"; "medida"
 Em qualquer cena: "foco": [x, y, zoom] (close fixo), "seguir": true (close acompanhando quem cai, no terra_corte), "alerta": true (borda vermelha piscando), "susto": true (tremor), "texto_topo": "aviso no alto".
 """
@@ -10803,3 +10805,489 @@ def _onda(img, cena, t, dur, n, p):
 
 
 QUADROS.update({"onda": _onda})
+
+
+# ---------------------------------------------------------------- cachoeira submarina (Estreito da Dinamarca)
+_CAT_PLAT, _CAT_FUNDO = 0.42, 0.93                                   # altura (fração de H) da plataforma e do fundo
+
+
+def _cat_chao(x):
+    """Altura do fundo do mar no corte: plataforma rasa à esquerda, a encosta despencando e o fundo fundo à direita."""
+    x0, x1 = W * 0.36, W * 0.8
+    if x <= x0:
+        return H * _CAT_PLAT + math.sin(x * 0.02) * 8
+    if x >= x1:
+        return H * _CAT_FUNDO + math.sin(x * 0.03) * 6
+    f = (x - x0) / (x1 - x0)
+    return H * (_CAT_PLAT + (_CAT_FUNDO - _CAT_PLAT) * (0.5 - 0.5 * math.cos(f * math.pi))) + math.sin(x * 0.05) * 10
+
+
+def _cat_caminho(f, esp=0.0):
+    """Ponto da corrente fria ao longo do fundo (f de 0 a 1), "esp" acima do chão."""
+    x = -40 + f * (W + 80)
+    return x, _cat_chao(x) - 34 - esp
+
+
+def _cat_corte(img, d, t, sup=None, fluxo=1.0, quente=False, ceu=True):
+    """O mar em corte: céu cinza do Atlântico Norte, a superfície, a água escurecendo com a profundidade, o fundo
+    com a plataforma e a encosta, e a cachoeira de água gelada descendo pela encosta (estrias e partículas)."""
+    sup = H * 0.16 if sup is None else sup
+    if ceu:
+        img.paste(_gradiente([(120, 136, 156), (176, 188, 200)], 0, int(sup)), (0, 0))
+        for k in range(5):
+            rnd = random.Random(k + 12100)
+            x = (rnd.random() * (W + 400) + t * 30) % (W + 400) - 200
+            _el(d, x, sup * (0.2 + 0.5 * rnd.random()), 200, 40, fill=(210, 218, 228, 120))
+    img.paste(_gradiente([(34, 96, 140), (14, 50, 96), (6, 20, 50), (2, 8, 24)], int(sup), H), (0, int(sup)))
+    for k in range(7):                                               # luz entrando pela superfície
+        x = W * (0.1 + 0.14 * k) + math.sin(t * 0.7 + k) * 20
+        d.polygon([(x - 26, sup), (x + 26, sup), (x + 90, sup + H * 0.3), (x + 10, sup + H * 0.3)], fill=(150, 210, 240, 14))
+    ond = [(x, sup + math.sin(x * 0.02 + t * 2) * 6) for x in range(0, W + 20, 20)]
+    d.line(ond, fill=(200, 230, 250), width=5)
+    if quente:                                                       # a água mais quente por cima (tom alaranjado)
+        d.rectangle((0, sup + 10, W, H * 0.4), fill=(255, 140, 70, 34))
+    pts = [(x, _cat_chao(x)) for x in range(-10, W + 20, 12)]        # fundo do mar com textura
+    d.polygon(pts + [(W + 20, H), (-10, H)], fill=(58, 52, 50))
+    d.line(pts, fill=(110, 100, 92), width=8)
+    for k in range(60):
+        rnd = random.Random(k + 12200)
+        x = rnd.random() * W
+        y = _cat_chao(x) + 20 + rnd.random() * 160
+        _el(d, x, y, 10 + 18 * rnd.random(), 6 + 10 * rnd.random(), fill=(40, 36, 36))
+    d.line([(x, y + 14) for x, y in pts], fill=(84, 76, 70), width=22)   # borda iluminada da rocha (volume)
+    if fluxo > 0:                                                    # brilho da cortina de água na encosta (desfocado)
+        glow = Image.new("RGBA", img.size, (0, 0, 0, 0))
+        dg = ImageDraw.Draw(glow)
+        enc = [_cat_caminho(j / 40, 45) for j in range(41) if W * 0.3 < _cat_caminho(j / 40)[0] < W * 0.9]
+        if len(enc) > 1:
+            dg.line(enc, fill=(170, 230, 255, int(150 * fluxo)), width=150, joint="curve")
+        for k in range(9):                                           # turbilhão no pé da encosta
+            rnd = random.Random(k + 12600)
+            x = W * (0.74 + 0.2 * rnd.random())
+            y = H * _CAT_FUNDO - 60 - rnd.random() * 90 + math.sin(t * 2 + k) * 12
+            r = 50 + 40 * rnd.random()
+            _el(dg, x, y, r, r * 0.6, fill=(200, 240, 255, int(90 * fluxo)))
+        glow = glow.filter(ImageFilter.GaussianBlur(22))
+        img.paste(glow, (0, 0), glow)
+    if fluxo > 0:                                                    # a corrente gelada: faixa clara colada no fundo
+        faixa = [_cat_caminho(j / 60, 0) for j in range(61)]
+        topo = [_cat_caminho(j / 60, 70) for j in range(61)]
+        d.polygon(faixa + topo[::-1], fill=(150, 220, 255, int(70 * fluxo)))
+        for k in range(46):                                          # estrias correndo encosta abaixo
+            rnd = random.Random(k + 12300)
+            vel = 0.08 + 0.05 * rnd.random()
+            f = (t * vel + rnd.random()) % 1.0
+            e = rnd.random() * 60
+            a = _cat_caminho(f, e)
+            b = _cat_caminho(max(0.0, f - 0.04), e)
+            na_encosta = W * 0.36 < a[0] < W * 0.82
+            d.line((b, a), fill=(210, 240, 255, int((230 if na_encosta else 140) * fluxo)), width=5 if na_encosta else 3)
+    for k in range(30):                                              # neve marinha
+        rnd = random.Random(k + 12400)
+        x = (rnd.random() * W + math.sin(t + k) * 10) % W
+        y = sup + ((rnd.random() * (H - sup)) + t * 14) % (H - sup)
+        _el(d, x, y, 3, 3, fill=(220, 235, 245, 120))
+
+
+def _groenlandia_islandia(d, t, p):
+    """Mapa simples: Groenlândia (gelo) à esquerda, Islândia à direita, o estreito no meio e a seta da água fria."""
+    img_mar = (18, 60, 110)
+    d.rectangle((0, 0, W, H), fill=img_mar)
+    gro = [(0, H * 0.12), (W * 0.3, H * 0.1), (W * 0.44, H * 0.2), (W * 0.42, H * 0.34), (W * 0.33, H * 0.46),
+           (W * 0.26, H * 0.62), (W * 0.15, H * 0.7), (0, H * 0.72)]
+    d.polygon([(x + 12, y + 14) for x, y in gro], fill=(8, 30, 60))
+    d.polygon(gro, fill=(236, 242, 248), outline=(170, 196, 220))
+    isl = [(W * 0.66, H * 0.4), (W * 0.76, H * 0.36), (W * 0.9, H * 0.38), (W * 0.95, H * 0.45), (W * 0.88, H * 0.52),
+           (W * 0.74, H * 0.53), (W * 0.64, H * 0.48)]
+    d.polygon([(x + 12, y + 14) for x, y in isl], fill=(8, 30, 60))
+    d.polygon(isl, fill=(120, 150, 110), outline=(200, 220, 190))
+    _centro_texto(d, W * 0.2, H * 0.34, "GROENLÂNDIA", _f(50), (60, 80, 110))
+    _centro_texto(d, W * 0.8, H * 0.58, "ISLÂNDIA", _f(50), (240, 236, 210))
+    for k in range(5):                                               # a água fria descendo pelo estreito
+        f = (t * 0.35 + k / 5) % 1.0
+        x, y = W * 0.56 - f * W * 0.08, H * (0.22 + 0.46 * f)
+        _el(d, x, y, 16, 16, fill=(150, 220, 255, int(240 * (1 - abs(f - 0.5) * 1.6))))
+    _seta_simples(d, W * 0.58, H * 0.24, W * 0.5, H * 0.66, (120, 210, 255), 16)
+
+
+def _salto(d, x, base, alt, larg, t, cor=(70, 90, 70)):
+    """Cachoeira de terra (o paredão com a água caindo) com altura "alt" em pixels."""
+    d.polygon([(x - larg, base), (x - larg * 0.7, base - alt), (x + larg * 0.4, base - alt - 20), (x + larg * 0.5, base)], fill=cor)
+    for k in range(9):
+        xx = x - larg * 0.1 + k * 6
+        d.line((xx, base - alt, xx + math.sin(t * 5 + k) * 4, base), fill=(220, 240, 255, 200), width=4)
+    _el(d, x, base, larg * 0.6, 26, fill=(230, 245, 255, 180))
+
+
+def _cachoeira(img, cena, t, dur, n, p):
+    """A maior cachoeira do mundo, no fundo do mar (Estreito da Dinamarca, entre a Groenlândia e a Islândia). Sem modo:
+    o mar em corte e você mergulhando na beira da encosta, com a água gelada despencando ("pergunta"). Modos:
+    "superficie" (o mar calmo com um barco em cima e a cachoeira escondida embaixo), "mapa" (Groenlândia, Islândia e
+    a água fria descendo pelo estreito), "queda" (a régua crescendo do alto da encosta até o fundo; "medida"),
+    "compara" (o Salto Angel ao lado da cachoeira do mar, na mesma escala), "vazao" (cubos de água despencando),
+    "niagara" (cachoeirinhas enchendo a tela até "ate"), "densidade" (o tanque: a água gelada azul afunda por baixo
+    da quente), "afunda" (o corte com as setas: fria descendo, quente por cima), "devagar" (a corrente lenta com o
+    contador), "sonda" (o navio baixando o sensor até a corrente; o termômetro gelado). "medida" e "rotulo" em todos."""
+    d = ImageDraw.Draw(img, "RGBA")
+    modo = cena.get("modo", "")
+    u = t / max(0.1, dur)
+    if modo == "mapa":
+        _groenlandia_islandia(d, t, p)
+    elif modo == "superficie":
+        _cat_corte(img, d, t, sup=H * 0.3, fluxo=_suave(u / 0.6))
+        _barco(d, W * 0.32 + math.sin(t * 0.5) * 20, H * 0.3 - 12, 120, t, gente=2)
+        k_ = _suave((u - 0.2) / 0.3)
+        if k_ > 0:
+            _rotulo_caixa(d, H * 0.2, "NADA AQUI EM CIMA...", p)
+    elif modo == "queda":
+        _cat_corte(img, d, t)
+        g = _suave(u / 0.75)
+        x = W * 0.86
+        y0, y1 = H * _CAT_PLAT - 40, H * _CAT_PLAT - 40 + (H * (_CAT_FUNDO - _CAT_PLAT)) * g
+        d.line((x, y0, x, y1), fill=p["acento"], width=12)
+        d.line((x - 36, y0, x + 36, y0), fill=p["acento"], width=10)
+        d.line((x - 36, y1, x + 36, y1), fill=p["acento"], width=10)
+        d.line((W * 0.36, y0, x, y0), fill=(255, 255, 255, 120), width=4)
+    elif modo == "compara":
+        img.paste(_gradiente([(40, 70, 120), (12, 30, 70), (4, 10, 30)]), (0, 0))
+        base = H * 0.72
+        cresce = _suave(u / 0.6)
+        h_mar = H * 0.5 * cresce
+        h_ang = h_mar / 3.58                                         # 979 m x 3,5 km (mesma escala)
+        _salto(d, W * 0.25, base, max(4, h_ang), 90, t)
+        _centro_texto(d, W * 0.25, base + 60, "SALTO ANGEL", _f(46), p["fig"])
+        _centro_texto(d, W * 0.25, base + 115, "979 M", _f(44, True), p["apagado"])
+        x = W * 0.68
+        d.polygon([(x - 140, base - h_mar), (x - 40, base - h_mar), (x + 160, base), (x - 140, base)], fill=(58, 52, 50))
+        for k in range(12):
+            f = (t * 0.5 + k / 12) % 1.0
+            yy = base - h_mar + f * h_mar
+            xx = x - 40 + f * 200
+            d.line((xx - 30, yy - 30, xx, yy), fill=(170, 230, 255, 230), width=8)
+        _centro_texto(d, W * 0.68, base + 60, "NO FUNDO DO MAR", _f(46), p["acento"])
+        _centro_texto(d, W * 0.68, base + 115, "~3,5 KM", _f(44, True), p["acento"])
+    elif modo == "vazao":
+        _cat_corte(img, d, t, fluxo=1.0)
+        for k in range(16):                                          # cubos de água despencando pela encosta
+            rnd = random.Random(k + 12500)
+            f = (t * 0.22 + k / 16) % 1.0
+            x, y = _cat_caminho(0.3 + 0.55 * f, 60 + rnd.random() * 40)
+            s = 34
+            d.polygon([(x, y - s), (x + s, y - s * 0.5), (x, y), (x - s, y - s * 0.5)], fill=(200, 240, 255, 230))
+            d.polygon([(x - s, y - s * 0.5), (x, y), (x, y + s), (x - s, y + s * 0.5)], fill=(90, 170, 230, 230))
+            d.polygon([(x + s, y - s * 0.5), (x, y), (x, y + s), (x + s, y + s * 0.5)], fill=(60, 130, 200, 230))
+    elif modo == "niagara":
+        img.paste(_gradiente([(14, 40, 86), (6, 16, 44)]), (0, 0))
+        tot = int(cena.get("ate", 2000))
+        mostra = int(tot * _suave(u / 0.8))
+        cols, lin = 40, 50                                           # 2.000 cachoeirinhas (40 x 50)
+        x0, y0, cw, ch = W * 0.06, H * 0.2, W * 0.88 / cols, H * 0.5 / lin
+        for k in range(min(mostra, cols * lin)):
+            cx_, cy_ = x0 + (k % cols) * cw, y0 + (k // cols) * ch
+            d.rectangle((cx_, cy_, cx_ + cw * 0.8, cy_ + ch * 0.8), fill=(120, 200, 255) if k % 7 else (200, 235, 255))
+        _centro_texto(d, W * 0.5, H * 0.13, ("~" if mostra >= tot else "") + f"{mostra:,}".replace(",", ".") + " NIÁGARAS", _f(70), p["acento"])
+    elif modo == "densidade":
+        img.paste(_gradiente([(14, 40, 86), (6, 16, 44)]), (0, 0))
+        x0, x1, y0, y1 = W * 0.1, W * 0.9, H * 0.25, H * 0.68
+        g = _suave(u / 0.8)
+        d.rectangle((x0, y0, x1, y1), outline=(220, 235, 250), width=8)
+        meio = y0 + (y1 - y0) * 0.5
+        frente = x0 + (x1 - x0) * g                                  # a fria entra por baixo, como uma cunha
+        d.rectangle((x0 + 6, y0 + 6, x1 - 6, y1 - 6), fill=(230, 120, 60, 150))
+        d.polygon([(x0 + 6, y0 + 6 + (meio - y0) * g * 0.3), (frente, y1 - 6 - (y1 - meio) * 0.9), (frente, y1 - 6), (x0 + 6, y1 - 6)],
+                  fill=(110, 200, 255, 235))
+        _centro_texto(d, W * 0.72, y0 + 90, "QUENTE", _f(56), (255, 220, 190))
+        _centro_texto(d, W * 0.28, y1 - 80, "GELADA", _f(56), (20, 50, 100))
+        _seta_simples(d, W * 0.2, y0 + 60, W * 0.2, y1 - 160, (255, 255, 255), 12)
+    elif modo == "afunda":
+        _cat_corte(img, d, t, quente=True)
+        for k in range(3):                                           # setas: fria descendo a encosta, quente por cima
+            f = (t * 0.4 + k / 3) % 1.0
+            a = _cat_caminho(0.35 + 0.4 * f, 110)
+            b = _cat_caminho(0.35 + 0.4 * min(1.0, f + 0.12), 110)
+            _seta_simples(d, a[0], a[1], b[0], b[1], (120, 210, 255), 14)
+        _seta_simples(d, W * 0.85, H * 0.3, W * 0.3, H * 0.3, (255, 150, 80), 14)
+        _centro_texto(d, W * 0.58, H * 0.25, "MAIS QUENTE", _f(46), (255, 200, 160))
+        _centro_texto(d, W * 0.2, H * 0.42, "GELADA", _f(46), (190, 235, 255))
+    elif modo == "devagar":
+        _cat_corte(img, d, t, fluxo=1.0)
+        x, y = _cat_caminho(0.45 + 0.05 * u, 50)                     # a gotinha descendo devagar
+        _el(d, x, y, 30, 30, fill=p["acento"])
+        _el(d, x - 9, y - 9, 8, 8, fill=(255, 255, 255))
+        _centro_texto(d, x + 150, y - 60, "MEIO METRO", _f(44), p["acento"])
+        _mostrador(d, W * 0.5, H * 0.3, 170, 0.08 * _suave(u / 0.5), p, None)
+    elif modo == "sonda":
+        _cat_corte(img, d, t, sup=H * 0.2)
+        bx = W * 0.6
+        _barco(d, bx, H * 0.2 - 12, 140, t, gente=1, cor=(236, 236, 242))
+        prof = H * 0.2 + (H * 0.68 - H * 0.2) * _suave(u / 0.7)
+        d.line((bx, H * 0.2, bx, prof), fill=(230, 230, 230), width=4)
+        d.rounded_rectangle((bx - 30, prof, bx + 30, prof + 90), radius=12, fill=(250, 200, 40), outline=(40, 30, 10), width=4)
+        if u > 0.6:                                                  # o sensor achou a água gelada
+            r = 60 + 30 * math.sin(t * 8)
+            _el(d, bx, prof + 45, r, r, outline=(150, 230, 255, 200), width=6)
+    else:                                                            # você mergulhando na beira da encosta
+        _cat_corte(img, d, t, sup=H * 0.08)
+        bal = math.sin(t * 2) * 12
+        px = W * 0.3 + (0 if cena.get("pergunta") else W * 0.06 * _suave(u))     # a corrente puxando você pra beira
+        _pessoa(d, px, H * _CAT_PLAT - 140 + bal, 300, p["fig"], t, "apontando" if cena.get("pergunta") else "tremendo", fundo=p["fundo"])
+        for k in range(5):                                           # bolhas da respiração
+            f = (t * 0.5 + k / 5) % 1
+            _el(d, px + 20 + math.sin(f * 9) * 10, H * _CAT_PLAT - 440 - f * H * 0.15, 8 + 4 * f, 8 + 4 * f,
+                outline=(220, 240, 255, 200), width=3)
+        if cena.get("pergunta"):
+            s = 1 + 0.08 * math.sin(t * 4)
+            _centro_texto(d, W * 0.62, H * 0.3, "?", _f(int(160 * s)), p["acento"])
+    if cena.get("medida"):
+        _rotulo_caixa(d, H * 0.64, str(cena["medida"]).upper(), p)
+    if cena.get("rotulo"):
+        _rotulo_caixa(d, H * 0.14, str(cena["rotulo"]).upper(), p)
+
+
+QUADROS.update({"cachoeira": _cachoeira})
+
+
+# ---------------------------------------------------------------- relâmpago do Catatumbo (Lago de Maracaibo, Venezuela)
+def _cat_raios(t, seed=0, freq=2.6):
+    """Quais raios estão acesos agora: lista de (x, prog, seed). Cada um vive ~0,25 s; "freq" = raios por segundo."""
+    out = []
+    for k in range(int(t * freq) - 1, int(t * freq) + 1):
+        if k < 0:
+            continue
+        ini = k / freq
+        vida = t - ini
+        if 0 <= vida < 0.42:
+            rnd = random.Random(k * 31 + seed)
+            out.append((W * (0.08 + 0.84 * rnd.random()), min(1.0, vida / 0.08), k * 31 + seed, rnd.random()))
+    return out
+
+
+def _maracaibo(img, d, t, horiz=None, raios=True, freq=2.6, palafitas=True):
+    """Noite no Lago de Maracaibo: céu de tempestade, os Andes ao fundo, o lago escuro refletindo, casas de palafita
+    e os raios caindo sem parar (a nuvem acende a cada clarão)."""
+    horiz = H * 0.5 if horiz is None else horiz
+    ativos = _cat_raios(t, freq=freq) if raios else []
+    clarao = (0.5 + 0.5 * abs(math.sin(t * 40))) if ativos else 0.0
+    dentro = max(0.0, math.sin(t * 7.3) * math.sin(t * 3.1)) if raios else 0.0     # clarões dentro da nuvem (céu rosado)
+    c0 = tuple(int(v + 90 * clarao) for v in (10, 12, 30))
+    c1 = tuple(int(v + 110 * clarao) for v in (40, 34, 70))
+    img.paste(_gradiente([c0, c1], 0, int(horiz)), (0, 0))
+    if dentro > 0.05:
+        brilho = Image.new("RGBA", img.size, (0, 0, 0, 0))
+        _el(ImageDraw.Draw(brilho), W * (0.3 + 0.4 * ((int(t * 1.7) * 37) % 10) / 10), horiz * 0.25, W * 0.45, horiz * 0.22,
+            fill=(220, 140, 255, int(150 * dentro)))
+        brilho = brilho.filter(ImageFilter.GaussianBlur(60))
+        img.paste(brilho, (0, 0), brilho)
+    _nuvens_tempestade(d, -40, horiz * 0.45, t, clarao * 0.7 + dentro * 0.35)
+    for k in range(3):                                               # os Andes ao fundo (três camadas)
+        rnd = random.Random(k + 13000)
+        pts = [(x, horiz - 40 - 120 * (1 - k * 0.3) * (0.5 + 0.5 * math.sin(x * 0.006 + k * 2 + rnd.random())))
+               for x in range(-20, W + 40, 40)]
+        cor = tuple(int(v + 50 * clarao * (1 - k * 0.3)) for v in ((26, 22, 44), (20, 18, 34), (14, 14, 26))[k])
+        d.polygon(pts + [(W + 40, horiz), (-20, horiz)], fill=cor)
+    img.paste(_gradiente([tuple(int(v + 60 * clarao) for v in (24, 26, 52)), (6, 8, 20)], int(horiz), H), (0, int(horiz)))
+    for k in range(20):                                              # reflexos no lago
+        rnd = random.Random(k + 13100)
+        y = horiz + 20 + rnd.random() * (H - horiz) * 0.7
+        x = rnd.random() * W + math.sin(t * 1.5 + k) * 20
+        d.line((x - 60, y, x + 60, y), fill=(120, 130, 200, int(30 + 120 * clarao)), width=3)
+    for x, pr, sd, _ in ativos:                                      # os raios e o reflexo deles na água
+        pts = _raio_pts(x + 80, horiz * 0.28, x, horiz - 30, sd, n=22, amp=40)
+        _raio_desenha(d, pts, pr, t, sd, larg=7)
+        if pr >= 1:
+            d.line((x - 8, horiz + 10, x + 8, horiz + (H - horiz) * 0.35), fill=(200, 210, 255, 120), width=10)
+    if palafitas:                                                    # casas de palafita (sobre estacas no lago)
+        for k, (px, s) in enumerate([(W * 0.12, 90), (W * 0.82, 110), (W * 0.62, 70)]):
+            base = horiz + 70 + k * 30
+            for j in range(4):
+                d.line((px - s * 0.4 + j * s * 0.27, base, px - s * 0.4 + j * s * 0.27, base + s * 0.6), fill=(30, 24, 22), width=6)
+            d.rectangle((px - s * 0.5, base - s * 0.5, px + s * 0.5, base), fill=(70 + int(60 * clarao), 52 + int(40 * clarao), 44))
+            d.polygon([(px - s * 0.6, base - s * 0.5), (px, base - s * 0.9), (px + s * 0.6, base - s * 0.5)], fill=(40, 30, 28))
+            d.rectangle((px - s * 0.12, base - s * 0.32, px + s * 0.12, base - s * 0.1), fill=(255, 210, 120))
+    return clarao
+
+
+def _lago_mapa(d, t, p):
+    """Mapa simples: o Mar do Caribe em cima, o golfo e o Lago de Maracaibo (bolsa de água), a foz do Catatumbo
+    no sudoeste com o raio piscando."""
+    d.rectangle((0, 0, W, H), fill=(120, 140, 90))
+    d.polygon([(0, 0), (W, 0), (W, H * 0.22), (W * 0.62, H * 0.24), (W * 0.56, H * 0.3), (W * 0.44, H * 0.3), (W * 0.36, H * 0.24), (0, H * 0.26)],
+              fill=(30, 90, 150))
+    lago = [(W * 0.47, H * 0.3), (W * 0.53, H * 0.3), (W * 0.55, H * 0.36), (W * 0.7, H * 0.42), (W * 0.74, H * 0.55),
+            (W * 0.66, H * 0.68), (W * 0.5, H * 0.72), (W * 0.34, H * 0.66), (W * 0.28, H * 0.52), (W * 0.36, H * 0.4), (W * 0.45, H * 0.36)]
+    d.polygon([(x + 10, y + 12) for x, y in lago], fill=(70, 90, 60))
+    d.polygon(lago, fill=(40, 110, 170), outline=(200, 230, 250))
+    serra = [(x, H * (0.82 - 0.035 * abs(math.sin(x * 0.012)) - 0.02 * abs(math.sin(x * 0.031)))) for x in range(-20, W + 40, 20)]
+    d.polygon(serra + [(W + 40, H * 0.88), (-20, H * 0.88)], fill=(104, 92, 70))      # os Andes ao sul
+    d.line(serra, fill=(150, 136, 110), width=6)
+    fx, fy = W * 0.36, H * 0.66                                      # foz do Catatumbo
+    d.line((fx, fy, W * 0.12, H * 0.75), fill=(40, 110, 170), width=12)
+    pul = 1 + 0.25 * math.sin(t * 6)
+    _el(d, fx, fy, 50 * pul, 50 * pul, outline=p["acento"], width=10)
+    if int(t * 5) % 2 == 0:
+        d.polygon([(fx + 10, fy - 70), (fx - 20, fy), (fx + 4, fy), (fx - 10, fy + 60), (fx + 30, fy - 10), (fx + 6, fy - 10)], fill=(255, 240, 120))
+    _centro_texto(d, W * 0.5, H * 0.12, "MAR DO CARIBE", _f(54), (220, 240, 255))
+    _centro_texto(d, W * 0.53, H * 0.52, "LAGO DE", _f(48), (255, 255, 255))
+    _centro_texto(d, W * 0.53, H * 0.555, "MARACAIBO", _f(48), (255, 255, 255))
+    _centro_texto(d, W * 0.5, H * 0.92, "VENEZUELA", _f(62), (250, 230, 160))
+
+
+def _catatumbo(img, cena, t, dur, n, p):
+    """O relâmpago do Catatumbo, o lugar com mais raios do mundo (Lago de Maracaibo, Venezuela). Sem modo: você na
+    casa de palafita de noite e os raios caindo no lago ("pergunta"). Modos: "mapa" (o lago e a foz do Catatumbo),
+    "noites" (o calendário de 365 dias acendendo até "ate"), "horas" (o relógio girando até 9 horas), "minuto" (o
+    cronômetro de 1 minuto e os raios contando até "ate"), "km2" (o quadrado de 1 km² levando raio até "ate"),
+    "compara" (Catatumbo x o antigo recordista no Congo), "montanhas" (o lago cercado de montanhas; "ventos": o
+    vento quente do mar e o ar frio dos Andes se encontrando), "nuvem" (a nuvem de tempestade crescendo), "farol" (o
+    barco de pesca guiado pelos clarões), "apagou" (o céu sem raio e, depois, eles voltando). "medida" e "rotulo"."""
+    d = ImageDraw.Draw(img, "RGBA")
+    modo = cena.get("modo", "")
+    u = t / max(0.1, dur)
+    if modo == "mapa":
+        _lago_mapa(d, t, p)
+    elif modo == "noites":
+        _maracaibo(img, d, t, horiz=H * 0.82, palafitas=False, freq=1.5)
+        d = ImageDraw.Draw(img, "RGBA")
+        d.rectangle((0, H * 0.14, W, H * 0.7), fill=(6, 10, 30, 200))
+        tot = int(cena.get("ate", 300))
+        acesas = int(tot * _suave(u / 0.8))
+        cols = 19
+        cw = W * 0.86 / cols
+        for k in range(365):
+            x, y = W * 0.07 + (k % cols) * cw, H * 0.24 + (k // cols) * cw
+            on = k < acesas
+            d.rounded_rectangle((x + 3, y + 3, x + cw - 3, y + cw - 3), radius=6, fill=(255, 214, 60) if on else (50, 60, 90))
+        _centro_texto(d, W * 0.5, H * 0.19, f"{acesas} NOITES COM RAIOS", _f(58), p["acento"])
+    elif modo == "horas":
+        _maracaibo(img, d, t, horiz=H * 0.7, palafitas=False)
+        d = ImageDraw.Draw(img, "RGBA")
+        cx, cy, r = W * 0.5, H * 0.36, 230
+        _el(d, cx, cy, r + 14, r + 14, fill=(6, 10, 30, 220))
+        _el(d, cx, cy, r, r, fill=(240, 240, 250))
+        g = _suave(u / 0.8) * 9                                      # 9 horas: das 9 da noite... (só o arco)
+        d.pieslice((cx - r, cy - r, cx + r, cy + r), -90, -90 + g * 30, fill=(255, 214, 60))
+        for k in range(12):
+            a = math.radians(k * 30 - 90)
+            d.line((cx + math.cos(a) * r * 0.85, cy + math.sin(a) * r * 0.85, cx + math.cos(a) * r * 0.97, cy + math.sin(a) * r * 0.97), fill=(30, 30, 40), width=8)
+        a = math.radians(-90 + g * 30)
+        d.line((cx, cy, cx + math.cos(a) * r * 0.8, cy + math.sin(a) * r * 0.8), fill=(30, 30, 40), width=14)
+        _el(d, cx, cy, 18, 18, fill=(30, 30, 40))
+    elif modo == "minuto":
+        _maracaibo(img, d, t, freq=4.0, palafitas=False)
+        d = ImageDraw.Draw(img, "RGBA")
+        tot = int(cena.get("ate", 28))
+        cont = int(round(tot * _suave(u / 0.85)))
+        d.rounded_rectangle((W * 0.18, H * 0.56, W * 0.82, H * 0.7), radius=30, fill=(6, 10, 30, 220))
+        _centro_texto(d, W * 0.5, H * 0.63, f"{cont} RAIOS EM 1 MIN", _f(64), p["acento"])
+    elif modo == "km2":
+        img.paste(_gradiente([(10, 12, 34), (24, 22, 56)]), (0, 0))
+        _nuvens_tempestade(d, -40, H * 0.16, t, 0.3)
+        x0, y0, s = W * 0.14, H * 0.24, W * 0.72
+        d.polygon([(x0, y0 + s * 0.5), (x0 + s * 0.5, y0 + s * 0.2), (x0 + s, y0 + s * 0.5), (x0 + s * 0.5, y0 + s * 0.8)],
+                  fill=(30, 50, 90), outline=(255, 214, 60))
+        tot = int(cena.get("ate", 250))
+        cont = int(tot * _suave(u / 0.85))
+        for k in range(cont):                                        # cada raio deixa um pontinho aceso
+            rnd = random.Random(k + 13200)
+            a_, b_ = rnd.random(), rnd.random()
+            x = x0 + s * 0.5 * (a_ + b_)
+            y = y0 + s * 0.5 + s * 0.3 * (b_ - a_)
+            _el(d, x, y, 6, 4, fill=(255, 240, 140, 220))
+        for x, pr, sd, _ in _cat_raios(t, freq=5):
+            rnd = random.Random(sd)
+            a_, b_ = rnd.random(), rnd.random()
+            tx, ty = x0 + s * 0.5 * (a_ + b_), y0 + s * 0.5 + s * 0.3 * (b_ - a_)
+            _raio_desenha(d, _raio_pts(tx + 40, H * 0.12, tx, ty, sd, n=16, amp=26), pr, t, sd, larg=6, galhos=False)
+        _centro_texto(d, W * 0.5, y0 + s * 0.9, "1 KM²", _f(60), p["fig"])
+        _centro_texto(d, W * 0.5, y0 + s * 0.9 + 80, f"{cont} RAIOS POR ANO", _f(58), p["acento"])
+    elif modo == "compara":
+        _maracaibo(img, d, t, horiz=H * 0.84, palafitas=False, freq=1.5)
+        d = ImageDraw.Draw(img, "RGBA")
+        d.rectangle((0, H * 0.14, W, H * 0.7), fill=(6, 10, 30, 210))
+        itens = [("CONGO (ANTIGO RECORDE)", 158), ("CATATUMBO", 250)]
+        y = H * 0.27
+        for k, (nome, v) in enumerate(itens):
+            cresce = _suave((t - k * 0.3) / max(0.2, dur * 0.5))
+            w_ = W * 0.76 * v / 250 * cresce
+            cor = p["acento"] if k else p["apagado"]
+            d.text((W * 0.12, y), nome, font=_f(46), fill=p["fig"])
+            d.rounded_rectangle((W * 0.12, y + 70, W * 0.12 + max(20, w_), y + 160), radius=20, fill=cor)
+            d.text((W * 0.12 + 10, y + 175), f"{int(v * cresce)} POR KM²", font=_f(44, True), fill=cor)
+            y += 330
+    elif modo == "montanhas":
+        img.paste(_gradiente([(20, 30, 70), (60, 60, 110)], 0, int(H * 0.6)), (0, 0))
+        img.paste(_gradiente([(30, 70, 120), (10, 30, 60)], int(H * 0.6), H), (0, int(H * 0.6)))
+        for lado in (-1, 1):                                         # serras dos dois lados (o "anfiteatro")
+            x = W * 0.5 + lado * W * 0.5
+            d.polygon([(x, H * 0.25), (x - lado * W * 0.38, H * 0.62), (x, H * 0.62)], fill=(70, 66, 80))
+            d.polygon([(x, H * 0.25), (x - lado * W * 0.12, H * 0.33), (x - lado * W * 0.06, H * 0.33)], fill=(230, 230, 240))
+        d.rectangle((0, H * 0.6, W, H * 0.66), fill=(40, 110, 170))
+        _centro_texto(d, W * 0.5, H * 0.7, "LAGO", _f(54), (200, 230, 255))
+        if cena.get("ventos"):
+            g = _suave(u / 0.7)
+            for k in range(3):                                       # vento quente do Caribe entrando pelo lago
+                f = (t * 0.6 + k / 3) % 1
+                x = W * (0.3 + 0.2 * f)
+                y = H * (0.56 - 0.02 * k)
+                _seta_simples(d, x - 120, y, x, y, (255, 150, 70), 14)
+            for lado in (-1, 1):                                     # ar frio descendo dos Andes
+                x0 = W * 0.5 + lado * W * 0.42
+                x1 = W * 0.5 + lado * W * (0.42 - 0.3 * g)
+                _seta_simples(d, x0, H * 0.32, x1, H * 0.5, (120, 200, 255), 14)
+            if g > 0.6:
+                k_ = _suave((g - 0.6) / 0.4)
+                for j in range(6):
+                    _el(d, W * 0.5 + (j - 2.5) * 70, H * 0.42 - j % 2 * 40, 120 * k_, 70 * k_, fill=(200, 200, 220, 200))
+            _centro_texto(d, W * 0.3, H * 0.49, "QUENTE", _f(42), (255, 190, 140))
+            _centro_texto(d, W * 0.5, H * 0.22, "FRIO DOS ANDES", _f(42), (190, 230, 255))
+    elif modo == "nuvem":
+        _maracaibo(img, d, t, horiz=H * 0.62, raios=u > 0.55, freq=3.5)
+        d = ImageDraw.Draw(img, "RGBA")
+        g = _suave(u / 0.6)                                          # a nuvem de tempestade crescendo (bigorna)
+        cx, base = W * 0.5, H * 0.46
+        for j in range(14):
+            rnd = random.Random(j + 13300)
+            y = base - g * H * 0.3 * (j / 13)
+            _el(d, cx + (rnd.random() - 0.5) * 240, y, 160 + 60 * rnd.random(), 90, fill=(170, 170, 196, 230))
+        if g > 0.7:
+            d.polygon([(cx - 380, base - H * 0.3), (cx + 380, base - H * 0.3), (cx + 200, base - H * 0.26), (cx - 200, base - H * 0.26)],
+                      fill=(180, 180, 206, 230))
+    elif modo == "farol":
+        clar = _maracaibo(img, d, t, horiz=H * 0.48, palafitas=False, freq=2.0)
+        d = ImageDraw.Draw(img, "RGBA")
+        _barco(d, W * 0.4 + math.sin(t * 0.6) * 20, H * 0.64, 160, t, gente=2, cor=(60, 130, 180))
+        if clar > 0.1:
+            d.polygon([(W * 0.4, H * 0.62), (W * 0.9, H * 0.44), (W * 0.95, H * 0.5)], fill=(255, 240, 180, int(60 * clar)))
+    elif modo == "apagou":
+        volta = u > 0.62
+        _maracaibo(img, d, t, raios=volta, freq=3.0)
+        d = ImageDraw.Draw(img, "RGBA")
+        if not volta:
+            _rotulo_caixa(d, H * 0.3, "JAN A ABR DE 2010: NADA", p)
+        else:
+            _rotulo_caixa(d, H * 0.3, "E ELES VOLTARAM!", p)
+    else:                                                            # você na palafita e os raios caindo no lago
+        _maracaibo(img, d, t, freq=3.2)
+        d = ImageDraw.Draw(img, "RGBA")
+        fase = (t % 0.8) / 0.8                                       # o raio grande caindo perto de você, sem parar
+        if fase < 0.55:
+            sd = int(t / 0.8) * 7 + 3
+            bx = W * (0.78 if int(t / 0.8) % 2 else 0.2)
+            pts = _raio_pts(bx + 60, H * 0.08, bx, H * 0.52, sd, n=30, amp=55)
+            _raio_desenha(d, pts, min(1.0, fase / 0.12), t, sd, larg=13)
+            if fase < 0.2:
+                d.rectangle((0, 0, W, H), fill=(230, 210, 255, int(90 * (1 - fase / 0.2))))
+        d.rectangle((W * 0.22, H * 0.66, W * 0.78, H * 0.69), fill=(70, 52, 44))   # a varanda da palafita
+        for j in range(5):
+            d.line((W * (0.25 + j * 0.12), H * 0.69, W * (0.25 + j * 0.12), H * 0.75), fill=(30, 24, 22), width=10)
+        _pessoa(d, W * 0.5, H * 0.66, 380, p["fig"], t, "apontando" if cena.get("pergunta") else "tremendo", fundo=p["fundo"])
+        if cena.get("pergunta"):
+            s = 1 + 0.08 * math.sin(t * 4)
+            _centro_texto(d, W * 0.74, H * 0.4, "?", _f(int(160 * s)), p["acento"])
+    if cena.get("medida"):
+        _rotulo_caixa(d, H * 0.64, str(cena["medida"]).upper(), p)
+    if cena.get("rotulo"):
+        _rotulo_caixa(d, H * 0.14, str(cena["rotulo"]).upper(), p)
+
+
+QUADROS.update({"catatumbo": _catatumbo})

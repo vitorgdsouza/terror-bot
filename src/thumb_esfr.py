@@ -346,6 +346,10 @@ def arte(r: dict, W: int = 1080, H: int = 1920) -> Image.Image:
         _onda_monstro_thumb(img, W, H)
     elif tipo == "conversa_plutao":
         _conversa_plutao_thumb(img, W, H)
+    elif tipo == "cachoeira_mar":
+        _cachoeira_mar_thumb(img, W, H)
+    elif tipo == "catatumbo":
+        _catatumbo_thumb(img, W, H)
     elif tipo == "conversa_venus":
         _conversa_venus_thumb(img, W, H)
     elif tipo == "tardigrado":
@@ -1564,6 +1568,44 @@ def _conversa_venus_thumb(img, W, H):
     d = ImageDraw.Draw(img)
     _seta(d, int(W * 0.98), int(H * 0.60), int(cx + R * 0.8), int(cy + R * 0.45), larg=24)
     _numero_selo(d, W, H, "+470 °C", "MAIS QUENTE QUE MERCÚRIO", int(H * 0.69), int(H * 0.80))
+
+
+def _cachoeira_mar_thumb(img, W, H):
+    """A maior cachoeira do mundo, no fundo do mar: o mar em corte com a cortina de água gelada despencando pela
+    encosta, você mergulhando com medo na beira, a seta vermelha na queda, "3,5 KM" e o selo."""
+    from . import voce
+    rgb = Image.new("RGB", (voce.W, voce.H))
+    d = ImageDraw.Draw(rgb, "RGBA")
+    voce._cat_corte(rgb, d, 1.3, sup=voce.H * 0.06)
+    d = ImageDraw.Draw(rgb, "RGBA")
+    voce._ESTILO["_n"] = 0
+    voce._pessoa(d, voce.W * 0.27, voce.H * voce._CAT_PLAT - 150, 300, (245, 247, 252), 0.4, "tremendo", fundo=(8, 18, 46))
+    rgb = rgb.resize((W, H)) if (W, H) != rgb.size else rgb
+    img.paste(rgb.convert("RGBA"))
+    d = ImageDraw.Draw(img)
+    _seta(d, int(W * 0.98), int(H * 0.40), int(W * 0.6), int(H * 0.56), larg=28)
+    _numero_selo(d, W, H, "3,5 KM", "MAIS DE 3X A MAIOR EM TERRA", int(H * 0.66), int(H * 0.77))
+
+
+def _catatumbo_thumb(img, W, H):
+    """O lugar com mais raios do mundo (Catatumbo): a noite no lago com raios gigantes caindo dos dois lados, você
+    com medo na varanda da palafita, a seta vermelha num raio, "300 NOITES" e o selo."""
+    from . import voce
+    rgb = Image.new("RGB", (voce.W, voce.H))
+    d = ImageDraw.Draw(rgb, "RGBA")
+    voce._maracaibo(rgb, d, 0.13, horiz=voce.H * 0.58, freq=6.0)
+    d = ImageDraw.Draw(rgb, "RGBA")
+    for k, (bx, sd) in enumerate([(voce.W * 0.18, 11), (voce.W * 0.8, 23), (voce.W * 0.55, 5)]):
+        pts = voce._raio_pts(bx + 60, voce.H * 0.05, bx, voce.H * 0.6, sd, n=30, amp=55)
+        voce._raio_desenha(d, pts, 1.0, 0.1 + k, sd, larg=14 if k < 2 else 9)
+    d.rectangle((voce.W * 0.22, voce.H * 0.6, voce.W * 0.78, voce.H * 0.63), fill=(70, 52, 44))
+    voce._ESTILO["_n"] = 0
+    voce._pessoa(d, voce.W * 0.4, voce.H * 0.6, 330, (245, 247, 252), 0.4, "tremendo", fundo=(8, 18, 46))
+    rgb = rgb.resize((W, H)) if (W, H) != rgb.size else rgb
+    img.paste(rgb.convert("RGBA"))
+    d = ImageDraw.Draw(img)
+    _seta(d, int(W * 0.98), int(H * 0.44), int(W * 0.84), int(H * 0.34), larg=26)
+    _numero_selo(d, W, H, "300 NOITES", "COM RAIOS POR ANO: O RECORDE", int(H * 0.66), int(H * 0.77))
 
 
 def _numero_selo(d, W, H, num, selo, y_num, y_selo, x_num=None):
