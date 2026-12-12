@@ -1,5 +1,5 @@
 {
- "proximo": 60,
+ "proximo": 61,
  "itens": [
   {
    "id": 1,
@@ -944,6 +944,22 @@
    "motivo": "",
    "criado": "2026-12-12 10:34",
    "decidido": "2026-12-12 10:49"
+  },
+  {
+   "id": 60,
+   "tipo": "video",
+   "agente": "Publicador",
+   "titulo": "Fita do Quintal 02:22",
+   "arquivo": "roteiros/iscas/isca_22_quintal.json",
+   "run_id": "48966922144",
+   "resumo": "Revisor: voz 95%, 23 s (acima dos 12-20 s da DIRECAO, dentro dos 15-25 s do Roteirista). Legenda rente ao queixo na cena 5, olhos e boca visíveis. Gata Nina nunca ferida; susto esp_assobiador. Faixa: ter 15/12 às 11h47 (isca).",
+   "titulo_youtube": "2h22: a gata não deixava ela abrir o quintal... a fita mostrou por quê 📼 #shorts",
+   "legenda": "Fita caseira de 2004 (história de ficção). Às 2h22, a gata Nina não deixava a dona abrir a porta do quintal. Lá do fundo, alguém assobiou o nome dela. Ela não respondeu. Mas a última imagem da fita foi filmada do quintal. Repara: na fita, as mãos dela estão vazias. Hoje às 18h47, o Protocolo do Guarda-Roupa. Quem estava segurando a filmadora? 👇 #analoghorror #vhs #foundfootage #gato #terror",
+   "tipo_video": "isca",
+   "status": "pendente",
+   "motivo": "",
+   "criado": "2026-12-12 11:16",
+   "decidido": ""
   }
  ]
 }
