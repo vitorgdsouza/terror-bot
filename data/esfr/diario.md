@@ -751,3 +751,4 @@
 - **Vídeo longo:** hoje é sábado; amanhã (dom) planejar a compilação "Os astros conversam" (Lua, Marte, Júpiter, Saturno, Plutão, Vênus). **Falta no motor:** juntar Shorts de conversa num 16:9 com capítulos. **E o longo das Incursões fez 2 views:** antes do próximo, decidir como dar distribuição a ele (ver leitura acima).
 - 12/12 12h03: tornado agendado para 12h17 (run 48989125267, id 2_WrHq8aacM, thumb ok). Fila com 5. Próximo: Plutão às 16h17.
 - 12/12 16h03: Plutão agendado para 16h17 (run 49013779159, id -LwhmeIsHVs, thumb ok). Fila com 4. Próximo: onda às 20h17.
+- 12/12 20h03: onda agendada para 20h17 (run 49037924186, id VtP0Q_3YuUg, thumb ok). Hoje: 3 de 3. Fila com 3 (cachoeira, Vênus, Catatumbo). Próximo: cachoeira às 12h17 de domingo.
