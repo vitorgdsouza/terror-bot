@@ -15141,5 +15141,157 @@
    ]
   },
   "thumb_reaplicada": true
+ },
+ {
+  "id": "Dc1GOsc_aZ0",
+  "publicar_em": "2026-12-12T14:47:00Z",
+  "canal": "terror",
+  "roteiro": {
+   "titulo": "CAM Pet 03:13",
+   "tipo": "isca",
+   "serie": "A Câmera do Pet",
+   "estilo": "vhs",
+   "pixel": 6,
+   "data_fita": "DEZ 12 2026",
+   "hora_fita": [
+    3,
+    13,
+    0
+   ],
+   "protagonista": null,
+   "clima": "suspense",
+   "ritmo": 1.15,
+   "selo": "CAM PET",
+   "pergunta_thumb": "Por que ele não tem medo?",
+   "trilha": "dark ambient drone hum",
+   "trilha_volume": 0.45,
+   "final": true,
+   "titulo_youtube": "3h13: o gato dela encara a porta toda noite... a câmera do prédio mostrou quem 🐈 #shorts",
+   "legenda_post": "Câmera do pet, 3h13 (história de ficção). Toda noite o gato da Nina acorda e encara a porta. Pelo olho mágico, ninguém. Na câmera do corredor do prédio... ela. E o gato começou a ronronar. Hoje às 18h47, A Câmera do Pet. Por que o gato não tem medo dela? 👇",
+   "hashtags": [
+    "#analoghorror",
+    "#cftv",
+    "#foundfootage",
+    "#terror",
+    "#gato"
+   ],
+   "resumo": "Isca CFTV para Sáb 12/12 11h47, puxa A Câmera do Pet Ep. 1 (18h47), no prédio da Câmera 4 em 2026. Gato no 1º quadro encarando a porta às 3h13; pelo olho mágico, ninguém; na câmera do corredor, a Moradora do 13º (esp_moradora); virada: o gato ronrona pra ela. Gato nunca ferido.",
+   "cenas": [
+    {
+     "narracao": "O gato dela acorda às 3h13. Toda noite.",
+     "cenario": "porta_entrada",
+     "personagem": null,
+     "gato": {
+      "acao": "sentado",
+      "posicao": "centro",
+      "tamanho": "perto"
+     },
+     "foco": [
+      0.5,
+      0.78,
+      1.4
+     ],
+     "camera": "zoom_in",
+     "efeito": "luz_piscando",
+     "texto_tela": "CAM PET | SALA | 03:13",
+     "som": {
+      "busca": "cat meow at night",
+      "palavra": "gato"
+     }
+    },
+    {
+     "narracao": "E encara a porta.",
+     "cenario": "porta_entrada",
+     "personagem": null,
+     "foco": [
+      0.47,
+      0.49,
+      2.4
+     ],
+     "camera": "zoom_in",
+     "texto_tela": "CAM PET | 03:14",
+     "som": {
+      "busca": "door creak quiet",
+      "palavra": "porta"
+     }
+    },
+    {
+     "narracao": "Pelo olho mágico, ninguém.",
+     "cenario": "corredor_camera4",
+     "personagem": null,
+     "foco": [
+      0.5,
+      0.42,
+      1.8
+     ],
+     "camera": "zoom_in",
+     "efeito": "luz_piscando",
+     "som": {
+      "busca": "fluorescent light buzz",
+      "palavra": "ninguém"
+     }
+    },
+    {
+     "narracao": "Mas a câmera do corredor...",
+     "cenario": "tv_estatica2",
+     "personagem": null,
+     "camera": "zoom_in",
+     "efeito": "tv_chiando",
+     "texto_tela": "CAM 04 | CORREDOR",
+     "som": {
+      "busca": "vhs tape static",
+      "palavra": "câmera"
+     }
+    },
+    {
+     "narracao": "mostrou quem ele encarava.",
+     "cenario": "esp_moradora",
+     "personagem": null,
+     "camera": "zoom_in",
+     "efeito": "tremor",
+     "thumb": true,
+     "pausa_extra": 0.4,
+     "som": {
+      "busca": "horror stinger hit",
+      "palavra": "encarava"
+     }
+    },
+    {
+     "narracao": "Aí ele começou a ronronar.",
+     "cenario": "sala",
+     "personagem": null,
+     "gato": {
+      "acao": "sentado",
+      "posicao": "centro",
+      "tamanho": "perto"
+     },
+     "foco": [
+      0.5,
+      0.78,
+      1.4
+     ],
+     "camera": "zoom_in",
+     "texto_tela": "CAM PET | 03:15",
+     "som": {
+      "busca": "cat purring",
+      "palavra": "ronronar"
+     }
+    },
+    {
+     "narracao": "Por que ele não tem medo dela?",
+     "cenario": "tv_estatica2",
+     "personagem": null,
+     "camera": "zoom_in",
+     "efeito": "tv_chiando",
+     "corte_preto": true,
+     "texto_tela": "HOJE 18H47 | A CÂMERA DO PET",
+     "som": {
+      "busca": "vhs tape static",
+      "palavra": "medo"
+     }
+    }
+   ]
+  },
+  "thumb_reaplicada": false
  }
 ]
