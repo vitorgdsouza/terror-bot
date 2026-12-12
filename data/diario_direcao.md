@@ -1158,3 +1158,12 @@
 - **Mesa do Gerente:** sem linha nova (nada entrou na fila).
 - **Aviso no Telegram:** não mandado (o problema das thumbs foi corrigido nesta rodada).
 - **Para a rodada das 15h53:** conferir no "Thumbs depois de publicar" se saiu "REAPLICADA" para 6DUuYXQ4Oc0, 73kKSSEtmrM e Dc1GOsc_aZ0.
+
+## 12/12 (15h53): rodada de revisão e fila (modo autônomo)
+- **Revisor:** nenhum render novo de terror para conferir (todos os "renderizado" já têm vídeo na fila ou postado). Nenhum render rodando. O nº 29 (longo) segue "renderizando" só no registro (já saiu em 11/12).
+- **Publicador:** nada novo entrou na fila. **Fila com 7 itens, cobre até ter 15/12:** hoje 18h47 Câmera do Pet Ep. 1; dom Fita do Porão + Protocolo do Ralo; seg CAM Garagem + Fita da Pipoca; ter Fita do Quintal + Protocolo do Guarda-Roupa. Nenhum roteiro "pendente" ou "aprovado" sem render.
+- **Thumbs (pendência das 10h53) resolvida:** os crons das 14h50 e 15h20 UTC do "Thumbs depois de publicar" não tinham rodado até 18h54 UTC (atraso do agendador do GitHub). Disparei à mão (run 49012841120): **REAPLICADA** para 6DUuYXQ4Oc0 (longo), 73kKSSEtmrM (Fita 5) e Dc1GOsc_aZ0 (CAM Pet). A correção do `_thumb_longo` funcionou; os dois canais passaram.
+- **Roteirista:** nenhum "refazer" (sem veto do Vitor).
+- **Mesa do Gerente:** sem linha nova (nada entrou na fila).
+- **Aviso no Telegram:** não mandado (sem problema aberto).
+- **Atenção:** ontem o cron das 18h31 do `fila.yml` não rodou na hora. Se a Câmera do Pet não estiver agendada até ~18h40, disparar `agendar` turno `tarde` à mão.
