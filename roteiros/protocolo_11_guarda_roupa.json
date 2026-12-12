@@ -1,0 +1,184 @@
+{
+  "titulo": "Protocolo do Guarda-Roupa",
+  "tipo": "protocolo",
+  "formato": "protocolo",
+  "serie": "O Guizo na Escada",
+  "rotulo": "PROTOCOLO GUARDA-ROUPA",
+  "sombra": "abismo",
+  "selo": "PROTOCOLO",
+  "pergunta_thumb": "...e não feche a porta",
+  "clima": "alerta",
+  "ritmo": 1.15,
+  "final": true,
+  "trilha": "dark ambient drone hum low bedroom night",
+  "trilha_volume": 0.6,
+  "titulo_youtube": "Se o seu cachorro rosnar pro guarda-roupa aberto... não feche a porta 🐕 Protocolo do Guarda-Roupa #shorts",
+  "legenda_post": "Protocolo do Guarda-Roupa (história de ficção). Se o seu cachorro rosnar pro guarda-roupa aberto de madrugada, siga cada passo, e não chame ele pelo nome: lá dentro, alguém está aprendendo a sua voz. Quantas vezes você chamou o seu cachorro hoje? 👇",
+  "hashtags": [
+    "#analoghorror",
+    "#protocolo",
+    "#terror",
+    "#cachorro",
+    "#guardaroupa"
+  ],
+  "titulo_thumb": "Se o seu cachorro|rosnar pro guarda-roupa",
+  "resumo": "Protocolo do Abismo (cânone: imita a voz de quem você ama, pega os bichos primeiro, recua com a luz) num guarda-roupa aberto. Cachorro rosnando no 1º quadro e regra 1 ('não feche a porta: ele precisa de um caminho de volta') antes dos 3 s. Regras: não chamar o cachorro pelo nome (alguém lá dentro aprende a sua voz); não apontar a lanterna (ele recua levando o que estiver mais perto: o seu cachorro); a regra certa salva: segurar a coleira sem falar e sair de costas contando até 7. Virada: se o cachorro parar de rosnar e abanar o rabo, alguém já chamou com a sua voz (esp_abismo_teto: pendurado entre as roupas). Fecho acusa quem assiste. O cachorro corre perigo, mas nunca é ferido.",
+  "cenas": [
+    {
+      "narracao": "Seu cachorro rosnou pro guarda-roupa aberto?",
+      "ambiente": "nenhum",
+      "icones": [
+        "cachorro:parado",
+        "porta_aberta"
+      ],
+      "thumb": true,
+      "som": {
+        "busca": "emergency alert beep",
+        "palavra": "Seu"
+      }
+    },
+    {
+      "narracao": "Primeiro: não feche a porta.",
+      "ambiente": "nenhum",
+      "icones": [
+        "porta_aberta",
+        "parar"
+      ],
+      "som": {
+        "busca": "dog low growl",
+        "palavra": "porta"
+      }
+    },
+    {
+      "narracao": "Ele precisa de um caminho de volta.",
+      "ambiente": "nenhum",
+      "destaque": "um caminho de volta"
+    },
+    {
+      "narracao": "Segundo: não chame o seu cachorro pelo nome.",
+      "ambiente": "nenhum",
+      "icones": [
+        "cachorro:sentado",
+        "parar"
+      ]
+    },
+    {
+      "narracao": "Lá dentro, alguém está ouvindo...",
+      "cenario": "armario",
+      "personagem": null,
+      "foco": [
+        0.62,
+        0.4,
+        1.8
+      ],
+      "camera": "zoom_in",
+      "efeito": "luz_piscando",
+      "ambiente": "nenhum",
+      "som": {
+        "busca": "creepy breathing in the dark",
+        "palavra": "ouvindo"
+      }
+    },
+    {
+      "narracao": "...e aprendendo a sua voz.",
+      "ambiente": "nenhum",
+      "destaque": "aprendendo a sua voz",
+      "som": {
+        "busca": "creepy whisper",
+        "palavra": "voz"
+      }
+    },
+    {
+      "narracao": "Terceiro: não aponte a lanterna pra dentro.",
+      "ambiente": "nenhum",
+      "icones": [
+        "olho",
+        "parar"
+      ]
+    },
+    {
+      "narracao": "A luz faz ele recuar...",
+      "ambiente": "nenhum",
+      "icones": [
+        "porta_aberta",
+        "alerta"
+      ]
+    },
+    {
+      "narracao": "...levando o que estiver mais perto.",
+      "ambiente": "nenhum",
+      "destaque": "o que estiver mais perto"
+    },
+    {
+      "narracao": "O seu cachorro.",
+      "ambiente": "nenhum",
+      "icones": [
+        "cachorro:parado",
+        "alerta"
+      ],
+      "som": {
+        "busca": "dog whimper",
+        "palavra": "cachorro"
+      }
+    },
+    {
+      "narracao": "Segure a coleira. Sem dizer nada.",
+      "ambiente": "nenhum",
+      "icones": [
+        "coleira",
+        "pessoa:parado"
+      ]
+    },
+    {
+      "narracao": "Saia de costas, contando até sete.",
+      "ambiente": "nenhum",
+      "icones": [
+        "pegadas",
+        "relogio"
+      ],
+      "som": {
+        "busca": "clock ticking",
+        "palavra": "sete"
+      }
+    },
+    {
+      "narracao": "E a parte mais importante.",
+      "ambiente": "nenhum",
+      "destaque": "a parte mais importante"
+    },
+    {
+      "narracao": "Se ele parar de rosnar e abanar o rabo...",
+      "ambiente": "nenhum",
+      "icones": [
+        "cachorro:brincando",
+        "porta_aberta"
+      ]
+    },
+    {
+      "narracao": "...alguém já chamou ele. Com a sua voz.",
+      "cenario": "esp_abismo_teto",
+      "personagem": null,
+      "camera": "zoom_in",
+      "efeito": "tremor",
+      "corte_preto": true,
+      "pausa_extra": 0.5,
+      "ambiente": "nenhum",
+      "som": {
+        "busca": "horror stinger hit",
+        "palavra": "voz"
+      }
+    },
+    {
+      "narracao": "Quantas vezes você chamou o seu cachorro hoje?",
+      "ambiente": "nenhum",
+      "icones": [
+        "cachorro:sentado",
+        "alerta"
+      ],
+      "som": {
+        "busca": "emergency alert beep",
+        "palavra": "vezes"
+      }
+    }
+  ]
+}
