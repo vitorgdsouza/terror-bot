@@ -1167,3 +1167,7 @@
 - **Mesa do Gerente:** sem linha nova (nada entrou na fila).
 - **Aviso no Telegram:** não mandado (sem problema aberto).
 - **Atenção:** ontem o cron das 18h31 do `fila.yml` não rodou na hora. Se a Câmera do Pet não estiver agendada até ~18h40, disparar `agendar` turno `tarde` à mão.
+
+## 12/12 (18h53): conferência da faixa das 18h47 (Publicador)
+- O cron das 18h31 do `fila.yml` **não rodou de novo** (2º dia seguido). Disparei `agendar` turno `tarde` à mão (run 49029777684): **Câmera do Pet Ep. 1** subiu (SJLLqiPIEKk) e saiu às 18h52, com thumb reaplicada.
+- Se o cron da tarde falhar de novo amanhã, vale mover o horário do cron (o agendador do GitHub atrasa perto do minuto cheio/fim de tarde).
