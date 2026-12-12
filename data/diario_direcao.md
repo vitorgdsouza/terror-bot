@@ -1146,3 +1146,15 @@
   - Duas "Ninas" no canal: a dona do gato (CAM Pet, Câmera do Pet) e a gata (Fita do Quintal). Não repetir nomes entre séries.
   - DIRECAO (isca 12-20 s) e ficha do Roteirista (15-25 s) divergem; seguimos 15-25 até o Vitor decidir.
 - **Para a rodada das 07h23 de amanhã:** produzir **qua 16/12** (isca + **história**, até ~45 s, com cara de fita). Conferir a CAM Pet e a Câmera do Pet (< 30 views em 24 h derruba a CFTV).
+
+## 12/12 (10h53): rodada de revisão e fila (modo autônomo)
+- **Revisor:** nenhum render novo de terror para conferir. Os renderizados de hoje (Fita do Quintal nº 58 e Guarda-Roupa nº 59) já foram conferidos às 07h23 e estão na fila (nº 60 e 61). Os renders seguintes são do outro canal; não mexi neles. Nenhum render rodando. O nº 29 (longo) segue "renderizando" só no registro (já saiu em 11/12, 6DUuYXQ4Oc0).
+- **Publicador:** nada novo entrou na fila. **Fila com 7 itens, cobre até ter 15/12:** hoje 11h47 CAM Pet (já agendada) e 18h47 Câmera do Pet Ep. 1; dom Fita do Porão + Protocolo do Ralo; seg CAM Garagem + Fita da Pipoca; ter Fita do Quintal + Protocolo do Guarda-Roupa. Não há roteiro "pendente" ou "aprovado" sem render.
+- **Problema achado e corrigido: as thumbs não estavam sendo reaplicadas desde 12/12 07h17 UTC** (5 runs seguidos do "Thumbs depois de publicar" falharam). Causa: depois que o longo das Fitas ficou público, o `reaplicar` tentava gerar a thumb dele em `trabalho/thumbs/`, pasta que não existe no runner limpo, e o erro derrubava o laço inteiro. Pendentes: o longo (6DUuYXQ4Oc0), a Fita 5 (73kKSSEtmrM) e a CAM Pet de hoje (Dc1GOsc_aZ0).
+  - Correção em `src/agendar_yt.py`: `_thumb_longo` cria a pasta, e um vídeo com erro não trava mais os outros (registra "ERRO" no log e tenta de novo no próximo run). Testei localmente: a thumb do longo sai certa (TV com estática, "AS FITAS DA MADRUGADA" em branco e vermelho).
+  - O próximo run agendado (14h50 UTC, logo depois de a CAM Pet ficar pública) deve reaplicar as 3. O mesmo código serve ao job do outro canal, que também caía; não mexi em arquivo dele.
+- **Fila de postagem com falha às 13h18 UTC (run 48978962002):** foi só um `acao=aviso` cujo envio ao Telegram caiu por conexão (reset). Não postou nem tirou nada da fila do terror.
+- **Roteirista:** nenhum "refazer" (sem veto do Vitor).
+- **Mesa do Gerente:** sem linha nova (nada entrou na fila).
+- **Aviso no Telegram:** não mandado (o problema das thumbs foi corrigido nesta rodada).
+- **Para a rodada das 15h53:** conferir no "Thumbs depois de publicar" se saiu "REAPLICADA" para 6DUuYXQ4Oc0, 73kKSSEtmrM e Dc1GOsc_aZ0.

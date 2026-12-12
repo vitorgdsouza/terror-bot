@@ -235,7 +235,9 @@ def _thumb_longo(r: dict) -> Path:
     mod = importlib.import_module(r["modulo"]) if r.get("modulo") else None
     if mod is None or not hasattr(mod, "thumb"):
         from . import longo as mod
-    return mod.thumb(r, RAIZ / "trabalho" / "thumbs" / "thumb_longo.jpg")
+    pasta = RAIZ / "trabalho" / "thumbs"
+    pasta.mkdir(parents=True, exist_ok=True)  # no runner limpo a pasta não existe (12/12: o reaplicar caía aqui)
+    return mod.thumb(r, pasta / "thumb_longo.jpg")
 
 
 def _registrar(vid: str, quando: str, arq: str, r: dict):
@@ -262,12 +264,16 @@ def reaplicar():
         if datetime.fromisoformat(a["publicar_em"].replace("Z", "+00:00")) > agora:
             continue
         tok = tok or _token()
-        a["roteiro"] = _versao_do_repo(a["roteiro"])
-        if a["roteiro"].get("blocos"):
-            img = _thumb_longo(a["roteiro"])
-        else:
-            img = _gerar_thumb(a["roteiro"], RAIZ / "trabalho" / "thumbs")
-        st = definir(a["id"], img, tok).get("_status", 500) if img else 0
+        try:  # um vídeo com erro não pode travar a thumb dos outros
+            a["roteiro"] = _versao_do_repo(a["roteiro"])
+            if a["roteiro"].get("blocos"):
+                img = _thumb_longo(a["roteiro"])
+            else:
+                img = _gerar_thumb(a["roteiro"], RAIZ / "trabalho" / "thumbs")
+            st = definir(a["id"], img, tok).get("_status", 500) if img else 0
+        except Exception as e:
+            print("ERRO", a["id"], repr(e)[:200])
+            st = 0
         print("REAPLICADA", a["id"], st)
         if st and st < 300:
             a["thumb_reaplicada"] = True
