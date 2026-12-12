@@ -97,8 +97,8 @@
       "narracao": "Ela quase respondeu. A Nina chiou.",
       "cenario": "porta_entrada",
       "personagem": {
-        "pose": "abrindo_porta",
-        "acao": "parado",
+        "pose": "costas",
+        "acao": "tremendo",
         "posicao": "esquerda",
         "tamanho": "medio"
       },
