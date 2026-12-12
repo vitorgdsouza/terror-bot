@@ -11,7 +11,7 @@
   ],
   "protagonista": "mulher",
   "clima": "suspense",
-  "ritmo": 1.3,
+  "ritmo": 1.4,
   "selo": "VHS 2004",
   "pergunta_thumb": "Quem segurava a filmadora?",
   "trilha": "dark ambient drone hum night crickets",
@@ -46,18 +46,18 @@
       }
     },
     {
-      "narracao": "Lá fora... só o escuro.",
+      "narracao": "Lá fora, nada.",
       "cenario": "janela",
       "personagem": null,
       "camera": "zoom_in",
       "efeito": "luz_piscando",
       "som": {
         "busca": "night crickets ambience",
-        "palavra": "escuro"
+        "palavra": "nada"
       }
     },
     {
-      "narracao": "Aí veio um assobio. Do fundo do quintal.",
+      "narracao": "Aí, do fundo, um assobio.",
       "cenario": "quintal_canil",
       "personagem": null,
       "foco": [
@@ -68,12 +68,12 @@
       "camera": "zoom_in",
       "texto_tela": "QUINTAL | 02:23",
       "som": {
-        "busca": "eerie whistle in the dark",
+        "busca": "human whistling",
         "palavra": "assobio"
       }
     },
     {
-      "narracao": "Depois, assobiou o nome dela.",
+      "narracao": "Assobiou o nome dela.",
       "cenario": "cozinha",
       "personagem": {
         "pose": "silencio",
@@ -89,7 +89,7 @@
       "camera": "zoom_in",
       "efeito": "tremor",
       "som": {
-        "busca": "creepy whistle melody",
+        "busca": "whistle",
         "palavra": "nome"
       }
     },
@@ -115,7 +115,7 @@
       }
     },
     {
-      "narracao": "No zoom, a filmadora pegou ele.",
+      "narracao": "A filmadora pegou ele.",
       "cenario": "esp_assobiador",
       "personagem": null,
       "camera": "zoom_in",
@@ -128,7 +128,7 @@
       }
     },
     {
-      "narracao": "A última imagem... é a janela dela.",
+      "narracao": "A última imagem é a janela dela.",
       "cenario": "casa_fora",
       "personagem": null,
       "foco": [
@@ -144,7 +144,7 @@
       }
     },
     {
-      "narracao": "Filmada do quintal. Quem segurava a filmadora?",
+      "narracao": "Filmada do quintal. Quem filmou?",
       "cenario": "tv_estatica2",
       "personagem": null,
       "camera": "zoom_in",
