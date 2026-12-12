@@ -1121,3 +1121,28 @@
 
 ## 11/12 (18h55): conferência do agendamento da tarde (Publicador)
 - O cron das 18h31 não rodou até as 18h40 (o fila.yml também não tinha rodado às 11h31; a Fita 5 já tinha saído pelo cron das 04h12). Disparei `agendar` turno `tarde` (run 48881690419): **Protocolo do Banco de Trás subiu (f4Ei0Gx7JR8) e saiu às 18h52**, thumb reaplicada, item tirado da fila. Se o cron atrasado rodar depois, o `fila proximo` pula (faixa já postada).
+
+## 12/12 (07h23): rodada da manhã da equipe (modo autônomo)
+- **Vetos do Vitor:** nenhum (nada com status "refazer").
+- **Analista** (subagente; relatório run 48963083412): pauta em `data/pauta/2026-12-12.md`.
+  - Canal com **20.869 views (+93, contra ~+300/dia antes)** e 61 inscritos (+0).
+  - Rendeu: Porteira 394 (49% assistido), 13º Andar 319 (50%), **Banco de Trás 174 em menos de 1 dia** (melhor largada da volta).
+  - Fracassou: histórias de ~60 s (Roça 13, 9% assistido; Corrida 11), CAM Rua Sem Saída 2, longo das Fitas 2, Fita 5 20. A queda do dia vem desses 3 posts fracos seguidos.
+  - Regra nova: se a CAM Pet (hoje) e a CAM Garagem (seg) ficarem abaixo de 30 views em 24 h, a CFTV sai da pauta das iscas.
+- **Roteirista** (subagente, skills video-making e protocolo-analog-horror): faixa vazia de **ter 15/12** coberta.
+  - nº 58 `roteiros/iscas/isca_22_quintal.json`, **Fita do Quintal 02:22**: VHS de 2004, a gata Nina não deixa a dona abrir o quintal; alguém assobia o nome dela (`esp_assobiador`); virada: a última imagem é a janela dela filmada do quintal. "Quem filmou?". 1º render (31 s) descartado por duração.
+  - nº 59 `roteiros/protocolo_11_guarda_roupa.json`, **Protocolo do Guarda-Roupa**: o cachorro rosna para o guarda-roupa aberto; regra 1 em ~2 s; o Abismo imita a sua voz; a regra certa salva o cachorro (`esp_abismo_teto`). "Quantas vezes você chamou o seu cachorro hoje?".
+- **Revisor** (subagente): reprovou os dois primeiros renders e refez.
+  - Protocolo: cena do `armario` escura com o close no lugar errado, e **a busca "dog whimper" tinha caído num som "Dog death cry"** (fere o limite do bicho). Trocado por rosnado e passos. Final: run 48965859314, 50 s, voz 97%. PASSOU.
+  - Isca: mão "no vento" ao lado da porta (pose `abrindo_porta`); a pose de costas no VHS virou "tigela" bege. Final: run 48966922144, 23 s, voz 95%. PASSOU com ressalva (23 s, acima dos 12-20 s da DIRECAO; dentro dos 15-25 s da ficha do Roteirista).
+- **Publicador:** vídeos nº 60 (isca) e nº 61 (protocolo) aprovados e na fila. Hashtags passaram para dentro da `legenda_post` (o `agendar_yt.py` não junta o campo `hashtags`).
+  - **Fila (cobre 13 a 15/12):** hoje 18h47 Câmera do Pet Ep. 1; dom Fita do Porão + Protocolo do Ralo; seg CAM Garagem + Fita da Pipoca; ter Fita do Quintal + Protocolo do Guarda-Roupa.
+- **Correção de legenda:** a CAM Garagem (seg 14/12) anunciava "Hoje às 18h47, o Protocolo do Banco de Trás", que já saiu em 11/12. Troquei por "O Protocolo do Banco de Trás já está no canal." em `data/fila.json` e no roteiro (só texto da legenda; o vídeo não fala do horário).
+- **Diretor de Arte:** sem imagem nova.
+- **Mesa do Gerente:** 4 linhas novas no Histórico (nº 58 a 61).
+- **Aviso no Telegram:** não mandado (sem marco, problema aberto ou imagem faltando).
+- **Aprendizados:**
+  - A busca de som no Freesound pode trazer som de bicho ferido ("whimper" → "death cry"). Nos roteiros com bicho, prefira buscas como "dog growl", "cat hiss" e confira o nome do som no log.
+  - Duas "Ninas" no canal: a dona do gato (CAM Pet, Câmera do Pet) e a gata (Fita do Quintal). Não repetir nomes entre séries.
+  - DIRECAO (isca 12-20 s) e ficha do Roteirista (15-25 s) divergem; seguimos 15-25 até o Vitor decidir.
+- **Para a rodada das 07h23 de amanhã:** produzir **qua 16/12** (isca + **história**, até ~45 s, com cara de fita). Conferir a CAM Pet e a Câmera do Pet (< 30 views em 24 h derruba a CFTV).
