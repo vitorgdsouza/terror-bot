@@ -1,5 +1,5 @@
 {
- "proximo": 59,
+ "proximo": 60,
  "itens": [
   {
    "id": 1,
@@ -928,6 +928,22 @@
    "motivo": "",
    "criado": "2026-12-12 10:31",
    "decidido": "2026-12-12 10:31"
+  },
+  {
+   "id": 59,
+   "tipo": "roteiro",
+   "agente": "Roteirista",
+   "titulo": "Protocolo do Guarda-Roupa",
+   "arquivo": "roteiros/protocolo_11_guarda_roupa.json",
+   "run_id": "",
+   "resumo": "Protocolo de ter 15/12 18h47: cachorro rosnando pro guarda-roupa aberto no 1º quadro, regra 1 antes dos 3 s; o Abismo aprende a sua voz; a regra certa (coleira, sem falar, de costas contando até 7) salva o cão; virada esp_abismo_teto. Por quê: protocolo com bicho no título (Banco de Trás) teve a melhor largada da volta.",
+   "titulo_youtube": "Se o seu cachorro rosnar pro guarda-roupa aberto... não feche a porta 🐕 Protocolo do Guarda-Roupa #shorts",
+   "legenda": "Protocolo do Guarda-Roupa (história de ficção). Se o seu cachorro rosnar pro guarda-roupa aberto de madrugada, siga cada passo, e não chame ele pelo nome: lá dentro, alguém está aprendendo a sua voz. Quantas vezes você chamou o seu cachorro hoje? 👇",
+   "tipo_video": "protocolo",
+   "status": "pendente",
+   "motivo": "",
+   "criado": "2026-12-12 10:34",
+   "decidido": ""
   }
  ]
 }
