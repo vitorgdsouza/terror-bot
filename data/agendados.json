@@ -15293,5 +15293,128 @@
    ]
   },
   "thumb_reaplicada": false
+ },
+ {
+  "id": "2_WrHq8aacM",
+  "publicar_em": "2026-12-12T15:17:00Z",
+  "canal": "esfr",
+  "roteiro": {
+   "formato": "voce",
+   "paleta": "ciencia",
+   "parte": "E SE...",
+   "tipo": "historia",
+   "clima": "curioso",
+   "voz": "Puck",
+   "canal": "esfr",
+   "personagem": "explorador",
+   "protagonista": "guia_bone",
+   "trilha": "propria",
+   "trilha_estilo": "gravidade",
+   "trilha_volume": 0.3,
+   "titulo": "E se você visse o tornado mais largo já registrado vindo na sua direção?",
+   "titulo_youtube": "O TORNADO MAIS LARGO já registrado tinha 4,2 KM 🌪️ #shorts",
+   "thumb_arte": "tornado",
+   "thumb_texto": "E SE ESSE TORNADO|VIESSE ATÉ VOCÊ?",
+   "legenda_post": "Em 31 de maio de 2013, um tornado nasceu às 18h03 (hora local) perto de El Reno, em Oklahoma, nos Estados Unidos, e ficou 40 minutos no chão, num caminho de 26 km (Wikipedia; AccuWeather; NPR).\nDepois de pouco mais de 15 minutos, ele se intensificou de repente e chegou a 2,6 milhas, cerca de 4,2 km de largura, medida pelo radar móvel. É o tornado mais largo já registrado (Serviço Nacional de Meteorologia dos EUA, via EarthSky e NPR; AccuWeather). Para ter ideia: um campo de futebol tem uns 105 m, então caberiam uns 40 lado a lado.\nUm radar móvel mediu ventos de 296 milhas por hora, cerca de 476 km/h, a uns 150 m do chão (EarthSky; AccuWeather). Mais que a rajada recorde medida fora de tornados, 408 km/h na Ilha Barrow (OMM).\nEle ia para leste-sudeste a uns 30 a 40 mph (50 a 65 km/h) e, de repente, virou para o norte a 50 mph, cerca de 80 km/h (meteorologista do Serviço Nacional de Meteorologia, à AccuWeather). Oito pessoas morreram, todas dentro de veículos (AccuWeather; Wikipedia).\nPrimeiro o tornado foi classificado como EF3, depois subiu para EF5 por causa do radar e, em agosto de 2013, voltou para EF3: a escala EF é dada pelo estrago no chão, e as equipes não acharam danos que justificassem mais que EF3, porque os ventos mais fortes passaram por áreas rurais (NOAA, via Wikipedia; EarthSky).\nVocê ficaria pra filmar ou fugiria na hora? 👇\n\nFontes: NPR (\"Friday's El Reno Tornado Called Widest In U.S. History\", jun/2013); EarthSky (\"El Reno tornado on May 31 now widest ever recorded in U.S.\", jun/2013); AccuWeather (\"El Reno 5 years later: Revisiting the fury of the largest tornado ever recorded\"); Wikipedia (\"2013 El Reno tornado\").\n#ciencia #clima #tornado #recorde #tempestade #curiosidades #ese",
+   "cenas": [
+    {
+     "narracao": "E se você visse o tornado mais largo já registrado vindo na sua direção?",
+     "quadro": "tornado",
+     "thumb": true
+    },
+    {
+     "narracao": "Foi em Oklahoma, nos Estados Unidos, em 2013.",
+     "quadro": "tornado",
+     "modo": "mapa",
+     "rotulo": "31 DE MAIO DE 2013"
+    },
+    {
+     "narracao": "Em uns 15 minutos, ele explodiu de tamanho.",
+     "quadro": "tornado",
+     "modo": "cresce",
+     "rotulo": "15 MINUTOS"
+    },
+    {
+     "narracao": "E chegou a 4,2 quilômetros de largura.",
+     "quadro": "tornado",
+     "modo": "largura",
+     "medida": "4,2 KM"
+    },
+    {
+     "narracao": "Cabem uns 40 campos de futebol lado a lado.",
+     "quadro": "tornado",
+     "modo": "largura",
+     "campos": true,
+     "ate": 40
+    },
+    {
+     "narracao": "Um radar mediu ventos de 476 quilômetros por hora.",
+     "quadro": "numero",
+     "de": 0,
+     "ate": 476,
+     "unidade": "KM/H",
+     "atras": {
+      "quadro": "tornado",
+      "modo": "radar"
+     }
+    },
+    {
+     "narracao": "Mais que a rajada recorde medida fora de tornados.",
+     "quadro": "vento",
+     "modo": "escala",
+     "itens": [
+      [
+       "Rajada recorde (1996)",
+       408
+      ],
+      [
+       "Tornado de El Reno",
+       476
+      ]
+     ]
+    },
+    {
+     "narracao": "E de repente, ele virou pro norte a 80 por hora.",
+     "quadro": "tornado",
+     "modo": "curva",
+     "rotulo": "80 KM/H"
+    },
+    {
+     "narracao": "Oito pessoas morreram, todas dentro de carros.",
+     "quadro": "tornado",
+     "modo": "estrada"
+    },
+    {
+     "narracao": "O radar levou ele à nota máxima, EF5.",
+     "quadro": "tornado",
+     "modo": "nota",
+     "de": 5
+    },
+    {
+     "narracao": "Mas em agosto, voltou pra EF3.",
+     "quadro": "tornado",
+     "modo": "nota",
+     "de": 5,
+     "para": 3
+    },
+    {
+     "narracao": "A nota vem do estrago, e o pior vento pegou campo vazio.",
+     "quadro": "tornado",
+     "modo": "campo"
+    },
+    {
+     "narracao": "Mesmo assim, nenhum tornado registrado foi tão largo.",
+     "quadro": "tornado",
+     "modo": "recorde",
+     "rotulo": "O MAIS LARGO"
+    },
+    {
+     "narracao": "Você ficaria pra filmar ou fugiria na hora?",
+     "quadro": "tornado",
+     "pergunta": true
+    }
+   ]
+  },
+  "thumb_reaplicada": true
  }
 ]
