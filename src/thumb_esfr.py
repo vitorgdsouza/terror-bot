@@ -346,6 +346,8 @@ def arte(r: dict, W: int = 1080, H: int = 1920) -> Image.Image:
         _onda_monstro_thumb(img, W, H)
     elif tipo == "conversa_plutao":
         _conversa_plutao_thumb(img, W, H)
+    elif tipo == "conversa_venus":
+        _conversa_venus_thumb(img, W, H)
     elif tipo == "tardigrado":
         _tardigrado_thumb(img, W, H)
     elif tipo == "hyperion":
@@ -1529,6 +1531,39 @@ def _conversa_plutao_thumb(img, W, H):
     d = ImageDraw.Draw(img)
     _seta(d, int(W * 0.98), int(H * 0.60), int(cx + R * 0.78), int(cy + R * 0.42), larg=24)
     _numero_selo(d, W, H, "76 ANOS", "AÍ DEIXOU DE SER PLANETA", int(H * 0.69), int(H * 0.80))
+
+
+def _conversa_venus_thumb(img, W, H):
+    """"Os astros conversam" (Vênus, a gêmea que deu errado): Vênus enorme em brasa chorando, com o calor subindo,
+    a Terra pequena (a gêmea que deu certo) em choque, a seta vermelha, UM número (+470 °C) e o selo vermelho."""
+    from .astros_falam import astro, rosto
+    import random
+    R, cx, cy = int(W * 0.31), int(W * 0.45), int(H * 0.50)
+    glow = Image.new("RGBA", img.size, (0, 0, 0, 0))
+    ImageDraw.Draw(glow).ellipse((cx - R * 1.5, cy - R * 1.5, cx + R * 1.5, cy + R * 1.5), fill=(255, 90, 30, 120))
+    img.alpha_composite(glow.filter(ImageFilter.GaussianBlur(R * 0.3)))
+    from .astros_falam import _IRIS_ATUAL
+    s = astro("venus_brasa", R)
+    img.alpha_composite(s, (cx - s.width // 2, cy - s.height // 2))
+    _IRIS_ATUAL[0] = "venus"
+    rosto(img, cx, cy, R, "triste", (0.45, -0.3))
+    _IRIS_ATUAL[0] = "terra"
+    cam = Image.new("RGBA", img.size, (0, 0, 0, 0))
+    d = ImageDraw.Draw(cam)
+    rnd = random.Random(8)
+    for k in range(26):                                           # bolhas de calor subindo
+        x = cx + rnd.uniform(-0.9, 0.9) * R
+        y = cy - R * rnd.uniform(0.95, 1.5)
+        r = R * rnd.uniform(0.03, 0.07)
+        d.ellipse((x - r, y - r, x + r, y + r), outline=(255, 130, 60, 210), width=5)
+    img.alpha_composite(cam)
+    tx, ty, r2 = int(W * 0.84), int(H * 0.30), int(W * 0.095)
+    tr = astro("terra", r2)
+    img.alpha_composite(tr, (tx - tr.width // 2, ty - tr.height // 2))
+    rosto(img, tx, ty, r2, "choque", (-0.6, 0.4))
+    d = ImageDraw.Draw(img)
+    _seta(d, int(W * 0.98), int(H * 0.60), int(cx + R * 0.8), int(cy + R * 0.45), larg=24)
+    _numero_selo(d, W, H, "+470 °C", "MAIS QUENTE QUE MERCÚRIO", int(H * 0.69), int(H * 0.80))
 
 
 def _numero_selo(d, W, H, num, selo, y_num, y_selo, x_num=None):

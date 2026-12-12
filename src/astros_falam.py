@@ -93,9 +93,17 @@ def astro(nome: str, R: int) -> Image.Image:
     if nome == "plutao_coracao":                           # Plutão virado com o coração (New Horizons, 2015) bem de frente
         from .planetas import _globo
         return _globo("plutao", R, 12.0, inclina=0.1)
-    if nome in ("marte", "marte_azul", "jupiter", "plutao"):          # textura do vídeo longo (planetas.py), com o norte para cima
+    if nome in ("marte", "marte_azul", "jupiter", "plutao", "venus", "mercurio"):   # textura do vídeo longo (planetas.py), norte para cima
         from .planetas import _globo
-        return _globo(nome, R, 0.0, inclina=0.35 if nome != "jupiter" else 0.15)
+        return _globo(nome, R, 0.0, inclina=0.35 if nome not in ("jupiter", "venus") else 0.15)
+    if nome == "venus_brasa":                              # Vênus "pegando fogo": a mesma textura, mais quente e avermelhada
+        from .planetas import _globo
+        g = _globo("venus", R, 0.0, inclina=0.15)
+        a = np.asarray(g).astype(np.float32)
+        a[..., 0] = np.minimum(255, a[..., 0] * 1.08 + 10)
+        a[..., 1] *= 0.72
+        a[..., 2] *= 0.45
+        return Image.fromarray(a.clip(0, 255).astype("uint8"), "RGBA")
     raise ValueError(nome)
 
 
@@ -345,7 +353,8 @@ _V2 = {"on": True}
 IRIS = {"terra": (40, 110, 200, 255), "lua": (110, 115, 140, 255), "marte": (170, 70, 40, 255), "marte_azul": (40, 110, 200, 255),
         "jupiter": (150, 90, 50, 255), "saturno": (170, 130, 60, 255), "terra2": (40, 160, 70, 255), "terra_616": (190, 40, 40, 255),
         "terra_mutante": (210, 160, 20, 255), "terra_quarteto": (40, 110, 220, 255), "terra_teia": (120, 130, 150, 255),
-        "sol": (220, 120, 20, 255), "gigante": (200, 50, 30, 255), "plutao": (120, 80, 60, 255)}
+        "sol": (220, 120, 20, 255), "gigante": (200, 50, 30, 255), "plutao": (120, 80, 60, 255),
+        "venus": (200, 120, 30, 255), "mercurio": (110, 105, 100, 255)}
 _IRIS_ATUAL = ["terra"]                                         # cenário v2 (céu com profundidade, luz nos astros)
 
 
@@ -524,7 +533,8 @@ def _primeiro_plano(img: Image.Image, t: float, n: int) -> None:
 
 BORDA_COR = {"terra": (110, 180, 255), "lua": (200, 210, 230), "marte": (255, 150, 110), "marte_azul": (120, 180, 255),
              "jupiter": (255, 210, 160), "saturno": (255, 225, 170), "terra2": (150, 255, 160), "terra_616": (255, 120, 90),
-             "terra_mutante": (255, 220, 90), "terra_quarteto": (140, 190, 255), "terra_teia": (230, 235, 255), "plutao": (240, 215, 190)}
+             "terra_mutante": (255, 220, 90), "terra_quarteto": (140, 190, 255), "terra_teia": (230, 235, 255), "plutao": (240, 215, 190),
+             "venus": (255, 210, 130), "mercurio": (210, 205, 200)}
 
 
 def _iluminar(a: Image.Image, nome: str, R: int) -> Image.Image:
@@ -571,7 +581,8 @@ def _piscada(t: float, n: int) -> float:
 
 
 NOMES = {"terra": "terra", "lua": "lua", "sol": "sol", "gigante": "gigante", "marte": "marte", "outra terra": "terra2", "outra": "terra2", "vingadores": "terra_616", "mutante": "terra_mutante", "quarteto": "terra_quarteto", "latveria": "terra2", "teia": "terra_teia",
-         "júpiter": "jupiter", "jupiter": "jupiter", "saturno": "saturno", "plutão": "plutao", "plutao": "plutao"}
+         "júpiter": "jupiter", "jupiter": "jupiter", "saturno": "saturno", "plutão": "plutao", "plutao": "plutao",
+         "vênus": "venus", "venus": "venus", "mercúrio": "mercurio", "mercurio": "mercurio"}
 
 
 def q_conversa(img: Image.Image, cena: dict, t: float, dur: float, n: int, p=None) -> None:
@@ -636,7 +647,7 @@ def _desenha(img: Image.Image, cena: dict, t: float, dur: float, n: int) -> None
                 else:
                     x, y = x + dx * t, y + dy * t
             quem = NOMES.get(str(cena.get("fala", "")).lower())
-            fal = bool(expr) and (nome == quem or (quem in ("marte", "saturno", "plutao") and nome.startswith(quem)))
+            fal = bool(expr) and (nome == quem or (quem in ("marte", "saturno", "plutao", "venus") and nome.startswith(quem)))
             amp = _amp_boca(palavras, t) if fal else 0.0
             if fal:                                        # quem fala: halo pulsando e pulinho no ritmo da voz
                 boia -= amp * R * 0.06
@@ -731,6 +742,54 @@ def _extras_aberto(img: Image.Image, cena: dict, t: float, dur: float) -> None:
             d.line((x2, y2, x, y), fill=(170, 230, 255, int(240 * (1 - fase * 0.4))), width=max(4, int(aR * 0.025)))
             rg = max(5, aR * 0.022)
             d.ellipse((x - rg, y - rg, x + rg, y + rg), fill=(225, 248, 255, 250))
+    if cena.get("estufa"):                                 # efeito estufa: a luz entra, o calor bate no ar grosso e volta
+        for k in range(5):
+            f = (t * 0.6 + k / 5) % 1.0
+            ang = math.radians(-140 + k * 9)
+            x0, y0 = ax + math.cos(ang) * aR * 2.6, ay + math.sin(ang) * aR * 2.6
+            x1, y1 = ax + math.cos(ang) * aR * 1.0, ay + math.sin(ang) * aR * 1.0
+            x, y = x0 + (x1 - x0) * min(1.0, f * 1.6), y0 + (y1 - y0) * min(1.0, f * 1.6)
+            d.line((x0, y0, x, y), fill=(255, 226, 90, 230), width=max(5, int(aR * 0.03)))
+            if f > 0.62:                                   # o calor volta, bate na atmosfera e não sai (seta vermelha presa)
+                g = (f - 0.62) / 0.38
+                a0 = ang + 0.5 + g * 1.4
+                pts = [(ax + math.cos(ang + 0.1 + (a0 - ang) * j / 8) * aR * (1.0 + 0.18 * math.sin(j / 8 * math.pi)),
+                        ay + math.sin(ang + 0.1 + (a0 - ang) * j / 8) * aR * (1.0 + 0.18 * math.sin(j / 8 * math.pi))) for j in range(9)]
+                d.line(pts, fill=(255, 80, 50, int(240 * (1 - g * 0.3))), width=max(6, int(aR * 0.035)), joint="curve")
+        for k in range(3):                                 # o ar grosso: anel alaranjado pulsando
+            rr = aR * (1.12 + 0.05 * k + 0.02 * math.sin(t * 3 + k))
+            d.ellipse((ax - rr, ay - rr, ax + rr, ay + rr), outline=(255, 150, 60, 110 - 30 * k), width=max(6, int(aR * 0.05)))
+    if cena.get("calor"):                                  # bolhas de calor subindo do astro
+        rnd = random.Random(12)
+        for k in range(22):
+            fase = (t * 0.5 + rnd.random()) % 1.0
+            x = ax + rnd.uniform(-0.9, 0.9) * aR + math.sin(t * 3 + k) * 10
+            y = ay - aR * 0.9 - fase * aR * 1.1
+            r = aR * (0.03 + 0.05 * fase)
+            d.ellipse((x - r, y - r, x + r, y + r), outline=(255, 120, 60, int(200 * (1 - fase))), width=4)
+    if cena.get("sonda"):                                  # a sonda descendo de paraquedas e esquentando até ficar em brasa
+        g = min(1.0, t / max(0.5, dur * 0.7))
+        sx, sy = ax + aR * 0.05, ay - aR * 2.2 + g * aR * 1.15
+        d.line((sx - 26, sy - 10, sx - 60, sy - 110), fill=(230, 230, 240, 220), width=3)
+        d.line((sx + 26, sy - 10, sx + 60, sy - 110), fill=(230, 230, 240, 220), width=3)
+        d.chord((sx - 80, sy - 160, sx + 80, sy - 60), 180, 360, fill=(240, 240, 250, 235))
+        quente = int(255 * g)
+        d.ellipse((sx - 34, sy - 26, sx + 34, sy + 26), fill=(min(255, 150 + quente // 2), max(60, 160 - quente // 2), max(30, 170 - quente), 255))
+        d.rectangle((sx - 20, sy + 18, sx + 20, sy + 34), fill=(110, 110, 120, 255))
+        if g > 0.6:
+            r = 50 + 30 * math.sin(t * 9)
+            d.ellipse((sx - r, sy - r, sx + r, sy + r), outline=(255, 90, 40, 160), width=6)
+    if cena.get("giro"):                                   # seta curva mostrando o giro ao contrário (sentido horário) e o Sol nascendo no oeste
+        rr = aR * 1.22
+        a0 = (t * 90) % 360
+        d.arc((ax - rr, ay - rr * 0.35, ax + rr, ay + rr * 0.35), a0, a0 + 200, fill=(70, 220, 255, 240), width=max(8, int(aR * 0.05)))
+        ang = math.radians(a0 + 200)
+        hx, hy = ax + math.cos(ang) * rr, ay + math.sin(ang) * rr * 0.35
+        tx, ty = -math.sin(ang), math.cos(ang) * 0.35
+        L = math.hypot(tx, ty) or 1
+        tx, ty = tx / L, ty / L
+        s_ = aR * 0.12
+        d.polygon([(hx + tx * s_, hy + ty * s_), (hx - ty * s_ * 0.6, hy + tx * s_ * 0.6), (hx + ty * s_ * 0.6, hy - tx * s_ * 0.6)], fill=(70, 220, 255, 240))
     if cena.get("pedra"):
         x0, y0, x1, y1 = cena["pedra"]
         x, y = x0 + (x1 - x0) * u, y0 + (y1 - y0) * u

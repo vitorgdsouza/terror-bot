@@ -1,0 +1,342 @@
+{
+  "formato": "voce",
+  "paleta": "ciencia",
+  "parte": "E SE...",
+  "tipo": "conversa",
+  "serie": "Os astros conversam",
+  "clima": "curioso",
+  "voz": "Puck",
+  "estilo_dialogo": "conversa",
+  "legenda_topo": true,
+  "canal": "esfr",
+  "trilha": "propria",
+  "trilha_volume": 0.22,
+  "tomadas": 2,
+  "falantes": {
+    "Terra": "Puck",
+    "Vênus": "Aoede"
+  },
+  "trilha_estilo": "orbita",
+  "titulo": "E se Vênus perguntasse pra Terra por que só ela deu errado?",
+  "titulo_youtube": "VÊNUS é a GÊMEA da Terra que deu ERRADO? 🥲🔥 #shorts",
+  "legenda_post": "Vênus perguntou pra Terra por que só ela deu errado… e a Terra teve que responder 🥲🔥🌍\n\n👯 Vênus é chamada de gêmea da Terra: tem 12.104 km de largura, e a Terra, 12.756 km (NASA).\n🔥 O ar grosso de Vênus, quase todo de gás carbônico, prende o calor num efeito estufa descontrolado (NASA).\n🌡️ A superfície passa de 470 °C (Space.com). Vênus é o planeta mais quente do Sistema Solar, mais quente até que Mercúrio, que fica mais perto do Sol (NASA).\n☁️ As nuvens de Vênus são de ácido sulfúrico (NASA).\n🛰️ Dez sondas chegaram à superfície. A que mais durou aguentou 2 horas; a que menos durou, 23 minutos (NASA).\n⏳ Um dia em Vênus (uma volta em torno de si mesma) dura 243 dias da Terra, mais que o ano de lá, de 225 dias (NASA).\n🌅 Vênus gira ao contrário da Terra: lá o Sol nasce no oeste e se põe no leste (NASA).\n\nQuem aí tem pena da Vênus? Deixa um like pra ela! 🥲 E você aguentaria 2 horas lá?\n\nFontes: NASA Science (\"Venus: Facts\"); NASA Space Place (\"All About Venus\"); Space.com (\"Planet Venus: 20 interesting facts about the scorching world\").\n#ciencia #espaco #venus #terra #astronomia #sistemasolar #curiosidades #shorts #ese",
+  "thumb_arte": "conversa_venus",
+  "thumb_texto": "VÊNUS DEU|ERRADO?",
+  "cenas": [
+    {
+      "fala": "Vênus",
+      "narracao": "Terra, a gente nasceu gêmeas. Por que só eu dei errado?",
+      "quadro": "conversa",
+      "expr": "triste",
+      "olhar": [
+        -0.5,
+        0.2
+      ],
+      "fortes": [
+        "gêmeas"
+      ],
+      "quem": "venus_brasa",
+      "thumb": true,
+      "ceu_tema": "quente"
+    },
+    {
+      "fala": "Terra",
+      "narracao": "Vênus?! Você tá pegando fogo!",
+      "quadro": "conversa",
+      "expr": "choque",
+      "olhar": [
+        0.5,
+        -0.2
+      ],
+      "fortes": [
+        "fogo"
+      ],
+      "ceu_tema": "quente"
+    },
+    {
+      "fala": "Vênus",
+      "narracao": "Olha pra gente: eu tenho quase o seu tamanho!",
+      "quadro": "conversa",
+      "modo": "aberto",
+      "astros": [
+        [
+          "venus",
+          310,
+          800,
+          215,
+          "feliz",
+          [
+            0.6,
+            0
+          ]
+        ],
+        [
+          "terra",
+          770,
+          800,
+          226,
+          "choque",
+          [
+            -0.6,
+            0
+          ]
+        ]
+      ],
+      "titulo": "12.104 x 12.756 km",
+      "pilula": "a largura de Vênus e a da Terra",
+      "cor": "amarelo",
+      "deriva": [
+        0,
+        0
+      ],
+      "fortes": [
+        "tamanho"
+      ],
+      "ceu_tema": "quente"
+    },
+    {
+      "fala": "Terra",
+      "narracao": "Quem aí tem pena da Vênus? Deixa um like pra ela.",
+      "quadro": "conversa",
+      "expr": "feliz",
+      "olhar": [
+        0,
+        0.6
+      ],
+      "fortes": [
+        "like"
+      ],
+      "ceu_tema": "quente"
+    },
+    {
+      "fala": "Terra",
+      "narracao": "Seu ar grosso prende o calor: efeito estufa descontrolado.",
+      "quadro": "conversa",
+      "modo": "aberto",
+      "astros": [
+        [
+          "venus_brasa",
+          560,
+          840,
+          250,
+          "triste"
+        ],
+        [
+          "terra",
+          900,
+          380,
+          72,
+          "choque",
+          [
+            -0.6,
+            0.5
+          ]
+        ]
+      ],
+      "titulo": "efeito estufa",
+      "pilula": "o ar não deixa o calor sair",
+      "cor": "vermelho",
+      "deriva": [
+        0,
+        0
+      ],
+      "fortes": [
+        "calor"
+      ],
+      "estufa": true,
+      "ceu_tema": "quente"
+    },
+    {
+      "fala": "Vênus",
+      "narracao": "Aqui passa de 470 graus. Sou mais quente que Mercúrio!",
+      "quadro": "conversa",
+      "modo": "aberto",
+      "astros": [
+        [
+          "venus_brasa",
+          640,
+          860,
+          250,
+          "raiva",
+          [
+            -0.6,
+            0
+          ]
+        ],
+        [
+          "mercurio",
+          230,
+          560,
+          70,
+          "choque",
+          [
+            0.6,
+            0.3
+          ]
+        ]
+      ],
+      "titulo": "+470 °C",
+      "pilula": "mais quente que Mercúrio",
+      "cor": "vermelho",
+      "deriva": [
+        0,
+        0
+      ],
+      "fortes": [
+        "470 graus"
+      ],
+      "calor": true,
+      "ceu_tema": "quente"
+    },
+    {
+      "fala": "Terra",
+      "narracao": "E essas nuvens?",
+      "quadro": "conversa",
+      "expr": "choque",
+      "olhar": [
+        0.5,
+        -0.2
+      ],
+      "fortes": [
+        "nuvens"
+      ],
+      "ceu_tema": "quente"
+    },
+    {
+      "fala": "Vênus",
+      "narracao": "Ácido sulfúrico, querida.",
+      "quadro": "conversa",
+      "expr": "malicia",
+      "olhar": [
+        -0.5,
+        0.2
+      ],
+      "fortes": [
+        "Ácido"
+      ],
+      "ceu_tema": "quente",
+      "quem": "venus_brasa"
+    },
+    {
+      "fala": "Terra",
+      "narracao": "Das sondas que pousaram aí, a que mais durou aguentou 2 horas.",
+      "quadro": "conversa",
+      "modo": "aberto",
+      "astros": [
+        [
+          "venus_brasa",
+          540,
+          1060,
+          300,
+          "tedio",
+          [
+            0,
+            -0.6
+          ]
+        ]
+      ],
+      "titulo": "2 horas",
+      "pilula": "o recorde de uma sonda no chão",
+      "cor": "amarelo",
+      "deriva": [
+        0,
+        0
+      ],
+      "fortes": [
+        "2 horas"
+      ],
+      "sonda": true,
+      "ceu_tema": "quente"
+    },
+    {
+      "fala": "Vênus",
+      "narracao": "E o meu dia dura 243 dias. Mais que o meu ano, de 225!",
+      "quadro": "conversa",
+      "modo": "aberto",
+      "astros": [
+        [
+          "venus",
+          540,
+          840,
+          260,
+          "malicia",
+          [
+            0,
+            0.3
+          ]
+        ]
+      ],
+      "titulo": "dia 243 x ano 225",
+      "pilula": "em dias da Terra",
+      "cor": "ciano",
+      "deriva": [
+        0,
+        0
+      ],
+      "fortes": [
+        "243",
+        "225"
+      ],
+      "giro": true,
+      "ceu_tema": "quente"
+    },
+    {
+      "fala": "Terra",
+      "narracao": "Como assim?!",
+      "quadro": "conversa",
+      "expr": "choque",
+      "olhar": [
+        0.5,
+        -0.2
+      ],
+      "fortes": [
+        "assim"
+      ],
+      "ceu_tema": "quente"
+    },
+    {
+      "fala": "Vênus",
+      "narracao": "Eu giro ao contrário. Aqui o Sol nasce no oeste.",
+      "quadro": "conversa",
+      "expr": "feliz",
+      "olhar": [
+        -0.5,
+        0.2
+      ],
+      "fortes": [
+        "oeste"
+      ],
+      "ceu_tema": "quente",
+      "quem": "venus_brasa"
+    },
+    {
+      "fala": "Terra",
+      "narracao": "Você não deu errado. É única.",
+      "quadro": "conversa",
+      "expr": "feliz",
+      "olhar": [
+        0.5,
+        0
+      ],
+      "fortes": [
+        "única"
+      ],
+      "ceu_tema": "quente"
+    },
+    {
+      "fala": "Vênus",
+      "narracao": "Então vem me visitar! Você aguentaria 2 horas aqui?",
+      "quadro": "conversa",
+      "expr": "malicia",
+      "olhar": [
+        0,
+        0.5
+      ],
+      "fortes": [
+        "2 horas"
+      ],
+      "ceu_tema": "quente",
+      "quem": "venus_brasa"
+    }
+  ]
+}
