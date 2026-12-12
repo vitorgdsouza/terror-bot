@@ -1,0 +1,160 @@
+{
+  "titulo": "Fita do Quintal 02:22",
+  "tipo": "isca",
+  "estilo": "vhs",
+  "pixel": 6,
+  "data_fita": "MAR 03 2004",
+  "hora_fita": [
+    2,
+    22,
+    0
+  ],
+  "protagonista": "mulher",
+  "clima": "suspense",
+  "ritmo": 1.3,
+  "selo": "VHS 2004",
+  "pergunta_thumb": "Quem segurava a filmadora?",
+  "trilha": "dark ambient drone hum night crickets",
+  "trilha_volume": 0.45,
+  "final": true,
+  "titulo_youtube": "2h22: a gata não deixava ela abrir o quintal... a fita mostrou por quê 📼 #shorts",
+  "legenda_post": "Fita caseira de 2004 (história de ficção). Às 2h22, a gata Nina não deixava a dona abrir a porta do quintal. Lá do fundo, alguém assobiou o nome dela. Ela não respondeu. Mas a última imagem da fita foi filmada do quintal. Repara: na fita, as mãos dela estão vazias. Quem estava segurando a filmadora? 👇 Hoje às 18h47: o Protocolo do Guarda-Roupa.",
+  "hashtags": [
+    "#analoghorror",
+    "#vhs",
+    "#foundfootage",
+    "#gato",
+    "#terror"
+  ],
+  "resumo": "Isca VHS (fita caseira, não CFTV) para ter 15/12 11h47. A gata Nina (gato 'medio', porque o cachorro do motor cai na legenda do VHS: conferido com quadro de prova local) arqueada na frente da porta do quintal às 2h22; lá fora só o escuro; um assobio do fundo do quintal chama o nome da dona (o Assobiador: se você responder, ele vem); ela quase responde, a Nina chia; susto esp_assobiador. Virada: a última imagem da fita é a janela dela, filmada do quintal; e ela aparece na fita de mãos vazias. Pergunta: quem segurava a filmadora? A Nina nunca é ferida.",
+  "cenas": [
+    {
+      "narracao": "A Nina não deixava ela abrir o quintal.",
+      "cenario": "porta_entrada",
+      "personagem": null,
+      "gato": {
+        "acao": "assustado",
+        "posicao": "centro",
+        "tamanho": "medio"
+      },
+      "camera": "zoom_in",
+      "efeito": "luz_piscando",
+      "texto_tela": "PORTA DO QUINTAL | 02:22",
+      "som": {
+        "busca": "cat hissing",
+        "palavra": "Nina"
+      }
+    },
+    {
+      "narracao": "Lá fora... só o escuro.",
+      "cenario": "janela",
+      "personagem": null,
+      "camera": "zoom_in",
+      "efeito": "luz_piscando",
+      "som": {
+        "busca": "night crickets ambience",
+        "palavra": "escuro"
+      }
+    },
+    {
+      "narracao": "Aí veio um assobio. Do fundo do quintal.",
+      "cenario": "quintal_canil",
+      "personagem": null,
+      "foco": [
+        0.62,
+        0.45,
+        1.5
+      ],
+      "camera": "zoom_in",
+      "texto_tela": "QUINTAL | 02:23",
+      "som": {
+        "busca": "eerie whistle in the dark",
+        "palavra": "assobio"
+      }
+    },
+    {
+      "narracao": "Depois, assobiou o nome dela.",
+      "cenario": "cozinha",
+      "personagem": {
+        "pose": "silencio",
+        "acao": "tremendo",
+        "posicao": "esquerda",
+        "tamanho": "medio"
+      },
+      "gato": {
+        "acao": "assustado",
+        "posicao": "direita",
+        "tamanho": "medio"
+      },
+      "camera": "zoom_in",
+      "efeito": "tremor",
+      "som": {
+        "busca": "creepy whistle melody",
+        "palavra": "nome"
+      }
+    },
+    {
+      "narracao": "Ela quase respondeu. A Nina chiou.",
+      "cenario": "porta_entrada",
+      "personagem": {
+        "pose": "abrindo_porta",
+        "acao": "parado",
+        "posicao": "esquerda",
+        "tamanho": "medio"
+      },
+      "gato": {
+        "acao": "assustado",
+        "posicao": "direita",
+        "tamanho": "medio"
+      },
+      "camera": "zoom_in",
+      "efeito": "tremor",
+      "som": {
+        "busca": "angry cat hiss growl",
+        "palavra": "chiou"
+      }
+    },
+    {
+      "narracao": "No zoom, a filmadora pegou ele.",
+      "cenario": "esp_assobiador",
+      "personagem": null,
+      "camera": "zoom_in",
+      "efeito": "tremor",
+      "thumb": true,
+      "pausa_extra": 0.5,
+      "som": {
+        "busca": "horror stinger hit",
+        "palavra": "pegou"
+      }
+    },
+    {
+      "narracao": "A última imagem... é a janela dela.",
+      "cenario": "casa_fora",
+      "personagem": null,
+      "foco": [
+        0.3,
+        0.52,
+        1.6
+      ],
+      "camera": "zoom_in",
+      "texto_tela": "QUINTAL | 02:31",
+      "som": {
+        "busca": "vhs tape rewind",
+        "palavra": "janela"
+      }
+    },
+    {
+      "narracao": "Filmada do quintal. Quem segurava a filmadora?",
+      "cenario": "tv_estatica2",
+      "personagem": null,
+      "camera": "zoom_in",
+      "efeito": "tv_chiando",
+      "corte_preto": true,
+      "texto_tela": "QUEM FILMOU? | COMENTA",
+      "som": {
+        "busca": "vhs tape static",
+        "palavra": "Quem"
+      }
+    }
+  ]
+}
