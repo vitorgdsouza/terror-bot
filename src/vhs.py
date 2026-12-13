@@ -19,6 +19,13 @@ FONTE = next((p for p in ("/usr/share/fonts/truetype/dejavu/DejaVuSansMono-Bold.
 _fontes: dict = {}
 
 
+def hora_fita(tot: int) -> str:
+    """Relógio de câmera dos anos 90, de 12 horas: 23:41 -> "11:41:00 PM", 02:14 -> "02:14:00 AM".
+    (Antes saía sempre "AM"; as horas da madrugada continuam idênticas, então os vídeos antigos não mudam.)"""
+    h = tot // 3600 % 24
+    return f"{h % 12 or 12:02d}:{tot // 60 % 60:02d}:{tot % 60:02d} {'PM' if h >= 12 else 'AM'}"
+
+
 def _f(px):
     if px not in _fontes:
         _fontes[px] = ImageFont.truetype(FONTE, px)
@@ -73,7 +80,7 @@ def aplicar(img: Image.Image, cena: dict, t: float, dur: float, n: int) -> Image
     h0, m0, s0 = cena.get("_hora", (3, 12, 40))
     tot = s0 + m0 * 60 + h0 * 3600 + seg
     _texto_fita(d, (60, H - 230), f"{cena.get('_data', 'NOV 16 1997')}", 40)
-    _texto_fita(d, (60, H - 180), f"{tot // 3600 % 12 or 12:02d}:{tot // 60 % 60:02d}:{tot % 60:02d} AM", 40)
+    _texto_fita(d, (60, H - 180), hora_fita(tot), 40)
     # legenda dentro do quadro, palavra por palavra
     palavras = cena.get("_palavras") or []
     ditas = [w["texto"] for w in palavras if w["inicio"] <= t]

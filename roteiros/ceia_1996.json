@@ -28,7 +28,7 @@
     "#terror",
     "#gato"
   ],
-  "resumo": "História avulsa curta (~45 s) em fita VHS para qua 16/12 18h47 (pauta 13/12: a única história que rendeu tem 45 s; VHS e bicho reagindo vendem). Ajuste do tema: o banco não tem sala de jantar nem gente que funcione no VHS, então a ceia é na cozinha da roça (cozinha_fogao) e o 'a mais' é o Assobiador do mato (cânone de Férias na Roça: se você responde ao assobio, ele vem; assobia mais perto quanto mais longe parece). O gato chia para a ponta vazia da mesa (o lugar do vô) no 1º quadro; alguém assobia Noite Feliz lá fora; o tio responde; quem filma conta nove, a fita mostra dez; susto esp_assobiador; à meia-noite a toalha da ponta se mexe (o banco não mostra cadeira, então a pista é a toalha); fecho 'Quantos estavam na sua ceia?'. Gato nunca ferido; sem nomes reais, sem gore.",
+  "resumo": "História avulsa curta (~45 s) em fita VHS para qua 16/12 18h47 (pauta 13/12: a única história que rendeu tem 45 s; VHS e bicho reagindo vendem). Ajuste do tema: o banco não tem sala de jantar nem gente que funcione no VHS, então a ceia é na cozinha da roça (cozinha_fogao) e o 'a mais' é o Assobiador do mato (cânone de Férias na Roça: se você responde ao assobio, ele vem; assobia mais perto quanto mais longe parece). O gato chia para a ponta vazia da mesa (o lugar do vô) no 1º quadro; alguém assobia Noite Feliz lá fora; o tio responde; quem filma conta nove, a fita mostra dez; susto esp_assobiador; à meia-noite a toalha da ponta se mexe (o banco não mostra cadeira, então a pista é a toalha); fecho 'Quantos estavam na sua ceia?'. Gato nunca ferido; sem nomes reais, sem gore. Revisor 13/12: relógio da fita corrigido no código (agora 11:41 PM, antes saía AM); sons que o Freesound não achava trocados por buscas com alternativa (o 1º assobio usa 'whistle', que o Freesound acha; o assobio 'mais longe' repete o mesmo assobio); tirado o 'clock ticking' (vinha um som de recarga).",
   "cenas": [
     {
       "narracao": "O gato chiou pra ponta vazia da mesa.",
@@ -100,11 +100,7 @@
         1.5
       ],
       "camera": "zoom_in",
-      "efeito": "luz_piscando",
-      "som": {
-        "busca": "clock ticking",
-        "palavra": "março"
-      }
+      "efeito": "luz_piscando"
     },
     {
       "narracao": "Lá fora, alguém assobiou Noite Feliz.",
@@ -114,7 +110,9 @@
       "efeito": "luz_piscando",
       "texto_tela": "23:47",
       "som": {
-        "busca": "eerie whistling melody",
+        "busca": [
+          "whistle"
+        ],
         "palavra": "assobiou"
       }
     },
@@ -125,7 +123,11 @@
       "camera": "zoom_in",
       "texto_tela": "PORTA DOS FUNDOS",
       "som": {
-        "busca": "whistle",
+        "busca": [
+          "whistling",
+          "man whistling",
+          "whistle"
+        ],
         "palavra": "volta"
       }
     },
@@ -162,7 +164,11 @@
       "camera": "pan_direita",
       "texto_tela": "23:52",
       "som": {
-        "busca": "camcorder zoom",
+        "busca": [
+          "camcorder",
+          "camera zoom",
+          "vhs tape insert"
+        ],
         "palavra": "nove"
       }
     },
@@ -179,7 +185,11 @@
       "efeito": "tv_chiando",
       "texto_tela": "PAUSE",
       "som": {
-        "busca": "vhs pause glitch",
+        "busca": [
+          "vhs glitch",
+          "tape stop",
+          "tv static white noise"
+        ],
         "palavra": "dez"
       }
     },
@@ -190,7 +200,9 @@
       "camera": "zoom_in",
       "texto_tela": "23:58",
       "som": {
-        "busca": "distant whistle night forest",
+        "busca": [
+          "whistle"
+        ],
         "palavra": "longe"
       }
     },

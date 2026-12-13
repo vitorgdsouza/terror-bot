@@ -19,7 +19,7 @@
   "trilha_volume": 0.45,
   "final": true,
   "titulo_youtube": "2h14 da noite de Natal: o cachorro não parava de rosnar... a câmera do pet mostrou por quê 🎄 #shorts",
-  "legenda_post": "Câmera do pet, 2h14 da noite de Natal (história de ficção). O Bento não parava de rosnar. O pisca-pisca acendeu sozinho, fora da tomada. Depois, passos no telhado, bem em cima do quarto do dono, que tinha ido dormir de barriga cheia da ceia. Você vai dormir de barriga cheia nesse Natal? 👇 #analoghorror #cftv #natal #terror #cachorro",
+  "legenda_post": "Câmera do pet, 2h14 da noite de Natal (história de ficção). O Bento não parava de rosnar. A TV ligou sozinha, fora da tomada. Depois, passos no telhado, bem em cima do quarto do dono, que tinha ido dormir de barriga cheia da ceia. Você vai dormir de barriga cheia nesse Natal? 👇 #analoghorror #cftv #natal #terror #cachorro",
   "hashtags": [
     "#analoghorror",
     "#cftv",
@@ -27,10 +27,10 @@
     "#terror",
     "#cachorro"
   ],
-  "resumo": "Isca CFTV/câmera do pet para qua 16/12 11h47 (pauta 13/12: CAM Pet fez 903 em <1 dia; gancho de Natal). Ajuste do tema: o banco não tem árvore de Natal, então o Natal vem do pisca-pisca da janela que acende sozinho e da ceia. O cachorro Bento rosna no 1º quadro; passos no telhado; o dono dormiu de barriga cheia da ceia (regra do folclore da Pisadeira, cânone de Férias na Roça); o Bento late pro fim do corredor; susto esp_pisadeira; fecho em mini-protocolo e pergunta. Bicho nunca ferido; nome novo.",
+  "resumo": "Isca CFTV/câmera do pet para qua 16/12 11h47 (pauta 13/12: CAM Pet fez 903 em <1 dia; gancho de Natal). Ajuste do tema: o banco não tem árvore de Natal, então o Natal vem do pisca-pisca da janela que acende sozinho e da ceia. O cachorro Bento rosna no 1º quadro; passos no telhado; o dono dormiu de barriga cheia da ceia (regra do folclore da Pisadeira, cânone de Férias na Roça); o Bento late pro fim do corredor; susto esp_pisadeira; fecho em mini-protocolo e pergunta. Bicho nunca ferido; nome novo. Revisor 13/12: tirado o '2h14' da fala (está na tela) e encurtadas falas para caber no teto de 25 s; o banco não tem pisca-pisca, então a cena 2 virou 'A TV ligou' (a TV acesa aparece na sala); som do telhado com fallback no rangido de madeira do cache; tirado o 'clock ticking' (o Freesound devolvia um som de recarga).",
   "cenas": [
     {
-      "narracao": "2h14. O Bento rosnava sem parar.",
+      "narracao": "O Bento rosnava sem parar.",
       "cenario": "sala",
       "personagem": null,
       "cachorro": {
@@ -52,24 +52,27 @@
       }
     },
     {
-      "narracao": "O pisca-pisca acendeu. Fora da tomada.",
+      "narracao": "A TV ligou. Fora da tomada.",
       "cenario": "sala",
       "personagem": null,
       "foco": [
-        0.84,
-        0.41,
-        2.2
+        0.82,
+        0.5,
+        2.0
       ],
       "camera": "zoom_in",
       "efeito": "luz_piscando",
       "texto_tela": "02:14",
       "som": {
-        "busca": "light bulb flicker",
-        "palavra": "acendeu"
+        "busca": [
+          "tv turn on static",
+          "tv static white noise"
+        ],
+        "palavra": "ligou"
       }
     },
     {
-      "narracao": "Passos no telhado, em cima do quarto.",
+      "narracao": "Passos no telhado do quarto.",
       "cenario": "casa_fora",
       "personagem": null,
       "foco": [
@@ -80,7 +83,10 @@
       "camera": "zoom_in",
       "texto_tela": "CAM 02 | FRENTE | 02:15",
       "som": {
-        "busca": "footsteps roof",
+        "busca": [
+          "roof footsteps",
+          "footsteps wooden floor slow"
+        ],
         "palavra": "telhado"
       }
     },
@@ -94,11 +100,7 @@
         1.8
       ],
       "camera": "zoom_in",
-      "texto_tela": "02:15",
-      "som": {
-        "busca": "clock ticking",
-        "palavra": "cheia"
-      }
+      "texto_tela": "02:15"
     },
     {
       "narracao": "O Bento latia pro corredor.",
