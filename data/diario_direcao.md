@@ -1213,3 +1213,7 @@
 - **Mesa do Gerente:** sem linha nova (nada entrou na fila).
 - **Aviso no Telegram:** não mandado (sem problema nem vídeo especial).
 - **Pendente:** às 18h40, conferir se o Protocolo do Ralo foi agendado; se o cron falhar (3º dia), disparar `agendar` turno `tarde` à mão. Amanhã 07h23: produzir **qui 17/12** (isca + protocolo).
+
+## 13/12 (18h40): conferência do agendamento (Publicador)
+- O cron das 18h31 do `fila.yml` não rodou (3º dia seguido sem o cron da tarde). Disparei `agendar` turno `tarde` à mão (run 49167572335): **Protocolo do Ralo** subiu (N0zsFkArQeA) e sai sozinho hoje às 18h47.
+- **Pendente:** o cron do GitHub está falhando nas faixas; considerar adiantar os horários do cron no `fila.yml` (ex.: 10h e 17h) para ter folga.
