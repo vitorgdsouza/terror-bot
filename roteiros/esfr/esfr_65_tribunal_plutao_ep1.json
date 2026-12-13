@@ -34,7 +34,7 @@
       "modo": "aberto",
       "astros": [
         [
-          "sol",
+          "sol_juiz",
           540,
           470,
           300,
@@ -85,7 +85,7 @@
       "modo": "aberto",
       "astros": [
         [
-          "sol",
+          "sol_juiz",
           540,
           470,
           260,
@@ -231,7 +231,8 @@
       ],
       "fortes": [
         "testemunha"
-      ]
+      ],
+      "quem": "sol_juiz"
     },
     {
       "fala": "Éris",
@@ -297,7 +298,8 @@
       ],
       "fortes": [
         "decide"
-      ]
+      ],
+      "quem": "sol_juiz"
     },
     {
       "fala": "Terra",
@@ -359,7 +361,7 @@
       "modo": "aberto",
       "astros": [
         [
-          "sol",
+          "sol_juiz",
           540,
           470,
           300,

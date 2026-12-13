@@ -48,6 +48,73 @@ def sol(R: int, raiva: float = 0.0) -> Image.Image:
     return out
 
 
+def _eris(R: int) -> Image.Image:
+    from .thumb_esfr import _ruido
+    S = int(R * 2.6)
+    c = S / 2
+    yy, xx = np.mgrid[0:S, 0:S].astype(np.float32)
+    dx, dy = (xx - c) / R, (yy - c) / R
+    r = np.sqrt(dx ** 2 + dy ** 2)
+    dentro = r < 1.0
+    z = np.sqrt(np.clip(1 - r ** 2, 0, 1))
+    luz = np.clip(dx * -0.45 + dy * -0.5 + z * 0.75, 0, 1)
+    n = _ruido(S, S, max(8, R // 6), 21)                    # manchas suaves de gelo (sem crateras)
+    base = np.array([196, 222, 248], np.float32)
+    cor = base[None, None, :] * (0.55 + 0.45 * luz[..., None]) + (n[..., None] - 0.5) * np.array([30, 25, 10], np.float32)
+    brilho = np.clip((luz - 0.82) / 0.18, 0, 1) ** 2 * 120      # reflexo do gelo
+    cor = cor + brilho[..., None]
+    al = (np.clip((1.0 - r) * R / 1.5, 0, 1) * 255).astype(np.uint8)
+    img = np.concatenate([cor.clip(0, 255).astype(np.uint8), al[..., None]], -1)
+    out = Image.fromarray(img, "RGBA")
+    d = ImageDraw.Draw(out)
+    mr = R * 0.13                                            # Disnomia, a luazinha de Éris
+    mx, my = c + R * 1.12, c - R * 0.78
+    d.ellipse((mx - mr, my - mr, mx + mr, my + mr), fill=(150, 150, 165, 255))
+    d.ellipse((mx - mr * 0.7, my - mr * 0.75, mx + mr * 0.2, my), fill=(185, 185, 198, 255))
+    return out
+
+
+def _sol_juiz(R: int) -> Image.Image:
+    base = sol(R)
+    S = base.width
+    c = S / 2
+    cam = Image.new("RGBA", (S, S), (0, 0, 0, 0))
+    d = ImageDraw.Draw(cam)
+    branco, sombra = (250, 250, 245, 255), (205, 205, 200, 255)
+    for k in range(9):                                       # peruca: rolinhos brancos no alto
+        ang = math.radians(200 + k * 17.5)
+        x, y = c + math.cos(ang) * R * 0.98, c + math.sin(ang) * R * 0.98
+        rr = R * 0.17
+        d.ellipse((x - rr, y - rr, x + rr, y + rr), fill=sombra)
+        d.ellipse((x - rr * 0.9, y - rr * 0.95, x + rr * 0.85, y + rr * 0.8), fill=branco)
+    for lado in (-1, 1):                                     # cachos descendo dos lados
+        for k in range(4):
+            x, y = c + lado * R * 1.02, c - R * 0.35 + k * R * 0.27
+            rr = R * 0.16
+            d.ellipse((x - rr, y - rr, x + rr, y + rr), fill=sombra)
+            d.ellipse((x - rr * 0.85, y - rr * 0.9, x + rr * 0.85, y + rr * 0.75), fill=branco)
+    # chapeuzinho preto de juiz no topo
+    cw, ch = R * 0.62, R * 0.2
+    d.rounded_rectangle((c - cw / 2, c - R * 1.22, c + cw / 2, c - R * 1.22 + ch), radius=int(ch * 0.4), fill=(25, 22, 30, 255))
+    d.ellipse((c - cw * 0.62, c - R * 1.06, c + cw * 0.62, c - R * 0.96), fill=(25, 22, 30, 255))
+    # martelo de madeira, levantado do lado direito
+    mart = Image.new("RGBA", (int(R * 1.1), int(R * 1.1)), (0, 0, 0, 0))
+    dm = ImageDraw.Draw(mart)
+    m = mart.width
+    dm.rounded_rectangle((m * 0.46, m * 0.28, m * 0.54, m * 0.95), radius=int(m * 0.03), fill=(120, 70, 35, 255))
+    dm.rounded_rectangle((m * 0.18, m * 0.12, m * 0.82, m * 0.34), radius=int(m * 0.06), fill=(150, 90, 45, 255))
+    dm.rectangle((m * 0.26, m * 0.12, m * 0.32, m * 0.34), fill=(210, 170, 60, 255))
+    dm.rectangle((m * 0.68, m * 0.12, m * 0.74, m * 0.34), fill=(210, 170, 60, 255))
+    mart = mart.rotate(-35, resample=Image.BICUBIC)
+    out = base.copy()
+    out.alpha_composite(cam)
+    px, py = int(c + R * 0.62), int(c + R * 0.15)
+    px = min(px, S - mart.width)
+    py = min(py, S - mart.height)
+    out.alpha_composite(mart, (px, py))
+    return out
+
+
 def astro(nome: str, R: int) -> Image.Image:
     if nome == "terra":
         return terra(R)
@@ -59,6 +126,8 @@ def astro(nome: str, R: int) -> Image.Image:
         return out
     if nome == "sol":
         return sol(R)
+    if nome == "sol_juiz":                                 # o Sol juiz do Tribunal dos Astros: peruca branca, chapeuzinho e martelo
+        return _sol_juiz(R)
     if nome == "gigante":
         return sol(R, 1.0)
     if nome in ("terra_mutante", "terra_quarteto", "terra_616", "terra2"):        # Terras de outros universos, só nas CORES (sem logo, sem personagem)
@@ -90,13 +159,8 @@ def astro(nome: str, R: int) -> Image.Image:
         return out
     if nome.startswith("saturno"):                         # Saturno com anéis: "saturno" (abertos), "saturno_fino" (de lado,
         return _saturno(nome, R)                           # como em mar/2025), "saturno_fraco" (anéis sumindo), "saturno_nu"
-    if nome == "eris":                                     # Éris: planeta-anão gelado, quase branco (sem foto de perto: cor de gelo de metano)
-        from .planetas import _globo
-        t = _globo("plutao", R, 3.0, inclina=0.2)
-        a_ = np.asarray(t).astype(np.float32)
-        lum = a_[..., :3].mean(-1, keepdims=True)
-        gelo = np.array([228, 232, 240], np.float32) * (0.45 + lum / 255.0 * 0.75)
-        return Image.fromarray(np.concatenate([gelo.clip(0, 255), a_[..., 3:]], -1).astype("uint8"), "RGBA")
+    if nome == "eris":                                     # Éris: gelo liso e brilhante (das superfícies mais claras do Sistema Solar),
+        return _eris(R)                                    # azul-gelo, sem crateras (para não parecer a Lua) e com a lua Disnomia
     if nome == "plutao_coracao":                           # Plutão virado com o coração (New Horizons, 2015) bem de frente
         from .planetas import _globo
         return _globo("plutao", R, 12.0, inclina=0.1)
@@ -360,7 +424,7 @@ _V2 = {"on": True}
 IRIS = {"terra": (40, 110, 200, 255), "lua": (110, 115, 140, 255), "marte": (170, 70, 40, 255), "marte_azul": (40, 110, 200, 255),
         "jupiter": (150, 90, 50, 255), "saturno": (170, 130, 60, 255), "terra2": (40, 160, 70, 255), "terra_616": (190, 40, 40, 255),
         "terra_mutante": (210, 160, 20, 255), "terra_quarteto": (40, 110, 220, 255), "terra_teia": (120, 130, 150, 255),
-        "sol": (220, 120, 20, 255), "gigante": (200, 50, 30, 255), "plutao": (120, 80, 60, 255), "eris": (90, 120, 170, 255),
+        "sol": (220, 120, 20, 255), "sol_juiz": (220, 120, 20, 255), "gigante": (200, 50, 30, 255), "plutao": (120, 80, 60, 255), "eris": (90, 120, 170, 255),
         "venus": (200, 120, 30, 255), "mercurio": (110, 105, 100, 255), "netuno": (30, 70, 190, 255)}
 _IRIS_ATUAL = ["terra"]                                         # cenário v2 (céu com profundidade, luz nos astros)
 
@@ -654,7 +718,7 @@ def _desenha(img: Image.Image, cena: dict, t: float, dur: float, n: int) -> None
                 else:
                     x, y = x + dx * t, y + dy * t
             quem = NOMES.get(str(cena.get("fala", "")).lower())
-            fal = bool(expr) and (nome == quem or (quem in ("marte", "saturno", "plutao", "venus") and nome.startswith(quem)))
+            fal = bool(expr) and (nome == quem or (quem in ("marte", "saturno", "plutao", "venus", "sol") and nome.startswith(quem)))
             amp = _amp_boca(palavras, t) if fal else 0.0
             if fal:                                        # quem fala: halo pulsando e pulinho no ritmo da voz
                 boia -= amp * R * 0.06
