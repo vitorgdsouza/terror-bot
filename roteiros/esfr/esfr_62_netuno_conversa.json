@@ -41,7 +41,7 @@
     },
     {
       "fala": "Terra",
-      "narracao": "Netuno?! Você tá tão longe!",
+      "narracao": "Netuno?! Você está tão longe!",
       "quadro": "conversa",
       "expr": "choque",
       "olhar": [
@@ -55,7 +55,7 @@
     },
     {
       "fala": "Netuno",
-      "narracao": "Eu fico a 4,5 bilhões de km do Sol. 30 vezes mais longe que você.",
+      "narracao": "Eu fico a 4,5 bilhões de quilômetros do Sol. 30 vezes mais longe que você.",
       "quadro": "conversa",
       "modo": "aberto",
       "astros": [
@@ -201,7 +201,7 @@
     },
     {
       "fala": "Netuno",
-      "narracao": "E aqui venta mais de 2.000 km por hora!",
+      "narracao": "E aqui venta mais de 2.000 quilômetros por hora!",
       "quadro": "conversa",
       "modo": "aberto",
       "astros": [
@@ -308,7 +308,7 @@
     },
     {
       "fala": "Terra",
-      "narracao": "Você não tá sozinho. Eu penso em você.",
+      "narracao": "Você não está sozinho. Eu penso em você.",
       "quadro": "conversa",
       "expr": "feliz",
       "olhar": [

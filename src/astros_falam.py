@@ -860,7 +860,7 @@ def _extras_aberto(img: Image.Image, cena: dict, t: float, dur: float) -> None:
         d.text((cx_ + 10, cy_ + 80), "SOL", font=fnt, fill=(255, 230, 160, 230))
     if cena.get("contas"):                                 # as contas que acharam o planeta antes de alguém ver
         fnt = ImageFont.truetype(str(FONTE), 60)
-        pos = [(0.06, 0.13), (0.55, 0.12), (0.12, 0.24), (0.62, 0.24), (0.08, 0.35), (0.7, 0.35), (0.35, 0.19)]
+        pos = [(0.06, 0.2), (0.6, 0.19), (0.1, 0.28), (0.74, 0.27), (0.06, 0.36), (0.76, 0.35), (0.4, 0.24)]   # abaixo da legenda do topo
         for k, txt in enumerate(["F = G·M·m/r²", "x²", "a³/T²", "π", "= ?", "÷", "+"]):
             x, y = W * pos[k][0], H * pos[k][1] - (t * 18 + k * 9) % 40
             alfa = int(210 * min(1.0, max(0.0, t * 2 - k * 0.2)))
