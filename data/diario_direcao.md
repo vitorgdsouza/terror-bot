@@ -1195,3 +1195,12 @@
   - Não escrever fala sobre objeto que o cenário não mostra (o pisca-pisca).
   - A Porteira (23h40) foi postada com o relógio em AM; o erro está corrigido daqui para a frente.
 - **Para a rodada das 07h23 de amanhã:** produzir **qui 17/12** (isca + **protocolo**). Às 18h40 de hoje, se o cron das 18h31 falhar de novo (3º dia), disparar `agendar` turno `tarde` à mão e considerar mover o horário do cron.
+
+## 13/12 (10h53): rodada de revisão e fila (modo autônomo)
+- **Vetos do Vitor:** nenhum (nada com status "refazer").
+- **Revisor:** nenhum render novo de terror para conferir. Os renderizados de hoje (CAM Sala nº 62 e Ceia de 1996 nº 63) já foram conferidos às 07h23 e estão na fila (nº 64 e 65). Os renders seguintes (13h02 a 13h20 UTC) são do outro canal; não mexi neles. Nenhum render rodando. O nº 29 (longo) segue "renderizando" só no registro (já saiu em 11/12, 6DUuYXQ4Oc0).
+- **Publicador:** nada novo entrou na fila. **Fila com 7 itens, cobre até qua 16/12:** hoje 18h47 Protocolo do Ralo; seg CAM Garagem + Fita da Pipoca; ter Fita do Quintal + Protocolo do Guarda-Roupa; qua CAM Sala + Fita da Ceia. Nenhum roteiro "pendente" ou "aprovado" sem render; não disparei render.
+- **Saúde:** fila das 11h31 (05h41 UTC) e thumbs (último run 10h00 UTC) com sucesso.
+- **Mesa do Gerente:** sem linha nova (nada entrou na fila nesta rodada).
+- **Aviso no Telegram:** não mandado (sem problema nem vídeo especial).
+- **Pendente:** às 18h40, conferir se o cron das 18h31 agendou o Protocolo do Ralo (ver nota das 07h23). Amanhã 07h23: produzir **qui 17/12** (isca + protocolo).
