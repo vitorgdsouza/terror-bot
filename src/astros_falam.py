@@ -93,7 +93,7 @@ def astro(nome: str, R: int) -> Image.Image:
     if nome == "plutao_coracao":                           # Plutão virado com o coração (New Horizons, 2015) bem de frente
         from .planetas import _globo
         return _globo("plutao", R, 12.0, inclina=0.1)
-    if nome in ("marte", "marte_azul", "jupiter", "plutao", "venus", "mercurio"):   # textura do vídeo longo (planetas.py), norte para cima
+    if nome in ("marte", "marte_azul", "jupiter", "plutao", "venus", "mercurio", "netuno"):   # textura do vídeo longo (planetas.py), norte para cima
         from .planetas import _globo
         return _globo(nome, R, 0.0, inclina=0.35 if nome not in ("jupiter", "venus") else 0.15)
     if nome == "venus_brasa":                              # Vênus "pegando fogo": a mesma textura, mais quente e avermelhada
@@ -354,7 +354,7 @@ IRIS = {"terra": (40, 110, 200, 255), "lua": (110, 115, 140, 255), "marte": (170
         "jupiter": (150, 90, 50, 255), "saturno": (170, 130, 60, 255), "terra2": (40, 160, 70, 255), "terra_616": (190, 40, 40, 255),
         "terra_mutante": (210, 160, 20, 255), "terra_quarteto": (40, 110, 220, 255), "terra_teia": (120, 130, 150, 255),
         "sol": (220, 120, 20, 255), "gigante": (200, 50, 30, 255), "plutao": (120, 80, 60, 255),
-        "venus": (200, 120, 30, 255), "mercurio": (110, 105, 100, 255)}
+        "venus": (200, 120, 30, 255), "mercurio": (110, 105, 100, 255), "netuno": (30, 70, 190, 255)}
 _IRIS_ATUAL = ["terra"]                                         # cenário v2 (céu com profundidade, luz nos astros)
 
 
@@ -534,7 +534,7 @@ def _primeiro_plano(img: Image.Image, t: float, n: int) -> None:
 BORDA_COR = {"terra": (110, 180, 255), "lua": (200, 210, 230), "marte": (255, 150, 110), "marte_azul": (120, 180, 255),
              "jupiter": (255, 210, 160), "saturno": (255, 225, 170), "terra2": (150, 255, 160), "terra_616": (255, 120, 90),
              "terra_mutante": (255, 220, 90), "terra_quarteto": (140, 190, 255), "terra_teia": (230, 235, 255), "plutao": (240, 215, 190),
-             "venus": (255, 210, 130), "mercurio": (210, 205, 200)}
+             "venus": (255, 210, 130), "mercurio": (210, 205, 200), "netuno": (120, 170, 255)}
 
 
 def _iluminar(a: Image.Image, nome: str, R: int) -> Image.Image:
@@ -582,7 +582,7 @@ def _piscada(t: float, n: int) -> float:
 
 NOMES = {"terra": "terra", "lua": "lua", "sol": "sol", "gigante": "gigante", "marte": "marte", "outra terra": "terra2", "outra": "terra2", "vingadores": "terra_616", "mutante": "terra_mutante", "quarteto": "terra_quarteto", "latveria": "terra2", "teia": "terra_teia",
          "júpiter": "jupiter", "jupiter": "jupiter", "saturno": "saturno", "plutão": "plutao", "plutao": "plutao",
-         "vênus": "venus", "venus": "venus", "mercúrio": "mercurio", "mercurio": "mercurio"}
+         "vênus": "venus", "venus": "venus", "mercúrio": "mercurio", "mercurio": "mercurio", "netuno": "netuno"}
 
 
 def q_conversa(img: Image.Image, cena: dict, t: float, dur: float, n: int, p=None) -> None:
@@ -790,6 +790,81 @@ def _extras_aberto(img: Image.Image, cena: dict, t: float, dur: float) -> None:
         tx, ty = tx / L, ty / L
         s_ = aR * 0.12
         d.polygon([(hx + tx * s_, hy + ty * s_), (hx - ty * s_ * 0.6, hy + tx * s_ * 0.6), (hx + ty * s_ * 0.6, hy - tx * s_ * 0.6)], fill=(70, 220, 255, 240))
+    if cena.get("ventos"):                                 # ventos de Netuno: faixas de nuvem branca riscando o disco, bem rápido
+        rnd = random.Random(21)
+        for k in range(16):
+            lat = rnd.uniform(-0.75, 0.75)
+            meia = aR * math.sqrt(max(0.0, 1 - lat * lat)) * 0.95
+            y = ay + lat * aR
+            f = (t * (0.9 + 0.5 * rnd.random()) + rnd.random()) % 1.0
+            x = ax + meia - f * meia * 2.4                           # sopram para o oeste (para a esquerda)
+            L = aR * (0.25 + 0.3 * rnd.random())
+            x0_, x1_ = max(ax - meia, x), min(ax + meia, x + L)
+            if x1_ > x0_:
+                d.line((x0_, y, x1_, y), fill=(235, 245, 255, int(200 * math.sin(math.pi * f))), width=max(4, int(aR * 0.025)))
+        for k in range(8):                                         # e o vento passando por fora, na tela
+            f = (t * 1.6 + k / 8) % 1.0
+            y = ay + (k / 7 - 0.5) * aR * 2.6
+            x = W * (1.1 - 1.3 * f)
+            d.line((x, y, x + aR * 0.6, y), fill=(160, 210, 255, int(150 * math.sin(math.pi * f))), width=6)
+    if cena.get("voyager"):                                # a sonda passando pelo planeta e indo embora, menor a cada instante
+        g = min(1.0, t / max(0.5, dur * 0.9))
+        x0, y0 = -80, ay - aR * 1.6
+        x1, y1 = W + 120, ay - aR * 0.2 - aR * 1.9
+        mx, my = ax + aR * 0.2, ay - aR * 1.25                      # passa por cima do polo norte (como em 1989)
+        bx = (1 - g) ** 2 * x0 + 2 * (1 - g) * g * mx + g * g * x1
+        by = (1 - g) ** 2 * y0 + 2 * (1 - g) * g * my + g * g * y1
+        for j in range(24):                                        # rastro pontilhado
+            gj = g * j / 24
+            px = (1 - gj) ** 2 * x0 + 2 * (1 - gj) * gj * mx + gj * gj * x1
+            py = (1 - gj) ** 2 * y0 + 2 * (1 - gj) * gj * my + gj * gj * y1
+            d.ellipse((px - 4, py - 4, px + 4, py + 4), fill=(255, 214, 60, 170))
+        s = 1.25 - 0.55 * g
+        d.ellipse((bx - 46 * s, by - 46 * s, bx + 46 * s, by + 46 * s), fill=(235, 235, 240, 255), outline=(150, 150, 160), width=4)  # antena
+        d.ellipse((bx - 14 * s, by - 14 * s, bx + 14 * s, by + 14 * s), fill=(180, 180, 190, 255))
+        d.rectangle((bx - 20 * s, by + 40 * s, bx + 20 * s, by + 76 * s), fill=(150, 120, 60, 255))                       # corpo dourado
+        d.line((bx + 20 * s, by + 58 * s, bx + 110 * s, by + 70 * s), fill=(210, 210, 220, 255), width=max(3, int(5 * s)))   # braço
+        d.line((bx - 20 * s, by + 58 * s, bx - 90 * s, by + 96 * s), fill=(210, 210, 220, 255), width=max(3, int(5 * s)))
+    if cena.get("luz"):                                    # a luz do Sol saindo da esquerda e demorando a chegar
+        glow = Image.new("RGBA", img.size, (0, 0, 0, 0))
+        ImageDraw.Draw(glow).ellipse((-260, ay - 260, 140, ay + 140), fill=(255, 220, 120, 200))
+        img.alpha_composite(glow.filter(ImageFilter.GaussianBlur(60)))
+        g = min(1.0, t / max(0.5, dur * 0.85))
+        xf = 60 + (ax - aR - 60) * g
+        for k in range(3):
+            yy = ay - 60 + k * 60
+            d.line((60, yy, xf, yy + (ay - yy) * 0.3 * g), fill=(255, 226, 90, 210), width=8)
+        d.ellipse((xf - 18, ay - 18, xf + 18, ay + 18), fill=(255, 250, 200, 255))
+    if cena.get("orbita"):                                 # a órbita enorme em volta do Sol: o ponto anda quase nada no tempo da cena
+        rx, ry = W * 0.62, aR * 1.9
+        cx_, cy_ = ax - rx, ay
+        glow = Image.new("RGBA", img.size, (0, 0, 0, 0))
+        ImageDraw.Draw(glow).ellipse((cx_ - 150, cy_ - 150, cx_ + 150, cy_ + 150), fill=(255, 210, 110, 230))
+        img.alpha_composite(glow.filter(ImageFilter.GaussianBlur(45)))
+        d.ellipse((cx_ - 55, cy_ - 55, cx_ + 55, cy_ + 55), fill=(255, 236, 170, 255))
+        for k in range(0, 360, 6):                                  # tracejado (some atrás do planeta)
+            mx_, my_ = cx_ + math.cos(math.radians(k + 1.5)) * rx, cy_ + math.sin(math.radians(k + 1.5)) * ry
+            if math.hypot(mx_ - ax, my_ - ay) > aR * 1.08:
+                d.arc((cx_ - rx, cy_ - ry, cx_ + rx, cy_ + ry), k, k + 3, fill=(120, 200, 255, 220), width=7)
+        ang0 = -math.asin(min(1.0, aR * 1.35 / ry))                 # seta amarela na órbita, logo acima do planeta, andando devagar
+        g = min(1.0, t / max(0.5, dur))
+        pts = [(cx_ + math.cos(ang0 - math.radians(1.5 * j + 3 * g)) * rx, cy_ + math.sin(ang0 - math.radians(1.5 * j + 3 * g)) * ry) for j in range(7)]
+        d.line(pts, fill=(255, 214, 60, 255), width=12)
+        hx, hy = pts[-1]
+        px_, py_ = pts[-2]
+        ux, uy = hx - px_, hy - py_
+        L = math.hypot(ux, uy) or 1
+        ux, uy = ux / L, uy / L
+        d.polygon([(hx + ux * 34, hy + uy * 34), (hx - uy * 22, hy + ux * 22), (hx + uy * 22, hy - ux * 22)], fill=(255, 214, 60, 255))
+        fnt = ImageFont.truetype(str(FONTE), 46)
+        d.text((cx_ + 10, cy_ + 80), "SOL", font=fnt, fill=(255, 230, 160, 230))
+    if cena.get("contas"):                                 # as contas que acharam o planeta antes de alguém ver
+        fnt = ImageFont.truetype(str(FONTE), 60)
+        pos = [(0.06, 0.13), (0.55, 0.12), (0.12, 0.24), (0.62, 0.24), (0.08, 0.35), (0.7, 0.35), (0.35, 0.19)]
+        for k, txt in enumerate(["F = G·M·m/r²", "x²", "a³/T²", "π", "= ?", "÷", "+"]):
+            x, y = W * pos[k][0], H * pos[k][1] - (t * 18 + k * 9) % 40
+            alfa = int(210 * min(1.0, max(0.0, t * 2 - k * 0.2)))
+            d.text((x, y), txt, font=fnt, fill=(230, 240, 255, alfa))
     if cena.get("pedra"):
         x0, y0, x1, y1 = cena["pedra"]
         x, y = x0 + (x1 - x0) * u, y0 + (y1 - y0) * u

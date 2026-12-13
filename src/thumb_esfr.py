@@ -352,6 +352,12 @@ def arte(r: dict, W: int = 1080, H: int = 1920) -> Image.Image:
         _catatumbo_thumb(img, W, H)
     elif tipo == "conversa_venus":
         _conversa_venus_thumb(img, W, H)
+    elif tipo == "conversa_netuno":
+        _conversa_netuno_thumb(img, W, H)
+    elif tipo == "tubarao_velho":
+        _tubarao_velho_thumb(img, W, H)
+    elif tipo == "son_doong":
+        _son_doong_thumb(img, W, H)
     elif tipo == "tardigrado":
         _tardigrado_thumb(img, W, H)
     elif tipo == "hyperion":
@@ -1606,6 +1612,78 @@ def _catatumbo_thumb(img, W, H):
     d = ImageDraw.Draw(img)
     _seta(d, int(W * 0.98), int(H * 0.44), int(W * 0.84), int(H * 0.34), larg=26)
     _numero_selo(d, W, H, "300 NOITES", "COM RAIOS POR ANO: O RECORDE", int(H * 0.66), int(H * 0.77))
+
+
+def _conversa_netuno_thumb(img, W, H):
+    """"Os astros conversam" (Netuno sozinho desde 1989): Netuno enorme chorando, a sonda pequenininha indo embora
+    lá no alto com o rastro, a Terra pequena e longe em choque, a seta vermelha, UM número (1 VISITA) e o selo."""
+    from .astros_falam import astro, rosto, _IRIS_ATUAL
+    R, cx, cy = int(W * 0.31), int(W * 0.44), int(H * 0.52)
+    glow = Image.new("RGBA", img.size, (0, 0, 0, 0))
+    ImageDraw.Draw(glow).ellipse((cx - R * 1.45, cy - R * 1.45, cx + R * 1.45, cy + R * 1.45), fill=(60, 120, 255, 110))
+    img.alpha_composite(glow.filter(ImageFilter.GaussianBlur(R * 0.3)))
+    s = astro("netuno", R)
+    img.alpha_composite(s, (cx - s.width // 2, cy - s.height // 2))
+    _IRIS_ATUAL[0] = "netuno"
+    rosto(img, cx, cy, R, "triste", (0.5, -0.5))
+    _IRIS_ATUAL[0] = "terra"
+    cam = Image.new("RGBA", img.size, (0, 0, 0, 0))
+    d = ImageDraw.Draw(cam)
+    bx, by = int(W * 0.86), int(H * 0.30)                         # a sonda indo embora, com o rastro passando perto dele
+    for j in range(22):
+        f = j / 21
+        px = cx - R * 0.9 + (bx - (cx - R * 0.9)) * f
+        py = cy - R * 1.15 - (cy - R * 1.15 - by) * f ** 1.6
+        d.ellipse((px - 5, py - 5, px + 5, py + 5), fill=(255, 214, 60, 200))
+    s_ = 0.9
+    d.ellipse((bx - 46 * s_, by - 46 * s_, bx + 46 * s_, by + 46 * s_), fill=(235, 235, 240, 255), outline=(150, 150, 160), width=4)
+    d.ellipse((bx - 14 * s_, by - 14 * s_, bx + 14 * s_, by + 14 * s_), fill=(180, 180, 190, 255))
+    d.rectangle((bx - 20 * s_, by + 40 * s_, bx + 20 * s_, by + 76 * s_), fill=(150, 120, 60, 255))
+    d.line((bx + 20 * s_, by + 58 * s_, bx + 110 * s_, by + 70 * s_), fill=(210, 210, 220, 255), width=5)
+    d.line((bx - 20 * s_, by + 58 * s_, bx - 90 * s_, by + 96 * s_), fill=(210, 210, 220, 255), width=5)
+    img.alpha_composite(cam)
+    tx, ty, r2 = int(W * 0.13), int(H * 0.33), int(W * 0.06)       # a Terra lá longe
+    tr = astro("terra", r2)
+    img.alpha_composite(tr, (tx - tr.width // 2, ty - tr.height // 2))
+    rosto(img, tx, ty, r2, "choque", (0.6, 0.4))
+    d = ImageDraw.Draw(img)
+    _seta(d, int(W * 0.98), int(H * 0.60), int(cx + R * 0.8), int(cy + R * 0.45), larg=24)
+    _numero_selo(d, W, H, "1 VISITA", "SÓ UMA SONDA FOI ATÉ LÁ", int(H * 0.69), int(H * 0.80))
+
+
+def _tubarao_velho_thumb(img, W, H):
+    """O tubarão-da-Groenlândia: o bicho enorme passando sob o gelo, você pequeno com medo mergulhando embaixo,
+    a seta vermelha nele, "272 ANOS" e o selo "O VERTEBRADO QUE VIVE MAIS"."""
+    from . import voce
+    rgb = Image.new("RGB", (voce.W, voce.H))
+    d = ImageDraw.Draw(rgb, "RGBA")
+    voce._mar_artico(rgb, d, 0.5)
+    d = ImageDraw.Draw(rgb, "RGBA")
+    voce._tubarao_bicho(d, voce.W * 0.7, voce.H * 0.44, voce.W * 1.3, 0.3, olha=-1)
+    voce._ESTILO["_n"] = 0
+    voce._pessoa(d, voce.W * 0.8, voce.H * 0.66, 250, (245, 247, 252), 0.4, "tremendo", fundo=(8, 18, 46))
+    rgb = rgb.resize((W, H)) if (W, H) != rgb.size else rgb
+    img.paste(rgb.convert("RGBA"))
+    d = ImageDraw.Draw(img)
+    _seta(d, int(W * 0.6), int(H * 0.3), int(W * 0.24), int(H * 0.4), larg=26)
+    _numero_selo(d, W, H, "272 ANOS", "O VERTEBRADO QUE VIVE MAIS", int(H * 0.69), int(H * 0.80))
+
+
+def _son_doong_thumb(img, W, H):
+    """Son Doong: o salão gigante com a luz entrando pelo buraco do teto, a selva e a nuvem lá dentro, você
+    minúsculo e com medo na beira do rio, a seta vermelha em você, "200 M" e o selo do prédio de 40 andares."""
+    from . import voce
+    rgb = Image.new("RGB", (voce.W, voce.H))
+    d = ImageDraw.Draw(rgb, "RGBA")
+    voce._caverna_salao(rgb, d, 0.8, nuvem=0.8, abertura=(0.58, 0.3))
+    d = ImageDraw.Draw(rgb, "RGBA")
+    voce._ESTILO["_n"] = 0
+    voce._pessoa(d, voce.W * 0.2, voce.H * 0.725, 150, (245, 247, 252), 0.4, "tremendo", fundo=(8, 18, 46))
+    rgb = rgb.resize((W, H)) if (W, H) != rgb.size else rgb
+    img.paste(rgb.convert("RGBA"))
+    d = ImageDraw.Draw(img)
+    _seta(d, int(W * 0.5), int(H * 0.56), int(W * 0.26), int(H * 0.63), larg=24)
+    _numero_selo(d, W, H, "200 M", "CABE UM PRÉDIO DE 40 ANDARES", int(H * 0.73), int(H * 0.843))
 
 
 def _numero_selo(d, W, H, num, selo, y_num, y_selo, x_num=None):

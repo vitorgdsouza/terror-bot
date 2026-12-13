@@ -67,6 +67,8 @@ Ciência (paleta "ciencia", canal E Se Fosse Real?):
   andorinha    a andorinha-do-ártico (96 mil km num ano); você no penhasco e as aves passando ("pergunta"); modos "apresenta", "rastreador" ("ate"), "mapa" ("de"/"ate" 0 a 1 da rota ida e volta), "compara" ("itens"), "anos" ("ate"), "lua" ("ate" viagens), "recorde"; "medida"
   cachoeira    a maior cachoeira do mundo, no fundo do mar (Estreito da Dinamarca); você mergulhando na beira da encosta ("pergunta"); modos "superficie", "mapa", "queda", "compara", "vazao", "niagara" ("ate"), "densidade", "afunda", "devagar", "sonda"; "medida"
   catatumbo    o relâmpago do Catatumbo (Lago de Maracaibo), o lugar com mais raios do mundo; você na palafita ("pergunta"); modos "mapa", "noites" ("ate"), "horas", "minuto" ("ate"), "km2" ("ate"), "compara", "montanhas" ("ventos"), "nuvem", "farol", "apagou"; "medida"
+  tubarao      o tubarão-da-Groenlândia (o vertebrado que vive mais); você mergulhando sob o gelo e ele passando ("pergunta"); modos "mapa", "redes" ("ate"), "olho", "idade" ("de"/"ate"), "regua", "adulto" ("ate"), "compara", "recorde", "linha", "cego"; "medida"
+  son_doong    Son Doong (Vietnã), a maior caverna do mundo; você no salão com a selva e a nuvem ("pergunta"); modos "mapa", "entrada", "equipe", "altura", "predio" ("ate"), "aviao", "selva", "nuvem" ("explica"), "muralha"; "medida"
   tornado      o tornado mais largo já registrado (El Reno, Oklahoma, 2013); você na planície e o funil vindo ("pergunta"); modos "mapa", "cresce", "largura" ("campos" + "ate"), "radar", "curva", "estrada", "nota" ("de"/"para"), "campo", "recorde"; "medida"
 Em qualquer cena: "foco": [x, y, zoom] (close fixo), "seguir": true (close acompanhando quem cai, no terra_corte), "alerta": true (borda vermelha piscando), "susto": true (tremor), "texto_topo": "aviso no alto".
 """
@@ -11291,3 +11293,517 @@ def _catatumbo(img, cena, t, dur, n, p):
 
 
 QUADROS.update({"catatumbo": _catatumbo})
+
+
+# ---------------------------------------------------------------- tubarão-da-Groenlândia (o vertebrado que vive mais)
+def _mar_artico(img, d, t, gelo=True, fundo=False):
+    """O mar gelado do Ártico por dentro: azul-acinzentado escuro, a placa de gelo rachada em cima com a luz
+    passando pelas frestas, neve marinha caindo devagar e (opcional) o fundo de lama lá embaixo."""
+    img.paste(_gradiente([(70, 120, 150), (26, 64, 96), (10, 30, 56), (4, 12, 28)]), (0, 0))
+    if gelo:
+        for k in range(5):                                           # luz entrando pelas rachaduras
+            x = W * (0.1 + k * 0.21) + math.sin(t * 0.3 + k) * 20
+            d.polygon([(x, H * 0.09), (x + 40, H * 0.09), (x + 220, H * 0.75), (x + 120, H * 0.75)], fill=(190, 230, 255, 16))
+        pts = [(x, H * (0.075 + 0.012 * math.sin(x * 0.02) + 0.008 * math.sin(x * 0.051))) for x in range(-20, W + 40, 20)]
+        d.polygon([(-20, 0), (W + 40, 0)] + pts[::-1], fill=(214, 232, 242))
+        d.line(pts, fill=(160, 200, 225), width=6)
+        for k in range(6):                                           # blocos de gelo boiando por baixo
+            rnd = random.Random(k + 14000)
+            x = rnd.random() * W
+            y = H * (0.09 + 0.02 * rnd.random())
+            _el(d, x, y, 60 + 60 * rnd.random(), 16, fill=(190, 220, 236, 200))
+        for k in range(4):                                           # rachaduras escuras na placa
+            x = W * (0.15 + k * 0.22)
+            d.line((x, 0, x + 20, H * 0.04, x - 10, H * 0.07), fill=(120, 160, 190), width=4)
+    for k in range(70):                                              # neve marinha
+        rnd = random.Random(k + 14100)
+        x = (rnd.random() * W + math.sin(t * 0.5 + k) * 10) % W
+        y = (rnd.random() * H + t * 18 * (0.5 + rnd.random())) % H
+        r = 2 + 2.5 * rnd.random()
+        _el(d, x, y, r, r, fill=(225, 238, 250, 90))
+    if fundo:
+        pts = [(x, H * (0.9 + 0.015 * math.sin(x * 0.01))) for x in range(-20, W + 40, 40)]
+        d.polygon(pts + [(W + 40, H), (-20, H)], fill=(30, 34, 36))
+
+
+def _tubarao_bicho(d, x, y, comp, t=0.0, olha=1, cor=(82, 84, 88), olho_turvo=False):
+    """Tubarão-da-Groenlândia de lado: corpo grosso e roliço, focinho curto e arredondado, duas dorsais pequenas
+    lá atrás, nenhuma "barbatana de filme", cauda com o lobo de cima maior, olhinho pequeno e 5 fendas das
+    brânquias. Nada rápido: a cauda balança devagar. "olha" 1 = cabeça para a direita."""
+    n = 44
+    sup, inf = [], []
+    for k in range(n + 1):
+        s = k / n                                                    # 0 = cauda, 1 = focinho
+        px = x + olha * (s - 0.5) * comp
+        onda = math.sin(t * 1.1 - s * 3.0) * comp * 0.02 * (1 - s) ** 2
+        if s < 0.55:
+            esp = comp * 0.1 * (0.18 + 0.82 * (s / 0.55) ** 0.9)
+        else:                                                        # focinho curto e redondo
+            q = (s - 0.55) / 0.45
+            esp = comp * 0.1 * math.sqrt(max(0.0, 1 - q ** 6)) * (1 - 0.15 * q)
+        esp = max(comp * 0.012, esp)
+        sup.append((px, y + onda - esp * 0.85))
+        inf.append((px, y + onda + esp * 0.85))
+    clara = tuple(min(255, int(v * 1.28)) for v in cor)
+    escura = tuple(int(v * 0.6) for v in cor)
+    cx0, cy0 = sup[0][0], (sup[0][1] + inf[0][1]) / 2                # cauda: lobo de cima maior
+    bat = math.sin(t * 1.1) * comp * 0.04
+    d.polygon([(cx0 + olha * comp * 0.02, cy0 - comp * 0.01), (cx0 - olha * comp * 0.1, cy0 - comp * 0.13 + bat),
+               (cx0 - olha * comp * 0.08, cy0 - comp * 0.09 + bat), (cx0, cy0 + comp * 0.01)], fill=escura)
+    d.polygon([(cx0 + olha * comp * 0.02, cy0), (cx0 - olha * comp * 0.06, cy0 + comp * 0.08 + bat * 0.6),
+               (cx0 - olha * comp * 0.03, cy0 + comp * 0.05 + bat * 0.6)], fill=escura)
+    for i, (dh, dw) in ((int(n * 0.42), (0.06, 0.05)), (int(n * 0.24), (0.045, 0.04))):   # duas dorsais pequenas
+        d.polygon([(sup[i][0] + olha * comp * 0.02, sup[i][1] + 4), (sup[i][0] - olha * comp * dw * 0.4, sup[i][1] - comp * dh),
+                   (sup[i][0] - olha * comp * dw, sup[i][1] + 4)], fill=escura)
+    d.polygon(sup + inf[::-1], fill=cor)
+    meio = [(p_[0], p_[1] - (p_[1] - s_[1]) * 0.3) for p_, s_ in zip(inf, sup)]          # barriga um pouco mais clara
+    d.polygon(inf[::-1] + meio, fill=tuple(int(v * 1.1) for v in cor))
+    d.line(sup[4:-2], fill=clara, width=max(3, int(comp * 0.006)))                       # brilho do dorso
+    for k in range(40):                                              # pintinhas e manchas (pele áspera)
+        rnd = random.Random(k + 14200)
+        i = int((0.1 + 0.85 * rnd.random()) * n)
+        mx = sup[i][0]
+        my = sup[i][1] + (inf[i][1] - sup[i][1]) * (0.12 + 0.6 * rnd.random())
+        _el(d, mx, my, comp * 0.006, comp * 0.004, fill=(50, 50, 54, 120) if k % 2 else (130, 130, 136, 90))
+    i = int(n * 0.6)                                                 # peitoral
+    fx, fy = inf[i][0], inf[i][1] - comp * 0.01
+    bal = math.sin(t * 0.9) * comp * 0.015
+    d.polygon([(fx, fy), (fx - olha * comp * 0.09, fy + comp * 0.06 + bal), (fx - olha * comp * 0.05, fy + comp * 0.065 + bal),
+               (fx + olha * comp * 0.03, fy)], fill=escura)
+    for k in range(5):                                               # fendas das brânquias
+        i = int(n * (0.7 + k * 0.025))
+        gx = sup[i][0]
+        d.line((gx, sup[i][1] + (inf[i][1] - sup[i][1]) * 0.35, gx - olha * comp * 0.005, sup[i][1] + (inf[i][1] - sup[i][1]) * 0.7),
+               fill=escura, width=max(2, int(comp * 0.004)))
+    i = int(n * 0.9)                                                 # olho pequeno
+    ox, oy = sup[i][0], sup[i][1] + (inf[i][1] - sup[i][1]) * 0.38
+    ro = comp * 0.011
+    _el(d, ox, oy, ro, ro, fill=(160, 190, 190) if olho_turvo else (20, 26, 30))
+    if not olho_turvo:
+        _el(d, ox + olha * ro * 0.3, oy - ro * 0.3, ro * 0.35, ro * 0.35, fill=(220, 240, 240))
+    j = int(n * 0.97)                                                # boca embaixo do focinho
+    d.arc((sup[j][0] - olha * comp * 0.07 - comp * 0.035, inf[j][1] - comp * 0.035, sup[j][0] - olha * comp * 0.07 + comp * 0.035, inf[j][1] + comp * 0.005),
+          10, 170, fill=escura, width=max(3, int(comp * 0.005)))
+    return ox, oy
+
+
+def _groenlandia_mapa(d, t, p):
+    """Mapa do Atlântico Norte e do Ártico: a Groenlândia branca no meio, a Islândia, a Noruega à direita e o
+    ponto pulsando na água fria onde o tubarão vive."""
+    d.rectangle((0, 0, W, H), fill=(26, 74, 120))
+    for k in range(10):                                              # gelo do Ártico no topo
+        d.rectangle((0, k * H * 0.012, W, (k + 1) * H * 0.012), fill=(230 - k * 6, 240 - k * 4, 248))
+    gr = [(W * 0.18, H * 0.12), (W * 0.5, H * 0.1), (W * 0.6, H * 0.18), (W * 0.56, H * 0.3), (W * 0.5, H * 0.42),
+          (W * 0.42, H * 0.52), (W * 0.36, H * 0.48), (W * 0.3, H * 0.36), (W * 0.2, H * 0.26)]
+    d.polygon([(x + 10, y + 12) for x, y in gr], fill=(16, 50, 84))
+    d.polygon(gr, fill=(240, 246, 250), outline=(180, 210, 230))
+    _el(d, W * 0.7, H * 0.5, 70, 40, fill=(140, 160, 120))           # Islândia
+    d.polygon([(W * 0.86, H * 0.2), (W, H * 0.16), (W, H * 0.6), (W * 0.9, H * 0.58), (W * 0.84, H * 0.4)], fill=(130, 150, 110))
+    pul = 1 + 0.25 * math.sin(t * 5)
+    for (px, py) in ((W * 0.66, H * 0.32), (W * 0.3, H * 0.6)):
+        _el(d, px, py, 46 * pul, 46 * pul, outline=p["acento"], width=10)
+        _el(d, px, py, 14, 14, fill=p["acento"])
+    _centro_texto(d, W * 0.4, H * 0.28, "GROENLÂNDIA", _f(50), (30, 60, 90))
+    _centro_texto(d, W * 0.72, H * 0.56, "ISLÂNDIA", _f(38), (230, 240, 230))
+    _centro_texto(d, W * 0.5, H * 0.68, "ATLÂNTICO NORTE", _f(54), (200, 230, 255))
+    _centro_texto(d, W * 0.5, H * 0.04 + 30, "ÁRTICO", _f(54), (40, 70, 110))
+
+
+def _tubarao(img, cena, t, dur, n, p):
+    """O tubarão-da-Groenlândia, o vertebrado que vive mais. Sem modo: você mergulhando sob o gelo e o tubarão
+    enorme passando devagar ("pergunta"). Modos: "mapa", "redes" (o barco com a rede e as fêmeas contando até
+    "ate"), "olho" (close no olho com o miolo brilhando e o carbono), "idade" (o contador subindo até "ate" e a
+    faixa "de"/"a"; "medida"), "regua" (a régua: menos de 1 cm por ano), "adulto" (as velas acendendo até "ate"),
+    "compara" (a baleia de 211 anos x o tubarão de 272 a 512), "cego" (o olho turvo no escuro), "linha" (a linha do
+    tempo desde 1750 com ele nadando), "recorde" (o troféu). "medida" e "rotulo" em todos."""
+    d = ImageDraw.Draw(img, "RGBA")
+    modo = cena.get("modo", "")
+    u = t / max(0.1, dur)
+    if modo == "mapa":
+        _groenlandia_mapa(d, t, p)
+    elif modo == "redes":
+        img.paste(_gradiente([(150, 180, 205), (200, 214, 226)], 0, int(H * 0.2)), (0, 0))
+        img.paste(_gradiente([(40, 90, 120), (8, 26, 50)], int(H * 0.2), H), (0, int(H * 0.2)))
+        d = ImageDraw.Draw(img, "RGBA")
+        _barco(d, W * 0.32 + math.sin(t * 0.6) * 10, H * 0.2, 210, t, gente=2, cor=(170, 60, 50))
+        d.line((W * 0.42, H * 0.2, W * 0.62, H * 0.42), fill=(220, 220, 200), width=4)
+        for i in range(9):                                           # a rede
+            d.line((W * 0.5 + i * 30, H * 0.4, W * 0.48 + i * 34, H * 0.56), fill=(200, 200, 180, 160), width=3)
+        for j in range(5):
+            d.line((W * 0.5, H * 0.4 + j * 32, W * 0.78, H * 0.4 + j * 32 + 4), fill=(200, 200, 180, 160), width=3)
+        tot = int(cena.get("ate", 28))
+        cont = int(round(tot * _suave(u / 0.8)))
+        for k in range(cont):                                        # cada fêmea vira um tubarãozinho na grade
+            col, lin = k % 4, k // 4
+            _tubarao_bicho(d, W * (0.16 + col * 0.22), H * (0.6 + lin * 0.017) - 0 * lin, 170, t + k, olha=1)
+        d.rounded_rectangle((W * 0.25, H * 0.43, W * 0.75, H * 0.51), radius=24, fill=(8, 18, 46, 210))
+        _centro_texto(d, W * 0.5, H * 0.47, f"{cont} FÊMEAS", _f(76), p["acento"])
+    elif modo in ("olho", "cego"):
+        _mar_artico(img, d, t, gelo=False)
+        d = ImageDraw.Draw(img, "RGBA")
+        comp = W * 2.6 * (1 + 0.2 * _suave(u))                       # close na cabeça: o olho fica em ~60% da largura
+        ox, oy = _tubarao_bicho(d, W * 0.6 - 0.4 * comp, H * 0.4, comp, t, olha=1, olho_turvo=(modo == "cego"))
+        dx = W * 0.6 - ox
+        if abs(dx) > 4:                                              # acerta a posição pelo olho de verdade
+            _mar_artico(img, d, t, gelo=False)
+            d = ImageDraw.Draw(img, "RGBA")
+            ox, oy = _tubarao_bicho(d, W * 0.6 - 0.4 * comp + dx, H * 0.4, comp, t, olha=1, olho_turvo=(modo == "cego"))
+        if modo == "olho":
+            g = _suave(u / 0.6)
+            for k in range(5, 0, -1):
+                _el(d, ox, oy, 40 + k * 22 * g, 40 + k * 22 * g, fill=(255, 214, 60, 22))
+            _el(d, ox, oy, 26, 26, fill=(255, 226, 120, int(255 * g)))
+            for k in range(6):                                       # átomos de carbono girando
+                a = t * 1.5 + k * math.pi / 3
+                ax_, ay_ = ox + math.cos(a) * 190, oy + math.sin(a) * 120
+                _el(d, ax_, ay_, 26, 26, fill=(60, 60, 70, int(230 * g)), outline=(255, 214, 60, int(230 * g)), width=4)
+                _centro_texto(d, ax_, ay_, "C", _f(28, True), (255, 255, 255))
+            _centro_texto(d, W * 0.5, H * 0.62, "CARBONO-14", _f(64), p["acento"])
+        else:
+            d.rectangle((0, 0, W, H), fill=(0, 0, 0, int(120 * _suave(u / 0.5))))
+            _el(d, ox, oy, 120, 120, outline=(255, 255, 255, 160), width=6)
+            _centro_texto(d, W * 0.5, H * 0.62, "QUASE CEGO", _f(70), p["acento"])
+    elif modo == "idade":
+        _mar_artico(img, d, t)
+        d = ImageDraw.Draw(img, "RGBA")
+        comp = W * 0.95
+        _tubarao_bicho(d, W * 0.5, H * 0.3, comp, t, olha=1)
+        ab = _suave(u / 0.5)
+        yr = H * 0.4
+        meia = comp / 2 * ab
+        d.line((W / 2 - meia, yr, W / 2 + meia, yr), fill=p["acento"], width=10)
+        for s_ in (-1, 1):
+            d.line((W / 2 + s_ * meia, yr - 26, W / 2 + s_ * meia, yr + 26), fill=p["acento"], width=10)
+        de, ate = int(cena.get("de", 272)), int(cena.get("ate", 512))
+        cont = int(de * _suave(u / 0.55))
+        d.rounded_rectangle((W * 0.12, H * 0.47, W * 0.88, H * 0.66), radius=30, fill=(8, 18, 46, 215))
+        _centro_texto(d, W * 0.5, H * 0.53, f"{cont} ANOS", _f(110), p["acento"])
+        if u > 0.6:
+            _centro_texto(d, W * 0.5, H * 0.61, f"A {ate} ANOS", _f(64), p["fig"])
+    elif modo == "regua":
+        _mar_artico(img, d, t)
+        d = ImageDraw.Draw(img, "RGBA")
+        x0, x1, y = W * 0.1, W * 0.9, H * 0.52
+        d.rounded_rectangle((x0, y - 50, x1, y + 50), radius=12, fill=(240, 214, 120))
+        for k in range(41):
+            xx = x0 + (x1 - x0) * k / 40
+            d.line((xx, y - 50, xx, y - (10 if k % 10 else 30)), fill=(60, 50, 30), width=4 if k % 10 else 6)
+        g = _suave(u / 0.85)
+        _tubarao_bicho(d, x0 + W * 0.22 + 0.4 * g * (x1 - x0) / 40, H * 0.36, W * 0.62, t, olha=1)
+        _seta_simples(d, x1 - 140, y + 100, x1 - 140 + 60 * g + 1, y + 100, p["acento"], 12)
+        _centro_texto(d, W * 0.5, H * 0.64, "MENOS DE 1 CM POR ANO", _f(62), p["acento"])
+    elif modo == "adulto":
+        _mar_artico(img, d, t)
+        d = ImageDraw.Draw(img, "RGBA")
+        tot = int(cena.get("ate", 150))
+        acesas = int(tot * _suave(u / 0.8))
+        cols = 15
+        cw = W * 0.84 / cols
+        for k in range(tot):                                         # 150 velinhas acendendo, uma por ano
+            x, y = W * 0.08 + (k % cols) * cw + cw / 2, H * 0.19 + (k // cols) * H * 0.037
+            d.rectangle((x - 6, y, x + 6, y + cw * 0.55), fill=(240, 240, 250) if k < acesas else (90, 100, 120))
+            if k < acesas:
+                fl = 1 + 0.2 * math.sin(t * 9 + k)
+                _el(d, x, y - 10, 8 * fl, 14 * fl, fill=(255, 190, 60))
+        d.rounded_rectangle((W * 0.2, H * 0.6, W * 0.8, H * 0.69), radius=24, fill=(8, 18, 46, 215))
+        _centro_texto(d, W * 0.5, H * 0.645, f"{acesas} ANOS", _f(84), p["acento"])
+    elif modo == "compara":
+        _mar_artico(img, d, t)
+        d = ImageDraw.Draw(img, "RGBA")
+        d.rectangle((0, H * 0.14, W, H * 0.7), fill=(6, 10, 30, 200))
+        y = H * 0.22
+        esc = W * 0.74 / 512
+        for k, (nome, v, v2) in enumerate((("BALEIA (RECORDE ANTIGO)", 211, None), ("TUBARÃO-DA-GROENLÂNDIA", 272, 512))):
+            cresce = _suave((t - k * 0.4) / max(0.2, dur * 0.5))
+            cor = p["acento"] if k else p["apagado"]
+            d.text((W * 0.12, y), nome, font=_f(44), fill=p["fig"])
+            d.rounded_rectangle((W * 0.12, y + 70, W * 0.12 + max(20, v * esc * cresce), y + 160), radius=20, fill=cor)
+            txt = f"{int(v * cresce)} ANOS"
+            if v2 and cresce > 0.95:
+                for j in range(int((v2 - v) * esc / 30)):                # o resto da faixa, tracejado: até 512
+                    xx = W * 0.12 + v * esc + j * 30
+                    d.rectangle((xx + 6, y + 100, xx + 22, y + 130), fill=cor)
+                txt = f"{v} A {v2} ANOS"
+            d.text((W * 0.12 + 10, y + 175), txt, font=_f(56), fill=cor)
+            y += 360
+    elif modo == "linha":
+        _mar_artico(img, d, t)
+        d = ImageDraw.Draw(img, "RGBA")
+        x0, x1, y = W * 0.1, W * 0.86, H * 0.56
+        g = _suave(u / 0.85)
+        d.line((x0, y, x1, y), fill=(200, 220, 240), width=8)
+        for k, (ano, f) in enumerate((("1750", 0.0), ("1850", 0.37), ("1950", 0.74), ("HOJE", 1.0))):
+            xx = x0 + (x1 - x0) * f
+            d.line((xx, y - 22, xx, y + 22), fill=(200, 220, 240), width=8)
+            _centro_texto(d, xx, y + 60, ano, _f(44), p["fig"] if ano != "1750" else p["acento"])
+        _tubarao_bicho(d, min(W * 0.74, x0 + W * 0.2 + (x1 - x0) * g), y - 130, W * 0.46, t, olha=1)
+        d.line((x0, y, x0 + (x1 - x0) * g, y), fill=p["acento"], width=12)
+        _centro_texto(d, W * 0.5, H * 0.67, "NASCEU ANTES DE 1750", _f(62), p["acento"])
+    elif modo == "recorde":
+        _mar_artico(img, d, t)
+        d = ImageDraw.Draw(img, "RGBA")
+        _tubarao_bicho(d, W * 0.5, H * 0.28, W * 0.9, t, olha=-1)
+        s = 1 + 0.05 * math.sin(t * 3)
+        cx, cy = W * 0.5, H * 0.5
+        _el(d, cx, cy, 120 * s, 120 * s, fill=(255, 196, 36), outline=(200, 140, 20), width=10)
+        _el(d, cx, cy, 80 * s, 80 * s, fill=(255, 222, 110))
+        _centro_texto(d, cx, cy, "1º", _f(90, True), (120, 80, 10))
+        d.polygon([(cx - 90, cy + 90), (cx - 40, cy + 110), (cx - 70, cy + 230), (cx - 120, cy + 200)], fill=(40, 120, 200))
+        d.polygon([(cx + 90, cy + 90), (cx + 40, cy + 110), (cx + 70, cy + 230), (cx + 120, cy + 200)], fill=(40, 120, 200))
+        _centro_texto(d, W * 0.5, H * 0.68, "O VERTEBRADO QUE VIVE MAIS", _f(56), p["acento"])
+    else:                                                            # você mergulhando sob o gelo e ele passando
+        _mar_artico(img, d, t)
+        d = ImageDraw.Draw(img, "RGBA")
+        passa = _suave(u)
+        _tubarao_bicho(d, W * 1.0 - W * 0.55 * passa, H * 0.36, W * 1.7, t, olha=-1)
+        bal = math.sin(t * 2) * 12
+        _pessoa(d, W * 0.5, H * 0.72 + bal, 330, p["fig"], t, "apontando" if cena.get("pergunta") else "tremendo", fundo=p["fundo"])
+        for k in range(5):                                           # bolhas da respiração
+            f = (t * 0.5 + k / 5) % 1
+            _el(d, W * 0.52 + math.sin(f * 9) * 10, H * 0.6 - f * H * 0.2, 8 + 4 * f, 8 + 4 * f, outline=(220, 240, 255, 200), width=3)
+        if cena.get("pergunta"):
+            s = 1 + 0.08 * math.sin(t * 4)
+            _centro_texto(d, W * 0.74, H * 0.56, "?", _f(int(160 * s)), p["acento"])
+    if cena.get("medida"):
+        _rotulo_caixa(d, H * 0.64, str(cena["medida"]).upper(), p)
+    if cena.get("rotulo"):
+        _rotulo_caixa(d, H * 0.14, str(cena["rotulo"]).upper(), p)
+
+
+QUADROS.update({"tubarao": _tubarao})
+
+
+# ---------------------------------------------------------------- Son Doong (Vietnã), a maior caverna do mundo
+def _arvore_selva(d, x, chao, alt, t=0.0, seed=0, luz=1.0):
+    """Árvore de selva: tronco alto e fino com raízes e a copa em bolos de folha (claros do lado da luz)."""
+    rnd = random.Random(seed + 15000)
+    d.polygon([(x - alt * 0.05, chao), (x - alt * 0.02, chao - alt * 0.7), (x + alt * 0.02, chao - alt * 0.7), (x + alt * 0.05, chao)], fill=(70, 56, 40))
+    for k in range(7):                                               # copa
+        a = rnd.uniform(0, math.tau)
+        cx, cy = x + math.cos(a) * alt * 0.18, chao - alt * (0.78 + 0.12 * math.sin(a)) + math.sin(t * 0.8 + k) * 3
+        r = alt * (0.12 + 0.08 * rnd.random())
+        g = int(70 + 60 * luz * rnd.random())
+        _el(d, cx, cy, r, r * 0.8, fill=(20, g + 30, 40))
+        _el(d, cx - r * 0.25, cy - r * 0.3, r * 0.45, r * 0.35, fill=(60, min(255, g + 90), 70, int(160 * luz)))
+
+
+def _caverna_salao(img, d, t, luz=True, selva=True, nuvem=0.0, rio=True, abertura=(0.6, 0.12)):
+    """O salão gigante por dentro: a parede do fundo com textura de rocha, paredes laterais escuras emoldurando, a
+    abertura no teto (dolina) com o céu e as plantas penduradas, o feixe de luz do sol desfocado descendo, a selva
+    densa embaixo dele, estalagmites, o rio no chão e névoa ("nuvem" de 0 a 1). A parte fixa fica em cache."""
+    k_ = ("son_doong", luz, selva, abertura)
+    if k_ not in _cache:
+        base = _gradiente([(58, 54, 48), (40, 38, 34), (26, 25, 23)]).copy().convert("RGB")
+        db = ImageDraw.Draw(base, "RGBA")
+        rnd = random.Random(15300)
+        for k in range(260):                                         # textura da rocha do fundo
+            x, y = rnd.random() * W, rnd.random() * H * 0.75
+            r = 20 + 90 * rnd.random()
+            c = rnd.choice([(80, 74, 64, 40), (20, 20, 18, 50), (100, 94, 80, 25)])
+            _el(db, x, y, r, r * 0.6, fill=c)
+        ax, ay = W * abertura[0], H * abertura[1]
+        buraco = [(ax + math.cos(a) * 250 * (1 + 0.12 * math.sin(a * 5)), ay + math.sin(a) * 105 * (1 + 0.15 * math.cos(a * 3)))
+                  for a in [j * math.tau / 40 for j in range(40)]]
+        if luz:
+            db.polygon(buraco, fill=(170, 215, 245))
+            for k in range(26):                                      # plantas penduradas na borda do buraco
+                a = k * math.tau / 26
+                x0, y0 = ax + math.cos(a) * 240, ay + math.sin(a) * 100
+                db.line((x0, y0, x0 + 6, y0 + 40 + 60 * rnd.random()), fill=(40, 120, 50), width=8)
+                _el(db, x0, y0, 34, 18, fill=(50, 140, 60))
+            feixe = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+            df = ImageDraw.Draw(feixe)
+            for k in range(6):
+                w0, w1 = 230 - k * 25, 380 - k * 40
+                df.polygon([(ax - w0, ay), (ax + w0, ay), (ax + w1 - 80, H * 0.74), (ax - w1 - 80, H * 0.74)], fill=(255, 244, 205, 22))
+            feixe = feixe.filter(ImageFilter.GaussianBlur(30))
+            base.paste(feixe, (0, 0), feixe)
+            db = ImageDraw.Draw(base, "RGBA")
+        else:
+            db.polygon(buraco, fill=(30, 30, 30))
+        for lado in (-1, 1):                                         # paredes laterais irregulares
+            x0 = 0 if lado < 0 else W
+            pts = [(x0, -10)]
+            for j in range(18):
+                y = H * j / 17
+                pts.append((x0 - lado * (W * 0.1 + 60 * math.sin(j * 1.7 + lado) + 30 * math.sin(j * 3.1)), y))
+            pts.append((x0, H + 10))
+            db.polygon(pts, fill=(22, 21, 19))
+            db.line(pts[1:-1], fill=(80, 74, 64), width=8)
+        for x in range(0, W + 30, 36):                               # estalactites no teto
+            if abs(x - ax) < 280:
+                continue
+            hh = 40 + 70 * abs(math.sin(x * 0.07))
+            db.polygon([(x - 16, 0), (x + 16, 0), (x, hh)], fill=(30, 29, 26))
+        if selva:                                                    # a selva densa embaixo da luz
+            for k in range(16):
+                x = ax - 80 + (k - 7.5) * 52 + math.sin(k * 2.1) * 20
+                _arvore_selva(db, x, H * 0.735 + (k % 3) * 6, 300 + 90 * abs(math.sin(k * 1.3)), 0.0, k, 1.0 if luz else 0.3)
+            for k in range(20):
+                _el(db, ax - 80 + (k - 10) * 45, H * 0.725, 60, 30, fill=(30, 100 + (k % 3) * 20, 40))
+        for k in range(7):                                           # estalagmites
+            x = W * (0.06 + 0.15 * k) + rnd.uniform(-20, 20)
+            if selva and abs(x - (ax - 80)) < 400:
+                continue
+            hh = 90 + rnd.random() * 160
+            db.polygon([(x - 30, H * 0.74), (x - 7, H * 0.74 - hh), (x + 7, H * 0.74 - hh), (x + 30, H * 0.74)], fill=(140, 128, 104))
+            db.line((x - 7, H * 0.74 - hh, x - 20, H * 0.74), fill=(170, 158, 130), width=5)
+        db.rectangle((0, H * 0.73, W, H), fill=(48, 44, 38))
+        _cache[k_] = base
+    img.paste(_cache[k_], (0, 0))
+    if rio:
+        pts = [(x, H * (0.8 + 0.008 * math.sin(x * 0.02 + t))) for x in range(-20, W + 40, 30)]
+        d.polygon(pts + [(W + 40, H * 0.88), (-20, H * 0.88)], fill=(40, 104, 112))
+        for k in range(10):
+            x = (k * 130 + t * 40) % (W + 100) - 50
+            d.line((x, H * 0.83, x + 60, H * 0.83), fill=(150, 210, 210, 120), width=3)
+    if nuvem > 0:                                                    # nuvem dentro da caverna
+        for k in range(12):
+            rnd = random.Random(k + 15200)
+            x = (rnd.random() * W + t * 20) % (W + 400) - 200
+            y = H * (0.24 + 0.22 * rnd.random())
+            _el(d, x, y, 220 + 100 * rnd.random(), 60 + 30 * rnd.random(), fill=(230, 236, 240, int(70 * nuvem)))
+
+
+def _vietna_mapa(d, t, p):
+    """Mapa simples do Vietnã (o "S" comprido) com o Mar do Sul da China à direita e o ponto pulsando no centro-norte,
+    no Parque Nacional Phong Nha-Ke Bang, perto da fronteira com o Laos."""
+    d.rectangle((0, 0, W, H), fill=(30, 90, 150))
+    d.polygon([(0, 0), (W * 0.5, 0), (W * 0.42, H * 0.2), (W * 0.36, H * 0.4), (W * 0.5, H * 0.6), (W * 0.4, H * 0.85), (0, H)],
+              fill=(150, 160, 120))                                  # Laos e Camboja (o resto do continente)
+    vn = [(W * 0.36, H * 0.06), (W * 0.62, H * 0.08), (W * 0.6, H * 0.2), (W * 0.48, H * 0.32), (W * 0.56, H * 0.44),
+          (W * 0.66, H * 0.58), (W * 0.62, H * 0.72), (W * 0.48, H * 0.86), (W * 0.4, H * 0.84), (W * 0.48, H * 0.7),
+          (W * 0.52, H * 0.58), (W * 0.42, H * 0.44), (W * 0.36, H * 0.32), (W * 0.42, H * 0.2), (W * 0.32, H * 0.12)]
+    d.polygon([(x + 10, y + 12) for x, y in vn], fill=(20, 60, 100))
+    d.polygon(vn, fill=(110, 170, 90), outline=(230, 240, 210))
+    px, py = W * 0.45, H * 0.3
+    pul = 1 + 0.25 * math.sin(t * 5)
+    _el(d, px, py, 46 * pul, 46 * pul, outline=p["acento"], width=10)
+    _el(d, px, py, 14, 14, fill=p["acento"])
+    _centro_texto(d, W * 0.56, H * 0.5, "VIETNÃ", _f(64), (255, 255, 255))
+    _centro_texto(d, W * 0.2, H * 0.36, "LAOS", _f(46), (60, 70, 50))
+    _centro_texto(d, W * 0.82, H * 0.5, "MAR", _f(46), (200, 230, 255))
+
+
+def _son_doong(img, cena, t, dur, n, p):
+    """Son Doong, a maior caverna do mundo. Sem modo: você entrando no salão com a selva e a nuvem lá dentro
+    ("pergunta"). Modos: "mapa", "entrada" (a boca na encosta da mata soltando névoa), "equipe" (3 lanternas no
+    escuro), "altura" (a régua de 200 m com você minúsculo), "predio" (o prédio subindo até "ate" andares),
+    "aviao" (o avião de passageiros atravessando o salão), "selva" (as árvores na luz; "medida"), "nuvem" (a nuvem
+    se formando; "explica": o calor descendo, batendo no rio e subindo), "muralha" (o paredão de calcita de 90 m)."""
+    d = ImageDraw.Draw(img, "RGBA")
+    modo = cena.get("modo", "")
+    u = t / max(0.1, dur)
+    if modo == "mapa":
+        _vietna_mapa(d, t, p)
+    elif modo == "entrada":
+        img.paste(_gradiente([(150, 190, 210), (220, 230, 220)], 0, int(H * 0.4)), (0, 0))
+        d = ImageDraw.Draw(img, "RGBA")
+        d.polygon([(0, H * 0.3), (W * 0.3, H * 0.18), (W * 0.7, H * 0.22), (W, H * 0.3), (W, H), (0, H)], fill=(40, 90, 50))
+        for k in range(14):
+            _arvore_selva(d, W * (k / 13), H * (0.3 + 0.05 * (k % 3)), 220, t, k + 30)
+        _el(d, W * 0.5, H * 0.58, W * 0.3, H * 0.12, fill=(10, 10, 12))   # a boca escura da caverna
+        for k in range(6):                                           # névoa saindo
+            f = (t * 0.3 + k / 6) % 1
+            _el(d, W * 0.5 + math.sin(k * 2 + t) * 60, H * 0.56 - f * H * 0.2, 160 + 100 * f, 50 + 20 * f, fill=(230, 236, 240, int(110 * (1 - f))))
+        d.rectangle((0, H * 0.7, W, H), fill=(50, 80, 46))
+        _pessoa(d, W * 0.16, H * 0.74, 220, p["fig"], t, "apontando", fundo=p["fundo"])
+    elif modo == "equipe":
+        img.paste(_gradiente([(6, 6, 8), (16, 16, 18)]), (0, 0))
+        d = ImageDraw.Draw(img, "RGBA")
+        for k, x in enumerate((W * 0.25, W * 0.5, W * 0.75)):         # 3 lanternas varrendo o escuro
+            a = math.sin(t * 0.9 + k * 1.7) * 0.5 - 1.57
+            hx, hy = x, H * 0.5
+            L = H * 0.5
+            d.polygon([(hx, hy), (hx + math.cos(a - 0.18) * L, hy + math.sin(a - 0.18) * L), (hx + math.cos(a + 0.18) * L, hy + math.sin(a + 0.18) * L)],
+                      fill=(255, 240, 190, 40))
+            _el(d, hx + math.cos(a) * L, hy + math.sin(a) * L, 90, 60, fill=(140, 130, 110, 120))   # a rocha iluminada lá em cima
+        d.rectangle((0, H * 0.7, W, H), fill=(30, 28, 26))
+        for k, x in enumerate((W * 0.25, W * 0.5, W * 0.75)):
+            _pessoa(d, x, H * 0.7, 230, p["fig"], t + k, "andando", fundo=p["fundo"])
+    elif modo == "altura":
+        _caverna_salao(img, d, t, nuvem=0.3)
+        d = ImageDraw.Draw(img, "RGBA")
+        g = _suave(u / 0.7)
+        y0, y1 = H * 0.72, H * 0.72 - (H * 0.64) * g
+        d.line((W * 0.2, y0, W * 0.2, y1), fill=p["acento"], width=12)
+        for y in (y0, y1):
+            d.line((W * 0.2 - 30, y, W * 0.2 + 30, y), fill=p["acento"], width=12)
+        _pessoa(d, W * 0.3, H * 0.72, 40, p["fig"], t, "parado", fundo=p["fundo"])
+        _centro_texto(d, W * 0.42, (y0 + y1) / 2, f"{int(200 * g)} M", _f(90), p["acento"])
+    elif modo == "predio":
+        _caverna_salao(img, d, t, selva=False)
+        d = ImageDraw.Draw(img, "RGBA")
+        tot = int(cena.get("ate", 40))
+        andares = int(round(tot * _suave(u / 0.75)))
+        ah = H * 0.6 / tot
+        x0, x1 = W * 0.36, W * 0.64
+        for k in range(andares):                                     # o prédio crescendo andar por andar
+            y = H * 0.73 - (k + 1) * ah
+            d.rectangle((x0, y, x1, y + ah - 2), fill=(150, 170, 190))
+            for j in range(5):
+                d.rectangle((x0 + 18 + j * 54, y + ah * 0.25, x0 + 46 + j * 54, y + ah * 0.75), fill=(255, 226, 130) if (j + k) % 3 else (60, 80, 100))
+        d.rounded_rectangle((W * 0.66, H * 0.46, W * 0.96, H * 0.54), radius=20, fill=(8, 18, 46, 215))
+        _centro_texto(d, W * 0.81, H * 0.5, f"{andares} ANDARES", _f(50), p["acento"])
+    elif modo == "aviao":
+        _caverna_salao(img, d, t, nuvem=0.2)
+        d = ImageDraw.Draw(img, "RGBA")
+        ax_ = -W * 0.5 + W * 1.6 * _suave(u)
+        ay_ = H * 0.4
+        comp = W * 0.9
+        d.rounded_rectangle((ax_ - comp / 2, ay_ - 36, ax_ + comp / 2, ay_ + 36), radius=36, fill=(235, 238, 244))
+        d.polygon([(ax_ + comp / 2 - 10, ay_ - 30), (ax_ + comp / 2 + 60, ay_), (ax_ + comp / 2 - 10, ay_ + 30)], fill=(235, 238, 244))
+        d.polygon([(ax_ - 40, ay_), (ax_ + 110, ay_), (ax_ - 90, ay_ + 170)], fill=(200, 206, 216))
+        d.polygon([(ax_ - comp / 2 + 10, ay_), (ax_ - comp / 2 + 90, ay_), (ax_ - comp / 2 + 20, ay_ - 120)], fill=(200, 206, 216))
+        for k in range(12):
+            d.ellipse((ax_ - comp * 0.35 + k * 50, ay_ - 14, ax_ - comp * 0.35 + k * 50 + 20, ay_ + 6), fill=(60, 90, 130))
+    elif modo == "selva":
+        _caverna_salao(img, d, t, nuvem=0.25, abertura=(0.5, 0.08))
+        d = ImageDraw.Draw(img, "RGBA")
+        _pessoa(d, W * 0.2, H * 0.74, 120, p["fig"], t, "apontando", fundo=p["fundo"])
+    elif modo == "nuvem":
+        _caverna_salao(img, d, t, nuvem=_suave(u / 0.7))
+        d = ImageDraw.Draw(img, "RGBA")
+        if cena.get("explica"):
+            g = _suave(u / 0.8)
+            for k in range(3):                                       # o calor de fora descendo pelo buraco
+                f = (t * 0.5 + k / 3) % 1
+                y = H * (0.1 + 0.55 * f)
+                _seta_simples(d, W * 0.62 + (k - 1) * 70, y - 80, W * 0.62 + (k - 1) * 70, y, (255, 150, 70), 14)
+            for k in range(4):                                       # o vapor subindo do rio
+                f = (t * 0.6 + k / 4) % 1
+                x = W * (0.25 + 0.17 * k)
+                _el(d, x, H * 0.8 - f * H * 0.3, 30 + 40 * f, 20 + 20 * f, fill=(230, 240, 250, int(180 * (1 - f))))
+            _centro_texto(d, W * 0.32, H * 0.2, "CALOR DE FORA", _f(48), (255, 190, 140))
+            _centro_texto(d, W * 0.5, H * 0.68, "RIO", _f(48), (190, 230, 230))
+    elif modo == "muralha":
+        img.paste(_gradiente([(10, 10, 12), (26, 26, 26)]), (0, 0))
+        d = ImageDraw.Draw(img, "RGBA")
+        g = _suave(u / 0.7)
+        topo = H * 0.72 - H * 0.55 * g
+        pts = [(x, topo + 30 * math.sin(x * 0.02)) for x in range(-20, W + 40, 30)]
+        d.polygon(pts + [(W + 40, H * 0.72), (-20, H * 0.72)], fill=(150, 138, 110))
+        for k in range(18):                                          # escorridos de calcita
+            x = W * k / 17
+            d.line((x, topo + 40, x + 10, H * 0.72), fill=(120, 108, 84), width=12)
+            d.line((x + 18, topo + 40, x + 22, H * 0.72), fill=(190, 176, 140), width=5)
+        d.rectangle((0, H * 0.72, W, H), fill=(40, 38, 34))
+        d.line((W * 0.5, topo, W * 0.5, H * 0.72), fill=(255, 120, 60), width=5)   # a corda
+        _pessoa(d, W * 0.5, H * 0.72 - (H * 0.72 - topo) * 0.5 * g, 70, p["fig"], t, "parado", fundo=p["fundo"])
+        yt = max(H * 0.2, topo - 80)
+        d.rounded_rectangle((W * 0.3, yt - 70, W * 0.7, yt + 70), radius=24, fill=(8, 18, 46, 220))
+        _centro_texto(d, W * 0.5, yt, f"{int(90 * g)} M", _f(90), p["acento"])
+    else:                                                            # você entrando no salão gigante
+        _caverna_salao(img, d, t, nuvem=0.6)
+        d = ImageDraw.Draw(img, "RGBA")
+        _pessoa(d, W * 0.32, H * 0.75, 260, p["fig"], t, "apontando" if cena.get("pergunta") else "tremendo", fundo=p["fundo"])
+        if cena.get("pergunta"):
+            s = 1 + 0.08 * math.sin(t * 4)
+            _centro_texto(d, W * 0.52, H * 0.58, "?", _f(int(160 * s)), p["acento"])
+    if cena.get("medida"):
+        _rotulo_caixa(d, H * 0.64, str(cena["medida"]).upper(), p)
+    if cena.get("rotulo"):
+        _rotulo_caixa(d, H * 0.14, str(cena["rotulo"]).upper(), p)
+
+
+QUADROS.update({"son_doong": _son_doong})

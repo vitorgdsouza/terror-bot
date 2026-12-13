@@ -1,0 +1,93 @@
+{
+  "formato": "voce",
+  "paleta": "ciencia",
+  "parte": "E SE...",
+  "tipo": "historia",
+  "clima": "curioso",
+  "voz": "Puck",
+  "canal": "esfr",
+  "personagem": "explorador",
+  "protagonista": "explorador",
+  "trilha": "propria",
+  "trilha_estilo": "orbita",
+  "trilha_volume": 0.28,
+  "tomadas": 2,
+  "titulo": "E se você entrasse numa caverna com floresta e nuvens lá dentro?",
+  "titulo_youtube": "Essa CAVERNA tem FLORESTA e NUVENS lá dentro ☁️🌳 #shorts",
+  "legenda_post": "A maior caverna do mundo tem selva e nuvens lá dentro ☁️🌳\n\n📍 Hang Son Doong fica no Parque Nacional Phong Nha-Ke Bang, no Vietnã, perto da fronteira com o Laos (Live Science; Atlas Obscura).\n🔦 Um morador achou a entrada por acaso em 1990 e só reencontrou o lugar anos depois; em 2009, uma equipe da Associação Britânica de Pesquisa de Cavernas fez a exploração (Live Science; AccuWeather; Discover Wildlife).\n📏 O teto chega a 200 m de altura, e a caverna tem 150 m de largura e pelo menos 6,5 km de comprimento (Discover Wildlife).\n🏢 Caberia um arranha-céu de mais de 40 andares, e um avião de passageiros gigante passaria voando por alguns trechos (Discover Wildlife; Live Science).\n🌳 Há duas selvas lá dentro, embaixo das aberturas no teto, com árvores de até 50 m (Live Science; AccuWeather; Discover Wildlife).\n☁️ A caverna tem o próprio clima: o calor que desce pelas aberturas bate no rio e forma nuvens (AccuWeather).\n🧱 A \"Grande Muralha do Vietnã\" é um paredão de calcita de 90 m (Live Science).\nObs.: algumas fontes dão 1991 como o ano da descoberta (Atlas Obscura); a maioria diz 1990.\n\nVocê acamparia lá dentro? 👇\n\nFontes: Live Science (\"Hang Son Doong: The world's biggest cave...\"); AccuWeather (\"Son Doong cave in Vietnam... has its own weather\"); Atlas Obscura (\"Hang Son Doong\"); Discover Wildlife (\"Hang Son Doong cave\", 2026).\n#ciencia #caverna #vietna #natureza #curiosidades #recorde #lugares #shorts #ese",
+  "thumb_arte": "son_doong",
+  "thumb_texto": "E SE VOCÊ ENTRASSE|NA MAIOR CAVERNA?",
+  "cenas": [
+    {
+      "narracao": "E se você entrasse numa caverna com floresta e nuvens lá dentro?",
+      "quadro": "son_doong",
+      "thumb": true
+    },
+    {
+      "narracao": "Ela existe: Son Doong, no Vietnã, a maior caverna do mundo.",
+      "quadro": "son_doong",
+      "modo": "mapa"
+    },
+    {
+      "narracao": "Um morador achou a entrada em 1990... e depois perdeu o caminho.",
+      "quadro": "son_doong",
+      "modo": "entrada",
+      "rotulo": "1990"
+    },
+    {
+      "narracao": "Só em 2009 uma equipe de exploradores entrou de verdade.",
+      "quadro": "son_doong",
+      "modo": "equipe",
+      "rotulo": "2009"
+    },
+    {
+      "narracao": "O teto chega a 200 metros de altura.",
+      "quadro": "son_doong",
+      "modo": "altura"
+    },
+    {
+      "narracao": "Cabe um prédio de mais de 40 andares lá dentro.",
+      "quadro": "son_doong",
+      "modo": "predio",
+      "ate": 40
+    },
+    {
+      "narracao": "Até um avião de passageiros gigante passaria voando em alguns trechos.",
+      "quadro": "son_doong",
+      "modo": "aviao"
+    },
+    {
+      "narracao": "E lá embaixo tem duas selvas, com árvores de até 50 metros.",
+      "quadro": "son_doong",
+      "modo": "selva",
+      "medida": "ÁRVORES DE ATÉ 50 M"
+    },
+    {
+      "narracao": "Elas crescem embaixo de buracos no teto, por onde entra a luz do sol.",
+      "quadro": "son_doong",
+      "modo": "selva",
+      "rotulo": "A LUZ ENTRA PELO TETO"
+    },
+    {
+      "narracao": "E a caverna faz as próprias nuvens.",
+      "quadro": "son_doong",
+      "modo": "nuvem"
+    },
+    {
+      "narracao": "O calor de fora desce pelos buracos, bate no rio e vira nuvem.",
+      "quadro": "son_doong",
+      "modo": "nuvem",
+      "explica": true
+    },
+    {
+      "narracao": "Tem até uma muralha de calcita com 90 metros.",
+      "quadro": "son_doong",
+      "modo": "muralha"
+    },
+    {
+      "narracao": "Você acamparia uma noite lá dentro?",
+      "quadro": "son_doong",
+      "pergunta": true
+    }
+  ]
+}
