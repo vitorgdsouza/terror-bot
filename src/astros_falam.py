@@ -90,6 +90,13 @@ def astro(nome: str, R: int) -> Image.Image:
         return out
     if nome.startswith("saturno"):                         # Saturno com anéis: "saturno" (abertos), "saturno_fino" (de lado,
         return _saturno(nome, R)                           # como em mar/2025), "saturno_fraco" (anéis sumindo), "saturno_nu"
+    if nome == "eris":                                     # Éris: planeta-anão gelado, quase branco (sem foto de perto: cor de gelo de metano)
+        from .planetas import _globo
+        t = _globo("plutao", R, 3.0, inclina=0.2)
+        a_ = np.asarray(t).astype(np.float32)
+        lum = a_[..., :3].mean(-1, keepdims=True)
+        gelo = np.array([228, 232, 240], np.float32) * (0.45 + lum / 255.0 * 0.75)
+        return Image.fromarray(np.concatenate([gelo.clip(0, 255), a_[..., 3:]], -1).astype("uint8"), "RGBA")
     if nome == "plutao_coracao":                           # Plutão virado com o coração (New Horizons, 2015) bem de frente
         from .planetas import _globo
         return _globo("plutao", R, 12.0, inclina=0.1)
@@ -353,7 +360,7 @@ _V2 = {"on": True}
 IRIS = {"terra": (40, 110, 200, 255), "lua": (110, 115, 140, 255), "marte": (170, 70, 40, 255), "marte_azul": (40, 110, 200, 255),
         "jupiter": (150, 90, 50, 255), "saturno": (170, 130, 60, 255), "terra2": (40, 160, 70, 255), "terra_616": (190, 40, 40, 255),
         "terra_mutante": (210, 160, 20, 255), "terra_quarteto": (40, 110, 220, 255), "terra_teia": (120, 130, 150, 255),
-        "sol": (220, 120, 20, 255), "gigante": (200, 50, 30, 255), "plutao": (120, 80, 60, 255),
+        "sol": (220, 120, 20, 255), "gigante": (200, 50, 30, 255), "plutao": (120, 80, 60, 255), "eris": (90, 120, 170, 255),
         "venus": (200, 120, 30, 255), "mercurio": (110, 105, 100, 255), "netuno": (30, 70, 190, 255)}
 _IRIS_ATUAL = ["terra"]                                         # cenário v2 (céu com profundidade, luz nos astros)
 
@@ -533,7 +540,7 @@ def _primeiro_plano(img: Image.Image, t: float, n: int) -> None:
 
 BORDA_COR = {"terra": (110, 180, 255), "lua": (200, 210, 230), "marte": (255, 150, 110), "marte_azul": (120, 180, 255),
              "jupiter": (255, 210, 160), "saturno": (255, 225, 170), "terra2": (150, 255, 160), "terra_616": (255, 120, 90),
-             "terra_mutante": (255, 220, 90), "terra_quarteto": (140, 190, 255), "terra_teia": (230, 235, 255), "plutao": (240, 215, 190),
+             "terra_mutante": (255, 220, 90), "terra_quarteto": (140, 190, 255), "terra_teia": (230, 235, 255), "plutao": (240, 215, 190), "eris": (225, 235, 255),
              "venus": (255, 210, 130), "mercurio": (210, 205, 200), "netuno": (120, 170, 255)}
 
 
@@ -581,7 +588,7 @@ def _piscada(t: float, n: int) -> float:
 
 
 NOMES = {"terra": "terra", "lua": "lua", "sol": "sol", "gigante": "gigante", "marte": "marte", "outra terra": "terra2", "outra": "terra2", "vingadores": "terra_616", "mutante": "terra_mutante", "quarteto": "terra_quarteto", "latveria": "terra2", "teia": "terra_teia",
-         "júpiter": "jupiter", "jupiter": "jupiter", "saturno": "saturno", "plutão": "plutao", "plutao": "plutao",
+         "júpiter": "jupiter", "jupiter": "jupiter", "saturno": "saturno", "plutão": "plutao", "plutao": "plutao", "éris": "eris", "eris": "eris", "netuno": "netuno",
          "vênus": "venus", "venus": "venus", "mercúrio": "mercurio", "mercurio": "mercurio", "netuno": "netuno"}
 
 

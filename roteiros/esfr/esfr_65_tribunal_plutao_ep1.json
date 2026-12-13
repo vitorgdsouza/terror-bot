@@ -1,0 +1,393 @@
+{
+  "formato": "voce",
+  "paleta": "ciencia",
+  "parte": "E SE...",
+  "clima": "curioso",
+  "voz": "Puck",
+  "legenda_topo": true,
+  "canal": "esfr",
+  "trilha": "propria",
+  "trilha_volume": 0.22,
+  "tipo": "conversa",
+  "serie": "Tribunal dos Astros",
+  "episodio": 1,
+  "falantes": {
+    "Sol": "Charon",
+    "Plutão": "Umbriel",
+    "Netuno": "Iapetus",
+    "Lua": "Leda",
+    "Éris": "Aoede",
+    "Terra": "Puck"
+  },
+  "estilo_dialogo": "confronto",
+  "trilha_estilo": "laboratorio",
+  "tomadas": 1,
+  "titulo": "O Tribunal dos Astros: Plutão vai a julgamento",
+  "titulo_youtube": "PLUTÃO foi a JULGAMENTO! Ele é planeta? VOTA ⚖️🪐 #shorts",
+  "thumb_texto": "PLUTÃO|NO TRIBUNAL",
+  "legenda_post": "⚖️ O Tribunal dos Astros, episódio 1: o Sol é o juiz e o Plutão é o réu. Ele é planeta ou não? VOTA NOS COMENTÁRIOS: SIM ou NÃO. O veredito sai no episódio 2!\n\n🗳️ Em 24 de agosto de 2006, a União Astronômica Internacional, reunida em Praga, decidiu que Plutão não era mais planeta (History; Space.com).\n📏 As 3 regras: girar em volta do Sol, ser redondo e ter \"limpado a vizinhança\" da própria órbita. Plutão falha na terceira (EarthSky; Britannica).\n🔵 A órbita de Plutão cruza a de Netuno, mas os dois nunca se batem: o ritmo das voltas (3 de Netuno para 2 de Plutão) mantém eles longe (NASA).\n🌑 A nossa Lua tem 3.474 km de diâmetro; Plutão, 2.377 km (NASA).\n❄️ Éris foi anunciada em 2005 e tem mais massa que Plutão; a descoberta levou à votação de 2006 (History; EarthSky).\n\nFontes: NASA (Pluto, Eris, Moon: In Depth); History (\"Pluto demoted\"); EarthSky; Britannica; Space.com.",
+  "cenas": [
+    {
+      "fala": "Sol",
+      "narracao": "Ordem no Sistema Solar! Plutão, você está sendo julgado.",
+      "quadro": "conversa",
+      "modo": "aberto",
+      "astros": [
+        [
+          "sol",
+          540,
+          470,
+          300,
+          "raiva"
+        ],
+        [
+          "plutao",
+          540,
+          1040,
+          150,
+          "choque",
+          [
+            0,
+            -0.6
+          ]
+        ]
+      ],
+      "titulo": "TRIBUNAL DOS ASTROS",
+      "pilula": "episódio 1",
+      "cor": "amarelo",
+      "deriva": [
+        0,
+        0
+      ],
+      "impacto": true,
+      "fortes": [
+        "julgado"
+      ],
+      "thumb": true
+    },
+    {
+      "fala": "Plutão",
+      "narracao": "Julgado?! Eu só quero o meu título de volta!",
+      "quadro": "conversa",
+      "expr": "raiva",
+      "olhar": [
+        0,
+        -0.4
+      ],
+      "fortes": [
+        "título"
+      ]
+    },
+    {
+      "fala": "Sol",
+      "narracao": "A acusação: em 2006, os cientistas votaram que você não é planeta.",
+      "quadro": "conversa",
+      "modo": "aberto",
+      "astros": [
+        [
+          "sol",
+          540,
+          470,
+          260,
+          "tedio"
+        ],
+        [
+          "plutao",
+          540,
+          1040,
+          140,
+          "triste",
+          [
+            0,
+            -0.6
+          ]
+        ]
+      ],
+      "titulo": "24/08/2006",
+      "pilula": "a votação em Praga",
+      "cor": "ciano",
+      "deriva": [
+        0,
+        0
+      ],
+      "fortes": [
+        "2006"
+      ]
+    },
+    {
+      "fala": "Netuno",
+      "narracao": "Ele invade a minha órbita! Planeta de verdade limpa o próprio caminho.",
+      "quadro": "conversa",
+      "modo": "aberto",
+      "astros": [
+        [
+          "netuno",
+          360,
+          760,
+          250,
+          "raiva",
+          [
+            0.6,
+            0.2
+          ]
+        ],
+        [
+          "plutao",
+          820,
+          860,
+          110,
+          "choque",
+          [
+            -0.6,
+            0
+          ]
+        ]
+      ],
+      "titulo": "NETUNO: CONTRA",
+      "pilula": "a órbita de Plutão cruza a de Netuno",
+      "cor": "vermelho",
+      "deriva": [
+        0,
+        0
+      ],
+      "fortes": [
+        "invade"
+      ]
+    },
+    {
+      "fala": "Plutão",
+      "narracao": "Mas eu nunca bati em você!",
+      "quadro": "conversa",
+      "expr": "raiva",
+      "olhar": [
+        -0.5,
+        0.2
+      ],
+      "fortes": [
+        "nunca"
+      ]
+    },
+    {
+      "fala": "Lua",
+      "narracao": "Eu sou maior que ele... e nem sou planeta.",
+      "quadro": "conversa",
+      "modo": "aberto",
+      "astros": [
+        [
+          "lua",
+          380,
+          800,
+          230,
+          "malicia",
+          [
+            0.6,
+            0.2
+          ]
+        ],
+        [
+          "plutao",
+          820,
+          860,
+          155,
+          "choque",
+          [
+            -0.6,
+            0
+          ]
+        ]
+      ],
+      "titulo": "LUA: CONTRA",
+      "pilula": "Lua 3.474 km x Plutão 2.377 km",
+      "cor": "vermelho",
+      "deriva": [
+        0,
+        0
+      ],
+      "fortes": [
+        "maior"
+      ]
+    },
+    {
+      "fala": "Plutão",
+      "narracao": "Golpe baixo, Lua!",
+      "quadro": "conversa",
+      "expr": "triste",
+      "olhar": [
+        -0.4,
+        0.3
+      ],
+      "fortes": [
+        "baixo"
+      ]
+    },
+    {
+      "fala": "Sol",
+      "narracao": "Chamo a testemunha: Éris.",
+      "quadro": "conversa",
+      "expr": "tedio",
+      "olhar": [
+        0.5,
+        0.2
+      ],
+      "fortes": [
+        "testemunha"
+      ]
+    },
+    {
+      "fala": "Éris",
+      "narracao": "Me acharam em 2005. Tenho mais massa que ele. Por minha causa, teve a votação.",
+      "quadro": "conversa",
+      "modo": "aberto",
+      "astros": [
+        [
+          "eris",
+          380,
+          800,
+          190,
+          "malicia",
+          [
+            0.6,
+            0.2
+          ]
+        ],
+        [
+          "plutao",
+          820,
+          860,
+          170,
+          "choque",
+          [
+            -0.6,
+            0
+          ]
+        ]
+      ],
+      "titulo": "ÉRIS: TESTEMUNHA",
+      "pilula": "mais massa que Plutão",
+      "cor": "ciano",
+      "deriva": [
+        0,
+        0
+      ],
+      "fortes": [
+        "votação"
+      ]
+    },
+    {
+      "fala": "Plutão",
+      "narracao": "Traidora!",
+      "quadro": "conversa",
+      "expr": "choque",
+      "olhar": [
+        -0.5,
+        0.2
+      ],
+      "fortes": [
+        "Traidora"
+      ]
+    },
+    {
+      "fala": "Sol",
+      "narracao": "Terra, o seu voto decide.",
+      "quadro": "conversa",
+      "expr": "raiva",
+      "olhar": [
+        0.4,
+        0.3
+      ],
+      "fortes": [
+        "decide"
+      ]
+    },
+    {
+      "fala": "Terra",
+      "narracao": "Eu... não sei. Quem decide são vocês!",
+      "quadro": "conversa",
+      "expr": "choque",
+      "olhar": [
+        0,
+        0.6
+      ],
+      "fortes": [
+        "vocês"
+      ]
+    },
+    {
+      "fala": "Terra",
+      "narracao": "Plutão é planeta? Vota nos comentários: sim ou não!",
+      "quadro": "conversa",
+      "modo": "aberto",
+      "astros": [
+        [
+          "terra",
+          540,
+          640,
+          230,
+          "feliz",
+          [
+            0,
+            0.6
+          ]
+        ],
+        [
+          "plutao",
+          540,
+          1040,
+          110,
+          "triste",
+          [
+            0,
+            -0.6
+          ]
+        ]
+      ],
+      "titulo": "SIM OU NÃO?",
+      "pilula": "vote nos comentários",
+      "cor": "amarelo",
+      "deriva": [
+        0,
+        0
+      ],
+      "fortes": [
+        "comentários"
+      ]
+    },
+    {
+      "fala": "Sol",
+      "narracao": "O veredito sai no próximo episódio. Sessão suspensa!",
+      "quadro": "conversa",
+      "modo": "aberto",
+      "astros": [
+        [
+          "sol",
+          540,
+          470,
+          300,
+          "raiva"
+        ],
+        [
+          "plutao",
+          540,
+          1040,
+          140,
+          "triste",
+          [
+            0,
+            -0.6
+          ]
+        ]
+      ],
+      "titulo": "VEREDITO",
+      "pilula": "no episódio 2",
+      "cor": "vermelho",
+      "deriva": [
+        0,
+        0
+      ],
+      "impacto": true,
+      "fortes": [
+        "veredito"
+      ]
+    }
+  ]
+}
