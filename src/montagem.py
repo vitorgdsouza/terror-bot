@@ -298,10 +298,13 @@ def montar_video(roteiro: dict, vozes: list, cfg: dict, pasta: Path) -> Path:
     pasta.mkdir(parents=True, exist_ok=True)
     marcar_revelacao(roteiro)
     if roteiro.get("estilo") == "vhs":                    # fita VHS pixelada: relógio da fita corre pelo vídeo
-        t0 = 0.0
+        t0, t_corte = 0.0, 0.0
+        hora, data = tuple(roteiro.get("hora_fita", (3, 12, 40))), roteiro.get("data_fita", "NOV 16 1997")
         for c, v in zip(roteiro["cenas"], vozes):
-            c.update(_vhs=True, _t0=t0, _pixel=roteiro.get("pixel", 6), _data=roteiro.get("data_fita", "NOV 16 1997"),
-                     _hora=tuple(roteiro.get("hora_fita", (3, 12, 40))))
+            if c.get("hora_fita"):                        # corte na fita: o relógio pula para essa hora e segue dali
+                hora, t_corte = tuple(c["hora_fita"]), t0
+            data = c.get("data_fita") or data
+            c.update(_vhs=True, _t0=t0 - t_corte, _pixel=roteiro.get("pixel", 6), _data=data, _hora=hora)
             t0 += v["duracao"] + PAUSA
     prot = roteiro.get("protagonista", "homem")
     cenas, duracoes = [], []
