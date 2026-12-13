@@ -1,15 +1,6 @@
 {
  "itens": [
   {
-   "run_id": "48527834619",
-   "titulo": "Protocolo do Ralo",
-   "titulo_youtube": "Se o seu gato encarar o ralo de madrugada... não chame ele pelo nome 🐈 Protocolo do Ralo #shorts",
-   "legenda": "Protocolo do Ralo, de O Guizo na Escada (história de ficção). Se o seu gato encarar o ralo de madrugada e você ouvir alguém respirando lá embaixo, siga cada passo. Em 1987, os Duarte não seguiram. Pra onde o seu gato está olhando agora? 👇",
-   "tipo": "protocolo",
-   "adicionado": "2026-12-10 10:50",
-   "aprovacao": 52
-  },
-  {
    "run_id": "48040289348",
    "titulo": "CAM Garagem 03:58",
    "titulo_youtube": "3h58: esse gato encara o mesmo carro toda noite... e o cinto de trás clicou 🐈 #shorts",
@@ -360,6 +351,16 @@
    "adicionado": "2026-12-10 11:08",
    "aprovacao": 53,
    "postado_em": "2026-12-13 05:41"
+  },
+  {
+   "run_id": "48527834619",
+   "titulo": "Protocolo do Ralo",
+   "titulo_youtube": "Se o seu gato encarar o ralo de madrugada... não chame ele pelo nome 🐈 Protocolo do Ralo #shorts",
+   "legenda": "Protocolo do Ralo, de O Guizo na Escada (história de ficção). Se o seu gato encarar o ralo de madrugada e você ouvir alguém respirando lá embaixo, siga cada passo. Em 1987, os Duarte não seguiram. Pra onde o seu gato está olhando agora? 👇",
+   "tipo": "protocolo",
+   "adicionado": "2026-12-10 10:50",
+   "aprovacao": 52,
+   "postado_em": "2026-12-13 21:48"
   }
  ]
 }
