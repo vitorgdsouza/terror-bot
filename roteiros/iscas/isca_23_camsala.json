@@ -1,0 +1,167 @@
+{
+  "titulo": "CAM Sala 02:14",
+  "tipo": "isca",
+  "serie": "A Câmera do Pet",
+  "estilo": "vhs",
+  "pixel": 6,
+  "data_fita": "DEZ 25 2026",
+  "hora_fita": [
+    2,
+    14,
+    0
+  ],
+  "protagonista": null,
+  "clima": "suspense",
+  "ritmo": 1.15,
+  "selo": "CAM PET",
+  "pergunta_thumb": "Você comeu demais hoje?",
+  "trilha": "dark ambient drone hum",
+  "trilha_volume": 0.45,
+  "final": true,
+  "titulo_youtube": "2h14 da noite de Natal: o cachorro não parava de rosnar... a câmera do pet mostrou por quê 🎄 #shorts",
+  "legenda_post": "Câmera do pet, 2h14 da noite de Natal (história de ficção). O Bento não parava de rosnar. O pisca-pisca acendeu sozinho, fora da tomada. Depois, passos no telhado, bem em cima do quarto do dono, que tinha ido dormir de barriga cheia da ceia. Você vai dormir de barriga cheia nesse Natal? 👇 #analoghorror #cftv #natal #terror #cachorro",
+  "hashtags": [
+    "#analoghorror",
+    "#cftv",
+    "#natal",
+    "#terror",
+    "#cachorro"
+  ],
+  "resumo": "Isca CFTV/câmera do pet para qua 16/12 11h47 (pauta 13/12: CAM Pet fez 903 em <1 dia; gancho de Natal). Ajuste do tema: o banco não tem árvore de Natal, então o Natal vem do pisca-pisca da janela que acende sozinho e da ceia. O cachorro Bento rosna no 1º quadro; passos no telhado; o dono dormiu de barriga cheia da ceia (regra do folclore da Pisadeira, cânone de Férias na Roça); o Bento late pro fim do corredor; susto esp_pisadeira; fecho em mini-protocolo e pergunta. Bicho nunca ferido; nome novo.",
+  "cenas": [
+    {
+      "narracao": "Noite de Natal. O Bento não para de rosnar.",
+      "cenario": "sala",
+      "personagem": null,
+      "cachorro": {
+        "acao": "parado",
+        "posicao": "centro",
+        "tamanho": "medio"
+      },
+      "foco": [
+        0.4,
+        0.85,
+        1.5
+      ],
+      "camera": "zoom_in",
+      "efeito": "luz_piscando",
+      "texto_tela": "CAM PET | SALA | 02:14",
+      "som": {
+        "busca": "dog growl",
+        "palavra": "rosnar"
+      }
+    },
+    {
+      "narracao": "O pisca-pisca acendeu. Estava fora da tomada.",
+      "cenario": "sala",
+      "personagem": null,
+      "foco": [
+        0.84,
+        0.41,
+        2.2
+      ],
+      "camera": "zoom_in",
+      "efeito": "luz_piscando",
+      "texto_tela": "02:14",
+      "som": {
+        "busca": "electric buzz flicker",
+        "palavra": "acendeu"
+      }
+    },
+    {
+      "narracao": "Aí vieram os passos. No telhado.",
+      "cenario": "casa_fora",
+      "personagem": null,
+      "foco": [
+        0.5,
+        0.36,
+        1.8
+      ],
+      "camera": "zoom_in",
+      "texto_tela": "CAM 02 | FRENTE | 02:15",
+      "som": {
+        "busca": "footsteps on roof tiles",
+        "palavra": "telhado"
+      }
+    },
+    {
+      "narracao": "Em cima do quarto do dono.",
+      "cenario": "quarto",
+      "personagem": null,
+      "foco": [
+        0.5,
+        0.3,
+        1.6
+      ],
+      "camera": "zoom_in",
+      "efeito": "luz_piscando",
+      "som": {
+        "busca": "wood creak ceiling",
+        "palavra": "quarto"
+      }
+    },
+    {
+      "narracao": "Ele foi deitar de barriga cheia da ceia.",
+      "cenario": "cozinha_fogao",
+      "personagem": null,
+      "foco": [
+        0.8,
+        0.5,
+        1.8
+      ],
+      "camera": "zoom_in",
+      "texto_tela": "02:15",
+      "som": {
+        "busca": "clock ticking",
+        "palavra": "ceia"
+      }
+    },
+    {
+      "narracao": "O Bento latia pro fim do corredor.",
+      "cenario": "corredor",
+      "personagem": null,
+      "cachorro": {
+        "acao": "parado",
+        "posicao": "centro",
+        "tamanho": "medio"
+      },
+      "foco": [
+        0.42,
+        0.85,
+        1.5
+      ],
+      "camera": "zoom_in",
+      "efeito": "luz_piscando",
+      "som": {
+        "busca": "dog barking",
+        "palavra": "latia"
+      }
+    },
+    {
+      "narracao": "No telhado, ela espiava a janela dele.",
+      "cenario": "esp_pisadeira",
+      "personagem": null,
+      "camera": "zoom_in",
+      "efeito": "tremor",
+      "thumb": true,
+      "pausa_extra": 0.4,
+      "som": {
+        "busca": "horror stinger hit",
+        "palavra": "espiava"
+      }
+    },
+    {
+      "narracao": "Você vai dormir de barriga cheia no Natal?",
+      "cenario": "tv_estatica2",
+      "personagem": null,
+      "camera": "zoom_in",
+      "efeito": "tv_chiando",
+      "corte_preto": true,
+      "texto_tela": "NÃO DURMA DE BARRIGA CHEIA",
+      "som": {
+        "busca": "vhs tape static",
+        "palavra": "Natal"
+      }
+    }
+  ]
+}
