@@ -29,31 +29,79 @@
   "cenas": [
     {
       "fala": "Sol",
-      "narracao": "Ordem no Sistema Solar! Plutão, você está sendo julgado.",
+      "narracao": "Hoje, Plutão vai a julgamento. E quem dá o veredito é você!",
       "quadro": "conversa",
       "modo": "aberto",
       "astros": [
         [
           "sol_juiz",
           540,
-          470,
-          300,
-          "raiva"
+          630,
+          175,
+          "raiva",
+          [
+            0,
+            0.5
+          ]
+        ],
+        [
+          "netuno",
+          200,
+          900,
+          105,
+          "raiva",
+          [
+            0.6,
+            0.2
+          ]
+        ],
+        [
+          "lua",
+          880,
+          890,
+          95,
+          "malicia",
+          [
+            -0.6,
+            0.2
+          ]
+        ],
+        [
+          "eris",
+          250,
+          1170,
+          75,
+          "malicia",
+          [
+            0.6,
+            -0.3
+          ]
+        ],
+        [
+          "terra",
+          840,
+          1160,
+          100,
+          "choque",
+          [
+            -0.6,
+            -0.3
+          ]
         ],
         [
           "plutao",
           540,
           1040,
-          150,
+          125,
           "choque",
           [
             0,
-            -0.6
+            -0.5
           ]
         ]
       ],
       "titulo": "TRIBUNAL DOS ASTROS",
-      "pilula": "episódio 1",
+      "pilula": "você decide o final",
       "cor": "amarelo",
       "deriva": [
         0,
@@ -61,9 +109,23 @@
       ],
       "impacto": true,
       "fortes": [
-        "julgado"
+        "você"
       ],
       "thumb": true
+    },
+    {
+      "fala": "Sol",
+      "narracao": "Ordem no Sistema Solar! Plutão, você está sendo julgado.",
+      "quadro": "conversa",
+      "quem": "sol_juiz",
+      "expr": "raiva",
+      "olhar": [
+        0,
+        0.4
+      ],
+      "fortes": [
+        "julgado"
+      ]
     },
     {
       "fala": "Plutão",
@@ -87,14 +149,14 @@
         [
           "sol_juiz",
           540,
-          470,
-          260,
+          640,
+          230,
           "tedio"
         ],
         [
           "plutao",
           540,
-          1040,
+          1080,
           140,
           "triste",
           [
@@ -363,14 +425,14 @@
         [
           "sol_juiz",
           540,
-          470,
-          300,
+          640,
+          230,
           "raiva"
         ],
         [
           "plutao",
           540,
-          1040,
+          1080,
           140,
           "triste",
           [

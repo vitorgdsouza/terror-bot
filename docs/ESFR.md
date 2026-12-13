@@ -206,3 +206,7 @@ Personagens novos entram aos poucos.
 
 **Ritmo:** 1 conversa por dia, intercalada com os outros formatos. Medir toda semana. Se a média por vídeo cair 2 semanas seguidas, mudar o enquadramento (dupla nova, conflito novo) antes de mudar o formato.
 - **Voz das Incursões (Vitor, 09/12): "não deve existir voz doce entre as Terras, é vida ou morte".** Use `"estilo_dialogo": "confronto"` no roteiro (instrução de voz tensa, firme e ameaçadora, como trailer épico). O estilo `conversa` (fofo) fica só para os temas leves, como a Lua indo embora.
+
+
+## Gancho de abertura em TODO Short (Vitor, 13/12)
+O 1º segundo mostra o vídeo inteiro de relance, para a pessoa não deslizar: um plano aberto com TODOS os personagens do vídeo em volta do protagonista (ou, nos vídeos de "você", o momento mais forte do vídeo), com impacto/clarão e título grande, e uma fala-promessa curta que diz o que vai acontecer e por que ficar até o fim ("Hoje, Plutão vai a julgamento. E quem dá o veredito é você!"). Só depois o vídeo começa do jeito normal. Nunca abrir com apresentação parada ("Eu sou a Terra dos..."): foi o que derrubou a Incursão (62,7% continuaram). Os personagens ficam abaixo da área da legenda de topo (y > 520 em 1080x1920) e acima do título (y < 1280).
