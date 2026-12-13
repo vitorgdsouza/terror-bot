@@ -14,7 +14,7 @@
   ],
   "protagonista": null,
   "clima": "suspense",
-  "ritmo": 1.2,
+  "ritmo": 1.3,
   "selo": "FITA 1996",
   "pergunta_thumb": "Quantos estavam na sua ceia?",
   "trilha": "dark ambient drone hum",
@@ -53,7 +53,7 @@
       }
     },
     {
-      "narracao": "Essa fita é da ceia de 1996.",
+      "narracao": "Fita da ceia de 1996.",
       "cenario": "tv_estatica2",
       "personagem": null,
       "camera": "zoom_in",
@@ -61,7 +61,7 @@
       "texto_tela": "FITA: CEIA 96",
       "som": {
         "busca": "vhs tape insert",
-        "palavra": "fita"
+        "palavra": "Fita"
       }
     },
     {
@@ -76,7 +76,7 @@
       }
     },
     {
-      "narracao": "A ponta da mesa era o lugar do vô.",
+      "narracao": "Ali era o lugar do vô.",
       "cenario": "cozinha_fogao",
       "personagem": null,
       "foco": [
@@ -91,7 +91,7 @@
       }
     },
     {
-      "narracao": "Ele tinha partido em março.",
+      "narracao": "Ele partiu em março.",
       "cenario": "quarto_roca",
       "personagem": null,
       "foco": [
@@ -119,7 +119,7 @@
       }
     },
     {
-      "narracao": "O tio riu. E assobiou de volta.",
+      "narracao": "O tio assobiou de volta.",
       "cenario": "mato_trilha",
       "personagem": null,
       "camera": "zoom_in",
@@ -151,7 +151,7 @@
       }
     },
     {
-      "narracao": "Quem filmava contou: nove na mesa.",
+      "narracao": "Quem filmava contou nove na mesa.",
       "cenario": "cozinha_fogao",
       "personagem": null,
       "foco": [
@@ -167,7 +167,7 @@
       }
     },
     {
-      "narracao": "Hoje, na fita, dá pra contar dez.",
+      "narracao": "Na fita, dá pra contar dez.",
       "cenario": "tv_estatica",
       "personagem": null,
       "foco": [
@@ -208,7 +208,7 @@
       }
     },
     {
-      "narracao": "À meia-noite, a toalha da ponta se mexeu.",
+      "narracao": "À meia-noite, a toalha da ponta mexeu.",
       "cenario": "cozinha_fogao3",
       "personagem": null,
       "foco": [
@@ -226,7 +226,7 @@
       }
     },
     {
-      "narracao": "Ninguém notou. Quantos estavam na sua ceia?",
+      "narracao": "Quantos estavam na sua ceia?",
       "cenario": "tv_estatica2",
       "personagem": null,
       "camera": "zoom_in",
