@@ -1,5 +1,5 @@
 {
- "proximo": 64,
+ "proximo": 65,
  "itens": [
   {
    "id": 1,
@@ -1008,6 +1008,22 @@
    "motivo": "",
    "criado": "2026-12-13 10:49",
    "decidido": "2026-12-13 10:50"
+  },
+  {
+   "id": 64,
+   "tipo": "video",
+   "agente": "Publicador",
+   "titulo": "CAM Sala 02:14",
+   "arquivo": "roteiros/iscas/isca_23_camsala.json",
+   "run_id": "49102611960",
+   "resumo": "Revisor: voz Enceladus 97%, 21 s. Pisadeira fiel ao cânone; Bento só rosna e late. TV acesa e rangido no telhado conferidos. Ressalva: 21 s (1 s acima da DIRECAO). Faixa: qua 16/12 11h47.",
+   "titulo_youtube": "2h14 da noite de Natal: o cachorro não parava de rosnar... a câmera do pet mostrou por quê 🎄 #shorts",
+   "legenda": "Câmera do pet, 2h14 da noite de Natal (história de ficção). O Bento não parava de rosnar. A TV ligou sozinha, fora da tomada. Depois, passos no telhado, bem em cima do quarto do dono, que tinha ido dormir de barriga cheia da ceia. Você vai dormir de barriga cheia nesse Natal? 👇 #analoghorror #cftv #natal #terror #cachorro",
+   "tipo_video": "isca",
+   "status": "pendente",
+   "motivo": "",
+   "criado": "2026-12-13 11:33",
+   "decidido": ""
   }
  ]
 }
