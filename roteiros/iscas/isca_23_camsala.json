@@ -12,7 +12,7 @@
   ],
   "protagonista": null,
   "clima": "suspense",
-  "ritmo": 1.15,
+  "ritmo": 1.3,
   "selo": "CAM PET",
   "pergunta_thumb": "Você comeu demais hoje?",
   "trilha": "dark ambient drone hum",
@@ -30,7 +30,7 @@
   "resumo": "Isca CFTV/câmera do pet para qua 16/12 11h47 (pauta 13/12: CAM Pet fez 903 em <1 dia; gancho de Natal). Ajuste do tema: o banco não tem árvore de Natal, então o Natal vem do pisca-pisca da janela que acende sozinho e da ceia. O cachorro Bento rosna no 1º quadro; passos no telhado; o dono dormiu de barriga cheia da ceia (regra do folclore da Pisadeira, cânone de Férias na Roça); o Bento late pro fim do corredor; susto esp_pisadeira; fecho em mini-protocolo e pergunta. Bicho nunca ferido; nome novo.",
   "cenas": [
     {
-      "narracao": "Noite de Natal. O Bento não para de rosnar.",
+      "narracao": "2h14. O Bento rosnava sem parar.",
       "cenario": "sala",
       "personagem": null,
       "cachorro": {
@@ -52,7 +52,7 @@
       }
     },
     {
-      "narracao": "O pisca-pisca acendeu. Estava fora da tomada.",
+      "narracao": "O pisca-pisca acendeu. Fora da tomada.",
       "cenario": "sala",
       "personagem": null,
       "foco": [
@@ -64,12 +64,12 @@
       "efeito": "luz_piscando",
       "texto_tela": "02:14",
       "som": {
-        "busca": "electric buzz flicker",
+        "busca": "light bulb flicker",
         "palavra": "acendeu"
       }
     },
     {
-      "narracao": "Aí vieram os passos. No telhado.",
+      "narracao": "Passos no telhado, em cima do quarto.",
       "cenario": "casa_fora",
       "personagem": null,
       "foco": [
@@ -80,28 +80,12 @@
       "camera": "zoom_in",
       "texto_tela": "CAM 02 | FRENTE | 02:15",
       "som": {
-        "busca": "footsteps on roof tiles",
+        "busca": "footsteps roof",
         "palavra": "telhado"
       }
     },
     {
-      "narracao": "Em cima do quarto do dono.",
-      "cenario": "quarto",
-      "personagem": null,
-      "foco": [
-        0.5,
-        0.3,
-        1.6
-      ],
-      "camera": "zoom_in",
-      "efeito": "luz_piscando",
-      "som": {
-        "busca": "wood creak ceiling",
-        "palavra": "quarto"
-      }
-    },
-    {
-      "narracao": "Ele foi deitar de barriga cheia da ceia.",
+      "narracao": "O dono dormiu de barriga cheia.",
       "cenario": "cozinha_fogao",
       "personagem": null,
       "foco": [
@@ -113,11 +97,11 @@
       "texto_tela": "02:15",
       "som": {
         "busca": "clock ticking",
-        "palavra": "ceia"
+        "palavra": "cheia"
       }
     },
     {
-      "narracao": "O Bento latia pro fim do corredor.",
+      "narracao": "O Bento latia pro corredor.",
       "cenario": "corredor",
       "personagem": null,
       "cachorro": {
@@ -138,7 +122,7 @@
       }
     },
     {
-      "narracao": "No telhado, ela espiava a janela dele.",
+      "narracao": "Ela espiava a janela dele.",
       "cenario": "esp_pisadeira",
       "personagem": null,
       "camera": "zoom_in",
@@ -151,7 +135,7 @@
       }
     },
     {
-      "narracao": "Você vai dormir de barriga cheia no Natal?",
+      "narracao": "Você vai dormir de barriga cheia?",
       "cenario": "tv_estatica2",
       "personagem": null,
       "camera": "zoom_in",
@@ -160,7 +144,7 @@
       "texto_tela": "NÃO DURMA DE BARRIGA CHEIA",
       "som": {
         "busca": "vhs tape static",
-        "palavra": "Natal"
+        "palavra": "cheia"
       }
     }
   ]

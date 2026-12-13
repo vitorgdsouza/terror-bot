@@ -1,0 +1,242 @@
+{
+  "titulo": "A Fita da Ceia de 1996",
+  "tipo": "historia",
+  "serie": "A Fita da Ceia",
+  "parte": 1,
+  "final": true,
+  "estilo": "vhs",
+  "pixel": 6,
+  "data_fita": "DEZ 24 1996",
+  "hora_fita": [
+    23,
+    41,
+    0
+  ],
+  "protagonista": null,
+  "clima": "suspense",
+  "ritmo": 1.2,
+  "selo": "FITA 1996",
+  "pergunta_thumb": "Quantos estavam na sua ceia?",
+  "trilha": "dark ambient drone hum",
+  "trilha_volume": 0.45,
+  "titulo_youtube": "Ceia de Natal de 1996: o gato chiava pro lugar vazio do vô... conta quantos tem na mesa 📼 #shorts",
+  "legenda_post": "A Fita da Ceia, 1996 (história de ficção). Na ceia da casa da vó, na roça, o gato chiou pra ponta vazia da mesa, o lugar do vô. Lá fora, alguém assobiou Noite Feliz, e o tio assobiou de volta. Quem filmava contou nove na mesa. Hoje, na fita, dá pra contar dez. Quantos estavam na sua ceia? 👇 #analoghorror #vhs #natal #terror #gato",
+  "hashtags": [
+    "#analoghorror",
+    "#vhs",
+    "#natal",
+    "#terror",
+    "#gato"
+  ],
+  "resumo": "História avulsa curta (~45 s) em fita VHS para qua 16/12 18h47 (pauta 13/12: a única história que rendeu tem 45 s; VHS e bicho reagindo vendem). Ajuste do tema: o banco não tem sala de jantar nem gente que funcione no VHS, então a ceia é na cozinha da roça (cozinha_fogao) e o 'a mais' é o Assobiador do mato (cânone de Férias na Roça: se você responde ao assobio, ele vem; assobia mais perto quanto mais longe parece). O gato chia para a ponta vazia da mesa (o lugar do vô) no 1º quadro; alguém assobia Noite Feliz lá fora; o tio responde; quem filma conta nove, a fita mostra dez; susto esp_assobiador; à meia-noite a toalha da ponta se mexe (o banco não mostra cadeira, então a pista é a toalha); fecho 'Quantos estavam na sua ceia?'. Gato nunca ferido; sem nomes reais, sem gore.",
+  "cenas": [
+    {
+      "narracao": "O gato chiou pra ponta vazia da mesa.",
+      "cenario": "cozinha_fogao2",
+      "personagem": null,
+      "gato": {
+        "acao": "assustado",
+        "posicao": "direita",
+        "tamanho": "medio"
+      },
+      "foco": [
+        0.6,
+        0.8,
+        1.3
+      ],
+      "camera": "zoom_in",
+      "efeito": "luz_piscando",
+      "texto_tela": "CEIA 1996 | 23:41",
+      "som": {
+        "busca": "cat hiss",
+        "palavra": "chiou"
+      }
+    },
+    {
+      "narracao": "Essa fita é da ceia de 1996.",
+      "cenario": "tv_estatica2",
+      "personagem": null,
+      "camera": "zoom_in",
+      "efeito": "tv_chiando",
+      "texto_tela": "FITA: CEIA 96",
+      "som": {
+        "busca": "vhs tape insert",
+        "palavra": "fita"
+      }
+    },
+    {
+      "narracao": "Casa da vó, na roça.",
+      "cenario": "terreiro_noite",
+      "personagem": null,
+      "camera": "pan_direita",
+      "texto_tela": "SÍTIO | 23:42",
+      "som": {
+        "busca": "crickets night",
+        "palavra": "roça"
+      }
+    },
+    {
+      "narracao": "A ponta da mesa era o lugar do vô.",
+      "cenario": "cozinha_fogao",
+      "personagem": null,
+      "foco": [
+        0.82,
+        0.5,
+        1.8
+      ],
+      "camera": "zoom_in",
+      "som": {
+        "busca": "wooden table creak",
+        "palavra": "lugar"
+      }
+    },
+    {
+      "narracao": "Ele tinha partido em março.",
+      "cenario": "quarto_roca",
+      "personagem": null,
+      "foco": [
+        0.35,
+        0.72,
+        1.5
+      ],
+      "camera": "zoom_in",
+      "efeito": "luz_piscando",
+      "som": {
+        "busca": "clock ticking",
+        "palavra": "março"
+      }
+    },
+    {
+      "narracao": "Lá fora, alguém assobiou Noite Feliz.",
+      "cenario": "janela",
+      "personagem": null,
+      "camera": "zoom_in",
+      "efeito": "luz_piscando",
+      "texto_tela": "23:47",
+      "som": {
+        "busca": "eerie whistling melody",
+        "palavra": "assobiou"
+      }
+    },
+    {
+      "narracao": "O tio riu. E assobiou de volta.",
+      "cenario": "mato_trilha",
+      "personagem": null,
+      "camera": "zoom_in",
+      "texto_tela": "PORTA DOS FUNDOS",
+      "som": {
+        "busca": "whistle",
+        "palavra": "volta"
+      }
+    },
+    {
+      "narracao": "O gato se enfiou debaixo da mesa.",
+      "cenario": "cozinha_fogao2",
+      "personagem": null,
+      "gato": {
+        "acao": "escondido",
+        "posicao": "direita",
+        "tamanho": "medio"
+      },
+      "foco": [
+        0.6,
+        0.78,
+        1.35
+      ],
+      "camera": "zoom_in",
+      "efeito": "luz_piscando",
+      "som": {
+        "busca": "cat hiss",
+        "palavra": "mesa"
+      }
+    },
+    {
+      "narracao": "Quem filmava contou: nove na mesa.",
+      "cenario": "cozinha_fogao",
+      "personagem": null,
+      "foco": [
+        0.75,
+        0.45,
+        1.5
+      ],
+      "camera": "pan_direita",
+      "texto_tela": "23:52",
+      "som": {
+        "busca": "camcorder zoom",
+        "palavra": "nove"
+      }
+    },
+    {
+      "narracao": "Hoje, na fita, dá pra contar dez.",
+      "cenario": "tv_estatica",
+      "personagem": null,
+      "foco": [
+        0.68,
+        0.46,
+        1.8
+      ],
+      "camera": "zoom_in",
+      "efeito": "tv_chiando",
+      "texto_tela": "PAUSE",
+      "som": {
+        "busca": "vhs pause glitch",
+        "palavra": "dez"
+      }
+    },
+    {
+      "narracao": "O assobio veio de novo. Mais longe.",
+      "cenario": "floresta_noite",
+      "personagem": null,
+      "camera": "zoom_in",
+      "texto_tela": "23:58",
+      "som": {
+        "busca": "distant whistle night forest",
+        "palavra": "longe"
+      }
+    },
+    {
+      "narracao": "Quanto mais longe parece... mais perto ele está.",
+      "cenario": "esp_assobiador",
+      "personagem": null,
+      "camera": "zoom_in",
+      "efeito": "tremor",
+      "thumb": true,
+      "pausa_extra": 0.4,
+      "som": {
+        "busca": "horror stinger hit",
+        "palavra": "perto"
+      }
+    },
+    {
+      "narracao": "À meia-noite, a toalha da ponta se mexeu.",
+      "cenario": "cozinha_fogao3",
+      "personagem": null,
+      "foco": [
+        0.9,
+        0.5,
+        1.8
+      ],
+      "chacoalha": true,
+      "camera": "zoom_in",
+      "efeito": "tremor",
+      "texto_tela": "00:00",
+      "som": {
+        "busca": "cloth rustle",
+        "palavra": "mexeu"
+      }
+    },
+    {
+      "narracao": "Ninguém notou. Quantos estavam na sua ceia?",
+      "cenario": "tv_estatica2",
+      "personagem": null,
+      "camera": "zoom_in",
+      "efeito": "tv_chiando",
+      "corte_preto": true,
+      "texto_tela": "QUANTOS ESTAVAM NA SUA CEIA?",
+      "som": {
+        "busca": "vhs tape static",
+        "palavra": "ceia"
+      }
+    }
+  ]
+}
