@@ -1171,3 +1171,27 @@
 ## 12/12 (18h53): conferência da faixa das 18h47 (Publicador)
 - O cron das 18h31 do `fila.yml` **não rodou de novo** (2º dia seguido). Disparei `agendar` turno `tarde` à mão (run 49029777684): **Câmera do Pet Ep. 1** subiu (SJLLqiPIEKk) e saiu às 18h52, com thumb reaplicada.
 - Se o cron da tarde falhar de novo amanhã, vale mover o horário do cron (o agendador do GitHub atrasa perto do minuto cheio/fim de tarde).
+
+## 13/12 (07h23): rodada da manhã da equipe (modo autônomo)
+- **Vetos do Vitor:** nenhum (nada com status "refazer").
+- **Analista** (subagente; relatório run 49098015401): pauta em `data/pauta/2026-12-13.md`.
+  - Canal com **22.248 views (+1.379, melhor dia da volta)** e 66 inscritos (+5).
+  - Rendeu: **CAM Pet 903 views em menos de 1 dia** (a regra "CFTV < 30 views" não dispara; a CFTV fica, mas só câmera dentro de casa). Banco de Trás foi de 174 para 520. Câmera do Pet Ep. 1: 76 em ~12 h.
+  - Fracassou: histórias de 60 s (Corrida 8%, Roça 16% assistido); a única história que pegou tem 45 s ("Ela trancou os fundos", 559 views, 41%). Longo: 12 views em 2 dias.
+  - Tendência: terror de Natal em dezembro; VHS/analog horror seguem fortes.
+- **Roteirista** (subagente): faixa vazia de **qua 16/12** coberta. Temas ajustados ao banco (não há árvore de Natal nem sala de jantar).
+  - nº 62 `roteiros/iscas/isca_23_camsala.json`, **CAM Sala 02:14**: câmera do pet na noite de Natal, o cachorro Bento rosna; passos no telhado; a Pisadeira (`esp_pisadeira`); "Você vai dormir de barriga cheia nesse Natal?".
+  - nº 63 `roteiros/ceia_1996.json`, **A Fita da Ceia de 1996**: VHS na cozinha da roça; o gato chia para o lugar vazio do vô; o Assobiador responde ao tio (`esp_assobiador`); nove na mesa, dez na fita; "Quantos estavam na sua ceia?".
+- **Revisor** (subagente): refez a isca 1 vez e a Ceia 2 vezes (limite).
+  - Isca: 26 s e fala sem imagem ("pisca-pisca" que não existe no banco → TV acesa), cena do telhado muda (rangido de madeira do cache). Final: run 49102611960, 21 s, voz 97%. PASSOU (ressalva: 21 s, 1 s acima da DIRECAO).
+  - Ceia: relógio VHS marcava "11:41 AM" às 23h41; "whistling" trouxe apito de rojão. Final: run 49103249484, 52 s, voz 93%. PASSOU (ressalva: a pauta pedia ~45 s).
+  - **Código:** `src/vhs.py` (AM/PM certo; madrugada sai igual a antes), `src/montagem.py` (cena VHS pode ter `hora_fita`/`data_fita` próprios, corte na fita), `src/sons.py` (`som.busca` aceita lista de buscas em ordem). Compatível com os roteiros antigos.
+- **Publicador:** vídeos nº 64 (isca) e nº 65 (história) aprovados e na fila. **Fila com 7 itens, cobre até qua 16/12:** hoje 18h47 Protocolo do Ralo; seg CAM Garagem + Fita da Pipoca; ter Fita do Quintal + Protocolo do Guarda-Roupa; qua CAM Sala + Fita da Ceia.
+- **Diretor de Arte:** sem imagem nova.
+- **Mesa do Gerente:** 4 linhas novas no Histórico (nº 62 a 65).
+- **Aviso no Telegram:** não mandado (sem marco, problema aberto ou imagem faltando).
+- **Aprendizados:**
+  - Buscas que não funcionam no Freesound: "clock ticking", "footsteps roof", "eerie whistling melody", "vhs pause glitch", "distant whistle night forest"; "whistling" traz apito de rojão. Use lista de buscas e deixe por último um som que já está em `data/sons/`.
+  - Não escrever fala sobre objeto que o cenário não mostra (o pisca-pisca).
+  - A Porteira (23h40) foi postada com o relógio em AM; o erro está corrigido daqui para a frente.
+- **Para a rodada das 07h23 de amanhã:** produzir **qui 17/12** (isca + **protocolo**). Às 18h40 de hoje, se o cron das 18h31 falhar de novo (3º dia), disparar `agendar` turno `tarde` à mão e considerar mover o horário do cron.
