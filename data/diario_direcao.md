@@ -1204,3 +1204,12 @@
 - **Mesa do Gerente:** sem linha nova (nada entrou na fila nesta rodada).
 - **Aviso no Telegram:** não mandado (sem problema nem vídeo especial).
 - **Pendente:** às 18h40, conferir se o cron das 18h31 agendou o Protocolo do Ralo (ver nota das 07h23). Amanhã 07h23: produzir **qui 17/12** (isca + protocolo).
+
+## 13/12 (15h53): rodada de revisão e fila (modo autônomo)
+- **Vetos do Vitor:** nenhum (nada com status "refazer").
+- **Revisor:** nenhum render novo de terror desde as 10h53 (os runs depois disso são do outro canal e do bot do Telegram). Nada rodando. O nº 29 (longo) segue "renderizando" só no registro (já saiu em 11/12).
+- **Publicador:** nada novo entrou na fila. **Fila com 7 itens, cobre até qua 16/12:** hoje 18h47 Protocolo do Ralo; seg CAM Garagem + Fita da Pipoca; ter Fita do Quintal + Protocolo do Guarda-Roupa; qua CAM Sala + Fita da Ceia. Nenhum roteiro "pendente" ou "aprovado" sem render; não disparei render.
+- **Saúde:** o cron das 11h31 (14h31 UTC) do `fila.yml` não rodou hoje; a faixa das 11h47 já estava coberta pelo run atrasado das 05h41 UTC (Fita do Porão). O cron das 18h31 ainda não chegou na hora.
+- **Mesa do Gerente:** sem linha nova (nada entrou na fila).
+- **Aviso no Telegram:** não mandado (sem problema nem vídeo especial).
+- **Pendente:** às 18h40, conferir se o Protocolo do Ralo foi agendado; se o cron falhar (3º dia), disparar `agendar` turno `tarde` à mão. Amanhã 07h23: produzir **qui 17/12** (isca + protocolo).
