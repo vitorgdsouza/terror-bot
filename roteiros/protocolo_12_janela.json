@@ -1,0 +1,199 @@
+{
+  "titulo": "Protocolo da Janela",
+  "tipo": "protocolo",
+  "formato": "protocolo",
+  "serie": "Protocolos de bicho",
+  "rotulo": "PROTOCOLO DA JANELA",
+  "selo": "PROTOCOLO",
+  "sombra": "moradora",
+  "pergunta_thumb": "...e o vidro embaçar por fora?",
+  "clima": "alerta",
+  "ritmo": 1.15,
+  "final": true,
+  "trilha": "dark ambient drone hum heavy breathing low",
+  "trilha_volume": 0.6,
+  "titulo_youtube": "Se o seu gato encarar a janela fechada de madrugada... não abra pra ver 🐈 Protocolo da Janela #shorts",
+  "legenda_post": "Protocolo da Janela (história de ficção). Se o seu gato encarar a janela fechada de madrugada e o vidro estiver embaçado por fora numa noite sem frio, siga cada passo: não abra, não acenda a luz, pegue o gato no colo e saia de costas. E se ouvir um miado lá fora com o seu gato no colo, não responda. Quantos passos tem do seu quarto até o corredor? 👇",
+  "hashtags": [
+    "#analoghorror",
+    "#protocolo",
+    "#terror",
+    "#gato",
+    "#janela"
+  ],
+  "titulo_thumb": "Se o seu gato|encarar a janela",
+  "resumo": "Protocolo para qui 17/12 18h47, puxado pela isca Fita do Sótão 01:09. Pauta 14/12: gato encarando um buraco comum da casa (Ralo 1.016 em 12 h). Gato e janela no 1º quadro, regra 1 aos ~2 s. Regras: (1) não abra; vidro embaçado por fora em noite sem frio é bafo (sensorial); (2) não acenda a luz; (3) gato no colo, sair de costas sem tirar os olhos da janela. Parte mais importante: um miado lá fora com o seu gato no colo, não responda (ela quer o seu). Virada: o próximo miado vem do corredor, não se vire (esp_moradora, 'ELA JÁ ENTROU'); a regra 3 seguida à risca levou você de costas direto pra ela. Fecho acusa: quantos passos até o seu corredor? Sem 'não abra a porta para a voz'. Gato sempre no colo, nunca ferido.",
+  "cenas": [
+    {
+      "narracao": "Se o seu gato encarar a janela...",
+      "ambiente": "nenhum",
+      "icones": [
+        "gato:sentado",
+        "janela"
+      ],
+      "thumb": true,
+      "som": {
+        "busca": [
+          "emergency alert beep",
+          "tv static white noise"
+        ],
+        "palavra": "Se"
+      }
+    },
+    {
+      "narracao": "Primeiro: não abra pra ver.",
+      "ambiente": "nenhum",
+      "destaque": "não abra pra ver"
+    },
+    {
+      "narracao": "Olhe o vidro. Se embaçou por fora...",
+      "ambiente": "nenhum",
+      "icones": [
+        "vidro_embacado",
+        "janela"
+      ]
+    },
+    {
+      "narracao": "...em noite sem frio, é bafo de alguém.",
+      "ambiente": "nenhum",
+      "destaque": "noite sem frio",
+      "som": {
+        "busca": [
+          "heavy breathing creepy",
+          "night window wind outside"
+        ],
+        "palavra": "bafo"
+      }
+    },
+    {
+      "narracao": "Segundo: não acenda a luz.",
+      "ambiente": "nenhum",
+      "destaque": "não acenda a luz"
+    },
+    {
+      "narracao": "Com a luz acesa, ela vê você.",
+      "ambiente": "nenhum",
+      "icones": [
+        "olho",
+        "janela"
+      ]
+    },
+    {
+      "narracao": "Terceiro: pegue o gato no colo.",
+      "ambiente": "nenhum",
+      "icones": [
+        "pessoa:com_gato",
+        "alerta"
+      ]
+    },
+    {
+      "narracao": "Saia do quarto de costas. Olhando a janela.",
+      "ambiente": "nenhum",
+      "icones": [
+        "porta",
+        "pegadas"
+      ],
+      "som": {
+        "busca": [
+          "footsteps wooden floor slow"
+        ],
+        "palavra": "costas"
+      }
+    },
+    {
+      "narracao": "E a parte mais importante.",
+      "ambiente": "nenhum",
+      "destaque": "a parte mais importante"
+    },
+    {
+      "narracao": "Com o seu gato no colo...",
+      "ambiente": "nenhum",
+      "icones": [
+        "pessoa:com_gato",
+        "relogio"
+      ]
+    },
+    {
+      "narracao": "...vai miar um gato lá fora.",
+      "ambiente": "nenhum",
+      "icones": [
+        "gato:miando",
+        "janela"
+      ],
+      "som": {
+        "busca": [
+          "cat meow echo",
+          "cat meow"
+        ],
+        "palavra": "miar"
+      }
+    },
+    {
+      "narracao": "Não responda. Ela quer o seu.",
+      "ambiente": "nenhum",
+      "destaque": "não responda"
+    },
+    {
+      "narracao": "Se o próximo miado vier do corredor...",
+      "ambiente": "nenhum",
+      "icones": [
+        "porta",
+        "som"
+      ],
+      "som": {
+        "busca": [
+          "cat meow echo",
+          "cat meow"
+        ],
+        "palavra": "corredor"
+      }
+    },
+    {
+      "narracao": "...não se vire.",
+      "ambiente": "nenhum",
+      "cenario": "esp_moradora",
+      "personagem": null,
+      "camera": "zoom_in",
+      "efeito": "tremor",
+      "corte_preto": true,
+      "pausa_extra": 0.5,
+      "texto_tela": "ELA JÁ ENTROU",
+      "som": {
+        "busca": [
+          "horror stinger hit"
+        ],
+        "palavra": "vire"
+      }
+    },
+    {
+      "narracao": "Você saiu de costas. Direto pra ela.",
+      "ambiente": "nenhum",
+      "icones": [
+        "porta_aberta",
+        "pegadas"
+      ],
+      "som": {
+        "busca": [
+          "vhs tape static",
+          "tv static white noise"
+        ],
+        "palavra": "costas"
+      }
+    },
+    {
+      "narracao": "Quantos passos do seu quarto até o corredor?",
+      "ambiente": "nenhum",
+      "icones": [
+        "gato:sentado",
+        "alerta"
+      ],
+      "som": {
+        "busca": [
+          "emergency alert beep",
+          "tv static white noise"
+        ],
+        "palavra": "passos"
+      }
+    }
+  ]
+}
