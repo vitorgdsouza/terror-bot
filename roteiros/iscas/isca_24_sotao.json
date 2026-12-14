@@ -12,7 +12,7 @@
   ],
   "protagonista": null,
   "clima": "suspense",
-  "ritmo": 1.35,
+  "ritmo": 1.4,
   "selo": "VHS 1987",
   "pergunta_thumb": "Por que o gato primeiro?",
   "trilha": "dark ambient drone hum",
@@ -27,10 +27,10 @@
     "#terror",
     "#gato"
   ],
-  "resumo": "Isca VHS para qui 17/12 11h47, puxa o Protocolo da Janela (18h47). Pauta 14/12: gato encarando um buraco comum da casa (Porão 967 em 20 h). Ajuste do tema: a pauta pedia 1995, mas o sótão do banco é o da bisavó (desenhos do homem sorrindo) e o cânone diz que o Abismo dormiu até o Lucas voltar; por isso a fita é de OUT 1987, duas semanas antes de os Duarte sumirem (liga à Fita do Porão). Gato no 1º quadro encarando a fresta; algo arranha de volta; susto esp_abismo_teto em close nas mãos compridas; tentam puxar o rabo (o gato só aparece assustado, nunca tocado); ele escapa e fica bem; virada: semanas depois a família sumiu e só o gato ficou (cânone: ele pega os bichos primeiro). Pergunta que puxa comentário.",
+  "resumo": "Isca VHS para qui 17/12 11h47, puxa o Protocolo da Janela (18h47). Pauta 14/12: gato encarando um buraco comum da casa (Porão 967 em 20 h). Ajuste do tema: a pauta pedia 1995, mas o sótão do banco é o da bisavó (desenhos do homem sorrindo) e o cânone diz que o Abismo dormiu até o Lucas voltar; por isso a fita é de OUT 1987, duas semanas antes de os Duarte sumirem (liga à Fita do Porão). Gato no 1º quadro encarando a fresta; algo arranha de volta; susto esp_abismo_teto em close nas mãos compridas; tentam puxar o rabo (o gato só aparece assustado, nunca tocado); ele escapa e fica bem; virada: semanas depois a família sumiu e só o gato ficou (cânone: ele pega os bichos primeiro). Pergunta que puxa comentário. Roteirista 14/12: 1º render deu 29 s (acima do teto de 25 s); narração cortada de 46 para 37 palavras e ritmo 1.4.",
   "cenas": [
     {
-      "narracao": "Toda noite, ele encarava a mesma fresta.",
+      "narracao": "Toda noite, ele encarava a fresta.",
       "cenario": "sotao_bisavo",
       "personagem": null,
       "gato": {
@@ -50,7 +50,7 @@
         "busca": [
           "cat meow"
         ],
-        "palavra": "noite"
+        "palavra": "encarava"
       }
     },
     {
@@ -74,13 +74,13 @@
       }
     },
     {
-      "narracao": "Duas mãos... saindo do escuro.",
+      "narracao": "Duas mãos saíram do escuro...",
       "cenario": "esp_abismo_teto",
       "personagem": null,
       "camera": "zoom_in",
       "efeito": "tremor",
       "thumb": true,
-      "pausa_extra": 0.4,
+      "pausa_extra": 0.3,
       "foco": [
         0.48,
         0.5,
@@ -94,7 +94,7 @@
       }
     },
     {
-      "narracao": "Tentaram puxar o gato pelo rabo.",
+      "narracao": "Tentaram puxar o rabo dele.",
       "cenario": "sotao_bisavo",
       "personagem": null,
       "gato": {
@@ -118,7 +118,7 @@
       }
     },
     {
-      "narracao": "Ele escapou. Desceu voando.",
+      "narracao": "Escapou. Desceu voando.",
       "cenario": "escada_cima",
       "personagem": null,
       "gato": {
@@ -133,11 +133,11 @@
         "busca": [
           "running footsteps wooden floor"
         ],
-        "palavra": "escapou"
+        "palavra": "Escapou"
       }
     },
     {
-      "narracao": "Ficou bem. Nunca mais subiu.",
+      "narracao": "Nunca mais subiu.",
       "cenario": "escada",
       "personagem": null,
       "gato": {
@@ -149,7 +149,7 @@
       "texto_tela": "OUT 31 1987 | 08:15"
     },
     {
-      "narracao": "Semanas depois, a família sumiu. O gato, não.",
+      "narracao": "Semanas depois, só o gato ficou.",
       "cenario": "casa_fora",
       "personagem": null,
       "camera": "zoom_in",
@@ -159,11 +159,11 @@
         "busca": [
           "deep cinematic boom impact"
         ],
-        "palavra": "sumiu"
+        "palavra": "ficou"
       }
     },
     {
-      "narracao": "Por que ele quer o gato primeiro?",
+      "narracao": "Por que o gato primeiro?",
       "cenario": "tv_estatica2",
       "personagem": null,
       "camera": "zoom_in",
