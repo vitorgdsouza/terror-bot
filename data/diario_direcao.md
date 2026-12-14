@@ -1258,3 +1258,7 @@
 - **Aviso no Telegram:** não mandado (sem problema novo nem vídeo especial).
 - **Saúde:** o `fila.yml` só rodou por cron às 05h10 UTC hoje (o das 14h31 UTC não apareceu de novo). Às 18h40, conferir se a Fita da Pipoca foi agendada; se não, disparar `agendar` turno `tarde` à mão.
 - **Para as 07h23 de amanhã:** produzir sex 18/12 (isca + história curta, ~45 s), variando a cena especial (evitar `esp_abismo_teto`).
+
+### 14/12, conferência das 18h40 (Publicador)
+- O cron das 18h31 do `fila.yml` não rodou de novo (4º dia; só o das 05h10 UTC apareceu hoje). Disparei `agendar` turno `tarde` à mão: run 49399776635, sucesso. A Fita da Pipoca (história, aprovação nº 57) subiu como YWRtP6BIOfw e sai sozinha hoje às 18h47.
+- Pendência: o cron das 21h31 UTC segue falhando; vale trocar o horário (ex.: minuto fora do :31) ou checar o agendamento do Actions.
