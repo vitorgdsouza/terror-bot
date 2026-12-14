@@ -52,8 +52,23 @@ def _ic_gato(acao):
 
 def _ic_pessoa(pose):
     from . import boneco as B
+    from PIL import ImageChops
     acao = {"medo": "parado", "deitado": "parado"}.get(pose or "", pose or "parado")
-    return _silhueta(B.desenhar(B.animar(acao, 1.0, 4, 0.0, None), 380)[0])
+    p = B.animar(acao, 1.0, 4, 0.0, None)
+    img = B.desenhar(dict(p), 380)[0]
+    if not p.get("com_gato"):
+        return _silhueta(img)
+    # com_gato: na silhueta chapada o gato some no peito. Recorta o contorno do gato (folga preta em volta)
+    # para ele aparecer no colo.
+    sem = B.desenhar(dict(p, com_gato=False), 380)[0]
+    corpo = img.getchannel("A").point(lambda v: 255 if v > 40 else 0)
+    gato = ImageChops.difference(img, sem).convert("L").point(lambda v: 255 if v > 10 else 0)
+    gato = ImageChops.multiply(gato, corpo)
+    folga = gato.filter(ImageFilter.MaxFilter(13))
+    m = ImageChops.lighter(ImageChops.subtract(corpo, folga), gato)
+    rgba = Image.new("RGBA", img.size, (255, 255, 255, 0))
+    rgba.putalpha(m)
+    return _silhueta(rgba)
 
 
 def _ic_cachorro(acao, falso=False):

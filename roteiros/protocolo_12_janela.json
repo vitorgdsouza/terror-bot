@@ -5,7 +5,7 @@
   "serie": "Protocolos de bicho",
   "rotulo": "PROTOCOLO DA JANELA",
   "selo": "PROTOCOLO",
-  "sombra": "moradora",
+  "sombra": "abismo",
   "pergunta_thumb": "...e o vidro embaçar por fora?",
   "clima": "alerta",
   "ritmo": 1.15,
@@ -13,7 +13,7 @@
   "trilha": "dark ambient drone hum heavy breathing low",
   "trilha_volume": 0.6,
   "titulo_youtube": "Se o seu gato encarar a janela fechada de madrugada... não abra pra ver 🐈 Protocolo da Janela #shorts",
-  "legenda_post": "Protocolo da Janela (história de ficção). Se o seu gato encarar a janela fechada de madrugada e o vidro estiver embaçado por fora numa noite sem frio, siga cada passo: não abra, não acenda a luz, pegue o gato no colo e saia de costas. E se ouvir um miado lá fora com o seu gato no colo, não responda. Quantos passos tem do seu quarto até o corredor? 👇",
+  "legenda_post": "Protocolo da Janela (história de ficção). Se o seu gato encarar a janela fechada de madrugada e o vidro estiver embaçado por fora numa noite sem frio, siga cada passo: não abra, não acenda a luz, pegue o gato no colo e saia de costas. E se ouvir um miado lá fora com o seu gato no colo, não responda. Quantos passos tem do seu quarto até o corredor? 👇 #analoghorror #protocolo #terror #gato #janela",
   "hashtags": [
     "#analoghorror",
     "#protocolo",
@@ -22,7 +22,7 @@
     "#janela"
   ],
   "titulo_thumb": "Se o seu gato|encarar a janela",
-  "resumo": "Protocolo para qui 17/12 18h47, puxado pela isca Fita do Sótão 01:09. Pauta 14/12: gato encarando um buraco comum da casa (Ralo 1.016 em 12 h). Gato e janela no 1º quadro, regra 1 aos ~2 s. Regras: (1) não abra; vidro embaçado por fora em noite sem frio é bafo (sensorial); (2) não acenda a luz; (3) gato no colo, sair de costas sem tirar os olhos da janela. Parte mais importante: um miado lá fora com o seu gato no colo, não responda (ela quer o seu). Virada: o próximo miado vem do corredor, não se vire (esp_moradora, 'ELA JÁ ENTROU'); a regra 3 seguida à risca levou você de costas direto pra ela. Fecho acusa: quantos passos até o seu corredor? Sem 'não abra a porta para a voz'. Gato sempre no colo, nunca ferido.",
+  "resumo": "Protocolo para qui 17/12 18h47, puxado pela isca Fita do Sótão 01:09. Pauta 14/12: gato encarando um buraco comum da casa (Ralo 1.016 em 12 h). Gato e janela no 1º quadro, regra 1 aos ~2 s. Regras: (1) não abra; vidro embaçado por fora em noite sem frio é bafo (sensorial); (2) não acenda a luz; (3) gato no colo, sair de costas sem tirar os olhos da janela. Parte mais importante: um miado lá fora com o seu gato no colo, não responda (ela quer o seu). Virada: o próximo miado vem do corredor, não se vire (esp_moradora, 'ELA JÁ ENTROU'); a regra 3 seguida à risca levou você de costas direto pra ela. Fecho acusa: quantos passos até o seu corredor? Sem 'não abra a porta para a voz'. Gato sempre no colo, nunca ferido. Revisor 14/12: a criatura virou o Abismo (sombra abismo, susto esp_abismo_teto, 'ELE JÁ ENTROU'): a isca do mesmo dia pergunta por que ELE pega o gato primeiro, e no cânone é o Abismo que imita o miado e enxerga/leva os bichos primeiro; a Moradora do 13º só aparece em tela, no prédio da Câmera 4, e não imita gato. Miados com 'cat meow' (o mesmo dos vídeos aprovados; o 'cat meow echo' trazia um som novo que não deu para ouvir). Ícone pessoa:com_gato agora recorta o contorno do gato no colo (antes sumia na silhueta).",
   "cenas": [
     {
       "narracao": "Se o seu gato encarar a janela...",
@@ -71,7 +71,7 @@
       "destaque": "não acenda a luz"
     },
     {
-      "narracao": "Com a luz acesa, ela vê você.",
+      "narracao": "Com a luz acesa, ele vê você.",
       "ambiente": "nenhum",
       "icones": [
         "olho",
@@ -122,14 +122,13 @@
       ],
       "som": {
         "busca": [
-          "cat meow echo",
           "cat meow"
         ],
         "palavra": "miar"
       }
     },
     {
-      "narracao": "Não responda. Ela quer o seu.",
+      "narracao": "Não responda. Ele quer o seu.",
       "ambiente": "nenhum",
       "destaque": "não responda"
     },
@@ -142,7 +141,6 @@
       ],
       "som": {
         "busca": [
-          "cat meow echo",
           "cat meow"
         ],
         "palavra": "corredor"
@@ -151,22 +149,27 @@
     {
       "narracao": "...não se vire.",
       "ambiente": "nenhum",
-      "cenario": "esp_moradora",
+      "cenario": "esp_abismo_teto",
       "personagem": null,
       "camera": "zoom_in",
       "efeito": "tremor",
       "corte_preto": true,
       "pausa_extra": 0.5,
-      "texto_tela": "ELA JÁ ENTROU",
+      "texto_tela": "ELE JÁ ENTROU",
       "som": {
         "busca": [
           "horror stinger hit"
         ],
         "palavra": "vire"
-      }
+      },
+      "foco": [
+        0.48,
+        0.5,
+        1.3
+      ]
     },
     {
-      "narracao": "Você saiu de costas. Direto pra ela.",
+      "narracao": "Você saiu de costas. Direto pra ele.",
       "ambiente": "nenhum",
       "icones": [
         "porta_aberta",
