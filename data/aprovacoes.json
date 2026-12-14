@@ -1,5 +1,5 @@
 {
- "proximo": 68,
+ "proximo": 69,
  "itens": [
   {
    "id": 1,
@@ -1072,6 +1072,22 @@
    "motivo": "",
    "criado": "2026-12-14 10:34",
    "decidido": "2026-12-14 10:54"
+  },
+  {
+   "id": 68,
+   "tipo": "video",
+   "agente": "Publicador",
+   "titulo": "Fita do Sótão 01:09",
+   "arquivo": "roteiros/iscas/isca_24_sotao.json",
+   "run_id": "49271440482",
+   "resumo": "Revisor: voz Enceladus 100% (tomada 2), 21 s. 1 refação: relógio da fita agora pula com a tela (01:10, OUT 31 08:15, NOV 15 07:02) e o gato da escada corre no fundo do corredor, fora do relógio. Gato nunca tocado (só assustado e chiando; escapa e fica bem); Abismo fiel ao cânone (1987, bichos primeiro). Ressalvas: 21 s (1 s acima da DIRECAO); esp_abismo_teto também é o susto do protocolo das 18h47 (de propósito, liga os dois). Faixa: qui 17/12 11h47.",
+   "titulo_youtube": "Fita de 1987: o gato encarava a fresta do sótão... até a fresta tentar puxar ele 🐈 #shorts",
+   "legenda": "Fita encontrada no sótão dos Duarte, 1987 (história de ficção). Toda noite, à 1h09, o gato subia e encarava a mesma fresta do assoalho. Na fita, duas mãos compridas saem do escuro e tentam puxar o rabo dele. Ele escapa, desce a escada e fica bem. Duas semanas depois, a família sumiu. Só o gato ficou. Hoje às 18h47, o Protocolo da Janela. Por que ele tenta pegar o gato primeiro? 👇 #analoghorror #vhs #foundfootage #terror #gato",
+   "tipo_video": "isca",
+   "status": "pendente",
+   "motivo": "",
+   "criado": "2026-12-14 11:15",
+   "decidido": ""
   }
  ]
 }
