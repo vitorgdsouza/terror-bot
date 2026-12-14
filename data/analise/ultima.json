@@ -1,65 +1,58 @@
 {
- "data": "2026-12-13",
+ "data": "2026-12-14",
  "canal": {
   "nome": "Você Escaparia?",
-  "viewCount": "22248",
-  "subscriberCount": "66",
+  "viewCount": "23693",
+  "subscriberCount": "80",
   "hiddenSubscriberCount": false,
-  "videoCount": "40"
+  "videoCount": "42"
  },
  "videos": [
+  {
+   "id": "ExS6IUFBl4s",
+   "titulo": "3h58: esse gato encara o mesmo carro toda noite... e o cinto de trás clicou 🐈 #shorts",
+   "publicado": "2026-12-14",
+   "duracao": 25,
+   "views_publicas": 0
+  },
+  {
+   "id": "N0zsFkArQeA",
+   "titulo": "Se o seu gato encarar o ralo de madrugada... não chame ele pelo nome 🐈 Protocolo do Ralo #shorts",
+   "publicado": "2026-12-13",
+   "duracao": 54,
+   "views_publicas": 1016
+  },
   {
    "id": "-mdxXrVlG2s",
    "titulo": "Fita de 1987: o gato encarava o ralo do porão toda noite... até o ralo chamar o nome dele 🐈 #shorts",
    "publicado": "2026-12-13",
    "duracao": 24,
-   "views_publicas": 0
+   "views_publicas": 967
   },
   {
    "id": "SJLLqiPIEKk",
    "titulo": "O gato abriu a porta pra ela... mas ela só existe na câmera 🐈 A Câmera do Pet Ep. 1 #shorts",
    "publicado": "2026-12-12",
    "duracao": 50,
-   "views_publicas": 76
+   "views_publicas": 226
   },
   {
    "id": "Dc1GOsc_aZ0",
    "titulo": "3h13: o gato dela encara a porta toda noite... a câmera do prédio mostrou quem 🐈 #shorts",
    "publicado": "2026-12-12",
    "duracao": 22,
-   "views_publicas": 903
+   "views_publicas": 1181
   },
   {
    "id": "6DUuYXQ4Oc0",
    "titulo": "5 fitas VHS achadas num brechó... a última grava quem assiste",
    "publicado": "2026-12-11",
    "duracao": 642,
-   "views_publicas": 12
-  },
-  {
-   "id": "f4Ei0Gx7JR8",
-   "titulo": "Se o seu gato chiar pro banco de trás vazio... não olhe o retrovisor 🐈 Protocolo do Banco de Trás #s",
-   "publicado": "2026-12-11",
-   "duracao": 45,
-   "views_publicas": 520
-  },
-  {
-   "id": "73kKSSEtmrM",
-   "titulo": "A 5ª fita VHS do brechó não tinha etiqueta... ela filma quem assiste 📼 #shorts",
-   "publicado": "2026-12-11",
-   "duracao": 24,
-   "views_publicas": 68
-  },
-  {
-   "id": "bCVteiaxS_A",
-   "titulo": "Por que o gato chiava pro banco vazio? 🐈 Corrida Noturna Ep. 1 #shorts",
-   "publicado": "2026-12-10",
-   "duracao": 59,
-   "views_publicas": 64,
-   "views": 6,
+   "views_publicas": 15,
+   "views": 1,
    "estimatedMinutesWatched": 0,
-   "averageViewDuration": 4,
-   "averageViewPercentage": 8.31,
+   "averageViewDuration": 25,
+   "averageViewPercentage": 4,
    "likes": 0,
    "comments": 0,
    "shares": 0,
@@ -67,7 +60,575 @@
    "engagedViews": 1,
    "retencao": [],
    "origem": {
-    "SHORTS": 6,
+    "RELATED_VIDEO": 1
+   }
+  },
+  {
+   "id": "f4Ei0Gx7JR8",
+   "titulo": "Se o seu gato chiar pro banco de trás vazio... não olhe o retrovisor 🐈 Protocolo do Banco de Trás #s",
+   "publicado": "2026-12-11",
+   "duracao": 45,
+   "views_publicas": 652,
+   "views": 173,
+   "estimatedMinutesWatched": 24,
+   "averageViewDuration": 16,
+   "averageViewPercentage": 36.99,
+   "likes": 3,
+   "comments": 0,
+   "shares": 0,
+   "subscribersGained": 1,
+   "engagedViews": 77,
+   "retencao": [
+    [
+     0.01,
+     1.169,
+     0.46
+    ],
+    [
+     0.02,
+     1.13,
+     0.41
+    ],
+    [
+     0.03,
+     1.104,
+     0.36
+    ],
+    [
+     0.04,
+     1.078,
+     0.31
+    ],
+    [
+     0.05,
+     1.065,
+     0.27
+    ],
+    [
+     0.06,
+     1.052,
+     0.24
+    ],
+    [
+     0.07,
+     1.039,
+     0.21
+    ],
+    [
+     0.08,
+     1.026,
+     0.19
+    ],
+    [
+     0.09,
+     1.026,
+     0.17
+    ],
+    [
+     0.1,
+     1.026,
+     0.16
+    ],
+    [
+     0.11,
+     0.935,
+     0.15
+    ],
+    [
+     0.12,
+     0.896,
+     0.14
+    ],
+    [
+     0.13,
+     0.818,
+     0.13
+    ],
+    [
+     0.14,
+     0.753,
+     0.13
+    ],
+    [
+     0.15,
+     0.688,
+     0.12
+    ],
+    [
+     0.16,
+     0.649,
+     0.12
+    ],
+    [
+     0.17,
+     0.584,
+     0.11
+    ],
+    [
+     0.18,
+     0.571,
+     0.11
+    ],
+    [
+     0.19,
+     0.532,
+     0.11
+    ],
+    [
+     0.2,
+     0.493,
+     0.1
+    ],
+    [
+     0.21,
+     0.48,
+     0.1
+    ],
+    [
+     0.22,
+     0.468,
+     0.1
+    ],
+    [
+     0.23,
+     0.442,
+     0.1
+    ],
+    [
+     0.24,
+     0.429,
+     0.1
+    ],
+    [
+     0.25,
+     0.39,
+     0.1
+    ],
+    [
+     0.26,
+     0.377,
+     0.1
+    ],
+    [
+     0.27,
+     0.377,
+     0.1
+    ],
+    [
+     0.28,
+     0.364,
+     0.1
+    ],
+    [
+     0.29,
+     0.364,
+     0.1
+    ],
+    [
+     0.3,
+     0.364,
+     0.1
+    ],
+    [
+     0.31,
+     0.351,
+     0.1
+    ],
+    [
+     0.32,
+     0.351,
+     0.1
+    ],
+    [
+     0.33,
+     0.351,
+     0.1
+    ],
+    [
+     0.34,
+     0.351,
+     0.09
+    ],
+    [
+     0.35,
+     0.351,
+     0.09
+    ],
+    [
+     0.36,
+     0.338,
+     0.08
+    ],
+    [
+     0.37,
+     0.312,
+     0.08
+    ],
+    [
+     0.38,
+     0.312,
+     0.08
+    ],
+    [
+     0.39,
+     0.299,
+     0.07
+    ],
+    [
+     0.4,
+     0.286,
+     0.07
+    ],
+    [
+     0.41,
+     0.286,
+     0.06
+    ],
+    [
+     0.42,
+     0.286,
+     0.06
+    ],
+    [
+     0.43,
+     0.273,
+     0.05
+    ],
+    [
+     0.44,
+     0.273,
+     0.05
+    ],
+    [
+     0.45,
+     0.273,
+     0.05
+    ],
+    [
+     0.46,
+     0.273,
+     0.05
+    ],
+    [
+     0.47,
+     0.273,
+     0.05
+    ],
+    [
+     0.48,
+     0.247,
+     0.05
+    ],
+    [
+     0.49,
+     0.234,
+     0.06
+    ],
+    [
+     0.5,
+     0.234,
+     0.06
+    ],
+    [
+     0.51,
+     0.234,
+     0.06
+    ],
+    [
+     0.52,
+     0.234,
+     0.07
+    ],
+    [
+     0.53,
+     0.234,
+     0.07
+    ],
+    [
+     0.54,
+     0.234,
+     0.08
+    ],
+    [
+     0.55,
+     0.234,
+     0.08
+    ],
+    [
+     0.56,
+     0.234,
+     0.09
+    ],
+    [
+     0.57,
+     0.221,
+     0.1
+    ],
+    [
+     0.58,
+     0.221,
+     0.11
+    ],
+    [
+     0.59,
+     0.221,
+     0.12
+    ],
+    [
+     0.6,
+     0.208,
+     0.13
+    ],
+    [
+     0.61,
+     0.208,
+     0.14
+    ],
+    [
+     0.62,
+     0.208,
+     0.16
+    ],
+    [
+     0.63,
+     0.208,
+     0.17
+    ],
+    [
+     0.64,
+     0.208,
+     0.19
+    ],
+    [
+     0.65,
+     0.208,
+     0.21
+    ],
+    [
+     0.66,
+     0.208,
+     0.23
+    ],
+    [
+     0.67,
+     0.208,
+     0.26
+    ],
+    [
+     0.68,
+     0.208,
+     0.28
+    ],
+    [
+     0.69,
+     0.208,
+     0.3
+    ],
+    [
+     0.7,
+     0.195,
+     0.33
+    ],
+    [
+     0.71,
+     0.195,
+     0.35
+    ],
+    [
+     0.72,
+     0.195,
+     0.37
+    ],
+    [
+     0.73,
+     0.195,
+     0.39
+    ],
+    [
+     0.74,
+     0.195,
+     0.4
+    ],
+    [
+     0.75,
+     0.195,
+     0.41
+    ],
+    [
+     0.76,
+     0.195,
+     0.42
+    ],
+    [
+     0.77,
+     0.195,
+     0.43
+    ],
+    [
+     0.78,
+     0.195,
+     0.44
+    ],
+    [
+     0.79,
+     0.195,
+     0.45
+    ],
+    [
+     0.8,
+     0.195,
+     0.46
+    ],
+    [
+     0.81,
+     0.195,
+     0.46
+    ],
+    [
+     0.82,
+     0.195,
+     0.46
+    ],
+    [
+     0.83,
+     0.195,
+     0.47
+    ],
+    [
+     0.84,
+     0.195,
+     0.47
+    ],
+    [
+     0.85,
+     0.195,
+     0.47
+    ],
+    [
+     0.86,
+     0.195,
+     0.47
+    ],
+    [
+     0.87,
+     0.195,
+     0.47
+    ],
+    [
+     0.88,
+     0.195,
+     0.47
+    ],
+    [
+     0.89,
+     0.195,
+     0.47
+    ],
+    [
+     0.9,
+     0.195,
+     0.47
+    ],
+    [
+     0.91,
+     0.195,
+     0.47
+    ],
+    [
+     0.92,
+     0.195,
+     0.47
+    ],
+    [
+     0.93,
+     0.195,
+     0.47
+    ],
+    [
+     0.94,
+     0.195,
+     0.47
+    ],
+    [
+     0.95,
+     0.195,
+     0.47
+    ],
+    [
+     0.96,
+     0.182,
+     0.46
+    ],
+    [
+     0.97,
+     0.182,
+     0.46
+    ],
+    [
+     0.98,
+     0.169,
+     0.46
+    ],
+    [
+     0.99,
+     0.156,
+     0.46
+    ],
+    [
+     1,
+     0.156,
+     0.46
+    ]
+   ],
+   "origem": {
+    "SHORTS": 169,
+    "YT_SEARCH": 2,
+    "YT_CHANNEL": 1,
+    "YT_OTHER_PAGE": 1,
+    "NO_LINK_OTHER": 0
+   }
+  },
+  {
+   "id": "73kKSSEtmrM",
+   "titulo": "A 5ª fita VHS do brechó não tinha etiqueta... ela filma quem assiste 📼 #shorts",
+   "publicado": "2026-12-11",
+   "duracao": 24,
+   "views_publicas": 78,
+   "views": 20,
+   "estimatedMinutesWatched": 2,
+   "averageViewDuration": 13,
+   "averageViewPercentage": 57.3,
+   "likes": 0,
+   "comments": 0,
+   "shares": 0,
+   "subscribersGained": 0,
+   "engagedViews": 7,
+   "retencao": [],
+   "origem": {
+    "YT_SEARCH": 17,
+    "SHORTS": 2,
+    "YT_CHANNEL": 1
+   }
+  },
+  {
+   "id": "bCVteiaxS_A",
+   "titulo": "Por que o gato chiava pro banco vazio? 🐈 Corrida Noturna Ep. 1 #shorts",
+   "publicado": "2026-12-10",
+   "duracao": 59,
+   "views_publicas": 69,
+   "views": 11,
+   "estimatedMinutesWatched": 1,
+   "averageViewDuration": 26,
+   "averageViewPercentage": 44.2,
+   "likes": 0,
+   "comments": 0,
+   "shares": 0,
+   "subscribersGained": 0,
+   "engagedViews": 3,
+   "retencao": [],
+   "origem": {
+    "SHORTS": 10,
+    "YT_CHANNEL": 1,
     "NO_LINK_OTHER": 0
    }
   },
@@ -76,528 +637,544 @@
    "titulo": "4h01: um gato chamou um carro de aplicativo... e o cinto de trás clicou 🐈 #shorts",
    "publicado": "2026-12-10",
    "duracao": 23,
-   "views_publicas": 2
+   "views_publicas": 7,
+   "views": 2,
+   "estimatedMinutesWatched": 0,
+   "averageViewDuration": 4,
+   "averageViewPercentage": 18.7,
+   "likes": 0,
+   "comments": 0,
+   "shares": 0,
+   "subscribersGained": 0,
+   "engagedViews": 1,
+   "retencao": [],
+   "origem": {
+    "YT_CHANNEL": 1,
+    "SHORTS": 1,
+    "NO_LINK_OTHER": 0
+   }
   },
   {
    "id": "u2Eklft2tOY",
    "titulo": "Se a torneira do banheiro da escola abrir sozinha... não feche 🚰 Protocolo Loira do Banheiro #shorts",
    "publicado": "2026-12-09",
    "duracao": 47,
-   "views_publicas": 95,
-   "views": 96,
+   "views_publicas": 101,
+   "views": 95,
    "estimatedMinutesWatched": 20,
    "averageViewDuration": 22,
-   "averageViewPercentage": 47.52,
+   "averageViewPercentage": 47,
    "likes": 4,
    "comments": 0,
    "shares": 0,
    "subscribersGained": 0,
-   "engagedViews": 45,
+   "engagedViews": 46,
    "retencao": [
     [
      0.01,
-     1.2,
-     0.52
+     1.196,
+     0.51
     ],
     [
      0.02,
-     1.156,
-     0.48
+     1.152,
+     0.47
     ],
     [
      0.03,
-     1.133,
+     1.13,
      0.43
     ],
     [
      0.04,
-     1.111,
+     1.109,
      0.39
     ],
     [
      0.05,
-     1.111,
+     1.109,
      0.36
     ],
     [
      0.06,
-     1.111,
-     0.34
+     1.109,
+     0.33
     ],
     [
      0.07,
-     1.111,
+     1.109,
      0.31
     ],
     [
      0.08,
-     1.089,
+     1.087,
      0.29
     ],
     [
      0.09,
-     1.067,
-     0.28
+     1.065,
+     0.27
     ],
     [
      0.1,
-     1.044,
+     1.043,
      0.26
     ],
     [
      0.11,
-     0.956,
-     0.25
-    ],
-    [
-     0.12,
-     0.867,
+     0.957,
      0.24
     ],
     [
-     0.13,
-     0.822,
+     0.12,
+     0.87,
      0.23
     ],
     [
+     0.13,
+     0.826,
+     0.22
+    ],
+    [
      0.14,
-     0.8,
+     0.804,
      0.22
     ],
     [
      0.15,
-     0.778,
-     0.22
+     0.783,
+     0.21
     ],
     [
      0.16,
-     0.756,
+     0.761,
      0.21
     ],
     [
      0.17,
-     0.756,
+     0.761,
      0.21
     ],
     [
      0.18,
-     0.711,
+     0.717,
      0.21
     ],
     [
      0.19,
-     0.667,
+     0.674,
      0.21
     ],
     [
      0.2,
-     0.667,
+     0.674,
      0.21
     ],
     [
      0.21,
-     0.667,
-     0.22
+     0.674,
+     0.21
     ],
     [
      0.22,
-     0.644,
-     0.22
+     0.652,
+     0.21
     ],
     [
      0.23,
-     0.6,
-     0.22
+     0.609,
+     0.21
     ],
     [
      0.24,
-     0.6,
-     0.22
+     0.609,
+     0.21
     ],
     [
      0.25,
-     0.6,
+     0.587,
      0.21
     ],
     [
      0.26,
-     0.6,
-     0.21
+     0.587,
+     0.2
     ],
     [
      0.27,
-     0.6,
+     0.587,
      0.2
     ],
     [
      0.28,
-     0.6,
+     0.587,
      0.19
     ],
     [
      0.29,
-     0.6,
+     0.587,
      0.18
     ],
     [
      0.3,
-     0.556,
+     0.543,
      0.17
     ],
     [
      0.31,
-     0.533,
-     0.17
-    ],
-    [
-     0.32,
-     0.533,
+     0.522,
      0.16
     ],
     [
+     0.32,
+     0.522,
+     0.15
+    ],
+    [
      0.33,
-     0.533,
+     0.522,
      0.15
     ],
     [
      0.34,
-     0.533,
-     0.15
+     0.522,
+     0.14
     ],
     [
      0.35,
-     0.511,
+     0.5,
      0.14
     ],
     [
      0.36,
-     0.489,
-     0.14
+     0.478,
+     0.13
     ],
     [
      0.37,
-     0.467,
+     0.456,
      0.13
     ],
     [
      0.38,
-     0.444,
-     0.13
+     0.435,
+     0.12
     ],
     [
      0.39,
-     0.444,
+     0.435,
      0.12
     ],
     [
      0.4,
-     0.444,
+     0.435,
      0.12
     ],
     [
      0.41,
-     0.444,
+     0.435,
      0.12
     ],
     [
      0.42,
-     0.444,
+     0.435,
      0.12
     ],
     [
      0.43,
-     0.444,
+     0.435,
      0.12
     ],
     [
      0.44,
-     0.444,
+     0.435,
      0.12
     ],
     [
      0.45,
-     0.444,
+     0.435,
      0.12
     ],
     [
      0.46,
-     0.444,
+     0.435,
      0.12
     ],
     [
      0.47,
-     0.444,
+     0.435,
      0.12
     ],
     [
      0.48,
-     0.422,
+     0.413,
      0.12
     ],
     [
      0.49,
-     0.422,
+     0.413,
      0.12
     ],
     [
      0.5,
-     0.422,
+     0.413,
      0.12
     ],
     [
      0.51,
-     0.422,
+     0.413,
      0.12
     ],
     [
      0.52,
-     0.4,
+     0.391,
      0.12
     ],
     [
      0.53,
-     0.4,
-     0.12
+     0.391,
+     0.11
     ],
     [
      0.54,
-     0.4,
+     0.391,
      0.11
     ],
     [
      0.55,
-     0.4,
+     0.391,
      0.11
     ],
     [
      0.56,
-     0.4,
+     0.391,
      0.1
     ],
     [
      0.57,
-     0.4,
+     0.391,
      0.1
     ],
     [
      0.58,
-     0.4,
+     0.391,
      0.09
     ],
     [
      0.59,
-     0.4,
+     0.391,
      0.09
     ],
     [
      0.6,
-     0.4,
+     0.391,
      0.08
     ],
     [
      0.61,
-     0.4,
+     0.391,
      0.08
     ],
     [
      0.62,
-     0.4,
+     0.391,
      0.08
     ],
     [
      0.63,
-     0.4,
+     0.391,
      0.08
     ],
     [
      0.64,
-     0.378,
+     0.37,
      0.08
     ],
     [
      0.65,
-     0.356,
+     0.348,
      0.08
     ],
     [
      0.66,
-     0.311,
+     0.304,
      0.09
     ],
     [
      0.67,
-     0.311,
+     0.304,
      0.09
     ],
     [
      0.68,
-     0.289,
+     0.283,
      0.09
     ],
     [
      0.69,
-     0.289,
+     0.283,
      0.09
     ],
     [
      0.7,
-     0.289,
+     0.283,
      0.1
     ],
     [
      0.71,
-     0.267,
+     0.261,
      0.1
     ],
     [
      0.72,
-     0.267,
+     0.261,
      0.1
     ],
     [
      0.73,
-     0.244,
+     0.239,
      0.11
     ],
     [
      0.74,
-     0.244,
+     0.239,
      0.12
     ],
     [
      0.75,
-     0.244,
+     0.239,
      0.12
     ],
     [
      0.76,
-     0.244,
+     0.239,
      0.13
     ],
     [
      0.77,
-     0.244,
+     0.239,
      0.14
     ],
     [
      0.78,
-     0.244,
+     0.239,
      0.15
     ],
     [
      0.79,
-     0.244,
+     0.239,
      0.16
     ],
     [
      0.8,
-     0.244,
+     0.239,
      0.18
     ],
     [
      0.81,
-     0.244,
+     0.239,
      0.19
     ],
     [
      0.82,
-     0.244,
+     0.239,
      0.2
     ],
     [
      0.83,
-     0.244,
+     0.239,
      0.21
     ],
     [
      0.84,
-     0.244,
+     0.239,
      0.21
     ],
     [
      0.85,
-     0.244,
+     0.239,
      0.22
     ],
     [
      0.86,
-     0.244,
+     0.239,
      0.23
     ],
     [
      0.87,
-     0.244,
+     0.239,
      0.23
     ],
     [
      0.88,
-     0.244,
+     0.239,
      0.23
     ],
     [
      0.89,
-     0.244,
+     0.239,
      0.24
     ],
     [
      0.9,
-     0.222,
+     0.217,
      0.24
     ],
     [
      0.91,
-     0.222,
+     0.217,
      0.24
     ],
     [
      0.92,
-     0.222,
+     0.217,
      0.24
     ],
     [
      0.93,
-     0.178,
+     0.174,
      0.25
     ],
     [
      0.94,
-     0.156,
+     0.152,
      0.25
     ],
     [
      0.95,
-     0.156,
+     0.152,
      0.25
     ],
     [
      0.96,
-     0.156,
+     0.152,
      0.25
     ],
     [
      0.97,
-     0.156,
+     0.152,
      0.25
     ],
     [
      0.98,
-     0.156,
+     0.152,
      0.25
     ],
     [
      0.99,
-     0.133,
+     0.13,
      0.25
     ],
     [
      1,
-     0.133,
+     0.13,
      0.25
     ]
    ],
    "origem": {
     "SHORTS": 92,
     "YT_SEARCH": 2,
+    "YT_CHANNEL": 1,
     "NO_LINK_OTHER": 0
    }
   },
@@ -606,81 +1183,81 @@
    "titulo": "23h40: alguém assobiou da porteira... e quem filmava respondeu 📼 #shorts",
    "publicado": "2026-12-09",
    "duracao": 25,
-   "views_publicas": 393,
+   "views_publicas": 397,
    "views": 394,
    "estimatedMinutesWatched": 25,
-   "averageViewDuration": 11,
-   "averageViewPercentage": 47.81,
+   "averageViewDuration": 12,
+   "averageViewPercentage": 48.4,
    "likes": 5,
    "comments": 0,
    "shares": 0,
    "subscribersGained": 1,
-   "engagedViews": 85,
+   "engagedViews": 86,
    "retencao": [
     [
      0.01,
-     1.106,
+     1.105,
      0.38
     ],
     [
      0.02,
-     1.118,
-     0.36
+     1.116,
+     0.35
     ],
     [
      0.03,
-     1.106,
+     1.105,
      0.33
     ],
     [
      0.04,
-     1.106,
+     1.105,
      0.31
     ],
     [
      0.05,
-     1.094,
+     1.093,
      0.29
     ],
     [
      0.06,
-     1.071,
+     1.07,
      0.27
     ],
     [
      0.07,
-     1.071,
+     1.07,
      0.25
     ],
     [
      0.08,
-     1.059,
+     1.058,
      0.23
     ],
     [
      0.09,
-     1.047,
+     1.046,
      0.22
     ],
     [
      0.1,
-     1.047,
-     0.21
+     1.046,
+     0.2
     ],
     [
      0.11,
-     1.047,
+     1.046,
      0.19
     ],
     [
      0.12,
-     1.047,
+     1.046,
      0.18
     ],
     [
      0.13,
      1.035,
-     0.18
+     0.17
     ],
     [
      0.14,
@@ -714,414 +1291,414 @@
     ],
     [
      0.2,
-     0.941,
+     0.942,
      0.14
     ],
     [
      0.21,
-     0.906,
+     0.907,
      0.14
     ],
     [
      0.22,
-     0.871,
+     0.872,
      0.14
     ],
     [
      0.23,
-     0.8,
+     0.802,
      0.13
     ],
     [
      0.24,
-     0.753,
+     0.756,
      0.13
     ],
     [
      0.25,
-     0.753,
+     0.756,
      0.13
     ],
     [
      0.26,
-     0.729,
+     0.733,
      0.13
     ],
     [
      0.27,
-     0.694,
+     0.698,
      0.13
     ],
     [
      0.28,
-     0.659,
+     0.663,
      0.13
     ],
     [
      0.29,
-     0.6,
+     0.605,
      0.13
     ],
     [
      0.3,
-     0.588,
+     0.593,
      0.13
     ],
     [
      0.31,
-     0.588,
+     0.593,
      0.13
     ],
     [
      0.32,
-     0.565,
+     0.57,
      0.13
     ],
     [
      0.33,
-     0.553,
+     0.558,
      0.13
     ],
     [
      0.34,
-     0.529,
+     0.535,
      0.13
     ],
     [
      0.35,
-     0.506,
+     0.512,
      0.13
     ],
     [
      0.36,
-     0.518,
+     0.523,
      0.13
     ],
     [
      0.37,
-     0.494,
+     0.5,
      0.13
     ],
     [
      0.38,
-     0.482,
+     0.488,
      0.13
     ],
     [
      0.39,
-     0.482,
+     0.488,
      0.13
     ],
     [
      0.4,
-     0.471,
+     0.477,
      0.13
     ],
     [
      0.41,
-     0.412,
+     0.419,
      0.13
     ],
     [
      0.42,
-     0.388,
+     0.395,
      0.13
     ],
     [
      0.43,
-     0.4,
+     0.407,
      0.13
     ],
     [
      0.44,
-     0.4,
+     0.407,
      0.13
     ],
     [
      0.45,
-     0.4,
+     0.407,
      0.13
     ],
     [
      0.46,
-     0.4,
+     0.407,
      0.13
     ],
     [
      0.47,
-     0.4,
+     0.407,
      0.13
     ],
     [
      0.48,
-     0.388,
+     0.395,
      0.13
     ],
     [
      0.49,
-     0.365,
+     0.372,
      0.13
     ],
     [
      0.5,
-     0.341,
+     0.349,
      0.13
     ],
     [
      0.51,
-     0.329,
+     0.337,
      0.13
     ],
     [
      0.52,
-     0.329,
-     0.14
+     0.337,
+     0.13
     ],
     [
      0.53,
-     0.329,
+     0.337,
      0.14
     ],
     [
      0.54,
-     0.329,
+     0.337,
      0.14
     ],
     [
      0.55,
-     0.318,
+     0.326,
      0.14
     ],
     [
      0.56,
-     0.306,
+     0.314,
      0.14
     ],
     [
      0.57,
-     0.306,
+     0.314,
      0.14
     ],
     [
      0.58,
-     0.294,
+     0.302,
      0.14
     ],
     [
      0.59,
-     0.294,
+     0.302,
      0.14
     ],
     [
      0.6,
-     0.282,
+     0.291,
      0.15
     ],
     [
      0.61,
-     0.271,
+     0.279,
      0.15
     ],
     [
      0.62,
-     0.271,
+     0.279,
      0.15
     ],
     [
      0.63,
-     0.271,
-     0.15
+     0.279,
+     0.16
     ],
     [
      0.64,
-     0.259,
+     0.267,
      0.16
     ],
     [
      0.65,
-     0.259,
-     0.16
-    ],
-    [
-     0.66,
-     0.247,
+     0.267,
      0.17
     ],
     [
+     0.66,
+     0.256,
+     0.18
+    ],
+    [
      0.67,
-     0.247,
+     0.256,
      0.18
     ],
     [
      0.68,
-     0.247,
-     0.18
-    ],
-    [
-     0.69,
-     0.259,
+     0.256,
      0.19
     ],
     [
-     0.7,
-     0.259,
+     0.69,
+     0.267,
      0.2
     ],
     [
-     0.71,
-     0.259,
+     0.7,
+     0.267,
      0.21
     ],
     [
-     0.72,
-     0.259,
+     0.71,
+     0.267,
      0.22
     ],
     [
-     0.73,
-     0.259,
+     0.72,
+     0.267,
      0.23
     ],
     [
-     0.74,
-     0.259,
+     0.73,
+     0.267,
      0.24
     ],
     [
-     0.75,
-     0.247,
+     0.74,
+     0.267,
      0.26
     ],
     [
-     0.76,
-     0.224,
+     0.75,
+     0.256,
      0.27
     ],
     [
-     0.77,
-     0.224,
+     0.76,
+     0.233,
      0.28
     ],
     [
-     0.78,
-     0.224,
+     0.77,
+     0.233,
      0.29
     ],
     [
-     0.79,
-     0.224,
+     0.78,
+     0.233,
      0.3
     ],
     [
-     0.8,
-     0.224,
+     0.79,
+     0.233,
      0.31
     ],
     [
-     0.81,
-     0.224,
+     0.8,
+     0.233,
      0.32
     ],
     [
-     0.82,
-     0.224,
+     0.81,
+     0.233,
      0.33
     ],
     [
-     0.83,
-     0.224,
+     0.82,
+     0.233,
      0.34
     ],
     [
-     0.84,
-     0.224,
+     0.83,
+     0.233,
      0.35
     ],
     [
-     0.85,
-     0.224,
+     0.84,
+     0.233,
      0.36
     ],
     [
-     0.86,
-     0.224,
+     0.85,
+     0.233,
      0.37
     ],
     [
+     0.86,
+     0.233,
+     0.38
+    ],
+    [
      0.87,
-     0.2,
+     0.209,
      0.39
     ],
     [
      0.88,
-     0.2,
+     0.209,
      0.4
     ],
     [
      0.89,
-     0.2,
+     0.209,
      0.41
     ],
     [
      0.9,
-     0.2,
+     0.209,
      0.42
     ],
     [
      0.91,
-     0.2,
-     0.43
-    ],
-    [
-     0.92,
-     0.188,
+     0.209,
      0.44
     ],
     [
+     0.92,
+     0.198,
+     0.45
+    ],
+    [
      0.93,
-     0.188,
+     0.198,
      0.46
     ],
     [
      0.94,
-     0.188,
+     0.198,
      0.47
     ],
     [
      0.95,
-     0.176,
+     0.186,
      0.48
     ],
     [
      0.96,
-     0.176,
-     0.49
-    ],
-    [
-     0.97,
-     0.165,
+     0.186,
      0.5
     ],
     [
-     0.98,
-     0.165,
+     0.97,
+     0.174,
      0.51
     ],
     [
-     0.99,
-     0.165,
+     0.98,
+     0.174,
      0.52
     ],
     [
-     1,
-     0.165,
+     0.99,
+     0.174,
      0.53
+    ],
+    [
+     1,
+     0.174,
+     0.54
     ]
    ],
    "origem": {
-    "SHORTS": 376,
-    "YT_SEARCH": 9,
-    "PLAYLIST": 1,
+    "SHORTS": 380,
+    "YT_SEARCH": 10,
+    "PLAYLIST": 2,
     "NO_LINK_OTHER": 0
    }
   },
@@ -1130,7 +1707,7 @@
    "titulo": "Ele riu da regra da vó... e acordou sem conseguir se mexer 📼 Férias na Roça Ep. 1 #shorts",
    "publicado": "2026-12-08",
    "duracao": 60,
-   "views_publicas": 13,
+   "views_publicas": 15,
    "views": 13,
    "estimatedMinutesWatched": 0,
    "averageViewDuration": 9,
@@ -1150,7 +1727,7 @@
    "titulo": "1h40: unhas no corredor... mas o cachorro estava do lado dela 📼 #shorts",
    "publicado": "2026-12-08",
    "duracao": 23,
-   "views_publicas": 80,
+   "views_publicas": 82,
    "views": 80,
    "estimatedMinutesWatched": 7,
    "averageViewDuration": 12,
@@ -1673,7 +2250,7 @@
    "titulo": "Se o elevador parar no 13º andar... e o prédio só tem 12 🛗 Protocolo 13º Andar #shorts",
    "publicado": "2026-12-07",
    "duracao": 46,
-   "views_publicas": 319,
+   "views_publicas": 320,
    "views": 319,
    "estimatedMinutesWatched": 38,
    "averageViewDuration": 23,
@@ -2186,7 +2763,7 @@
     ]
    ],
    "origem": {
-    "SHORTS": 315,
+    "SHORTS": 317,
     "YT_SEARCH": 2,
     "NO_LINK_OTHER": 0
    }
@@ -2719,7 +3296,7 @@
    "titulo": "Ela trancou os fundos... e a campainha tocou duas vezes 📼 Turno da Madrugada Ep. 1 #shorts",
    "publicado": "2026-11-28",
    "duracao": 45,
-   "views_publicas": 559,
+   "views_publicas": 560,
    "views": 559,
    "estimatedMinutesWatched": 70,
    "averageViewDuration": 18,
@@ -3244,7 +3821,7 @@
    "titulo": "2h51: o cachorro parou de latir pro telhado... e fugiu pra dentro 📼 #shorts",
    "publicado": "2026-11-28",
    "duracao": 27,
-   "views_publicas": 1128,
+   "views_publicas": 1129,
    "views": 1128,
    "estimatedMinutesWatched": 110,
    "averageViewDuration": 16,
@@ -4294,7 +4871,7 @@
    "titulo": "A porta dos fundos da farmácia abriu sozinha às 3h16... 📼 #shorts",
    "publicado": "2026-11-27",
    "duracao": 23,
-   "views_publicas": 1239,
+   "views_publicas": 1241,
    "views": 1239,
    "estimatedMinutesWatched": 113,
    "averageViewDuration": 14,
@@ -4819,8 +5396,8 @@
    "titulo": "Se o seu gato encarar o teto de madrugada... não abra os olhos 🐈‍⬛ Protocolo Pisadeira #shorts",
    "publicado": "2026-11-26",
    "duracao": 59,
-   "views_publicas": 1203,
-   "views": 1202,
+   "views_publicas": 1206,
+   "views": 1203,
    "estimatedMinutesWatched": 336,
    "averageViewDuration": 28,
    "averageViewPercentage": 48.43,
@@ -5332,7 +5909,7 @@
     ]
    ],
    "origem": {
-    "SHORTS": 1135,
+    "SHORTS": 1136,
     "YT_SEARCH": 49,
     "YT_CHANNEL": 15,
     "YT_OTHER_PAGE": 3,
@@ -5344,7 +5921,7 @@
    "titulo": "Passos na garagem às 3h13... e o elevador subiu sozinho até o 13º 📼 #shorts",
    "publicado": "2026-11-26",
    "duracao": 25,
-   "views_publicas": 1203,
+   "views_publicas": 1204,
    "views": 1203,
    "estimatedMinutesWatched": 126,
    "averageViewDuration": 12,
@@ -5869,7 +6446,7 @@
    "titulo": "Se o seu gato eriçar pra janela e alguém assobiar lá fora... não responda 🐈‍⬛ Protocolo Assobiador #",
    "publicado": "2026-11-25",
    "duracao": 52,
-   "views_publicas": 1195,
+   "views_publicas": 1200,
    "views": 1195,
    "estimatedMinutesWatched": 275,
    "averageViewDuration": 26,
@@ -6396,7 +6973,7 @@
    "titulo": "Câmera da Campainha 01:58 Ele ficou dois minutos parado antes de bater. O que tem de errado nele?",
    "publicado": "2026-11-24",
    "duracao": 20,
-   "views_publicas": 1271,
+   "views_publicas": 1278,
    "views": 1271,
    "estimatedMinutesWatched": 124,
    "averageViewDuration": 13,
@@ -6921,7 +7498,7 @@
    "titulo": "O porteiro diz que o corredor tá vazio... mas tem pés debaixo da sua porta 😨 Grupo do Prédio pt. 2",
    "publicado": "2026-11-23",
    "duracao": 64,
-   "views_publicas": 105,
+   "views_publicas": 106,
    "views": 105,
    "estimatedMinutesWatched": 17,
    "averageViewDuration": 20,
@@ -7445,7 +8022,7 @@
    "titulo": "4h02: o cinto de trás clicou sozinho... o banco estava vazio 🚗 #shorts",
    "publicado": "2026-11-23",
    "duracao": 35,
-   "views_publicas": 585,
+   "views_publicas": 587,
    "views": 585,
    "estimatedMinutesWatched": 63,
    "averageViewDuration": 15,
@@ -7970,7 +8547,7 @@
    "titulo": "O elevador parou no 13º andar... o prédio só tem 12 📼 #shorts",
    "publicado": "2026-11-22",
    "duracao": 26,
-   "views_publicas": 1218,
+   "views_publicas": 1219,
    "views": 1218,
    "estimatedMinutesWatched": 104,
    "averageViewDuration": 17,
@@ -8495,7 +9072,7 @@
    "titulo": "3h14 no grupo do prédio: \"tem um homem parado na frente do 702\"... o 702 é o seu 😨 #shorts",
    "publicado": "2026-11-21",
    "duracao": 73,
-   "views_publicas": 23,
+   "views_publicas": 25,
    "views": 22,
    "estimatedMinutesWatched": 8,
    "averageViewDuration": 45,
@@ -9020,16 +9597,16 @@
    "titulo": "Três sinais para saber quem está na sua porta... 👇#shorts  #protocolo",
    "publicado": "2026-11-21",
    "duracao": 58,
-   "views_publicas": 1414,
-   "views": 1409,
+   "views_publicas": 1417,
+   "views": 1411,
    "estimatedMinutesWatched": 365,
    "averageViewDuration": 28,
-   "averageViewPercentage": 49.16,
+   "averageViewPercentage": 49.11,
    "likes": 37,
    "comments": 0,
    "shares": 0,
    "subscribersGained": 8,
-   "engagedViews": 691,
+   "engagedViews": 692,
    "retencao": [
     [
      0.01,
@@ -9038,17 +9615,17 @@
     ],
     [
      0.02,
-     1.184,
+     1.183,
      0.5
     ],
     [
      0.03,
-     1.148,
+     1.147,
      0.45
     ],
     [
      0.04,
-     1.135,
+     1.134,
      0.41
     ],
     [
@@ -9083,42 +9660,42 @@
     ],
     [
      0.11,
-     0.923,
+     0.922,
      0.31
     ],
     [
      0.12,
-     0.858,
+     0.857,
      0.31
     ],
     [
      0.13,
-     0.807,
+     0.806,
      0.31
     ],
     [
      0.14,
-     0.758,
+     0.757,
      0.32
     ],
     [
      0.15,
-     0.702,
+     0.701,
      0.32
     ],
     [
      0.16,
-     0.68,
-     0.33
+     0.679,
+     0.32
     ],
     [
      0.17,
-     0.661,
+     0.66,
      0.33
     ],
     [
      0.18,
-     0.648,
+     0.647,
      0.34
     ],
     [
@@ -9128,17 +9705,17 @@
     ],
     [
      0.2,
-     0.631,
+     0.63,
      0.35
     ],
     [
      0.21,
-     0.625,
+     0.624,
      0.35
     ],
     [
      0.22,
-     0.612,
+     0.611,
      0.36
     ],
     [
@@ -9148,37 +9725,37 @@
     ],
     [
      0.24,
-     0.569,
+     0.568,
      0.37
     ],
     [
      0.25,
-     0.55,
+     0.549,
      0.37
     ],
     [
      0.26,
-     0.537,
+     0.536,
      0.38
     ],
     [
      0.27,
-     0.527,
+     0.526,
      0.38
     ],
     [
      0.28,
-     0.521,
+     0.52,
      0.39
     ],
     [
      0.29,
-     0.517,
+     0.516,
      0.39
     ],
     [
      0.3,
-     0.514,
+     0.513,
      0.4
     ],
     [
@@ -9193,17 +9770,17 @@
     ],
     [
      0.33,
-     0.502,
+     0.501,
      0.41
     ],
     [
      0.34,
-     0.491,
+     0.49,
      0.42
     ],
     [
      0.35,
-     0.485,
+     0.484,
      0.42
     ],
     [
@@ -9213,22 +9790,22 @@
     ],
     [
      0.37,
-     0.482,
+     0.481,
      0.43
     ],
     [
      0.38,
-     0.478,
+     0.477,
      0.44
     ],
     [
      0.39,
-     0.476,
+     0.475,
      0.44
     ],
     [
      0.4,
-     0.476,
+     0.475,
      0.45
     ],
     [
@@ -9243,7 +9820,7 @@
     ],
     [
      0.43,
-     0.469,
+     0.468,
      0.46
     ],
     [
@@ -9258,27 +9835,27 @@
     ],
     [
      0.46,
-     0.456,
+     0.455,
      0.48
     ],
     [
      0.47,
-     0.456,
+     0.455,
      0.48
     ],
     [
      0.48,
-     0.456,
+     0.455,
      0.48
     ],
     [
      0.49,
-     0.449,
+     0.448,
      0.49
     ],
     [
      0.5,
-     0.443,
+     0.442,
      0.49
     ],
     [
@@ -9288,7 +9865,7 @@
     ],
     [
      0.52,
-     0.433,
+     0.432,
      0.5
     ],
     [
@@ -9303,7 +9880,7 @@
     ],
     [
      0.55,
-     0.421,
+     0.42,
      0.51
     ],
     [
@@ -9313,12 +9890,12 @@
     ],
     [
      0.57,
-     0.411,
+     0.41,
      0.52
     ],
     [
      0.58,
-     0.407,
+     0.406,
      0.52
     ],
     [
@@ -9333,12 +9910,12 @@
     ],
     [
      0.61,
-     0.398,
+     0.397,
      0.53
     ],
     [
      0.62,
-     0.398,
+     0.397,
      0.54
     ],
     [
@@ -9348,7 +9925,7 @@
     ],
     [
      0.64,
-     0.385,
+     0.384,
      0.55
     ],
     [
@@ -9358,7 +9935,7 @@
     ],
     [
      0.66,
-     0.355,
+     0.354,
      0.57
     ],
     [
@@ -9378,7 +9955,7 @@
     ],
     [
      0.7,
-     0.333,
+     0.332,
      0.61
     ],
     [
@@ -9398,12 +9975,12 @@
     ],
     [
      0.74,
-     0.326,
+     0.325,
      0.65
     ],
     [
      0.75,
-     0.323,
+     0.322,
      0.66
     ],
     [
@@ -9438,7 +10015,7 @@
     ],
     [
      0.82,
-     0.316,
+     0.315,
      0.74
     ],
     [
@@ -9463,7 +10040,7 @@
     ],
     [
      0.87,
-     0.307,
+     0.306,
      0.75
     ],
     [
@@ -9483,7 +10060,7 @@
     ],
     [
      0.91,
-     0.294,
+     0.293,
      0.75
     ],
     [
@@ -9493,12 +10070,12 @@
     ],
     [
      0.93,
-     0.291,
+     0.29,
      0.75
     ],
     [
      0.94,
-     0.284,
+     0.283,
      0.75
     ],
     [
@@ -9523,12 +10100,12 @@
     ],
     [
      0.99,
-     0.229,
+     0.228,
      0.75
     ],
     [
      1,
-     0.226,
+     0.225,
      0.75
     ]
    ],
@@ -9539,6 +10116,7 @@
     "YT_OTHER_PAGE": 10,
     "PLAYLIST": 2,
     "NOTIFICATION": 2,
+    "HASHTAGS": 2,
     "SOUND_PAGE": 2,
     "NO_LINK_OTHER": 0,
     "SUBSCRIBER": 0
@@ -10598,7 +11176,7 @@
    "titulo": "A mãe dela ligou às 3h17... 📼 #shorts",
    "publicado": "2026-11-19",
    "duracao": 20,
-   "views_publicas": 1159,
+   "views_publicas": 1160,
    "views": 1159,
    "estimatedMinutesWatched": 118,
    "averageViewDuration": 15,
@@ -11122,7 +11700,7 @@
    "titulo": "Se a campainha tocar duas vezes e só uma pessoa entrar... 🔔 Protocolo 3h17 #shorts",
    "publicado": "2026-11-18",
    "duracao": 54,
-   "views_publicas": 1252,
+   "views_publicas": 1253,
    "views": 1252,
    "estimatedMinutesWatched": 289,
    "averageViewDuration": 27,
@@ -11648,7 +12226,7 @@
    "titulo": "Câmera da farmácia 24h às 3h17... ele sempre volta 📼 #shorts",
    "publicado": "2026-11-18",
    "duracao": 27,
-   "views_publicas": 1301,
+   "views_publicas": 1302,
    "views": 1301,
    "estimatedMinutesWatched": 177,
    "averageViewDuration": 18,
@@ -14289,7 +14867,7 @@
    "titulo": "O cão dela era o melhor farejador da cidade. Até aquela noite. E você, A ou B?#analoghorror#cachorro",
    "publicado": "2026-11-17",
    "duracao": 99,
-   "views_publicas": 1098,
+   "views_publicas": 1099,
    "views": 1098,
    "estimatedMinutesWatched": 337,
    "averageViewDuration": 31,
@@ -14816,7 +15394,7 @@
    "titulo": "Protocolo Stu. Siga cada passo. Seu gato já fez alguma dessas coisas à noite? 👇#gato #analoghorror",
    "publicado": "2026-11-17",
    "duracao": 54,
-   "views_publicas": 1114,
+   "views_publicas": 1115,
    "views": 1114,
    "estimatedMinutesWatched": 217,
    "averageViewDuration": 33,
@@ -15341,7 +15919,7 @@
    "titulo": "Fatos reais sobre o sono que vão te fazer pensar duas vezes antes de apagar a luz. #medo #fatosreais",
    "publicado": "2026-11-17",
    "duracao": 77,
-   "views_publicas": 440,
+   "views_publicas": 441,
    "views": 440,
    "estimatedMinutesWatched": 72,
    "averageViewDuration": 26,
@@ -15866,7 +16444,7 @@
    "titulo": "Stu miou lá de cima... mas era ele? E você, A ou B? #gato #terror #voceescaparia #animacao #medo",
    "publicado": "2026-11-16",
    "duracao": 100,
-   "views_publicas": 1127,
+   "views_publicas": 1128,
    "views": 1127,
    "estimatedMinutesWatched": 399,
    "averageViewDuration": 35,
