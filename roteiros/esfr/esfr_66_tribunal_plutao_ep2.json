@@ -1,0 +1,418 @@
+{
+  "formato": "voce",
+  "paleta": "ciencia",
+  "parte": "E SE...",
+  "clima": "curioso",
+  "voz": "Puck",
+  "legenda_topo": true,
+  "canal": "esfr",
+  "trilha": "propria",
+  "trilha_volume": 0.22,
+  "tipo": "conversa",
+  "serie": "Tribunal dos Astros",
+  "episodio": 2,
+  "falantes": {
+    "Sol": "Charon",
+    "Plutão": "Umbriel",
+    "Netuno": "Iapetus",
+    "Lua": "Leda",
+    "Éris": "Aoede",
+    "Terra": "Puck"
+  },
+  "estilo_dialogo": "confronto",
+  "trilha_estilo": "tribunal",
+  "tomadas": 1,
+  "titulo": "O Tribunal dos Astros: o veredito de Plutão",
+  "titulo_youtube": "VOCÊS DECIDIRAM: Plutão NÃO é planeta! Mas ele vai RECORRER ⚖️🪐 #shorts",
+  "thumb_texto": "VEREDITO:|NÃO!",
+  "legenda_post": "⚖️ O Tribunal dos Astros, episódio 2: o público votou e a maioria disse NÃO. Mas Plutão não aceitou e vai recorrer! O que ele deveria dizer no recurso? Comenta!\n\n🗳️ Em 2006, a União Astronômica Internacional decidiu que Plutão é um planeta-anão (History; Space.com).\n📏 Plutão é o maior planeta-anão conhecido em tamanho; Éris tem um pouco mais de massa (NASA).\n❤️ Em julho de 2015, a sonda New Horizons fotografou de perto uma enorme região clara em forma de coração em Plutão (NASA).\n\nFontes: NASA (Pluto, Eris: In Depth; New Horizons); History; Space.com.",
+  "cenas": [
+    {
+      "fala": "Sol",
+      "narracao": "O público votou. Plutão, o seu veredito é agora!",
+      "quadro": "conversa",
+      "modo": "aberto",
+      "astros": [
+        [
+          "sol_juiz",
+          540,
+          630,
+          175,
+          "raiva",
+          [
+            0,
+            0.5
+          ]
+        ],
+        [
+          "netuno",
+          200,
+          900,
+          105,
+          "malicia",
+          [
+            0.6,
+            0.2
+          ]
+        ],
+        [
+          "lua",
+          880,
+          890,
+          95,
+          "malicia",
+          [
+            -0.6,
+            0.2
+          ]
+        ],
+        [
+          "eris",
+          250,
+          1170,
+          75,
+          "malicia",
+          [
+            0.6,
+            -0.3
+          ]
+        ],
+        [
+          "terra",
+          840,
+          1160,
+          100,
+          "choque",
+          [
+            -0.6,
+            -0.3
+          ]
+        ],
+        [
+          "plutao",
+          540,
+          1040,
+          125,
+          "choque",
+          [
+            0,
+            -0.5
+          ]
+        ]
+      ],
+      "titulo": "VEREDITO",
+      "pilula": "o público votou",
+      "cor": "vermelho",
+      "deriva": [
+        0,
+        0
+      ],
+      "impacto": true,
+      "fortes": [
+        "veredito"
+      ],
+      "thumb": true
+    },
+    {
+      "fala": "Plutão",
+      "narracao": "Por favor... diz que é sim!",
+      "quadro": "conversa",
+      "expr": "choque",
+      "olhar": [
+        0,
+        -0.4
+      ],
+      "fortes": [
+        "sim"
+      ]
+    },
+    {
+      "fala": "Sol",
+      "narracao": "A maioria de vocês disse... NÃO!",
+      "quadro": "conversa",
+      "modo": "aberto",
+      "astros": [
+        [
+          "sol_juiz",
+          540,
+          640,
+          230,
+          "raiva"
+        ],
+        [
+          "plutao",
+          540,
+          1080,
+          140,
+          "choque",
+          [
+            0,
+            -0.6
+          ]
+        ]
+      ],
+      "titulo": "NÃO É PLANETA",
+      "pilula": "decisão do público",
+      "cor": "vermelho",
+      "deriva": [
+        0,
+        0
+      ],
+      "impacto": true,
+      "fortes": [
+        "NÃO"
+      ]
+    },
+    {
+      "fala": "Plutão",
+      "narracao": "Eu sabia... ninguém me quer.",
+      "quadro": "conversa",
+      "expr": "triste",
+      "olhar": [
+        0,
+        0.3
+      ],
+      "fortes": [
+        "ninguém"
+      ]
+    },
+    {
+      "fala": "Netuno",
+      "narracao": "Justiça foi feita.",
+      "quadro": "conversa",
+      "modo": "aberto",
+      "astros": [
+        [
+          "netuno",
+          360,
+          820,
+          240,
+          "malicia",
+          [
+            0.6,
+            0.2
+          ]
+        ],
+        [
+          "plutao",
+          820,
+          900,
+          110,
+          "triste",
+          [
+            -0.6,
+            0
+          ]
+        ]
+      ],
+      "titulo": "NETUNO",
+      "pilula": "comemorando",
+      "cor": "ciano",
+      "deriva": [
+        0,
+        0
+      ],
+      "fortes": [
+        "Justiça"
+      ]
+    },
+    {
+      "fala": "Terra",
+      "narracao": "Vocês foram justos ou cruéis? Comenta aí!",
+      "quadro": "conversa",
+      "expr": "choque",
+      "olhar": [
+        0,
+        0.6
+      ],
+      "fortes": [
+        "Comenta"
+      ]
+    },
+    {
+      "fala": "Lua",
+      "narracao": "Relaxa. Você ainda é o maior planeta-anão que a gente conhece.",
+      "quadro": "conversa",
+      "modo": "aberto",
+      "astros": [
+        [
+          "lua",
+          380,
+          820,
+          220,
+          "feliz",
+          [
+            0.6,
+            0.2
+          ]
+        ],
+        [
+          "plutao",
+          820,
+          880,
+          150,
+          "triste",
+          [
+            -0.6,
+            0
+          ]
+        ]
+      ],
+      "titulo": "O MAIOR PLANETA-ANÃO",
+      "pilula": "em tamanho",
+      "cor": "amarelo",
+      "deriva": [
+        0,
+        0
+      ],
+      "fortes": [
+        "maior"
+      ]
+    },
+    {
+      "fala": "Éris",
+      "narracao": "Em tamanho, ele me ganha. Em massa, eu ganho.",
+      "quadro": "conversa",
+      "modo": "aberto",
+      "astros": [
+        [
+          "eris",
+          380,
+          820,
+          180,
+          "malicia",
+          [
+            0.6,
+            0.2
+          ]
+        ],
+        [
+          "plutao",
+          820,
+          880,
+          165,
+          "tedio",
+          [
+            -0.6,
+            0
+          ]
+        ]
+      ],
+      "titulo": "ÉRIS",
+      "pilula": "um pouco mais de massa",
+      "cor": "ciano",
+      "deriva": [
+        0,
+        0
+      ],
+      "fortes": [
+        "massa"
+      ]
+    },
+    {
+      "fala": "Terra",
+      "narracao": "E você tem um coração gigante! A NASA fotografou em 2015.",
+      "quadro": "conversa",
+      "modo": "aberto",
+      "astros": [
+        [
+          "terra",
+          360,
+          820,
+          200,
+          "feliz",
+          [
+            0.6,
+            0.2
+          ]
+        ],
+        [
+          "plutao_coracao",
+          800,
+          880,
+          200,
+          "choque",
+          [
+            -0.6,
+            0
+          ]
+        ]
+      ],
+      "titulo": "O CORAÇÃO DE PLUTÃO",
+      "pilula": "sonda New Horizons, 2015",
+      "cor": "amarelo",
+      "deriva": [
+        0,
+        0
+      ],
+      "fortes": [
+        "coração"
+      ]
+    },
+    {
+      "fala": "Plutão",
+      "narracao": "Um coração... gigante?",
+      "quadro": "conversa",
+      "quem": "plutao_coracao",
+      "expr": "feliz",
+      "olhar": [
+        0,
+        0.2
+      ],
+      "fortes": [
+        "coração"
+      ]
+    },
+    {
+      "fala": "Plutão",
+      "narracao": "Então eu vou RECORRER!",
+      "quadro": "conversa",
+      "quem": "plutao_coracao",
+      "expr": "raiva",
+      "olhar": [
+        0,
+        0
+      ],
+      "fortes": [
+        "RECORRER"
+      ]
+    },
+    {
+      "fala": "Sol",
+      "narracao": "Recurso aceito. Próxima sessão: Plutão contra os cientistas!",
+      "quadro": "conversa",
+      "modo": "aberto",
+      "astros": [
+        [
+          "sol_juiz",
+          540,
+          640,
+          230,
+          "raiva"
+        ],
+        [
+          "plutao_coracao",
+          540,
+          1080,
+          140,
+          "raiva",
+          [
+            0,
+            -0.6
+          ]
+        ]
+      ],
+      "titulo": "RECURSO",
+      "pilula": "no episódio 3",
+      "cor": "amarelo",
+      "deriva": [
+        0,
+        0
+      ],
+      "impacto": true,
+      "fortes": [
+        "Recurso"
+      ]
+    }
+  ]
+}
