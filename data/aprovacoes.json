@@ -1,5 +1,5 @@
 {
- "proximo": 67,
+ "proximo": 68,
  "itens": [
   {
    "id": 1,
@@ -1056,6 +1056,22 @@
    "motivo": "",
    "criado": "2026-12-14 10:32",
    "decidido": "2026-12-14 10:33"
+  },
+  {
+   "id": 67,
+   "tipo": "roteiro",
+   "agente": "Roteirista",
+   "titulo": "Protocolo da Janela",
+   "arquivo": "roteiros/protocolo_12_janela.json",
+   "run_id": "",
+   "resumo": "Protocolo de qui 17/12 18h47: gato encara a janela fechada de madrugada; vidro embaçado por fora sem frio, não acender a luz, sair de costas com o gato no colo, não responder ao miado lá fora; virada: o miado vem do corredor (esp_moradora). Pauta 14/12: protocolos de gato e buraco da casa são os melhores (Ralo 1.016 em 12 h).",
+   "titulo_youtube": "Se o seu gato encarar a janela fechada de madrugada... não abra pra ver 🐈 Protocolo da Janela #shorts",
+   "legenda": "Protocolo da Janela (história de ficção). Se o seu gato encarar a janela fechada de madrugada e o vidro estiver embaçado por fora numa noite sem frio, siga cada passo: não abra, não acenda a luz, pegue o gato no colo e saia de costas. E se ouvir um miado lá fora com o seu gato no colo, não responda. Quantos passos tem do seu quarto até o corredor? 👇",
+   "tipo_video": "protocolo",
+   "status": "pendente",
+   "motivo": "",
+   "criado": "2026-12-14 10:34",
+   "decidido": ""
   }
  ]
 }
