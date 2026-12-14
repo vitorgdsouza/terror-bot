@@ -1,5 +1,5 @@
 {
- "proximo": 69,
+ "proximo": 70,
  "itens": [
   {
    "id": 1,
@@ -1088,6 +1088,22 @@
    "motivo": "",
    "criado": "2026-12-14 11:15",
    "decidido": "2026-12-14 11:16"
+  },
+  {
+   "id": 69,
+   "tipo": "video",
+   "agente": "Publicador",
+   "titulo": "Protocolo da Janela",
+   "arquivo": "roteiros/protocolo_12_janela.json",
+   "run_id": "49272767162",
+   "resumo": "Revisor: voz Enceladus 98%, 46 s. 1 refação: a criatura virou o Abismo (sombra, susto esp_abismo_teto, ELE JÁ ENTROU), porque a isca do mesmo dia pergunta por que ELE pega o gato primeiro e no cânone é o Abismo que imita miado; a Moradora só aparece em tela, no prédio. Ícone pessoa:com_gato agora mostra o gato no colo. Miados com o cat meow já aprovado; nenhum som de bicho ferido; gato sempre no colo. Ressalvas: o gato do ícone com_gato é pequeno; susto igual ao da isca (de propósito). Faixa: qui 17/12 18h47.",
+   "titulo_youtube": "Se o seu gato encarar a janela de madrugada... não abra pra ver 🐈 Protocolo da Janela #shorts",
+   "legenda": "Protocolo da Janela (história de ficção). Se o seu gato encarar a janela fechada de madrugada e o vidro estiver embaçado por fora numa noite sem frio, siga cada passo: não abra, não acenda a luz, pegue o gato no colo e saia de costas. E se ouvir um miado lá fora com o seu gato no colo, não responda. Quantos passos tem do seu quarto até o corredor? 👇 #analoghorror #protocolo #terror #gato #janela",
+   "tipo_video": "protocolo",
+   "status": "pendente",
+   "motivo": "",
+   "criado": "2026-12-14 11:16",
+   "decidido": ""
   }
  ]
 }
