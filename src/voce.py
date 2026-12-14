@@ -69,6 +69,7 @@ Ciência (paleta "ciencia", canal E Se Fosse Real?):
   catatumbo    o relâmpago do Catatumbo (Lago de Maracaibo), o lugar com mais raios do mundo; você na palafita ("pergunta"); modos "mapa", "noites" ("ate"), "horas", "minuto" ("ate"), "km2" ("ate"), "compara", "montanhas" ("ventos"), "nuvem", "farol", "apagou"; "medida"
   tubarao      o tubarão-da-Groenlândia (o vertebrado que vive mais); você mergulhando sob o gelo e ele passando ("pergunta"); modos "mapa", "redes" ("ate"), "olho", "idade" ("de"/"ate"), "regua", "adulto" ("ate"), "compara", "recorde", "linha", "cego"; "medida"
   son_doong    Son Doong (Vietnã), a maior caverna do mundo; você no salão com a selva e a nuvem ("pergunta"); modos "mapa", "entrada", "equipe", "altura", "predio" ("ate"), "aviao", "selva", "nuvem" ("explica"), "muralha"; "medida"
+  pedras       as pedras que andam sozinhas (Racetrack Playa, Vale da Morte); você no lago seco e a pedra deslizando ("pergunta"); modos "mapa", "cima", "rastro", "ninguem", "teorias" ("itens"), "gps" ("ate"), "espera" ("ate" anos), "data", "lagoa", "gelo", "placas", "empurra"; "medida"
   tornado      o tornado mais largo já registrado (El Reno, Oklahoma, 2013); você na planície e o funil vindo ("pergunta"); modos "mapa", "cresce", "largura" ("campos" + "ate"), "radar", "curva", "estrada", "nota" ("de"/"para"), "campo", "recorde"; "medida"
 Em qualquer cena: "foco": [x, y, zoom] (close fixo), "seguir": true (close acompanhando quem cai, no terra_corte), "alerta": true (borda vermelha piscando), "susto": true (tremor), "texto_topo": "aviso no alto".
 """
@@ -11807,3 +11808,335 @@ def _son_doong(img, cena, t, dur, n, p):
 
 
 QUADROS.update({"son_doong": _son_doong})
+
+
+# ---------------------------------------------------------------- as pedras que andam (Racetrack Playa, Vale da Morte)
+def _playa(img, d, t, chao=0.46, noite=False, agua=0.0, gelo=0.0, sol=True):
+    """O lago seco: céu em degradê (noite com estrelas), montanhas escuras em 2 camadas com névoa, o chão de argila
+    rachada em perspectiva (polígonos que encolhem até o horizonte) e, por cima, a lâmina d'água ("agua") e o gelo
+    fino ("gelo"), os dois de 0 a 1. A parte fixa fica em cache."""
+    hz = H * chao
+    k_ = ("playa", round(chao, 3), noite)
+    if k_ not in _cache:
+        ceu = [(10, 14, 40), (30, 40, 90), (70, 70, 120)] if noite else [(90, 150, 220), (170, 205, 235), (250, 225, 190)]
+        base = _gradiente(ceu, 0, int(hz) + 4).copy().convert("RGB")
+        full = Image.new("RGB", (W, H), (0, 0, 0))
+        full.paste(base, (0, 0))
+        db = ImageDraw.Draw(full, "RGBA")
+        if noite:
+            for k in range(160):
+                rnd = random.Random(k + 16100)
+                x, y, r = rnd.random() * W, rnd.random() * hz * 0.9, 1.2 + rnd.random() * 2
+                db.ellipse((x - r, y - r, x + r, y + r), fill=(235, 240, 255, int(120 + 130 * rnd.random())))
+        elif sol:
+            _brilho_sol(db, W * 0.78, hz * 0.38, 60)
+        for camada, (cor, alt, sem) in enumerate((((120, 110, 130) if not noite else (40, 40, 70), 0.20, 3), ((90, 72, 70) if not noite else (22, 22, 40), 0.12, 7))):
+            pts = [(0, hz)]
+            for j in range(26):
+                x = W * j / 25
+                pts.append((x, hz - H * alt * (0.55 + 0.45 * abs(math.sin(j * 0.9 + sem)) * (0.6 + 0.4 * math.sin(j * 0.37 + sem)))))
+            pts.append((W, hz))
+            db.polygon(pts, fill=cor)
+            db.rectangle((0, hz - H * 0.03, W, hz), fill=cor[:3] + (0,))
+        nev = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+        ImageDraw.Draw(nev).rectangle((0, hz - H * 0.04, W, hz + H * 0.01), fill=(255, 240, 225, 0 if noite else 90))
+        nev = nev.filter(ImageFilter.GaussianBlur(25))
+        full.paste(nev, (0, 0), nev)
+        db = ImageDraw.Draw(full, "RGBA")
+        chao_c = (196, 176, 146) if not noite else (70, 70, 92)
+        for y in range(int(hz), H, 6):                                  # chão: mais escuro perto da câmera
+            f = (y - hz) / (H - hz)
+            c = tuple(int(v * (1.02 - 0.22 * f)) for v in chao_c)
+            db.rectangle((0, y, W, y + 6), fill=c)
+        rnd = random.Random(16200)
+        for lin in range(26):                                           # rachaduras em perspectiva
+            f0 = (lin / 26) ** 1.8
+            y = hz + (H - hz) * f0
+            esp = 30 + 260 * f0
+            x = -rnd.random() * esp
+            while x < W + esp:
+                h_ = esp * 0.5
+                pts = [(x, y), (x + esp * 0.5, y - h_ * 0.2), (x + esp, y + h_ * 0.05), (x + esp * 0.55, y + h_ * 0.5), (x, y + h_ * 0.45)]
+                db.line(pts + [pts[0]], fill=(120, 100, 80, 120) if not noite else (30, 30, 50, 140), width=max(1, int(1 + 4 * f0)))
+                x += esp * (0.9 + 0.2 * rnd.random())
+        _cache[k_] = full
+    img.paste(_cache[k_], (0, 0))
+    if agua > 0:                                                        # lâmina d'água refletindo o céu
+        cam = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+        dc = ImageDraw.Draw(cam)
+        dc.rectangle((0, hz, W, H), fill=(120, 170, 220, int(130 * agua)) if not noite else (60, 80, 140, int(140 * agua)))
+        for k in range(18):
+            y = hz + (H - hz) * ((k + (t * 0.2) % 1) / 18) ** 1.6
+            dc.line((0, y, W, y), fill=(255, 255, 255, int(40 * agua)), width=2)
+        img.paste(cam, (0, 0), cam)
+    if gelo > 0:                                                        # placa de gelo fino com brilho
+        cam = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+        dc = ImageDraw.Draw(cam)
+        dc.rectangle((0, hz, W, H), fill=(225, 240, 255, int(110 * gelo)))
+        for k in range(10):
+            x = (k * 170 + 40) % W
+            dc.line((x, hz + 20, x + 260, H), fill=(255, 255, 255, int(90 * gelo)), width=6)
+        img.paste(cam, (0, 0), cam)
+
+
+def _pedra_playa(d, x, y, s, cor=(92, 84, 78), sombra=True):
+    """Pedra arredondada e irregular (contorno com ruído) com volume: base escura, lado da luz mais claro,
+    brilho pequeno no alto à esquerda e sombra baixa no chão para a direita."""
+    if sombra:
+        _el(d, x + s * 0.18, y - s * 0.01, s * 0.58, s * 0.09, fill=(50, 38, 28, 120))
+    def contorno(esc, dx=0.0, dy=0.0):
+        pts = []
+        for k in range(33):
+            a = math.pi + math.pi * k / 32
+            r = esc * (1 + 0.07 * math.sin(a * 2 + 1) + 0.04 * math.sin(a * 3 + 0.5))
+            pts.append((x + dx + math.cos(a) * s * 0.58 * r, y + dy + math.sin(a) * s * 0.52 * r))
+        return pts
+    escuro = tuple(max(0, c - 30) for c in cor)
+    d.polygon(contorno(1.0), fill=escuro)
+    d.polygon(contorno(0.82, -s * 0.06, -s * 0.03), fill=cor)
+    d.polygon(contorno(0.5, -s * 0.16, -s * 0.12), fill=tuple(min(255, c + 30) for c in cor))
+    rnd = random.Random(int(s) + 16900)
+    for k in range(9):                                               # manchas e grãos da rocha
+        a = math.pi + rnd.uniform(0.25, 2.9)
+        rr = rnd.uniform(0.15, 0.75)
+        px_, py_ = x + math.cos(a) * s * 0.5 * rr, y + math.sin(a) * s * 0.45 * rr
+        _el(d, px_, py_, s * rnd.uniform(0.03, 0.07), s * rnd.uniform(0.02, 0.04), fill=tuple(max(0, c - 40) for c in cor) + (170,))
+    d.line([(x + s * 0.1, y - s * 0.47), (x + s * 0.16, y - s * 0.3), (x + s * 0.12, y - s * 0.18), (x + s * 0.22, y - s * 0.05)],
+           fill=tuple(max(0, c - 50) for c in cor), width=max(2, int(s * 0.015)))
+    _el(d, x - s * 0.24, y - s * 0.36, s * 0.09, s * 0.05, fill=tuple(min(255, c + 80) for c in cor) + (200,))
+    d.line((x - s * 0.58, y, x + s * 0.58, y), fill=(60, 48, 40), width=max(2, int(s * 0.02)))
+
+
+def _rastro(d, x0, y0, x1, y1, w, cor=(150, 128, 100), curva=0.0, ate=1.0):
+    """Sulco na argila: duas bordas claras e o fundo mais escuro, de (x0,y0) até a pedra (só "ate" de 0 a 1)."""
+    pts = []
+    for j in range(31):
+        f = j / 30 * ate
+        x = x0 + (x1 - x0) * f + math.sin(f * math.pi) * curva
+        y = y0 + (y1 - y0) * f
+        pts.append((x, y))
+    if len(pts) > 1:
+        d.line(pts, fill=(225, 205, 175), width=int(w * 1.5))
+        d.line(pts, fill=cor, width=int(w))
+    return pts[-1]
+
+
+def _pedras(img, cena, t, dur, n, p):
+    """As pedras que andam sozinhas (Racetrack Playa, Vale da Morte). Sem modo: você no lago seco e a pedra
+    deslizando com o rastro atrás ("pergunta"). Modos: "mapa" (EUA com o ponto no Vale da Morte), "cima" (o lago visto
+    de cima com vários rastros sendo desenhados), "rastro" (um rastro enorme sumindo no horizonte; "medida"),
+    "ninguem" (a pedra parada e o olho/binóculo esperando), "teorias" (3 cartões riscados: furacão, redemoinho,
+    limo), "gps" (pedra com o GPS piscando; "ate" = quantas), "espera" (o calendário passando e a pedra parada; "ate"
+    anos), "data" (o calendário cai em 21 DEZ 2013), "lagoa" (corte de lado com a lâmina de 7 cm; "medida"), "gelo"
+    (noite: a água vira placa fina; "medida"), "placas" (de dia o gelo racha e o vento empurra), "empurra" (a placa
+    empurra a pedra e abre o sulco na lama; "medida")."""
+    d = ImageDraw.Draw(img, "RGBA")
+    modo = cena.get("modo", "")
+    u = t / max(0.1, dur)
+    if modo == "mapa":
+        d.rectangle((0, 0, W, H), fill=(30, 90, 150))
+        eua = [(W * 0.05, H * 0.25), (W * 0.55, H * 0.22), (W * 0.98, H * 0.26), (W * 0.95, H * 0.42), (W * 0.86, H * 0.5),
+               (W * 0.8, H * 0.62), (W * 0.62, H * 0.6), (W * 0.48, H * 0.66), (W * 0.36, H * 0.6), (W * 0.18, H * 0.56),
+               (W * 0.08, H * 0.48), (W * 0.03, H * 0.36)]
+        d.polygon([(x + 10, y + 12) for x, y in eua], fill=(20, 60, 100))
+        d.polygon(eua, fill=(200, 180, 130), outline=(240, 235, 210))
+        cal = [(W * 0.05, H * 0.27), (W * 0.2, H * 0.27), (W * 0.2, H * 0.37), (W * 0.32, H * 0.5), (W * 0.3, H * 0.55),
+               (W * 0.18, H * 0.53), (W * 0.08, H * 0.46), (W * 0.035, H * 0.36)]
+        d.polygon(cal, fill=(230, 205, 140), outline=(255, 250, 230))
+        px, py = W * 0.22, H * 0.44
+        pul = 1 + 0.25 * math.sin(t * 5)
+        _el(d, px, py, 46 * pul, 46 * pul, outline=p["acento"], width=10)
+        _el(d, px, py, 14, 14, fill=p["acento"])
+        d.rounded_rectangle((W * 0.3, H * 0.4, W * 0.88, H * 0.48), radius=22, fill=(8, 18, 46, 220))
+        _centro_texto(d, W * 0.59, H * 0.44, "VALE DA MORTE", _f(58), p["acento"])
+        _centro_texto(d, W * 0.6, H * 0.32, "EUA", _f(80), (90, 70, 40))
+    elif modo == "cima":
+        d.rectangle((0, 0, W, H), fill=(204, 184, 152))
+        rnd = random.Random(16300)
+        for k in range(140):                                         # rachaduras vistas de cima
+            x, y, s = rnd.random() * W, rnd.random() * H, 60 + 60 * rnd.random()
+            d.polygon([(x, y), (x + s, y + s * 0.2), (x + s * 0.8, y + s), (x - s * 0.1, y + s * 0.8)], outline=(160, 138, 110), width=3)
+        for k in range(6):
+            rnd = random.Random(k + 16400)
+            x0, y0 = W * rnd.uniform(0.1, 0.9), H * rnd.uniform(0.2, 0.7)
+            ang = rnd.uniform(-0.6, 0.6) - math.pi / 2
+            L = H * rnd.uniform(0.15, 0.3)
+            g = _suave(u / 0.8 - k * 0.06)
+            x1, y1 = x0 + math.cos(ang) * L, y0 + math.sin(ang) * L
+            px, py = _rastro(d, x0, y0, x1, y1, 22, curva=rnd.uniform(-90, 90), ate=max(0.02, g))
+            _el(d, px, py, 34, 28, fill=(80, 72, 66))
+            _el(d, px - 8, py - 8, 16, 12, fill=(130, 120, 112))
+    elif modo == "rastro":
+        _playa(img, d, t, chao=0.4)
+        d = ImageDraw.Draw(img, "RGBA")
+        g = _suave(u / 0.75)
+        hz = H * 0.4
+        pts = []
+        for j in range(40):                                          # o sulco vindo do horizonte até perto da câmera
+            f = j / 39
+            y = hz + 10 + (H * 0.72 - hz) * f ** 1.5
+            x = W * 0.45 + math.sin(f * 2.6) * W * 0.12 * f
+            pts.append((x, y, 3 + 30 * f ** 1.5))
+        vis = pts[: max(2, int(len(pts) * g))]
+        for (x0, y0, w0), (x1, y1, w1) in zip(vis, vis[1:]):
+            d.line((x0, y0, x1, y1), fill=(230, 210, 180), width=int(w1 * 1.5))
+            d.line((x0, y0, x1, y1), fill=(146, 124, 96), width=int(w1))
+        x, y, w = vis[-1]
+        _pedra_playa(d, x, y + w * 0.3, w * 4.2)
+        _pessoa(d, W * 0.8, H * 0.76, 280, p["fig"], t, "apontando", fundo=p["fundo"])
+    elif modo == "ninguem":
+        _playa(img, d, t)
+        d = ImageDraw.Draw(img, "RGBA")
+        _rastro(d, W * 0.1, H * 0.52, W * 0.5, H * 0.66, 30, curva=60)
+        _pedra_playa(d, W * 0.5, H * 0.68, 230)
+        _pessoa(d, W * 0.82, H * 0.74, 300, p["fig"], t, "segurando", fundo=p["fundo"])
+        mx, my = _ESTILO.get("mao") or (W * 0.75, H * 0.62)
+        d.rounded_rectangle((mx - 46, my - 30, mx + 46, my + 10), radius=12, fill=(30, 30, 36))   # binóculo na mão
+        _el(d, mx - 24, my - 10, 18, 18, fill=(80, 140, 200))
+        _el(d, mx + 24, my - 10, 18, 18, fill=(80, 140, 200))
+        s = 1 + 0.08 * math.sin(t * 4)
+        _centro_texto(d, W * 0.5, H * 0.3, "?", _f(int(190 * s)), p["acento"])
+    elif modo == "teorias":
+        _playa(img, d, t)
+        d = ImageDraw.Draw(img, "RGBA")
+        itens = cena.get("itens") or ["FURACÃO", "REDEMOINHO", "LIMO"]
+        for k, txt in enumerate(itens):
+            ini = k * 0.22
+            g = _suave((u - ini) / 0.15)
+            if g <= 0:
+                continue
+            y = H * (0.2 + 0.14 * k)
+            d.rounded_rectangle((W * 0.12, y - 70 * g, W * 0.88, y + 70 * g), radius=26, fill=(8, 18, 46, 225))
+            _centro_texto(d, W * 0.5, y, txt, _f(int(80 * g) + 1), (255, 255, 255))
+            if u > ini + 0.14:                                        # risco vermelho: nada batia
+                f = _suave((u - ini - 0.14) / 0.1)
+                d.line((W * 0.16, y + 40, W * 0.16 + W * 0.68 * f, y - 40), fill=(235, 50, 50), width=16)
+        _pedra_playa(d, W * 0.5, H * 0.7, 200)
+    elif modo == "gps":
+        _playa(img, d, t)
+        d = ImageDraw.Draw(img, "RGBA")
+        tot = int(cena.get("ate", 15))
+        mostra = int(round(tot * _suave(u / 0.7)))
+        for k in range(tot):
+            rnd = random.Random(k + 16500)
+            f = (k + 1) / (tot + 1)
+            y = H * (0.5 + 0.2 * (rnd.random() ** 1.2))
+            x = W * (0.06 + 0.88 * rnd.random())
+            s = 40 + 120 * (y - H * 0.5) / (H * 0.2)
+            _pedra_playa(d, x, y, s)
+            if k < mostra:
+                pisca = 0.5 + 0.5 * math.sin(t * 8 + k)
+                _el(d, x, y - s * 0.75, 7 + s * 0.06, 7 + s * 0.06, fill=(60, 255, 120, int(120 + 135 * pisca)))
+                _el(d, x, y - s * 0.75, 18 + s * 0.12, 18 + s * 0.12, outline=(60, 255, 120, int(160 * pisca)), width=3)
+        d.rounded_rectangle((W * 0.22, H * 0.25, W * 0.78, H * 0.37), radius=26, fill=(8, 18, 46, 225))
+        _centro_texto(d, W * 0.5, H * 0.31, f"{mostra} PEDRAS COM GPS", _f(60), p["acento"])
+    elif modo == "espera":
+        _playa(img, d, t)
+        d = ImageDraw.Draw(img, "RGBA")
+        anos = int(cena.get("ate", 10))
+        a = int(round(anos * _suave(u / 0.8)))
+        _pedra_playa(d, W * 0.36, H * 0.7, 260)
+        _pessoa(d, W * 0.8, H * 0.74, 260, p["fig"], t, "parado", fundo=p["fundo"])
+        _calendario(d, W * 0.5, H * 0.3, 280, f"+{a}", t)
+        _centro_texto(d, W * 0.5, H * 0.43, "ANOS PARADA", _f(64), (255, 255, 255))
+    elif modo == "data":
+        _playa(img, d, t, agua=0.4)
+        d = ImageDraw.Draw(img, "RGBA")
+        g = _suave(u / 0.4)
+        x, y, w = W * 0.5, H * 0.32 - (1 - g) * 300, 360
+        d.rounded_rectangle((x - w / 2, y - w * 0.6, x + w / 2, y + w * 0.6), radius=18, fill=(250, 248, 240), outline=(80, 70, 60), width=5)
+        d.rectangle((x - w / 2, y - w * 0.6, x + w / 2, y - w * 0.3), fill=(220, 50, 50))
+        _centro_texto(d, x, y - w * 0.45, "DEZ 2013", _f(56), (255, 255, 255))
+        _centro_texto(d, x, y + w * 0.12, "21", _f(190), (40, 30, 30))
+        f = (t * 0.25) % 1
+        _rastro(d, W * 0.2, H * 0.62, W * (0.2 + 0.3 * _suave(u)), H * 0.68, 26, ate=1.0)
+        _pedra_playa(d, W * (0.2 + 0.3 * _suave(u)), H * 0.69, 200)
+    elif modo == "lagoa":                                             # corte de lado: lâmina d'água rasa
+        img.paste(_gradiente([(90, 150, 220), (170, 205, 235), (240, 222, 195)], 0, int(H * 0.6)), (0, 0))
+        d = ImageDraw.Draw(img, "RGBA")
+        d.polygon([(0, H * 0.6), (0, H * 0.48), (W * 0.2, H * 0.4), (W * 0.42, H * 0.47), (W * 0.66, H * 0.38), (W * 0.86, H * 0.45), (W, H * 0.42), (W, H * 0.6)],
+                  fill=(120, 105, 125))
+        d.rectangle((0, H * 0.6, W, H), fill=(150, 120, 90))
+        for k in range(30):
+            rnd = random.Random(k + 16600)
+            _el(d, rnd.random() * W, H * (0.64 + 0.3 * rnd.random()), 30 + 30 * rnd.random(), 6, fill=(120, 96, 70))
+        g = _suave(u / 0.6)
+        nivel = H * 0.6 - 150 * g
+        d.rectangle((0, nivel, W, H * 0.6), fill=(90, 150, 220, 170))
+        for k in range(8):
+            x = (k * 160 + t * 60) % (W + 100) - 50
+            d.line((x, nivel + 6, x + 70, nivel + 6), fill=(230, 245, 255, 200), width=4)
+        _pedra_playa(d, W * 0.4, H * 0.6, 420, sombra=False)
+        x = W * 0.78
+        d.line((x, nivel, x, H * 0.6), fill=p["acento"], width=10)
+        for y in (nivel, H * 0.6):
+            d.line((x - 30, y, x + 30, y), fill=p["acento"], width=10)
+        d.rounded_rectangle((W * 0.62, H * 0.38, W * 0.94, H * 0.47), radius=22, fill=(8, 18, 46, 220))
+        _centro_texto(d, W * 0.78, H * 0.425, f"{int(round(7 * g))} CM", _f(80), p["acento"])
+    elif modo == "gelo":
+        _playa(img, d, t, noite=True, agua=1.0, gelo=_suave(u / 0.7))
+        d = ImageDraw.Draw(img, "RGBA")
+        _el(d, W * 0.2, H * 0.14, 50, 50, fill=(240, 240, 225))
+        _pedra_playa(d, W * 0.45, H * 0.66, 240, cor=(70, 66, 72))
+        g = _suave((u - 0.3) / 0.4)
+        if g > 0:                                                     # a lupa mostrando a espessura da placa
+            lx, ly, lr = W * 0.7, H * 0.32, 170 * g
+            _el(d, lx, ly, lr, lr, fill=(20, 30, 60, 235), outline=(255, 255, 255), width=10)
+            d.rectangle((lx - lr * 0.8, ly - lr * 0.06, lx + lr * 0.8, ly + lr * 0.06), fill=(225, 245, 255))
+            d.rectangle((lx - lr * 0.8, ly + lr * 0.06, lx + lr * 0.8, ly + lr * 0.5), fill=(70, 110, 190))
+            d.line((lx + lr * 0.7, ly + lr * 0.7, lx + lr * 1.25, ly + lr * 1.25), fill=(255, 255, 255), width=16)
+    elif modo == "placas":
+        _playa(img, d, t, agua=0.9)
+        d = ImageDraw.Draw(img, "RGBA")
+        hz = H * 0.46
+        for k in range(9):                                            # placas de gelo rachadas, à deriva
+            rnd = random.Random(k + 16700)
+            f = (k % 3) / 3 + 0.15
+            y = hz + (H * 0.78 - hz) * (0.15 + 0.8 * (k // 3) / 2.5)
+            esc = 0.4 + 0.6 * (y - hz) / (H * 0.32)
+            x = W * (0.1 + 0.34 * (k % 3)) + t * 40 * esc + rnd.uniform(-30, 30)
+            w, h_ = 260 * esc, 70 * esc
+            pts = [(x - w / 2, y), (x - w * 0.2, y - h_ / 2), (x + w * 0.45, y - h_ * 0.4), (x + w / 2, y + h_ * 0.1), (x + w * 0.1, y + h_ / 2)]
+            d.polygon(pts, fill=(230, 244, 255, 200), outline=(255, 255, 255), width=3)
+        for k in range(5):                                            # o vento soprando
+            f = (t * 0.9 + k / 5) % 1
+            y = H * (0.18 + 0.06 * k)
+            x = -200 + f * (W + 400)
+            d.line((x, y, x + 180, y), fill=(255, 255, 255, int(200 * math.sin(math.pi * f))), width=8)
+        d.rounded_rectangle((W * 0.08, H * 0.2, W * 0.92, H * 0.3), radius=26, fill=(8, 18, 46, 220))
+        _seta_simples(d, W * 0.14, H * 0.25, W * 0.46, H * 0.25, (255, 255, 255), 14)
+        _centro_texto(d, W * 0.7, H * 0.25, "VENTO", _f(70), p["acento"])
+        _pedra_playa(d, W * 0.62, H * 0.7, 220)
+    elif modo == "empurra":
+        _playa(img, d, t, agua=0.8)
+        d = ImageDraw.Draw(img, "RGBA")
+        g = _suave(u / 0.85)
+        px = W * (0.4 + 0.25 * g)
+        _rastro(d, W * 0.12, H * 0.69, px, H * 0.69, 40, ate=1.0)
+        _pedra_playa(d, px, H * 0.7, 280)
+        x = px - 330                                                  # a placa de gelo encostada na pedra
+        d.polygon([(x - 300, H * 0.72), (x - 200, H * 0.66), (x + 180, H * 0.655), (x + 190, H * 0.715), (x - 100, H * 0.735)],
+                  fill=(230, 244, 255, 215), outline=(255, 255, 255), width=4)
+        for k in range(3):
+            _seta_simples(d, x - 260 + k * 40, H * (0.58 + 0.03 * k), x - 40 + k * 40, H * (0.58 + 0.03 * k), (255, 255, 255), 10)
+    else:                                                             # você no lago seco e a pedra andando sozinha
+        _playa(img, d, t)
+        d = ImageDraw.Draw(img, "RGBA")
+        g = _suave(u / 0.9)
+        px = W * (0.3 + 0.16 * g)
+        _rastro(d, -60, H * 0.6, px - 120, H * 0.71, 60, curva=-40, ate=1.0)
+        for k in range(5):                                            # poeirinha saindo de trás da pedra andando
+            f = (t * 1.2 + k / 5) % 1
+            _el(d, px - 220 - f * 120, H * 0.7 - f * 60, 30 + 50 * f, 20 + 30 * f, fill=(230, 210, 180, int(150 * (1 - f))))
+        _pedra_playa(d, px, H * 0.72, 420)
+        _pessoa(d, W * 0.82, H * 0.77, 340, p["fig"], t, "apontando" if cena.get("pergunta") else "tremendo", fundo=p["fundo"])
+        if cena.get("pergunta"):
+            s = 1 + 0.08 * math.sin(t * 4)
+            _centro_texto(d, W * 0.5, H * 0.32, "?", _f(int(170 * s)), p["acento"])
+    if cena.get("medida"):
+        _rotulo_caixa(d, H * 0.2, str(cena["medida"]).upper(), p)
+    if cena.get("rotulo"):
+        _rotulo_caixa(d, H * 0.14, str(cena["rotulo"]).upper(), p)
+
+
+QUADROS.update({"pedras": _pedras})

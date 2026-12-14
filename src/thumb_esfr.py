@@ -1724,6 +1724,29 @@ def _conversa_fobos_thumb(img, W, H):
     _numero_selo(d, W, H, "6.000 KM", "VAI CAIR OU VIRAR ANEL", int(H * 0.405), int(H * 0.522))
 
 
+def _pedras_thumb(img, W, H):
+    """As pedras que andam: o lago seco rachado, a pedra enorme no meio com o rastro comprido atrás e a poeira,
+    você com medo do lado, a seta vermelha na pedra, "320 KG" e o selo "NINGUÉM TINHA VISTO ATÉ 2013"."""
+    from . import voce
+    rgb = Image.new("RGB", (voce.W, voce.H))
+    d = ImageDraw.Draw(rgb, "RGBA")
+    voce._playa(rgb, d, 0.5, chao=0.52)
+    d = ImageDraw.Draw(rgb, "RGBA")
+    px, py = voce.W * 0.4, voce.H * 0.8
+    voce._rastro(d, voce.W * 0.42, voce.H * 0.54, px - 230, py - 30, 60, curva=-260)
+    for k in range(5):
+        f = k / 5
+        voce._el(d, px - 330 - f * 140, py - 40 - f * 70, 40 + 60 * f, 26 + 34 * f, fill=(235, 215, 185, int(170 * (1 - f))))
+    voce._pedra_playa(d, px, py, 560)
+    voce._ESTILO["_n"] = 0
+    voce._pessoa(d, voce.W * 0.84, voce.H * 0.84, 330, (245, 247, 252), 0.4, "tremendo", fundo=(8, 18, 46))
+    rgb = rgb.resize((W, H)) if (W, H) != rgb.size else rgb
+    img.paste(rgb.convert("RGBA"))
+    d = ImageDraw.Draw(img)
+    _seta(d, int(W * 0.1), int(H * 0.58), int(W * 0.28), int(H * 0.66), larg=26)
+    _numero_selo(d, W, H, "320 KG", "NINGUÉM TINHA VISTO ATÉ 2013", int(H * 0.30), int(H * 0.415))
+
+
 def _numero_selo(d, W, H, num, selo, y_num, y_selo, x_num=None):
     """UM número grande em amarelo e um selo vermelho com o fato mais chocante."""
     fb = _fonte(num, W * 0.9, 190)                         # número largo encolhe para não sair da tela
