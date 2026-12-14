@@ -1217,3 +1217,27 @@
 ## 13/12 (18h40): conferência do agendamento (Publicador)
 - O cron das 18h31 do `fila.yml` não rodou (3º dia seguido sem o cron da tarde). Disparei `agendar` turno `tarde` à mão (run 49167572335): **Protocolo do Ralo** subiu (N0zsFkArQeA) e sai sozinho hoje às 18h47.
 - **Pendente:** o cron do GitHub está falhando nas faixas; considerar adiantar os horários do cron no `fila.yml` (ex.: 10h e 17h) para ter folga.
+
+## 14/12 (07h23): rodada da manhã da equipe (modo autônomo)
+- **Vetos do Vitor:** nenhum (nada com status "refazer").
+- **Analista** (subagente; relatório run 49264592108, que só falhou no aviso ao Telegram): pauta em `data/pauta/2026-12-14.md`.
+  - Canal com **23.693 views (+1.445, de novo o melhor dia da volta)** e **80 inscritos (+14, recorde)**.
+  - Rendeu: **Protocolo do Ralo 1.016 views em ~12 h** (maior largada do canal) e **Fita do Porão 967 em ~20 h**: gato encarando um buraco da casa, nos dois formatos. CAM Pet 1.181, Banco de Trás 652, Câmera do Pet Ep. 1 226.
+  - Fracassou: longo (15), CAM Rua (7), Corrida (69), Fita 5 (78; sem bicho no título, 17 de 20 views vieram da busca).
+  - CAM Garagem (câmera de carro) saiu hoje: se ficar abaixo de 30 views em 24 h, câmera de carro sai da pauta.
+- **Roteirista** (subagente, skills video-making e protocolo-analog-horror): faixa vazia de **qui 17/12** coberta.
+  - nº 66 `roteiros/iscas/isca_24_sotao.json`, **Fita do Sótão 01:09**: VHS de OUT 1987 no sótão da bisavó; algo na fresta tenta puxar o gato, ele escapa e fica bem (`esp_abismo_teto`); liga com a Fita do Porão. "Por que o gato primeiro?". 1º render caiu no apt (403 da Microsoft, infra); 2º deu 29 s e foi encurtado.
+  - nº 67 `roteiros/protocolo_12_janela.json`, **Protocolo da Janela**: gato encara a janela de madrugada; 3 regras + "não responda ao miado lá fora"; virada "o próximo miado vem do corredor". "Quantos passos do seu quarto até o corredor?".
+- **Revisor** (subagente): refez cada um 1 vez.
+  - Isca: relógio VHS fixo em "OUT 30 1987 01:09" em todas as datas; relógio tapando o gato na escada. Final: run 49271440482, 21 s, voz 100%. PASSOU (ressalva: 21 s; gato usa o desenho do Stu).
+  - Protocolo: ícone `pessoa:com_gato` sem gato (corrigido em `src/protocolo.py`, `_ic_pessoa` recorta o gato); a Moradora do 13º fugia do cânone (só aparece no prédio da Câmera 4) e foi trocada pelo Abismo (`esp_abismo_teto`, "ELE JÁ ENTROU"); miados no som já aprovado "cat meow". Final: run 49272767162, 46 s, voz 98%. PASSOU.
+- **Publicador:** títulos tinham 101 caracteres (o `agendar_yt.py` corta em 100 e sairia "#short"); encurtados para 90 e 93. Vídeos nº 68 (isca) e nº 69 (protocolo) aprovados e na fila.
+  - **Fila com 7 itens, cobre até qui 17/12:** hoje 18h47 Fita da Pipoca; ter Fita do Quintal + Protocolo do Guarda-Roupa; qua CAM Sala + Fita da Ceia; qui Fita do Sótão + Protocolo da Janela.
+- **Diretor de Arte:** sem imagem nova.
+- **Mesa do Gerente:** 4 linhas novas no Histórico (nº 66 a 69).
+- **Aviso no Telegram:** não mandado (sem marco, problema aberto ou imagem faltando).
+- **Aprendizados:**
+  - Título com mais de 100 caracteres é cortado no YouTube: conferir o tamanho antes de propor.
+  - Criatura tem dono de série: a Moradora do 13º é da Câmera 4; em protocolo de bicho com miado imitado, o Abismo.
+  - Atenção: `esp_abismo_teto` já apareceu no Guarda-Roupa (ter), na Fita do Sótão e no Protocolo da Janela (qui). Na próxima rodada, variar a cena especial.
+- **Para a rodada das 07h23 de amanhã:** produzir **sex 18/12** (isca + **história**, até ~45 s, com bicho encarando um buraco da casa). Às 18h40 de hoje, conferir se o cron das 18h31 agendou a Fita da Pipoca (falhou 3 dias seguidos).
