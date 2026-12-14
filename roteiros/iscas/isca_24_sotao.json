@@ -19,7 +19,7 @@
   "trilha_volume": 0.45,
   "final": true,
   "titulo_youtube": "Fita de 1987: o gato encarava a fresta do sótão toda noite... até a fresta tentar puxar ele 🐈 #shorts",
-  "legenda_post": "Fita encontrada no sótão dos Duarte, 1987 (história de ficção). Toda noite, à 1h09, o gato subia e encarava a mesma fresta do assoalho. Na fita, duas mãos compridas saem do escuro e tentam puxar o rabo dele. Ele escapa, desce a escada e fica bem. Duas semanas depois, a família sumiu. Só o gato ficou. Hoje às 18h47, o Protocolo da Janela. Por que ele tenta pegar o gato primeiro? 👇",
+  "legenda_post": "Fita encontrada no sótão dos Duarte, 1987 (história de ficção). Toda noite, à 1h09, o gato subia e encarava a mesma fresta do assoalho. Na fita, duas mãos compridas saem do escuro e tentam puxar o rabo dele. Ele escapa, desce a escada e fica bem. Duas semanas depois, a família sumiu. Só o gato ficou. Hoje às 18h47, o Protocolo da Janela. Por que ele tenta pegar o gato primeiro? 👇 #analoghorror #vhs #foundfootage #terror #gato",
   "hashtags": [
     "#analoghorror",
     "#vhs",
@@ -27,7 +27,7 @@
     "#terror",
     "#gato"
   ],
-  "resumo": "Isca VHS para qui 17/12 11h47, puxa o Protocolo da Janela (18h47). Pauta 14/12: gato encarando um buraco comum da casa (Porão 967 em 20 h). Ajuste do tema: a pauta pedia 1995, mas o sótão do banco é o da bisavó (desenhos do homem sorrindo) e o cânone diz que o Abismo dormiu até o Lucas voltar; por isso a fita é de OUT 1987, duas semanas antes de os Duarte sumirem (liga à Fita do Porão). Gato no 1º quadro encarando a fresta; algo arranha de volta; susto esp_abismo_teto em close nas mãos compridas; tentam puxar o rabo (o gato só aparece assustado, nunca tocado); ele escapa e fica bem; virada: semanas depois a família sumiu e só o gato ficou (cânone: ele pega os bichos primeiro). Pergunta que puxa comentário. Roteirista 14/12: 1º render deu 29 s (acima do teto de 25 s); narração cortada de 46 para 37 palavras e ritmo 1.4.",
+  "resumo": "Isca VHS para qui 17/12 11h47, puxa o Protocolo da Janela (18h47). Pauta 14/12: gato encarando um buraco comum da casa (Porão 967 em 20 h). Ajuste do tema: a pauta pedia 1995, mas o sótão do banco é o da bisavó (desenhos do homem sorrindo) e o cânone diz que o Abismo dormiu até o Lucas voltar; por isso a fita é de OUT 1987, duas semanas antes de os Duarte sumirem (liga à Fita do Porão). Gato no 1º quadro encarando a fresta; algo arranha de volta; susto esp_abismo_teto em close nas mãos compridas; tentam puxar o rabo (o gato só aparece assustado, nunca tocado); ele escapa e fica bem; virada: semanas depois a família sumiu e só o gato ficou (cânone: ele pega os bichos primeiro). Pergunta que puxa comentário. Roteirista 14/12: 1º render deu 29 s (acima do teto de 25 s); narração cortada de 46 para 37 palavras e ritmo 1.4. Revisor 14/12: relógio da fita pula junto com o texto da tela (hora_fita/data_fita nas cenas 4, 6 e 7: 01:10, OUT 31 08:15, NOV 15 07:02); na escada o gato corre pequeno no fundo do corredor (tamanho longe, zoom) porque em médio com pan ficava embaixo do relógio da fita.",
   "cenas": [
     {
       "narracao": "Toda noite, ele encarava a fresta.",
@@ -115,7 +115,12 @@
           "cat hiss angry"
         ],
         "palavra": "puxar"
-      }
+      },
+      "hora_fita": [
+        1,
+        10,
+        0
+      ]
     },
     {
       "narracao": "Escapou. Desceu voando.",
@@ -124,9 +129,9 @@
       "gato": {
         "acao": "correndo",
         "posicao": "centro",
-        "tamanho": "medio"
+        "tamanho": "longe"
       },
-      "camera": "pan_direita",
+      "camera": "zoom_in",
       "efeito": "luz_piscando",
       "texto_tela": "ESCADA | 01:10",
       "som": {
@@ -146,7 +151,13 @@
         "tamanho": "medio"
       },
       "camera": "zoom_in",
-      "texto_tela": "OUT 31 1987 | 08:15"
+      "texto_tela": "OUT 31 1987 | 08:15",
+      "data_fita": "OUT 31 1987",
+      "hora_fita": [
+        8,
+        15,
+        0
+      ]
     },
     {
       "narracao": "Semanas depois, só o gato ficou.",
@@ -160,7 +171,13 @@
           "deep cinematic boom impact"
         ],
         "palavra": "ficou"
-      }
+      },
+      "data_fita": "NOV 15 1987",
+      "hora_fita": [
+        7,
+        2,
+        0
+      ]
     },
     {
       "narracao": "Por que o gato primeiro?",
