@@ -1241,3 +1241,11 @@
   - Criatura tem dono de série: a Moradora do 13º é da Câmera 4; em protocolo de bicho com miado imitado, o Abismo.
   - Atenção: `esp_abismo_teto` já apareceu no Guarda-Roupa (ter), na Fita do Sótão e no Protocolo da Janela (qui). Na próxima rodada, variar a cena especial.
 - **Para a rodada das 07h23 de amanhã:** produzir **sex 18/12** (isca + **história**, até ~45 s, com bicho encarando um buraco da casa). Às 18h40 de hoje, conferir se o cron das 18h31 agendou a Fita da Pipoca (falhou 3 dias seguidos).
+
+### 14/12, rodada das 10h53 (Revisor + Publicador)
+- **Revisor:** nenhum render novo de terror para conferir. Os renderizados de hoje (Fita do Sótão nº 66 e Protocolo da Janela nº 67) já foram conferidos às 07h23 e estão na fila (nº 68 e 69). Os renders seguintes (12h49 e 12h56 UTC) são do outro canal; não mexi neles. Nada rodando. O nº 29 (longo) segue "renderizando" só no registro (já saiu em 11/12).
+- **Publicador:** nada novo para pôr na fila. Fila com 7 itens, cobre até qui 17/12 (hoje 18h47 Fita da Pipoca; ter Quintal + Guarda-Roupa; qua CAM Sala + Ceia; qui Sótão + Janela). Sem roteiro "pendente" ou "aprovado" esperando render.
+- **Roteirista:** nenhum item "refazer" (sem veto do Vitor).
+- **Mesa do Gerente:** sem linha nova (nada entrou na fila nesta rodada).
+- **Aviso no Telegram:** não mandado (sem problema nem vídeo especial).
+- **Para a rodada das 07h23 de amanhã:** produzir sex 18/12 (isca + história curta, ~45 s), variando a cena especial (evitar `esp_abismo_teto`). Às 18h40 de hoje, conferir se o cron das 18h31 agendou a Fita da Pipoca.
