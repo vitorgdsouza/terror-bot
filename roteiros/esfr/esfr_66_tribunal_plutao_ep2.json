@@ -128,7 +128,7 @@
     },
     {
       "fala": "Sol",
-      "narracao": "A maioria de vocês disse... NÃO!",
+      "narracao": "Foi apertado... mas a maioria disse NÃO!",
       "quadro": "conversa",
       "modo": "aberto",
       "astros": [
@@ -152,7 +152,7 @@
         ]
       ],
       "titulo": "NÃO É PLANETA",
-      "pilula": "decisão do público",
+      "pilula": "decisão do público, por pouco",
       "cor": "vermelho",
       "deriva": [
         0,
@@ -161,6 +161,33 @@
       "impacto": true,
       "fortes": [
         "NÃO"
+      ]
+    },
+    {
+      "fala": "Plutão",
+      "narracao": "Mas teve gente dizendo que planeta é planeta!",
+      "quadro": "conversa",
+      "expr": "raiva",
+      "olhar": [
+        0,
+        0.3
+      ],
+      "fortes": [
+        "planeta"
+      ]
+    },
+    {
+      "fala": "Sol",
+      "narracao": "E teve gente dizendo que você é anão. Decisão tomada!",
+      "quadro": "conversa",
+      "quem": "sol_juiz",
+      "expr": "raiva",
+      "olhar": [
+        0,
+        0.4
+      ],
+      "fortes": [
+        "anão"
       ]
     },
     {
