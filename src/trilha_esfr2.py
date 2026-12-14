@@ -110,7 +110,27 @@ ESTILOS = {
                                        [31, 50, 55, 58, 62, 67], [33, 49, 57, 61, 64, 69]]),   # Dm Bb Gm A
     "incursao": dict(bpm=96, acordes=[[38, 50, 53, 57, 62, 64], [43, 47, 55, 59, 62, 64],
                                       [34, 46, 53, 58, 62, 65], [33, 45, 49, 52, 57, 61]]),    # Dm(9) G Bb A: dórico, épico e curioso
+    "tribunal": dict(bpm=104, acordes=[[45, 57, 60, 64, 69, 72], [41, 57, 60, 65, 69, 72],
+                                       [38, 57, 62, 65, 69, 74], [40, 56, 59, 64, 68, 71]]),   # Am F Dm E: menor harmônico, drama de tribunal
 }
+
+
+def _pizz(f, dur=0.32):
+    """Pizzicato de corda: beliscada curta e redonda."""
+    t = _t(dur)
+    env = np.exp(-t * 14) * np.minimum(1, t / 0.003)
+    x = np.sin(2 * np.pi * f * t) + 0.35 * np.sin(4 * np.pi * f * t) * np.exp(-t * 30) + 0.12 * np.sin(6 * np.pi * f * t) * np.exp(-t * 40)
+    return x * env
+
+
+def _martelo(rnd, dur=0.35):
+    """Batida do martelo do juiz: estalo de madeira + baque grave."""
+    t = _t(dur)
+    ruido = rnd.randn(len(t))
+    madeira = np.convolve(ruido, np.ones(6) / 6, mode="same") * np.exp(-t * 60)
+    madeira = madeira * np.sin(2 * np.pi * 820 * t) * 1.6 + np.sin(2 * np.pi * 410 * t) * np.exp(-t * 45) * 0.8
+    baque = np.sin(2 * np.pi * (90 * np.exp(-t * 8) + 45) * t) * np.exp(-t * 12) * 0.9
+    return madeira + baque
 
 
 def _corda(f, dur):
@@ -310,6 +330,36 @@ def gerar(destino: Path, estilo: str = "orbita", seed: int = 11) -> Path:
             if c == 15:                                                       # final: rufo de taiko e pancada no 1 do loop
                 for k in range(8):
                     _soma(perc, _taiko(rnd, 0.4, 70) * (0.25 + k * 0.05), t0 + 2 * tempo + k * tempo / 4)
+        elif estilo == "tribunal":
+            raiz = ac[0]
+            drama = c >= 4 and not respiro
+            # pizzicato em colcheias: o "passo na ponta do pé" do suspense de tribunal (com humor)
+            padrao = [0, 12, 7, 12, 0, 12, 7, 15]
+            for jj in range(8):
+                vel = (0.20 if jj % 2 == 0 else 0.13) * (1.0 if drama or subida else 0.7)
+                _soma(baixo, _pizz(_hz(raiz + 12 + padrao[jj])) * vel, t0 + jj * tempo / 2)
+            if c % 2 == 1 and not intro:                                       # motivo agudo em pizzicato, travesso
+                motivo = [ac[5], ac[4] + 1 if ac[4] % 12 == 4 else ac[4], ac[5], ac[3], ac[2], ac[3], ac[1]]
+                for jj, m in enumerate(motivo):
+                    _soma(melo, _pizz(_hz(m + 12), 0.25) * 0.08, t0 + jj * tempo / 2)
+            if drama or subida:
+                for b in (0, 2):                                              # cordas graves marcadas no 1 e no 3
+                    _soma(baixo, _corda(_hz(raiz), tempo * 0.8) * 0.16, t0 + b * tempo)
+                    bumbos.append(t0 + b * tempo)
+                if c % 2 == 0:
+                    _soma(perc, _timpano() * 0.45, t0)
+                if c % 4 == 0:                                                # "DUN-DUN": metais do veredito
+                    for k, dt in enumerate((0, tempo * 0.75)):
+                        for m in (ac[0] + 12, ac[1], ac[2]):
+                            _soma(melo, _trompa(_hz(m), tempo * 0.5) * np.exp(-_t(tempo * 0.5) * 4) * 0.10, t0 + dt)
+                for b in (1, 3):
+                    _soma(perc, _tique(rnd, True) * 0.05, t0 + b * tempo)
+            if c in (0, 8):                                                   # três batidas do martelo: "ordem no tribunal!"
+                for k in range(3):
+                    _soma(perc, _martelo(rnd) * 0.55, t0 + k * tempo * 0.5)
+            if c % 4 == 2 and drama:                                          # pad de coro discreto: peso de sessão solene
+                for m in (ac[1], ac[2] + 12):
+                    _soma(pad, _coro(_hz(m), 2 * compasso, rnd) * 0.03, t0)
         else:  # gravidade
             if not intro or c >= 2:
                 _soma(baixo, _sub(_hz(ac[0]), compasso * 0.98) * 0.24, t0)
@@ -337,7 +387,7 @@ def gerar(destino: Path, estilo: str = "orbita", seed: int = 11) -> Path:
     mix = mix[:n]
     mix = _reverb(mix, 3.5 if estilo in ("gravidade", "incursao") else 2.2, 0.3, rnd)
     mix += fx[:n]                                                             # a subida fica seca: não vaza para o começo do loop
-    mix = _passa_baixa(mix, {"gravidade": 3800, "incursao": 4400}.get(estilo, 5200))          # nada agudo brigando com a voz
+    mix = _passa_baixa(mix, {"gravidade": 3800, "incursao": 4400, "tribunal": 4800}.get(estilo, 5200))          # nada agudo brigando com a voz
     mix /= np.abs(mix).max() + 1e-9
     mix *= 0.85
     est = np.stack([mix, np.roll(mix, int(0.011 * SR))], -1)
