@@ -358,6 +358,10 @@ def arte(r: dict, W: int = 1080, H: int = 1920) -> Image.Image:
         _tubarao_velho_thumb(img, W, H)
     elif tipo == "son_doong":
         _son_doong_thumb(img, W, H)
+    elif tipo == "conversa_fobos":
+        _conversa_fobos_thumb(img, W, H)
+    elif tipo == "pedras":
+        _pedras_thumb(img, W, H)
     elif tipo == "tardigrado":
         _tardigrado_thumb(img, W, H)
     elif tipo == "hyperion":
@@ -1684,6 +1688,40 @@ def _son_doong_thumb(img, W, H):
     d = ImageDraw.Draw(img)
     _seta(d, int(W * 0.5), int(H * 0.56), int(W * 0.26), int(H * 0.63), larg=24)
     _numero_selo(d, W, H, "200 M", "CABE UM PRÉDIO DE 40 ANDARES", int(H * 0.73), int(H * 0.843))
+
+
+def _conversa_fobos_thumb(img, W, H):
+    """"Os astros conversam" (Fobos vai cair em Marte): Marte enorme embaixo em choque, Fobos chorando em cima
+    com as estrias acesas, a espiral vermelha tracejada descendo até Marte, "6.000 KM" e o selo vermelho."""
+    from .astros_falam import astro, rosto, _IRIS_ATUAL
+    R, cx, cy = int(W * 0.37), int(W * 0.5), int(H * 0.78)
+    glow = Image.new("RGBA", img.size, (0, 0, 0, 0))
+    ImageDraw.Draw(glow).ellipse((cx - R * 1.35, cy - R * 1.35, cx + R * 1.35, cy + R * 1.35), fill=(255, 120, 60, 110))
+    img.alpha_composite(glow.filter(ImageFilter.GaussianBlur(R * 0.3)))
+    m = astro("marte", R)
+    img.alpha_composite(m, (cx - m.width // 2, cy - m.height // 2))
+    _IRIS_ATUAL[0] = "marte"
+    rosto(img, cx, cy, R, "choque", (-0.5, -0.6))
+    fR, fx, fy = int(W * 0.16), int(W * 0.33), int(H * 0.335)
+    cam = Image.new("RGBA", img.size, (0, 0, 0, 0))
+    d = ImageDraw.Draw(cam)
+    pts = []
+    for j in range(50):                                            # a espiral de queda, de Fobos até Marte
+        f = j / 49
+        a = math.atan2(fy - cy, fx - cx) - f * 2 * math.pi * 0.42
+        rr = math.hypot(fx - cx, fy - cy) * (1 - f) + R * 1.06 * f
+        pts.append((cx + math.cos(a) * rr, cy + math.sin(a) * rr))
+    for j in range(0, len(pts) - 1, 2):
+        d.line(pts[j] + pts[j + 1], fill=(255, 70, 50, 240), width=14)
+    img.alpha_composite(cam)
+    f_ = astro("fobos_estrias", fR)
+    img.alpha_composite(f_, (fx - f_.width // 2, fy - f_.height // 2))
+    _IRIS_ATUAL[0] = "fobos"
+    rosto(img, fx, fy, fR, "triste", (0.5, 0.6))
+    _IRIS_ATUAL[0] = "terra"
+    d = ImageDraw.Draw(img)
+    _seta(d, int(W * 0.94), int(H * 0.27), int(fx + fR * 1.15), int(fy - fR * 0.05), larg=24)
+    _numero_selo(d, W, H, "6.000 KM", "VAI CAIR OU VIRAR ANEL", int(H * 0.405), int(H * 0.522))
 
 
 def _numero_selo(d, W, H, num, selo, y_num, y_selo, x_num=None):

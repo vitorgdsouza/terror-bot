@@ -115,6 +115,57 @@ def _sol_juiz(R: int) -> Image.Image:
     return out
 
 
+def _fobos(R: int, sulcos_brilho: float = 0.0) -> Image.Image:
+    """Fobos, a lua de Marte: uma "batata" escura (rocha tipo C, quase preta), cheia de crateras, com a cratera
+    Stickney enorme na borda direita e os sulcos compridos e paralelos (as "estrias" que a gravidade de Marte
+    está fazendo). "sulcos_brilho" de 0 a 1 acende os sulcos em amarelo (para apontar as estrias)."""
+    from .thumb_esfr import _ruido
+    S = int(R * 2.6)
+    c = S / 2
+    yy, xx = np.mgrid[0:S, 0:S].astype(np.float32)
+    dx, dy = (xx - c) / (R * 1.12), (yy - c) / (R * 0.9)
+    rho = np.sqrt(dx ** 2 + dy ** 2)
+    th = np.arctan2(dy, dx)
+    borda = 1 + 0.07 * np.sin(2 * th + 0.4) + 0.05 * np.sin(3 * th + 1.1) + 0.03 * np.sin(5 * th + 2.0)
+    q = rho / borda
+    z = np.sqrt(np.clip(1 - q ** 2, 0, 1))
+    luz = np.clip(dx / borda * -0.5 + dy / borda * -0.45 + z * 0.75, 0, 1)
+    n = _ruido(S, S, max(6, R // 8), 31)
+    base = np.array([138, 124, 112], np.float32)
+    cor = base[None, None, :] * (0.32 + 0.68 * luz[..., None]) + (n[..., None] - 0.5) * 46
+    rnd = np.random.RandomState(7)
+    def cratera(cx, cy, rr, fundo=0.55):
+        dd = np.sqrt((xx - cx) ** 2 + (yy - cy) ** 2) / rr
+        dentro = dd < 1
+        sombra = np.clip((xx - cx) * -0.6 + (yy - cy) * -0.6, -rr, rr) / rr     # lado da luz fica escuro dentro
+        f = np.where(dentro, fundo + 0.25 * sombra * (dd < 1), 1.0)
+        aro = np.exp(-((dd - 1.02) / 0.08) ** 2) * 0.35
+        return f + aro
+    m = np.ones((S, S), np.float32)
+    for _ in range(38):
+        a, r_ = rnd.uniform(0, 2 * np.pi), np.sqrt(rnd.uniform(0, 0.8))
+        m *= cratera(c + np.cos(a) * r_ * R * 1.0, c + np.sin(a) * r_ * R * 0.78, R * rnd.uniform(0.025, 0.085))
+    m *= cratera(c + R * 0.74, c + R * 0.28, R * 0.3, 0.45)                     # Stickney (9,7 km num astro de 27 km)
+    cor = cor * m[..., None]
+    al = (np.clip((borda - rho) * R / 1.5, 0, 1) * 255).astype(np.uint8)
+    img = np.concatenate([cor.clip(0, 255).astype(np.uint8), al[..., None]], -1)
+    out = Image.fromarray(img, "RGBA")
+    sul = Image.new("RGBA", (S, S), (0, 0, 0, 0))
+    d = ImageDraw.Draw(sul)
+    for k in range(9):                                                         # sulcos paralelos, levemente curvos
+        y0 = c - R * 0.62 + k * R * 0.15
+        pts = [(c - R * 1.2 + j * R * 0.12, y0 + R * 0.14 * math.sin(j * 0.25) + j * R * 0.035) for j in range(20)]
+        larg = max(2, int(R * 0.022))
+        d.line(pts, fill=(25, 20, 18, 190), width=larg)
+        d.line([(x, y + larg * 0.8) for x, y in pts], fill=(170, 155, 140, 90), width=max(1, larg // 2))
+        if sulcos_brilho > 0:
+            d.line(pts, fill=(255, 214, 40, int(235 * sulcos_brilho)), width=max(3, int(larg * 1.3)))
+    mask = Image.fromarray(np.minimum(np.asarray(sul.getchannel("A")), al))
+    sul.putalpha(mask)
+    out.alpha_composite(sul.filter(ImageFilter.GaussianBlur(max(1, R * 0.004))))
+    return out
+
+
 def astro(nome: str, R: int) -> Image.Image:
     if nome == "terra":
         return terra(R)
@@ -159,6 +210,10 @@ def astro(nome: str, R: int) -> Image.Image:
         return out
     if nome.startswith("saturno"):                         # Saturno com anéis: "saturno" (abertos), "saturno_fino" (de lado,
         return _saturno(nome, R)                           # como em mar/2025), "saturno_fraco" (anéis sumindo), "saturno_nu"
+    if nome == "fobos":                                    # Fobos, a lua de Marte (batata escura, Stickney e os sulcos)
+        return _fobos(R)
+    if nome == "fobos_estrias":                            # o mesmo Fobos com os sulcos acesos em amarelo
+        return _fobos(R, 1.0)
     if nome == "eris":                                     # Éris: gelo liso e brilhante (das superfícies mais claras do Sistema Solar),
         return _eris(R)                                    # azul-gelo, sem crateras (para não parecer a Lua) e com a lua Disnomia
     if nome == "plutao_coracao":                           # Plutão virado com o coração (New Horizons, 2015) bem de frente
@@ -425,7 +480,7 @@ IRIS = {"terra": (40, 110, 200, 255), "lua": (110, 115, 140, 255), "marte": (170
         "jupiter": (150, 90, 50, 255), "saturno": (170, 130, 60, 255), "terra2": (40, 160, 70, 255), "terra_616": (190, 40, 40, 255),
         "terra_mutante": (210, 160, 20, 255), "terra_quarteto": (40, 110, 220, 255), "terra_teia": (120, 130, 150, 255),
         "sol": (220, 120, 20, 255), "sol_juiz": (220, 120, 20, 255), "gigante": (200, 50, 30, 255), "plutao": (120, 80, 60, 255), "eris": (90, 120, 170, 255),
-        "venus": (200, 120, 30, 255), "mercurio": (110, 105, 100, 255), "netuno": (30, 70, 190, 255)}
+        "venus": (200, 120, 30, 255), "mercurio": (110, 105, 100, 255), "netuno": (30, 70, 190, 255), "fobos": (120, 95, 70, 255)}
 _IRIS_ATUAL = ["terra"]                                         # cenário v2 (céu com profundidade, luz nos astros)
 
 
@@ -605,13 +660,13 @@ def _primeiro_plano(img: Image.Image, t: float, n: int) -> None:
 BORDA_COR = {"terra": (110, 180, 255), "lua": (200, 210, 230), "marte": (255, 150, 110), "marte_azul": (120, 180, 255),
              "jupiter": (255, 210, 160), "saturno": (255, 225, 170), "terra2": (150, 255, 160), "terra_616": (255, 120, 90),
              "terra_mutante": (255, 220, 90), "terra_quarteto": (140, 190, 255), "terra_teia": (230, 235, 255), "plutao": (240, 215, 190), "eris": (225, 235, 255),
-             "venus": (255, 210, 130), "mercurio": (210, 205, 200), "netuno": (120, 170, 255)}
+             "venus": (255, 210, 130), "mercurio": (210, 205, 200), "netuno": (120, 170, 255), "fobos": (220, 190, 160)}
 
 
 def _iluminar(a: Image.Image, nome: str, R: int) -> Image.Image:
     """Luz de cinema no astro: luz do lado esquerdo-alto, sombra suave do lado oposto e uma borda de
     atmosfera (rim light) com a cor do astro. Não mexe no Sol (ele é a luz)."""
-    if nome in ("sol", "gigante"):
+    if nome in ("sol", "gigante") or nome.startswith("fobos"):     # Fobos já tem luz própria (forma de batata)
         return a
     S = a.width
     c = S / 2
@@ -653,7 +708,7 @@ def _piscada(t: float, n: int) -> float:
 
 NOMES = {"terra": "terra", "lua": "lua", "sol": "sol", "gigante": "gigante", "marte": "marte", "outra terra": "terra2", "outra": "terra2", "vingadores": "terra_616", "mutante": "terra_mutante", "quarteto": "terra_quarteto", "latveria": "terra2", "teia": "terra_teia",
          "júpiter": "jupiter", "jupiter": "jupiter", "saturno": "saturno", "plutão": "plutao", "plutao": "plutao", "éris": "eris", "eris": "eris", "netuno": "netuno",
-         "vênus": "venus", "venus": "venus", "mercúrio": "mercurio", "mercurio": "mercurio", "netuno": "netuno"}
+         "vênus": "venus", "venus": "venus", "mercúrio": "mercurio", "mercurio": "mercurio", "netuno": "netuno", "fobos": "fobos", "phobos": "fobos"}
 
 
 def q_conversa(img: Image.Image, cena: dict, t: float, dur: float, n: int, p=None) -> None:
@@ -705,7 +760,20 @@ def _desenha(img: Image.Image, cena: dict, t: float, dur: float, n: int) -> None
     palavras = cena.get("_palavras") or []
     if cena.get("modo") == "aberto":
         dx, dy = cena.get("deriva", (0, 0))                  # px/s: quem se afasta (ex.: a Lua indo embora)
-        for i, item in enumerate(cena.get("astros", [])):
+        astros_ = cena.get("astros", [])
+        if cena.get("orbitar") and astros_:                  # o rastro da órbita fica atrás de tudo
+            ox, oy = astros_[0][1], astros_[0][2]
+            rx_, ry_, vol = cena["orbitar"]
+            dor = ImageDraw.Draw(img)
+            for k in range(0, 360, 8):
+                dor.arc((ox - rx_, oy - ry_, ox + rx_, oy + ry_), k, k + 4, fill=(255, 214, 60, 200), width=6)
+            if cena.get("contador"):
+                ang_ = 2 * math.pi * vol * min(1.0, t / max(0.4, dur * 0.9))
+                nv = min(int(vol), int(ang_ / (2 * math.pi) + 0.999)) if t > 0.05 else 0
+                fnt = ImageFont.truetype(str(FONTE), 120)
+                txt = f"{max(1, nv)}ª VOLTA"
+                dor.text((W / 2 - fnt.getlength(txt) / 2, H * 0.30), txt, font=fnt, fill=(255, 214, 60, 255), stroke_width=7, stroke_fill=(0, 0, 0, 255))
+        for i, item in enumerate(astros_):
             nome, x, y, R, expr = item[:5]
             olh = tuple(item[5]) if len(item) > 5 else (0.0, 0.0)          # 6º campo opcional: para onde olha
             boia = math.sin(t * 1.3 + i) * 8
@@ -715,10 +783,16 @@ def _desenha(img: Image.Image, cena: dict, t: float, dur: float, n: int) -> None
                     f = max(0.0, min(1.0, (t - dur * 0.35) / max(0.3, dur * 0.6)))
                     f = f * f * f                          # começa devagar e acelera, como um soco
                     x, y = x + (tx - x) * f, y + (ty - y) * f
+                elif cena.get("orbitar"):                  # voltas rápidas em volta do 1º astro: [raio_x, raio_y, voltas na cena]
+                    ox, oy = astros_[0][1], astros_[0][2]
+                    rx_, ry_, vol = cena["orbitar"]
+                    ang = math.pi * 0.15 + 2 * math.pi * vol * min(1.0, t / max(0.4, dur * 0.9))
+                    x, y = ox + math.cos(ang) * rx_, oy + math.sin(ang) * ry_
+                    cena["_orb"] = (ox, oy, rx_, ry_, ang)
                 else:
                     x, y = x + dx * t, y + dy * t
             quem = NOMES.get(str(cena.get("fala", "")).lower())
-            fal = bool(expr) and (nome == quem or (quem in ("marte", "saturno", "plutao", "venus", "sol") and nome.startswith(quem)))
+            fal = bool(expr) and (nome == quem or (quem in ("marte", "saturno", "plutao", "venus", "sol", "fobos") and nome.startswith(quem)))
             amp = _amp_boca(palavras, t) if fal else 0.0
             if fal:                                        # quem fala: halo pulsando e pulinho no ritmo da voz
                 boia -= amp * R * 0.06
@@ -936,6 +1010,45 @@ def _extras_aberto(img: Image.Image, cena: dict, t: float, dur: float) -> None:
             x, y = W * pos[k][0], H * pos[k][1] - (t * 18 + k * 9) % 40
             alfa = int(210 * min(1.0, max(0.0, t * 2 - k * 0.2)))
             d.text((x, y), txt, font=fnt, fill=(230, 240, 255, alfa))
+    fob = next((it for it in astros if str(it[0]).startswith("fobos")), None)
+    if cena.get("espiral") and fob is not None:          # o caminho de Fobos descendo em espiral até Marte
+        fx, fy, fR = fob[1], fob[2], fob[3]
+        g = min(1.0, t / max(0.5, dur * 0.85))
+        pts = []
+        for j in range(60):
+            f = j / 59
+            a = math.atan2(fy - ay, fx - ax) + f * 2 * math.pi * 1.6
+            rr = math.hypot(fx - ax, fy - ay) * (1 - f) + aR * 0.95 * f
+            pts.append((ax + math.cos(a) * rr, ay + math.sin(a) * rr * (1 - 0.45 * min(1.0, f * 3))))
+        vis = pts[: max(2, int(len(pts) * g))]
+        for j in range(0, len(vis) - 1, 2):
+            d.line(vis[j] + vis[j + 1], fill=(255, 80, 60, 235), width=9)
+        hx, hy = vis[-1]
+        px_, py_ = vis[-2]
+        ux, uy = hx - px_, hy - py_
+        L = math.hypot(ux, uy) or 1
+        ux, uy = ux / L, uy / L
+        d.polygon([(hx + ux * 36, hy + uy * 36), (hx - uy * 24, hy + ux * 24), (hx + uy * 24, hy - ux * 24)], fill=(255, 80, 60, 255))
+    if cena.get("stickney") and fob is not None:         # anel pulsando em volta da cratera Stickney
+        fx, fy, fR = fob[1], fob[2], fob[3]
+        sx, sy = fx + fR * 0.74, fy + fR * 0.28
+        for k in range(2):
+            rr = fR * (0.36 + 0.05 * k + 0.03 * math.sin(t * 6))
+            d.ellipse((sx - rr, sy - rr, sx + rr, sy + rr), outline=(255, 214, 40, 240 - 80 * k), width=max(6, int(fR * 0.03)))
+        d.line((sx + fR * 0.3, sy + fR * 0.3, sx + fR * 0.75, sy + fR * 0.75), fill=(255, 214, 40, 240), width=max(6, int(fR * 0.03)))
+    if cena.get("anel"):                                 # pedaços se espalhando e formando um anel em volta do 1º astro
+        g = min(1.0, t / max(0.5, dur * 0.8))
+        rnd = random.Random(14)
+        for k in range(160):
+            a0 = rnd.uniform(0, 2 * math.pi)
+            a = a0 * g + (1 - g) * (-0.6 + rnd.uniform(-0.25, 0.25)) + t * 0.35
+            rr = aR * (1.45 + rnd.uniform(-0.12, 0.12))
+            x, y = ax + math.cos(a) * rr, ay + math.sin(a) * rr * 0.28
+            if math.sin(a) < 0 and abs(x - ax) < aR * 0.98:
+                continue                                         # atrás do planeta
+            r = rnd.uniform(3, 8)
+            c = rnd.randint(110, 170)
+            d.ellipse((x - r, y - r, x + r, y + r), fill=(c, c - 10, c - 20, 235))
     if cena.get("pedra"):
         x0, y0, x1, y1 = cena["pedra"]
         x, y = x0 + (x1 - x0) * u, y0 + (y1 - y0) * u

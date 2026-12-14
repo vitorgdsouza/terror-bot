@@ -1,0 +1,389 @@
+{
+  "formato": "voce",
+  "paleta": "ciencia",
+  "parte": "E SE...",
+  "tipo": "conversa",
+  "serie": "Os astros conversam",
+  "clima": "curioso",
+  "voz": "Puck",
+  "estilo_dialogo": "conversa",
+  "legenda_topo": true,
+  "canal": "esfr",
+  "trilha": "propria",
+  "trilha_volume": 0.22,
+  "tomadas": 2,
+  "falantes": {
+    "Marte": "Fenrir",
+    "Fobos": "Achird"
+  },
+  "trilha_estilo": "gravidade",
+  "titulo": "E se Fobos contasse pra Marte que vai cair nele?",
+  "titulo_youtube": "FOBOS vai CAIR em MARTE? 🥲🔴 #shorts",
+  "legenda_post": "Fobos contou pra Marte que vai cair nele… e já sabe quando 🥲🔴🪨\n\n📍 Fobos gira a uns 6.000 km da superfície de Marte. Nenhuma outra lua do Sistema Solar fica tão perto do seu planeta (NASA Goddard).\n🔄 Ele dá 3 voltas em Marte por dia (NASA Science). A nossa Lua leva uns 27 dias pra dar uma volta na Terra (Live Science).\n📉 A cada 100 anos, Fobos chega cerca de 1,8 metro mais perto de Marte (NASA Science; Live Science).\n〰️ Os sulcos compridos na superfície parecem \"estrias\": são sinais de que a força da gravidade de Marte está esticando e deformando Fobos (NASA Goddard, 2015).\n🕳️ A cratera Stickney tem 9,7 km, num astro de só 27 x 22 x 18 km (NASA Science). O impacto quase despedaçou Fobos (NASA Goddard).\n💥 Nesse ritmo, em uns 50 milhões de anos ele cai em Marte ou se desfaz num anel em volta do planeta (NASA Science).\n😨 Fobos foi descoberto em 1877, e o nome quer dizer \"medo\" (NASA Science).\nObs.: as fontes variam um pouco. Uma página da NASA fala em 2 metros a cada 100 anos e em Fobos se despedaçando entre 30 e 50 milhões de anos (NASA Goddard; Space.com); a Live Science fala em uns 40 milhões de anos.\n\nQuem aí quer salvar o Fobos? Deixa um like pra ele! 🥲 E você: prefere que ele caia ou vire anel? 👇\n\nFontes: NASA Science (\"Phobos: In Depth\"); NASA Goddard (\"Phobos Is Falling Apart\", 2015); Space.com (\"'Stretch Marks' on Phobos Show Martian Moon Is Falling Apart\"); Live Science (\"Mars may be slowly ripping its largest moon apart\").\n#ciencia #espaco #marte #fobos #lua #astronomia #sistemasolar #curiosidades #shorts #ese",
+  "thumb_arte": "conversa_fobos",
+  "thumb_texto": "FOBOS VAI|CAIR EM MARTE?",
+  "cenas": [
+    {
+      "fala": "Fobos",
+      "narracao": "Marte... eu vou cair em você. E eu já sei quando!",
+      "quadro": "conversa",
+      "modo": "aberto",
+      "astros": [
+        [
+          "marte",
+          610,
+          1020,
+          260,
+          "choque",
+          [
+            -0.6,
+            -0.5
+          ]
+        ],
+        [
+          "fobos",
+          300,
+          650,
+          150,
+          "triste",
+          [
+            0.6,
+            0.5
+          ]
+        ]
+      ],
+      "titulo": "FOBOS VAI CAIR?",
+      "pilula": "fica até o fim pra saber quando",
+      "cor": "vermelho",
+      "deriva": [
+        0,
+        0
+      ],
+      "fortes": [
+        "cair"
+      ],
+      "ceu_tema": "quente",
+      "espiral": true,
+      "impacto": true,
+      "thumb": true
+    },
+    {
+      "fala": "Marte",
+      "narracao": "Cair?! Fobos, você é a minha lua!",
+      "quadro": "conversa",
+      "expr": "choque",
+      "olhar": [
+        -0.5,
+        -0.3
+      ],
+      "fortes": [
+        "lua"
+      ],
+      "ceu_tema": "quente"
+    },
+    {
+      "fala": "Fobos",
+      "narracao": "Eu giro a só 6.000 quilômetros de você. Nenhuma lua fica tão perto.",
+      "quadro": "conversa",
+      "modo": "aberto",
+      "astros": [
+        [
+          "marte",
+          540,
+          900,
+          230,
+          "choque",
+          [
+            0.6,
+            -0.3
+          ]
+        ],
+        [
+          "fobos",
+          880,
+          640,
+          70,
+          "triste",
+          [
+            -0.6,
+            0.5
+          ]
+        ]
+      ],
+      "titulo": "6.000 km",
+      "pilula": "nenhuma lua fica tão perto do seu planeta",
+      "cor": "amarelo",
+      "deriva": [
+        0,
+        0
+      ],
+      "fortes": [
+        "6.000"
+      ],
+      "ceu_tema": "quente"
+    },
+    {
+      "fala": "Fobos",
+      "narracao": "E dou 3 voltas em você todo dia.",
+      "quadro": "conversa",
+      "modo": "aberto",
+      "astros": [
+        [
+          "marte",
+          540,
+          900,
+          210,
+          "feliz",
+          [
+            0,
+            -0.4
+          ]
+        ],
+        [
+          "fobos",
+          880,
+          900,
+          60,
+          "fala",
+          [
+            0,
+            0
+          ]
+        ]
+      ],
+      "titulo": "3 voltas por dia",
+      "pilula": "a nossa Lua leva uns 27 dias por volta",
+      "cor": "ciano",
+      "deriva": [
+        0,
+        0
+      ],
+      "fortes": [
+        "3 voltas"
+      ],
+      "ceu_tema": "quente",
+      "orbitar": [
+        350,
+        300,
+        3
+      ],
+      "contador": true
+    },
+    {
+      "fala": "Fobos",
+      "narracao": "A cada 100 anos, eu chego 1,8 metro mais perto.",
+      "quadro": "conversa",
+      "modo": "aberto",
+      "astros": [
+        [
+          "marte",
+          560,
+          960,
+          240,
+          "triste",
+          [
+            0.5,
+            -0.5
+          ]
+        ],
+        [
+          "fobos",
+          860,
+          600,
+          85,
+          "triste",
+          [
+            -0.6,
+            0.6
+          ]
+        ]
+      ],
+      "titulo": "1,8 m a cada 100 anos",
+      "pilula": "a gravidade de Marte puxa Fobos pra baixo",
+      "cor": "amarelo",
+      "deriva": [
+        0,
+        0
+      ],
+      "fortes": [
+        "1,8 metro"
+      ],
+      "ceu_tema": "quente",
+      "espiral": true
+    },
+    {
+      "fala": "Marte",
+      "narracao": "Quem aí quer salvar o Fobos? Deixa um like pra ele!",
+      "quadro": "conversa",
+      "expr": "triste",
+      "olhar": [
+        0,
+        0.6
+      ],
+      "fortes": [
+        "like"
+      ],
+      "ceu_tema": "quente"
+    },
+    {
+      "fala": "Fobos",
+      "narracao": "E olha... a sua gravidade já me deixou cheio de estrias.",
+      "quadro": "conversa",
+      "expr": "triste",
+      "olhar": [
+        -0.4,
+        0.3
+      ],
+      "fortes": [
+        "estrias"
+      ],
+      "ceu_tema": "quente"
+    },
+    {
+      "fala": "Fobos",
+      "narracao": "Esses sulcos compridos. Eu estou sendo esticado.",
+      "quadro": "conversa",
+      "modo": "aberto",
+      "astros": [
+        [
+          "fobos_estrias",
+          540,
+          880,
+          330,
+          "triste",
+          [
+            0,
+            0.5
+          ]
+        ]
+      ],
+      "titulo": "estrias",
+      "pilula": "os sulcos mostram Marte esticando Fobos",
+      "cor": "amarelo",
+      "deriva": [
+        0,
+        0
+      ],
+      "fortes": [
+        "esticado"
+      ],
+      "ceu_tema": "quente"
+    },
+    {
+      "fala": "Fobos",
+      "narracao": "E essa cratera de 9,7 quilômetros quase me despedaçou.",
+      "quadro": "conversa",
+      "modo": "aberto",
+      "astros": [
+        [
+          "fobos",
+          470,
+          880,
+          310,
+          "choque",
+          [
+            0.6,
+            0
+          ]
+        ]
+      ],
+      "titulo": "9,7 km",
+      "pilula": "a cratera Stickney, num astro de só 27 km",
+      "cor": "vermelho",
+      "deriva": [
+        0,
+        0
+      ],
+      "fortes": [
+        "9,7"
+      ],
+      "ceu_tema": "quente",
+      "stickney": true
+    },
+    {
+      "fala": "Marte",
+      "narracao": "Então... quando você cai?",
+      "quadro": "conversa",
+      "expr": "triste",
+      "olhar": [
+        -0.4,
+        -0.2
+      ],
+      "fortes": [
+        "quando"
+      ],
+      "ceu_tema": "quente"
+    },
+    {
+      "fala": "Fobos",
+      "narracao": "Daqui a uns 50 milhões de anos. Eu caio... ou viro um anel.",
+      "quadro": "conversa",
+      "modo": "aberto",
+      "astros": [
+        [
+          "marte",
+          540,
+          900,
+          250,
+          "choque",
+          [
+            0,
+            -0.3
+          ]
+        ],
+        [
+          "fobos",
+          860,
+          640,
+          60,
+          "triste",
+          [
+            -0.6,
+            0.5
+          ]
+        ]
+      ],
+      "titulo": "50 milhões de anos",
+      "pilula": "Fobos cai em Marte ou se desfaz num anel",
+      "cor": "vermelho",
+      "deriva": [
+        0,
+        0
+      ],
+      "fortes": [
+        "50 milhões"
+      ],
+      "ceu_tema": "quente",
+      "anel": true
+    },
+    {
+      "fala": "Marte",
+      "narracao": "Um anel? Igual ao do Saturno?!",
+      "quadro": "conversa",
+      "expr": "feliz",
+      "olhar": [
+        -0.3,
+        -0.4
+      ],
+      "fortes": [
+        "anel"
+      ],
+      "ceu_tema": "quente"
+    },
+    {
+      "fala": "Fobos",
+      "narracao": "E você: prefere que eu caia ou que eu vire anel?",
+      "quadro": "conversa",
+      "expr": "malicia",
+      "olhar": [
+        0,
+        0.5
+      ],
+      "fortes": [
+        "caia",
+        "anel"
+      ],
+      "ceu_tema": "quente"
+    }
+  ]
+}
