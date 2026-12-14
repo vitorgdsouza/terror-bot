@@ -1249,3 +1249,12 @@
 - **Mesa do Gerente:** sem linha nova (nada entrou na fila nesta rodada).
 - **Aviso no Telegram:** não mandado (sem problema nem vídeo especial).
 - **Para a rodada das 07h23 de amanhã:** produzir sex 18/12 (isca + história curta, ~45 s), variando a cena especial (evitar `esp_abismo_teto`). Às 18h40 de hoje, conferir se o cron das 18h31 agendou a Fita da Pipoca.
+
+### 14/12, rodada das 15h53 (Revisor + Publicador)
+- **Revisor:** nenhum render novo de terror desde a rodada das 10h53 (últimos runs do `refazer-video.yml` são do outro canal, 12h49 e 12h56 UTC; não mexi). Nada rodando. O nº 29 (longo) segue "renderizando" só no registro (saiu em 11/12).
+- **Publicador:** nada novo para pôr na fila. Fila com 7 itens, cobre os próximos 3 dias (hoje 18h47 Fita da Pipoca; ter Quintal + Guarda-Roupa; qua CAM Sala + Ceia; qui Sótão + Janela). Sem roteiro "pendente" ou "aprovado" esperando render.
+- **Roteirista:** nenhum item "refazer" (sem veto do Vitor).
+- **Mesa do Gerente:** sem linha nova (nada entrou na fila).
+- **Aviso no Telegram:** não mandado (sem problema novo nem vídeo especial).
+- **Saúde:** o `fila.yml` só rodou por cron às 05h10 UTC hoje (o das 14h31 UTC não apareceu de novo). Às 18h40, conferir se a Fita da Pipoca foi agendada; se não, disparar `agendar` turno `tarde` à mão.
+- **Para as 07h23 de amanhã:** produzir sex 18/12 (isca + história curta, ~45 s), variando a cena especial (evitar `esp_abismo_teto`).
