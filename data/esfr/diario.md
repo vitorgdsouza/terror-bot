@@ -799,3 +799,4 @@
 - **15h50 · Comentários do ep. 1 (prints do Vitor):** votação dividida ("planeta é planeta", "sim" x "é anão", "não", meme do Plutão indo embora). Ep. 2 ajustado: "Foi apertado... mas a maioria disse NÃO!", Plutão rebate com "planeta é planeta" e o Sol cita "é anão" (falas do público sem nomes de quem comentou).
 - 14/12 16h03: tubarão de 270 anos agendado para 16h17 (run 49367894510, id bsjNnP9bSOY, thumb ok). Hoje: 2 de 3. Fila com 4 (caverna, Netuno, pedras, Fobos). Próximo: caverna às 20h17.
 - 14/12 20h03: caverna com floresta e nuvens agendada para 20h17 (run 49415446699, id wPsOJsAdlsw, thumb ok). Hoje: 3 de 3. Fila com 3 (Netuno, pedras, Fobos). Próximo: Netuno amanhã às 12h17.
+- **Ter 15/12 05h13 · Tribunal ep. 2, 1ª tentativa (run 49495325678):** 54 s, trilha tribunal, mas o Whisper entendeu só **76%** (mínimo 88%) e o Netuno falou 9 palavras para 3 (cortado). Descartada; 2ª tentativa disparada.
