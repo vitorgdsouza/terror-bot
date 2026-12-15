@@ -29,7 +29,7 @@
     "#gato",
     "#turnodamadrugada"
   ],
-  "resumo": "Ep. 2 do Turno da Madrugada para sex 18/12 18h47 (pauta 15/12: 'Ela trancou os fundos' é a história mais forte de antes da volta; a Pipoca mostrou que bicho protegendo o dono larga melhor). Bicho e horário na 1ª fala (gata encarando os fundos às 3h17); a apresentação da Bia vem depois do susto. Cânone: o Cliente não aparece na câmera (a CFTV mostra nada, e no fim 'Na câmera, ninguém. Nunca tem ninguém.'); só entra com 'boa noite' (ele diz 'boa noite, Bia', a gata chia e ela não responde). Continuidade sem resultado de voto do Ep. 1: honra as duas escolhas, como o Ep. 1 fez com a Fita 03 (ela conferiu em casa: 'a irmã falsa'; e voltou ao turno). Uma semana depois (NOV 27 2003). Susto em esp_cliente_estoque (do balcão, ele na porta dos fundos). esp_cliente_porta não entra: a DIRECAO pede uma cena especial por vídeo. A gata (Bula, nome novo) nunca se machuca. Fecho que puxa comentário e revisão: câmera ou gata? Revisor (15/12): 1º render (run 49522991359) deu 45 s (alvo de história: 55 a 70) e pulava uma semana sem fechar o Ep. 1. Agora começa exatamente onde o Ep. 1 parou (o telefone: liga pra casa; a irmã estava em casa; ela volta ao vidro e não há ninguém, honrando as duas escolhas) e só então 'uma semana depois'. Bia em close nas falas dela (legenda não tapa o rosto), close do Cliente no 'Boa noite, Bia' (antes era breu), close da Bula sem corte de plano.",
+  "resumo": "Ep. 2 do Turno da Madrugada para sex 18/12 18h47 (pauta 15/12: 'Ela trancou os fundos' é a história mais forte de antes da volta; a Pipoca mostrou que bicho protegendo o dono larga melhor). Bicho e horário na 1ª fala (gata encarando os fundos às 3h17); a apresentação da Bia vem depois do susto. Cânone: o Cliente não aparece na câmera (a CFTV mostra nada, e no fim 'Na câmera, ninguém. Nunca tem ninguém.'); só entra com 'boa noite' (ele diz 'boa noite, Bia', a gata chia e ela não responde). Continuidade sem resultado de voto do Ep. 1: honra as duas escolhas, como o Ep. 1 fez com a Fita 03 (ela conferiu em casa: 'a irmã falsa'; e voltou ao turno). Uma semana depois (NOV 27 2003). Susto em esp_cliente_estoque (do balcão, ele na porta dos fundos). esp_cliente_porta não entra: a DIRECAO pede uma cena especial por vídeo. A gata (Bula, nome novo) nunca se machuca. Fecho que puxa comentário e revisão: câmera ou gata? Revisor (15/12): 1º render (run 49522991359) deu 45 s (alvo de história: 55 a 70) e pulava uma semana sem fechar o Ep. 1. Agora começa exatamente onde o Ep. 1 parou (o telefone: liga pra casa; a irmã estava em casa; ela volta ao vidro e não há ninguém, honrando as duas escolhas) e só então 'uma semana depois'. Bia em close nas falas dela (legenda não tapa o rosto), close do Cliente no 'Boa noite, Bia' (antes era breu), close da Bula sem corte de plano. Revisor (2º ajuste): 'Três e dezessete' em farmacia_corredor com plano_unico (o corte automático ia para o breu e a gata sumia).",
   "cenas": [
     {
       "narracao": "A Bia ligou pra casa.",
@@ -135,7 +135,7 @@
     },
     {
       "narracao": "Três e dezessete. A gata encarava os fundos.",
-      "cenario": "farmacia_corredor2",
+      "cenario": "farmacia_corredor",
       "personagem": null,
       "gato": {
         "acao": "sentado",
@@ -150,7 +150,8 @@
           "cat hiss angry"
         ],
         "palavra": "encarava"
-      }
+      },
+      "plano_unico": true
     },
     {
       "narracao": "Na câmera... nada.",
