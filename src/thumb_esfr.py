@@ -362,6 +362,8 @@ def arte(r: dict, W: int = 1080, H: int = 1920) -> Image.Image:
         _conversa_fobos_thumb(img, W, H)
     elif tipo == "pedras":
         _pedras_thumb(img, W, H)
+    elif tipo == "conversa_urano":
+        _conversa_urano_thumb(img, W, H)
     elif tipo == "tardigrado":
         _tardigrado_thumb(img, W, H)
     elif tipo == "hyperion":
@@ -1722,6 +1724,39 @@ def _conversa_fobos_thumb(img, W, H):
     d = ImageDraw.Draw(img)
     _seta(d, int(W * 0.94), int(H * 0.27), int(fx + fR * 1.15), int(fy - fR * 0.05), larg=24)
     _numero_selo(d, W, H, "6.000 KM", "VAI CAIR OU VIRAR ANEL", int(H * 0.405), int(H * 0.522))
+
+
+def _conversa_urano_thumb(img, W, H):
+    """"Os astros conversam" (Urano vive deitado): Urano enorme de lado, com as faixas em pé e os anéis quase
+    na vertical, o eixo amarelo tracejado deitado atravessando o planeta, a Terra pequena em choque, a seta
+    vermelha, UM número (98°) e o selo."""
+    import math
+    from .astros_falam import astro, rosto, _IRIS_ATUAL
+    R, cx, cy = int(W * 0.3), int(W * 0.5), int(H * 0.5)
+    glow = Image.new("RGBA", img.size, (0, 0, 0, 0))
+    ImageDraw.Draw(glow).ellipse((cx - R * 1.5, cy - R * 1.5, cx + R * 1.5, cy + R * 1.5), fill=(90, 220, 235, 100))
+    img.alpha_composite(glow.filter(ImageFilter.GaussianBlur(R * 0.3)))
+    s = astro("urano", R)
+    img.alpha_composite(s, (cx - s.width // 2, cy - s.height // 2))
+    d = ImageDraw.Draw(img)
+    ang = math.radians(98)                                         # o eixo quase deitado
+    ux, uy = math.sin(ang), -math.cos(ang)
+    L = R * 1.6
+    for j in range(-10, 10):
+        f0, f1 = j / 10, (j + 0.55) / 10
+        d.line((cx + ux * L * f0, cy + uy * L * f0, cx + ux * L * f1, cy + uy * L * f1), fill=(255, 214, 60, 255), width=14)
+    hx, hy = cx + ux * L, cy + uy * L
+    d.polygon([(hx + ux * 40, hy + uy * 40), (hx - uy * 26, hy + ux * 26), (hx + uy * 26, hy - ux * 26)], fill=(255, 214, 60, 255))
+    _IRIS_ATUAL[0] = "urano"
+    rosto(img, cx, cy, R, "triste", (-0.5, 0.5))
+    tx, ty, r2 = int(W * 0.17), int(H * 0.69), int(W * 0.075)        # a Terra pequena em choque
+    tr = astro("terra", r2)
+    img.alpha_composite(tr, (tx - tr.width // 2, ty - tr.height // 2))
+    _IRIS_ATUAL[0] = "terra"
+    rosto(img, tx, ty, r2, "choque", (0.6, -0.5))
+    d = ImageDraw.Draw(img)
+    _seta(d, int(W * 0.97), int(H * 0.30), int(cx + R * 0.85), int(cy - R * 0.55), larg=24)
+    _numero_selo(d, W, H, "98°", "O PLANETA QUE GIRA DEITADO", int(H * 0.73), int(H * 0.84))
 
 
 def _pedras_thumb(img, W, H):

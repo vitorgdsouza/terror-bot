@@ -219,6 +219,8 @@ def astro(nome: str, R: int) -> Image.Image:
     if nome == "plutao_coracao":                           # Plutão virado com o coração (New Horizons, 2015) bem de frente
         from .planetas import _globo
         return _globo("plutao", R, 12.0, inclina=0.1)
+    if nome.startswith("urano"):                           # Urano deitado: faixas de pé e anéis quase na vertical (eixo de ~98°)
+        return _urano(nome, R)
     if nome in ("marte", "marte_azul", "jupiter", "plutao", "venus", "mercurio", "netuno"):   # textura do vídeo longo (planetas.py), norte para cima
         from .planetas import _globo
         return _globo(nome, R, 0.0, inclina=0.35 if nome not in ("jupiter", "venus") else 0.15)
@@ -253,6 +255,34 @@ def _saturno(nome: str, R: int) -> Image.Image:
     out = tras.copy()
     out.alpha_composite(corpo, (int((out.width - corpo.width) / 2), int((out.height - corpo.height) / 2)))
     out.alpha_composite(frente)
+    return out
+
+
+def _urano(nome: str, R: int) -> Image.Image:
+    """Urano com a textura do vídeo longo, rolado de lado (as faixas ficam em pé) e com os anéis finos
+    quase na vertical. Os anéis são calculados em raio <= 360 e ampliados, como no Saturno.
+    "urano_nu": sem anéis (close do rosto, para os anéis não riscarem a cara)."""
+    from .planetas import _aneis, _globo
+    corpo = _globo("urano", R, 0.0, inclina=0.1, rola=1.5)
+    if nome == "urano_nu":
+        return corpo
+    rb = min(R, 360)
+    tras, frente = _aneis(rb, False, abre=0.42, ang=1.45)
+    if rb != R:
+        S = int(R * 5.0)
+        tras, frente = tras.resize((S, S), Image.BICUBIC), frente.resize((S, S), Image.BICUBIC)
+    for camada in (tras, frente):                          # anéis um pouco mais visíveis (no longo eles somem no escuro)
+        camada.putalpha(camada.getchannel("A").point(lambda v: min(255, int(v * 1.6))))
+    out = tras.copy()
+    out.alpha_composite(corpo, (int((out.width - corpo.width) / 2), int((out.height - corpo.height) / 2)))
+    frente_m = frente.copy()                               # o anel da frente passa só fora do rosto (não risca os olhos)
+    a = np.asarray(frente_m.getchannel("A")).astype(np.float32)
+    S = frente_m.width
+    yy, xx = np.mgrid[0:S, 0:S].astype(np.float32)
+    dist = np.sqrt((xx - S / 2) ** 2 + (yy - S / 2) ** 2) / R
+    a *= np.clip((dist - 0.55) / 0.45, 0, 1) * 0.85 + 0.15 * (dist > 1)
+    frente_m.putalpha(Image.fromarray(a.clip(0, 255).astype("uint8")))
+    out.alpha_composite(frente_m)
     return out
 
 
@@ -480,7 +510,8 @@ IRIS = {"terra": (40, 110, 200, 255), "lua": (110, 115, 140, 255), "marte": (170
         "jupiter": (150, 90, 50, 255), "saturno": (170, 130, 60, 255), "terra2": (40, 160, 70, 255), "terra_616": (190, 40, 40, 255),
         "terra_mutante": (210, 160, 20, 255), "terra_quarteto": (40, 110, 220, 255), "terra_teia": (120, 130, 150, 255),
         "sol": (220, 120, 20, 255), "sol_juiz": (220, 120, 20, 255), "gigante": (200, 50, 30, 255), "plutao": (120, 80, 60, 255), "eris": (90, 120, 170, 255),
-        "venus": (200, 120, 30, 255), "mercurio": (110, 105, 100, 255), "netuno": (30, 70, 190, 255), "fobos": (120, 95, 70, 255)}
+        "venus": (200, 120, 30, 255), "mercurio": (110, 105, 100, 255), "netuno": (30, 70, 190, 255), "fobos": (120, 95, 70, 255),
+        "urano": (40, 140, 150, 255)}
 _IRIS_ATUAL = ["terra"]                                         # cenário v2 (céu com profundidade, luz nos astros)
 
 
@@ -660,7 +691,8 @@ def _primeiro_plano(img: Image.Image, t: float, n: int) -> None:
 BORDA_COR = {"terra": (110, 180, 255), "lua": (200, 210, 230), "marte": (255, 150, 110), "marte_azul": (120, 180, 255),
              "jupiter": (255, 210, 160), "saturno": (255, 225, 170), "terra2": (150, 255, 160), "terra_616": (255, 120, 90),
              "terra_mutante": (255, 220, 90), "terra_quarteto": (140, 190, 255), "terra_teia": (230, 235, 255), "plutao": (240, 215, 190), "eris": (225, 235, 255),
-             "venus": (255, 210, 130), "mercurio": (210, 205, 200), "netuno": (120, 170, 255), "fobos": (220, 190, 160)}
+             "venus": (255, 210, 130), "mercurio": (210, 205, 200), "netuno": (120, 170, 255), "fobos": (220, 190, 160),
+             "urano": (170, 240, 250)}
 
 
 def _iluminar(a: Image.Image, nome: str, R: int) -> Image.Image:
@@ -708,7 +740,8 @@ def _piscada(t: float, n: int) -> float:
 
 NOMES = {"terra": "terra", "lua": "lua", "sol": "sol", "gigante": "gigante", "marte": "marte", "outra terra": "terra2", "outra": "terra2", "vingadores": "terra_616", "mutante": "terra_mutante", "quarteto": "terra_quarteto", "latveria": "terra2", "teia": "terra_teia",
          "júpiter": "jupiter", "jupiter": "jupiter", "saturno": "saturno", "plutão": "plutao", "plutao": "plutao", "éris": "eris", "eris": "eris", "netuno": "netuno",
-         "vênus": "venus", "venus": "venus", "mercúrio": "mercurio", "mercurio": "mercurio", "netuno": "netuno", "fobos": "fobos", "phobos": "fobos"}
+         "vênus": "venus", "venus": "venus", "mercúrio": "mercurio", "mercurio": "mercurio", "netuno": "netuno", "fobos": "fobos", "phobos": "fobos",
+         "urano": "urano"}
 
 
 def q_conversa(img: Image.Image, cena: dict, t: float, dur: float, n: int, p=None) -> None:
@@ -792,7 +825,7 @@ def _desenha(img: Image.Image, cena: dict, t: float, dur: float, n: int) -> None
                 else:
                     x, y = x + dx * t, y + dy * t
             quem = NOMES.get(str(cena.get("fala", "")).lower())
-            fal = bool(expr) and (nome == quem or (quem in ("marte", "saturno", "plutao", "venus", "sol", "fobos") and nome.startswith(quem)))
+            fal = bool(expr) and (nome == quem or (quem in ("marte", "saturno", "plutao", "venus", "sol", "fobos", "urano") and nome.startswith(quem)))
             amp = _amp_boca(palavras, t) if fal else 0.0
             if fal:                                        # quem fala: halo pulsando e pulinho no ritmo da voz
                 boia -= amp * R * 0.06
@@ -1049,6 +1082,53 @@ def _extras_aberto(img: Image.Image, cena: dict, t: float, dur: float) -> None:
             r = rnd.uniform(3, 8)
             c = rnd.randint(110, 170)
             d.ellipse((x - r, y - r, x + r, y + r), fill=(c, c - 10, c - 20, 235))
+    for item in cena.get("eixos") or []:                   # eixo de giro tracejado: [índice do astro, graus a partir da vertical]
+        i_, graus = item[0], item[1]
+        if i_ >= len(astros):
+            continue
+        ex, ey, eR = astros[i_][1], astros[i_][2], astros[i_][3]
+        g = min(1.0, t / 0.6)
+        ang = math.radians(graus)
+        L = eR * 1.55 * g
+        ux, uy = math.sin(ang), -math.cos(ang)
+        for j in range(-10, 10):
+            f0, f1 = j / 10, (j + 0.55) / 10
+            d.line((ex + ux * L * f0, ey + uy * L * f0, ex + ux * L * f1, ey + uy * L * f1), fill=(255, 214, 60, 240), width=max(6, int(eR * 0.035)))
+        hx, hy = ex + ux * L, ey + uy * L
+        s_ = max(16, eR * 0.1)
+        d.polygon([(hx + ux * s_, hy + uy * s_), (hx - uy * s_ * 0.6, hy + ux * s_ * 0.6), (hx + uy * s_ * 0.6, hy - ux * s_ * 0.6)], fill=(255, 214, 60, 250))
+    if cena.get("escuro"):                                 # o lado longe do Sol no inverno escuro (metade direita do 1º astro)
+        g = min(1.0, t / max(0.5, dur * 0.6))
+        sombra = Image.new("RGBA", img.size, (0, 0, 0, 0))
+        ImageDraw.Draw(sombra).ellipse((ax - aR * 0.05, ay - aR * 1.02, ax + aR * 1.03, ay + aR * 1.02), fill=(2, 4, 18, int(205 * g)))
+        img.alpha_composite(sombra.filter(ImageFilter.GaussianBlur(aR * 0.08)))
+        rnd = random.Random(31)
+        for k in range(26):                                # flocos de frio caindo no lado escuro
+            fx = ax + aR * rnd.uniform(0.15, 1.1)
+            fy = ay - aR * 1.1 + ((t * rnd.uniform(40, 90) + rnd.random() * aR * 2.2) % (aR * 2.2))
+            r = rnd.uniform(3, 7)
+            d.ellipse((fx - r, fy - r, fx + r, fy + r), fill=(200, 235, 255, int(200 * g)))
+    if cena.get("batida"):                                 # um corpo do tamanho da Terra vindo de [x0, y0] e batendo no 1º astro
+        x0, y0, rb_ = cena["batida"]
+        g = min(1.0, t / max(0.5, dur * 0.85)) ** 2
+        ang = math.atan2(ay - y0, ax - x0)
+        x1, y1 = ax - math.cos(ang) * (aR + rb_ * 0.6), ay - math.sin(ang) * (aR + rb_ * 0.6)
+        x, y = x0 + (x1 - x0) * g, y0 + (y1 - y0) * g
+        for k in range(8, 0, -1):                          # rastro de fogo
+            L = rb_ * (0.6 + k * 0.45)
+            d.line((x, y, x - math.cos(ang) * L, y - math.sin(ang) * L), fill=(255, 120 + k * 12, 40, 26 + 10 * (8 - k)), width=max(4, int(rb_ * 0.22 * k / 4)))
+        d.ellipse((x - rb_, y - rb_, x + rb_, y + rb_), fill=(120, 100, 88, 255))
+        d.ellipse((x - rb_ * 0.85, y - rb_ * 0.9, x + rb_ * 0.45, y + rb_ * 0.4), fill=(160, 140, 122, 255))
+        rnd = random.Random(4)
+        for k in range(6):                                 # crateras
+            cx_, cy_ = x + rnd.uniform(-0.5, 0.5) * rb_, y + rnd.uniform(-0.5, 0.5) * rb_
+            rr = rb_ * rnd.uniform(0.08, 0.16)
+            d.ellipse((cx_ - rr, cy_ - rr, cx_ + rr, cy_ + rr), fill=(95, 80, 70, 255))
+        if g > 0.92:                                       # o choque
+            f = (g - 0.92) / 0.08
+            for k in range(3):
+                r = aR * (0.2 + 0.5 * f) * (1 + k * 0.35)
+                d.ellipse((x1 - r, y1 - r, x1 + r, y1 + r), fill=(255, 220 - k * 50, 150 - k * 50, int((170 - k * 50) * f)))
     if cena.get("pedra"):
         x0, y0, x1, y1 = cena["pedra"]
         x, y = x0 + (x1 - x0) * u, y0 + (y1 - y0) * u
