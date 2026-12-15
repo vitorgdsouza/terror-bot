@@ -12,7 +12,7 @@
   ],
   "protagonista": null,
   "clima": "suspense",
-  "ritmo": 1.4,
+  "ritmo": 1.45,
   "selo": "CAM QUARTO",
   "pergunta_thumb": "Cama ou porta?",
   "trilha": "dark ambient drone hum",
@@ -27,7 +27,7 @@
     "#terror",
     "#cachorro"
   ],
-  "resumo": "Isca CFTV de cômodo para sex 18/12 11h47 (pauta 15/12: CAM Pet segurou 72,9%; isca de cachorro fugindo rendeu 1.130). O cachorro Paçoca (nome novo) late para debaixo da cama no 1º quadro, pela câmera do quarto (VHS/CFTV); na 7ª noite para, recua e foge pelo corredor, ileso. Debaixo da cama (cenário nunca usado), dois olhos se abrem: susto em poco_sorriso num close apertado só no breu, olhos e sorriso (a única esp_ fora da lista vetada da semana que mostra olhos DENTRO de um buraco escuro; as outras são de lugar/série próprios: farmácia, carro, Pode Entrar?, ou mostram o Stu). Virada: o dono acorda e há dois pés na fresta da porta (quarto_porta_fechada mostra a sombra) e o Paçoca tem quatro patas. Pergunta: cama ou porta? Puxa A gata da farmácia (18h47).",
+  "resumo": "Isca CFTV de cômodo para sex 18/12 11h47 (pauta 15/12: CAM Pet segurou 72,9%; isca de cachorro fugindo rendeu 1.130). O cachorro Paçoca (nome novo) late para debaixo da cama no 1º quadro, pela câmera do quarto (VHS/CFTV); na 7ª noite para, recua e foge pelo corredor, ileso. Debaixo da cama (cenário nunca usado), dois olhos se abrem: susto em poco_sorriso num close apertado só no breu, olhos e sorriso (a única esp_ fora da lista vetada da semana que mostra olhos DENTRO de um buraco escuro; as outras são de lugar/série próprios: farmácia, carro, Pode Entrar?, ou mostram o Stu). Virada: o dono acorda e há dois pés na fresta da porta (quarto_porta_fechada mostra a sombra) e o Paçoca tem quatro patas. Pergunta: cama ou porta? Puxa A gata da farmácia (18h47). 1º render (run 49519515772) deu 22 s: encurtada a fala 3 e ritmo 1.45 para caber em 21 s.",
   "cenas": [
     {
       "narracao": "O Paçoca latia pra debaixo da cama.",
@@ -70,7 +70,7 @@
       }
     },
     {
-      "narracao": "Ele recuou... e fugiu.",
+      "narracao": "Recuou... e fugiu.",
       "cenario": "corredor",
       "personagem": null,
       "cachorro": {
@@ -120,7 +120,7 @@
       "camera": "zoom_in",
       "efeito": "tremor",
       "thumb": true,
-      "pausa_extra": 0.4,
+      "pausa_extra": 0.3,
       "som": {
         "busca": "horror stinger hit",
         "palavra": "olhos"
