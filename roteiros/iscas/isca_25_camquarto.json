@@ -1,0 +1,181 @@
+{
+  "titulo": "CAM Quarto 02:51",
+  "tipo": "isca",
+  "serie": "A Câmera do Pet",
+  "estilo": "vhs",
+  "pixel": 6,
+  "data_fita": "DEZ 17 2026",
+  "hora_fita": [
+    2,
+    51,
+    0
+  ],
+  "protagonista": null,
+  "clima": "suspense",
+  "ritmo": 1.4,
+  "selo": "CAM QUARTO",
+  "pergunta_thumb": "Cama ou porta?",
+  "trilha": "dark ambient drone hum",
+  "trilha_volume": 0.45,
+  "final": true,
+  "titulo_youtube": "2h51: o cachorro latia pro escuro debaixo da cama toda noite... até que parou 🐕 #shorts",
+  "legenda_post": "Câmera do quarto, 2h51 (história de ficção). Toda noite o Paçoca latia pro escuro debaixo da cama. Ontem ele parou, recuou e fugiu do quarto (ele está bem). Aí, no escuro debaixo da cama, dois olhos se abriram. O dono acordou... e viu dois pés parados do outro lado da porta. O Paçoca tem quatro patas. Hoje às 18h47: A gata da farmácia. Cama ou porta: pra onde você corre? 👇 #analoghorror #cftv #foundfootage #terror #cachorro",
+  "hashtags": [
+    "#analoghorror",
+    "#cftv",
+    "#foundfootage",
+    "#terror",
+    "#cachorro"
+  ],
+  "resumo": "Isca CFTV de cômodo para sex 18/12 11h47 (pauta 15/12: CAM Pet segurou 72,9%; isca de cachorro fugindo rendeu 1.130). O cachorro Paçoca (nome novo) late para debaixo da cama no 1º quadro, pela câmera do quarto (VHS/CFTV); na 7ª noite para, recua e foge pelo corredor, ileso. Debaixo da cama (cenário nunca usado), dois olhos se abrem: susto em poco_sorriso num close apertado só no breu, olhos e sorriso (a única esp_ fora da lista vetada da semana que mostra olhos DENTRO de um buraco escuro; as outras são de lugar/série próprios: farmácia, carro, Pode Entrar?, ou mostram o Stu). Virada: o dono acorda e há dois pés na fresta da porta (quarto_porta_fechada mostra a sombra) e o Paçoca tem quatro patas. Pergunta: cama ou porta? Puxa A gata da farmácia (18h47).",
+  "cenas": [
+    {
+      "narracao": "O Paçoca latia pra debaixo da cama.",
+      "cenario": "quarto",
+      "personagem": null,
+      "cachorro": {
+        "acao": "parado",
+        "posicao": "esquerda",
+        "tamanho": "medio"
+      },
+      "camera": "zoom_in",
+      "efeito": "luz_piscando",
+      "texto_tela": "CAM QUARTO | 02:51",
+      "som": {
+        "busca": [
+          "dog barking",
+          "dog bark indoor"
+        ],
+        "palavra": "latia"
+      }
+    },
+    {
+      "narracao": "Toda noite. Até ontem.",
+      "cenario": "debaixo_cama",
+      "personagem": null,
+      "foco": [
+        0.5,
+        0.6,
+        1.1
+      ],
+      "camera": "zoom_in",
+      "efeito": "luz_piscando",
+      "texto_tela": "NOITE 7 | 02:51",
+      "som": {
+        "busca": [
+          "dog growl",
+          "dark horror drone low rumble"
+        ],
+        "palavra": "ontem"
+      }
+    },
+    {
+      "narracao": "Ele recuou... e fugiu.",
+      "cenario": "corredor",
+      "personagem": null,
+      "cachorro": {
+        "acao": "correndo",
+        "posicao": "centro",
+        "tamanho": "medio"
+      },
+      "camera": "zoom_in",
+      "texto_tela": "CAM CORREDOR | 02:51",
+      "som": {
+        "busca": [
+          "dog running paws floor",
+          "running footsteps wooden floor"
+        ],
+        "palavra": "fugiu"
+      }
+    },
+    {
+      "narracao": "Debaixo da cama...",
+      "cenario": "debaixo_cama",
+      "personagem": null,
+      "foco": [
+        0.72,
+        0.55,
+        1.8
+      ],
+      "camera": "zoom_in",
+      "efeito": "luz_piscando",
+      "texto_tela": "CAM QUARTO | 02:52",
+      "som": {
+        "busca": [
+          "heavy breathing creepy",
+          "dark horror drone low rumble"
+        ],
+        "palavra": "cama"
+      }
+    },
+    {
+      "narracao": "dois olhos se abriram.",
+      "cenario": "poco_sorriso",
+      "personagem": null,
+      "foco": [
+        0.5,
+        0.66,
+        2.4
+      ],
+      "camera": "zoom_in",
+      "efeito": "tremor",
+      "thumb": true,
+      "pausa_extra": 0.4,
+      "som": {
+        "busca": "horror stinger hit",
+        "palavra": "olhos"
+      }
+    },
+    {
+      "narracao": "O dono acordou. Pés na porta.",
+      "cenario": "quarto_porta_fechada",
+      "personagem": null,
+      "foco": [
+        0.48,
+        0.55,
+        1.4
+      ],
+      "camera": "zoom_in",
+      "efeito": "luz_piscando",
+      "texto_tela": "CAM QUARTO | 02:52",
+      "som": {
+        "busca": [
+          "footsteps wooden floor slow"
+        ],
+        "palavra": "Pés"
+      }
+    },
+    {
+      "narracao": "O Paçoca tem quatro patas.",
+      "cenario": "quarto_porta_fechada",
+      "personagem": null,
+      "foco": [
+        0.47,
+        0.62,
+        2.2
+      ],
+      "camera": "zoom_in",
+      "efeito": "tremor",
+      "texto_tela": "02:52",
+      "som": {
+        "busca": [
+          "deep cinematic boom impact"
+        ],
+        "palavra": "quatro"
+      }
+    },
+    {
+      "narracao": "Cama ou porta?",
+      "cenario": "tv_estatica2",
+      "personagem": null,
+      "camera": "zoom_in",
+      "efeito": "tv_chiando",
+      "corte_preto": true,
+      "texto_tela": "CAMA OU PORTA?",
+      "som": {
+        "busca": "vhs tape static",
+        "palavra": "porta"
+      }
+    }
+  ]
+}
