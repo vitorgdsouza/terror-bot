@@ -362,6 +362,8 @@ def arte(r: dict, W: int = 1080, H: int = 1920) -> Image.Image:
         _conversa_fobos_thumb(img, W, H)
     elif tipo == "pedras":
         _pedras_thumb(img, W, H)
+    elif tipo == "parker":
+        _parker_thumb(img, W, H)
     elif tipo == "conversa_urano":
         _conversa_urano_thumb(img, W, H)
     elif tipo == "tardigrado":
@@ -1724,6 +1726,28 @@ def _conversa_fobos_thumb(img, W, H):
     d = ImageDraw.Draw(img)
     _seta(d, int(W * 0.94), int(H * 0.27), int(fx + fR * 1.15), int(fy - fR * 0.05), larg=24)
     _numero_selo(d, W, H, "6.000 KM", "VAI CAIR OU VIRAR ANEL", int(H * 0.405), int(H * 0.522))
+
+
+def _parker_thumb(img, W, H):
+    """A sonda que passou raspando no Sol: o Sol enorme à esquerda tomando metade da tela, a sonda grande com o
+    escudo em brasa e o rastro de velocidade, você (astronauta) com medo embaixo, a seta vermelha na sonda,
+    "692 MIL KM/H" e o selo "NADA FEITO POR NÓS FOI TÃO RÁPIDO"."""
+    from . import voce
+    rgb = Image.new("RGB", (voce.W, voce.H))
+    d = ImageDraw.Draw(rgb, "RGBA")
+    voce._espaco_fundo(rgb, d, 0.5, 1)
+    voce._cola_sol(rgb, -voce.W * 0.5, voce.H * 0.48, voce.W * 0.95, 0.0)
+    d = ImageDraw.Draw(rgb, "RGBA")
+    voce._sonda_parker(d, voce.W * 0.6, voce.H * 0.42, 300, 0.4, quente=1.0, rastro=1.0)
+    voce._ESTILO["_n"] = 0
+    voce._ESTILO["astro"] = True
+    voce._ESTILO["personagem"] = "astronauta"
+    voce._pessoa(d, voce.W * 0.8, voce.H * 0.68, 300, (245, 247, 252), 0.4, "tremendo", fundo=(8, 18, 46))
+    rgb = rgb.resize((W, H)) if (W, H) != rgb.size else rgb
+    img.paste(rgb.convert("RGBA"))
+    d = ImageDraw.Draw(img)
+    _seta(d, int(W * 0.96), int(H * 0.24), int(W * 0.72), int(H * 0.36), larg=26)
+    _numero_selo(d, W, H, "692 MIL KM/H", "NADA FEITO POR NÓS FOI TÃO RÁPIDO", int(H * 0.72), int(H * 0.83))
 
 
 def _conversa_urano_thumb(img, W, H):

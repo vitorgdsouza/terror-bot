@@ -12140,3 +12140,325 @@ def _pedras(img, cena, t, dur, n, p):
 
 
 QUADROS.update({"pedras": _pedras})
+
+
+# ---------------------------------------------------------------- a sonda que passou raspando no Sol (24/12/2024)
+def _sol_real(R):
+    """O Sol com volume: coroa em camadas, disco com escurecimento da borda, granulação, manchas e proeminências
+    na borda. Sprite RGBA de 2,8R, calculado em no máximo R=420 e ampliado (cache)."""
+    k_ = ("sol_real", int(R))
+    if k_ in _cache:
+        return _cache[k_]
+    from .thumb_esfr import _ruido
+    r = min(int(R), 420)
+    S = int(r * 3.4)
+    c = S / 2
+    yy, xx = np.mgrid[0:S, 0:S].astype(np.float32)
+    dist = np.sqrt((xx - c) ** 2 + (yy - c) ** 2) / r
+    mu = np.sqrt(np.clip(1 - dist ** 2, 0, 1))
+    gran = _ruido(S, S, max(4, r // 30), 61)
+    gran2 = _ruido(S, S, max(10, r // 6), 62)
+    centro, borda = np.array([255, 246, 205], np.float32), np.array([236, 110, 24], np.float32)
+    f = (mu ** 0.55)[..., None]
+    cor = borda * (1 - f) + centro * f
+    cor *= (0.86 + 0.18 * gran[..., None]) * (0.92 + 0.1 * gran2[..., None])
+    rnd = random.Random(64)
+    for _ in range(6):                                          # manchas solares
+        a, rr = rnd.uniform(0, 2 * math.pi), rnd.uniform(0.15, 0.7)
+        mx, my = c + math.cos(a) * rr * r, c + math.sin(a) * rr * r
+        m = np.exp(-(((xx - mx) ** 2 + (yy - my) ** 2) / (r * rnd.uniform(0.012, 0.03)) ** 2))
+        cor *= (1 - 0.65 * m)[..., None]
+    dentro = dist < 1
+    coroa = np.exp(-np.clip(dist - 1, 0, None) * 4.0) * (dist >= 1) * np.clip((1.68 - dist) / 0.3, 0, 1)
+    rgb = np.where(dentro[..., None], cor, np.array([255, 196, 90], np.float32) * coroa[..., None])
+    alfa = np.where(dentro, 255, np.clip(coroa * 235, 0, 255))
+    img = Image.fromarray(np.dstack([rgb.clip(0, 255), alfa]).astype(np.uint8), "RGBA")
+    d = ImageDraw.Draw(img, "RGBA")
+    for j in range(40):                                         # labaredas finas saindo da borda
+        a = rnd.uniform(0, 2 * math.pi)
+        L = r * rnd.uniform(0.03, 0.09)
+        pts = [(c + math.cos(a + 0.01 * math.sin(q)) * (r + L * q / 6), c + math.sin(a + 0.01 * math.sin(q)) * (r + L * q / 6)) for q in range(7)]
+        d.line(pts, fill=(255, 150, 60, 150), width=max(2, r // 70))
+    img = img.filter(ImageFilter.GaussianBlur(max(1, r * 0.004)))
+    if r != int(R):
+        img = img.resize((int(R * 3.4), int(R * 3.4)), Image.BICUBIC)
+    _cache[k_] = img
+    return img
+
+
+def _cola_sol(img, x, y, R, t):
+    s = _sol_real(R)
+    pul = 1 + 0.015 * math.sin(t * 2.3)
+    if abs(pul - 1) > 0.004:
+        sz = int(s.width * pul)
+        s = s.resize((sz, sz), Image.BILINEAR)
+    img.paste(s, (int(x - s.width / 2), int(y - s.height / 2)), s)
+
+
+def _espaco_fundo(img, d, t, quente=0.0):
+    img.paste(_gradiente([(4, 6, 20), (12, 14, 40), (30, 16, 30)] if quente else [(4, 6, 20), (10, 18, 46), (6, 10, 30)]), (0, 0))
+    _estrelas(d, t, 120)
+
+
+def _sonda_parker(d, x, y, s, t=0.0, quente=0.0, rastro=0.0):
+    """A sonda solar: o escudo de calor (placa grossa, lado claro virado para o Sol, à esquerda), o corpo hexagonal
+    na sombra dele, os painéis solares pequenos saindo nas pontas e a haste comprida para trás. "quente" (0 a 1)
+    deixa a frente do escudo em brasa; "rastro" desenha as linhas de velocidade."""
+    if rastro > 0:
+        for k in range(9):
+            yy = y + (k - 4) * s * 0.1
+            L = s * (1.2 + 1.8 * rastro) * (1 - abs(k - 4) / 6)
+            d.line((x + s * 0.4, yy, x + s * 0.4 + L, yy), fill=(255, 230, 170, int(150 * rastro * (1 - abs(k - 4) / 5))), width=max(2, int(s * 0.025)))
+    if quente > 0:
+        for k in range(6, 0, -1):
+            rr = s * (0.25 + 0.12 * k)
+            _el(d, x - s * 0.18, y, rr * 0.7, rr * 1.4, fill=(255, 110, 40, int(22 * quente)))
+    d.line((x + s * 0.3, y, x + s * 1.45, y), fill=(170, 176, 190), width=max(3, int(s * 0.03)))         # haste
+    _el(d, x + s * 1.45, y, s * 0.04, s * 0.04, fill=(220, 220, 230))
+    for sg in (-1, 1):                                                                                  # painéis solares
+        d.polygon([(x + s * 0.02, y + sg * s * 0.5), (x + s * 0.3, y + sg * s * 0.62), (x + s * 0.34, y + sg * s * 0.8),
+                   (x + s * 0.06, y + sg * s * 0.68)], fill=(30, 50, 110), outline=(120, 150, 210))
+    hexa = [(x + s * (0.05 + 0.3 * (1 + math.cos(a)) / 2), y + s * 0.34 * math.sin(a)) for a in [k * math.pi / 3 for k in range(6)]]
+    d.polygon(hexa, fill=(150, 130, 80), outline=(90, 76, 46))                                            # corpo dourado
+    d.polygon(hexa[:3] + [(x + s * 0.2, y)], fill=(185, 160, 100))
+    d.rectangle((x + s * 0.1, y - s * 0.06, x + s * 0.26, y + s * 0.06), fill=(60, 60, 70))
+    w_, h_ = s * 0.11, s * 0.56                                                                          # o escudo (de lado)
+    d.ellipse((x - w_ * 1.1, y - h_, x + w_ * 0.4, y + h_), fill=(70, 70, 80))
+    cf = (int(240 + 15 * quente), int(240 - 130 * quente), int(236 - 200 * quente))
+    d.ellipse((x - w_ * 1.6, y - h_, x - w_ * 0.1, y + h_), fill=cf)
+    d.ellipse((x - w_ * 1.3, y - h_ * 0.8, x - w_ * 0.6, y - h_ * 0.1), fill=(255, 255, 255, int(120 * (1 - quente))))
+
+
+def _antena_terra(d, x, chao, s, t, sinal=None):
+    """A antena parabólica grande no chão da Terra, à noite, apontada para o alto à esquerda."""
+    d.polygon([(x - s * 0.2, chao), (x + s * 0.2, chao), (x + s * 0.06, chao - s * 0.5), (x - s * 0.06, chao - s * 0.5)], fill=(150, 156, 170))
+    cx, cy = x - s * 0.05, chao - s * 0.62
+    ang = math.radians(-40)
+    def elipse(ra, rb, dx=0.0, dy=0.0):
+        return [(cx + dx + math.cos(ang) * ra * math.cos(q) - math.sin(ang) * rb * math.sin(q),
+                 cy + dy + math.sin(ang) * ra * math.cos(q) + math.cos(ang) * rb * math.sin(q)) for q in [k * math.pi / 24 for k in range(48)]]
+    d.polygon(elipse(s * 0.56, s * 0.26, s * 0.03, s * 0.04), fill=(120, 126, 140))           # a parte de trás
+    d.polygon(elipse(s * 0.55, s * 0.24), fill=(236, 239, 246))
+    d.polygon(elipse(s * 0.42, s * 0.17, s * 0.02, s * 0.02), fill=(205, 210, 222))
+    nx, ny = -math.sin(ang) * -1, math.cos(ang) * -1                                             # para fora da concha
+    fx, fy = cx + nx * s * 0.42 - s * 0.12, cy + ny * s * 0.42 - s * 0.12
+    for sg in (-1, 1):
+        d.line((cx + sg * s * 0.25 * math.cos(ang), cy + sg * s * 0.25 * math.sin(ang), fx, fy), fill=(190, 196, 208), width=max(3, int(s * 0.012)))
+    _el(d, fx, fy, s * 0.04, s * 0.04, fill=(255, 80, 60) if sinal is None else sinal)
+    return fx, fy
+
+
+def _parker(img, cena, t, dur, n, p):
+    """A sonda que passou mais perto do Sol (24/12/2024). Sem modo: o Sol enorme à esquerda, a sonda passando rente
+    com o rastro de velocidade e você flutuando com medo ("pergunta": você apontando e o "?"). Modos: "data" (o
+    calendário cai em 24 DEZ 2024), "distancia" (a régua da superfície até a sonda; "medida"), "recorde" (as duas
+    passagens: 2023 mais longe e 2024 mais perto, com o carimbo), "velocidade" (velocímetro contando até "ate"),
+    "caca" (um caça e a sonda correndo; "x300"), "escudo" (o escudo em brasa e o termômetro até "ate" °C),
+    "sombra" (atrás do escudo, a zona azul fresca com os instrumentos), "venus" (a sonda contornando Vênus, contador
+    até "ate"), "silencio" (a antena na Terra sem sinal e os dias passando), "sinal" (o sinal chega e acende "OK")."""
+    d = ImageDraw.Draw(img, "RGBA")
+    modo = cena.get("modo", "")
+    u = t / max(0.1, dur)
+    if modo == "data":
+        _espaco_fundo(img, d, t, 1)
+        _cola_sol(img, -W * 0.1, H * 0.62, W * 0.55, t)
+        d = ImageDraw.Draw(img, "RGBA")
+        g = _suave(u / 0.4)
+        x, y, w = W * 0.6, H * 0.36 - (1 - g) * 320, 380
+        d.rounded_rectangle((x - w / 2, y - w * 0.6, x + w / 2, y + w * 0.6), radius=18, fill=(250, 248, 240), outline=(80, 70, 60), width=5)
+        d.rectangle((x - w / 2, y - w * 0.6, x + w / 2, y - w * 0.3), fill=(220, 50, 50))
+        _centro_texto(d, x, y - w * 0.45, "DEZ 2024", _f(60), (255, 255, 255))
+        _centro_texto(d, x, y + w * 0.12, "24", _f(200), (40, 30, 30))
+        sx = W * (1.1 - 0.5 * _suave(u / 0.9))
+        _sonda_parker(d, sx, H * 0.62, 170, t, quente=0.4, rastro=0.6)
+    elif modo == "distancia":
+        _espaco_fundo(img, d, t, 1)
+        R = W * 0.9
+        cx = -R * 0.62
+        _cola_sol(img, cx, H * 0.5, R, t)
+        d = ImageDraw.Draw(img, "RGBA")
+        sup = cx + R                                                   # a borda do Sol na altura da sonda
+        sx = W * 0.8
+        _sonda_parker(d, sx, H * 0.5, 150, t, quente=0.8)
+        g = _suave(u / 0.6)
+        x1 = sup + 20 + (sx - 120 - sup - 20) * g
+        d.line((sup + 20, H * 0.62, x1, H * 0.62), fill=p["acento"], width=10)
+        d.line((sup + 20, H * 0.6, sup + 20, H * 0.64), fill=p["acento"], width=10)
+        if g > 0.95:
+            d.line((x1, H * 0.6, x1, H * 0.64), fill=p["acento"], width=10)
+        _centro_texto(d, (sup + sx) / 2, H * 0.67, "DA SUPERFÍCIE ATÉ A SONDA", _f(44), (255, 255, 255))
+    elif modo == "recorde":
+        _espaco_fundo(img, d, t, 1)
+        cx, cy = W * 0.32, H * 0.5
+        _cola_sol(img, cx, cy, 90, t)
+        d = ImageDraw.Draw(img, "RGBA")
+        for k, (per, cor, ano) in enumerate(((260, (150, 170, 210), "2023"), (175, p["acento"], "2024"))):
+            g = _suave((u - k * 0.3) / 0.3)
+            if g <= 0:
+                continue
+            a_, b_ = W * 0.42, H * (0.2 - 0.03 * k)                    # órbita esticada com o Sol num foco: o ponto mais perto à esquerda
+            ex = cx - per + a_
+            for ang in range(0, int(360 * g), 5):
+                aa = math.radians(180 + ang)
+                x0, y0 = ex + math.cos(aa) * a_, cy + math.sin(aa) * b_
+                _el(d, x0, y0, 5, 5, fill=cor + (230,))
+            px = cx - per
+            _el(d, px, cy, 15, 15, fill=cor)
+            ly = cy + (180 if k == 0 else -180)
+            d.rounded_rectangle((px - 90, ly - 40, px + 90, ly + 40), radius=18, fill=(8, 18, 46, 230))
+            _centro_texto(d, px, ly, ano, _f(56), cor)
+        _sonda_parker(d, cx - 175, cy, 60, t, quente=0.8)
+        if u > 0.65:
+            g = _suave((u - 0.65) / 0.15)
+            s_ = 1.4 - 0.4 * g
+            d.rounded_rectangle((W * 0.5 - 300 * s_, H * 0.24 - 70 * s_, W * 0.5 + 300 * s_, H * 0.24 + 70 * s_), radius=20,
+                                outline=(235, 50, 50, int(255 * g)), width=12)
+            _centro_texto(d, W * 0.5, H * 0.24, "RECORDE", _f(int(110 * s_)), (235, 50, 50, int(255 * g)))
+    elif modo == "velocidade":
+        _espaco_fundo(img, d, t, 1)
+        _cola_sol(img, -W * 0.25, H * 0.3, W * 0.5, t)
+        d = ImageDraw.Draw(img, "RGBA")
+        cx, cy, r = W * 0.5, H * 0.5, 330
+        _el(d, cx, cy, r + 26, r + 26, fill=(8, 18, 46, 235))
+        d.arc((cx - r, cy - r, cx + r, cy + r), 150, 390, fill=(60, 80, 120), width=34)
+        g = _suave(u / 0.75)
+        d.arc((cx - r, cy - r, cx + r, cy + r), 150, 150 + 240 * g, fill=(255, 90, 50), width=34)
+        a = math.radians(150 + 240 * g)
+        d.line((cx, cy, cx + math.cos(a) * r * 0.82, cy + math.sin(a) * r * 0.82), fill=(255, 255, 255), width=14)
+        _el(d, cx, cy, 30, 30, fill=(255, 255, 255))
+        v = int(round(int(cena.get("ate", 692000)) * g / 1000.0)) * 1000
+        _centro_texto(d, cx, cy + 150, f"{v:,}".replace(",", "."), _f(92), p["acento"])
+        _centro_texto(d, cx, cy + 240, "KM/H", _f(56), (255, 255, 255))
+        _sonda_parker(d, W * (1.2 - 1.5 * ((t * 0.6) % 1)), H * 0.2, 90, t, quente=0.5, rastro=1.0)
+    elif modo == "caca":
+        img.paste(_gradiente([(70, 120, 200), (150, 190, 235), (210, 225, 245)], 0, H), (0, 0))
+        d = ImageDraw.Draw(img, "RGBA")
+        for k in range(5):                                              # nuvens passando
+            x = (W * 1.2 - (t * 160 + k * 300) % (W * 1.6))
+            _el(d, x, H * (0.2 + 0.12 * k), 180, 50, fill=(255, 255, 255, 150))
+        jx, jy = W * (0.55 - 0.06 * u), H * 0.58                        # o caça (silhueta genérica, sem marca)
+        k_ = 1.8
+        def P(pts):
+            return [(jx + a * k_, jy + b * k_) for a, b in pts]
+        for kk in range(6):                                               # rastro do motor
+            d.line((jx + 160 * k_ + kk * 30, jy, jx + 160 * k_ + kk * 30 + 26, jy), fill=(255, 255, 255, 140 - kk * 20), width=10)
+        d.polygon(P([(-150, 0), (120, -14), (160, 0), (120, 14)]), fill=(110, 118, 130))
+        d.polygon(P([(-10, -6), (60, -90), (90, -90), (50, 0)]), fill=(95, 102, 114))
+        d.polygon(P([(-10, 6), (60, 90), (90, 90), (50, 0)]), fill=(80, 86, 98))
+        d.polygon(P([(110, -10), (150, -60), (165, -60), (150, 0)]), fill=(95, 102, 114))
+        d.polygon(P([(-150, 0), (-100, -8), (-100, 8)]), fill=(140, 148, 160))
+        _el(d, jx - 70 * k_, jy - 8 * k_, 34 * k_, 9 * k_, fill=(60, 90, 130))
+        sx = W * (1.3 - 1.9 * _suave(u / 0.6))                          # a sonda passando como um raio
+        _sonda_parker(d, sx, H * 0.36, 120, t, quente=0.3, rastro=1.0)
+        g = _suave((u - 0.45) / 0.25)
+        if g > 0:
+            n_ = int(300 * g)
+            d.rounded_rectangle((W * 0.25, H * 0.13, W * 0.75, H * 0.25), radius=26, fill=(8, 18, 46, 225))
+            _centro_texto(d, W * 0.5, H * 0.19, f"x{n_}", _f(120), p["acento"])
+        _centro_texto(d, jx, jy + 200, "CAÇA", _f(60), (30, 40, 60))
+    elif modo == "escudo":
+        _espaco_fundo(img, d, t, 1)
+        _cola_sol(img, -W * 0.45, H * 0.5, W * 0.7, t)
+        d = ImageDraw.Draw(img, "RGBA")
+        g = _suave(u / 0.8)
+        _sonda_parker(d, W * 0.58, H * 0.5, 430, t, quente=g)
+        tx, ty0, ty1 = W * 0.88, H * 0.3, H * 0.66                    # termômetro
+        d.rounded_rectangle((tx - 34, ty0, tx + 34, ty1), radius=34, fill=(240, 240, 245), outline=(30, 30, 40), width=5)
+        _el(d, tx, ty1, 58, 58, fill=(230, 60, 40), outline=(30, 30, 40), width=5)
+        nivel = ty1 - (ty1 - ty0 - 30) * g
+        d.rounded_rectangle((tx - 18, nivel, tx + 18, ty1), radius=18, fill=(230, 60, 40))
+        d.rounded_rectangle((W * 0.5, H * 0.18, W * 0.94, H * 0.26), radius=22, fill=(8, 18, 46, 225))
+        _centro_texto(d, W * 0.72, H * 0.22, f"{int(round(int(cena.get('ate', 980)) * g))} °C", _f(80), p["acento"])
+    elif modo == "sombra":
+        _espaco_fundo(img, d, t, 1)
+        _cola_sol(img, -W * 0.45, H * 0.5, W * 0.7, t)
+        d = ImageDraw.Draw(img, "RGBA")
+        sx = W * 0.42
+        d.polygon([(sx + 20, H * 0.5 - 240), (W + 20, H * 0.5 - 300), (W + 20, H * 0.5 + 300), (sx + 20, H * 0.5 + 240)], fill=(60, 140, 255, 60))
+        _sonda_parker(d, sx, H * 0.5, 430, t, quente=1.0)
+        g = _suave(u / 0.5)
+        tx, ty0, ty1 = W * 0.86, H * 0.33, H * 0.6
+        d.rounded_rectangle((tx - 30, ty0, tx + 30, ty1), radius=30, fill=(240, 240, 245), outline=(30, 30, 40), width=5)
+        _el(d, tx, ty1, 50, 50, fill=(60, 140, 255), outline=(30, 30, 40), width=5)
+        d.rounded_rectangle((tx - 15, ty1 - (ty1 - ty0) * 0.35, tx + 15, ty1), radius=15, fill=(60, 140, 255))
+        d.rounded_rectangle((W * 0.5, H * 0.22, W * 0.96, H * 0.29), radius=22, fill=(8, 18, 46, int(225 * g)))
+        _centro_texto(d, W * 0.73, H * 0.255, "AMBIENTE", _f(58), (120, 200, 255, int(255 * g)))
+        _seta_simples(d, W * 0.66, H * 0.3, W * 0.6, H * 0.4, (255, 255, 255), 10)
+    elif modo == "venus":
+        _espaco_fundo(img, d, t)
+        from .planetas import planeta
+        vx, vy, vr = W * 0.5, H * 0.5, 170
+        v = planeta("venus", vr, t)
+        img.paste(v, (int(vx - v.width / 2), int(vy - v.height / 2)), v)
+        d = ImageDraw.Draw(img, "RGBA")
+        tot = int(cena.get("ate", 7))
+        g = _suave(u / 0.85)
+        voltas = g * tot
+        for a in range(0, 360, 8):
+            aa = math.radians(a)
+            d.arc((vx - 330, vy - 170, vx + 330, vy + 170), a, a + 4, fill=(255, 214, 60, 160), width=5)
+        aa = voltas * 2 * math.pi - math.pi / 2
+        sx, sy = vx + math.cos(aa) * 330, vy + math.sin(aa) * 170
+        _sonda_parker(d, sx, sy, 70, t, quente=0.2)
+        k = max(1, min(tot, int(voltas) + 1)) if t > 0.05 else 1
+        d.rounded_rectangle((W * 0.2, H * 0.17, W * 0.8, H * 0.29), radius=26, fill=(8, 18, 46, 225))
+        _centro_texto(d, W * 0.5, H * 0.23, f"{k}ª PASSAGEM", _f(84), p["acento"])
+        _centro_texto(d, vx, vy + 270, "VÊNUS", _f(60), (255, 225, 170))
+    elif modo in ("silencio", "sinal"):
+        img.paste(_gradiente([(4, 8, 26), (14, 24, 60), (30, 40, 80)], 0, int(H * 0.7)), (0, 0))
+        d = ImageDraw.Draw(img, "RGBA")
+        _estrelas(d, t, 80)
+        d.rectangle((0, H * 0.7, W, H), fill=(18, 26, 30))
+        for k in range(6):
+            _el(d, W * (k / 5), H * 0.7, 160, 40, fill=(26, 36, 40))
+        ok = modo == "sinal" and u > 0.45
+        ax_, ay_ = _antena_terra(d, W * 0.66, H * 0.7, 520, t, sinal=(60, 255, 120) if ok else None)
+        if modo == "silencio":
+            for k in range(4):                                          # folhas do calendário voando (os dias passando)
+                f = (t * 0.7 + k / 4) % 1
+                fx_, fy_ = W * (0.22 + 0.5 * f), H * (0.3 - 0.12 * f)
+                d.rounded_rectangle((fx_ - 70, fy_ - 80, fx_ + 70, fy_ + 80), radius=10, fill=(250, 248, 240, int(230 * (1 - f))))
+                d.rectangle((fx_ - 70, fy_ - 80, fx_ + 70, fy_ - 40), fill=(220, 50, 50, int(230 * (1 - f))))
+            d.rounded_rectangle((W * 0.1, H * 0.15, W * 0.9, H * 0.23), radius=24, fill=(8, 18, 46, 225))
+            _centro_texto(d, W * 0.5, H * 0.19, "QUASE 1 SEMANA", _f(72), p["acento"])
+            for k in range(3):                                          # ondas que não voltam (cortadas)
+                rr = 80 + k * 70 + (t * 60) % 70
+                d.arc((ax_ - rr, ay_ - rr, ax_ + rr, ay_ + rr), 200, 250, fill=(255, 255, 255, 90), width=6)
+            d.line((ax_ - 170, ay_ - 170, ax_ - 90, ay_ - 90), fill=(235, 50, 50), width=16)
+            d.line((ax_ - 170, ay_ - 90, ax_ - 90, ay_ - 170), fill=(235, 50, 50), width=16)
+            d.rounded_rectangle((W * 0.12, H * 0.5, W * 0.62, H * 0.58), radius=24, fill=(8, 18, 46, 225))
+            _centro_texto(d, W * 0.37, H * 0.54, "SEM SINAL", _f(70), (235, 80, 80))
+        else:
+            g = _suave(u / 0.45)
+            for k in range(5):                                          # o sinal vindo do alto à esquerda, em ondas
+                f = ((t * 0.8 + k / 5) % 1.0)
+                rr = 80 + 700 * (1 - f)
+                d.arc((ax_ - rr, ay_ - rr, ax_ + rr, ay_ + rr), 190, 260, fill=(60, 255, 120, int(230 * f)), width=10)
+            if ok:
+                s_ = _suave((u - 0.45) / 0.15)
+                d.rounded_rectangle((W * 0.1, H * 0.2, W * 0.6, H * 0.32), radius=26, fill=(8, 18, 46, 230))
+                _centro_texto(d, W * 0.35, H * 0.26, "ESTÁ BEM!", _f(int(30 + 60 * s_)), (60, 255, 120))
+                _calendario(d, W * 0.3, H * 0.5, 330, "26 DEZ", t, voando=False)
+    else:                                                               # o Sol enorme e a sonda passando rente
+        _espaco_fundo(img, d, t, 1)
+        R = W * 1.0
+        _cola_sol(img, -R * 0.55, H * 0.42, R, t)
+        d = ImageDraw.Draw(img, "RGBA")
+        g = (u * 0.9 + 0.05) % 1.0
+        sx, sy = W * (0.78 - 0.3 * g), H * (0.3 + 0.2 * g)
+        _sonda_parker(d, sx, sy, 230, t, quente=0.8, rastro=1.0)
+        for k in range(10):                                             # brasas voando
+            rnd = random.Random(k + 17000)
+            f = (t * rnd.uniform(0.3, 0.7) + rnd.random()) % 1
+            _el(d, W * (0.4 + 0.6 * f), H * rnd.uniform(0.1, 0.7), 5, 5, fill=(255, 180, 80, int(220 * (1 - f))))
+        _pessoa(d, W * 0.8, H * 0.74, 330, p["fig"], t, "apontando" if cena.get("pergunta") else "tremendo", fundo=p["fundo"])
+        if cena.get("pergunta"):
+            s = 1 + 0.08 * math.sin(t * 4)
+            _centro_texto(d, W * 0.8, H * 0.24, "?", _f(int(170 * s)), p["acento"])
+    if cena.get("medida"):
+        _rotulo_caixa(d, H * 0.2, str(cena["medida"]).upper(), p)
+    if cena.get("rotulo"):
+        _rotulo_caixa(d, H * 0.14, str(cena["rotulo"]).upper(), p)
+
+
+QUADROS.update({"parker": _parker})
