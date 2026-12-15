@@ -800,3 +800,4 @@
 - 14/12 16h03: tubarão de 270 anos agendado para 16h17 (run 49367894510, id bsjNnP9bSOY, thumb ok). Hoje: 2 de 3. Fila com 4 (caverna, Netuno, pedras, Fobos). Próximo: caverna às 20h17.
 - 14/12 20h03: caverna com floresta e nuvens agendada para 20h17 (run 49415446699, id wPsOJsAdlsw, thumb ok). Hoje: 3 de 3. Fila com 3 (Netuno, pedras, Fobos). Próximo: Netuno amanhã às 12h17.
 - **Ter 15/12 05h13 · Tribunal ep. 2, 1ª tentativa (run 49495325678):** 54 s, trilha tribunal, mas o Whisper entendeu só **76%** (mínimo 88%) e o Netuno falou 9 palavras para 3 (cortado). Descartada; 2ª tentativa disparada.
+- **2ª tentativa (run 49498666450):** 6 vozes fixas, **95%** no Whisper, 52 s, sem fala extra, trilha tribunal. Prévia ok (o clarão no "NÃO" é o impacto). Na fila com nao_antes qua 16/12 15:00Z (12h17). Enviado ao Vitor no Telegram.
