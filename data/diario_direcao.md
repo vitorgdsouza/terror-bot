@@ -1262,3 +1262,29 @@
 ### 14/12, conferência das 18h40 (Publicador)
 - O cron das 18h31 do `fila.yml` não rodou de novo (4º dia; só o das 05h10 UTC apareceu hoje). Disparei `agendar` turno `tarde` à mão: run 49399776635, sucesso. A Fita da Pipoca (história, aprovação nº 57) subiu como YWRtP6BIOfw e sai sozinha hoje às 18h47.
 - Pendência: o cron das 21h31 UTC segue falhando; vale trocar o horário (ex.: minuto fora do :31) ou checar o agendamento do Actions.
+
+## 15/12 (07h23): rodada da manhã da equipe (modo autônomo)
+- **Vetos do Vitor:** nenhum (nada com status "refazer").
+- **Faixa das 11h47 de hoje salva:** o cron das 18h31 de ontem (21h31 UTC) não rodou, e por isso a "carona" da madrugada que agendava a isca da manhã também não aconteceu. Disparei `agendar` turno `manha` à mão (run 49518145451): **Fita do Quintal** agendada para hoje às 11h47. O cron tem trava (`_ja_postou`) contra agendar duas vezes na mesma faixa.
+- **Analista** (subagente; relatório run 49515252932): pauta em `data/pauta/2026-12-15.md`.
+  - Canal com 25.188 views e 82 inscritos (+2). Vídeo por vídeo, o dia rendeu só +333: **o feed esfriou** (o contador tinha atrasado ontem).
+  - Rendeu: Fita da Pipoca, 179 em ~12 h (melhor largada de história da volta); CAM Pet com 1.184 e **72,9% assistido** (melhor retenção).
+  - Parou: Protocolo do Ralo 1.069 (+53) e Fita do Porão 969 (+2). O feed empurra ~24 h e larga.
+  - Fracassou: Câmera do Pet Ep. 1, 278 views mas 34,5% assistido (metade sai nos primeiros 15%).
+  - **CAM Garagem reprovada: 3 views em ~19 h. Câmera de carro sai da pauta;** CFTV só dentro de cômodo da casa.
+- **Roteirista** (subagente, skill video-making): faixa de **sex 18/12** escrita.
+  - nº 70 `roteiros/iscas/isca_25_camquarto.json`, **CAM Quarto 02:51**: o cachorro Paçoca late para debaixo da cama, na 7ª noite recua e foge ileso; dois olhos se abrem (`poco_sorriso` em close); virada: pés do outro lado da porta, "o Paçoca tem quatro patas". "Cama ou porta?".
+  - nº 71 `roteiros/turno_02.json`, **Turno da Madrugada Ep. 2: A gata da farmácia** (`esp_cliente_estoque`, gata Bula sempre bem).
+- **Revisor** (subagente):
+  - Isca: 1 refação. "sinister laugh" automático em toda cena `poco_sorriso` trazia **"clown laugh"** e miados de gato (do Guizo) — `src/sons.py` agora aceita `"som_especial": false` na cena. Close a 4,8 (só breu, olhos e sorriso; a 2,4 aparecia a pedra do poço). Final: run 49525524311, 20 s, voz 91%. PASSOU (ressalvas: legenda encosta nos dentes no close; o Paçoca usa o boneco do Rufus).
+  - História: 2 refações (limite). Abre onde o Ep. 1 parou (telefone, a irmã estava em casa), Bia em close fora da legenda, "Boa noite, Bia" com o Cliente na cena especial, `plano_unico` no close da Bula. Final: run 49530557387, 51 s, voz 92%.
+- **Coordenação: a história NÃO foi para a fila.** Olhei a folha de prévia: os primeiros ~4 s são o telefone na parede com "A Bia ligou pra casa", depois a fachada da farmácia por mais ~5 s. É exatamente o que derrubou a Câmera do Pet Ep. 1 (metade sai nos primeiros 15%) e contraria o aprendizado da pauta de hoje (bicho e horário no 1º segundo). Com 2 refações já usadas, não refiz de novo nesta rodada.
+- **Publicador:** vídeo nº 72 (CAM Quarto) aprovado e na fila. **Fila com 6 itens, cobre até sex 18/12 11h47:** hoje 18h47 Protocolo do Guarda-Roupa; qua CAM Sala + Fita da Ceia; qui Fita do Sótão + Protocolo da Janela; sex CAM Quarto + **(vazio 18h47)**.
+- **Diretor de Arte:** sem imagem nova.
+- **Mesa do Gerente:** 3 linhas novas no Histórico (nº 70, 71 e 72).
+- **Aviso no Telegram:** não mandado (a faixa vazia é sex 18h47, 3 dias à frente, com plano para amanhã).
+- **Aprendizados:**
+  - Em episódio de série, "começar onde o anterior parou" vem DEPOIS do gancho (como na Pode Entrar?): 1º segundo = imagem mais forte; o resumo entra em 2 ou 3 frases curtas logo em seguida.
+  - `poco_sorriso` puxa sons automáticos (risada + miados); fora do Guizo, use `"som_especial": false`.
+  - Duração da história: a DIRECAO diz 55-70 s, a ficha do Roteirista 50-60 s e os números pedem ~45 s. O Revisor reprovou 51 s pela DIRECAO; tratamos 45-55 s como alvo até o Vitor decidir.
+- **Para a rodada das 07h23 de amanhã (PRIORIDADE 1):** fechar **sex 18/12 18h47** com o Turno Ep. 2: reordenar `roteiros/turno_02.json` para abrir com a gata encarando os fundos às 03:17 (CFTV/close da Bula) e só depois o resumo do Ep. 1 em 2-3 frases; `ritmo` ~0,94; novo propor/aprovar (render novo conta como tentativa nova). A legenda da CAM Quarto já anuncia "Hoje às 18h47: A gata da farmácia". Depois, produzir **sáb 19/12** (isca + protocolo).
