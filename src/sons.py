@@ -248,7 +248,8 @@ def montar_trilha_sons(roteiro: dict, duracoes: list, destino: Path) -> Path | N
             if arq := baixar(AMEACA["loop"], True):
                 mesa.loop(arq, ini, fim, VOLUMES["ameaca"], 0.8)
             usados += 1
-        if cena.get("cenario") == "poco_sorriso":      # gargalhada baixa no escuro e miados imitados, debochando
+        # "som_especial": false desliga a gargalhada e os miados (cânone do Guizo) quando a cena é usada em outra história
+        if cena.get("cenario") == "poco_sorriso" and cena.get("som_especial", True):      # gargalhada baixa no escuro e miados imitados, debochando
             if arq := baixar("sinister laugh", False):
                 mesa.uma_vez(arq, ini + dur * 0.3, VOLUMES["susto"] * 0.9, max_dur=min(dur, 5.0))
             if arq := baixar("cat meow", False):
