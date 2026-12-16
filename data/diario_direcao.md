@@ -1314,3 +1314,11 @@
 ## 16/12 · Por que a faixa das 18h47 de 15/12 ficou vazia
 - O cron do GitHub das 18h31 de 15/12 não rodou (o GitHub atrasa ou pula crons; o das 11h31 de hoje só rodou às 04h04) e a conferência do Publicador das 18h40 falhou por limite de uso do Claude. A das 11h47 de 15/12 saiu (Fita do Quintal); as duas de hoje (CAM Sala 11h47, Fita da Ceia 18h47) já estão agendadas.
 - **Correção no `fila.yml`:** mais 4 crons de reserva (08h05, 10h05, 14h05, 17h05), turno pelo horário (antes das 12h de Brasília = isca; depois = principal, agendada ADIANTADA para as 18h47) e, se o cron chegar com a faixa passada há mais de 1 h, ele pula (não posta de madrugada nem tira da fila). A trava contra duplicado (`_ja_postou`) segue valendo.
+
+## 16/12 (10h53): rodada de produção (Revisor + Publicador)
+- **Revisor:** nenhum render novo de terror para conferir. Os renderizados de hoje (Turno Ep. 2, nº 74, run 49785600881, e CAM Corredor, nº 75, run 49788199230) já foram conferidos às 07h23 e estão na fila (nº 76 e 77). Os renders seguintes (12h49 a 13h23 UTC) são do outro canal; não mexi neles. Nada rodando. O nº 29 (longo) segue "renderizando" só no registro (saiu em 11/12).
+- **Vetos do Vitor:** nenhum (nada com status "refazer").
+- **Publicador:** fila com 6 itens (3 iscas + 3 principais), cobre qui 17 a sáb 19/12, alternância certa (Ceia/história hoje → Janela/protocolo → Turno Ep. 2/história → Guarda-Roupa/protocolo). Nada novo para pôr na fila; nenhum roteiro pendente sem render.
+- **Mesa do Gerente:** sem mudança (nada entrou na fila nesta rodada).
+- **Aviso no Telegram:** não precisou.
+- **Para a rodada das 07h23 de amanhã:** segue o combinado: agendar `tarde` cedo (Protocolo da Janela), conferir a isca das 11h47 (Fita do Sótão) e produzir dom 20/12 (isca + história).
