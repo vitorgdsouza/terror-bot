@@ -1,5 +1,5 @@
 {
- "proximo": 77,
+ "proximo": 78,
  "itens": [
   {
    "id": 1,
@@ -1216,6 +1216,22 @@
    "motivo": "",
    "criado": "2026-12-16 11:47",
    "decidido": "2026-12-16 11:48"
+  },
+  {
+   "id": 77,
+   "tipo": "video",
+   "agente": "Publicador",
+   "titulo": "CAM Corredor 04:04",
+   "arquivo": "roteiros/iscas/isca_26_camcorredor.json",
+   "run_id": "49788199230",
+   "resumo": "Isca CAM Corredor 04:04 (sáb 19/12 11h47): a gata no CFTV não é a Mel; esp_pele_corredor; Mel ilesa. Revisor PASSOU (23 s, voz 96%).",
+   "titulo_youtube": "4h04: a câmera filmou minha gata no corredor... mas ela dormia na minha cama 🐈 #shorts",
+   "legenda": "Câmera do corredor, 4h04 (história de ficção). Na tela, a Mel andando no corredor escuro. Só que a Mel dormia comigo. Ela acordou arrepiada, encarando a porta. Do corredor veio um miado no tom errado... e a coisa ficou de pé. Aí me chamou: \"Mel, vem cá\". Com a minha voz. A Mel não saiu do meu colo (ela está bem). Hoje às 18h47, o Protocolo do Guarda-Roupa: o que fazer quando ele aprende a SUA voz. Qual das duas é a sua gata? 👇 #analoghorror #cftv #foundfootage #terror #gato",
+   "tipo_video": "isca",
+   "status": "pendente",
+   "motivo": "",
+   "criado": "2026-12-16 11:49",
+   "decidido": ""
   }
  ]
 }
