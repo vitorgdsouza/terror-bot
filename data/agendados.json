@@ -19441,5 +19441,114 @@
    ]
   },
   "thumb_reaplicada": false
+ },
+ {
+  "id": "cKH_4ivEA5E",
+  "publicar_em": "2026-12-16T23:17:00Z",
+  "canal": "esfr",
+  "roteiro": {
+   "formato": "voce",
+   "paleta": "ciencia",
+   "parte": "E SE...",
+   "tipo": "historia",
+   "clima": "curioso",
+   "voz": "Puck",
+   "canal": "esfr",
+   "personagem": "explorador",
+   "protagonista": "guia_bone",
+   "trilha": "propria",
+   "trilha_estilo": "laboratorio",
+   "trilha_volume": 0.28,
+   "tomadas": 2,
+   "titulo": "E se você visse uma pedra de 320 quilos andando sozinha?",
+   "titulo_youtube": "Essas PEDRAS de até 320 KG ANDAM SOZINHAS no deserto 🪨 #shorts",
+   "legenda_post": "No Vale da Morte, nos Estados Unidos, tem pedras que andam sozinhas pelo chão de um lago seco, deixando rastros 🪨👣\n\n📍 O lugar se chama Racetrack Playa, no Parque Nacional do Vale da Morte, na Califórnia (NPS).\n🪨 São centenas de pedras, algumas com até 320 kg, e os rastros chegam a centenas de metros (Scripps; NPS).\n🔍 Pesquisadores tentavam explicar desde os anos 1940, e ninguém tinha visto uma pedra se mexer. Uma pedra pode ficar 10 anos ou mais parada (Scripps; NPS).\n💨 As explicações antigas falavam em ventos de furacão, redemoinhos de poeira, limo escorregadio e gelo grosso. As medições novas não batiam com elas (Scripps; NPS).\n🛰️ Em 2011, com permissão do parque, uma equipe instalou uma estação do tempo e pôs GPS em 15 pedras trazidas de fora (o parque não deixou usar as de lá) (Scripps; NPS).\n📅 Em 21 de dezembro de 2013, a equipe viu as pedras andando pela primeira vez (Scripps; NPS).\n🧊 O segredo: uma lagoa de até 7 cm de água cobre o lago seco. À noite, ela congela numa placa de gelo fina, de poucos milímetros. De dia, o sol racha o gelo em placas grandes, e um vento fraco empurra as placas, que empurram as pedras (Scripps; NPS).\n🐢 As pedras andam a 2 a 6 metros por minuto, por alguns segundos ou até 16 minutos (Scripps; NPS).\nObs.: sobre a espessura do gelo, a Scripps fala em menos de 3 a 5 mm e o NPS em menos de 5 mm.\n\nVocê ficaria 10 anos esperando pra ver uma pedra andar? 👇\n\nFontes: Scripps Institution of Oceanography (\"Mystery Solved: 'Sailing Stones' of Death Valley Seen in Action for the First Time\", 2014); National Park Service (Death Valley, \"Mystery Solved\", 2014); EurekAlert (UC San Diego, 2014).\n#ciencia #misterio #valedamorte #pedras #deserto #natureza #curiosidades #shorts #ese",
+   "thumb_arte": "pedras",
+   "thumb_texto": "AS PEDRAS QUE|ANDAM SOZINHAS",
+   "cenas": [
+    {
+     "narracao": "E se você visse uma pedra de 320 quilos andando sozinha?",
+     "quadro": "pedras",
+     "medida": "320 KG",
+     "thumb": true
+    },
+    {
+     "narracao": "Ela existe: no Vale da Morte, nos Estados Unidos.",
+     "quadro": "pedras",
+     "modo": "mapa"
+    },
+    {
+     "narracao": "Num lago seco, as pedras deixam rastros no chão.",
+     "quadro": "pedras",
+     "modo": "cima"
+    },
+    {
+     "narracao": "Tem rastro com centenas de metros.",
+     "quadro": "pedras",
+     "modo": "rastro",
+     "medida": "CENTENAS DE METROS"
+    },
+    {
+     "narracao": "E ninguém nunca tinha visto uma pedra andar.",
+     "quadro": "pedras",
+     "modo": "ninguem"
+    },
+    {
+     "narracao": "Furacão? Redemoinho? Limo escorregadio? Nada batia.",
+     "quadro": "pedras",
+     "modo": "teorias",
+     "itens": [
+      "FURACÃO?",
+      "REDEMOINHO?",
+      "LIMO?"
+     ]
+    },
+    {
+     "narracao": "Em 2011, uma equipe pôs GPS em 15 pedras.",
+     "quadro": "pedras",
+     "modo": "gps",
+     "ate": 15
+    },
+    {
+     "narracao": "E esperou. Uma pedra pode ficar 10 anos parada.",
+     "quadro": "pedras",
+     "modo": "espera",
+     "ate": 10
+    },
+    {
+     "narracao": "Até que, em 21 de dezembro de 2013, elas andaram.",
+     "quadro": "pedras",
+     "modo": "data"
+    },
+    {
+     "narracao": "O segredo: uma lagoa de só 7 centímetros de água.",
+     "quadro": "pedras",
+     "modo": "lagoa"
+    },
+    {
+     "narracao": "À noite, ela congela numa placa de gelo fininha.",
+     "quadro": "pedras",
+     "modo": "gelo",
+     "medida": "POUCOS MILÍMETROS"
+    },
+    {
+     "narracao": "De dia, o gelo racha, e um vento fraco empurra as placas.",
+     "quadro": "pedras",
+     "modo": "placas"
+    },
+    {
+     "narracao": "As placas empurram as pedras: até 6 metros por minuto.",
+     "quadro": "pedras",
+     "modo": "empurra",
+     "medida": "ATÉ 6 M POR MINUTO"
+    },
+    {
+     "narracao": "Você esperaria 10 anos pra ver uma pedra andar?",
+     "quadro": "pedras",
+     "pergunta": true
+    }
+   ]
+  },
+  "thumb_reaplicada": false
  }
 ]
