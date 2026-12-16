@@ -17,7 +17,7 @@
   "thumb_texto": "E SE VOCÊ|MERGULHASSE AQUI?",
   "cenas": [
     {
-      "narracao": "E se você mergulhasse num oceano escondido debaixo do gelo?",
+      "narracao": "E se você mergulhasse num oceano escondido embaixo do gelo?",
       "quadro": "europa",
       "thumb": true
     },
@@ -35,7 +35,7 @@
       "medida": "15 A 25 KM DE GELO"
     },
     {
-      "narracao": "Por baixo, um oceano de 60 a 150 quilômetros de fundura.",
+      "narracao": "Embaixo, um oceano de 60 a 150 quilômetros de profundidade.",
       "quadro": "europa",
       "modo": "corte",
       "camada": "oceano",
@@ -54,12 +54,12 @@
       "modo": "mare"
     },
     {
-      "narracao": "Júpiter aperta e solta Europa a cada volta...",
+      "narracao": "Júpiter aperta e solta essa lua a cada volta.",
       "quadro": "europa",
       "modo": "mare"
     },
     {
-      "narracao": "...e esse vai e vem esquenta o interior.",
+      "narracao": "E esse aperto esquenta o interior dela.",
       "quadro": "europa",
       "modo": "mare",
       "calor": true
@@ -71,7 +71,7 @@
       "medida": "AINDA SEM CONFIRMAÇÃO"
     },
     {
-      "narracao": "Uma sonda partiu em 14 de outubro de 2024.",
+      "narracao": "Uma sonda foi lançada em 14 de outubro de 2024.",
       "quadro": "europa",
       "modo": "data",
       "de": "OUT 2024",
