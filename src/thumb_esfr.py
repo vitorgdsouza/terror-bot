@@ -366,6 +366,16 @@ def arte(r: dict, W: int = 1080, H: int = 1920) -> Image.Image:
         _parker_thumb(img, W, H)
     elif tipo == "conversa_urano":
         _conversa_urano_thumb(img, W, H)
+    elif tipo == "conversa_superlua":
+        _conversa_superlua_thumb(img, W, H)
+    elif tipo == "conversa_mercurio":
+        _conversa_mercurio_thumb(img, W, H)
+    elif tipo == "conversa_perielio":
+        _conversa_perielio_thumb(img, W, H)
+    elif tipo == "conversa_halley":
+        _conversa_halley_thumb(img, W, H)
+    elif tipo == "europa_oceano":
+        _europa_oceano_thumb(img, W, H)
     elif tipo == "tardigrado":
         _tardigrado_thumb(img, W, H)
     elif tipo == "hyperion":
@@ -2672,3 +2682,115 @@ def _andorinha_thumb(img, W, H):
     _voce_na_terra(d, ex, ey, R, int(W * 0.24), alt=300)
     _seta(d, int(W * 0.95), int(H * 0.68), int(W * 0.72), by + 90, larg=30)
     _numero_selo(d, W, H, "96 MIL KM", "EM 1 ANO, COM SÓ 100 GRAMAS", int(H * 0.235), int(H * 0.345))
+
+
+def _glow(img, cx, cy, R, cor):
+    g = Image.new("RGBA", img.size, (0, 0, 0, 0))
+    ImageDraw.Draw(g).ellipse((cx - R, cy - R, cx + R, cy + R), fill=cor)
+    img.alpha_composite(g.filter(ImageFilter.GaussianBlur(R * 0.25)))
+
+
+def _astro_com_rosto(img, nome, cx, cy, R, expr, olhar):
+    from .astros_falam import astro, rosto, _IRIS_ATUAL, _iluminar, IRIS
+    s = astro(nome, R)
+    if not nome.startswith(("sol", "halley")):
+        s = _iluminar(s, nome, R)
+    img.alpha_composite(s, (int(cx - s.width / 2), int(cy - s.height / 2)))
+    _IRIS_ATUAL[0] = nome if nome in IRIS else nome.split("_")[0]
+    rosto(img, cx, cy, R, expr, olhar)
+
+
+def _conversa_superlua_thumb(img, W, H):
+    """"Os astros conversam" (superlua de Natal): a Lua enorme e feliz chegando perto, com um gorro de Natal, a Terra
+    pequena em choque embaixo, a seta vermelha, UM número (356.740 KM) e o selo."""
+    R, cx, cy = int(W * 0.27), int(W * 0.56), int(H * 0.52)
+    _glow(img, cx, cy, R * 1.45, (230, 235, 255, 110))
+    _astro_com_rosto(img, "lua", cx, cy, R, "feliz", (-0.5, 0.5))
+    d = ImageDraw.Draw(img)
+    hx, hy = cx + R * 0.15, cy - R * 0.86                              # gorro de Natal torto na cabeça
+    d.polygon([(hx - R * 0.62, hy + R * 0.12), (hx + R * 0.55, hy + R * 0.02), (hx + R * 0.95, hy - R * 0.55), (hx + R * 0.15, hy - R * 0.6)], fill=(210, 30, 40))
+    d.polygon([(hx + R * 0.15, hy - R * 0.6), (hx + R * 0.95, hy - R * 0.55), (hx + R * 0.5, hy - R * 0.3)], fill=(160, 20, 30))
+    d.rounded_rectangle((hx - R * 0.7, hy - R * 0.02, hx + R * 0.62, hy + R * 0.2), radius=int(R * 0.1), fill=(250, 250, 250))
+    d.ellipse((hx + R * 0.82, hy - R * 0.7, hx + R * 1.1, hy - R * 0.42), fill=(250, 250, 250))
+    tx, ty, r2 = int(W * 0.18), int(H * 0.67), int(W * 0.085)
+    _astro_com_rosto(img, "terra", tx, ty, r2, "choque", (0.6, -0.5))
+    d = ImageDraw.Draw(img)
+    _seta(d, int(W * 0.06), int(H * 0.36), int(cx - R * 0.95), int(cy - R * 0.1), larg=24)
+    _numero_selo(d, W, H, "356.740 KM", "A LUA CHEIA MAIS PERTO DESDE 2018", int(H * 0.73), int(H * 0.84))
+
+
+def _conversa_mercurio_thumb(img, W, H):
+    """"Os astros conversam" (Mercúrio x Vênus): Vênus em brasa enorme, debochando, e Mercúrio menor com raiva e
+    bolhas de calor, a seta vermelha em Vênus, UM número (480 °C) e o selo."""
+    R, cx, cy = int(W * 0.3), int(W * 0.62), int(H * 0.43)
+    _glow(img, cx, cy, R * 1.5, (255, 140, 40, 130))
+    _astro_com_rosto(img, "venus_brasa", cx, cy, R, "malicia", (-0.6, 0.4))
+    mx, my, mr = int(W * 0.22), int(H * 0.62), int(W * 0.14)
+    _astro_com_rosto(img, "mercurio", mx, my, mr, "raiva", (0.6, -0.5))
+    d = ImageDraw.Draw(img, "RGBA")
+    for k in range(9):                                                 # bolhas de calor de Mercúrio
+        a = -math.pi / 2 + (k - 4) * 0.25
+        x, y = mx + math.cos(a) * mr * 1.25, my + math.sin(a) * mr * (1.25 + 0.15 * (k % 3))
+        d.ellipse((x - 9, y - 9, x + 9, y + 9), outline=(255, 120, 60, 220), width=4)
+    _seta(d, int(W * 0.97), int(H * 0.68), int(cx + R * 0.55), int(cy + R * 0.75), larg=24)
+    _numero_selo(d, W, H, "480 °C", "VÊNUS É MAIS QUENTE QUE MERCÚRIO", int(H * 0.73), int(H * 0.84))
+
+
+def _conversa_perielio_thumb(img, W, H):
+    """"Os astros conversam" (periélio): o Sol enorme debochando no canto, a Terra grande em choque com o eixo
+    inclinado amarelo, a seta vermelha no eixo, UM número (23,5°) e o selo "NÃO É A DISTÂNCIA!"."""
+    _glow(img, int(W * 0.12), int(H * 0.33), W * 0.55, (255, 190, 60, 150))
+    _astro_com_rosto(img, "sol", int(W * 0.1), int(H * 0.34), int(W * 0.34), "malicia", (0.6, 0.3))
+    R, cx, cy = int(W * 0.25), int(W * 0.66), int(H * 0.53)
+    _astro_com_rosto(img, "terra", cx, cy, R, "choque", (-0.5, -0.3))
+    d = ImageDraw.Draw(img)
+    ang = math.radians(23.5)
+    ux, uy = math.sin(ang), -math.cos(ang)
+    L = R * 1.45
+    for j in range(-10, 10):
+        f0, f1 = j / 10, (j + 0.55) / 10
+        d.line((cx + ux * L * f0, cy + uy * L * f0, cx + ux * L * f1, cy + uy * L * f1), fill=(255, 214, 60, 255), width=12)
+    hx, hy = cx + ux * L, cy + uy * L
+    d.polygon([(hx + ux * 36, hy + uy * 36), (hx - uy * 24, hy + ux * 24), (hx + uy * 24, hy - ux * 24)], fill=(255, 214, 60, 255))
+    _seta(d, int(W * 0.98), int(H * 0.25), int(hx + 30), int(hy + 40), larg=22)
+    _numero_selo(d, W, H, "23,5°", "NÃO É A DISTÂNCIA!", int(H * 0.73), int(H * 0.84))
+
+
+def _conversa_halley_thumb(img, W, H):
+    """"Os astros conversam" (Halley voltando): o cometa enorme e feliz com as caudas atravessando a tela, a Terra
+    pequena em choque embaixo, a seta vermelha, UM número (2061) e o selo."""
+    R, cx, cy = int(W * 0.17), int(W * 0.42), int(H * 0.5)
+    _glow(img, cx, cy, R * 1.6, (140, 210, 255, 120))
+    _astro_com_rosto(img, "halley", cx, cy, R, "feliz", (-0.5, 0.5))
+    tx, ty, r2 = int(W * 0.8), int(H * 0.66), int(W * 0.09)
+    _astro_com_rosto(img, "terra", tx, ty, r2, "choque", (-0.6, -0.5))
+    d = ImageDraw.Draw(img)
+    _seta(d, int(W * 0.04), int(H * 0.68), int(cx - R * 0.8), int(cy + R * 0.6), larg=24)
+    _numero_selo(d, W, H, "2061", "ELE JÁ DEU MEIA-VOLTA", int(H * 0.73), int(H * 0.84))
+
+
+def _europa_oceano_thumb(img, W, H):
+    """Europa: Júpiter no fundo, Europa grande com um corte mostrando a casca de gelo, o oceano azul e a rocha,
+    você (astronauta) com medo, a seta vermelha no oceano, UM número (2X) e o selo."""
+    from .planetas import planeta
+    from . import voce
+    jp = planeta("jupiter", int(W * 0.5), 0.0)
+    img.alpha_composite(jp, (int(W * 0.92 - jp.width / 2), int(H * 0.3 - jp.height / 2)))
+    R, cx, cy = int(W * 0.3), int(W * 0.45), int(H * 0.5)
+    eu = planeta("europa", R, 0.0)
+    img.alpha_composite(eu, (cx - eu.width // 2, cy - eu.height // 2))
+    d = ImageDraw.Draw(img, "RGBA")
+    a0, a1 = -10, 80                                                   # o corte (fatia) mostrando as camadas
+    for rr, cor in ((R, (232, 242, 252)), (R * 0.9, (40, 140, 230)), (R * 0.55, (110, 84, 66)), (R * 0.25, (150, 90, 60))):
+        d.pieslice((cx - rr, cy - rr, cx + rr, cy + rr), a0, a1, fill=cor)
+    d.line((cx, cy, cx + R * math.cos(math.radians(a0)), cy + R * math.sin(math.radians(a0))), fill=(20, 30, 60), width=4)
+    d.line((cx, cy, cx + R * math.cos(math.radians(a1)), cy + R * math.sin(math.radians(a1))), fill=(20, 30, 60), width=4)
+    for k in range(4):                                                 # brilho no oceano
+        aa = math.radians(5 + k * 18)
+        x, y = cx + math.cos(aa) * R * 0.72, cy + math.sin(aa) * R * 0.72
+        d.ellipse((x - 10, y - 10, x + 10, y + 10), fill=(200, 240, 255, 200))
+    voce._ESTILO["_n"] = 0
+    voce._pessoa(d, W * 0.14, H * 0.7, 300, (245, 247, 252), 0.4, "tremendo", fundo=(8, 18, 46))
+    aa = math.radians(35)
+    _seta(d, int(W * 0.98), int(H * 0.66), int(cx + math.cos(aa) * R * 0.75), int(cy + math.sin(aa) * R * 0.75), larg=24)
+    _numero_selo(d, W, H, "2X", "MAIS ÁGUA QUE OS OCEANOS DA TERRA", int(H * 0.73), int(H * 0.84))

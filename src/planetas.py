@@ -57,6 +57,15 @@ def textura(nome: str) -> np.ndarray:
         faixa = np.sin(LAT * 7 + torce * 4 + np.abs(LON) * 0.4)
         cor = _mistura([226, 196, 132], [246, 226, 178], 0.5 + faixa * 0.35 + (n2 - 0.5) * 0.8)
         cor = _mistura(cor, [200, 160, 100], np.clip((n3 - 0.62) * 3, 0, 0.4))
+    elif nome == "europa":                                         # Europa (lua de Júpiter): gelo claro riscado de linhas marrons
+        cor = _mistura([214, 206, 188], [246, 243, 236], n1 * 1.3 - 0.15)
+        linhas = np.zeros_like(n1)
+        for k, (a, b, fase) in enumerate(((3.0, 5.0, 0.3), (-4.0, 3.0, 1.7), (2.0, -6.0, 2.9), (5.0, 1.5, 4.1))):
+            v = np.abs(np.sin(LON * a + LAT * b + fase + (n2 - 0.5) * 2.2))
+            linhas = np.maximum(linhas, np.clip(1 - v / 0.035, 0, 1) * (0.55 + 0.45 * (k % 2)))
+        cor = _mistura(cor, [150, 86, 52], linhas * 0.85)
+        cor = _mistura(cor, [184, 132, 98], np.clip((n3 - 0.63) * 3.5, 0, 0.6))          # terreno de "caos" avermelhado
+        cor += ((n3 - 0.5) * 18)[..., None]
     elif nome == "marte":
         cor = _mistura([196, 98, 52], [222, 140, 86], n1 * 1.5 - 0.3)
         escuro = np.clip((n2 - 0.55) * 5, 0, 1) * (alat < 1.05)
@@ -124,7 +133,7 @@ def textura(nome: str) -> np.ndarray:
 
 ATMOSFERA = {"venus": (255, 230, 170, 150), "marte": (255, 160, 120, 70), "marte_azul": (150, 200, 255, 110), "jupiter": (255, 230, 200, 70),
              "saturno": (255, 230, 180, 70), "urano": (170, 240, 255, 120), "netuno": (90, 150, 255, 140)}
-GIRO = {"plutao": 0.05, "mercurio": 0.05, "lua": 0.05, "venus": 0.08, "marte": 0.3, "marte_azul": 0.3, "jupiter": 0.5, "saturno": 0.45,
+GIRO = {"europa": 0.05, "plutao": 0.05, "mercurio": 0.05, "lua": 0.05, "venus": 0.08, "marte": 0.3, "marte_azul": 0.3, "jupiter": 0.5, "saturno": 0.45,
         "urano": 0.3, "netuno": 0.35}
 
 

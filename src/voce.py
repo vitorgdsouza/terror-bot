@@ -70,6 +70,7 @@ Ciência (paleta "ciencia", canal E Se Fosse Real?):
   tubarao      o tubarão-da-Groenlândia (o vertebrado que vive mais); você mergulhando sob o gelo e ele passando ("pergunta"); modos "mapa", "redes" ("ate"), "olho", "idade" ("de"/"ate"), "regua", "adulto" ("ate"), "compara", "recorde", "linha", "cego"; "medida"
   son_doong    Son Doong (Vietnã), a maior caverna do mundo; você no salão com a selva e a nuvem ("pergunta"); modos "mapa", "entrada", "equipe", "altura", "predio" ("ate"), "aviao", "selva", "nuvem" ("explica"), "muralha"; "medida"
   pedras       as pedras que andam sozinhas (Racetrack Playa, Vale da Morte); você no lago seco e a pedra deslizando ("pergunta"); modos "mapa", "cima", "rastro", "ninguem", "teorias" ("itens"), "gps" ("ate"), "espera" ("ate" anos), "data", "lagoa", "gelo", "placas", "empurra"; "medida"
+  europa       Europa, a lua de Júpiter com oceano escondido; você no gelo com Júpiter no céu ("pergunta"); modos "tamanho", "corte" ("camada": gelo | oceano, "sub"), "agua", "mare" ("calor"), "pluma", "data" ("de", "ate"), "sonda" ("ate"); "medida"
   tornado      o tornado mais largo já registrado (El Reno, Oklahoma, 2013); você na planície e o funil vindo ("pergunta"); modos "mapa", "cresce", "largura" ("campos" + "ate"), "radar", "curva", "estrada", "nota" ("de"/"para"), "campo", "recorde"; "medida"
 Em qualquer cena: "foco": [x, y, zoom] (close fixo), "seguir": true (close acompanhando quem cai, no terra_corte), "alerta": true (borda vermelha piscando), "susto": true (tremor), "texto_topo": "aviso no alto".
 """
@@ -12462,3 +12463,227 @@ def _parker(img, cena, t, dur, n, p):
 
 
 QUADROS.update({"parker": _parker})
+
+
+_EUROPA_SP = {}
+
+
+def _sp_planeta(nome, R):
+    """Sprite de planeta/lua (src/planetas.py) guardado: calcular de novo a cada quadro pesa."""
+    from .planetas import planeta
+    k = (nome, int(R))
+    if k not in _EUROPA_SP:
+        _EUROPA_SP[k] = planeta(nome, int(R), 0.0)
+    return _EUROPA_SP[k]
+
+
+def _europa_chao(img, d, t, hz=0.62):
+    """O chão de gelo de Europa visto de perto: céu preto com estrelas, Júpiter enorme subindo atrás, a planície de
+    gelo claro com as rachaduras marrons em perspectiva e blocos de gelo quebrado."""
+    _espaco_fundo(img, d, t)
+    jp = _sp_planeta("jupiter", int(W * 0.62))
+    _cola(img, jp, (int(W * 0.62 - jp.width / 2), int(H * 0.30 - jp.height / 2 + math.sin(t * 0.4) * 6)))
+    d = ImageDraw.Draw(img, "RGBA")
+    y0 = H * hz
+    chao = _gradiente([(150, 150, 160), (214, 210, 200), (238, 234, 226)], 0, int(H - y0))
+    img.paste(chao.crop((0, 0, W, int(H - y0))), (0, int(y0)))
+    d = ImageDraw.Draw(img, "RGBA")
+    rnd = random.Random(18100)
+    for k in range(9):                                                  # rachaduras (as "linhas" de Europa) em perspectiva
+        x0 = rnd.uniform(-0.3, 1.3) * W
+        x1 = W * 0.5 + (x0 - W * 0.5) * 0.12
+        pts = []
+        for j in range(16):
+            f = j / 15
+            y = y0 + (H - y0) * f ** 1.6
+            x = x1 + (x0 - x1) * f ** 1.6 + math.sin(f * 9 + k) * 18 * f
+            pts.append((x, y))
+        larg = rnd.choice((5, 8, 12))
+        d.line(pts, fill=(140, 78, 48, 230), width=larg)
+        d.line([(x + larg * 0.6, y) for x, y in pts], fill=(250, 246, 240, 140), width=max(2, larg // 3))
+    for k in range(7):                                                  # blocos de gelo com lado claro e lado na sombra
+        x, y, s = rnd.uniform(0.05, 0.95) * W, y0 + rnd.uniform(0.05, 0.3) * (H - y0), rnd.uniform(40, 110)
+        d.polygon([(x - s, y), (x - s * 0.4, y - s * 0.9), (x + s * 0.5, y - s * 0.7), (x + s, y)], fill=(236, 240, 248))
+        d.polygon([(x + s * 0.5, y - s * 0.7), (x + s, y), (x + s * 0.2, y)], fill=(170, 180, 200))
+        _el(d, x, y + 6, s * 1.05, 10, fill=(90, 90, 110, 90))
+    d.rectangle((0, y0 - 4, W, y0 + 4), fill=(255, 255, 255, 60))
+
+
+def _europa_corte(img, d, t, u, gelo=1.0, oceano=1.0, sub=0.0, p=None):
+    """Europa em corte, de lado: a casca de gelo em cima, o oceano escuro embaixo (com brilho de cima) e o fundo de
+    rocha. "gelo"/"oceano" de 0 a 1 acendem cada camada; "sub" de 0 a 1 é a descida do submarino."""
+    img.paste(_gradiente([(4, 6, 20), (10, 18, 46)], 0, int(H * 0.28)).crop((0, 0, W, int(H * 0.28))), (0, 0))
+    _estrelas(d, t, 40)
+    yg, yo, yr = H * 0.28, H * 0.42, H * 0.88
+    d.rectangle((0, yg, W, yo), fill=(206, 222, 238))
+    for k in range(40):                                                 # textura do gelo: camadas e bolhas
+        rnd = random.Random(18200 + k)
+        x, y = rnd.random() * W, yg + rnd.random() * (yo - yg)
+        d.line((x - 60, y, x + 60, y + rnd.uniform(-6, 6)), fill=(180, 200, 224), width=3)
+    oc = _gradiente([(26, 92, 150), (10, 40, 90), (4, 14, 40)], 0, int(yr - yo))
+    img.paste(oc.crop((0, 0, W, int(yr - yo))), (0, int(yo)))
+    d = ImageDraw.Draw(img, "RGBA")
+    for k in range(6):                                                  # raios de luz fracos e partículas no oceano
+        f = (t * 0.07 + k / 6) % 1
+        _el(d, W * ((k * 0.17 + 0.1) % 1), yo + (yr - yo) * f, 5, 5, fill=(170, 220, 255, int(140 * (1 - f))))
+    d.rectangle((0, yr, W, H), fill=(78, 62, 54))
+    for k in range(10):
+        rnd = random.Random(18300 + k)
+        x = rnd.random() * W
+        d.polygon([(x - 90, yr + 4), (x, yr - rnd.uniform(20, 70)), (x + 90, yr + 4)], fill=(96, 78, 66))
+    if gelo < 1:
+        d.rectangle((0, yg, W, yo), fill=(8, 18, 46, int(200 * (1 - gelo))))
+    if oceano < 1:
+        d.rectangle((0, yo, W, yr), fill=(8, 18, 46, int(200 * (1 - oceano))))
+    for y_, nome, cor in ((yg, "GELO", (40, 70, 120)), (yo + 40, "OCEANO", (200, 235, 255)), (yr + 30, "ROCHA", (230, 210, 190))):
+        d.text((40, y_ + 14), nome, font=_f(48), fill=cor)
+    if sub > 0:
+        _submarino(d, W * 0.62, yo + 60 + (yr - yo - 200) * sub, p, t, luz=True, esc=0.9)
+
+
+def _clipper(d, x, y, s, t=0.0):
+    """A sonda Europa Clipper: corpo central com a antena grande e dois painéis solares compridos (muito maiores que ela)."""
+    for lado in (-1, 1):
+        x0 = x + lado * s * 0.18
+        x1 = x + lado * s * 1.15
+        d.polygon([(x0, y - s * 0.12), (x1, y - s * 0.16), (x1, y + s * 0.16), (x0, y + s * 0.12)], fill=(30, 50, 110), outline=(150, 190, 255), width=3)
+        for k in range(1, 6):
+            xx = x0 + (x1 - x0) * k / 6
+            d.line((xx, y - s * 0.14, xx, y + s * 0.14), fill=(90, 130, 210), width=2)
+    d.rounded_rectangle((x - s * 0.18, y - s * 0.3, x + s * 0.18, y + s * 0.3), radius=int(s * 0.05), fill=(200, 200, 210), outline=(90, 90, 100), width=3)
+    _el(d, x, y - s * 0.42, s * 0.26, s * 0.09, fill=(240, 240, 245), outline=(120, 120, 130), width=3)
+    d.line((x, y - s * 0.42, x, y - s * 0.3), fill=(120, 120, 130), width=4)
+    d.rectangle((x - s * 0.08, y - s * 0.05, x + s * 0.08, y + s * 0.12), fill=(230, 190, 60))
+
+
+def _europa(img, cena, t, dur, n, p):
+    """Europa, a lua de Júpiter com um oceano escondido. Sem modo: você no gelo, Júpiter enorme no céu e uma
+    rachadura com o azul do oceano lá embaixo ("pergunta": você apontando e o "?"). Modos: "tamanho" (Europa ao lado
+    da nossa Lua), "corte" (casca de gelo, oceano e rocha; "camada": gelo | oceano; "sub": true faz o submarino
+    descer), "agua" (a gota com a água dos oceanos da Terra e a de Europa, mais que o dobro), "mare" (Júpiter puxa e
+    Europa estica e volta; "calor": true acende o interior), "pluma" (jato de água saindo de uma rachadura; possível),
+    "data" (calendário "ate": texto, ex.: "14 OUT 2024"; "de": texto de cima), "sonda" (a sonda passando rente ao
+    gelo várias vezes, com o contador "ate")."""
+    d = ImageDraw.Draw(img, "RGBA")
+    modo = cena.get("modo", "")
+    u = t / max(0.1, dur)
+    if modo == "tamanho":
+        _espaco_fundo(img, d, t)
+        g = _suave(u / 0.6)
+        lua_ = _sp_planeta("lua", 260)
+        eu = _sp_planeta("europa", 234)
+        _cola(img, lua_, (int(W * 0.28 - lua_.width / 2), int(H * 0.5 - lua_.height / 2)))
+        _cola(img, eu, (int(W * 0.72 - eu.width / 2 + (1 - g) * 500), int(H * 0.5 + 26 - eu.height / 2)))
+        d = ImageDraw.Draw(img, "RGBA")
+        _centro_texto(d, W * 0.28, H * 0.66, "NOSSA LUA", _f(54), (220, 225, 235))
+        _centro_texto(d, W * 0.72, H * 0.66, "EUROPA", _f(54), p["acento"])
+        d.line((W * 0.5, H * 0.42, W * 0.5, H * 0.6), fill=(255, 255, 255, 90), width=4)
+    elif modo == "corte":
+        cam = cena.get("camada", "")
+        _europa_corte(img, d, t, u, gelo=1.0 if cam != "oceano" else 0.5, oceano=1.0 if cam != "gelo" else 0.25,
+                      sub=_suave(u / 0.9) if cena.get("sub") else 0.0, p=p)
+        d = ImageDraw.Draw(img, "RGBA")
+        y0, y1 = (H * 0.28, H * 0.42) if cam == "gelo" else (H * 0.42, H * 0.88)
+        g = _suave(u / 0.5)
+        xr = W * 0.42
+        ym = y0 + (y1 - y0) * g
+        d.line((xr, y0, xr, ym), fill=p["acento"], width=12)
+        d.line((xr - 30, y0, xr + 30, y0), fill=p["acento"], width=10)
+        if g > 0.95:
+            d.line((xr - 30, y1, xr + 30, y1), fill=p["acento"], width=10)
+    elif modo == "agua":
+        _espaco_fundo(img, d, t)
+        g = _suave(u / 0.7)
+        for k, (x, r_, cor, nome) in enumerate(((W * 0.27, 150, (60, 140, 230), "TERRA"), (W * 0.68, 150 * 2 ** (1 / 3) * 1.04, (90, 200, 255), "EUROPA"))):
+            rr = r_ * (g if k else min(1.0, g * 2))
+            if rr < 4:
+                continue
+            cy = H * 0.5
+            d.polygon([(x - rr * 0.72, cy - rr * 0.68), (x, cy - rr * 2.0), (x + rr * 0.72, cy - rr * 0.68)], fill=cor)
+            _el(d, x, cy, rr, rr, fill=cor)
+            _el(d, x - rr * 0.35, cy - rr * 0.3, rr * 0.22, rr * 0.3, fill=(255, 255, 255, 120))
+            _centro_texto(d, x, cy + r_ + 70, nome, _f(54), (255, 255, 255) if k == 0 else p["acento"])
+        _centro_texto(d, W * 0.5, H * 0.74, "TODA A ÁGUA DOS OCEANOS", _f(44), (210, 225, 245))
+    elif modo == "mare":
+        _espaco_fundo(img, d, t)
+        jp = _sp_planeta("jupiter", 520)
+        _cola(img, jp, (int(-260 - jp.width / 2 + 260), int(H * 0.48 - jp.height / 2)))
+        d = ImageDraw.Draw(img, "RGBA")
+        est = 0.5 + 0.5 * math.sin(t * 2.4)                             # aperta e solta
+        R = 190
+        rx, ry = R * (1 + 0.16 * est), R * (1 - 0.1 * est)
+        cx, cy = W * 0.7, H * 0.48
+        eu = _sp_planeta("europa", R).resize((int(rx * 2 * 1.3), int(ry * 2 * 1.3)))
+        if cena.get("calor"):
+            glow = Image.new("RGBA", img.size, (0, 0, 0, 0))
+            ImageDraw.Draw(glow).ellipse((cx - rx * 0.7, cy - ry * 0.7, cx + rx * 0.7, cy + ry * 0.7), fill=(255, 120, 40, int(120 + 100 * est)))
+            glow = glow.filter(ImageFilter.GaussianBlur(40))
+            img.paste(glow, (0, 0), glow)
+        _cola(img, eu, (int(cx - eu.width / 2), int(cy - eu.height / 2)))
+        d = ImageDraw.Draw(img, "RGBA")
+        if cena.get("calor"):
+            _el(d, cx, cy, rx * 0.45, ry * 0.45, fill=(255, 140, 50, int(70 + 80 * est)))
+        for sgn in (-1, 1):                                             # setas da força puxando para os lados
+            x0 = cx + sgn * (rx + 40)
+            _seta_simples(d, x0, cy, x0 + sgn * (40 + 60 * est), cy, p["acento"], 12)
+        _centro_texto(d, W * 0.25, H * 0.7, "JÚPITER", _f(54), (255, 220, 180))
+    elif modo == "pluma":
+        _europa_chao(img, d, t)
+        d = ImageDraw.Draw(img, "RGBA")
+        x, y = W * 0.4, H * 0.7
+        g = _suave(u / 0.5)
+        for k in range(90):                                              # gotas e vapor subindo num leque
+            rnd = random.Random(18400 + k)
+            f = (t * rnd.uniform(0.4, 0.9) + rnd.random()) % 1
+            hh = H * 0.45 * f * g
+            xx = x + rnd.uniform(-1, 1) * 160 * f
+            _el(d, xx, y - hh, 12 + 40 * f, 12 + 40 * f, fill=(225, 242, 255, int(210 * (1 - f) ** 0.7)))
+        d.line((x - 160, y + 10, x + 160, y - 4), fill=(60, 130, 200), width=14)
+        _pessoa(d, W * 0.8, H * 0.8, 300, p["fig"], t, "apontando", fundo=p["fundo"])
+        s = 1 + 0.08 * math.sin(t * 4)
+        _centro_texto(d, W * 0.8, H * 0.5, "?", _f(int(150 * s)), p["acento"])
+    elif modo == "data":
+        _espaco_fundo(img, d, t)
+        g = _suave(u / 0.4)
+        x, y, w = W * 0.5, H * 0.45 - (1 - g) * 340, 420
+        d.rounded_rectangle((x - w / 2, y - w * 0.6, x + w / 2, y + w * 0.6), radius=18, fill=(250, 248, 240), outline=(80, 70, 60), width=5)
+        d.rectangle((x - w / 2, y - w * 0.6, x + w / 2, y - w * 0.3), fill=(220, 50, 50))
+        _centro_texto(d, x, y - w * 0.45, str(cena.get("de", "")), _f(58), (255, 255, 255))
+        _centro_texto(d, x, y + w * 0.12, str(cena.get("ate", "")), _f(int(w * 0.36)), (40, 30, 30))
+        sx = W * (-0.2 + 1.3 * _suave(u / 0.95))
+        _clipper(d, sx, H * 0.75, 150, t)
+    elif modo == "sonda":
+        _espaco_fundo(img, d, t)
+        eu = _sp_planeta("europa", 760)
+        _cola(img, eu, (int(W * 0.5 - eu.width / 2), int(H * 1.05 - eu.height / 2)))
+        d = ImageDraw.Draw(img, "RGBA")
+        f = (u * 1.4) % 1
+        sx = W * (-0.25 + 1.5 * f)
+        sy = H * 0.36 + math.sin(f * math.pi) * 30
+        for k in range(6):                                               # rastro
+            _el(d, sx - 60 - k * 50, sy, 10 - k, 10 - k, fill=(255, 214, 60, 200 - 30 * k))
+        _clipper(d, sx, sy, 130, t)
+        voltas = int(cena.get("ate", 50) * min(1.0, u / 0.85))
+        _centro_texto(d, W * 0.5, H * 0.3, f"{max(1, voltas)}ª PASSAGEM", _f(76), p["acento"])
+    else:                                                                # você no gelo, Júpiter no céu e a rachadura azul
+        _europa_chao(img, d, t)
+        d = ImageDraw.Draw(img, "RGBA")
+        g = 0.6 + 0.4 * math.sin(t * 2)
+        hx, hy = W * 0.3, H * 0.84                                       # o buraco no gelo com a água azul lá embaixo
+        _el(d, hx, hy, 230, 70, fill=(250, 252, 255))
+        _el(d, hx, hy + 6, 200, 56, fill=(30, 80, 150))
+        _el(d, hx, hy + 12, 170, 42, fill=(50, 140, 220, int(150 + 80 * g)))
+        for k in range(3):                                               # ondinhas
+            f = (t * 0.5 + k / 3) % 1
+            d.ellipse((hx - 160 * f, hy + 12 - 40 * f, hx + 160 * f, hy + 12 + 40 * f), outline=(200, 235, 255, int(200 * (1 - f))), width=4)
+        _pessoa(d, W * 0.66, H * 0.74, 340, p["fig"], t, "apontando" if cena.get("pergunta") else "tremendo", fundo=p["fundo"])
+        if cena.get("pergunta"):
+            s = 1 + 0.08 * math.sin(t * 4)
+            _centro_texto(d, W * 0.3, H * 0.6, "?", _f(int(170 * s)), p["acento"])
+    if cena.get("medida"):
+        _rotulo_caixa(d, H * 0.2, str(cena["medida"]).upper(), p)
+    if cena.get("rotulo"):
+        _rotulo_caixa(d, H * 0.14, str(cena["rotulo"]).upper(), p)
+
+
+QUADROS.update({"europa": _europa})
