@@ -1,0 +1,25 @@
+name: E Se Fosse Real? (agendamento reserva)
+
+# Reserva sem Claude: se a rodada das 12h03/16h03/20h03 não agendou a faixa (ex.: limite de uso, 15/12), agenda aqui.
+on:
+  schedule:
+    - cron: "12 15,19,23 * * *"     # 12h12, 16h12 e 20h12 de Brasília (o GitHub pode atrasar; o script ajusta)
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+  actions: write
+
+jobs:
+  conferir:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Faixa sem vídeo? Agenda
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          alvo=$(python -m src.esfr_auto)
+          if [ -z "$alvo" ]; then echo "Faixa já coberta (ou fila vazia): nada a fazer."; exit 0; fi
+          echo "Faixa sem vídeo: agendando para $alvo"
+          gh workflow run fila-esfr.yml --ref main -f acao=agendar -f texto="$alvo"

@@ -1,0 +1,39 @@
+"""Reserva do agendamento do E Se Fosse Real? que não depende do Claude: roda no cron do GitHub e, se a faixa
+desta hora (12h17, 16h17 ou 20h17 de Brasília) ainda não tem vídeo agendado, imprime o horário a agendar.
+Conta quantos vídeos do dia (em Brasília) já estão em `postados`; se forem menos que as faixas até agora, falta esta.
+Saída: o horário UTC (AAAA-MM-DDTHH:MM:00Z) ou nada."""
+import json, time
+from datetime import datetime, timedelta, timezone
+
+BR = timezone(timedelta(hours=-3))
+FAIXAS = [(12, 17), (16, 17), (20, 17)]
+
+
+def main() -> None:
+    agora = datetime.now(BR)
+    f = json.load(open("data/fila_esfr.json", encoding="utf-8"))
+    if not f.get("itens"):
+        return
+    hoje = agora.date()
+    do_dia = 0
+    for it in f["postados"]:
+        try:
+            t = datetime.strptime(str(it.get("postado_em", ""))[:16], "%Y-%m-%d %H:%M").replace(tzinfo=timezone.utc)
+        except ValueError:
+            continue
+        if t.astimezone(BR).date() == hoje:
+            do_dia += 1
+    # faixas que já deveriam estar agendadas até agora (a faixa atual entra a partir de 1 h antes dela)
+    devidas = [i for i, (h, m) in enumerate(FAIXAS) if agora >= agora.replace(hour=h, minute=m, second=0, microsecond=0) - timedelta(hours=1)]
+    if not devidas or do_dia >= len(devidas) or do_dia >= 3:
+        return
+    h, m = FAIXAS[devidas[-1]]
+    alvo = agora.replace(hour=h, minute=m, second=0, microsecond=0)
+    alvo = max(alvo, agora + timedelta(minutes=12))
+    if alvo.date() != hoje or alvo.hour >= 23:
+        return
+    print(alvo.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:00Z"))
+
+
+if __name__ == "__main__":
+    main()
