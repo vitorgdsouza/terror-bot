@@ -166,6 +166,69 @@ def _fobos(R: int, sulcos_brilho: float = 0.0) -> Image.Image:
     return out
 
 
+def _halley(R: int, cauda: float = 1.0) -> Image.Image:
+    """O cometa Halley: núcleo de "batata" escura de gelo sujo (com jatos claros saindo do lado do Sol), a cabeleira
+    (coma) azulada em volta e duas caudas para cima e para a direita (a de poeira, larga e amarelada, e a de gás,
+    fina e azul). O sprite é maior que o núcleo (6,4 x o raio) e fica centrado no núcleo, como os outros astros."""
+    from .thumb_esfr import _ruido
+    S = int(R * 6.4)
+    c = S / 2
+    out = Image.new("RGBA", (S, S), (0, 0, 0, 0))
+    if cauda > 0:                                            # caudas: apontam para longe do Sol (que fica à esquerda-baixo)
+        q_ = 4                                               # calculadas em 1/4 da resolução e ampliadas (o sprite é grande)
+        s_ = S // q_
+        yy, xx = np.mgrid[0:s_, 0:s_].astype(np.float32) * q_
+        X, Y = (xx - c) / R, (yy - c) / R
+        acum = np.zeros((s_, s_, 4), np.float32)
+        for ang_g, cor, larg0, larg1, curva, forca in ((-36, (255, 238, 200), 0.6, 1.25, 0.35, 0.85),
+                                                        (-52, (130, 210, 255), 0.25, 0.45, 0.0, 0.95)):
+            ang = math.radians(ang_g)
+            ux, uy = math.cos(ang), math.sin(ang)
+            ao_longo = X * ux + Y * uy                       # distância ao longo da cauda (em raios)
+            lado = -X * uy + Y * ux - curva * (np.clip(ao_longo, 0, None) / 2.6) ** 2
+            L = 3.2 * cauda
+            f = np.clip(ao_longo / L, 0, 1)
+            larg = larg0 + (larg1 - larg0) * f
+            a_ = np.clip(np.exp(-(lado / larg) ** 2 * 2.2) * (ao_longo > 0) * (1 - f) ** 0.7 * forca * 1.5, 0, 0.95)
+            acum[..., :3] += a_[..., None] * np.array(cor, np.float32)
+            acum[..., 3] = 1 - (1 - acum[..., 3]) * (1 - a_)
+        rgb = acum[..., :3] / np.maximum(1e-3, acum[..., 3:4] + (acum[..., 3:4] == 0))
+        rgb = np.clip(rgb / np.maximum(1.0, rgb.max(-1, keepdims=True) / 255.0), 0, 255)
+        cam = Image.fromarray(np.concatenate([rgb, acum[..., 3:4] * 235], -1).clip(0, 255).astype(np.uint8), "RGBA")
+        cam = cam.resize((S, S), Image.BICUBIC).filter(ImageFilter.GaussianBlur(R * 0.04))
+        out.alpha_composite(cam)
+    coma = Image.new("RGBA", (S, S), (0, 0, 0, 0))
+    ImageDraw.Draw(coma).ellipse((c - R * 1.55, c - R * 1.55, c + R * 1.55, c + R * 1.55), fill=(170, 225, 255, 120))
+    out.alpha_composite(coma.filter(ImageFilter.GaussianBlur(R * 0.35)))
+    s2 = int(R * 2.6)
+    c2 = s2 / 2
+    yy, xx = np.mgrid[0:s2, 0:s2].astype(np.float32)
+    dx, dy = (xx - c2) / (R * 1.08), (yy - c2) / (R * 0.88)
+    rho = np.sqrt(dx ** 2 + dy ** 2)
+    th = np.arctan2(dy, dx)
+    borda = 1 + 0.08 * np.sin(2 * th + 1.2) + 0.05 * np.sin(3 * th + 0.3) + 0.03 * np.sin(6 * th + 2.0)
+    q = rho / borda
+    z = np.sqrt(np.clip(1 - q ** 2, 0, 1))
+    luz = np.clip(dx / borda * -0.55 + dy / borda * 0.35 + z * 0.75, 0, 1)
+    n = _ruido(s2, s2, max(6, R // 7), 47)
+    base = np.array([152, 148, 152], np.float32)
+    cor = base[None, None, :] * (0.3 + 0.7 * luz[..., None]) + (n[..., None] - 0.5) * 50
+    gelo = np.clip((n - 0.62) * 4, 0, 1) * luz                # manchas de gelo brilhando do lado do Sol
+    cor = cor + gelo[..., None] * np.array([90, 110, 130], np.float32)
+    al = (np.clip((1.0 - q) * R / 1.5, 0, 1) * 255).astype(np.uint8)
+    nucleo = Image.fromarray(np.concatenate([cor.clip(0, 255).astype(np.uint8), al[..., None]], -1), "RGBA")
+    out.alpha_composite(nucleo, (int(c - c2), int(c - c2)))
+    jatos = Image.new("RGBA", (S, S), (0, 0, 0, 0))            # jatos de gás saindo do lado iluminado
+    dj = ImageDraw.Draw(jatos)
+    for a_ in (200, 225, 160):
+        aa = math.radians(a_)
+        x0, y0 = c + math.cos(aa) * R * 0.9, c + math.sin(aa) * R * 0.8
+        x1, y1 = c + math.cos(aa) * R * 1.7, c + math.sin(aa) * R * 1.5
+        dj.line((x0, y0, x1, y1), fill=(220, 245, 255, 150), width=max(2, int(R * 0.12)))
+    out.alpha_composite(jatos.filter(ImageFilter.GaussianBlur(R * 0.06)))
+    return out
+
+
 def astro(nome: str, R: int) -> Image.Image:
     if nome == "terra":
         return terra(R)
@@ -214,6 +277,10 @@ def astro(nome: str, R: int) -> Image.Image:
         return _fobos(R)
     if nome == "fobos_estrias":                            # o mesmo Fobos com os sulcos acesos em amarelo
         return _fobos(R, 1.0)
+    if nome == "halley":                                   # o cometa Halley com a cabeleira e as caudas
+        return _halley(R)
+    if nome == "halley_nucleo":                            # só o núcleo e a cabeleira (longe do Sol: sem cauda)
+        return _halley(R, 0.0)
     if nome == "eris":                                     # Éris: gelo liso e brilhante (das superfícies mais claras do Sistema Solar),
         return _eris(R)                                    # azul-gelo, sem crateras (para não parecer a Lua) e com a lua Disnomia
     if nome == "plutao_coracao":                           # Plutão virado com o coração (New Horizons, 2015) bem de frente
@@ -511,7 +578,7 @@ IRIS = {"terra": (40, 110, 200, 255), "lua": (110, 115, 140, 255), "marte": (170
         "terra_mutante": (210, 160, 20, 255), "terra_quarteto": (40, 110, 220, 255), "terra_teia": (120, 130, 150, 255),
         "sol": (220, 120, 20, 255), "sol_juiz": (220, 120, 20, 255), "gigante": (200, 50, 30, 255), "plutao": (120, 80, 60, 255), "eris": (90, 120, 170, 255),
         "venus": (200, 120, 30, 255), "mercurio": (110, 105, 100, 255), "netuno": (30, 70, 190, 255), "fobos": (120, 95, 70, 255),
-        "urano": (40, 140, 150, 255)}
+        "urano": (40, 140, 150, 255), "halley": (60, 150, 200, 255)}
 _IRIS_ATUAL = ["terra"]                                         # cenário v2 (céu com profundidade, luz nos astros)
 
 
@@ -698,7 +765,7 @@ BORDA_COR = {"terra": (110, 180, 255), "lua": (200, 210, 230), "marte": (255, 15
 def _iluminar(a: Image.Image, nome: str, R: int) -> Image.Image:
     """Luz de cinema no astro: luz do lado esquerdo-alto, sombra suave do lado oposto e uma borda de
     atmosfera (rim light) com a cor do astro. Não mexe no Sol (ele é a luz)."""
-    if nome in ("sol", "gigante") or nome.startswith("fobos"):     # Fobos já tem luz própria (forma de batata)
+    if nome in ("sol", "gigante") or nome.startswith("fobos") or nome.startswith("halley"):     # Fobos já tem luz própria (forma de batata)
         return a
     S = a.width
     c = S / 2
@@ -741,7 +808,7 @@ def _piscada(t: float, n: int) -> float:
 NOMES = {"terra": "terra", "lua": "lua", "sol": "sol", "gigante": "gigante", "marte": "marte", "outra terra": "terra2", "outra": "terra2", "vingadores": "terra_616", "mutante": "terra_mutante", "quarteto": "terra_quarteto", "latveria": "terra2", "teia": "terra_teia",
          "júpiter": "jupiter", "jupiter": "jupiter", "saturno": "saturno", "plutão": "plutao", "plutao": "plutao", "éris": "eris", "eris": "eris", "netuno": "netuno",
          "vênus": "venus", "venus": "venus", "mercúrio": "mercurio", "mercurio": "mercurio", "netuno": "netuno", "fobos": "fobos", "phobos": "fobos",
-         "urano": "urano"}
+         "urano": "urano", "halley": "halley", "cometa": "halley"}
 
 
 def q_conversa(img: Image.Image, cena: dict, t: float, dur: float, n: int, p=None) -> None:
@@ -825,7 +892,7 @@ def _desenha(img: Image.Image, cena: dict, t: float, dur: float, n: int) -> None
                 else:
                     x, y = x + dx * t, y + dy * t
             quem = NOMES.get(str(cena.get("fala", "")).lower())
-            fal = bool(expr) and (nome == quem or (quem in ("marte", "saturno", "plutao", "venus", "sol", "fobos", "urano") and nome.startswith(quem)))
+            fal = bool(expr) and (nome == quem or (quem in ("marte", "saturno", "plutao", "venus", "sol", "fobos", "urano", "halley") and nome.startswith(quem)))
             amp = _amp_boca(palavras, t) if fal else 0.0
             if fal:                                        # quem fala: halo pulsando e pulinho no ritmo da voz
                 boia -= amp * R * 0.06
