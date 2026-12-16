@@ -10,6 +10,7 @@ on:
     - cron: "50,56 21 * * *"
     - cron: "20,26 23 * * *"
     - cron: "3,9 14 * * 6"
+    - cron: "40 * * * *"          # reserva de hora em hora: o GitHub atrasa ou pula crons (16/12 ninguém reaplicou); é idempotente
   workflow_dispatch:
 
 permissions:
