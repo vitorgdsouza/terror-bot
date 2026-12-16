@@ -1,0 +1,177 @@
+{
+  "titulo": "CAM Corredor 04:04",
+  "tipo": "isca",
+  "serie": "A Câmera do Pet",
+  "estilo": "vhs",
+  "pixel": 6,
+  "data_fita": "DEZ 19 2026",
+  "hora_fita": [
+    4,
+    4,
+    0
+  ],
+  "protagonista": "mulher",
+  "clima": "suspense",
+  "ritmo": 1.4,
+  "selo": "CAM CORREDOR",
+  "pergunta_thumb": "Qual é a sua gata?",
+  "trilha": "dark ambient drone hum",
+  "trilha_volume": 0.45,
+  "final": true,
+  "titulo_youtube": "4h04: a câmera filmou minha gata no corredor... mas ela dormia na minha cama 🐈 #shorts",
+  "legenda_post": "Câmera do corredor, 4h04 (história de ficção). Na tela, a Mel andando no corredor escuro. Só que a Mel dormia comigo. Ela acordou arrepiada, encarando a porta. Do corredor veio um miado no tom errado... e a coisa ficou de pé. Aí me chamou: \"Mel, vem cá\". Com a minha voz. A Mel não saiu do meu colo (ela está bem). Hoje às 18h47, o Protocolo do Guarda-Roupa: o que fazer quando ele aprende a SUA voz. Qual das duas é a sua gata? 👇 #analoghorror #cftv #foundfootage #terror #gato",
+  "hashtags": [
+    "#analoghorror",
+    "#cftv",
+    "#foundfootage",
+    "#terror",
+    "#gato"
+  ],
+  "resumo": "Isca CFTV de cômodo para sáb 19/12 11h47 (pauta 16/12: CAM Pet 71% assistido; gata nos 3 hits da semana; câmera de carro fora). 1º quadro: CAM CORREDOR | 04:04 com a 'gata' andando no escuro. Corte para o quarto: a Mel (nome novo) dormindo na cama; acorda arrepiada encarando a porta (close). Miado no tom errado no corredor; susto em esp_pele_corredor (o Pele imita o bicho que você ama e depois a sua voz; 3º uso, livre na pauta). Virada: a dona ouve 'Mel, vem cá' com a própria voz; a Mel não sai do colo e fica ilesa. Fim volta à tela do CFTV vazia às 04:04 (loop para o 1º quadro) com a pergunta. Puxa o Protocolo do Guarda-Roupa (18h47, mesmo tema: aprender a sua voz) sem misturar criaturas. 8 cenas, ritmo 1.4, alvo ~21 s.",
+  "cenas": [
+    {
+      "narracao": "Essa é a Mel. Às quatro e quatro.",
+      "cenario": "corredor",
+      "personagem": null,
+      "gato": {
+        "acao": "andando",
+        "posicao": "centro",
+        "tamanho": "medio"
+      },
+      "camera": "parada",
+      "efeito": "luz_piscando",
+      "texto_tela": "CAM CORREDOR | 04:04",
+      "som": {
+        "busca": [
+          "cctv camera beep",
+          "vhs tape static"
+        ],
+        "palavra": "Mel"
+      }
+    },
+    {
+      "narracao": "Só que a Mel dormia comigo.",
+      "cenario": "quarto",
+      "personagem": null,
+      "gato": {
+        "acao": "deitado",
+        "posicao": "direita",
+        "tamanho": "medio"
+      },
+      "camera": "zoom_in",
+      "efeito": "luz_piscando",
+      "texto_tela": "CAM QUARTO | 04:04",
+      "som": {
+        "busca": [
+          "cat purring"
+        ],
+        "palavra": "dormia"
+      }
+    },
+    {
+      "narracao": "Acordou arrepiada. Encarando a porta.",
+      "cenario": "quarto_porta_fechada",
+      "personagem": null,
+      "gato": {
+        "acao": "assustado",
+        "posicao": "centro",
+        "tamanho": "perto"
+      },
+      "camera": "zoom_in",
+      "efeito": "tremor",
+      "texto_tela": "04:04",
+      "som": {
+        "busca": [
+          "cat hissing",
+          "angry cat hiss growl"
+        ],
+        "palavra": "arrepiada"
+      },
+      "plano_unico": true
+    },
+    {
+      "narracao": "No corredor... um miado errado.",
+      "cenario": "corredor",
+      "personagem": null,
+      "foco": [
+        0.5,
+        0.45,
+        2.0
+      ],
+      "camera": "zoom_in",
+      "efeito": "luz_piscando",
+      "texto_tela": "CAM CORREDOR | 04:05",
+      "som": {
+        "busca": [
+          "cat meow echo",
+          "creepy distorted meow"
+        ],
+        "palavra": "miado"
+      }
+    },
+    {
+      "narracao": "A coisa ficou de pé.",
+      "cenario": "esp_pele_corredor",
+      "personagem": null,
+      "camera": "zoom_in",
+      "efeito": "tremor",
+      "thumb": true,
+      "pausa_extra": 0.6,
+      "som": {
+        "busca": "horror stinger hit",
+        "palavra": "pé"
+      }
+    },
+    {
+      "narracao": "\"Mel, vem cá.\" Com a minha voz.",
+      "cenario": "quarto_porta_fechada",
+      "personagem": null,
+      "foco": [
+        0.5,
+        0.55,
+        2.4
+      ],
+      "camera": "zoom_in",
+      "efeito": "luz_piscando",
+      "texto_tela": "04:05",
+      "som": {
+        "busca": [
+          "creepy whisper"
+        ],
+        "palavra": "voz"
+      }
+    },
+    {
+      "narracao": "A Mel não saiu do meu colo.",
+      "cenario": "quarto",
+      "personagem": {
+        "pose": "com_gato",
+        "acao": "tremendo",
+        "posicao": "centro",
+        "tamanho": "perto"
+      },
+      "camera": "zoom_in",
+      "efeito": "tremor",
+      "pausa_extra": 0.3,
+      "som": {
+        "busca": [
+          "cat purring"
+        ],
+        "palavra": "colo"
+      }
+    },
+    {
+      "narracao": "Qual das duas é a sua gata?",
+      "cenario": "corredor",
+      "personagem": null,
+      "camera": "parada",
+      "efeito": "luz_piscando",
+      "texto_tela": "CAM CORREDOR | 04:04",
+      "corte_preto": true,
+      "som": {
+        "busca": "vhs tape static",
+        "palavra": "gata"
+      }
+    }
+  ]
+}
