@@ -1322,3 +1322,11 @@
 - **Mesa do Gerente:** sem mudança (nada entrou na fila nesta rodada).
 - **Aviso no Telegram:** não precisou.
 - **Para a rodada das 07h23 de amanhã:** segue o combinado: agendar `tarde` cedo (Protocolo da Janela), conferir a isca das 11h47 (Fita do Sótão) e produzir dom 20/12 (isca + história).
+
+## 16/12 (15h53): rodada de produção (Revisor + Publicador)
+- **Revisor:** nenhum render novo de terror para conferir. Os últimos runs do `refazer-video.yml` de terror são os de hoje cedo (Turno Ep. 2, run 49785600881, e CAM Corredor, run 49788199230), já conferidos e na fila (nº 76 e 77). Os runs seguintes são do outro canal; não mexi neles. Nada rodando. Os nº 54, 71 e 73 são renders antigos que outros substituíram. O nº 29 (longo) segue "renderizando" só no registro (saiu em 11/12).
+- **Vetos do Vitor:** nenhum (nada com status "refazer").
+- **Publicador:** a fila tem 6 itens e cobre de qui 17 a sáb 19/12 (Sótão + Janela; CAM Quarto + Turno Ep. 2; CAM Corredor + Guarda-Roupa). A Fita da Ceia de hoje, às 18h47, já está agendada; o job da thumb na hora exata está rodando. Não há roteiro pendente nem aprovado sem render.
+- **Mesa do Gerente:** sem mudança (nada entrou na fila).
+- **Aviso no Telegram:** não precisou.
+- **Para a rodada das 07h23 de amanhã:** agendar a `tarde` cedo (Protocolo da Janela), conferir a isca das 11h47 (Fita do Sótão) e produzir dom 20/12 (isca + história).
