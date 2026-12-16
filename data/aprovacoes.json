@@ -1,5 +1,5 @@
 {
- "proximo": 76,
+ "proximo": 77,
  "itens": [
   {
    "id": 1,
@@ -1200,6 +1200,22 @@
    "motivo": "",
    "criado": "2026-12-16 10:59",
    "decidido": "2026-12-16 11:00"
+  },
+  {
+   "id": 76,
+   "tipo": "video",
+   "agente": "Publicador",
+   "titulo": "Turno da Madrugada, Ep. 2: A gata da farmácia",
+   "arquivo": "roteiros/turno_02.json",
+   "run_id": "49785600881",
+   "resumo": "Turno da Madrugada Ep. 2: A gata da farmácia (sex 18/12 18h47). Abre na Bula encarando os fundos às 03:17; Revisor PASSOU (52 s, voz 96%).",
+   "titulo_youtube": "3h17: a gata da farmácia encarava os fundos... a câmera não via nada 🐈 Turno Ep. 2 #shorts",
+   "legenda": "Turno da Madrugada, Ep. 2: A gata da farmácia (história de ficção). 3h17. A Bula, a gata da farmácia, não tirava os olhos dos fundos. Na câmera, nada. Semana passada a Bia fugiu dele e viu a irmã acenando no vidro... mas a irmã estava em casa. Agora ela não trabalha mais sozinha. A Bia pegou a Bula no colo, voltou pro caixa... e lá atrás a porta dos fundos abriu. Ele estava parado nela: \"boa noite, Bia\". A Bula chiou. A Bia não respondeu (sem boa noite, ele não entra). A Bula está bem, e ainda encara os fundos. Você confia na câmera... ou na gata? 👇 #analoghorror #vhs #foundfootage #terror #gato #turnodamadrugada",
+   "tipo_video": "historia",
+   "status": "pendente",
+   "motivo": "",
+   "criado": "2026-12-16 11:47",
+   "decidido": ""
   }
  ]
 }
