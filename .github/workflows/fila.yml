@@ -3,6 +3,7 @@ name: Fila de postagem (YouTube)
 on:
   schedule:
     - cron: "31 14,21 * * *"    # 11h31 e 18h31: AGENDA no YouTube o vídeo da faixa (sai sozinho às 11h47 / 18h47)
+    - cron: "5 11,13,17,20 * * *"  # reservas (08h05, 10h05, 14h05, 17h05): o GitHub atrasa ou pula crons; agenda ADIANTADO
   workflow_dispatch:
     inputs:
       acao:
@@ -76,9 +77,16 @@ jobs:
         run: |
           H=$(date -u +%H)
           if [ -z "${{ github.event.inputs.turno }}" ]; then
-            if [ "$H" -lt 19 ]; then export TURNO=manha; else export TURNO=tarde; fi
+            if [ "$H" -lt 15 ]; then export TURNO=manha; else export TURNO=tarde; fi
           fi
           echo "turno: $TURNO"
+          # cron muito atrasado (a faixa passou há mais de 1 h): não posta em hora estranha nem tira da fila
+          if [ "${{ github.event_name }}" = schedule ]; then
+            if [ "$TURNO" = manha ]; then SLOT="$(date -u +%Y-%m-%d)T14:47:00Z"; else SLOT="$(date -u +%Y-%m-%d)T21:47:00Z"; fi
+            if [ "$(date -u -d "$SLOT" +%s)" -lt "$(( $(date -u +%s) - 3600 ))" ]; then
+              echo "faixa $SLOT passou há mais de 1 h: pulando"; echo "run_id=" >> "$GITHUB_OUTPUT"; exit 0
+            fi
+          fi
           python -m src.fila proximo
       - name: Baixar o vídeo
         if: steps.prox.outputs.run_id != ''
@@ -100,7 +108,7 @@ jobs:
         run: |
           H=$(date -u +%H)
           T="${{ github.event.inputs.turno }}"
-          if [ -z "$T" ]; then if [ "$H" -lt 19 ]; then T=manha; else T=tarde; fi; fi
+          if [ -z "$T" ]; then if [ "$H" -lt 15 ]; then T=manha; else T=tarde; fi; fi
           if [ "$T" = manha ]; then SLOT="$(date -u +%Y-%m-%d)T14:47:00Z"; else SLOT="$(date -u +%Y-%m-%d)T21:47:00Z"; fi
           # faixa já passou: sai daqui a 10 minutos
           if [ "$(date -u -d "$SLOT" +%s)" -lt "$(( $(date -u +%s) + 300 ))" ]; then SLOT="$(date -u -d '+10 minutes' +%Y-%m-%dT%H:%M:00Z)"; fi
