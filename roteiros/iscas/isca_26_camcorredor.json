@@ -27,7 +27,7 @@
     "#terror",
     "#gato"
   ],
-  "resumo": "Isca CFTV de cômodo para sáb 19/12 11h47 (pauta 16/12: CAM Pet 71% assistido; gata nos 3 hits da semana; câmera de carro fora). 1º quadro: CAM CORREDOR | 04:04 com a 'gata' andando no escuro. Corte para o quarto: a Mel (nome novo) dormindo na cama; acorda arrepiada encarando a porta (close). Miado no tom errado no corredor; susto em esp_pele_corredor (o Pele imita o bicho que você ama e depois a sua voz; 3º uso, livre na pauta). Virada: a dona ouve 'Mel, vem cá' com a própria voz; a Mel não sai do colo e fica ilesa. Fim volta à tela do CFTV vazia às 04:04 (loop para o 1º quadro) com a pergunta. Puxa o Protocolo do Guarda-Roupa (18h47, mesmo tema: aprender a sua voz) sem misturar criaturas. 8 cenas, ritmo 1.4, alvo ~21 s.",
+  "resumo": "Isca CFTV de cômodo para sáb 19/12 11h47 (pauta 16/12: CAM Pet 71% assistido; gata nos 3 hits da semana; câmera de carro fora). 1º quadro: CAM CORREDOR | 04:04 com a 'gata' andando no escuro. Corte para o quarto: a Mel (nome novo) dormindo na cama; acorda arrepiada encarando a porta (close). Miado no tom errado no corredor; susto em esp_pele_corredor (o Pele imita o bicho que você ama e depois a sua voz; 3º uso, livre na pauta). Virada: a dona ouve 'Mel, vem cá' com a própria voz; a Mel não sai do colo e fica ilesa. Fim volta à tela do CFTV vazia às 04:04 (loop para o 1º quadro) com a pergunta. Puxa o Protocolo do Guarda-Roupa (18h47, mesmo tema: aprender a sua voz) sem misturar criaturas. 8 cenas, ritmo 1.4, alvo ~21 s. REVISOR 16/12 (run 49780926949, 21 s, 100%): a Mel do 1º quadro era pequena e sentava em cima do carimbo da data; no quarto ela deitava no chão, cortada na borda ('dormia comigo' pedia ela na cama); no close arrepiado a legenda passava no focinho. Agora: cena 1 com foco [0.38, 0.8, 1.8] (ela entra pela direita e senta no meio, abaixo da legenda); cena 2 com a Mel deitada em close na frente da cama; cena 3 com a Mel 'medio' + foco [0.5, 0.8, 1.8] (rosto acima da legenda).",
   "cenas": [
     {
       "narracao": "Essa é a Mel. Às quatro e quatro.",
@@ -47,7 +47,12 @@
           "vhs tape static"
         ],
         "palavra": "Mel"
-      }
+      },
+      "foco": [
+        0.38,
+        0.8,
+        1.8
+      ]
     },
     {
       "narracao": "Só que a Mel dormia comigo.",
@@ -55,8 +60,8 @@
       "personagem": null,
       "gato": {
         "acao": "deitado",
-        "posicao": "direita",
-        "tamanho": "medio"
+        "posicao": "centro",
+        "tamanho": "perto"
       },
       "camera": "zoom_in",
       "efeito": "luz_piscando",
@@ -75,7 +80,7 @@
       "gato": {
         "acao": "assustado",
         "posicao": "centro",
-        "tamanho": "perto"
+        "tamanho": "medio"
       },
       "camera": "zoom_in",
       "efeito": "tremor",
@@ -87,7 +92,12 @@
         ],
         "palavra": "arrepiada"
       },
-      "plano_unico": true
+      "plano_unico": true,
+      "foco": [
+        0.5,
+        0.8,
+        1.8
+      ]
     },
     {
       "narracao": "No corredor... um miado errado.",
