@@ -1,15 +1,6 @@
 {
   "itens": [
     {
-      "run_id": "49544291652",
-      "titulo": "E se Urano contasse pra Terra por que vive deitado?",
-      "titulo_youtube": "URANO vive DEITADO? 🥲🪐 #shorts",
-      "legenda": "Urano contou pra Terra que vive deitado… e quem pode ter derrubado ele 🥲🪐\n\n🔄 Urano é o único planeta com o equador quase em ângulo reto com a órbita: o eixo tem uns 98° (97,77°). Ele gira de lado, como uma bola rolando em volta do Sol (NASA; Universe Today; LPL/Univ. do Arizona).\n📅 Uma volta em volta do Sol, o ano de Urano, leva cerca de 84 anos da Terra (NASA).\n☀️🌑 Por isso cada polo passa 42 anos seguidos no sol e depois 42 anos no escuro (Museum of Science, Boston; Universe Today).\n💥 A explicação mais aceita é uma batida com um corpo do tamanho da Terra, há muito tempo. É hipótese, não certeza (NASA; Museum of Science).\n↩️ Urano gira ao contrário da maioria dos planetas. Só ele e Vênus fazem isso (NASA).\n🥶 O ar de Urano chega a −224 °C (49 K): em alguns lugares, é mais frio que Netuno (NASA).\n🛰️ Só uma sonda passou por lá: a Voyager 2, em 1986 (Universe Today; Museum of Science).\nObs.: a NASA dá 97,77°; outras fontes arredondam para 98°. Pela convenção da UAI, o mesmo eixo aparece como 82° com giro ao contrário (Museum of Science).\n\nQuem aí quer abraçar o Urano? Deixa um like pra ele! 🥲 E você: girar deitado é defeito ou estilo? 👇\n\nFontes: NASA Science (\"Uranus: Facts\"); Universe Today (\"Why is Uranus on its Side?\"); Museum of Science, Boston (\"Planetary Profile: Unusual Uranus\"); Lunar and Planetary Laboratory, Univ. of Arizona (\"Uranus\").\n#ciencia #espaco #urano #planetas #astronomia #sistemasolar #curiosidades #shorts #ese",
-      "tipo": "historia",
-      "adicionado": "2026-12-15 10:12",
-      "roteiro": "roteiros/esfr/esfr_68_urano_conversa.json"
-    },
-    {
       "run_id": "49800429336",
       "titulo": "E se a Lua contasse pra Terra que vem mais perto no Natal?",
       "titulo_youtube": "A LUA vem MAIS PERTO no NATAL? 🥹🌕 #shorts",
@@ -17,6 +8,24 @@
       "tipo": "historia",
       "adicionado": "2026-12-16 09:57",
       "roteiro": "roteiros/esfr/esfr_70_superlua_conversa.json"
+    },
+    {
+      "run_id": "49806878605",
+      "titulo": "E se você mergulhasse no oceano escondido de Europa?",
+      "titulo_youtube": "Essa LUA tem MAIS QUE O DOBRO da água dos OCEANOS da Terra 🧊🌊 #shorts",
+      "legenda": "Debaixo do gelo de uma lua de Júpiter pode existir mais água do que em todos os oceanos da Terra juntos 🧊🌊🪐\n\n🌕 Europa é uma lua de Júpiter com uns 3.100 km de diâmetro: cerca de 90% do tamanho da nossa Lua (NASA).\n🧊 A casca de gelo deve ter de 15 a 25 km de espessura (NASA; estimativas).\n🌊 Embaixo, um oceano de uns 60 a 150 km de fundura (NASA; estimativas), com mais que o dobro da água de todos os oceanos da Terra juntos (NASA; JPL).\n🔥 Por que não congela? Ao girar em volta de Júpiter, Europa é apertada e solta pela gravidade do planeta, e esse vai e vem esquenta o interior (NASA; JPL).\n💨 Há sinais de que Europa pode estar soltando água no espaço em jatos, mas isso ainda não foi confirmado (NASA; JPL).\n🛰️ A sonda Europa Clipper foi lançada em 14/10/2024 e chega a Júpiter em abril de 2030. Vai fazer umas 50 passagens por Europa, algumas a só 25 km da superfície (NASA).\n\nVocê teria coragem de mergulhar nesse oceano escuro? 👇\n\nFontes: NASA Science (\"Europa Up Close\"; \"Europa Clipper: Mission FAQ\"); NASA JPL (\"Europa Clipper press kit: Science\").\n#ciencia #espaco #europa #jupiter #oceano #astronomia #curiosidades #shorts #ese",
+      "tipo": "historia",
+      "adicionado": "2026-12-16 10:28",
+      "roteiro": "roteiros/esfr/esfr_74_europa.json"
+    },
+    {
+      "run_id": "49544291652",
+      "titulo": "E se Urano contasse pra Terra por que vive deitado?",
+      "titulo_youtube": "URANO vive DEITADO? 🥲🪐 #shorts",
+      "legenda": "Urano contou pra Terra que vive deitado… e quem pode ter derrubado ele 🥲🪐\n\n🔄 Urano é o único planeta com o equador quase em ângulo reto com a órbita: o eixo tem uns 98° (97,77°). Ele gira de lado, como uma bola rolando em volta do Sol (NASA; Universe Today; LPL/Univ. do Arizona).\n📅 Uma volta em volta do Sol, o ano de Urano, leva cerca de 84 anos da Terra (NASA).\n☀️🌑 Por isso cada polo passa 42 anos seguidos no sol e depois 42 anos no escuro (Museum of Science, Boston; Universe Today).\n💥 A explicação mais aceita é uma batida com um corpo do tamanho da Terra, há muito tempo. É hipótese, não certeza (NASA; Museum of Science).\n↩️ Urano gira ao contrário da maioria dos planetas. Só ele e Vênus fazem isso (NASA).\n🥶 O ar de Urano chega a −224 °C (49 K): em alguns lugares, é mais frio que Netuno (NASA).\n🛰️ Só uma sonda passou por lá: a Voyager 2, em 1986 (Universe Today; Museum of Science).\nObs.: a NASA dá 97,77°; outras fontes arredondam para 98°. Pela convenção da UAI, o mesmo eixo aparece como 82° com giro ao contrário (Museum of Science).\n\nQuem aí quer abraçar o Urano? Deixa um like pra ele! 🥲 E você: girar deitado é defeito ou estilo? 👇\n\nFontes: NASA Science (\"Uranus: Facts\"); Universe Today (\"Why is Uranus on its Side?\"); Museum of Science, Boston (\"Planetary Profile: Unusual Uranus\"); Lunar and Planetary Laboratory, Univ. of Arizona (\"Uranus\").\n#ciencia #espaco #urano #planetas #astronomia #sistemasolar #curiosidades #shorts #ese",
+      "tipo": "historia",
+      "adicionado": "2026-12-15 10:12",
+      "roteiro": "roteiros/esfr/esfr_68_urano_conversa.json"
     },
     {
       "run_id": "49800673819",
