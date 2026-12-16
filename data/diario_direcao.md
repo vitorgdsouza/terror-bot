@@ -1288,3 +1288,25 @@
   - `poco_sorriso` puxa sons automáticos (risada + miados); fora do Guizo, use `"som_especial": false`.
   - Duração da história: a DIRECAO diz 55-70 s, a ficha do Roteirista 50-60 s e os números pedem ~45 s. O Revisor reprovou 51 s pela DIRECAO; tratamos 45-55 s como alvo até o Vitor decidir.
 - **Para a rodada das 07h23 de amanhã (PRIORIDADE 1):** fechar **sex 18/12 18h47** com o Turno Ep. 2: reordenar `roteiros/turno_02.json` para abrir com a gata encarando os fundos às 03:17 (CFTV/close da Bula) e só depois o resumo do Ep. 1 em 2-3 frases; `ritmo` ~0,94; novo propor/aprovar (render novo conta como tentativa nova). A legenda da CAM Quarto já anuncia "Hoje às 18h47: A gata da farmácia". Depois, produzir **sáb 19/12** (isca + protocolo).
+
+## 16/12 (07h23): rodada da manhã da equipe (modo autônomo)
+- **Vetos do Vitor:** nenhum (nada com status "refazer").
+- **FURO: a faixa de ter 15/12 18h47 ficou VAZIA.** O cron das 18h31 (21h31 UTC) do `fila.yml` falhou pelo 5º dia e ninguém disparou à mão (a conferência das 18h40 de 15/12 não aconteceu). O Protocolo do Guarda-Roupa não saiu. A isca de hoje (CAM Sala, 11h47) saiu pelo cron atrasado das 07h04 UTC.
+- **Correção já feita:** fila reordenada e **Fita da Ceia agendada AGORA para hoje 18h47** (`agendar` turno `tarde` às 10h25 UTC, run 49774603598; o `agendar` aceita horário futuro do mesmo dia, então não depende do cron da tarde). O Guarda-Roupa foi para sáb 19/12 18h47 (título tinha 105 caracteres; encurtado para 79). Assim, todas as legendas que anunciam o "Hoje às 18h47" continuam certas (Sótão → Janela, CAM Quarto → Turno Ep. 2, CAM Corredor → Guarda-Roupa).
+- **Analista** (subagente; relatório run 49774698762): pauta em `data/pauta/2026-12-16.md`. Canal com **26.540 views (+1.352) e 85 inscritos (+3)**; o feed voltou a empurrar. Rendeu: Fita do Quintal 917 em ~20 h (melhor 1º dia de isca da semana), Fita da Pipoca 382 (+203), Protocolo do Ralo 1.084 com 13 inscritos (o que mais converte). Fracassou: CAM Garagem 4 views; Câmera do Pet Ep. 1 com 35% assistido (abriu com contexto).
+- **Roteirista** (subagente, skills video-making e protocolo-analog-horror):
+  - nº 73/74 `roteiros/turno_02.json` refeito: abre na Bula encarando os fundos às 03:17 e só depois o resumo do Ep. 1 em 3 frases; fecho volta à Bula (loop). 1º render (nº 73) saiu com 68 s (tomada lenta) e foi descartado; `ritmo` 1,12.
+  - nº 75 `roteiros/iscas/isca_26_camcorredor.json`, **CAM Corredor 04:04** (sáb 19/12 11h47): a gata do CFTV não é a Mel; `esp_pele_corredor`; a voz da dona chama a Mel; a Mel fica no colo, ilesa. "Qual das duas é a sua gata?".
+- **Revisor** (subagente): os dois PASSARAM, cada um com 2 refações (limite).
+  - Turno Ep. 2: run final 49785600881, ~52 s, voz 96%. Bula grande e inteira no 1º quadro (estava cortada sob o carimbo da data); CAM 02 sempre FUNDOS; cena do colo clareada. Ressalvas pequenas: "Bula, vem cá!" mostra a Bia sem a gata logo após o close com ela no colo; o Cliente está no corredor, não "na porta".
+  - CAM Corredor: run final 49788199230, ~23 s, voz 96%. Mel saiu de cima do carimbo e a legenda dos olhos. Ressalvas: um pouco acima de 20 s; a dona usa o boneco da Bia.
+  - Coordenação conferiu as duas folhas de prévia: o Turno abre na gata (o problema de ontem resolvido).
+- **Publicador:** vídeos nº 76 (Turno Ep. 2) e nº 77 (CAM Corredor) aprovados e na fila; Turno posto antes do Guarda-Roupa.
+  - **Fila com 6 itens, cobre até sáb 19/12:** hoje 11h47 CAM Sala (saiu) + 18h47 Fita da Ceia (agendada); qui Fita do Sótão + Protocolo da Janela; sex CAM Quarto + Turno Ep. 2; sáb CAM Corredor + Protocolo do Guarda-Roupa.
+- **Diretor de Arte:** sem imagem nova.
+- **Mesa do Gerente:** 5 linhas novas no Histórico (nº 73 a 77 e a reordenação da fila).
+- **Aviso no Telegram:** mandado (faixa vazia de 15/12 e o cron da tarde falhando).
+- **Aprendizados:**
+  - **O cron das 18h31 não é confiável (5 dias seguidos).** A partir de hoje, a rodada das 07h23 agenda também o principal do dia (`gh workflow run fila.yml -f acao=agendar -f turno=tarde`), já que o `agendar` sobe com horário futuro. A trava `_ja_postou` impede post duplo se o cron rodar depois.
+  - Tomada de voz lenta estoura a duração: conferir a duração do render antes de mandar ao Revisor.
+- **Para a rodada das 07h23 de amanhã:** 1) disparar `agendar` turno `tarde` logo cedo (Protocolo da Janela) e conferir que a isca das 11h47 (Fita do Sótão) foi agendada; 2) produzir **dom 20/12** (isca + história, a história abrindo no bicho/no gancho).
