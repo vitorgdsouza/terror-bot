@@ -1,15 +1,6 @@
 {
  "itens": [
   {
-   "run_id": "49545715871",
-   "titulo": "E se você passasse raspando no Sol a 692 mil km/h?",
-   "titulo_youtube": "Ela passou RASPANDO no SOL... e SOBREVIVEU ☀️🛰️ #shorts",
-   "legenda": "Em 24 de dezembro de 2024, uma sonda passou mais perto do Sol do que qualquer nave… e voltou a dar sinal ☀️🛰️\n\n📅 A passagem mais perto foi às 11h53 (horário de Brasília: 8h53) de 24/12/2024 (Guinness; Science News).\n📏 Ela passou a cerca de 6,1 milhões de km da superfície do Sol (Johns Hopkins; JHU APL; Science News).\n🏆 Foi a maior aproximação de uma nave ao Sol, batendo o recorde dela mesma de 2023, de 7,26 milhões de km (Guinness; Science News).\n🚀 A 692 mil km/h, ela andou mais rápido que qualquer objeto já feito pelo ser humano (Johns Hopkins; Guinness; Science News). É umas 300 vezes a velocidade máxima de um caça (Space.com).\n🛡️ Um escudo de espuma de carbono vai na frente. Na passagem, a equipe esperava uns 980 °C nele (ele foi feito para aguentar até uns 1.430 °C), e atrás dele os instrumentos ficam em temperatura ambiente (Johns Hopkins).\n📡 Perto do Sol, ela ficou cerca de uma semana sem contato com a Terra (Science News). No fim do dia 26/12, o sinal chegou: estava tudo bem (Johns Hopkins).\n🪐 Lançada em 2018, ela passou 7 vezes por Vênus para usar a gravidade do planeta e chegar cada vez mais perto do Sol (Johns Hopkins).\nObs.: a sonda se chama Parker Solar Probe (NASA). O Guinness mede 6.167.590 km até o Sol; as outras fontes falam em 6,1 milhões de km da superfície. A Science News diz que o sinal chegou pouco antes da meia-noite de 27/12 (horário dos EUA); a equipe fala em fim do dia 26.\n\nVocê teria coragem de passar tão perto do Sol? 👇\n\nFontes: Johns Hopkins University Hub (\"Parker Solar Probe makes closest pass to sun\", jan/2025); Johns Hopkins APL (dez/2024); Guinness World Records (\"Closest approach to the Sun by a spacecraft\"); Science News (\"NASA's Parker Solar Probe survived its closest approach to the sun\"); Space.com.\n#ciencia #espaco #sol #nasa #sonda #recorde #astronomia #curiosidades #shorts #ese",
-   "tipo": "historia",
-   "adicionado": "2026-12-15 10:12",
-   "roteiro": "roteiros/esfr/esfr_69_sonda_sol.json"
-  },
-  {
    "run_id": "49544291652",
    "titulo": "E se Urano contasse pra Terra por que vive deitado?",
    "titulo_youtube": "URANO vive DEITADO? 🥲🪐 #shorts",
@@ -715,6 +706,16 @@
    "adicionado": "2026-12-14 10:58",
    "roteiro": "roteiros/esfr/esfr_66_fobos_conversa.json",
    "postado_em": "2026-12-16 11:58"
+  },
+  {
+   "run_id": "49545715871",
+   "titulo": "E se você passasse raspando no Sol a 692 mil km/h?",
+   "titulo_youtube": "Ela passou RASPANDO no SOL... e SOBREVIVEU ☀️🛰️ #shorts",
+   "legenda": "Em 24 de dezembro de 2024, uma sonda passou mais perto do Sol do que qualquer nave… e voltou a dar sinal ☀️🛰️\n\n📅 A passagem mais perto foi às 11h53 (horário de Brasília: 8h53) de 24/12/2024 (Guinness; Science News).\n📏 Ela passou a cerca de 6,1 milhões de km da superfície do Sol (Johns Hopkins; JHU APL; Science News).\n🏆 Foi a maior aproximação de uma nave ao Sol, batendo o recorde dela mesma de 2023, de 7,26 milhões de km (Guinness; Science News).\n🚀 A 692 mil km/h, ela andou mais rápido que qualquer objeto já feito pelo ser humano (Johns Hopkins; Guinness; Science News). É umas 300 vezes a velocidade máxima de um caça (Space.com).\n🛡️ Um escudo de espuma de carbono vai na frente. Na passagem, a equipe esperava uns 980 °C nele (ele foi feito para aguentar até uns 1.430 °C), e atrás dele os instrumentos ficam em temperatura ambiente (Johns Hopkins).\n📡 Perto do Sol, ela ficou cerca de uma semana sem contato com a Terra (Science News). No fim do dia 26/12, o sinal chegou: estava tudo bem (Johns Hopkins).\n🪐 Lançada em 2018, ela passou 7 vezes por Vênus para usar a gravidade do planeta e chegar cada vez mais perto do Sol (Johns Hopkins).\nObs.: a sonda se chama Parker Solar Probe (NASA). O Guinness mede 6.167.590 km até o Sol; as outras fontes falam em 6,1 milhões de km da superfície. A Science News diz que o sinal chegou pouco antes da meia-noite de 27/12 (horário dos EUA); a equipe fala em fim do dia 26.\n\nVocê teria coragem de passar tão perto do Sol? 👇\n\nFontes: Johns Hopkins University Hub (\"Parker Solar Probe makes closest pass to sun\", jan/2025); Johns Hopkins APL (dez/2024); Guinness World Records (\"Closest approach to the Sun by a spacecraft\"); Science News (\"NASA's Parker Solar Probe survived its closest approach to the sun\"); Space.com.\n#ciencia #espaco #sol #nasa #sonda #recorde #astronomia #curiosidades #shorts #ese",
+   "tipo": "historia",
+   "adicionado": "2026-12-15 10:12",
+   "roteiro": "roteiros/esfr/esfr_69_sonda_sol.json",
+   "postado_em": "2026-12-16 11:59"
   }
  ]
 }
