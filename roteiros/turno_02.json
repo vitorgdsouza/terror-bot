@@ -29,7 +29,7 @@
     "#gato",
     "#turnodamadrugada"
   ],
-  "resumo": "REFEITO 16/12 (coordenação barrou o run 49530557387: abria ~4 s no telefone + ~5 s na fachada, abertura com contexto que derrubou a Câmera do Pet Ep. 1 a 35%). Agora o 1º segundo é a Bula encarando os fundos às 03:17 (farmacia_corredor, plano_unico, texto_tela CAM 01 | CORREDOR | 03:17) e a CFTV vazia; só depois o resumo do Ep. 1 em 3 frases curtas (fugiu dele / a irmã acenava no vidro / mas a irmã estava em casa: honra as duas escolhas do voto). Mantido do Revisor: Bia em close fora da legenda, 'Boa noite, Bia' no esp_cliente_estoque (única cena especial), plano_unico no close da Bula, a Bula sempre bem. Novo: 'Sem boa noite... ele não entra' (cânone) e fecho que volta à Bula encarando os fundos (loop para o 1º quadro). 17 cenas, alvo ~50 s. 1º render do refeito (run 49775968313) deu 68 s: a tomada escolhida (94%) foi a mais lenta (61,3 s de voz); ritmo 0.98 -> 1.12 para voltar a 45-55 s. Cânone: o Cliente não aparece na câmera; só entra com 'boa noite'. REVISOR 16/12 (run 49778902838, 55 s, 98%): no 1º segundo a Bula era pequena no rodapé e o zoom_in a cortava ao meio sob o carimbo da data (o mesmo no fecho); cenas 1 e 16 agora com foco [0.5, 0.8, 1.8] e câmera parada (gata 2x maior, inteira, logo abaixo da legenda). Cena 15 passou de 'CAM 02 | SALÃO' para 'CAM 02 | FUNDOS' (a CAM 02 era FUNDOS na cena 2).",
+  "resumo": "REFEITO 16/12 (coordenação barrou o run 49530557387: abria ~4 s no telefone + ~5 s na fachada, abertura com contexto que derrubou a Câmera do Pet Ep. 1 a 35%). Agora o 1º segundo é a Bula encarando os fundos às 03:17 (farmacia_corredor, plano_unico, texto_tela CAM 01 | CORREDOR | 03:17) e a CFTV vazia; só depois o resumo do Ep. 1 em 3 frases curtas (fugiu dele / a irmã acenava no vidro / mas a irmã estava em casa: honra as duas escolhas do voto). Mantido do Revisor: Bia em close fora da legenda, 'Boa noite, Bia' no esp_cliente_estoque (única cena especial), plano_unico no close da Bula, a Bula sempre bem. Novo: 'Sem boa noite... ele não entra' (cânone) e fecho que volta à Bula encarando os fundos (loop para o 1º quadro). 17 cenas, alvo ~50 s. 1º render do refeito (run 49775968313) deu 68 s: a tomada escolhida (94%) foi a mais lenta (61,3 s de voz); ritmo 0.98 -> 1.12 para voltar a 45-55 s. Cânone: o Cliente não aparece na câmera; só entra com 'boa noite'. REVISOR 16/12 (run 49778902838, 55 s, 98%): no 1º segundo a Bula era pequena no rodapé e o zoom_in a cortava ao meio sob o carimbo da data (o mesmo no fecho); cenas 1 e 16 agora com foco [0.5, 0.8, 1.8] e câmera parada (gata 2x maior, inteira, logo abaixo da legenda). Cena 15 passou de 'CAM 02 | SALÃO' para 'CAM 02 | FUNDOS' (a CAM 02 era FUNDOS na cena 2). REVISOR 16/12, 2ª (run 49782825109, ~52 s, 98%): gancho certo (Bula grande e inteira às 03:17), mas em 'Pegou no colo. Recuou pro caixa.' a Bia ficava pequena e escura, a legenda em cima do rosto e a Bula quase invisível; cena 9 com foco [0.5, 0.8, 1.8] e câmera parada (rosto acima da legenda, Bula no colo visível).",
   "cenas": [
     {
       "narracao": "Três e dezessete. A Bula encarava os fundos.",
@@ -185,14 +185,19 @@
         "posicao": "centro",
         "tamanho": "medio"
       },
-      "camera": "zoom_out",
+      "camera": "parada",
       "efeito": "luz_piscando",
       "som": {
         "busca": [
           "footsteps wooden floor slow"
         ],
         "palavra": "Recuou"
-      }
+      },
+      "foco": [
+        0.5,
+        0.8,
+        1.8
+      ]
     },
     {
       "narracao": "Lá atrás, a porta abriu.",
