@@ -287,6 +287,18 @@ def status(vid: str):
         print("STATUS", v.get("id"), v.get("snippet", {}).get("title", "")[:50], json.dumps(v["status"]), json.dumps(v.get("statistics")))
 
 
+def cancelar(ids: str):
+    """Tira o agendamento (fica PRIVADO, sem data): não apaga nada. Para duplicados agendados por engano."""
+    import requests
+    from .analise import _token
+    tok = _token()
+    for vid in [v.strip() for v in ids.split(",") if v.strip()]:
+        r = requests.put("https://www.googleapis.com/youtube/v3/videos", params={"part": "status"},
+                         headers={"Authorization": f"Bearer {tok}"},
+                         json={"id": vid, "status": {"privacyStatus": "private", "selfDeclaredMadeForKids": False}}, timeout=60)
+        print("CANCELADO", vid, r.status_code, json.dumps(r.json().get("status", r.json()))[:200])
+
+
 if __name__ == "__main__":
     if sys.argv[1:2] == ["escopo"]:
         escopo()
@@ -304,5 +316,7 @@ if __name__ == "__main__":
         print("THUMB", sys.argv[2], definir(sys.argv[2], img).get("_status"))
     elif sys.argv[1:2] == ["status"]:
         status(sys.argv[2])
+    elif sys.argv[1:2] == ["cancelar"]:              # cancelar <id,id>: deixa privado e sem data (não apaga)
+        cancelar(sys.argv[2])
     else:
         subir()
