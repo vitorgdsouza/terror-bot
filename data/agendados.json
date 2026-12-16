@@ -19096,5 +19096,350 @@
    ]
   },
   "thumb_reaplicada": false
+ },
+ {
+  "id": "X5iaOvmMyek",
+  "publicar_em": "2026-12-16T19:17:00Z",
+  "canal": "esfr",
+  "roteiro": {
+   "formato": "voce",
+   "paleta": "ciencia",
+   "parte": "E SE...",
+   "tipo": "conversa",
+   "serie": "Os astros conversam",
+   "clima": "curioso",
+   "voz": "Puck",
+   "estilo_dialogo": "conversa",
+   "legenda_topo": true,
+   "canal": "esfr",
+   "trilha": "propria",
+   "trilha_volume": 0.22,
+   "tomadas": 2,
+   "falantes": {
+    "Terra": "Puck",
+    "Netuno": "Iapetus"
+   },
+   "trilha_estilo": "laboratorio",
+   "titulo": "E se Netuno contasse pra Terra que ninguém visita ele?",
+   "titulo_youtube": "NETUNO está SOZINHO desde 1989? 🥲🔵 #shorts",
+   "legenda_post": "Netuno contou pra Terra que ninguém visita ele desde 1989… 🥲🔵🌍\n\n🛰️ Só uma sonda chegou perto de Netuno: a Voyager 2, em 25 de agosto de 1989. Nenhuma outra voltou lá desde então (NASA/JPL).\n📏 Netuno fica a cerca de 4,5 bilhões de km do Sol, mais de 30 vezes mais longe que a Terra (NASA).\n☀️ A luz do Sol leva 4 horas pra chegar lá (NASA).\n🔵 O metano absorve as outras cores e reflete o azul (NASA).\n💨 É o mundo com mais vento do Sistema Solar: as nuvens correm a mais de 2.000 km/h (NASA).\n⏳ Um ano em Netuno dura cerca de 165 anos da Terra. Só em 2011 ele completou a 1ª volta desde que foi descoberto (NASA).\n🧮 Foi o 1º planeta encontrado por cálculos, antes de ser visto no céu, em 1846 (NASA).\n\nQuem aí visitaria o Netuno? Deixa um like pra ele! 🥲 E você, viajaria até lá?\n\nFontes: NASA Science (\"Neptune: Facts\"); NASA JPL (\"30 Years Ago: Voyager 2's Historic Neptune Flyby\", 2019); Natural History Museum (\"Neptune fact file\").\n#ciencia #espaco #netuno #terra #astronomia #sistemasolar #voyager #curiosidades #shorts #ese",
+   "thumb_arte": "conversa_netuno",
+   "thumb_texto": "NINGUÉM VISITA|O NETUNO?",
+   "cenas": [
+    {
+     "fala": "Netuno",
+     "narracao": "Terra... desde 1989, ninguém vem me visitar.",
+     "quadro": "conversa",
+     "expr": "triste",
+     "olhar": [
+      -0.5,
+      0.2
+     ],
+     "fortes": [
+      "ninguém"
+     ],
+     "quem": "netuno",
+     "thumb": true,
+     "ceu_tema": "gelo"
+    },
+    {
+     "fala": "Terra",
+     "narracao": "Netuno?! Você está tão longe!",
+     "quadro": "conversa",
+     "expr": "choque",
+     "olhar": [
+      0.5,
+      -0.2
+     ],
+     "fortes": [
+      "longe"
+     ],
+     "ceu_tema": "gelo"
+    },
+    {
+     "fala": "Netuno",
+     "narracao": "Eu fico a 4,5 bilhões de quilômetros do Sol. 30 vezes mais longe que você.",
+     "quadro": "conversa",
+     "modo": "aberto",
+     "astros": [
+      [
+       "netuno",
+       690,
+       800,
+       240,
+       "triste",
+       [
+        -0.6,
+        0
+       ]
+      ],
+      [
+       "terra",
+       150,
+       560,
+       40,
+       "choque",
+       [
+        0.6,
+        0.3
+       ]
+      ]
+     ],
+     "titulo": "4,5 bilhões de km",
+     "pilula": "30 vezes mais longe do Sol que a Terra",
+     "cor": "amarelo",
+     "deriva": [
+      0,
+      0
+     ],
+     "fortes": [
+      "4,5 bilhões"
+     ],
+     "ceu_tema": "gelo"
+    },
+    {
+     "fala": "Netuno",
+     "narracao": "A luz do Sol leva 4 horas pra chegar aqui.",
+     "quadro": "conversa",
+     "modo": "aberto",
+     "astros": [
+      [
+       "netuno",
+       800,
+       820,
+       200,
+       "tedio",
+       [
+        -0.6,
+        0
+       ]
+      ]
+     ],
+     "titulo": "4 horas",
+     "pilula": "o caminho da luz do Sol até Netuno",
+     "cor": "ciano",
+     "deriva": [
+      0,
+      0
+     ],
+     "fortes": [
+      "4 horas"
+     ],
+     "luz": true,
+     "ceu_tema": "gelo"
+    },
+    {
+     "fala": "Terra",
+     "narracao": "Quem aí visitaria o Netuno? Deixa um like pra ele.",
+     "quadro": "conversa",
+     "expr": "feliz",
+     "olhar": [
+      0,
+      0.6
+     ],
+     "fortes": [
+      "like"
+     ],
+     "ceu_tema": "gelo"
+    },
+    {
+     "fala": "Netuno",
+     "narracao": "Só uma sonda veio, em 1989. Passou... e foi embora.",
+     "quadro": "conversa",
+     "modo": "aberto",
+     "astros": [
+      [
+       "netuno",
+       560,
+       880,
+       250,
+       "triste",
+       [
+        0.5,
+        -0.6
+       ]
+      ]
+     ],
+     "titulo": "1989",
+     "pilula": "a única visita: a sonda Voyager 2",
+     "cor": "amarelo",
+     "deriva": [
+      0,
+      0
+     ],
+     "fortes": [
+      "1989"
+     ],
+     "voyager": true,
+     "ceu_tema": "gelo"
+    },
+    {
+     "fala": "Terra",
+     "narracao": "E por que você é tão azul?",
+     "quadro": "conversa",
+     "expr": "choque",
+     "olhar": [
+      0.5,
+      -0.2
+     ],
+     "fortes": [
+      "azul"
+     ],
+     "ceu_tema": "gelo"
+    },
+    {
+     "fala": "Netuno",
+     "narracao": "Metano. Ele engole as outras cores e devolve o azul.",
+     "quadro": "conversa",
+     "expr": "malicia",
+     "olhar": [
+      -0.5,
+      0.2
+     ],
+     "fortes": [
+      "Metano"
+     ],
+     "quem": "netuno",
+     "ceu_tema": "gelo"
+    },
+    {
+     "fala": "Netuno",
+     "narracao": "E aqui venta mais de 2.000 quilômetros por hora!",
+     "quadro": "conversa",
+     "modo": "aberto",
+     "astros": [
+      [
+       "netuno",
+       540,
+       820,
+       270,
+       "raiva",
+       [
+        0,
+        0.3
+       ]
+      ]
+     ],
+     "titulo": "+2.000 km/h",
+     "pilula": "o planeta com mais vento do Sistema Solar",
+     "cor": "vermelho",
+     "deriva": [
+      0,
+      0
+     ],
+     "fortes": [
+      "2.000"
+     ],
+     "ventos": true,
+     "ceu_tema": "gelo"
+    },
+    {
+     "fala": "Terra",
+     "narracao": "E quanto tempo dura o seu ano?",
+     "quadro": "conversa",
+     "expr": "choque",
+     "olhar": [
+      0.5,
+      -0.2
+     ],
+     "fortes": [
+      "ano"
+     ],
+     "ceu_tema": "gelo"
+    },
+    {
+     "fala": "Netuno",
+     "narracao": "165 dos seus anos.",
+     "quadro": "conversa",
+     "modo": "aberto",
+     "astros": [
+      [
+       "netuno",
+       820,
+       800,
+       160,
+       "tedio",
+       [
+        -0.6,
+        0
+       ]
+      ]
+     ],
+     "titulo": "165 anos",
+     "pilula": "uma volta de Netuno em torno do Sol",
+     "cor": "ciano",
+     "deriva": [
+      0,
+      0
+     ],
+     "fortes": [
+      "165"
+     ],
+     "orbita": true,
+     "ceu_tema": "gelo"
+    },
+    {
+     "fala": "Netuno",
+     "narracao": "E sabia? Me acharam em 1846 com contas, antes de me ver.",
+     "quadro": "conversa",
+     "modo": "aberto",
+     "astros": [
+      [
+       "netuno",
+       540,
+       900,
+       240,
+       "feliz",
+       [
+        0,
+        -0.5
+       ]
+      ]
+     ],
+     "titulo": "1846",
+     "pilula": "o 1º planeta achado pela matemática",
+     "cor": "amarelo",
+     "deriva": [
+      0,
+      0
+     ],
+     "fortes": [
+      "1846"
+     ],
+     "contas": true,
+     "ceu_tema": "gelo"
+    },
+    {
+     "fala": "Terra",
+     "narracao": "Você não está sozinho. Eu penso em você.",
+     "quadro": "conversa",
+     "expr": "feliz",
+     "olhar": [
+      0.5,
+      0
+     ],
+     "fortes": [
+      "sozinho"
+     ],
+     "ceu_tema": "gelo"
+    },
+    {
+     "fala": "Netuno",
+     "narracao": "Promete? E você, viajaria até aqui pra me ver?",
+     "quadro": "conversa",
+     "expr": "feliz",
+     "olhar": [
+      0,
+      0.5
+     ],
+     "fortes": [
+      "viajaria"
+     ],
+     "quem": "netuno",
+     "ceu_tema": "gelo"
+    }
+   ]
+  },
+  "thumb_reaplicada": false
  }
 ]
