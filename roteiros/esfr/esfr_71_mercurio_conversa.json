@@ -1,0 +1,364 @@
+{
+  "formato": "voce",
+  "paleta": "ciencia",
+  "parte": "E SE...",
+  "tipo": "conversa",
+  "serie": "Os astros conversam",
+  "clima": "curioso",
+  "voz": "Puck",
+  "estilo_dialogo": "conversa",
+  "legenda_topo": true,
+  "canal": "esfr",
+  "trilha": "propria",
+  "trilha_volume": 0.22,
+  "tomadas": 2,
+  "falantes": {
+    "Mercúrio": "Laomedeia",
+    "Vênus": "Aoede"
+  },
+  "trilha_estilo": "orbita",
+  "titulo": "E se Mercúrio brigasse com Vênus pelo título de planeta mais quente?",
+  "titulo_youtube": "MERCÚRIO perdeu o título pra VÊNUS? 🥲🔥 #shorts",
+  "legenda_post": "Mercúrio é o planeta mais perto do Sol… e mesmo assim perdeu o título de mais quente pra Vênus 🥲🔥🪐\n\n☀️ Mercúrio é o menor planeta e o mais perto do Sol, a uns 58 milhões de km em média. É só um pouco maior que a nossa Lua (NASA).\n🔥 De dia, Mercúrio chega a 430 °C (NASA; Live Science).\n🌋 Vênus passa disso: chega a 480 °C (Live Science). Para a NASA, o título de planeta mais quente é de Vênus, por causa do ar denso.\n🫁 O ar de Vênus é uns 90 vezes mais denso que o da Terra e é quase só gás carbônico: um cobertor que prende o calor (Live Science).\n🥶 Mercúrio não tem atmosfera de verdade, só uma exosfera fininha. O calor vai embora pro espaço, e de noite ele cai pra −180 °C (NASA; Live Science).\n🏎️ É o planeta mais rápido: quase 47 km por segundo. Dá a volta no Sol em 88 dias (NASA).\n🌑 E Mercúrio não tem nenhuma lua (NASA).\nObs.: o Space.com dá 427 °C para o dia de Mercúrio e 462 °C de média para Vênus; usamos os números da NASA e da Live Science.\n\nQuem aí tem pena do Mercúrio? Deixa um like pra ele! 🥲 E você: preferia o forno de Vênus ou a noite gelada de Mercúrio? 👇\n\nFontes: NASA Science (\"Mercury: Facts\"); Live Science (\"Why is Venus hotter than Mercury, when Mercury is closer to the sun?\"); Space.com (\"How Hot is Mercury?\"); NASA Space Place (\"All About Mercury\").\n#ciencia #espaco #mercurio #venus #planetas #astronomia #sistemasolar #curiosidades #shorts #ese",
+  "thumb_arte": "conversa_mercurio",
+  "thumb_texto": "MERCÚRIO PERDEU|PRA VÊNUS?",
+  "cenas": [
+    {
+      "fala": "Mercúrio",
+      "narracao": "Vênus, eu sou o mais perto do Sol. O título de mais quente é meu!",
+      "quadro": "conversa",
+      "modo": "aberto",
+      "astros": [
+        [
+          "venus_brasa",
+          700,
+          760,
+          210,
+          "malicia",
+          [
+            -0.6,
+            0.4
+          ]
+        ],
+        [
+          "mercurio",
+          320,
+          1060,
+          140,
+          "raiva",
+          [
+            0.6,
+            -0.6
+          ]
+        ]
+      ],
+      "titulo": "QUEM É O MAIS QUENTE?",
+      "pilula": "fica até o fim pra ver quem ganha",
+      "cor": "vermelho",
+      "deriva": [
+        0,
+        0
+      ],
+      "fortes": [
+        "meu"
+      ],
+      "ceu_tema": "quente",
+      "impacto": true,
+      "thumb": true
+    },
+    {
+      "fala": "Vênus",
+      "narracao": "Perto, sim. Quente... nem tanto, querido.",
+      "quadro": "conversa",
+      "expr": "malicia",
+      "olhar": [
+        -0.4,
+        0.3
+      ],
+      "fortes": [
+        "nem tanto"
+      ],
+      "ceu_tema": "quente",
+      "quem": "venus_brasa"
+    },
+    {
+      "fala": "Mercúrio",
+      "narracao": "De dia, eu chego a 430 graus!",
+      "quadro": "conversa",
+      "modo": "aberto",
+      "astros": [
+        [
+          "mercurio",
+          540,
+          900,
+          290,
+          "raiva",
+          [
+            0,
+            0.3
+          ]
+        ]
+      ],
+      "titulo": "430 °C",
+      "pilula": "o lado de dia de Mercúrio",
+      "cor": "amarelo",
+      "deriva": [
+        0,
+        0
+      ],
+      "fortes": [
+        "430"
+      ],
+      "ceu_tema": "quente",
+      "calor": true,
+      "luz": true
+    },
+    {
+      "fala": "Vênus",
+      "narracao": "Fofo. Eu chego a 480.",
+      "quadro": "conversa",
+      "modo": "aberto",
+      "astros": [
+        [
+          "venus_brasa",
+          540,
+          900,
+          300,
+          "malicia",
+          [
+            0,
+            0.3
+          ]
+        ]
+      ],
+      "titulo": "480 °C",
+      "pilula": "Vênus: o planeta mais quente",
+      "cor": "vermelho",
+      "deriva": [
+        0,
+        0
+      ],
+      "fortes": [
+        "480"
+      ],
+      "ceu_tema": "quente",
+      "calor": true
+    },
+    {
+      "fala": "Mercúrio",
+      "narracao": "Como assim?! Eu tô mais perto!",
+      "quadro": "conversa",
+      "expr": "choque",
+      "olhar": [
+        0.4,
+        -0.3
+      ],
+      "fortes": [
+        "mais perto"
+      ],
+      "ceu_tema": "quente"
+    },
+    {
+      "fala": "Vênus",
+      "narracao": "Quem aí tem pena do Mercúrio? Deixa um like pra ele!",
+      "quadro": "conversa",
+      "expr": "feliz",
+      "olhar": [
+        0,
+        0.6
+      ],
+      "fortes": [
+        "like"
+      ],
+      "ceu_tema": "quente",
+      "quem": "venus_brasa"
+    },
+    {
+      "fala": "Vênus",
+      "narracao": "Meu ar, 90 vezes mais denso que o da Terra, prende o calor.",
+      "quadro": "conversa",
+      "modo": "aberto",
+      "astros": [
+        [
+          "venus_brasa",
+          540,
+          900,
+          290,
+          "fala",
+          [
+            0,
+            0.3
+          ]
+        ]
+      ],
+      "titulo": "90X MAIS DENSO",
+      "pilula": "quase só gás carbônico: um cobertor",
+      "cor": "amarelo",
+      "deriva": [
+        0,
+        0
+      ],
+      "fortes": [
+        "90"
+      ],
+      "ceu_tema": "quente",
+      "estufa": true
+    },
+    {
+      "fala": "Mercúrio",
+      "narracao": "Eu quase não tenho ar. Meu calor foge pro espaço.",
+      "quadro": "conversa",
+      "modo": "aberto",
+      "astros": [
+        [
+          "mercurio",
+          540,
+          900,
+          280,
+          "triste",
+          [
+            0,
+            0.4
+          ]
+        ]
+      ],
+      "titulo": "SEM COBERTOR",
+      "pilula": "só uma exosfera fininha",
+      "cor": "ciano",
+      "deriva": [
+        0,
+        0
+      ],
+      "fortes": [
+        "foge"
+      ],
+      "ceu_tema": "quente",
+      "calor": true
+    },
+    {
+      "fala": "Mercúrio",
+      "narracao": "De noite, eu caio pra 180 graus abaixo de zero!",
+      "quadro": "conversa",
+      "modo": "aberto",
+      "astros": [
+        [
+          "mercurio",
+          540,
+          900,
+          290,
+          "choque",
+          [
+            0,
+            0.3
+          ]
+        ]
+      ],
+      "titulo": "-180 °C",
+      "pilula": "a noite de Mercúrio",
+      "cor": "ciano",
+      "deriva": [
+        0,
+        0
+      ],
+      "fortes": [
+        "180"
+      ],
+      "ceu_tema": "quente",
+      "escuro": true
+    },
+    {
+      "fala": "Mercúrio",
+      "narracao": "Mas eu sou o mais rápido! Dou a volta no Sol em 88 dias.",
+      "quadro": "conversa",
+      "modo": "aberto",
+      "astros": [
+        [
+          "sol",
+          540,
+          920,
+          120,
+          null
+        ],
+        [
+          "mercurio",
+          540,
+          920,
+          80,
+          "feliz",
+          [
+            0,
+            0
+          ]
+        ]
+      ],
+      "titulo": "88 DIAS",
+      "pilula": "o mais rápido: quase 47 km por segundo",
+      "cor": "amarelo",
+      "deriva": [
+        0,
+        0
+      ],
+      "fortes": [
+        "88"
+      ],
+      "ceu_tema": "quente",
+      "orbitar": [
+        330,
+        190,
+        2
+      ]
+    },
+    {
+      "fala": "Vênus",
+      "narracao": "Rápido... e o menor planeta. Pouco maior que a Lua!",
+      "quadro": "conversa",
+      "modo": "aberto",
+      "astros": [
+        [
+          "mercurio",
+          380,
+          900,
+          200,
+          "triste",
+          [
+            0.6,
+            0
+          ]
+        ],
+        [
+          "lua",
+          780,
+          920,
+          150,
+          null
+        ]
+      ],
+      "titulo": "O MENOR PLANETA",
+      "pilula": "só um pouco maior que a nossa Lua",
+      "cor": "vermelho",
+      "deriva": [
+        0,
+        0
+      ],
+      "fortes": [
+        "menor"
+      ],
+      "ceu_tema": "quente"
+    },
+    {
+      "fala": "Mercúrio",
+      "narracao": "E você: preferia o forno de Vênus ou a minha noite gelada?",
+      "quadro": "conversa",
+      "expr": "malicia",
+      "olhar": [
+        0,
+        0.5
+      ],
+      "fortes": [
+        "forno",
+        "gelada"
+      ],
+      "ceu_tema": "quente"
+    }
+  ]
+}
