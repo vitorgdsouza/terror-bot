@@ -1,0 +1,50 @@
+name: Thumb na hora da publicação
+
+# Disparado no momento do agendamento: espera a hora exata em que o vídeo fica público e aplica a thumb na hora.
+on:
+  workflow_dispatch:
+    inputs:
+      video_id:
+        required: true
+      quando:
+        description: "publishAt (ISO, UTC)"
+        required: true
+      canal:
+        description: "terror ou esfr"
+        default: terror
+
+permissions:
+  contents: write
+  actions: write
+
+jobs:
+  thumb:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Instalar dependências
+        run: pip install -r requirements.txt
+      - name: Esperar a publicação e aplicar a thumb
+        env:
+          CANAL: ${{ inputs.canal == 'esfr' && 'esfr' || '' }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ inputs.canal == 'esfr' && secrets.YT_REFRESH_TOKEN_ESE || secrets.YT_REFRESH_TOKEN }}
+        run: |
+          git pull -q --rebase || true
+          python -m src.thumb_na_hora "${{ inputs.video_id }}" "${{ inputs.quando }}"
+      - name: Guardar
+        if: always()
+        run: |
+          git config user.name "bot-terror"
+          git config user.email "bot-terror@users.noreply.github.com"
+          git add data/agendados.json data/thumbs_feitas.json 2>/dev/null || true
+          git diff --cached --quiet && exit 0
+          git commit -m "Thumb aplicada na hora da publicação"
+          for t in 1 2 3; do git pull --rebase -X theirs --autostash && git push && exit 0; sleep 7; done

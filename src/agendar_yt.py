@@ -203,7 +203,16 @@ def _esperar_e_reaplicar(vid: str, quando: str, r: dict):
         return
     alvo = datetime.fromisoformat(quando.replace("Z", "+00:00")).timestamp()
     espera = alvo + 60 - time.time()
-    if espera > 40 * 60:
+    if espera > 40 * 60:                          # longe: um job próprio dorme até a hora exata (thumb-na-hora.yml)
+        try:
+            import requests
+            canal = "esfr" if (os.environ.get("CANAL") == "esfr" or r.get("canal") == "esfr") else "terror"
+            resp = requests.post(f"https://api.github.com/repos/{os.environ['GITHUB_REPOSITORY']}/actions/workflows/thumb-na-hora.yml/dispatches",
+                                 headers={"Authorization": f"Bearer {os.environ['GH_TOKEN']}", "Accept": "application/vnd.github+json"},
+                                 json={"ref": "main", "inputs": {"video_id": vid, "quando": quando, "canal": canal}}, timeout=30)
+            log(f"Thumb na hora agendada para {quando}: {resp.status_code}")
+        except Exception as e:
+            log(f"Não consegui agendar a thumb na hora ({e}); a reserva de hora em hora cobre")
         return
     if espera > 0:
         log(f"Esperando {int(espera)} s para o vídeo ficar público e reaplicar a thumb")

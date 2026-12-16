@@ -15,7 +15,7 @@ on:
 
 permissions:
   contents: write
-  actions: read
+  actions: write
 
 concurrency:
   group: fila-esfr
@@ -152,6 +152,7 @@ jobs:
       - name: Agendar direto no YouTube
         if: steps.prox.outputs.run_id != '' && github.event.inputs.acao == 'agendar'
         env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           TITULO_YOUTUBE: ${{ steps.prox.outputs.titulo_youtube }}
           LEGENDA_POST: ${{ steps.prox.outputs.legenda }}
           PUBLICAR_EM: ${{ github.event.inputs.texto }}
