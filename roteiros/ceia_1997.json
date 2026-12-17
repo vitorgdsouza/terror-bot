@@ -1,0 +1,410 @@
+{
+  "titulo": "A Fita da Ceia, 1997",
+  "tipo": "historia",
+  "serie": "A Fita da Ceia",
+  "parte": 2,
+  "final": true,
+  "estilo": "vhs",
+  "pixel": 6,
+  "data_fita": "DEZ 24 1997",
+  "hora_fita": [
+    23,
+    58,
+    0
+  ],
+  "protagonista": null,
+  "clima": "suspense",
+  "ritmo": 1.35,
+  "selo": "FITA 1997",
+  "pergunta_thumb": "Tem prato a mais na sua ceia?",
+  "trilha": "dark ambient drone hum",
+  "trilha_volume": 0.45,
+  "titulo_youtube": "O gato não deixava ninguém sentar no lugar do vô... a fita do Natal de 1997 📼 #shorts",
+  "legenda_post": "A Fita da Ceia, 1997 (Fitas de Natal, Ep. 2; história de ficção). Em 1996, o tio respondeu um assobio lá fora, e a fita mostrou dez na mesa. Um ano depois, a vó pôs um prato a mais: \"é pro seu vô\". O vô tinha partido antes da ceia de 96. O gato rosnava pra ponta, o garfo mudou de lugar entre um corte e outro, e lá fora assobiaram Noite Feliz. Ninguém respondeu. Não precisava. À meia-noite a câmera ficou sozinha... e o prato voltou vazio. O gato está bem. Na sua ceia, alguém põe um prato a mais? 👇 #analoghorror #vhs #natal #terror #gato",
+  "hashtags": [
+    "#analoghorror",
+    "#vhs",
+    "#natal",
+    "#terror",
+    "#gato"
+  ],
+  "resumo": "Fitas de Natal Ep. 2, continuação direta da Fita da Ceia de 1996 (1.069 views em 1 dia, melhor história do canal) para dom 20/12 18h47. Gancho no 1º segundo: carimbo NATAL 1997 | 23:58 e o gato chiando para a ponta vazia da mesa (mesmo quadro do Ep. 1). Só depois, em 3 frases curtas, o resumo do Ep. 1 (rebobina a fita: o tio respondeu o assobio; a fita mostrou dez). Em 1997 a vó põe um prato a mais 'pro seu vô' (que partiu em março de 96, cânone do Ep. 1); entre um corte e outro o garfo muda de lugar; o gato rosna para a ponta; a luz do terreiro apaga; lá fora assobiam Noite Feliz; ninguém responde, mas 'não precisava: ele já tinha sido convidado' (cânone do Assobiador: quem responde uma vez já chamou). Susto em esp_assobiador, com close novo no rosto (o Ep. 2 tem o mesmo antagonista da série; ele não aparece desde 15/12). À meia-noite todos vão se abraçar, a câmera fica sozinha na mesa e o prato volta vazio. Fecho volta ao 1º quadro (o gato chiando pro lugar vazio, loop) e pergunta. O Natal entra pelo carimbo da fita e pelo assobio, sem decoração. Gato sempre ileso; sem gore. 17 cenas, ~90 palavras, ritmo 1.35, alvo ~52 s (a Ceia teve 85 palavras = 52 s). Sem imagem nova: o banco não tem mesa posta com prato nem cadeira, então o 'lugar da ponta' é a mesa com toalha da cozinha da roça em close (como no Ep. 1).",
+  "cenas": [
+    {
+      "narracao": "O gato chiava pro lugar vazio.",
+      "cenario": "cozinha_fogao2",
+      "personagem": null,
+      "gato": {
+        "acao": "assustado",
+        "posicao": "direita",
+        "tamanho": "medio"
+      },
+      "foco": [
+        0.6,
+        0.8,
+        1.3
+      ],
+      "camera": "zoom_in",
+      "efeito": "luz_piscando",
+      "texto_tela": "NATAL 1997 | 23:58",
+      "som": {
+        "busca": [
+          "cat hissing",
+          "cat hiss"
+        ],
+        "palavra": "chiava"
+      }
+    },
+    {
+      "narracao": "Um ano depois.",
+      "cenario": "tv_estatica2",
+      "personagem": null,
+      "camera": "zoom_in",
+      "efeito": "tv_chiando",
+      "texto_tela": "<< REW | FITA 2",
+      "som": {
+        "busca": [
+          "vcr rewind",
+          "vhs tape static"
+        ],
+        "palavra": "ano"
+      }
+    },
+    {
+      "narracao": "Em 96, o tio respondeu um assobio.",
+      "cenario": "terreiro_noite",
+      "personagem": null,
+      "camera": "pan_direita",
+      "texto_tela": "NATAL 1996",
+      "data_fita": "DEZ 24 1996",
+      "hora_fita": [
+        23,
+        47,
+        0
+      ],
+      "som": {
+        "busca": [
+          "human whistling",
+          "whistle"
+        ],
+        "palavra": "assobio"
+      }
+    },
+    {
+      "narracao": "Na fita, eram dez.",
+      "cenario": "tv_estatica",
+      "personagem": null,
+      "foco": [
+        0.68,
+        0.46,
+        1.8
+      ],
+      "camera": "zoom_in",
+      "efeito": "tv_chiando",
+      "texto_tela": "PAUSE",
+      "data_fita": "DEZ 24 1996",
+      "hora_fita": [
+        23,
+        52,
+        0
+      ],
+      "som": {
+        "busca": [
+          "vhs tape static",
+          "static noise"
+        ],
+        "palavra": "dez"
+      }
+    },
+    {
+      "narracao": "Em 97, a vó pôs um prato extra.",
+      "cenario": "cozinha_fogao",
+      "personagem": null,
+      "foco": [
+        0.85,
+        0.5,
+        1.8
+      ],
+      "camera": "zoom_in",
+      "texto_tela": "NATAL 1997 | 23:41",
+      "hora_fita": [
+        23,
+        41,
+        0
+      ],
+      "som": {
+        "busca": [
+          "plate on table",
+          "wooden table creak"
+        ],
+        "palavra": "prato"
+      }
+    },
+    {
+      "narracao": "\"É pro seu vô\", disse a vó.",
+      "cenario": "quarto_roca",
+      "personagem": null,
+      "foco": [
+        0.35,
+        0.72,
+        1.5
+      ],
+      "camera": "zoom_in",
+      "efeito": "luz_piscando",
+      "som": {
+        "busca": [
+          "creepy whisper",
+          "woman whisper"
+        ],
+        "palavra": "vô"
+      }
+    },
+    {
+      "narracao": "Num corte, o garfo mexeu.",
+      "cenario": "cozinha_fogao3",
+      "personagem": null,
+      "foco": [
+        0.88,
+        0.5,
+        2.2
+      ],
+      "chacoalha": true,
+      "camera": "zoom_in",
+      "efeito": "tv_chiando",
+      "texto_tela": "23:49",
+      "hora_fita": [
+        23,
+        49,
+        0
+      ],
+      "som": {
+        "busca": [
+          "fork clink plate",
+          "cutlery clink"
+        ],
+        "palavra": "garfo"
+      }
+    },
+    {
+      "narracao": "O gato rosnava pra ponta.",
+      "cenario": "cozinha_fogao2",
+      "personagem": null,
+      "gato": {
+        "acao": "escondido",
+        "posicao": "direita",
+        "tamanho": "medio"
+      },
+      "foco": [
+        0.6,
+        0.78,
+        1.35
+      ],
+      "camera": "zoom_in",
+      "efeito": "luz_piscando",
+      "som": {
+        "busca": [
+          "angry cat hiss growl",
+          "cat hiss angry"
+        ],
+        "palavra": "rosnava"
+      }
+    },
+    {
+      "narracao": "A luz do terreiro apagou.",
+      "cenario": "terreiro_noite",
+      "personagem": null,
+      "foco": [
+        0.25,
+        0.45,
+        1.5
+      ],
+      "camera": "zoom_in",
+      "efeito": "luz_piscando",
+      "texto_tela": "23:55",
+      "hora_fita": [
+        23,
+        55,
+        0
+      ],
+      "som": {
+        "busca": [
+          "light switch click",
+          "low eerie drone hit"
+        ],
+        "palavra": "apagou"
+      }
+    },
+    {
+      "narracao": "Lá fora, assobiaram Noite Feliz.",
+      "cenario": "janela",
+      "personagem": null,
+      "camera": "zoom_in",
+      "efeito": "luz_piscando",
+      "texto_tela": "23:58",
+      "hora_fita": [
+        23,
+        58,
+        0
+      ],
+      "som": {
+        "busca": [
+          "eerie whistle in the woods",
+          "human whistling"
+        ],
+        "palavra": "assobiaram"
+      }
+    },
+    {
+      "narracao": "Ninguém respondeu. Não precisava.",
+      "cenario": "floresta_noite",
+      "personagem": null,
+      "camera": "zoom_in",
+      "som": {
+        "busca": [
+          "cold wind howling",
+          "wind howling"
+        ],
+        "palavra": "precisava"
+      }
+    },
+    {
+      "narracao": "Ele já tinha sido convidado.",
+      "cenario": "esp_assobiador",
+      "personagem": null,
+      "foco": [
+        0.62,
+        0.42,
+        1.6
+      ],
+      "camera": "zoom_in",
+      "efeito": "tremor",
+      "thumb": true,
+      "pausa_extra": 0.4,
+      "som": {
+        "busca": "horror stinger hit",
+        "palavra": "convidado"
+      }
+    },
+    {
+      "narracao": "Meia-noite. Todos foram se abraçar.",
+      "cenario": "cozinha_fogao",
+      "personagem": null,
+      "foco": [
+        0.6,
+        0.55,
+        1.2
+      ],
+      "camera": "pan_direita",
+      "texto_tela": "00:00",
+      "data_fita": "DEZ 25 1997",
+      "hora_fita": [
+        0,
+        0,
+        0
+      ],
+      "som": {
+        "busca": [
+          "fireworks distant",
+          "church bell"
+        ],
+        "palavra": "Meia-noite"
+      }
+    },
+    {
+      "narracao": "A câmera ficou sozinha.",
+      "cenario": "tv_estatica",
+      "personagem": null,
+      "foco": [
+        0.68,
+        0.46,
+        1.5
+      ],
+      "camera": "parada",
+      "efeito": "tv_chiando",
+      "texto_tela": "REC | 00:01",
+      "data_fita": "DEZ 25 1997",
+      "hora_fita": [
+        0,
+        1,
+        0
+      ],
+      "som": {
+        "busca": [
+          "slow breathing close to microphone",
+          "heavy breathing creepy"
+        ],
+        "palavra": "sozinha"
+      }
+    },
+    {
+      "narracao": "Na volta, o prato estava vazio.",
+      "cenario": "cozinha_fogao3",
+      "personagem": null,
+      "foco": [
+        0.88,
+        0.5,
+        2.4
+      ],
+      "camera": "zoom_in",
+      "efeito": "tremor",
+      "texto_tela": "00:03",
+      "data_fita": "DEZ 25 1997",
+      "hora_fita": [
+        0,
+        3,
+        0
+      ],
+      "som": {
+        "busca": [
+          "deep cinematic boom impact",
+          "low eerie drone hit"
+        ],
+        "palavra": "vazio"
+      }
+    },
+    {
+      "narracao": "E o gato chiava pro lugar vazio.",
+      "cenario": "cozinha_fogao2",
+      "personagem": null,
+      "gato": {
+        "acao": "assustado",
+        "posicao": "direita",
+        "tamanho": "medio"
+      },
+      "foco": [
+        0.6,
+        0.8,
+        1.3
+      ],
+      "camera": "zoom_in",
+      "efeito": "luz_piscando",
+      "texto_tela": "00:03",
+      "data_fita": "DEZ 25 1997",
+      "hora_fita": [
+        0,
+        3,
+        0
+      ],
+      "som": {
+        "busca": [
+          "cat hissing",
+          "cat hiss"
+        ],
+        "palavra": "chiava"
+      }
+    },
+    {
+      "narracao": "Na sua ceia, tem prato a mais?",
+      "cenario": "tv_estatica2",
+      "personagem": null,
+      "camera": "zoom_in",
+      "efeito": "tv_chiando",
+      "corte_preto": true,
+      "texto_tela": "TEM PRATO A MAIS NA SUA CEIA?",
+      "som": {
+        "busca": "vhs tape static",
+        "palavra": "ceia"
+      }
+    }
+  ]
+}
