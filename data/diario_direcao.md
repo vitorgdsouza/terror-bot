@@ -1361,3 +1361,11 @@
 - **Mesa do Gerente:** sem mudança (nada entrou na fila nesta rodada).
 - **Aviso no Telegram:** não precisou.
 - **Para a rodada das 07h23 de amanhã:** segue o plano da manhã (agendar CAM Quarto e Turno Ep. 2 cedo; produzir seg 21/12, isca + protocolo; olhar a CAM Quarto).
+
+## 17/12 (15h53): rodada de produção (Revisor + Publicador)
+- **Revisor:** nenhum render novo de terror para conferir. Os últimos runs de terror do `refazer-video.yml` (Babá, run 50036320780, e Ceia 1997, run 50038067107) já foram conferidos às 07h23 e estão na fila (nº 80 e 81). Os runs seguintes são do outro canal; não mexi neles. Nada rodando. O nº 29 (longo) segue "renderizando" só no registro (saiu em 11/12).
+- **Vetos do Vitor:** nenhum (nada com status "refazer").
+- **Publicador:** as duas faixas de hoje estão agendadas (Fita do Sótão 11h47, Protocolo da Janela 18h47; o job da thumb na hora exata está rodando). A fila tem 6 itens e cobre sex 18 a dom 20/12 (CAM Quarto + Turno Ep. 2; CAM Corredor + Guarda-Roupa; Babá + Ceia 1997). Não há roteiro pendente nem aprovado sem render.
+- **Mesa do Gerente:** sem mudança (nada entrou na fila).
+- **Aviso no Telegram:** não precisou.
+- **Para a rodada das 07h23 de amanhã:** agendar CAM Quarto e Turno Ep. 2 cedo; produzir seg 21/12 (isca + protocolo); olhar os números da CAM Quarto (risco do cachorro).
