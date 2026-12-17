@@ -1,15 +1,6 @@
 {
  "itens": [
   {
-   "run_id": "49544291652",
-   "titulo": "E se Urano contasse pra Terra por que vive deitado?",
-   "titulo_youtube": "URANO vive DEITADO? 🥲🪐 #shorts",
-   "legenda": "Urano contou pra Terra que vive deitado… e quem pode ter derrubado ele 🥲🪐\n\n🔄 Urano é o único planeta com o equador quase em ângulo reto com a órbita: o eixo tem uns 98° (97,77°). Ele gira de lado, como uma bola rolando em volta do Sol (NASA; Universe Today; LPL/Univ. do Arizona).\n📅 Uma volta em volta do Sol, o ano de Urano, leva cerca de 84 anos da Terra (NASA).\n☀️🌑 Por isso cada polo passa 42 anos seguidos no sol e depois 42 anos no escuro (Museum of Science, Boston; Universe Today).\n💥 A explicação mais aceita é uma batida com um corpo do tamanho da Terra, há muito tempo. É hipótese, não certeza (NASA; Museum of Science).\n↩️ Urano gira ao contrário da maioria dos planetas. Só ele e Vênus fazem isso (NASA).\n🥶 O ar de Urano chega a −224 °C (49 K): em alguns lugares, é mais frio que Netuno (NASA).\n🛰️ Só uma sonda passou por lá: a Voyager 2, em 1986 (Universe Today; Museum of Science).\nObs.: a NASA dá 97,77°; outras fontes arredondam para 98°. Pela convenção da UAI, o mesmo eixo aparece como 82° com giro ao contrário (Museum of Science).\n\nQuem aí quer abraçar o Urano? Deixa um like pra ele! 🥲 E você: girar deitado é defeito ou estilo? 👇\n\nFontes: NASA Science (\"Uranus: Facts\"); Universe Today (\"Why is Uranus on its Side?\"); Museum of Science, Boston (\"Planetary Profile: Unusual Uranus\"); Lunar and Planetary Laboratory, Univ. of Arizona (\"Uranus\").\n#ciencia #espaco #urano #planetas #astronomia #sistemasolar #curiosidades #shorts #ese",
-   "tipo": "historia",
-   "adicionado": "2026-12-15 10:12",
-   "roteiro": "roteiros/esfr/esfr_68_urano_conversa.json"
-  },
-  {
    "run_id": "49800673819",
    "titulo": "E se Mercúrio brigasse com Vênus pelo título de planeta mais quente?",
    "titulo_youtube": "MERCÚRIO perdeu o título pra VÊNUS? 🥲🔥 #shorts",
@@ -794,6 +785,16 @@
    "roteiro": "roteiros/esfr/esfr_74_europa.json",
    "postado_em": "2026-12-17 19:17",
    "obs": "AGENDADO direto no YouTube (id VZeG4j_Jn5A), sai às 16h17"
+  },
+  {
+   "run_id": "49544291652",
+   "titulo": "E se Urano contasse pra Terra por que vive deitado?",
+   "titulo_youtube": "URANO vive DEITADO? 🥲🪐 #shorts",
+   "legenda": "Urano contou pra Terra que vive deitado… e quem pode ter derrubado ele 🥲🪐\n\n🔄 Urano é o único planeta com o equador quase em ângulo reto com a órbita: o eixo tem uns 98° (97,77°). Ele gira de lado, como uma bola rolando em volta do Sol (NASA; Universe Today; LPL/Univ. do Arizona).\n📅 Uma volta em volta do Sol, o ano de Urano, leva cerca de 84 anos da Terra (NASA).\n☀️🌑 Por isso cada polo passa 42 anos seguidos no sol e depois 42 anos no escuro (Museum of Science, Boston; Universe Today).\n💥 A explicação mais aceita é uma batida com um corpo do tamanho da Terra, há muito tempo. É hipótese, não certeza (NASA; Museum of Science).\n↩️ Urano gira ao contrário da maioria dos planetas. Só ele e Vênus fazem isso (NASA).\n🥶 O ar de Urano chega a −224 °C (49 K): em alguns lugares, é mais frio que Netuno (NASA).\n🛰️ Só uma sonda passou por lá: a Voyager 2, em 1986 (Universe Today; Museum of Science).\nObs.: a NASA dá 97,77°; outras fontes arredondam para 98°. Pela convenção da UAI, o mesmo eixo aparece como 82° com giro ao contrário (Museum of Science).\n\nQuem aí quer abraçar o Urano? Deixa um like pra ele! 🥲 E você: girar deitado é defeito ou estilo? 👇\n\nFontes: NASA Science (\"Uranus: Facts\"); Universe Today (\"Why is Uranus on its Side?\"); Museum of Science, Boston (\"Planetary Profile: Unusual Uranus\"); Lunar and Planetary Laboratory, Univ. of Arizona (\"Uranus\").\n#ciencia #espaco #urano #planetas #astronomia #sistemasolar #curiosidades #shorts #ese",
+   "tipo": "historia",
+   "adicionado": "2026-12-15 10:12",
+   "roteiro": "roteiros/esfr/esfr_68_urano_conversa.json",
+   "postado_em": "2026-12-17 23:18"
   }
  ]
 }

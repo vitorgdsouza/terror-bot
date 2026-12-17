@@ -20716,5 +20716,405 @@
    ]
   },
   "thumb_reaplicada": true
+ },
+ {
+  "id": "wQ65Vm5OFeU",
+  "publicar_em": "2026-12-17T23:17:00Z",
+  "canal": "esfr",
+  "roteiro": {
+   "formato": "voce",
+   "paleta": "ciencia",
+   "parte": "E SE...",
+   "tipo": "conversa",
+   "serie": "Os astros conversam",
+   "clima": "curioso",
+   "voz": "Puck",
+   "estilo_dialogo": "conversa",
+   "legenda_topo": true,
+   "canal": "esfr",
+   "trilha": "propria",
+   "trilha_volume": 0.22,
+   "tomadas": 2,
+   "falantes": {
+    "Terra": "Puck",
+    "Urano": "Sadachbia"
+   },
+   "trilha_estilo": "orbita",
+   "titulo": "E se Urano contasse pra Terra por que vive deitado?",
+   "titulo_youtube": "URANO vive DEITADO? 🥲🪐 #shorts",
+   "legenda_post": "Urano contou pra Terra que vive deitado… e quem pode ter derrubado ele 🥲🪐\n\n🔄 Urano é o único planeta com o equador quase em ângulo reto com a órbita: o eixo tem uns 98° (97,77°). Ele gira de lado, como uma bola rolando em volta do Sol (NASA; Universe Today; LPL/Univ. do Arizona).\n📅 Uma volta em volta do Sol, o ano de Urano, leva cerca de 84 anos da Terra (NASA).\n☀️🌑 Por isso cada polo passa 42 anos seguidos no sol e depois 42 anos no escuro (Museum of Science, Boston; Universe Today).\n💥 A explicação mais aceita é uma batida com um corpo do tamanho da Terra, há muito tempo. É hipótese, não certeza (NASA; Museum of Science).\n↩️ Urano gira ao contrário da maioria dos planetas. Só ele e Vênus fazem isso (NASA).\n🥶 O ar de Urano chega a −224 °C (49 K): em alguns lugares, é mais frio que Netuno (NASA).\n🛰️ Só uma sonda passou por lá: a Voyager 2, em 1986 (Universe Today; Museum of Science).\nObs.: a NASA dá 97,77°; outras fontes arredondam para 98°. Pela convenção da UAI, o mesmo eixo aparece como 82° com giro ao contrário (Museum of Science).\n\nQuem aí quer abraçar o Urano? Deixa um like pra ele! 🥲 E você: girar deitado é defeito ou estilo? 👇\n\nFontes: NASA Science (\"Uranus: Facts\"); Universe Today (\"Why is Uranus on its Side?\"); Museum of Science, Boston (\"Planetary Profile: Unusual Uranus\"); Lunar and Planetary Laboratory, Univ. of Arizona (\"Uranus\").\n#ciencia #espaco #urano #planetas #astronomia #sistemasolar #curiosidades #shorts #ese",
+   "thumb_arte": "conversa_urano",
+   "thumb_texto": "URANO VIVE|DEITADO?",
+   "cenas": [
+    {
+     "fala": "Urano",
+     "narracao": "Terra, eu giro deitado. E vou contar quem me derrubou!",
+     "quadro": "conversa",
+     "modo": "aberto",
+     "astros": [
+      [
+       "terra",
+       290,
+       1060,
+       130,
+       "choque",
+       [
+        0.6,
+        -0.6
+       ]
+      ],
+      [
+       "urano",
+       620,
+       760,
+       250,
+       "triste",
+       [
+        -0.6,
+        0.4
+       ]
+      ]
+     ],
+     "titulo": "URANO DEITADO?",
+     "pilula": "fica até o fim pra saber quem derrubou",
+     "cor": "vermelho",
+     "deriva": [
+      0,
+      0
+     ],
+     "fortes": [
+      "derrubou"
+     ],
+     "ceu_tema": "gelo",
+     "eixos": [
+      [
+       1,
+       98
+      ]
+     ],
+     "impacto": true,
+     "thumb": true
+    },
+    {
+     "fala": "Terra",
+     "narracao": "Deitado?! Urano, todo mundo gira em pé!",
+     "quadro": "conversa",
+     "expr": "choque",
+     "olhar": [
+      0.5,
+      -0.3
+     ],
+     "fortes": [
+      "Deitado"
+     ],
+     "ceu_tema": "gelo"
+    },
+    {
+     "fala": "Urano",
+     "narracao": "Meu eixo tem quase 98 graus. Eu giro de lado.",
+     "quadro": "conversa",
+     "modo": "aberto",
+     "astros": [
+      [
+       "urano",
+       540,
+       900,
+       300,
+       "fala",
+       [
+        0,
+        0.3
+       ]
+      ]
+     ],
+     "titulo": "98°",
+     "pilula": "o único planeta que gira quase de lado",
+     "cor": "amarelo",
+     "deriva": [
+      0,
+      0
+     ],
+     "fortes": [
+      "98"
+     ],
+     "ceu_tema": "gelo",
+     "eixos": [
+      [
+       0,
+       98
+      ]
+     ]
+    },
+    {
+     "fala": "Urano",
+     "narracao": "Meu ano dura 84 anos seus.",
+     "quadro": "conversa",
+     "modo": "aberto",
+     "astros": [
+      [
+       "urano",
+       760,
+       900,
+       190,
+       "tedio",
+       [
+        -0.6,
+        0
+       ]
+      ]
+     ],
+     "titulo": "84 ANOS",
+     "pilula": "o ano de Urano, em anos da Terra",
+     "cor": "ciano",
+     "deriva": [
+      0,
+      0
+     ],
+     "fortes": [
+      "84"
+     ],
+     "ceu_tema": "gelo",
+     "orbita": true
+    },
+    {
+     "fala": "Urano",
+     "narracao": "Então cada polo fica 42 anos virado pro Sol...",
+     "quadro": "conversa",
+     "modo": "aberto",
+     "astros": [
+      [
+       "urano",
+       640,
+       900,
+       270,
+       "feliz",
+       [
+        -0.6,
+        0
+       ]
+      ]
+     ],
+     "titulo": "42 ANOS DE DIA",
+     "pilula": "o polo virado pro Sol não vê a noite",
+     "cor": "amarelo",
+     "deriva": [
+      0,
+      0
+     ],
+     "fortes": [
+      "42"
+     ],
+     "ceu_tema": "gelo",
+     "luz": true,
+     "eixos": [
+      [
+       0,
+       98
+      ]
+     ]
+    },
+    {
+     "fala": "Urano",
+     "narracao": "...e depois, 42 anos no escuro.",
+     "quadro": "conversa",
+     "modo": "aberto",
+     "astros": [
+      [
+       "urano",
+       600,
+       900,
+       270,
+       "triste",
+       [
+        0.4,
+        0.4
+       ]
+      ]
+     ],
+     "titulo": "42 ANOS DE NOITE",
+     "pilula": "e o outro polo fica no inverno escuro",
+     "cor": "ciano",
+     "deriva": [
+      0,
+      0
+     ],
+     "fortes": [
+      "escuro"
+     ],
+     "ceu_tema": "gelo",
+     "escuro": true
+    },
+    {
+     "fala": "Terra",
+     "narracao": "Quem aí quer abraçar o Urano? Deixa um like pra ele!",
+     "quadro": "conversa",
+     "expr": "triste",
+     "olhar": [
+      0,
+      0.6
+     ],
+     "fortes": [
+      "like"
+     ],
+     "ceu_tema": "gelo"
+    },
+    {
+     "fala": "Terra",
+     "narracao": "Mas Urano... quem te derrubou?",
+     "quadro": "conversa",
+     "expr": "triste",
+     "olhar": [
+      0.4,
+      -0.3
+     ],
+     "fortes": [
+      "derrubou"
+     ],
+     "ceu_tema": "gelo"
+    },
+    {
+     "fala": "Urano",
+     "narracao": "A hipótese: uma pancada de algo do seu tamanho.",
+     "quadro": "conversa",
+     "modo": "aberto",
+     "astros": [
+      [
+       "urano",
+       400,
+       930,
+       260,
+       "choque",
+       [
+        0.6,
+        -0.4
+       ]
+      ]
+     ],
+     "titulo": "DO TAMANHO DA TERRA",
+     "pilula": "uma batida há muito tempo (hipótese)",
+     "cor": "vermelho",
+     "deriva": [
+      0,
+      0
+     ],
+     "fortes": [
+      "tamanho"
+     ],
+     "ceu_tema": "gelo",
+     "batida": [
+      1180,
+      380,
+      120
+     ],
+     "impacto": true
+    },
+    {
+     "fala": "Terra",
+     "narracao": "Do meu tamanho?! Não fui eu, tá?",
+     "quadro": "conversa",
+     "expr": "choque",
+     "olhar": [
+      0.3,
+      -0.5
+     ],
+     "fortes": [
+      "Não fui eu"
+     ],
+     "ceu_tema": "gelo"
+    },
+    {
+     "fala": "Urano",
+     "narracao": "E eu ainda giro ao contrário. Só eu e Vênus.",
+     "quadro": "conversa",
+     "modo": "aberto",
+     "astros": [
+      [
+       "urano",
+       540,
+       900,
+       280,
+       "malicia",
+       [
+        0,
+        0.3
+       ]
+      ]
+     ],
+     "titulo": "AO CONTRÁRIO",
+     "pilula": "só Urano e Vênus giram assim",
+     "cor": "amarelo",
+     "deriva": [
+      0,
+      0
+     ],
+     "fortes": [
+      "contrário"
+     ],
+     "ceu_tema": "gelo",
+     "giro": true
+    },
+    {
+     "fala": "Urano",
+     "narracao": "Meu ar chega a 224 graus abaixo de zero.",
+     "quadro": "conversa",
+     "modo": "aberto",
+     "astros": [
+      [
+       "urano",
+       540,
+       900,
+       290,
+       "choque",
+       [
+        0,
+        0.4
+       ]
+      ]
+     ],
+     "titulo": "-224 °C",
+     "pilula": "em alguns lugares, mais frio que Netuno",
+     "cor": "ciano",
+     "deriva": [
+      0,
+      0
+     ],
+     "fortes": [
+      "224"
+     ],
+     "ceu_tema": "gelo",
+     "escuro": true
+    },
+    {
+     "fala": "Terra",
+     "narracao": "Urano, você é muito diferentão!",
+     "quadro": "conversa",
+     "expr": "feliz",
+     "olhar": [
+      0.4,
+      -0.2
+     ],
+     "fortes": [
+      "diferentão"
+     ],
+     "ceu_tema": "gelo"
+    },
+    {
+     "fala": "Urano",
+     "narracao": "E você: girar deitado é defeito ou estilo?",
+     "quadro": "conversa",
+     "expr": "malicia",
+     "olhar": [
+      0,
+      0.5
+     ],
+     "fortes": [
+      "defeito",
+      "estilo"
+     ],
+     "ceu_tema": "gelo"
+    }
+   ]
+  },
+  "thumb_reaplicada": true
  }
 ]
