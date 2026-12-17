@@ -60,7 +60,8 @@
       "quadro": "mar_leite",
       "modo": "area",
       "ate": 100000,
-      "medida": "DO TAMANHO DA ISLÂNDIA"
+      "medida": "DO TAMANHO DA ISLÂNDIA",
+      "fixo": true
     },
     {
       "narracao": "E um veleiro de 16 metros passou bem no meio.",

@@ -71,7 +71,7 @@ Ciência (paleta "ciencia", canal E Se Fosse Real?):
   son_doong    Son Doong (Vietnã), a maior caverna do mundo; você no salão com a selva e a nuvem ("pergunta"); modos "mapa", "entrada", "equipe", "altura", "predio" ("ate"), "aviao", "selva", "nuvem" ("explica"), "muralha"; "medida"
   pedras       as pedras que andam sozinhas (Racetrack Playa, Vale da Morte); você no lago seco e a pedra deslizando ("pergunta"); modos "mapa", "cima", "rastro", "ninguem", "teorias" ("itens"), "gps" ("ate"), "espera" ("ate" anos), "data", "lagoa", "gelo", "placas", "empurra"; "medida"
   europa       Europa, a lua de Júpiter com oceano escondido; você no gelo com Júpiter no céu ("pergunta"); modos "tamanho", "corte" ("camada": gelo | oceano, "sub"), "agua", "mare" ("calor"), "pluma", "data" ("de", "ate"), "sonda" ("ate"); "medida"
-  mar_leite    o "mar de leite" (o oceano aceso à noite por bactérias); você no veleiro no mar brilhando ("pergunta", "acende"); modos "lenda" ("carimbo"), "diario" ("ano", "frase"), "registros" ("ate"), "satelite", "area" ("ate" km²), "iate" ("ate" horas), "fundo" ("ate" metros), "balde", "bacterias", "lua", "foto"; "medida"
+  mar_leite    o "mar de leite" (o oceano aceso à noite por bactérias); você no veleiro no mar brilhando ("pergunta", "acende"); modos "lenda" ("carimbo"), "diario" ("ano", "frase"), "registros" ("ate"), "satelite", "area" ("ate" km²; "fixo": já cheia), "iate" ("ate" horas), "fundo" ("ate" metros), "balde", "bacterias", "lua", "foto"; "medida"
   tornado      o tornado mais largo já registrado (El Reno, Oklahoma, 2013); você na planície e o funil vindo ("pergunta"); modos "mapa", "cresce", "largura" ("campos" + "ate"), "radar", "curva", "estrada", "nota" ("de"/"para"), "campo", "recorde"; "medida"
 Em qualquer cena: "foco": [x, y, zoom] (close fixo), "seguir": true (close acompanhando quem cai, no terra_corte), "alerta": true (borda vermelha piscando), "susto": true (tremor), "texto_topo": "aviso no alto".
 """
@@ -12848,8 +12848,8 @@ def _mar_leite(img, cena, t, dur, n, p):
             rnd = random.Random(19700 + k)
             x, y = rnd.random() * W, rnd.random() * H
             d.arc((x - 80, y - 10, x + 80, y + 10), 200, 340, fill=(30, 60, 90), width=3)
-        g = _suave(u / 0.75)
-        cx, cy = W * 0.5, H * 0.46
+        g = 1.0 if cena.get("fixo") else _suave(u / 0.75)
+        cx, cy = W * 0.5, H * 0.42
         pts = []
         for k in range(48):
             a = k / 48 * 2 * math.pi
@@ -12861,7 +12861,8 @@ def _mar_leite(img, cena, t, dur, n, p):
         d.polygon(pts, fill=(196, 250, 224, 230))
         num = int(cena.get("ate", 100000) * g)
         txt = f"{num:,}".replace(",", ".") + " KM²"
-        _centro_texto(d, W * 0.5, H * 0.46, txt, _f(96), (20, 60, 70))
+        d.rounded_rectangle((W * 0.1, H * 0.6, W * 0.9, H * 0.69), radius=30, fill=(8, 18, 46, 220))
+        _centro_texto(d, W * 0.5, H * 0.645, txt, _f(110), p["acento"])
     elif modo == "iate":
         d = _mar_brilho(img, d, horiz, t, 1.0)
         x = W * (0.1 + 0.8 * u)
