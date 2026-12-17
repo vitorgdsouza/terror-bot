@@ -30,7 +30,7 @@
   "resumo": "Isca de câmera de cômodo (babá eletrônica, VHS/CFTV dentro da casa) para dom 20/12 11h47 (pauta 17/12: CAM Pet 71% e Porão 59% = bicho encarando um buraco da casa; Natal só pelo SOM, sem árvore, porque a CAM Sala com árvore fez 9). 1º quadro: a gata arrepiada encarando o vão preto do armário (cenário armario), carimbo BABÁ ELETRÔNICA | 03:03. Logo em seguida o berço vazio (o bebê dorme com os pais, nunca em risco). Pela babá alguém cantarola Noite Feliz (domínio público, só o som, sem letra); o armário abre mais um dedo (close no vão); a gata sopra e foge ilesa; susto em poco_sorriso num close só de breu, olhos e sorriso (o vão do armário), com som_especial false. A voz chama a dona pelo nome; virada: a gata está no colo dela... e um miado sai da babá no quarto vazio (imitador, tema mais forte do gênero). Fecha na mesma imagem do armário sem a gata (loop) com 'Você ia lá ver?'. Puxa A Fita da Ceia, 1997 (18h47). 9 cenas, ~52 palavras, ritmo 1.45, alvo ~21 s.",
   "cenas": [
     {
-      "narracao": "A gata encarava o armário do quarto vazio.",
+      "narracao": "A gata encarava o armário do bebê.",
       "cenario": "armario",
       "personagem": null,
       "gato": {
@@ -120,9 +120,9 @@
       "cenario": "corredor",
       "personagem": null,
       "gato": {
-        "acao": "correndo",
+        "acao": "assustado",
         "posicao": "centro",
-        "tamanho": "medio"
+        "tamanho": "perto"
       },
       "camera": "zoom_in",
       "texto_tela": "CORREDOR | 03:04",
@@ -132,7 +132,12 @@
           "cat hissing"
         ],
         "palavra": "soprou"
-      }
+      },
+      "foco": [
+        0.5,
+        0.78,
+        1.4
+      ]
     },
     {
       "narracao": "No escuro, um sorriso.",
@@ -140,7 +145,7 @@
       "personagem": null,
       "foco": [
         0.555,
-        0.68,
+        0.7,
         4.6
       ],
       "camera": "zoom_in",
@@ -154,7 +159,7 @@
       "som_especial": false
     },
     {
-      "narracao": "Aí a voz chamou meu nome.",
+      "narracao": "Chamou meu nome.",
       "cenario": "quarto_porta_fechada",
       "personagem": null,
       "foco": [
@@ -184,7 +189,6 @@
       },
       "camera": "zoom_in",
       "efeito": "tremor",
-      "pausa_extra": 0.3,
       "som": {
         "busca": [
           "cat purring"
@@ -193,7 +197,7 @@
       }
     },
     {
-      "narracao": "Então quem miou agora? Você ia ver?",
+      "narracao": "Então quem miou? Você ia lá ver?",
       "cenario": "armario",
       "personagem": null,
       "foco": [
