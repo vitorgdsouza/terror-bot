@@ -1,15 +1,6 @@
 {
  "itens": [
   {
-   "run_id": "49806878605",
-   "titulo": "E se você mergulhasse no oceano escondido de Europa?",
-   "titulo_youtube": "Essa LUA tem MAIS QUE O DOBRO da água dos OCEANOS da Terra 🧊🌊 #shorts",
-   "legenda": "Debaixo do gelo de uma lua de Júpiter pode existir mais água do que em todos os oceanos da Terra juntos 🧊🌊🪐\n\n🌕 Europa é uma lua de Júpiter com uns 3.100 km de diâmetro: cerca de 90% do tamanho da nossa Lua (NASA).\n🧊 A casca de gelo deve ter de 15 a 25 km de espessura (NASA; estimativas).\n🌊 Embaixo, um oceano de uns 60 a 150 km de fundura (NASA; estimativas), com mais que o dobro da água de todos os oceanos da Terra juntos (NASA; JPL).\n🔥 Por que não congela? Ao girar em volta de Júpiter, Europa é apertada e solta pela gravidade do planeta, e esse vai e vem esquenta o interior (NASA; JPL).\n💨 Há sinais de que Europa pode estar soltando água no espaço em jatos, mas isso ainda não foi confirmado (NASA; JPL).\n🛰️ A sonda Europa Clipper foi lançada em 14/10/2024 e chega a Júpiter em abril de 2030. Vai fazer umas 50 passagens por Europa, algumas a só 25 km da superfície (NASA).\n\nVocê teria coragem de mergulhar nesse oceano escuro? 👇\n\nFontes: NASA Science (\"Europa Up Close\"; \"Europa Clipper: Mission FAQ\"); NASA JPL (\"Europa Clipper press kit: Science\").\n#ciencia #espaco #europa #jupiter #oceano #astronomia #curiosidades #shorts #ese",
-   "tipo": "historia",
-   "adicionado": "2026-12-16 10:28",
-   "roteiro": "roteiros/esfr/esfr_74_europa.json"
-  },
-  {
    "run_id": "49544291652",
    "titulo": "E se Urano contasse pra Terra por que vive deitado?",
    "titulo_youtube": "URANO vive DEITADO? 🥲🪐 #shorts",
@@ -792,6 +783,16 @@
    "roteiro": "roteiros/esfr/esfr_70_superlua_conversa.json",
    "postado_em": "2026-12-17 15:17",
    "obs": "AGENDADO direto no YouTube (id LisHGevCmL8), sai às 12h17"
+  },
+  {
+   "run_id": "49806878605",
+   "titulo": "E se você mergulhasse no oceano escondido de Europa?",
+   "titulo_youtube": "Essa LUA tem MAIS QUE O DOBRO da água dos OCEANOS da Terra 🧊🌊 #shorts",
+   "legenda": "Debaixo do gelo de uma lua de Júpiter pode existir mais água do que em todos os oceanos da Terra juntos 🧊🌊🪐\n\n🌕 Europa é uma lua de Júpiter com uns 3.100 km de diâmetro: cerca de 90% do tamanho da nossa Lua (NASA).\n🧊 A casca de gelo deve ter de 15 a 25 km de espessura (NASA; estimativas).\n🌊 Embaixo, um oceano de uns 60 a 150 km de fundura (NASA; estimativas), com mais que o dobro da água de todos os oceanos da Terra juntos (NASA; JPL).\n🔥 Por que não congela? Ao girar em volta de Júpiter, Europa é apertada e solta pela gravidade do planeta, e esse vai e vem esquenta o interior (NASA; JPL).\n💨 Há sinais de que Europa pode estar soltando água no espaço em jatos, mas isso ainda não foi confirmado (NASA; JPL).\n🛰️ A sonda Europa Clipper foi lançada em 14/10/2024 e chega a Júpiter em abril de 2030. Vai fazer umas 50 passagens por Europa, algumas a só 25 km da superfície (NASA).\n\nVocê teria coragem de mergulhar nesse oceano escuro? 👇\n\nFontes: NASA Science (\"Europa Up Close\"; \"Europa Clipper: Mission FAQ\"); NASA JPL (\"Europa Clipper press kit: Science\").\n#ciencia #espaco #europa #jupiter #oceano #astronomia #curiosidades #shorts #ese",
+   "tipo": "historia",
+   "adicionado": "2026-12-16 10:28",
+   "roteiro": "roteiros/esfr/esfr_74_europa.json",
+   "postado_em": "2026-12-17 19:18"
   }
  ]
 }
