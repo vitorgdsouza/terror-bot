@@ -1353,3 +1353,11 @@
   - Busca de som "creepy humming" não traz cantarolar; não prometa canção no texto sem conferir o som.
   - Natal entra pelo carimbo da fita ou som, não pela decoração; título começa pelo bicho.
 - **Para a rodada das 07h23 de amanhã:** 1) `agendar` manhã (CAM Quarto) e tarde (Turno Ep. 2) logo cedo; 2) produzir **seg 21/12** (isca + protocolo; ideias do Analista: Fita do Embrulho 1991 e Protocolo do Pisca-Pisca); 3) olhar os números da CAM Quarto (risco do cachorro).
+
+## 17/12 (10h53): rodada de produção (Revisor + Publicador)
+- **Revisor:** nenhum render novo de terror para conferir. Os últimos runs de terror do `refazer-video.yml` (Babá, run 50036320780, e Ceia 1997, run 50038067107) já foram conferidos às 07h23 e estão na fila (nº 80 e 81). Os runs seguintes (12h58 a 13h17 UTC) são do outro canal; não mexi neles. Nada rodando. Os nº 54, 71 e 73 são renders antigos que outros substituíram. O nº 29 (longo) segue "renderizando" só no registro (saiu em 11/12).
+- **Vetos do Vitor:** nenhum (nada com status "refazer").
+- **Publicador:** a fila tem 6 itens e cobre sex 18 a dom 20/12 (CAM Quarto + Turno Ep. 2; CAM Corredor + Guarda-Roupa; Babá + Ceia 1997). Alternância certa (hoje protocolo → sex história → sáb protocolo → dom história). As duas faixas de hoje já foram agendadas cedo. Não há roteiro pendente nem aprovado sem render.
+- **Mesa do Gerente:** sem mudança (nada entrou na fila nesta rodada).
+- **Aviso no Telegram:** não precisou.
+- **Para a rodada das 07h23 de amanhã:** segue o plano da manhã (agendar CAM Quarto e Turno Ep. 2 cedo; produzir seg 21/12, isca + protocolo; olhar a CAM Quarto).
