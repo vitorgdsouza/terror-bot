@@ -1330,3 +1330,26 @@
 - **Mesa do Gerente:** sem mudança (nada entrou na fila).
 - **Aviso no Telegram:** não precisou.
 - **Para a rodada das 07h23 de amanhã:** agendar a `tarde` cedo (Protocolo da Janela), conferir a isca das 11h47 (Fita do Sótão) e produzir dom 20/12 (isca + história).
+
+## 17/12 (07h23): rodada da manhã da equipe (modo autônomo)
+- **Vetos do Vitor:** nenhum (nada com status "refazer").
+- **Faixas de hoje garantidas cedo:** `agendar` manhã (run 50030965325) → **Fita do Sótão 01:09** às 11h47; `agendar` tarde (run 50031698194) → **Protocolo da Janela** às 18h47. Não depende do cron da tarde.
+- **Analista** (subagente; relatório run 50031028412): pauta em `data/pauta/2026-12-17.md`. Canal com 26.715 views (+175) e 86 inscritos (+1).
+  - Rendeu: **A Fita da Ceia de 1996, 1.069 views em < 1 dia** (melhor 1º dia de história do canal). Pipoca: 48% assistido, 0 inscritos. Protocolo do Ralo segue o que mais converte (14 inscritos).
+  - Fracassou: **CAM Sala 02:14, 9 views** (título abria com "noite de Natal" e não com o bicho; árvore no CFTV sem cara de fita). Atenção ao cachorro: se a CAM Quarto (sex) ficar abaixo de 50 views, cachorro vira risco.
+- **Roteirista** (subagente, skills video-making e protocolo-analog-horror):
+  - nº 78 `roteiros/iscas/isca_27_baba.json`, **Babá Eletrônica 03:03** (dom 20/12 11h47): a gata encara o armário do quarto vazio do bebê; a voz chama pela babá; virada: a gata está no colo e mesmo assim sai um miado da babá. O bebê dorme com os pais, nunca em risco. `poco_sorriso` com `som_especial: false`.
+  - nº 79 `roteiros/ceia_1997.json`, **A Fita da Ceia, 1997** (Fitas de Natal Ep. 2, dom 20/12 18h47): abre no gato chiando para o lugar vazio (NATAL 1997 | 23:58); prato a mais para o vô; `esp_assobiador`; loop no gato.
+- **Revisor** (subagente): os dois PASSARAM com 1 refação cada.
+  - Babá: run final 50036320780, 21 s, voz 94%. Refeito porque a gata saía minúscula sob o relógio na cena 5 e o 1º render deu 24 s. Ressalvas: "creepy humming" trouxe um drone, não alguém cantarolando; legenda encosta nos dentes do close.
+  - Ceia 1997: run final 50038067107, 50 s, voz 94%. Refeito porque o carimbo mostrava DEZ 24 1996 nas cenas de 1997 (`data_fita` agora na cena 5). Ressalva: cozinha em 7 de 17 cenas (três arquivos diferentes).
+  - Coordenação conferiu a folha da Ceia: abre no gato com o carimbo certo.
+- **Publicador:** vídeos nº 80 (Babá) e nº 81 (Ceia 1997) aprovados e na fila. Legenda da Babá trocou "cantarolou Noite Feliz" por "murmúrio grave" (o som não entrega canção). **Fila com 6 itens, cobre até dom 20/12:** sex CAM Quarto + Turno Ep. 2; sáb CAM Corredor + Guarda-Roupa; dom Babá + Ceia 1997.
+- **Diretor de Arte:** sem imagem faltando. Prompt opcional para a série (`ceia_mesa_ponta`, mesa de ceia com cadeira vazia na cabeceira) guardado no relatório do Roteirista; não é urgente.
+- **Mesa do Gerente:** 4 linhas novas no Histórico (nº 78 a 81).
+- **Aviso no Telegram:** não mandado (sem faixa vazia, sem problema).
+- **Aprendizados:**
+  - Em fita VHS com dois anos, ponha `data_fita` na primeira cena de cada ano: a data da cena anterior vale nas seguintes.
+  - Busca de som "creepy humming" não traz cantarolar; não prometa canção no texto sem conferir o som.
+  - Natal entra pelo carimbo da fita ou som, não pela decoração; título começa pelo bicho.
+- **Para a rodada das 07h23 de amanhã:** 1) `agendar` manhã (CAM Quarto) e tarde (Turno Ep. 2) logo cedo; 2) produzir **seg 21/12** (isca + protocolo; ideias do Analista: Fita do Embrulho 1991 e Protocolo do Pisca-Pisca); 3) olhar os números da CAM Quarto (risco do cachorro).
