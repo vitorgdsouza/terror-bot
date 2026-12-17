@@ -1,5 +1,5 @@
 {
- "proximo": 78,
+ "proximo": 79,
  "itens": [
   {
    "id": 1,
@@ -1232,6 +1232,22 @@
    "motivo": "",
    "criado": "2026-12-16 11:49",
    "decidido": "2026-12-16 11:50"
+  },
+  {
+   "id": 78,
+   "tipo": "roteiro",
+   "agente": "Roteirista",
+   "titulo": "Babá Eletrônica 03:03",
+   "arquivo": "roteiros/iscas/isca_27_baba.json",
+   "run_id": "",
+   "resumo": "Isca dom 20/12 11h47 (~21 s): babá eletrônica 03:03, a gata encara o armário do quarto vazio (bebê com os pais), Noite Feliz cantarolada pela babá, susto poco_sorriso, virada: a gata está no colo e algo mia na babá. Bicho no 1º segundo, Natal só pelo som; puxa a Fita da Ceia 1997.",
+   "titulo_youtube": "A gata encarava o armário do quarto vazio... e a babá eletrônica cantou Noite Feliz 🐈 #shorts",
+   "legenda": "Babá eletrônica, 3h03 (história de ficção). O bebê dormia no nosso quarto. No quarto vazio dele, a gata encarava o armário entreaberto. Pela babá eletrônica, alguém cantarolou Noite Feliz, devagar demais. O armário abriu mais um dedo, a gata soprou e fugiu (ela está bem). Aí a voz chamou meu nome. A gata estava no meu colo... então quem miou na babá depois? Hoje às 18h47: A Fita da Ceia, 1997. Você ia lá ver? 👇 #analoghorror #foundfootage #terror #gato #natal",
+   "tipo_video": "isca",
+   "status": "pendente",
+   "motivo": "",
+   "criado": "2026-12-17 10:33",
+   "decidido": ""
   }
  ]
 }
