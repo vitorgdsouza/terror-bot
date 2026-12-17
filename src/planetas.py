@@ -66,6 +66,23 @@ def textura(nome: str) -> np.ndarray:
         cor = _mistura(cor, [150, 86, 52], linhas * 0.85)
         cor = _mistura(cor, [184, 132, 98], np.clip((n3 - 0.63) * 3.5, 0, 0.6))          # terreno de "caos" avermelhado
         cor += ((n3 - 0.5) * 18)[..., None]
+    elif nome == "ceres":                                          # Ceres: cinza-escuro cheio de crateras e as manchas de sal (Occator)
+        cor = _mistura([84, 82, 80], [128, 124, 118], n1 * 1.4 - 0.2)
+        cor += ((n3 - 0.5) * 30)[..., None]
+        cor = _crateras(cor, 380, 13, 3, 30, fundo=-16, borda=14)
+        for lo, la, r_, k_ in ((-0.72, -0.18, 0.12, 1.0), (-0.66, -0.15, 0.045, 0.95), (-0.78, -0.22, 0.04, 0.9)):   # cratera Occator e as manchas
+            m = np.sqrt(((LON - lo) / r_) ** 2 + ((LAT - la) / (r_ * 0.8)) ** 2)
+            if k_ == 1.0:
+                cor = _mistura(cor, [70, 68, 66], np.clip((2.6 - m) * 1.5, 0, 0.6))
+            cor = _mistura(cor, [252, 252, 248], np.clip((1 - m) * 2.2, 0, 1) * k_)
+    elif nome in ("tita", "tita_lagos"):                           # Titã: névoa laranja grossa, faixas suaves e capuz escuro no norte
+        cor = _mistura([196, 128, 48], [232, 170, 78], 0.5 + np.sin(LAT * 5 + (n1 - 0.5) * 1.2) * 0.18 + (n2 - 0.5) * 0.3)
+        cor = _mistura(cor, [150, 96, 44], np.clip((LAT - 1.05) * 2.2, 0, 0.55))
+        if nome == "tita_lagos":                                   # sem névoa: os lagos e mares escuros perto do polo norte
+            cor = _mistura([150, 108, 62], [196, 150, 96], n1 * 1.4 - 0.2)
+            mar = np.clip((n2 - 0.5) * 9, 0, 1) * np.clip((LAT - 0.75) * 3, 0, 1)
+            lagos = np.clip((n3 - 0.66) * 12, 0, 1) * np.clip((LAT - 0.55) * 3, 0, 1)
+            cor = _mistura(cor, [22, 30, 46], np.maximum(mar, lagos) * 0.95)
     elif nome == "marte":
         cor = _mistura([196, 98, 52], [222, 140, 86], n1 * 1.5 - 0.3)
         escuro = np.clip((n2 - 0.55) * 5, 0, 1) * (alat < 1.05)
@@ -131,7 +148,7 @@ def textura(nome: str) -> np.ndarray:
     return cor.clip(0, 255).astype(np.uint8)
 
 
-ATMOSFERA = {"venus": (255, 230, 170, 150), "marte": (255, 160, 120, 70), "marte_azul": (150, 200, 255, 110), "jupiter": (255, 230, 200, 70),
+ATMOSFERA = {"tita": (255, 180, 90, 170), "tita_lagos": (255, 180, 90, 90), "venus": (255, 230, 170, 150), "marte": (255, 160, 120, 70), "marte_azul": (150, 200, 255, 110), "jupiter": (255, 230, 200, 70),
              "saturno": (255, 230, 180, 70), "urano": (170, 240, 255, 120), "netuno": (90, 150, 255, 140)}
 GIRO = {"europa": 0.05, "plutao": 0.05, "mercurio": 0.05, "lua": 0.05, "venus": 0.08, "marte": 0.3, "marte_azul": 0.3, "jupiter": 0.5, "saturno": 0.45,
         "urano": 0.3, "netuno": 0.35}
@@ -175,7 +192,7 @@ def _globo(nome, R, t, inclina=0.2, rola=0.0):
                + T[v1, u1] * du * dv)
     else:
         cor = tex[vf.astype(np.int32), uf.astype(np.int32)].astype(np.float32)
-    amb = 0.16 if nome in ("venus", "urano", "netuno") else 0.07                # atmosfera espalha um pouco de luz
+    amb = 0.16 if nome in ("venus", "urano", "netuno", "tita") else 0.07               # atmosfera espalha um pouco de luz
     cor = cor * (amb + 1.02 * luz ** 0.9)[:, None]
     atm = ATMOSFERA.get(nome)
     if atm:

@@ -1,0 +1,394 @@
+{
+  "formato": "voce",
+  "paleta": "ciencia",
+  "parte": "E SE...",
+  "tipo": "conversa",
+  "serie": "Os astros conversam",
+  "clima": "curioso",
+  "voz": "Puck",
+  "estilo_dialogo": "conversa",
+  "legenda_topo": true,
+  "canal": "esfr",
+  "trilha": "propria",
+  "trilha_volume": 0.22,
+  "tomadas": 2,
+  "falantes": {
+    "Plutão": "Umbriel",
+    "Ceres": "Despina"
+  },
+  "trilha_estilo": "laboratorio",
+  "titulo": "E se Ceres contasse pro Plutão que também já foi planeta?",
+  "titulo_youtube": "CERES também já foi PLANETA? 🥲🪐 #shorts",
+  "legenda_post": "Ceres contou pro Plutão que também já foi planeta… e foi rebaixada antes dele 🥲🪐\n\n🔭 Ceres foi descoberta em 1º de janeiro de 1801 (EarthSky; Space.com).\n🪐 Primeiro foi classificada como planeta. Depois, quando acharam mais objetos na mesma região, virou asteroide (NASA Dawn; Space.com).\n⬆️ Em 2006 virou planeta-anão, junto com Plutão e Éris (NASA Dawn; EarthSky).\n📏 Tem uns 940 km de diâmetro (NASA Dawn; o Space.com diz uns 950 km) e é o maior objeto do cinturão de asteroides, entre Marte e Júpiter (NASA).\n⚖️ Sozinha, tem 35% da massa de todo o cinturão principal (NASA Dawn).\n🛰️ Foi o primeiro planeta-anão com uma sonda em órbita: a missão Dawn chegou em março de 2015, uns 4 meses antes de a New Horizons passar por Plutão (NASA). Obs.: a NASA dá 5/3 numa página e 6/3 em outra.\n✨ As \"manchas brilhantes\" são depósitos de carbonatos e outros sais; a área mais brilhante fica na cratera Occator (NASA Dawn).\n🧊 Cerca de 25% da massa de Ceres é gelo: é o corpo com mais água do Sistema Solar interior depois da Terra, em quantidade total (NASA Dawn).\n\nQuem aí também defende a Ceres? Deixa um like pra ela! 🥲 E você: quem merecia voltar a ser planeta, a Ceres ou o Plutão? 👇\n\nFontes: NASA (\"Ceres\" e \"Dawn: Ceres\", science.nasa.gov); EarthSky (\"Jan 1, 1801: discovery of Ceres\"); Space.com (\"7 strange facts about dwarf planet Ceres\").\n#ciencia #espaco #ceres #plutao #planetaanao #astronomia #curiosidades #shorts #ese",
+  "thumb_arte": "conversa_ceres",
+  "thumb_texto": "ELA JÁ FOI|PLANETA?",
+  "cenas": [
+    {
+      "fala": "Ceres",
+      "narracao": "Plutão! Eu também já fui planeta. E me tiraram antes de você!",
+      "quadro": "conversa",
+      "modo": "aberto",
+      "astros": [
+        [
+          "plutao",
+          300,
+          1060,
+          160,
+          "choque",
+          [
+            0.6,
+            -0.6
+          ]
+        ],
+        [
+          "ceres",
+          720,
+          760,
+          135,
+          "triste",
+          [
+            -0.6,
+            0.5
+          ]
+        ]
+      ],
+      "titulo": "CERES JÁ FOI PLANETA?",
+      "pilula": "fica até o fim: ela tem um segredo que brilha",
+      "cor": "amarelo",
+      "deriva": [
+        0,
+        0
+      ],
+      "fortes": [
+        "planeta"
+      ],
+      "ceu_tema": "padrao",
+      "impacto": true,
+      "thumb": true
+    },
+    {
+      "fala": "Plutão",
+      "narracao": "Você?! Quem é você?",
+      "quadro": "conversa",
+      "expr": "choque",
+      "olhar": [
+        0.5,
+        -0.3
+      ],
+      "fortes": [
+        "você"
+      ],
+      "ceu_tema": "padrao"
+    },
+    {
+      "fala": "Ceres",
+      "narracao": "Sou Ceres. Me acharam em 1801 e me chamaram de planeta.",
+      "quadro": "conversa",
+      "modo": "aberto",
+      "astros": [
+        [
+          "ceres",
+          540,
+          900,
+          230,
+          "fala",
+          [
+            0,
+            0.3
+          ]
+        ]
+      ],
+      "titulo": "1801",
+      "pilula": "descoberta e chamada de planeta",
+      "cor": "ciano",
+      "deriva": [
+        0,
+        0
+      ],
+      "fortes": [
+        "1801"
+      ],
+      "ceu_tema": "padrao"
+    },
+    {
+      "fala": "Ceres",
+      "narracao": "Aí acharam vizinhos parecidos comigo, e eu virei asteroide.",
+      "quadro": "conversa",
+      "modo": "aberto",
+      "astros": [
+        [
+          "ceres",
+          540,
+          900,
+          200,
+          "triste",
+          [
+            0,
+            0.3
+          ]
+        ]
+      ],
+      "titulo": "ASTEROIDE",
+      "pilula": "mais objetos na mesma região",
+      "cor": "vermelho",
+      "deriva": [
+        0,
+        0
+      ],
+      "fortes": [
+        "asteroide"
+      ],
+      "ceu_tema": "padrao",
+      "fragmentos": 14
+    },
+    {
+      "fala": "Plutão",
+      "narracao": "Igualzinho a mim... que injustiça!",
+      "quadro": "conversa",
+      "expr": "triste",
+      "olhar": [
+        0.3,
+        -0.2
+      ],
+      "fortes": [
+        "injustiça"
+      ],
+      "ceu_tema": "padrao"
+    },
+    {
+      "fala": "Plutão",
+      "narracao": "Quem aí defende a Ceres? Deixa um like pra ela!",
+      "quadro": "conversa",
+      "expr": "feliz",
+      "olhar": [
+        0,
+        0.6
+      ],
+      "fortes": [
+        "like"
+      ],
+      "ceu_tema": "padrao"
+    },
+    {
+      "fala": "Ceres",
+      "narracao": "Em 2006 eu subi: virei planeta-anão, junto com você!",
+      "quadro": "conversa",
+      "modo": "aberto",
+      "astros": [
+        [
+          "plutao",
+          320,
+          960,
+          150,
+          "feliz",
+          [
+            0.6,
+            0
+          ]
+        ],
+        [
+          "ceres",
+          760,
+          900,
+          150,
+          "feliz",
+          [
+            -0.6,
+            0
+          ]
+        ]
+      ],
+      "titulo": "2006",
+      "pilula": "Ceres, Plutão e Éris viraram planetas-anões",
+      "cor": "amarelo",
+      "deriva": [
+        0,
+        0
+      ],
+      "fortes": [
+        "2006"
+      ],
+      "ceu_tema": "padrao"
+    },
+    {
+      "fala": "Ceres",
+      "narracao": "Sou a maior coisa do cinturão de asteroides.",
+      "quadro": "conversa",
+      "modo": "aberto",
+      "astros": [
+        [
+          "ceres",
+          540,
+          900,
+          240,
+          "malicia",
+          [
+            0,
+            0.3
+          ]
+        ]
+      ],
+      "titulo": "940 KM",
+      "pilula": "a maior do cinturão, entre Marte e Júpiter",
+      "cor": "ciano",
+      "deriva": [
+        0,
+        0
+      ],
+      "fortes": [
+        "maior"
+      ],
+      "ceu_tema": "padrao",
+      "fragmentos": 10
+    },
+    {
+      "fala": "Ceres",
+      "narracao": "Sozinha, tenho 35% da massa do cinturão inteiro!",
+      "quadro": "conversa",
+      "modo": "aberto",
+      "astros": [
+        [
+          "ceres",
+          540,
+          900,
+          240,
+          "feliz",
+          [
+            0,
+            0.3
+          ]
+        ]
+      ],
+      "titulo": "35%",
+      "pilula": "da massa de todo o cinturão principal",
+      "cor": "amarelo",
+      "deriva": [
+        0,
+        0
+      ],
+      "fortes": [
+        "35%"
+      ],
+      "ceu_tema": "padrao"
+    },
+    {
+      "fala": "Ceres",
+      "narracao": "E fui o primeiro planeta-anão com uma sonda em órbita.",
+      "quadro": "conversa",
+      "modo": "aberto",
+      "astros": [
+        [
+          "ceres",
+          540,
+          900,
+          220,
+          "feliz",
+          [
+            0,
+            0.3
+          ]
+        ]
+      ],
+      "titulo": "MARÇO DE 2015",
+      "pilula": "uns 4 meses antes da sonda passar por Plutão",
+      "cor": "amarelo",
+      "deriva": [
+        0,
+        0
+      ],
+      "fortes": [
+        "primeira"
+      ],
+      "ceu_tema": "padrao",
+      "voyager": true
+    },
+    {
+      "fala": "Plutão",
+      "narracao": "Antes de mim?!",
+      "quadro": "conversa",
+      "expr": "choque",
+      "olhar": [
+        0.4,
+        -0.3
+      ],
+      "fortes": [
+        "antes"
+      ],
+      "ceu_tema": "padrao"
+    },
+    {
+      "fala": "Ceres",
+      "narracao": "Ela achou umas manchas brilhantes em mim: são sais!",
+      "quadro": "conversa",
+      "modo": "aberto",
+      "astros": [
+        [
+          "ceres_sal",
+          540,
+          900,
+          260,
+          "malicia",
+          [
+            0,
+            0.3
+          ]
+        ]
+      ],
+      "titulo": "MANCHAS DE SAL",
+      "pilula": "carbonatos e outros sais, na cratera Occator",
+      "cor": "ciano",
+      "deriva": [
+        0,
+        0
+      ],
+      "fortes": [
+        "sais"
+      ],
+      "ceu_tema": "padrao"
+    },
+    {
+      "fala": "Ceres",
+      "narracao": "E uns 25% de mim é gelo.",
+      "quadro": "conversa",
+      "modo": "aberto",
+      "astros": [
+        [
+          "ceres",
+          540,
+          900,
+          240,
+          "feliz",
+          [
+            0,
+            0.3
+          ]
+        ]
+      ],
+      "titulo": "25% GELO",
+      "pilula": "2º lugar em água no Sistema Solar interior",
+      "cor": "ciano",
+      "deriva": [
+        0,
+        0
+      ],
+      "fortes": [
+        "gelo"
+      ],
+      "ceu_tema": "padrao"
+    },
+    {
+      "fala": "Ceres",
+      "narracao": "E você: quem merecia voltar a ser planeta, eu ou o Plutão?",
+      "quadro": "conversa",
+      "expr": "feliz",
+      "olhar": [
+        0,
+        0.5
+      ],
+      "fortes": [
+        "você"
+      ],
+      "ceu_tema": "padrao"
+    }
+  ]
+}

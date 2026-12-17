@@ -71,6 +71,7 @@ Ciência (paleta "ciencia", canal E Se Fosse Real?):
   son_doong    Son Doong (Vietnã), a maior caverna do mundo; você no salão com a selva e a nuvem ("pergunta"); modos "mapa", "entrada", "equipe", "altura", "predio" ("ate"), "aviao", "selva", "nuvem" ("explica"), "muralha"; "medida"
   pedras       as pedras que andam sozinhas (Racetrack Playa, Vale da Morte); você no lago seco e a pedra deslizando ("pergunta"); modos "mapa", "cima", "rastro", "ninguem", "teorias" ("itens"), "gps" ("ate"), "espera" ("ate" anos), "data", "lagoa", "gelo", "placas", "empurra"; "medida"
   europa       Europa, a lua de Júpiter com oceano escondido; você no gelo com Júpiter no céu ("pergunta"); modos "tamanho", "corte" ("camada": gelo | oceano, "sub"), "agua", "mare" ("calor"), "pluma", "data" ("de", "ate"), "sonda" ("ate"); "medida"
+  mar_leite    o "mar de leite" (o oceano aceso à noite por bactérias); você no veleiro no mar brilhando ("pergunta", "acende"); modos "lenda" ("carimbo"), "diario" ("ano", "frase"), "registros" ("ate"), "satelite", "area" ("ate" km²), "iate" ("ate" horas), "fundo" ("ate" metros), "balde", "bacterias", "lua", "foto"; "medida"
   tornado      o tornado mais largo já registrado (El Reno, Oklahoma, 2013); você na planície e o funil vindo ("pergunta"); modos "mapa", "cresce", "largura" ("campos" + "ate"), "radar", "curva", "estrada", "nota" ("de"/"para"), "campo", "recorde"; "medida"
 Em qualquer cena: "foco": [x, y, zoom] (close fixo), "seguir": true (close acompanhando quem cai, no terra_corte), "alerta": true (borda vermelha piscando), "susto": true (tremor), "texto_topo": "aviso no alto".
 """
@@ -12687,3 +12688,278 @@ def _europa(img, cena, t, dur, n, p):
 
 
 QUADROS.update({"europa": _europa})
+
+
+def _mar_brilho(img, d, horiz, t, brilho=1.0, lua=0.0):
+    """Noite sem lua em alto-mar e o mar inteiro aceso por baixo (o "mar de leite"): céu azul-escuro com estrelas, o
+    horizonte claro, a água branco-esverdeada com ondulação escura andando. "brilho" (0 a 1) acende o mar; "lua" (0 a 1)
+    sobe a Lua e apaga o brilho (ele só aparece em noite sem lua)."""
+    b = max(0.0, min(1.0, brilho * (1 - 0.9 * lua)))
+    ceu = [(int(4 + 30 * lua), int(8 + 36 * lua), int(24 + 60 * lua)), (int(10 + 40 * lua), int(22 + 40 * lua), int(48 + 60 * lua)),
+           (int(30 + 60 * b), int(56 + 70 * b), int(70 + 60 * b))]
+    img.paste(_gradiente(ceu, 0, int(horiz)), (0, 0))
+    _estrelas(d, t, int(120 * (1 - 0.7 * lua)))
+    if lua > 0:
+        lx, ly = W * 0.78, horiz - horiz * 0.55 * _suave(lua)
+        _brilho_sol(d, lx, ly, 60, cor=(230, 236, 255), aneis=7)
+        _el(d, lx, ly, 60, 60, fill=(246, 246, 240))
+        _el(d, lx - 18, ly - 10, 14, 12, fill=(214, 214, 210))
+    escuro = [(14, 30, 48), (8, 20, 34), (4, 10, 20)]
+    claro = [(196, 236, 214), (170, 222, 200), (120, 190, 170)]
+    cores = [tuple(int(e[i] + (c[i] - e[i]) * b) for i in range(3)) for e, c in zip(escuro, claro)]
+    img.paste(_gradiente(cores, 0, H - int(horiz)), (0, int(horiz)))
+    d = ImageDraw.Draw(img, "RGBA")
+    for k in range(80):                                               # ondulação: sombras das cristas andando
+        rnd = random.Random(k + 19000)
+        f = rnd.random()
+        y = horiz + (H - horiz) * f ** 1.5
+        x = (rnd.random() * (W + 300) + t * (20 + 70 * f)) % (W + 300) - 150
+        larg = 30 + 180 * f
+        cor = (40, 90, 80, int((50 + 110 * f) * b)) if b > 0.2 else (120, 160, 180, int(40 + 80 * f))
+        d.arc((x - larg, y - larg * 0.14, x + larg, y + larg * 0.14), 200, 340, fill=cor, width=max(2, int(2 + 5 * f)))
+    if b > 0.05:
+        d.rectangle((0, horiz - 3, W, horiz + 3), fill=(220, 255, 236, int(120 * b)))
+        _el(d, W * 0.5, horiz, W * 0.8, 40, fill=(200, 255, 230, int(40 * b)))
+    return d
+
+
+def _iate(d, x, y, s, t, inc=0.0):
+    """Veleiro moderno de 16 m, de lado: casco branco com faixa azul, cabine, mastro alto e vela branca, luz no topo."""
+    inc = inc + math.sin(t * 1.4) * 0.05
+    def rot(px, py):
+        return (x + px * math.cos(inc) - py * math.sin(inc), y + px * math.sin(inc) + py * math.cos(inc))
+    borda = (210, 255, 236)                                               # contraluz do mar aceso nas bordas
+    d.polygon([rot(-s, -s * 0.1), rot(s * 1.1, -s * 0.14), rot(s * 0.75, s * 0.16), rot(-s * 0.8, s * 0.13)], fill=(26, 34, 52), outline=borda, width=max(2, int(s * 0.025)))
+    d.line([rot(-s * 0.95, 0), rot(s * 1.0, -s * 0.04)], fill=(40, 90, 180), width=max(3, int(s * 0.05)))
+    d.polygon([rot(-s * 0.4, -s * 0.1), rot(s * 0.25, -s * 0.12), rot(s * 0.15, -s * 0.3), rot(-s * 0.3, -s * 0.28)], fill=(44, 54, 74), outline=borda)
+    for k in range(3):
+        a_, b_ = rot(-s * 0.3 + k * s * 0.16, -s * 0.22), rot(-s * 0.2 + k * s * 0.16, -s * 0.16)
+        d.rectangle((min(a_[0], b_[0]), min(a_[1], b_[1]), max(a_[0], b_[0]), max(a_[1], b_[1])), fill=(255, 220, 130))
+    d.line([rot(s * 0.32, -s * 0.13), rot(s * 0.32, -s * 1.7)], fill=(30, 36, 50), width=max(3, int(s * 0.035)))
+    d.polygon([rot(s * 0.3, -s * 1.62), rot(s * 0.3, -s * 0.2), rot(-s * 0.55, -s * 0.22)], fill=(70, 86, 112), outline=borda, width=max(2, int(s * 0.02)))
+    d.polygon([rot(s * 0.36, -s * 1.5), rot(s * 1.05, -s * 0.18), rot(s * 0.36, -s * 0.18)], fill=(58, 72, 98), outline=borda, width=max(2, int(s * 0.02)))
+    lx, ly = rot(s * 0.32, -s * 1.72)
+    if (t * 1.2) % 1 < 0.6:
+        _el(d, lx, ly, 7, 7, fill=(255, 240, 160))
+
+
+def _bacteria(d, x, y, s, ang, luz):
+    """Bactéria em bastão (vista no microscópio); "luz" (0 a 1) acende em ciano."""
+    cx, cy = math.cos(ang) * s, math.sin(ang) * s
+    cor = (int(80 + 150 * luz), int(110 + 145 * luz), int(120 + 120 * luz))
+    if luz > 0.1:
+        d.line((x - cx, y - cy, x + cx, y + cy), fill=(170, 255, 230, int(70 * luz)), width=int(s * 1.6))
+    d.line((x - cx, y - cy, x + cx, y + cy), fill=cor, width=int(s * 0.7))
+    _el(d, x - cx, y - cy, s * 0.35, s * 0.35, fill=cor)
+    _el(d, x + cx, y + cy, s * 0.35, s * 0.35, fill=cor)
+
+
+def _mar_leite(img, cena, t, dur, n, p):
+    """O "mar de leite" (milky sea): o oceano aceso à noite por bactérias. Sem modo: você no veleiro com o mar inteiro
+    brilhando ("pergunta"; "medo" faz o você tremer). Modos: "lenda" (navio antigo no mar aceso; "carimbo": "LENDA?"),
+    "diario" (o diário de bordo com o ano "ano" e a frase "frase" sendo escrita), "registros" (pontos de relatos
+    acendendo no mar escuro, com o contador até "ate"), "satelite" (a Terra à noite vista do espaço, o satélite passando
+    e a mancha clara aparecendo), "area" (a mancha vista de cima crescendo, com o contador em km² até "ate"), "iate" (o
+    veleiro cruzando o mar aceso; "ate": horas no relógio), "fundo" (corte: o barco em cima e a camada de luz uns
+    "ate" metros abaixo), "balde" (o balde com pontinhos acesos que apagam quando a colher mexe), "bacterias" (o
+    microscópio: as bactérias se juntam e acendem todas de uma vez), "lua" (a Lua sobe e o brilho some), "foto" (o
+    celular fotografando o mar aceso, com o flash e "1ª FOTO"). "medida" e "rotulo" em todos."""
+    d = ImageDraw.Draw(img, "RGBA")
+    modo = cena.get("modo", "")
+    u = t / max(0.1, dur)
+    horiz = H * 0.4
+    if modo == "lenda":
+        d = _mar_brilho(img, d, horiz, t, 0.85)
+        _veleiro(d, W * 0.48, H * 0.6, 220, -0.05, t)
+        if cena.get("carimbo") and u > 0.4:
+            k_ = _suave((u - 0.4) / 0.12)
+            s = 1.6 - 0.6 * k_
+            cx_, cy_ = W * 0.5, H * 0.24
+            d.rounded_rectangle((cx_ - 250 * s, cy_ - 90 * s, cx_ + 250 * s, cy_ + 90 * s), radius=20, outline=(230, 40, 50, int(255 * k_)), width=16)
+            _centro_texto(d, cx_, cy_, "LENDA?", _f(int(120 * s)), (230, 40, 50, int(255 * k_)))
+    elif modo == "diario":
+        img.paste(_gradiente([(40, 28, 20), (20, 14, 10)]), (0, 0))
+        d = ImageDraw.Draw(img, "RGBA")
+        g = _suave(u / 0.3)
+        x0, y0, x1, y1 = W * 0.08, H * 0.3 + (1 - g) * 200, W * 0.92, H * 0.72 + (1 - g) * 200
+        d.rounded_rectangle((x0 + 14, y0 + 18, x1 + 14, y1 + 18), radius=16, fill=(0, 0, 0, 120))
+        d.rounded_rectangle((x0, y0, x1, y1), radius=16, fill=(236, 222, 188), outline=(120, 90, 60), width=6)
+        d.line((W * 0.5, y0, W * 0.5, y1), fill=(150, 120, 86), width=5)
+        for k in range(12):
+            yy = y0 + 60 + k * (y1 - y0 - 80) / 12
+            d.line((x0 + 40, yy, x1 - 40, yy), fill=(196, 178, 140), width=2)
+        _centro_texto(d, W * 0.29, y0 + 110, str(cena.get("ano", "")), _f(110), (120, 40, 30))
+        frase = str(cena.get("frase", "")).upper()
+        mostra = frase[:int(len(frase) * min(1.0, max(0.0, (u - 0.15) / 0.7)))]
+        linhas, atual = [], ""
+        for w_ in mostra.split(" "):
+            if len(atual) + len(w_) > 11:
+                linhas.append(atual)
+                atual = w_
+            else:
+                atual = (atual + " " + w_).strip()
+        linhas.append(atual)
+        for k, ln in enumerate(linhas[:6]):
+            d.text((W * 0.54, y0 + 70 + k * 78), ln, font=_f(50), fill=(50, 34, 26))
+        for k in range(5):                                            # rabiscos da página da esquerda
+            yy = y0 + 230 + k * 60
+            d.line((x0 + 50, yy, x0 + 50 + (W * 0.3) * (0.6 + 0.4 * ((k * 7) % 5) / 5), yy), fill=(110, 86, 64, int(160 * g)), width=5)
+    elif modo == "registros":
+        d = _mar_brilho(img, d, H * 0.18, t, 0.0)
+        total = int(cena.get("ate", 400))
+        vis = int(total * min(1.0, u / 0.8))
+        rnd = random.Random(19500)
+        for k in range(min(vis, 160)):
+            x, y = rnd.uniform(0.06, 0.94) * W, rnd.uniform(0.26, 0.7) * H
+            pul = 0.6 + 0.4 * math.sin(t * 4 + k)
+            _el(d, x, y, 20, 20, fill=(180, 255, 220, int(60 * pul)))
+            _el(d, x, y, 8, 8, fill=(220, 255, 236))
+        _centro_texto(d, W * 0.5, H * 0.58, f"{vis}", _f(170), p["acento"])
+        _centro_texto(d, W * 0.5, H * 0.67, "RELATOS", _f(64), (230, 240, 250))
+    elif modo == "satelite":
+        _espaco_fundo(img, d, t)
+        R = W * 1.3
+        cx, cy = W * 0.5, H * 0.5 + R * 0.62
+        d.ellipse((cx - R * 1.03, cy - R * 1.03, cx + R * 1.03, cy + R * 1.03), fill=(40, 80, 160, 60))
+        d.ellipse((cx - R, cy - R, cx + R, cy + R), fill=(10, 22, 46))
+        d.ellipse((cx - R, cy - R, cx + R, cy + R), outline=(110, 170, 255, 200), width=8)
+        rnd = random.Random(19600)
+        for k in range(120):                                          # luzes de cidades no litoral
+            a = rnd.uniform(-2.3, -0.8)
+            rr = R * rnd.uniform(0.7, 0.99)
+            x, y = cx + math.cos(a) * rr, cy + math.sin(a) * rr
+            if x < W * 0.4 and rnd.random() < 0.8:
+                _el(d, x, y, 3, 3, fill=(255, 210, 120, 200))
+        g = _suave((u - 0.3) / 0.5)
+        mx, my = W * 0.62, H * 0.62
+        if g > 0:
+            for k in range(5, 0, -1):
+                _el(d, mx, my, 160 * g * (1 + k * 0.25), 70 * g * (1 + k * 0.25), fill=(170, 255, 220, int(30 * g)))
+            _el(d, mx, my, 160 * g, 70 * g, fill=(200, 255, 230, int(200 * g)))
+        sx = W * (-0.1 + 1.2 * u)
+        sy = H * 0.24
+        d.polygon([(sx, sy + 30), (mx - 180, my), (mx + 180, my)], fill=(170, 230, 255, int(40 + 30 * math.sin(t * 6))))
+        d.rectangle((sx - 30, sy - 20, sx + 30, sy + 20), fill=(210, 210, 220), outline=(90, 90, 100), width=3)
+        for lado in (-1, 1):
+            d.rectangle((min(sx + lado * 40, sx + lado * 130), sy - 14, max(sx + lado * 40, sx + lado * 130), sy + 14), fill=(40, 70, 150), outline=(150, 190, 255), width=2)
+    elif modo == "area":
+        d.rectangle((0, 0, W, H), fill=(6, 14, 30))
+        for k in range(40):
+            rnd = random.Random(19700 + k)
+            x, y = rnd.random() * W, rnd.random() * H
+            d.arc((x - 80, y - 10, x + 80, y + 10), 200, 340, fill=(30, 60, 90), width=3)
+        g = _suave(u / 0.75)
+        cx, cy = W * 0.5, H * 0.46
+        pts = []
+        for k in range(48):
+            a = k / 48 * 2 * math.pi
+            r_ = (0.5 + 0.5 * g) * 380 * (1 + 0.14 * math.sin(a * 3 + 1) + 0.08 * math.sin(a * 5))
+            pts.append((cx + math.cos(a) * r_, cy + math.sin(a) * r_ * 0.8))
+        for k in range(4, 0, -1):
+            esc = 1 + k * 0.06
+            d.polygon([(cx + (x - cx) * esc, cy + (y - cy) * esc) for x, y in pts], fill=(170, 255, 220, 26))
+        d.polygon(pts, fill=(196, 250, 224, 230))
+        num = int(cena.get("ate", 100000) * g)
+        txt = f"{num:,}".replace(",", ".") + " KM²"
+        _centro_texto(d, W * 0.5, H * 0.46, txt, _f(96), (20, 60, 70))
+    elif modo == "iate":
+        d = _mar_brilho(img, d, horiz, t, 1.0)
+        x = W * (0.1 + 0.8 * u)
+        for k in range(12):                                           # o rastro escurece (não acende)
+            _el(d, x - 80 - k * 40, H * 0.62 + 30, 60 + k * 10, 14, fill=(60, 110, 100, int(120 * (1 - k / 12))))
+        _iate(d, x, H * 0.62, 170, t)
+        if cena.get("ate"):
+            hrs = cena.get("ate") * min(1.0, u / 0.9)
+            cxr, cyr, rr = W * 0.5, H * 0.24, 110
+            d.ellipse((cxr - rr, cyr - rr, cxr + rr, cyr + rr), fill=(250, 250, 245), outline=(40, 40, 50), width=8)
+            a = -math.pi / 2 + hrs / 12 * 2 * math.pi
+            d.line((cxr, cyr, cxr + math.cos(a) * rr * 0.8, cyr + math.sin(a) * rr * 0.8), fill=(220, 50, 50), width=10)
+            _centro_texto(d, W * 0.5, H * 0.24 + rr + 60, f"{int(hrs)} H", _f(80), p["acento"])
+    elif modo == "fundo":
+        img.paste(_gradiente([(4, 8, 24), (10, 22, 48)], 0, int(H * 0.3)), (0, 0))
+        _estrelas(d, t, 50)
+        ys, yl = H * 0.3, H * 0.6
+        img.paste(_gradiente([(16, 40, 56), (60, 130, 120), (190, 245, 220), (60, 130, 120), (10, 24, 40)], 0, int(H - ys)), (0, int(ys)))
+        d = ImageDraw.Draw(img, "RGBA")
+        for k in range(40):
+            rnd = random.Random(19800 + k)
+            x, y = rnd.random() * W, yl + rnd.uniform(-90, 90)
+            _el(d, x, y, 5, 5, fill=(230, 255, 240, int(150 + 100 * math.sin(t * 3 + k))))
+        _iate(d, W * 0.45, ys, 150, t)
+        g = _suave(u / 0.6)
+        xr = W * 0.82
+        d.line((xr, ys, xr, ys + (yl - ys) * g), fill=p["acento"], width=12)
+        d.line((xr - 30, ys, xr + 30, ys), fill=p["acento"], width=10)
+        if g > 0.95:
+            d.line((xr - 30, yl, xr + 30, yl), fill=p["acento"], width=10)
+            _centro_texto(d, xr - 10, (ys + yl) / 2, f"{cena.get('ate', 10)} M", _f(64), (255, 255, 255))
+        for k in range(5):                                            # setas de luz subindo
+            x = W * (0.1 + k * 0.14)
+            f = (t * 0.6 + k * 0.2) % 1
+            _seta_simples(d, x, yl - 20 - f * 120, x, yl - 80 - f * 120, (220, 255, 236, int(220 * (1 - f))), 8)
+    elif modo == "balde":
+        img.paste(_gradiente([(6, 12, 28), (14, 26, 44)]), (0, 0))
+        d = ImageDraw.Draw(img, "RGBA")
+        cx, top, bot, rw = W * 0.5, H * 0.38, H * 0.7, 300
+        d.polygon([(cx - rw, top), (cx + rw, top), (cx + rw * 0.8, bot), (cx - rw * 0.8, bot)], fill=(70, 100, 150), outline=(30, 40, 60))
+        _el(d, cx, top, rw, 60, fill=(14, 30, 40), outline=(30, 40, 60), width=6)
+        mexe = u > 0.5
+        rnd = random.Random(19900)
+        for k in range(26):
+            x, y = cx + rnd.uniform(-0.85, 0.85) * rw, top + rnd.uniform(-0.6, 0.6) * 50
+            luz = 1.0 if not mexe else max(0.0, 1 - (u - 0.5) / 0.2)
+            _el(d, x, y, 16, 8, fill=(170, 255, 220, int(60 * luz)))
+            _el(d, x, y, 6, 4, fill=(220, 255, 236, int(255 * luz + 30)))
+        if mexe:
+            a = t * 6
+            sx, sy = cx + math.cos(a) * 120, top + math.sin(a) * 26
+            d.line((sx, sy, sx + 120, sy - 300), fill=(200, 200, 210), width=16)
+        d.arc((cx - rw, top - 260, cx + rw, top + 60), 200, 340, fill=(150, 160, 180), width=8)
+    elif modo == "bacterias":
+        img.paste(_gradiente([(4, 8, 20), (10, 16, 30)]), (0, 0))
+        d = ImageDraw.Draw(img, "RGBA")
+        cx, cy, R = W * 0.5, H * 0.45, 400
+        d.ellipse((cx - R - 24, cy - R - 24, cx + R + 24, cy + R + 24), fill=(40, 44, 54))
+        d.ellipse((cx - R, cy - R, cx + R, cy + R), fill=(10, 30, 40))
+        nb = int(8 + 70 * _suave(u / 0.65))
+        acende = _suave((u - 0.6) / 0.15)
+        rnd = random.Random(20000)
+        for k in range(nb):
+            a, rr = rnd.uniform(0, 2 * math.pi), R * 0.85 * math.sqrt(rnd.random())
+            x = cx + math.cos(a) * rr + math.sin(t * 1.3 + k) * 6
+            y = cy + math.sin(a) * rr + math.cos(t * 1.1 + k) * 6
+            _bacteria(d, x, y, 22, rnd.uniform(0, math.pi), acende)
+        if acende > 0:
+            d.ellipse((cx - R, cy - R, cx + R, cy + R), fill=(170, 255, 220, int(50 * acende)))
+    elif modo == "lua":
+        d = _mar_brilho(img, d, horiz, t, 1.0, lua=_suave(u / 0.8))
+        _iate(d, W * 0.4, H * 0.6, 140, t)
+    elif modo == "foto":
+        d = _mar_brilho(img, d, horiz, t, 1.0)
+        _iate(d, W * 0.3, H * 0.52, 110, t)
+        x0, y0, x1, y1 = W * 0.2, H * 0.3, W * 0.8, H * 0.72
+        d.rounded_rectangle((x0 - 24, y0 - 24, x1 + 24, y1 + 24), radius=50, outline=(20, 20, 26), width=40)
+        for k in range(4):
+            xx, yy = (x0, x1)[k % 2], (y0, y1)[k // 2]
+            sx, sy = (1 if k % 2 == 0 else -1), (1 if k // 2 == 0 else -1)
+            d.line((xx, yy, xx + sx * 60, yy), fill=(255, 255, 255), width=6)
+            d.line((xx, yy, xx, yy + sy * 60), fill=(255, 255, 255), width=6)
+        _el(d, W * 0.5, y1 + 90, 50, 50, fill=(240, 240, 245), outline=(120, 120, 130), width=6)
+        if 0.45 < u < 0.52:
+            d.rectangle((0, 0, W, H), fill=(255, 255, 255, 200))
+        if u > 0.5:
+            _centro_texto(d, W * 0.5, H * 0.24, "1ª FOTO", _f(110), p["acento"])
+    else:
+        d = _mar_brilho(img, d, horiz, t, min(1.0, 0.3 + u * 1.5) if cena.get("acende") else 1.0)
+        _iate(d, W * 0.5, H * 0.66, 300, t)
+        _pessoa(d, W * 0.3, H * 0.66 - 300 * 0.11 + math.sin(t * 1.4) * 4, 280, p["fig"], t, "apontando" if cena.get("pergunta") else "tremendo", fundo=p["fundo"])
+        if cena.get("pergunta"):
+            s = 1 + 0.08 * math.sin(t * 4)
+            _centro_texto(d, W * 0.78, H * 0.28, "?", _f(int(170 * s)), p["acento"])
+    if cena.get("medida"):
+        _rotulo_caixa(d, H * 0.2, str(cena["medida"]).upper(), p)
+    if cena.get("rotulo"):
+        _rotulo_caixa(d, H * 0.14, str(cena["rotulo"]).upper(), p)
+
+
+QUADROS.update({"mar_leite": _mar_leite})

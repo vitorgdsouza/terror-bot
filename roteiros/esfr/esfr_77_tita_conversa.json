@@ -1,0 +1,416 @@
+{
+  "formato": "voce",
+  "paleta": "ciencia",
+  "parte": "E SE...",
+  "tipo": "conversa",
+  "serie": "Os astros conversam",
+  "clima": "curioso",
+  "voz": "Puck",
+  "estilo_dialogo": "conversa",
+  "legenda_topo": true,
+  "canal": "esfr",
+  "trilha": "propria",
+  "trilha_volume": 0.22,
+  "tomadas": 2,
+  "falantes": {
+    "Terra": "Puck",
+    "Titã": "Callirrhoe"
+  },
+  "trilha_estilo": "orbita",
+  "titulo": "E se Titã contasse pra Terra que é parecida com ela?",
+  "titulo_youtube": "Essa LUA tem CHUVA, RIOS e MARES como a Terra? 🥹🟠 #shorts",
+  "legenda_post": "Titã contou pra Terra que é o único lugar com chuva, rios e mares como ela… só que de metano 🥹🟠🌍\n\n🪐 Titã é a maior lua de Saturno e a 2ª maior do Sistema Solar; só Ganimedes, de Júpiter, é maior, por 2% (NASA).\n📏 É maior que o planeta Mercúrio (NASA; ESA).\n🌫️ É a única lua do Sistema Solar com atmosfera densa (NASA; ESA). O ar é uns 95% nitrogênio e 5% metano; o gás principal é o mesmo da Terra, o nitrogênio (NASA; ESA).\n🌧️ Tem nuvens, chuva, rios, lagos e mares de hidrocarbonetos líquidos, como metano e etano. É o único lugar além da Terra com líquido na superfície (NASA).\n🥶 Lá faz uns −179 °C (NASA; Space.com; a ESA arredonda para −180 °C).\n💨 A pressão do ar na superfície é uns 60% maior que na Terra (NASA; Space.com: 1,6 bar).\n🪂 Em 14/1/2005, a sonda Huygens, da ESA, pousou em Titã de paraquedas: o primeiro pouso no Sistema Solar exterior (ESA; Space.com; NASA).\n🌊 A NASA diz que Titã esconde um oceano de água líquida (provavelmente com sais e amônia) debaixo do gelo; o Space.com diz que ainda falta confirmar.\n\nQuem aí quer conhecer a Titã? Deixa um like pra ela! 🥹 E você: moraria num lugar onde chove metano? 👇\n\nFontes: NASA (\"Titan: facts\" e \"Cassini: Titan\", science.nasa.gov); ESA Kids (\"Titan\"); Space.com (\"Titan: facts about Saturn's largest moon\").\n#ciencia #espaco #tita #saturno #lua #astronomia #curiosidades #shorts #ese",
+  "thumb_arte": "conversa_tita",
+  "thumb_texto": "CHOVE AQUI|MAS NÃO É ÁGUA",
+  "cenas": [
+    {
+      "fala": "Titã",
+      "narracao": "Terra! Eu sou o único lugar com chuva, rios e mares igual você!",
+      "quadro": "conversa",
+      "modo": "aberto",
+      "astros": [
+        [
+          "terra",
+          300,
+          1060,
+          150,
+          "choque",
+          [
+            0.6,
+            -0.6
+          ]
+        ],
+        [
+          "tita",
+          720,
+          780,
+          150,
+          "feliz",
+          [
+            -0.6,
+            0.5
+          ]
+        ]
+      ],
+      "titulo": "A SÓSIA DA TERRA?",
+      "pilula": "fica até o fim pra saber o que chove lá",
+      "cor": "amarelo",
+      "deriva": [
+        0,
+        0
+      ],
+      "fortes": [
+        "chuva",
+        "mares"
+      ],
+      "ceu_tema": "quente",
+      "impacto": true,
+      "thumb": true
+    },
+    {
+      "fala": "Terra",
+      "narracao": "Mentira! Quem é você?",
+      "quadro": "conversa",
+      "expr": "choque",
+      "olhar": [
+        0.5,
+        -0.3
+      ],
+      "fortes": [
+        "mentira"
+      ],
+      "ceu_tema": "quente"
+    },
+    {
+      "fala": "Titã",
+      "narracao": "Sou Titã, a maior lua de Saturno.",
+      "quadro": "conversa",
+      "modo": "aberto",
+      "astros": [
+        [
+          "saturno",
+          250,
+          800,
+          110,
+          null
+        ],
+        [
+          "tita",
+          720,
+          980,
+          190,
+          "feliz",
+          [
+            -0.5,
+            -0.2
+          ]
+        ]
+      ],
+      "titulo": "TITÃ",
+      "pilula": "a 2ª maior lua do Sistema Solar",
+      "cor": "amarelo",
+      "deriva": [
+        0,
+        0
+      ],
+      "fortes": [
+        "Saturno"
+      ],
+      "ceu_tema": "quente"
+    },
+    {
+      "fala": "Titã",
+      "narracao": "Sou maior até que o planeta Mercúrio!",
+      "quadro": "conversa",
+      "modo": "aberto",
+      "astros": [
+        [
+          "mercurio",
+          300,
+          960,
+          120,
+          "choque",
+          [
+            0.6,
+            0
+          ]
+        ],
+        [
+          "tita",
+          740,
+          900,
+          170,
+          "malicia",
+          [
+            -0.6,
+            0
+          ]
+        ]
+      ],
+      "titulo": "MAIOR QUE MERCÚRIO",
+      "pilula": "e mesmo assim sou só uma lua",
+      "cor": "amarelo",
+      "deriva": [
+        0,
+        0
+      ],
+      "fortes": [
+        "Mercúrio"
+      ],
+      "ceu_tema": "quente"
+    },
+    {
+      "fala": "Titã",
+      "narracao": "E sou a única lua com um ar bem grosso.",
+      "quadro": "conversa",
+      "modo": "aberto",
+      "astros": [
+        [
+          "tita",
+          540,
+          900,
+          250,
+          "feliz",
+          [
+            0,
+            0.3
+          ]
+        ]
+      ],
+      "titulo": "ATMOSFERA DENSA",
+      "pilula": "a única lua assim no Sistema Solar",
+      "cor": "ciano",
+      "deriva": [
+        0,
+        0
+      ],
+      "fortes": [
+        "única"
+      ],
+      "ceu_tema": "quente"
+    },
+    {
+      "fala": "Terra",
+      "narracao": "Quem aí quer conhecer a Titã? Deixa um like pra ela!",
+      "quadro": "conversa",
+      "expr": "feliz",
+      "olhar": [
+        0,
+        0.6
+      ],
+      "fortes": [
+        "like"
+      ],
+      "ceu_tema": "quente"
+    },
+    {
+      "fala": "Titã",
+      "narracao": "Eu tenho nuvens, chuva, rios, lagos e mares...",
+      "quadro": "conversa",
+      "modo": "aberto",
+      "astros": [
+        [
+          "tita_lagos",
+          540,
+          900,
+          260,
+          "feliz",
+          [
+            0,
+            0.3
+          ]
+        ]
+      ],
+      "titulo": "RIOS, LAGOS E MARES",
+      "pilula": "perto dos polos",
+      "cor": "amarelo",
+      "deriva": [
+        0,
+        0
+      ],
+      "fortes": [
+        "mares"
+      ],
+      "ceu_tema": "quente"
+    },
+    {
+      "fala": "Titã",
+      "narracao": "Só que de metano e etano!",
+      "quadro": "conversa",
+      "modo": "aberto",
+      "astros": [
+        [
+          "tita_lagos",
+          540,
+          900,
+          260,
+          "malicia",
+          [
+            0,
+            0.3
+          ]
+        ]
+      ],
+      "titulo": "METANO E ETANO",
+      "pilula": "não é água",
+      "cor": "vermelho",
+      "deriva": [
+        0,
+        0
+      ],
+      "fortes": [
+        "metano"
+      ],
+      "ceu_tema": "quente"
+    },
+    {
+      "fala": "Terra",
+      "narracao": "E quanto frio faz aí?",
+      "quadro": "conversa",
+      "expr": "choque",
+      "olhar": [
+        0.4,
+        -0.3
+      ],
+      "fortes": [
+        "frio"
+      ],
+      "ceu_tema": "quente"
+    },
+    {
+      "fala": "Titã",
+      "narracao": "Uns 179 graus abaixo de zero.",
+      "quadro": "conversa",
+      "modo": "aberto",
+      "astros": [
+        [
+          "tita",
+          540,
+          900,
+          240,
+          "tedio",
+          [
+            0,
+            0.3
+          ]
+        ]
+      ],
+      "titulo": "−179 °C",
+      "pilula": "na superfície",
+      "cor": "ciano",
+      "deriva": [
+        0,
+        0
+      ],
+      "fortes": [
+        "179"
+      ],
+      "ceu_tema": "gelo"
+    },
+    {
+      "fala": "Titã",
+      "narracao": "E o meu ar aperta uns 60% a mais que o seu.",
+      "quadro": "conversa",
+      "modo": "aberto",
+      "astros": [
+        [
+          "tita",
+          540,
+          900,
+          240,
+          "fala",
+          [
+            0,
+            0.3
+          ]
+        ]
+      ],
+      "titulo": "+60% DE PRESSÃO",
+      "pilula": "do que na superfície da Terra",
+      "cor": "amarelo",
+      "deriva": [
+        0,
+        0
+      ],
+      "fortes": [
+        "60%"
+      ],
+      "ceu_tema": "quente"
+    },
+    {
+      "fala": "Titã",
+      "narracao": "Em 14 de janeiro de 2005, uma sonda pousou em mim!",
+      "quadro": "conversa",
+      "modo": "aberto",
+      "astros": [
+        [
+          "tita",
+          540,
+          980,
+          240,
+          "feliz",
+          [
+            0,
+            -0.4
+          ]
+        ]
+      ],
+      "titulo": "14/01/2005",
+      "pilula": "o 1º pouso no Sistema Solar exterior",
+      "cor": "amarelo",
+      "deriva": [
+        0,
+        0
+      ],
+      "fortes": [
+        "2005"
+      ],
+      "ceu_tema": "quente",
+      "sonda": true
+    },
+    {
+      "fala": "Titã",
+      "narracao": "E embaixo do gelo, eu escondo um oceano de água.",
+      "quadro": "conversa",
+      "modo": "aberto",
+      "astros": [
+        [
+          "tita",
+          540,
+          900,
+          240,
+          "malicia",
+          [
+            0,
+            0.3
+          ]
+        ]
+      ],
+      "titulo": "OCEANO ESCONDIDO",
+      "pilula": "água com sais e amônia, segundo a NASA",
+      "cor": "ciano",
+      "deriva": [
+        0,
+        0
+      ],
+      "fortes": [
+        "oceano"
+      ],
+      "ceu_tema": "quente"
+    },
+    {
+      "fala": "Titã",
+      "narracao": "E você: moraria num lugar onde chove metano?",
+      "quadro": "conversa",
+      "expr": "feliz",
+      "olhar": [
+        0,
+        0.5
+      ],
+      "fortes": [
+        "metano"
+      ],
+      "ceu_tema": "quente"
+    }
+  ]
+}

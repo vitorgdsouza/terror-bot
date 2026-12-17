@@ -376,6 +376,13 @@ def arte(r: dict, W: int = 1080, H: int = 1920) -> Image.Image:
         _conversa_halley_thumb(img, W, H)
     elif tipo == "europa_oceano":
         _europa_oceano_thumb(img, W, H)
+    elif tipo == "conversa_ceres":
+        _conversa_ceres_thumb(img, W, H)
+    elif tipo == "conversa_tita":
+        _conversa_tita_thumb(img, W, H)
+    elif tipo == "mar_leite":
+        img = _mar_leite_thumb(img, W, H)
+        d = ImageDraw.Draw(img)
     elif tipo == "tardigrado":
         _tardigrado_thumb(img, W, H)
     elif tipo == "hyperion":
@@ -2794,3 +2801,65 @@ def _europa_oceano_thumb(img, W, H):
     aa = math.radians(35)
     _seta(d, int(W * 0.98), int(H * 0.66), int(cx + math.cos(aa) * R * 0.75), int(cy + math.sin(aa) * R * 0.75), larg=24)
     _numero_selo(d, W, H, "2X", "MAIS ÁGUA QUE OS OCEANOS DA TERRA", int(H * 0.73), int(H * 0.84))
+
+
+def _conversa_ceres_thumb(img, W, H):
+    """"Os astros conversam" (Ceres x Plutão): Ceres enorme chorando com as manchas de sal acesas, Plutão pequeno em
+    choque, a faixa de asteroides atrás, a seta vermelha nas manchas, UM número (1801) e o selo."""
+    d = ImageDraw.Draw(img, "RGBA")
+    import random as _r
+    rnd = _r.Random(7)
+    for k in range(70):                                                # o cinturão de asteroides atrás, em diagonal
+        f = rnd.random()
+        x = W * (-0.1 + 1.2 * f)
+        y = H * (0.62 - 0.38 * f) + rnd.uniform(-60, 60)
+        r_ = rnd.uniform(4, 16)
+        d.ellipse((x - r_, y - r_ * 0.8, x + r_, y + r_ * 0.8), fill=(130, 120, 110, 220))
+    R, cx, cy = int(W * 0.3), int(W * 0.58), int(H * 0.45)
+    _glow(img, cx, cy, R * 1.5, (200, 225, 255, 110))
+    _astro_com_rosto(img, "ceres_sal", cx, cy, R, "triste", (-0.5, 0.4))
+    px, py, pr = int(W * 0.2), int(H * 0.64), int(W * 0.13)
+    _astro_com_rosto(img, "plutao", px, py, pr, "choque", (0.6, -0.5))
+    d = ImageDraw.Draw(img, "RGBA")
+    sx, sy = cx - R * 0.72, cy + R * 0.18                              # onde ficam as manchas de sal (lado esquerdo)
+    _seta(d, int(W * 0.06), int(H * 0.3), int(sx - 10), int(sy - 10), larg=22)
+    _numero_selo(d, W, H, "1801", "JÁ FOI PLANETA ANTES DO PLUTÃO", int(H * 0.73), int(H * 0.84))
+
+
+def _conversa_tita_thumb(img, W, H):
+    """"Os astros conversam" (Titã x Terra): Titã enorme e laranja com malícia, Saturno atrás, gotas de chuva de
+    metano caindo, a Terra pequena em choque, a seta vermelha, UM número (−179 °C) e o selo."""
+    from .astros_falam import astro
+    sat = astro("saturno", int(W * 0.13))
+    img.alpha_composite(sat, (int(W * 0.84 - sat.width / 2), int(H * 0.2 - sat.height / 2)))
+    R, cx, cy = int(W * 0.3), int(W * 0.56), int(H * 0.45)
+    _glow(img, cx, cy, R * 1.5, (255, 170, 70, 130))
+    _astro_com_rosto(img, "tita", cx, cy, R, "malicia", (-0.6, 0.4))
+    d = ImageDraw.Draw(img, "RGBA")
+    import random as _r
+    rnd = _r.Random(11)
+    for k in range(40):                                                # chuva caindo na frente de Titã
+        x, y = cx + rnd.uniform(-1.1, 1.1) * R, cy + rnd.uniform(-0.9, 1.0) * R
+        d.line((x, y, x - 8, y + 34), fill=(255, 220, 150, 170), width=4)
+    tx, ty, tr = int(W * 0.18), int(H * 0.64), int(W * 0.12)
+    _astro_com_rosto(img, "terra", tx, ty, tr, "choque", (0.6, -0.5))
+    d = ImageDraw.Draw(img, "RGBA")
+    _seta(d, int(W * 0.97), int(H * 0.66), int(cx + R * 0.55), int(cy + R * 0.75), larg=24)
+    _numero_selo(d, W, H, "−179 °C", "E CHOVE METANO", int(H * 0.73), int(H * 0.84))
+
+
+def _mar_leite_thumb(img, W, H):
+    """O mar de leite: o mar inteiro aceso à noite, o veleiro em contraluz, você com medo no convés, a seta vermelha
+    no brilho, UM número (100 MIL KM²) e o selo."""
+    from . import voce
+    base = Image.new("RGB", (voce.W, voce.H))
+    voce._ESTILO.update({"astro": True, "personagem": "explorador", "protagonista": "pesquisadora_cachos", "_n": 0, "elenco": None})
+    dd = ImageDraw.Draw(base, "RGBA")
+    dd = voce._mar_brilho(base, dd, voce.H * 0.34, 0.5, 1.0)
+    voce._iate(dd, voce.W * 0.62, voce.H * 0.6, 320, 0.3)
+    voce._pessoa(dd, voce.W * 0.4, voce.H * 0.6 - 320 * 0.11, 300, (245, 247, 252), 0.4, "tremendo", fundo=(8, 18, 46))
+    out = base.resize((W, H)).convert("RGBA")
+    d = ImageDraw.Draw(out, "RGBA")
+    _seta(d, int(W * 0.06), int(H * 0.52), int(W * 0.2), int(H * 0.68), larg=24)
+    _numero_selo(d, W, H, "100 MIL KM²", "O MAR BRILHOU A NOITE TODA", int(H * 0.73), int(H * 0.84))
+    return out

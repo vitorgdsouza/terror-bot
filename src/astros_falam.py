@@ -74,6 +74,19 @@ def _eris(R: int) -> Image.Image:
     return out
 
 
+def _manchas_acesas(g: Image.Image, R: int) -> None:
+    """Acende as manchas claras de Ceres (os sais da cratera Occator): brilho branco-azulado em volta de cada uma."""
+    a = np.asarray(g).astype(np.float32)
+    lum = a[..., :3].mean(-1)
+    m = (lum > 215) & (a[..., 3] > 200)
+    if not m.any():
+        return
+    halo = Image.fromarray((m * 255).astype("uint8")).filter(ImageFilter.GaussianBlur(max(4, R * 0.1)))
+    h = np.asarray(halo).astype(np.float32)[..., None] / 255.0
+    a[..., :3] = a[..., :3] + h * np.array([200, 230, 255], np.float32) * 4.0
+    g.paste(Image.fromarray(a.clip(0, 255).astype("uint8"), "RGBA"))
+
+
 def _sol_juiz(R: int) -> Image.Image:
     base = sol(R)
     S = base.width
@@ -288,6 +301,15 @@ def astro(nome: str, R: int) -> Image.Image:
         return _globo("plutao", R, 12.0, inclina=0.1)
     if nome.startswith("urano"):                           # Urano deitado: faixas de pé e anéis quase na vertical (eixo de ~98°)
         return _urano(nome, R)
+    if nome in ("ceres", "ceres_sal"):                    # Ceres: cinza com crateras e as manchas de sal da Occator ("_sal": acesas)
+        from .planetas import _globo
+        g = _globo("ceres", R, 0.0, inclina=0.3)
+        if nome == "ceres_sal":
+            _manchas_acesas(g, R)
+        return g
+    if nome in ("tita", "tita_lagos"):                     # Titã: névoa laranja; "_lagos": sem névoa, mares escuros no norte
+        from .planetas import _globo
+        return _globo(nome, R, 0.0, inclina=0.55 if nome == "tita_lagos" else 0.25)
     if nome in ("marte", "marte_azul", "jupiter", "plutao", "venus", "mercurio", "netuno"):   # textura do vídeo longo (planetas.py), norte para cima
         from .planetas import _globo
         return _globo(nome, R, 0.0, inclina=0.35 if nome not in ("jupiter", "venus") else 0.15)
@@ -578,7 +600,8 @@ IRIS = {"terra": (40, 110, 200, 255), "lua": (110, 115, 140, 255), "marte": (170
         "terra_mutante": (210, 160, 20, 255), "terra_quarteto": (40, 110, 220, 255), "terra_teia": (120, 130, 150, 255),
         "sol": (220, 120, 20, 255), "sol_juiz": (220, 120, 20, 255), "gigante": (200, 50, 30, 255), "plutao": (120, 80, 60, 255), "eris": (90, 120, 170, 255),
         "venus": (200, 120, 30, 255), "mercurio": (110, 105, 100, 255), "netuno": (30, 70, 190, 255), "fobos": (120, 95, 70, 255),
-        "urano": (40, 140, 150, 255), "halley": (60, 150, 200, 255)}
+        "urano": (40, 140, 150, 255), "halley": (60, 150, 200, 255),
+        "ceres": (90, 110, 140, 255), "tita": (190, 110, 30, 255)}
 _IRIS_ATUAL = ["terra"]                                         # cenário v2 (céu com profundidade, luz nos astros)
 
 
@@ -759,7 +782,7 @@ BORDA_COR = {"terra": (110, 180, 255), "lua": (200, 210, 230), "marte": (255, 15
              "jupiter": (255, 210, 160), "saturno": (255, 225, 170), "terra2": (150, 255, 160), "terra_616": (255, 120, 90),
              "terra_mutante": (255, 220, 90), "terra_quarteto": (140, 190, 255), "terra_teia": (230, 235, 255), "plutao": (240, 215, 190), "eris": (225, 235, 255),
              "venus": (255, 210, 130), "mercurio": (210, 205, 200), "netuno": (120, 170, 255), "fobos": (220, 190, 160),
-             "urano": (170, 240, 250)}
+             "urano": (170, 240, 250), "ceres": (215, 220, 230), "ceres_sal": (215, 220, 230), "tita": (255, 190, 110), "tita_lagos": (255, 190, 110)}
 
 
 def _iluminar(a: Image.Image, nome: str, R: int) -> Image.Image:
@@ -808,7 +831,8 @@ def _piscada(t: float, n: int) -> float:
 NOMES = {"terra": "terra", "lua": "lua", "sol": "sol", "gigante": "gigante", "marte": "marte", "outra terra": "terra2", "outra": "terra2", "vingadores": "terra_616", "mutante": "terra_mutante", "quarteto": "terra_quarteto", "latveria": "terra2", "teia": "terra_teia",
          "júpiter": "jupiter", "jupiter": "jupiter", "saturno": "saturno", "plutão": "plutao", "plutao": "plutao", "éris": "eris", "eris": "eris", "netuno": "netuno",
          "vênus": "venus", "venus": "venus", "mercúrio": "mercurio", "mercurio": "mercurio", "netuno": "netuno", "fobos": "fobos", "phobos": "fobos",
-         "urano": "urano", "halley": "halley", "cometa": "halley"}
+         "urano": "urano", "halley": "halley", "cometa": "halley",
+         "ceres": "ceres", "titã": "tita", "tita": "tita"}
 
 
 def q_conversa(img: Image.Image, cena: dict, t: float, dur: float, n: int, p=None) -> None:
@@ -892,7 +916,7 @@ def _desenha(img: Image.Image, cena: dict, t: float, dur: float, n: int) -> None
                 else:
                     x, y = x + dx * t, y + dy * t
             quem = NOMES.get(str(cena.get("fala", "")).lower())
-            fal = bool(expr) and (nome == quem or (quem in ("marte", "saturno", "plutao", "venus", "sol", "fobos", "urano", "halley") and nome.startswith(quem)))
+            fal = bool(expr) and (nome == quem or (quem in ("marte", "saturno", "plutao", "venus", "sol", "fobos", "urano", "halley", "ceres", "tita") and nome.startswith(quem)))
             amp = _amp_boca(palavras, t) if fal else 0.0
             if fal:                                        # quem fala: halo pulsando e pulinho no ritmo da voz
                 boia -= amp * R * 0.06
