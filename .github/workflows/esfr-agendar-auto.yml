@@ -4,6 +4,7 @@ name: E Se Fosse Real? (agendamento reserva)
 on:
   schedule:
     - cron: "12 15,19,23 * * *"     # 12h12, 16h12 e 20h12 de Brasília (o GitHub pode atrasar; o script ajusta)
+    - cron: "7 10,12,14,17,20 * * *"  # reservas ADIANTADAS (07h07, 09h07, 11h07, 14h07, 17h07): agenda a próxima faixa antes da hora
   workflow_dispatch: {}
 
 permissions:

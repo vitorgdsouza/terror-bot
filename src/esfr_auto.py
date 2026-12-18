@@ -23,12 +23,18 @@ def main() -> None:
             continue
         if t.astimezone(BR).date() == hoje:
             do_dia += 1
-    # faixas que já deveriam estar agendadas até agora (a faixa atual entra a partir de 1 h antes dela)
-    devidas = [i for i, (h, m) in enumerate(FAIXAS) if agora >= agora.replace(hour=h, minute=m, second=0, microsecond=0) - timedelta(hours=1)]
-    if not devidas or do_dia >= len(devidas) or do_dia >= 3:
+    # Agenda ADIANTADO (o GitHub atrasa ou pula crons, e a rotina do Claude pode bater no limite, como em 18/12):
+    # a próxima faixa ainda sem vídeo, se ela sai nas próximas 6 h. Faixa que já passou há mais de 1 h fica sem vídeo.
+    for i in range(do_dia, len(FAIXAS)):
+        h, m = FAIXAS[i]
+        alvo = agora.replace(hour=h, minute=m, second=0, microsecond=0)
+        if alvo < agora - timedelta(hours=1):
+            continue
+        if alvo > agora + timedelta(hours=6):
+            return
+        break
+    else:
         return
-    h, m = FAIXAS[devidas[-1]]
-    alvo = agora.replace(hour=h, minute=m, second=0, microsecond=0)
     alvo = max(alvo, agora + timedelta(minutes=12))
     if alvo.date() != hoje or alvo.hour >= 23:
         return
