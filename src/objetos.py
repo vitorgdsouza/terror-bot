@@ -200,8 +200,9 @@ def desenhar(quadro: Image.Image, obj: dict, meta: dict, t: float, dur: float, n
         u = cw * 0.55 * ESCALA.get(tipo, 1.0)
         cx, cy = cw * 0.5, ch * 0.74
         if tipo == "presente":                         # o presente fica acima da legenda; pode ir para um lado
-            cx = cw * {"esquerda": 0.4, "direita": 0.6}.get(obj.get("posicao"), 0.5) if not obj.get("texto") else cx
+            cx = cw * {"esquerda": 0.3, "direita": 0.72}.get(obj.get("posicao"), 0.5) if not obj.get("texto") else cx
             cy = ch * 0.62
+            u *= float(obj.get("escala", 1.0))       # "escala": menor para dividir o quadro com o gato em close
         if meta.get("objeto_perto"):                   # lugar certo do cenário (ex.: na cama, perto do travesseiro)
             px, py = meta["objeto_perto"]
             hz = meta.get("horizonte", 0.45)

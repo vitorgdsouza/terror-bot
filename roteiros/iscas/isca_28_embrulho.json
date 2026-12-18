@@ -12,7 +12,7 @@
   ],
   "protagonista": null,
   "clima": "suspense",
-  "ritmo": 1.4,
+  "ritmo": 1.6,
   "selo": "VHS NATAL 1991",
   "pergunta_thumb": "Você abriria?",
   "trilha": "dark ambient drone hum",
@@ -27,7 +27,7 @@
     "#terror",
     "#gato"
   ],
-  "resumo": "Isca VHS caseira para seg 21/12 11h47; puxa o Protocolo do Pisca-Pisca (18h47). Pauta 18/12: Natal pela fita e pelo papel de presente, sem árvore; gato no 1º quadro; título com forma nova (não o molde 'Fita de 19XX: o gato encarava... até...'), bicho no começo; cena especial que não apareceu na semana (tunel_abismo, 2ª aparição no canal). 1º quadro: o gato arrepiado chiando para um presente vermelho no chão da sala, carimbo NATAL 1991 | 23:12. Porta de entrada: ninguém lembra quem trouxe. Close do presente (objeto novo 'presente' em src/objetos.py: o papel estufa e murcha num fôlego de ~3,2 s, o topo afunda como se empurrassem por dentro). Susto: tunel_abismo ('lá dentro, alguma coisa vinha subindo'), sem gato. O gato fica no colo do irmão, ileso. Virada: a etiqueta diz PARA QUEM ESTÁ ASSISTINDO. Pergunta: Você abriria? + chamada do protocolo da noite. sala 3x (não seguidas). 8 cenas, ~41 palavras, ritmo 1.4, alvo ~17 s.",
+  "resumo": "Isca VHS caseira para seg 21/12 11h47; puxa o Protocolo do Pisca-Pisca (18h47). Pauta 18/12: Natal pela fita e pelo papel de presente, sem árvore; gato no 1º quadro; título com forma nova (não o molde 'Fita de 19XX: o gato encarava... até...'), bicho no começo; cena especial que não apareceu na semana (tunel_abismo, 2ª aparição no canal). 1º quadro: o gato arrepiado chiando para um presente vermelho no chão da sala, carimbo NATAL 1991 | 23:12. Porta de entrada: ninguém lembra quem trouxe. Close do presente (objeto novo 'presente' em src/objetos.py: o papel estufa e murcha num fôlego de ~3,2 s, o topo afunda como se empurrassem por dentro). Susto: tunel_abismo ('lá dentro, alguma coisa vinha subindo'), sem gato. O gato fica no colo do irmão, ileso. Virada: a etiqueta diz PARA QUEM ESTÁ ASSISTINDO. Pergunta: Você abriria? + chamada do protocolo da noite. sala 3x (não seguidas). 8 cenas, ~41 palavras, ritmo 1.4, alvo ~17 s. Roteirista 18/12, refação 1: o 1º render deu 23 s (tomada de 20,5 s a ritmo 1.4) e o fim da etiqueta caía sob a legenda no 2º plano automático; ritmo 1.6, sem pausa_extra no túnel, etiqueta em plano único mais aberto, gato à esquerda e presente menor à direita (campo 'escala' do objeto), sem um tapar o outro.",
   "cenas": [
     {
       "narracao": "O gato chiava para um presente.",
@@ -41,7 +41,8 @@
       "objeto": {
         "tipo": "presente",
         "posicao": "direita",
-        "tamanho": "perto"
+        "tamanho": "perto",
+        "escala": 0.72
       },
       "camera": "parada",
       "efeito": "luz_piscando",
@@ -110,7 +111,6 @@
       ],
       "camera": "zoom_in",
       "efeito": "tremor",
-      "pausa_extra": 0.4,
       "som": {
         "busca": [
           "horror stinger hit"
@@ -146,9 +146,9 @@
         "texto": "PARA QUEM|ESTÁ|ASSISTINDO"
       },
       "foco": [
-        0.62,
-        0.58,
-        1.3
+        0.6,
+        0.56,
+        1.2
       ],
       "camera": "zoom_in",
       "efeito": "luz_piscando",
@@ -158,7 +158,8 @@
           "paper crinkle"
         ],
         "palavra": "etiqueta"
-      }
+      },
+      "plano_unico": true
     },
     {
       "narracao": "Você abriria?",
