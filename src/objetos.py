@@ -14,6 +14,7 @@ Tipos:
   marcas_mao  marcas de mãos compridas e escuras na parede/janela (o Abismo esteve aqui)
   arma        a pistola de serviço (de perfil)
   caixa_arma  maleta da arma aberta, com o recorte da pistola na espuma... vazio
+  presente    caixa de presente embrulhada que "respira" (estufa e murcha); "texto" = etiqueta pendurada (linhas com |)
 """
 import math
 
@@ -198,6 +199,9 @@ def desenhar(quadro: Image.Image, obj: dict, meta: dict, t: float, dur: float, n
     if tam == "perto":
         u = cw * 0.55 * ESCALA.get(tipo, 1.0)
         cx, cy = cw * 0.5, ch * 0.74
+        if tipo == "presente":                         # o presente fica acima da legenda; pode ir para um lado
+            cx = cw * {"esquerda": 0.4, "direita": 0.6}.get(obj.get("posicao"), 0.5) if not obj.get("texto") else cx
+            cy = ch * 0.62
         if meta.get("objeto_perto"):                   # lugar certo do cenário (ex.: na cama, perto do travesseiro)
             px, py = meta["objeto_perto"]
             hz = meta.get("horizonte", 0.45)
@@ -470,3 +474,80 @@ DESENHOS.update({"arma": _arma, "caixa_arma": _caixa_arma})
 TIPOS += ["arma", "caixa_arma"]
 ESCALA.update({"arma": 0.7, "caixa_arma": 0.85})
 NO_CHAO |= {"arma", "caixa_arma"}
+
+
+# ---------------------------------------------------------------- Fitas de Natal: o presente que respira
+def _presente(u, t, texto=""):
+    """Caixa de presente embrulhada (papel vermelho de estrelinhas, fita e laço dourados). O papel estufa e murcha
+    devagar, no ritmo de uma respiração (~3,2 s por fôlego); na fase de "soltar o ar" o topo afunda um pouco no meio,
+    como se algo empurrasse por dentro. Com "texto", uma etiqueta grande pendurada no laço (linhas separadas por |)."""
+    if texto:                                                 # com etiqueta: caixa menor à esquerda, etiqueta à direita
+        img, d = _tela(u * 1.15, u * 1.0)
+        U = u * S * 0.6
+        bx0, bx1 = img.width * 0.04, img.width * 0.04 + U * 0.88
+    else:
+        img, d = _tela(u * 1.1, u * 1.15)
+        U = u * S
+        bx0, bx1 = img.width * 0.1, img.width * 0.9
+    o = max(2, int(U * 0.022))
+    fol = math.sin(t * 2 * math.pi / 3.2)                     # -1 (murcho) .. 1 (estufado)
+    inf = 0.5 + 0.5 * fol
+    base = img.height * 0.96
+    alt = U * (0.6 + 0.1 * inf)
+    lar_extra = U * 0.035 * inf
+    x0, x1 = bx0 - lar_extra, bx1 + lar_extra
+    topo = base - alt
+    curva = U * (0.05 * inf - 0.03 * (1 - inf))              # topo estufado (para cima) ou afundado (para baixo)
+    VERM_P, VERM_S, OURO, OURO_S = (178, 34, 44), (132, 22, 32), (226, 182, 70), (176, 136, 44)
+    # corpo da caixa, com o topo curvo (estufa e afunda)
+    pts = [(x0, base), (x0, topo)]
+    for k in range(21):
+        f = k / 20
+        pts.append((x0 + (x1 - x0) * f, topo - curva * math.sin(math.pi * f)))
+    pts += [(x1, topo), (x1, base)]
+    d.polygon(pts, fill=VERM_P)
+    d.line(pts + [pts[0]], fill=TRACO, width=o, joint="curve")
+    d.rectangle((x1 - (x1 - x0) * 0.16, topo + o, x1 - o, base - o), fill=VERM_S)          # lado na sombra
+    for i in range(14):                                        # estrelinhas do papel
+        sx = x0 + (x1 - x0) * (0.08 + (i * 0.37) % 0.84)
+        sy = topo + alt * (0.18 + (i * 0.23) % 0.74)
+        r = U * 0.018
+        d.polygon([(sx, sy - r), (sx + r * 0.3, sy - r * 0.3), (sx + r, sy), (sx + r * 0.3, sy + r * 0.3),
+                   (sx, sy + r), (sx - r * 0.3, sy + r * 0.3), (sx - r, sy), (sx - r * 0.3, sy - r * 0.3)], fill=(236, 200, 120))
+    # fitas em cruz
+    cx = (x0 + x1) / 2
+    fw = U * 0.07
+    d.rectangle((cx - fw / 2, topo - curva, cx + fw / 2, base - o), fill=OURO, outline=TRACO, width=max(1, o // 2))
+    my = topo + alt * 0.45
+    d.rectangle((x0 + o, my - fw / 2, x1 - o, my + fw / 2), fill=OURO, outline=TRACO, width=max(1, o // 2))
+    # laço em cima (sobe e desce com o papel)
+    ly = topo - curva
+    for lado in (-1, 1):
+        d.ellipse((cx + lado * U * 0.2 - U * 0.13, ly - U * 0.14, cx + lado * U * 0.2 + U * 0.13, ly + U * 0.02),
+                  fill=OURO, outline=TRACO, width=o)
+        d.ellipse((cx + lado * U * 0.2 - U * 0.05, ly - U * 0.08, cx + lado * U * 0.2 + U * 0.05, ly - U * 0.03), fill=OURO_S)
+    d.ellipse((cx - U * 0.06, ly - U * 0.08, cx + U * 0.06, ly + U * 0.03), fill=OURO_S, outline=TRACO, width=o)
+    # etiqueta pendurada no laço por um barbante
+    if texto:
+        tx0, ty0 = bx1 + U * 0.12, img.height * 0.3
+        tx1, ty1 = img.width * 0.97, img.height * 0.9
+        ang = math.sin(t * 1.1) * 0.6
+        d.line((cx + U * 0.06, ly - U * 0.02, tx0 + U * 0.03, ty0 + U * 0.06 + ang), fill=(230, 226, 214), width=max(1, o // 2))
+        d.polygon([(tx0 + U * 0.06, ty0), (tx1, ty0), (tx1, ty1), (tx0 + U * 0.06, ty1), (tx0, ty1 - U * 0.06),
+                   (tx0, ty0 + U * 0.06)], fill=(240, 234, 214), outline=TRACO)
+        d.line([(tx0 + U * 0.06, ty0), (tx1, ty0), (tx1, ty1), (tx0 + U * 0.06, ty1), (tx0, ty1 - U * 0.06),
+                (tx0, ty0 + U * 0.06), (tx0 + U * 0.06, ty0)], fill=TRACO, width=o, joint="curve")
+        d.ellipse((tx0 + U * 0.02, ty0 + U * 0.04, tx0 + U * 0.05, ty0 + U * 0.07), fill=TRACO)
+        linhas = texto.upper().split("|")[:4]
+        h = (ty1 - ty0) / (len(linhas) + 0.8)
+        for i, ln in enumerate(linhas):
+            _texto_centro(d, (tx0 + tx1) / 2 + U * 0.02, ty0 + h * (0.45 + i), ln.strip(), h * 0.62, (150, 20, 30),
+                          (tx1 - tx0) * 0.8)
+    return _final(img), (cx / S, ly / S)
+
+
+DESENHOS["presente"] = _presente
+TIPOS += ["presente"]
+ESCALA["presente"] = 1.25
+NO_CHAO |= {"presente"}
+COM_TEXTO |= {"presente"}

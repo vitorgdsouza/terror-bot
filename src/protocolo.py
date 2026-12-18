@@ -456,6 +456,28 @@ def _ic_cabines():
     return img
 
 
+def _ic_pisca_pisca(modo=""):
+    """Pisca-pisca de Natal: um fio caído em curva com seis lâmpadas penduradas. "pisca_pisca:fora" = uma lâmpada
+    vazada (a que piscou fora do ritmo); "pisca_pisca:apagado" = todas vazadas (apagou sozinho)."""
+    img, d = _tela()
+    pts = [(20 + k * 18, 150 + 90 * math.sin(math.pi * k / 20)) for k in range(21)]
+    d.line(pts, fill=255, width=10, joint="curve")
+    for i in range(6):
+        k = 2 + i * 3.2
+        x, y = 20 + k * 18, 150 + 90 * math.sin(math.pi * k / 20)
+        ang = (k - 10) * 0.04
+        cx, cy = x + math.sin(ang) * 10, y + 22
+        d.rectangle((cx - 12, cy - 16, cx + 12, cy + 8), fill=255)                   # bocal
+        vazada = modo == "apagado" or (modo == "fora" and i == 3)
+        caixa = (cx - 24, cy + 4, cx + 24, cy + 74)
+        if vazada:
+            d.ellipse(caixa, outline=255, width=9)
+        else:
+            d.ellipse(caixa, fill=255)
+            d.ellipse((cx - 12, cy + 16, cx - 2, cy + 34), fill=0)                   # brilho
+    return img
+
+
 ICONES = {"cama": _ic_cama, "janela": _ic_janela, "olho": _ic_olho, "porta": _ic_porta, "porta_aberta": _ic_porta_aberta,
           "alerta": _ic_alerta, "relogio": _ic_relogio, "casa": _ic_casa, "prancheta": _ic_prancheta, "som": _ic_som,
           "parar": _ic_parar, "coleira": _ic_coleira, "pegadas": _ic_pegadas, "escada": _ic_escada,
@@ -464,7 +486,7 @@ ICONES = {"cama": _ic_cama, "janela": _ic_janela, "olho": _ic_olho, "porta": _ic
           "geada": _ic_geada, "oco": _ic_oco, "primeiro": _ic_primeiro, "porta_derrubada": _ic_porta_derrubada,
           "elevador": _ic_elevador, "interfone": _ic_interfone, "moradora": _ic_moradora,
           "torneira": _ic_torneira, "loira": _ic_loira, "espelho": _ic_espelho, "cabine": _ic_cabine,
-          "cabines": _ic_cabines}
+          "cabines": _ic_cabines, "pisca_pisca": _ic_pisca_pisca}
 
 
 def icone(nome: str) -> Image.Image:
@@ -476,6 +498,8 @@ def icone(nome: str) -> Image.Image:
             _cache[nome] = _ic_pessoa(arg)
         elif base in ("cachorro", "falso"):                 # o cão, ou o falso (a coisa vestida com a pele dele)
             _cache[nome] = _ic_cachorro(arg, falso=base == "falso")
+        elif base == "pisca_pisca":                         # "pisca_pisca:fora" / "pisca_pisca:apagado"
+            _cache[nome] = _ic_pisca_pisca(arg)
         elif base == "espelho":                             # "espelho:ela" = ela aparece no reflexo
             _cache[nome] = _ic_espelho(arg == "ela")
         else:
@@ -582,7 +606,9 @@ def quadro(cena: dict, t: float, dur: float, n: int) -> Image.Image:
             ic = ic.resize((s, s), Image.LANCZOS)
             x = cx - s // 2 + (0 if len(nomes) == 1 else (-200 if k == 0 else 200))
             pulso = 0.85 + 0.15 * math.sin(t * 3 + k)
-            if random.Random(n * 7 + k).random() < 0.05:   # cintila de vez em quando
+            if nome.startswith("pisca_pisca") and not nome.endswith(":apagado"):
+                pulso = 0.3 + 0.7 * (0.5 + 0.5 * math.sin(t * 2 * math.pi / 2.6))   # acende e apaga como um fôlego
+            elif random.Random(n * 7 + k).random() < 0.05:   # cintila de vez em quando
                 pulso *= 0.4
             cor = tuple(int(c * pulso * entra) for c in VERM)
             brilho = ic.filter(ImageFilter.GaussianBlur(14)).point(lambda v: int(v * 0.6))

@@ -1,0 +1,180 @@
+{
+  "titulo": "Fita do Embrulho 1991",
+  "tipo": "isca",
+  "serie": "Fitas de Natal",
+  "estilo": "vhs",
+  "pixel": 6,
+  "data_fita": "DEZ 24 1991",
+  "hora_fita": [
+    23,
+    12,
+    0
+  ],
+  "protagonista": null,
+  "clima": "suspense",
+  "ritmo": 1.4,
+  "selo": "VHS NATAL 1991",
+  "pergunta_thumb": "Você abriria?",
+  "trilha": "dark ambient drone hum",
+  "trilha_volume": 0.45,
+  "final": true,
+  "titulo_youtube": "O gato chiava pra um presente que ninguém trouxe... na fita, o embrulho respira 🐈 #shorts",
+  "legenda_post": "Fita caseira, Natal de 1991 (história de ficção). O gato não deixava ninguém chegar perto de um presente no chão da sala. Ninguém da família lembrava quem tinha trazido. Na fita dá pra ver o papel estufando e murchando, devagar, como quem respira. O gato pulou no colo do meu irmão e ficou bem. Aí a gente leu a etiqueta: PARA QUEM ESTÁ ASSISTINDO. Hoje às 18h47: o Protocolo do Pisca-Pisca. Você abriria? 👇 #analoghorror #vhs #foundfootage #terror #gato",
+  "hashtags": [
+    "#analoghorror",
+    "#vhs",
+    "#foundfootage",
+    "#terror",
+    "#gato"
+  ],
+  "resumo": "Isca VHS caseira para seg 21/12 11h47; puxa o Protocolo do Pisca-Pisca (18h47). Pauta 18/12: Natal pela fita e pelo papel de presente, sem árvore; gato no 1º quadro; título com forma nova (não o molde 'Fita de 19XX: o gato encarava... até...'), bicho no começo; cena especial que não apareceu na semana (tunel_abismo, 2ª aparição no canal). 1º quadro: o gato arrepiado chiando para um presente vermelho no chão da sala, carimbo NATAL 1991 | 23:12. Porta de entrada: ninguém lembra quem trouxe. Close do presente (objeto novo 'presente' em src/objetos.py: o papel estufa e murcha num fôlego de ~3,2 s, o topo afunda como se empurrassem por dentro). Susto: tunel_abismo ('lá dentro, alguma coisa vinha subindo'), sem gato. O gato fica no colo do irmão, ileso. Virada: a etiqueta diz PARA QUEM ESTÁ ASSISTINDO. Pergunta: Você abriria? + chamada do protocolo da noite. sala 3x (não seguidas). 8 cenas, ~41 palavras, ritmo 1.4, alvo ~17 s.",
+  "cenas": [
+    {
+      "narracao": "O gato chiava para um presente.",
+      "cenario": "sala",
+      "personagem": null,
+      "gato": {
+        "acao": "assustado",
+        "posicao": "esquerda",
+        "tamanho": "perto"
+      },
+      "objeto": {
+        "tipo": "presente",
+        "posicao": "direita",
+        "tamanho": "perto"
+      },
+      "camera": "parada",
+      "efeito": "luz_piscando",
+      "texto_tela": "NATAL 1991 | 23:12",
+      "thumb": true,
+      "som": {
+        "busca": [
+          "angry cat hiss growl",
+          "cat hissing"
+        ],
+        "palavra": "chiava"
+      }
+    },
+    {
+      "narracao": "Ninguém lembrava quem tinha trazido.",
+      "cenario": "porta_entrada",
+      "personagem": null,
+      "foco": [
+        0.47,
+        0.49,
+        1.8
+      ],
+      "camera": "zoom_in",
+      "efeito": "luz_piscando",
+      "texto_tela": "23:12",
+      "som": {
+        "busca": [
+          "door knock slow",
+          "knocking on door"
+        ],
+        "palavra": "Ninguém"
+      }
+    },
+    {
+      "narracao": "O papel estufava... e murchava. Como quem respira.",
+      "cenario": "sala",
+      "personagem": null,
+      "objeto": {
+        "tipo": "presente",
+        "tamanho": "perto"
+      },
+      "camera": "parada",
+      "plano_unico": true,
+      "texto_tela": "23:13",
+      "hora_fita": [
+        23,
+        13,
+        0
+      ],
+      "som": {
+        "busca": [
+          "heavy breathing slow creepy",
+          "heavy breathing creepy"
+        ],
+        "palavra": "estufava"
+      }
+    },
+    {
+      "narracao": "Lá dentro, alguma coisa vinha subindo.",
+      "cenario": "tunel_abismo",
+      "personagem": null,
+      "foco": [
+        0.5,
+        0.42,
+        1.25
+      ],
+      "camera": "zoom_in",
+      "efeito": "tremor",
+      "pausa_extra": 0.4,
+      "som": {
+        "busca": [
+          "horror stinger hit"
+        ],
+        "palavra": "subindo"
+      }
+    },
+    {
+      "narracao": "O gato pulou no colo do meu irmão.",
+      "cenario": "corredor",
+      "personagem": {
+        "pose": "com_gato",
+        "acao": "tremendo",
+        "posicao": "centro",
+        "tamanho": "perto"
+      },
+      "camera": "zoom_in",
+      "efeito": "tremor",
+      "som": {
+        "busca": [
+          "cat purring"
+        ],
+        "palavra": "colo"
+      }
+    },
+    {
+      "narracao": "Na etiqueta: para quem está assistindo.",
+      "cenario": "sala",
+      "personagem": null,
+      "objeto": {
+        "tipo": "presente",
+        "tamanho": "perto",
+        "texto": "PARA QUEM|ESTÁ|ASSISTINDO"
+      },
+      "foco": [
+        0.62,
+        0.58,
+        1.3
+      ],
+      "camera": "zoom_in",
+      "efeito": "luz_piscando",
+      "som": {
+        "busca": [
+          "paper rustle",
+          "paper crinkle"
+        ],
+        "palavra": "etiqueta"
+      }
+    },
+    {
+      "narracao": "Você abriria?",
+      "cenario": "tv_estatica2",
+      "personagem": null,
+      "camera": "zoom_in",
+      "efeito": "tv_chiando",
+      "corte_preto": true,
+      "texto_tela": "HOJE 18H47 | PROTOCOLO DO PISCA-PISCA",
+      "som": {
+        "busca": [
+          "vhs tape static",
+          "tv static white noise"
+        ],
+        "palavra": "abriria"
+      }
+    }
+  ]
+}

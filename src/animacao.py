@@ -174,7 +174,7 @@ GUIA_CENAS = """Cada cena é um quadro de desenho animado montado com peças fix
   (ótimo "longe" no alto da escada, com o personagem embaixo paralisado de medo). teto = pendurado de cabeça para baixo
   no teto, balançando devagar (use posicao esquerda/direita, com o personagem sem perceber: o público vê, ele não).
 - "objeto": null, uma pista ou uma lista com até 2: {"tipo": coleira | tigela | pelo | novelo | ratinho | pegadas |
-  arranhoes | marcas_mao | arma | caixa_arma, "posicao": esquerda|centro|direita, "tamanho": medio | perto}. perto = close da pista no chão
+  arranhoes | marcas_mao | arma | caixa_arma | presente (caixa de Natal que "respira"; "texto" = etiqueta), "posicao": esquerda|centro|direita, "tamanho": medio | perto}. perto = close da pista no chão
   com a luz da lanterna (use sem personagem ou com o personagem "perto"). pegadas = trilha de patinhas de poeira indo
   para o fundo; arranhoes e marcas_mao (mãos compridas e escuras: o Abismo esteve ali) ficam na porta/janela/parede.
   Pistas da origem do Abismo: foto (foto antiga de 1987, família na frente da casa, um rosto riscado, um vulto na
