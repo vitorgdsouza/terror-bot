@@ -865,7 +865,7 @@ NOMES = {"terra": "terra", "lua": "lua", "sol": "sol", "gigante": "gigante", "ma
 
 
 def q_conversa(img: Image.Image, cena: dict, t: float, dur: float, n: int, p=None) -> None:
-    _GORRO[0] = bool(isinstance(p, dict) and p.get("gorro"))
+    _GORRO[0] = bool(cena.get("gorro") or (isinstance(p, dict) and p.get("gorro")))   # no render, p é a paleta: vale o da cena
     if _V2["on"] and not cena.get("ceu_antigo"):
         tema = cena.get("ceu_tema") or (p.get("ceu_tema") if isinstance(p, dict) else None) or "padrao"
         tela = ceu_v2(t, tema, n)

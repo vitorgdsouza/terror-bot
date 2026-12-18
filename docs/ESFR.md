@@ -210,3 +210,5 @@ Personagens novos entram aos poucos.
 
 ## Gancho de abertura em TODO Short (Vitor, 13/12)
 O 1º segundo mostra o vídeo inteiro de relance, para a pessoa não deslizar: um plano aberto com TODOS os personagens do vídeo em volta do protagonista (ou, nos vídeos de "você", o momento mais forte do vídeo), com impacto/clarão e título grande, e uma fala-promessa curta que diz o que vai acontecer e por que ficar até o fim ("Hoje, Plutão vai a julgamento. E quem dá o veredito é você!"). Só depois o vídeo começa do jeito normal. Nunca abrir com apresentação parada ("Eu sou a Terra dos..."): foi o que derrubou a Incursão (62,7% continuaram). Os personagens ficam abaixo da área da legenda de topo (y > 520 em 1080x1920) e acima do título (y < 1280).
+
+- **Gorro de Natal / tema do céu:** `"gorro": true` e `"ceu_tema"` precisam estar EM CADA CENA (no render o `q_conversa` recebe a paleta, não o roteiro). Em 18/12 o amigo secreto saiu sem gorro por isso.
