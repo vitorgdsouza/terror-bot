@@ -11,15 +11,6 @@
    "roteiro": "roteiros/esfr/esfr_78_amigo_secreto.json"
   },
   {
-   "run_id": "49802876367",
-   "titulo": "E se o cometa Halley avisasse a Terra que já está voltando?",
-   "titulo_youtube": "O cometa HALLEY já está VOLTANDO? 🥹☄️ #shorts",
-   "legenda": "O cometa Halley contou pra Terra que já deu meia-volta… e marcou a data 🥹☄️🌍\n\n🔙 A última passagem do Halley pelo ponto mais perto do Sol foi em 9/2/1986 (EarthSky).\n🧊 Em 9/12/2023 ele chegou ao ponto mais longe da órbita (afélio), além da órbita de Netuno: 35,14 UA, uns 5,3 bilhões de km do Sol (Universe Today; EarthSky).\n🐢 Lá longe ele anda devagar: uns 0,91 km por segundo (Universe Today).\n🔄 Uma volta leva cerca de 76 anos; varia de uns 74 a 79 (Star Walk; EarthSky).\n📅 A próxima passagem pelo ponto mais perto do Sol é em 28/7/2061 (EarthSky; Universe Today; Star Walk).\n🌠 A Terra cruza a trilha de poeira do Halley 2 vezes por ano: daí vêm as chuvas de meteoros Eta Aquáridas (maio) e Oriônidas (outubro) (EarthSky; Star Walk).\nObs.: as fontes dão de 75 a 76 anos para a volta; usamos “uns 76”.\n\nQuem aí quer ver o Halley em 2061? Deixa um like pra ele! 🥹 E você: vai estar olhando o céu em 2061? 👇\n\nFontes: EarthSky (\"Comet Halley reaches its farthest point from the sun\"; \"Comet Halley, parent of 2 meteor showers\"); Universe Today (\"Famed Halley's Comet passes aphelion this weekend\"); Star Walk (\"See you in 2061: Halley's Comet's comeback\").\n#ciencia #espaco #cometa #halley #meteoros #astronomia #curiosidades #shorts #ese",
-   "tipo": "historia",
-   "adicionado": "2026-12-16 10:17",
-   "roteiro": "roteiros/esfr/esfr_73_halley_conversa.json"
-  },
-  {
    "run_id": "50058356749",
    "titulo": "E se Ceres contasse pro Plutão que também já foi planeta?",
    "titulo_youtube": "CERES também já foi PLANETA? 🥲🪐 #shorts",
@@ -808,6 +799,16 @@
    "adicionado": "2026-12-16 10:08",
    "roteiro": "roteiros/esfr/esfr_72_perielio_conversa.json",
    "postado_em": "2026-12-18 16:49"
+  },
+  {
+   "run_id": "49802876367",
+   "titulo": "E se o cometa Halley avisasse a Terra que já está voltando?",
+   "titulo_youtube": "O cometa HALLEY já está VOLTANDO? 🥹☄️ #shorts",
+   "legenda": "O cometa Halley contou pra Terra que já deu meia-volta… e marcou a data 🥹☄️🌍\n\n🔙 A última passagem do Halley pelo ponto mais perto do Sol foi em 9/2/1986 (EarthSky).\n🧊 Em 9/12/2023 ele chegou ao ponto mais longe da órbita (afélio), além da órbita de Netuno: 35,14 UA, uns 5,3 bilhões de km do Sol (Universe Today; EarthSky).\n🐢 Lá longe ele anda devagar: uns 0,91 km por segundo (Universe Today).\n🔄 Uma volta leva cerca de 76 anos; varia de uns 74 a 79 (Star Walk; EarthSky).\n📅 A próxima passagem pelo ponto mais perto do Sol é em 28/7/2061 (EarthSky; Universe Today; Star Walk).\n🌠 A Terra cruza a trilha de poeira do Halley 2 vezes por ano: daí vêm as chuvas de meteoros Eta Aquáridas (maio) e Oriônidas (outubro) (EarthSky; Star Walk).\nObs.: as fontes dão de 75 a 76 anos para a volta; usamos “uns 76”.\n\nQuem aí quer ver o Halley em 2061? Deixa um like pra ele! 🥹 E você: vai estar olhando o céu em 2061? 👇\n\nFontes: EarthSky (\"Comet Halley reaches its farthest point from the sun\"; \"Comet Halley, parent of 2 meteor showers\"); Universe Today (\"Famed Halley's Comet passes aphelion this weekend\"); Star Walk (\"See you in 2061: Halley's Comet's comeback\").\n#ciencia #espaco #cometa #halley #meteoros #astronomia #curiosidades #shorts #ese",
+   "tipo": "historia",
+   "adicionado": "2026-12-16 10:17",
+   "roteiro": "roteiros/esfr/esfr_73_halley_conversa.json",
+   "postado_em": "2026-12-18 16:51"
   }
  ]
 }
