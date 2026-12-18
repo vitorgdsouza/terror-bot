@@ -458,12 +458,14 @@ def _ic_cabines():
 
 def _ic_pisca_pisca(modo=""):
     """Pisca-pisca de Natal: um fio caído em curva com seis lâmpadas penduradas. "pisca_pisca:fora" = uma lâmpada
-    vazada (a que piscou fora do ritmo); "pisca_pisca:apagado" = todas vazadas (apagou sozinho)."""
+    vazada (a que piscou fora do ritmo); "pisca_pisca:apagado" = todas vazadas (apagou sozinho);
+    "pisca_pisca:mais" = sete lâmpadas em vez de seis (sobrou uma)."""
     img, d = _tela()
     pts = [(20 + k * 18, 150 + 90 * math.sin(math.pi * k / 20)) for k in range(21)]
     d.line(pts, fill=255, width=10, joint="curve")
-    for i in range(6):
-        k = 2 + i * 3.2
+    n = 7 if modo == "mais" else 6                                                   # "mais": sobra uma
+    for i in range(n):
+        k = 2 + i * (16.0 / (n - 1))
         x, y = 20 + k * 18, 150 + 90 * math.sin(math.pi * k / 20)
         ang = (k - 10) * 0.04
         cx, cy = x + math.sin(ang) * 10, y + 22
