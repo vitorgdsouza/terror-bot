@@ -588,10 +588,39 @@ _CACHE: dict = {}
 
 
 def _sprite(nome: str, R: int) -> Image.Image:
-    k = (nome, R)
+    k = (nome, R, _GORRO[0])
     if k not in _CACHE:
-        _CACHE[k] = _iluminar(astro(nome, R), nome, R) if _V2["on"] else astro(nome, R)
+        im = _iluminar(astro(nome, R), nome, R) if _V2["on"] else astro(nome, R)
+        if _GORRO[0] and nome not in ("sol_juiz",):
+            im = _com_gorro(im, R)
+        _CACHE[k] = im
     return _CACHE[k]
+
+
+_GORRO = [False]                                           # roteiro com "gorro": true = todo astro com gorro de Natal
+
+
+def _com_gorro(im: Image.Image, R: int) -> Image.Image:
+    """Gorro de Natal torto no alto do astro (vermelho, barra branca e pompom), em tela maior com o mesmo centro."""
+    pad = int(R * 0.6)
+    out = Image.new("RGBA", (im.width + 2 * pad, im.height + 2 * pad), (0, 0, 0, 0))
+    out.alpha_composite(im, (pad, pad))
+    c = out.width / 2
+    d = ImageDraw.Draw(out)
+    bl, br = (c - R * 0.78, c - R * 0.55), (c + R * 0.30, c - R * 0.97)       # base do gorro, inclinada
+    ponta = (c - R * 0.95, c - R * 1.45)
+    meio = (c - R * 0.05, c - R * 1.55)
+    d.polygon([bl, br, meio, ponta], fill=(205, 28, 38, 255))
+    d.polygon([bl, ((bl[0] + br[0]) / 2, (bl[1] + br[1]) / 2 - R * 0.05), meio, ponta], fill=(225, 45, 50, 255))
+    esp = R * 0.13                                                       # barra de pelúcia branca
+    n = 10
+    for k in range(n + 1):
+        u = k / n
+        x, y = bl[0] + (br[0] - bl[0]) * u, bl[1] + (br[1] - bl[1]) * u
+        d.ellipse((x - esp, y - esp, x + esp, y + esp), fill=(248, 248, 244, 255))
+    pr = R * 0.14
+    d.ellipse((ponta[0] - pr, ponta[1] - pr, ponta[0] + pr, ponta[1] + pr), fill=(250, 250, 246, 255))
+    return out
 
 
 _V2 = {"on": True}
@@ -836,6 +865,7 @@ NOMES = {"terra": "terra", "lua": "lua", "sol": "sol", "gigante": "gigante", "ma
 
 
 def q_conversa(img: Image.Image, cena: dict, t: float, dur: float, n: int, p=None) -> None:
+    _GORRO[0] = bool(isinstance(p, dict) and p.get("gorro"))
     if _V2["on"] and not cena.get("ceu_antigo"):
         tema = cena.get("ceu_tema") or (p.get("ceu_tema") if isinstance(p, dict) else None) or "padrao"
         tela = ceu_v2(t, tema, n)
