@@ -1369,3 +1369,15 @@
 - **Mesa do Gerente:** sem mudança (nada entrou na fila).
 - **Aviso no Telegram:** não precisou.
 - **Para a rodada das 07h23 de amanhã:** agendar CAM Quarto e Turno Ep. 2 cedo; produzir seg 21/12 (isca + protocolo); olhar os números da CAM Quarto (risco do cachorro).
+
+## 18/12 (15h53): rodada de produção (Revisor + Publicador)
+- **Achado:** a rodada da manhã disparou os renders de seg 21/12 (nº 83 Pisca-Pisca e nº 84 Embrulho, refação 1 do nº 82) mas parou antes da revisão e do diário; a rodada das 10h53 também não deixou registro. A fila estava com 4 itens (só até dom 20/12).
+- **Revisor:**
+  - **Protocolo do Pisca-Pisca** (nº 83, run 50282900871): PASSOU de primeira. Voz Enceladus (alerta, Gemini), tomada 96%, 47 s, 18 cenas, `janela_poco` no susto com o texto acima do rosto, gato só assustado/sentado. Folha no mesmo padrão do Protocolo da Janela.
+  - **Fita do Embrulho 1991** (nº 84): o render 2 (run 50281643899, 19 s, voz 98%) FALHOU: a legenda do VHS (altura fixa 0,70) passava em cima da cara do gato no 1º quadro, das orelhas do gato no colo e da palavra ASSISTINDO da etiqueta, que é a virada. **Correção:** campo novo de cena `legenda_y` em `src/vhs.py` (padrão 0,70, nada muda nos outros vídeos), testado com quadro de prova local; na isca, 0,80 na cena 1, 0,09 na cena 5 e 0,25 na etiqueta. Refação 2 (run 50365840701): 20 s, voz 98%, legenda fora do rosto e da etiqueta. PASSOU. Ressalva: o gato do 1º quadro é um close bem grande, na frente do presente.
+- **Publicador:** título do Pisca-Pisca tinha 108 caracteres (o YouTube corta em 100 e o `#shorts` sumia) → "Se o seu gato chiar pro pisca-pisca que respira... não tire da tomada 🐈 #shorts" (79). Vídeos nº 85 (Pisca-Pisca, seg 21/12 18h47) e nº 86 (Embrulho, seg 21/12 11h47) propostos e aprovados. **Fila com 6 itens, cobre sáb 19 a seg 21/12:** CAM Corredor + Guarda-Roupa; Babá + Ceia 1997; Embrulho + Pisca-Pisca. Alternância certa (dom história → seg protocolo).
+- **Vetos do Vitor:** nenhum (nada com status "refazer"). O nº 29 (longo) segue "renderizando" só no registro (saiu em 11/12).
+- **Mesa do Gerente:** 3 linhas novas no Histórico (roteiros nº 83/84, vídeos nº 85 e 86).
+- **Aviso no Telegram:** não mandado (sem faixa vazia, sem problema para o Vitor resolver).
+- **Aprendizado:** em VHS, confira onde a legenda (0,70 da altura) cai em cima de rosto ou de texto da virada; use `legenda_y` na cena (ex.: 0,25 em cima, 0,80 embaixo, acima do carimbo da data). Título do YouTube: no máximo 100 caracteres contando o `#shorts`.
+- **Para a rodada das 07h23 de amanhã:** agendar CAM Corredor e Guarda-Roupa cedo; produzir **ter 22/12** (isca + história); conferir se a rodada chega até o diário.
