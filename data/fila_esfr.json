@@ -1,16 +1,6 @@
 {
  "itens": [
   {
-   "run_id": 50278888208,
-   "titulo": "O amigo secreto de Natal dos astros",
-   "titulo_youtube": "AMIGO SECRETO dos ASTROS: Plutão tirou a ÉRIS 😱🎁 #shorts #natal",
-   "legenda": "🎁 O amigo secreto de Natal do Sistema Solar! E o Plutão tirou logo a Éris, a rival dele. Qual presente o Plutão devia dar pra Éris? Comenta!\n\n🌙 A Lua freia a rotação da Terra: por causa das marés, o dia fica um pouquinho mais longo com o passar dos séculos (NASA).\n🔵 Em Marte, o pôr do sol é azul: a poeira fina espalha a luz azul para perto do Sol (NASA).\n❤️ A região em forma de coração de Plutão tem cerca de 1.600 km de largura (NASA, New Horizons).\n❄️ A descoberta de Éris, anunciada em 2005, levou à votação de 2006 que tirou Plutão da lista de planetas (History; EarthSky).\n\nFontes: NASA (Moon, Mars sunset, New Horizons); History; EarthSky.",
-   "tipo": "historia",
-   "adicionado": "2026-12-18T11:05",
-   "nao_antes": "2026-12-18T23:00",
-   "roteiro": "roteiros/esfr/esfr_78_amigo_secreto.json"
-  },
-  {
    "run_id": "50058356749",
    "titulo": "E se Ceres contasse pro Plutão que também já foi planeta?",
    "titulo_youtube": "CERES também já foi PLANETA? 🥲🪐 #shorts",
@@ -810,6 +800,17 @@
    "roteiro": "roteiros/esfr/esfr_73_halley_conversa.json",
    "postado_em": "2026-12-19 15:17",
    "obs": "agendado por engano para 18/12 20h17; Vitor muda no Studio para 19/12 12h17"
+  },
+  {
+   "run_id": 50278888208,
+   "titulo": "O amigo secreto de Natal dos astros",
+   "titulo_youtube": "AMIGO SECRETO dos ASTROS: Plutão tirou a ÉRIS 😱🎁 #shorts #natal",
+   "legenda": "🎁 O amigo secreto de Natal do Sistema Solar! E o Plutão tirou logo a Éris, a rival dele. Qual presente o Plutão devia dar pra Éris? Comenta!\n\n🌙 A Lua freia a rotação da Terra: por causa das marés, o dia fica um pouquinho mais longo com o passar dos séculos (NASA).\n🔵 Em Marte, o pôr do sol é azul: a poeira fina espalha a luz azul para perto do Sol (NASA).\n❤️ A região em forma de coração de Plutão tem cerca de 1.600 km de largura (NASA, New Horizons).\n❄️ A descoberta de Éris, anunciada em 2005, levou à votação de 2006 que tirou Plutão da lista de planetas (History; EarthSky).\n\nFontes: NASA (Moon, Mars sunset, New Horizons); History; EarthSky.",
+   "tipo": "historia",
+   "adicionado": "2026-12-18T11:05",
+   "nao_antes": "2026-12-18T23:00",
+   "roteiro": "roteiros/esfr/esfr_78_amigo_secreto.json",
+   "postado_em": "2026-12-18 16:53"
   }
  ]
 }
