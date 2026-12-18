@@ -876,5 +876,5 @@
 - **08h10 · Amigo secreto renderizado** (run 50278888208; o 1º render, 50275626547, saiu sem gorro e foi descartado): 6 vozes fixas, 94%, 50 s, gorros em todos. Na fila com nao_antes 18/12 23:00Z (20h17 de hoje); o Halley desce para sábado.
 
 ## 18/12: 12h17 não saiu
-- A rotina do Claude das 12h não agendou e o cron reserva das 12h12 do GitHub atrasou mais de 1 h. Mercúrio x Vênus saiu às 13h47 (09bt57e3ZX4). Sol verão (_0hPTXt0i9g, 16h17) e Amigo secreto (L1qHBWvvTDA, 20h17) já agendados.
+- A rotina do Claude das 12h não agendou e o cron reserva das 12h12 do GitHub atrasou mais de 1 h. Mercúrio x Vênus saiu às 13h47 (09bt57e3ZX4). Sol verão (_0hPTXt0i9g, 16h17) já agendado. O agendamento adiantado pegou Halley (L1qHBWvvTDA) para 20h17 por engano (nao_antes não era visto); Amigo secreto agendado certo (4hKFCgrTR40, 20h17). Vitor muda Halley no Studio para 19/12 12h17.
 - Correção: reserva agora agenda ADIANTADO (07h07, 09h07, 11h07, 14h07, 17h07).
