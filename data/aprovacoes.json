@@ -1,5 +1,5 @@
 {
- "proximo": 85,
+ "proximo": 86,
  "itens": [
   {
    "id": 1,
@@ -1344,6 +1344,22 @@
    "motivo": "",
    "criado": "2026-12-18 10:50",
    "decidido": "2026-12-18 11:02"
+  },
+  {
+   "id": 85,
+   "tipo": "video",
+   "agente": "Publicador",
+   "titulo": "Protocolo do Pisca-Pisca",
+   "arquivo": "roteiros/protocolo_13_pisca_pisca.json",
+   "run_id": "50282900871",
+   "resumo": "Revisor: passou no checklist. Voz Enceladus (alerta, Gemini), tomada 96%, 47 s, 18 cenas, cena especial janela_poco no susto com o texto acima do rosto, gato só assustado/sentado (nunca ferido). Título encurtado para 79 caracteres. Faixa: seg 21/12 18h47 (dia de protocolo).",
+   "titulo_youtube": "Se o seu gato chiar pro pisca-pisca que respira... não tire da tomada 🐈 #shorts",
+   "legenda": "Protocolo do Pisca-Pisca (história de ficção). Se o seu gato chiar para o pisca-pisca da janela e as luzinhas piscarem devagar, como quem respira, siga cada passo: não tire da tomada, não chame o gato, não conte as luzinhas. Se uma piscar fora do ritmo, cubra a janela. E se o pisca-pisca apagar sozinho, não religue até amanhecer. Quantas luzinhas você contou? 👇 #analoghorror #protocolo #terror #gato #natal",
+   "tipo_video": "protocolo",
+   "status": "pendente",
+   "motivo": "",
+   "criado": "2026-12-18 18:57",
+   "decidido": ""
   }
  ]
 }
