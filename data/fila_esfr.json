@@ -11,15 +11,6 @@
    "roteiro": "roteiros/esfr/esfr_78_amigo_secreto.json"
   },
   {
-   "run_id": "49801873551",
-   "titulo": "E se o Sol contasse pra Terra por que é verão no Brasil?",
-   "titulo_youtube": "É VERÃO porque a Terra está MAIS PERTO do SOL? 🥲☀️ #shorts",
-   "legenda": "A Terra achou que era verão porque estava mais perto do Sol… e o Sol contou a verdade 🥲☀️🌍\n\n📍 A Terra chega ao ponto mais perto do Sol (o periélio) em 3/1/2027 às 02h33 UTC: no Brasil, é a noite de 2 de janeiro, às 23h33 de Brasília (EarthSky; timeanddate).\n📏 Nessa hora, a Terra vai estar a 147.104.598 km do Sol (EarthSky).\n❄️ Só que nesse mesmo momento é inverno no hemisfério norte (EarthSky; timeanddate). Então não é a distância que faz o verão.\n🌍 Quem manda nas estações é a inclinação do eixo da Terra, de 23,5° (National Geographic; Space.com; EarthSky). Em janeiro, o hemisfério sul está inclinado para o Sol, por isso é verão aqui (National Geographic).\n↔️ No afélio, em julho, a Terra fica uns 5 milhões de km mais longe (Space.com; timeanddate).\n☀️ A luz do Sol que chega no periélio é só uns 7% mais forte que no afélio (National Geographic).\nObs.: o horário de Brasília é conta nossa (02h33 UTC − 3 h); o timeanddate dá 5 minutos de diferença.\n\nQuem aí também achava que era a distância? Deixa um like! 🥲 E você: também achava? 👇\n\nFontes: EarthSky (\"Earth comes closest to the sun every year in early January\"); timeanddate (\"Perihelion, aphelion and the solstices\"); National Geographic (\"What is perihelion?\"); Space.com (\"Perihelion: What is it and when does it occur?\").\n#ciencia #espaco #sol #terra #verao #estacoes #astronomia #curiosidades #shorts #ese",
-   "tipo": "historia",
-   "adicionado": "2026-12-16 10:08",
-   "roteiro": "roteiros/esfr/esfr_72_perielio_conversa.json"
-  },
-  {
    "run_id": "49802876367",
    "titulo": "E se o cometa Halley avisasse a Terra que já está voltando?",
    "titulo_youtube": "O cometa HALLEY já está VOLTANDO? 🥹☄️ #shorts",
@@ -807,6 +798,16 @@
    "adicionado": "2026-12-16 10:02",
    "roteiro": "roteiros/esfr/esfr_71_mercurio_conversa.json",
    "postado_em": "2026-12-18 16:48"
+  },
+  {
+   "run_id": "49801873551",
+   "titulo": "E se o Sol contasse pra Terra por que é verão no Brasil?",
+   "titulo_youtube": "É VERÃO porque a Terra está MAIS PERTO do SOL? 🥲☀️ #shorts",
+   "legenda": "A Terra achou que era verão porque estava mais perto do Sol… e o Sol contou a verdade 🥲☀️🌍\n\n📍 A Terra chega ao ponto mais perto do Sol (o periélio) em 3/1/2027 às 02h33 UTC: no Brasil, é a noite de 2 de janeiro, às 23h33 de Brasília (EarthSky; timeanddate).\n📏 Nessa hora, a Terra vai estar a 147.104.598 km do Sol (EarthSky).\n❄️ Só que nesse mesmo momento é inverno no hemisfério norte (EarthSky; timeanddate). Então não é a distância que faz o verão.\n🌍 Quem manda nas estações é a inclinação do eixo da Terra, de 23,5° (National Geographic; Space.com; EarthSky). Em janeiro, o hemisfério sul está inclinado para o Sol, por isso é verão aqui (National Geographic).\n↔️ No afélio, em julho, a Terra fica uns 5 milhões de km mais longe (Space.com; timeanddate).\n☀️ A luz do Sol que chega no periélio é só uns 7% mais forte que no afélio (National Geographic).\nObs.: o horário de Brasília é conta nossa (02h33 UTC − 3 h); o timeanddate dá 5 minutos de diferença.\n\nQuem aí também achava que era a distância? Deixa um like! 🥲 E você: também achava? 👇\n\nFontes: EarthSky (\"Earth comes closest to the sun every year in early January\"); timeanddate (\"Perihelion, aphelion and the solstices\"); National Geographic (\"What is perihelion?\"); Space.com (\"Perihelion: What is it and when does it occur?\").\n#ciencia #espaco #sol #terra #verao #estacoes #astronomia #curiosidades #shorts #ese",
+   "tipo": "historia",
+   "adicionado": "2026-12-16 10:08",
+   "roteiro": "roteiros/esfr/esfr_72_perielio_conversa.json",
+   "postado_em": "2026-12-18 16:49"
   }
  ]
 }

@@ -22022,5 +22022,396 @@
    ]
   },
   "thumb_reaplicada": true
+ },
+ {
+  "id": "_0hPTXt0i9g",
+  "publicar_em": "2026-12-18T19:17:00Z",
+  "canal": "esfr",
+  "roteiro": {
+   "formato": "voce",
+   "paleta": "ciencia",
+   "parte": "E SE...",
+   "tipo": "conversa",
+   "serie": "Os astros conversam",
+   "clima": "curioso",
+   "voz": "Puck",
+   "estilo_dialogo": "conversa",
+   "legenda_topo": true,
+   "canal": "esfr",
+   "trilha": "propria",
+   "trilha_volume": 0.22,
+   "tomadas": 2,
+   "falantes": {
+    "Terra": "Puck",
+    "Sol": "Gacrux"
+   },
+   "trilha_estilo": "laboratorio",
+   "titulo": "E se o Sol contasse pra Terra por que é verão no Brasil?",
+   "titulo_youtube": "É VERÃO porque a Terra está MAIS PERTO do SOL? 🥲☀️ #shorts",
+   "legenda_post": "A Terra achou que era verão porque estava mais perto do Sol… e o Sol contou a verdade 🥲☀️🌍\n\n📍 A Terra chega ao ponto mais perto do Sol (o periélio) em 3/1/2027 às 02h33 UTC: no Brasil, é a noite de 2 de janeiro, às 23h33 de Brasília (EarthSky; timeanddate).\n📏 Nessa hora, a Terra vai estar a 147.104.598 km do Sol (EarthSky).\n❄️ Só que nesse mesmo momento é inverno no hemisfério norte (EarthSky; timeanddate). Então não é a distância que faz o verão.\n🌍 Quem manda nas estações é a inclinação do eixo da Terra, de 23,5° (National Geographic; Space.com; EarthSky). Em janeiro, o hemisfério sul está inclinado para o Sol, por isso é verão aqui (National Geographic).\n↔️ No afélio, em julho, a Terra fica uns 5 milhões de km mais longe (Space.com; timeanddate).\n☀️ A luz do Sol que chega no periélio é só uns 7% mais forte que no afélio (National Geographic).\nObs.: o horário de Brasília é conta nossa (02h33 UTC − 3 h); o timeanddate dá 5 minutos de diferença.\n\nQuem aí também achava que era a distância? Deixa um like! 🥲 E você: também achava? 👇\n\nFontes: EarthSky (\"Earth comes closest to the sun every year in early January\"); timeanddate (\"Perihelion, aphelion and the solstices\"); National Geographic (\"What is perihelion?\"); Space.com (\"Perihelion: What is it and when does it occur?\").\n#ciencia #espaco #sol #terra #verao #estacoes #astronomia #curiosidades #shorts #ese",
+   "thumb_arte": "conversa_perielio",
+   "thumb_texto": "VERÃO PORQUE|TÁ PERTO DO SOL?",
+   "cenas": [
+    {
+     "fala": "Terra",
+     "narracao": "Sol, é verão no Brasil porque eu tô mais perto de você, né?",
+     "quadro": "conversa",
+     "modo": "aberto",
+     "astros": [
+      [
+       "sol",
+       730,
+       760,
+       230,
+       "malicia",
+       [
+        -0.6,
+        0.4
+       ]
+      ],
+      [
+       "terra",
+       320,
+       1060,
+       150,
+       "feliz",
+       [
+        0.6,
+        -0.6
+       ]
+      ]
+     ],
+     "titulo": "VERÃO = PERTO DO SOL?",
+     "pilula": "fica até o fim pra saber a verdade",
+     "cor": "vermelho",
+     "deriva": [
+      0,
+      0
+     ],
+     "fortes": [
+      "verão"
+     ],
+     "ceu_tema": "quente",
+     "impacto": true,
+     "thumb": true
+    },
+    {
+     "fala": "Sol",
+     "narracao": "Quase. Você chega mesmo mais perto de mim...",
+     "quadro": "conversa",
+     "expr": "malicia",
+     "olhar": [
+      -0.4,
+      0.3
+     ],
+     "fortes": [
+      "perto"
+     ],
+     "ceu_tema": "quente"
+    },
+    {
+     "fala": "Sol",
+     "narracao": "Na noite de 2 de janeiro, às 23h33 de Brasília.",
+     "quadro": "conversa",
+     "modo": "aberto",
+     "astros": [
+      [
+       "sol",
+       540,
+       900,
+       300,
+       "fala",
+       [
+        0,
+        0.3
+       ]
+      ]
+     ],
+     "titulo": "2/1 · 23H33",
+     "pilula": "o ponto da órbita mais perto do Sol",
+     "cor": "amarelo",
+     "deriva": [
+      0,
+      0
+     ],
+     "fortes": [
+      "23h33"
+     ],
+     "ceu_tema": "quente"
+    },
+    {
+     "fala": "Sol",
+     "narracao": "Você vai estar a 147,1 milhões de quilômetros de mim.",
+     "quadro": "conversa",
+     "modo": "aberto",
+     "astros": [
+      [
+       "sol",
+       250,
+       900,
+       200,
+       "fala",
+       [
+        0.6,
+        0
+       ]
+      ],
+      [
+       "terra",
+       880,
+       900,
+       90,
+       "feliz",
+       [
+        -0.6,
+        0
+       ]
+      ]
+     ],
+     "titulo": "147,1 MILHÕES DE KM",
+     "pilula": "a Terra no periélio de 2027",
+     "cor": "ciano",
+     "deriva": [
+      0,
+      0
+     ],
+     "fortes": [
+      "147,1"
+     ],
+     "ceu_tema": "quente"
+    },
+    {
+     "fala": "Terra",
+     "narracao": "Viu? Por isso é calor!",
+     "quadro": "conversa",
+     "expr": "feliz",
+     "olhar": [
+      0.4,
+      -0.3
+     ],
+     "fortes": [
+      "calor"
+     ],
+     "ceu_tema": "quente"
+    },
+    {
+     "fala": "Sol",
+     "narracao": "Então por que é inverno no norte ao mesmo tempo?",
+     "quadro": "conversa",
+     "expr": "malicia",
+     "olhar": [
+      -0.3,
+      0.4
+     ],
+     "fortes": [
+      "inverno"
+     ],
+     "ceu_tema": "quente"
+    },
+    {
+     "fala": "Terra",
+     "narracao": "Ué...",
+     "quadro": "conversa",
+     "expr": "choque",
+     "olhar": [
+      0.3,
+      -0.5
+     ],
+     "fortes": [
+      "Ué"
+     ],
+     "ceu_tema": "quente"
+    },
+    {
+     "fala": "Terra",
+     "narracao": "Quem aí também achava isso? Deixa um like!",
+     "quadro": "conversa",
+     "expr": "triste",
+     "olhar": [
+      0,
+      0.6
+     ],
+     "fortes": [
+      "like"
+     ],
+     "ceu_tema": "quente"
+    },
+    {
+     "fala": "Sol",
+     "narracao": "O segredo é a sua inclinação: 23,5 graus.",
+     "quadro": "conversa",
+     "modo": "aberto",
+     "astros": [
+      [
+       "terra",
+       540,
+       900,
+       300,
+       "choque",
+       [
+        0,
+        -0.3
+       ]
+      ]
+     ],
+     "titulo": "23,5°",
+     "pilula": "o eixo da Terra é tortinho",
+     "cor": "amarelo",
+     "deriva": [
+      0,
+      0
+     ],
+     "fortes": [
+      "23,5"
+     ],
+     "ceu_tema": "quente",
+     "eixos": [
+      [
+       0,
+       23.5
+      ]
+     ]
+    },
+    {
+     "fala": "Sol",
+     "narracao": "Em janeiro, o sul fica virado pra mim. Por isso é verão aí.",
+     "quadro": "conversa",
+     "modo": "aberto",
+     "astros": [
+      [
+       "terra",
+       600,
+       900,
+       280,
+       "feliz",
+       [
+        -0.6,
+        0
+       ]
+      ]
+     ],
+     "titulo": "SUL VIRADO PRO SOL",
+     "pilula": "e no norte é inverno",
+     "cor": "amarelo",
+     "deriva": [
+      0,
+      0
+     ],
+     "fortes": [
+      "verão"
+     ],
+     "ceu_tema": "quente",
+     "luz": true,
+     "eixos": [
+      [
+       0,
+       23.5
+      ]
+     ]
+    },
+    {
+     "fala": "Sol",
+     "narracao": "Em julho, você fica uns 5 milhões de quilômetros mais longe.",
+     "quadro": "conversa",
+     "modo": "aberto",
+     "astros": [
+      [
+       "sol",
+       540,
+       920,
+       110,
+       null
+      ],
+      [
+       "terra",
+       540,
+       920,
+       70,
+       "choque",
+       [
+        0,
+        0
+       ]
+      ]
+     ],
+     "titulo": "+5 MILHÕES DE KM",
+     "pilula": "em julho, no ponto mais longe",
+     "cor": "ciano",
+     "deriva": [
+      0,
+      0
+     ],
+     "fortes": [
+      "5 milhões"
+     ],
+     "ceu_tema": "quente",
+     "orbitar": [
+      360,
+      180,
+      0.5
+     ]
+    },
+    {
+     "fala": "Sol",
+     "narracao": "E a minha luz muda só uns 7%.",
+     "quadro": "conversa",
+     "modo": "aberto",
+     "astros": [
+      [
+       "terra",
+       640,
+       900,
+       260,
+       "tedio",
+       [
+        -0.6,
+        0
+       ]
+      ]
+     ],
+     "titulo": "SÓ 7%",
+     "pilula": "entre o ponto mais perto e o mais longe",
+     "cor": "amarelo",
+     "deriva": [
+      0,
+      0
+     ],
+     "fortes": [
+      "7%"
+     ],
+     "ceu_tema": "quente",
+     "luz": true
+    },
+    {
+     "fala": "Terra",
+     "narracao": "Então o verão é culpa da minha inclinação!",
+     "quadro": "conversa",
+     "expr": "feliz",
+     "olhar": [
+      0.4,
+      -0.2
+     ],
+     "fortes": [
+      "inclinação"
+     ],
+     "ceu_tema": "quente"
+    },
+    {
+     "fala": "Sol",
+     "narracao": "E você: também achava que era a distância?",
+     "quadro": "conversa",
+     "expr": "malicia",
+     "olhar": [
+      0,
+      0.5
+     ],
+     "fortes": [
+      "distância"
+     ],
+     "ceu_tema": "quente"
+    }
+   ]
+  },
+  "thumb_reaplicada": false
  }
 ]
