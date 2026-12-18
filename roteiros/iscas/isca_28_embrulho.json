@@ -27,7 +27,7 @@
     "#terror",
     "#gato"
   ],
-  "resumo": "Isca VHS caseira para seg 21/12 11h47; puxa o Protocolo do Pisca-Pisca (18h47). Pauta 18/12: Natal pela fita e pelo papel de presente, sem árvore; gato no 1º quadro; título com forma nova (não o molde 'Fita de 19XX: o gato encarava... até...'), bicho no começo; cena especial que não apareceu na semana (tunel_abismo, 2ª aparição no canal). 1º quadro: o gato arrepiado chiando para um presente vermelho no chão da sala, carimbo NATAL 1991 | 23:12. Porta de entrada: ninguém lembra quem trouxe. Close do presente (objeto novo 'presente' em src/objetos.py: o papel estufa e murcha num fôlego de ~3,2 s, o topo afunda como se empurrassem por dentro). Susto: tunel_abismo ('lá dentro, alguma coisa vinha subindo'), sem gato. O gato fica no colo do irmão, ileso. Virada: a etiqueta diz PARA QUEM ESTÁ ASSISTINDO. Pergunta: Você abriria? + chamada do protocolo da noite. sala 3x (não seguidas). 8 cenas, ~41 palavras, ritmo 1.4, alvo ~17 s. Roteirista 18/12, refação 1: o 1º render deu 23 s (tomada de 20,5 s a ritmo 1.4) e o fim da etiqueta caía sob a legenda no 2º plano automático; ritmo 1.6, sem pausa_extra no túnel, etiqueta em plano único mais aberto, gato à esquerda e presente menor à direita (campo 'escala' do objeto), sem um tapar o outro.",
+  "resumo": "Isca VHS caseira para seg 21/12 11h47; puxa o Protocolo do Pisca-Pisca (18h47). Pauta 18/12: Natal pela fita e pelo papel de presente, sem árvore; gato no 1º quadro; título com forma nova (não o molde 'Fita de 19XX: o gato encarava... até...'), bicho no começo; cena especial que não apareceu na semana (tunel_abismo, 2ª aparição no canal). 1º quadro: o gato arrepiado chiando para um presente vermelho no chão da sala, carimbo NATAL 1991 | 23:12. Porta de entrada: ninguém lembra quem trouxe. Close do presente (objeto novo 'presente' em src/objetos.py: o papel estufa e murcha num fôlego de ~3,2 s, o topo afunda como se empurrassem por dentro). Susto: tunel_abismo ('lá dentro, alguma coisa vinha subindo'), sem gato. O gato fica no colo do irmão, ileso. Virada: a etiqueta diz PARA QUEM ESTÁ ASSISTINDO. Pergunta: Você abriria? + chamada do protocolo da noite. sala 3x (não seguidas). 8 cenas, ~41 palavras, ritmo 1.4, alvo ~17 s. Roteirista 18/12, refação 1: o 1º render deu 23 s (tomada de 20,5 s a ritmo 1.4) e o fim da etiqueta caía sob a legenda no 2º plano automático; ritmo 1.6, sem pausa_extra no túnel, etiqueta em plano único mais aberto, gato à esquerda e presente menor à direita (campo 'escala' do objeto), sem um tapar o outro. Revisor 18/12 (15h53), refação 2: no render 2 a legenda (altura fixa 0,70 do VHS) passava em cima da cara do gato no 1º quadro, das orelhas do gato no colo e da palavra ASSISTINDO da etiqueta (a virada). Novo campo de cena 'legenda_y' em src/vhs.py: 0,80 na cena 1, 0,09 na cena 5 e 0,25 na etiqueta.",
   "cenas": [
     {
       "narracao": "O gato chiava para um presente.",
@@ -54,7 +54,8 @@
           "cat hissing"
         ],
         "palavra": "chiava"
-      }
+      },
+      "legenda_y": 0.8
     },
     {
       "narracao": "Ninguém lembrava quem tinha trazido.",
@@ -134,7 +135,8 @@
           "cat purring"
         ],
         "palavra": "colo"
-      }
+      },
+      "legenda_y": 0.09
     },
     {
       "narracao": "Na etiqueta: para quem está assistindo.",
@@ -159,7 +161,8 @@
         ],
         "palavra": "etiqueta"
       },
-      "plano_unico": true
+      "plano_unico": true,
+      "legenda_y": 0.25
     },
     {
       "narracao": "Você abriria?",

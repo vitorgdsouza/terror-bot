@@ -93,7 +93,7 @@ def aplicar(img: Image.Image, cena: dict, t: float, dur: float, n: int) -> Image
             else:
                 linha = (linha + " " + w).strip()
         linhas.append(linha)
-        y = int(H * 0.70)
+        y = int(H * float(cena.get("legenda_y", 0.70)))   # "legenda_y" na cena tira a legenda de cima de rosto/etiqueta
         for ln in linhas[-2:]:
             _texto_fita(d, ((W - _f(46).getlength(ln)) / 2, y), ln, 46, (240, 236, 210))
             y += 62
