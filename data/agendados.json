@@ -21304,5 +21304,353 @@
    ]
   },
   "thumb_reaplicada": false
+ },
+ {
+  "id": "mxoTWoCUX8U",
+  "publicar_em": "2026-12-18T21:47:00Z",
+  "canal": "terror",
+  "roteiro": {
+   "titulo": "Turno da Madrugada, Ep. 2: A gata da farmácia",
+   "tipo": "historia",
+   "serie": "Turno da Madrugada",
+   "parte": 2,
+   "final": false,
+   "estilo": "vhs",
+   "pixel": 6,
+   "data_fita": "NOV 27 2003",
+   "hora_fita": [
+    3,
+    17,
+    0
+   ],
+   "protagonista": "mulher",
+   "clima": "suspense",
+   "ritmo": 1.12,
+   "selo": "EP. 2",
+   "pergunta_thumb": "Câmera ou gata?",
+   "trilha": "dark ambient drone hum",
+   "trilha_volume": 0.45,
+   "titulo_youtube": "3h17: a gata da farmácia encarava os fundos... a câmera não via nada 🐈 Turno Ep. 2 #shorts",
+   "legenda_post": "Turno da Madrugada, Ep. 2: A gata da farmácia (história de ficção). 3h17. A Bula, a gata da farmácia, não tirava os olhos dos fundos. Na câmera, nada. Semana passada a Bia fugiu dele e viu a irmã acenando no vidro... mas a irmã estava em casa. Agora ela não trabalha mais sozinha. A Bia pegou a Bula no colo, voltou pro caixa... e lá atrás a porta dos fundos abriu. Ele estava parado nela: \"boa noite, Bia\". A Bula chiou. A Bia não respondeu (sem boa noite, ele não entra). A Bula está bem, e ainda encara os fundos. Você confia na câmera... ou na gata? 👇 #analoghorror #vhs #foundfootage #terror #gato #turnodamadrugada",
+   "hashtags": [
+    "#analoghorror",
+    "#vhs",
+    "#foundfootage",
+    "#terror",
+    "#gato",
+    "#turnodamadrugada"
+   ],
+   "resumo": "REFEITO 16/12 (coordenação barrou o run 49530557387: abria ~4 s no telefone + ~5 s na fachada, abertura com contexto que derrubou a Câmera do Pet Ep. 1 a 35%). Agora o 1º segundo é a Bula encarando os fundos às 03:17 (farmacia_corredor, plano_unico, texto_tela CAM 01 | CORREDOR | 03:17) e a CFTV vazia; só depois o resumo do Ep. 1 em 3 frases curtas (fugiu dele / a irmã acenava no vidro / mas a irmã estava em casa: honra as duas escolhas do voto). Mantido do Revisor: Bia em close fora da legenda, 'Boa noite, Bia' no esp_cliente_estoque (única cena especial), plano_unico no close da Bula, a Bula sempre bem. Novo: 'Sem boa noite... ele não entra' (cânone) e fecho que volta à Bula encarando os fundos (loop para o 1º quadro). 17 cenas, alvo ~50 s. 1º render do refeito (run 49775968313) deu 68 s: a tomada escolhida (94%) foi a mais lenta (61,3 s de voz); ritmo 0.98 -> 1.12 para voltar a 45-55 s. Cânone: o Cliente não aparece na câmera; só entra com 'boa noite'. REVISOR 16/12 (run 49778902838, 55 s, 98%): no 1º segundo a Bula era pequena no rodapé e o zoom_in a cortava ao meio sob o carimbo da data (o mesmo no fecho); cenas 1 e 16 agora com foco [0.5, 0.8, 1.8] e câmera parada (gata 2x maior, inteira, logo abaixo da legenda). Cena 15 passou de 'CAM 02 | SALÃO' para 'CAM 02 | FUNDOS' (a CAM 02 era FUNDOS na cena 2). REVISOR 16/12, 2ª (run 49782825109, ~52 s, 98%): gancho certo (Bula grande e inteira às 03:17), mas em 'Pegou no colo. Recuou pro caixa.' a Bia ficava pequena e escura, a legenda em cima do rosto e a Bula quase invisível; cena 9 com foco [0.5, 0.8, 1.8] e câmera parada (rosto acima da legenda, Bula no colo visível).",
+   "cenas": [
+    {
+     "narracao": "Três e dezessete. A Bula encarava os fundos.",
+     "cenario": "farmacia_corredor",
+     "personagem": null,
+     "gato": {
+      "acao": "sentado",
+      "posicao": "centro",
+      "tamanho": "medio"
+     },
+     "camera": "parada",
+     "efeito": "luz_piscando",
+     "som": {
+      "busca": [
+       "cat growl",
+       "cat hiss angry"
+      ],
+      "palavra": "encarava"
+     },
+     "plano_unico": true,
+     "texto_tela": "CAM 01 | CORREDOR | 03:17",
+     "foco": [
+      0.5,
+      0.8,
+      1.8
+     ]
+    },
+    {
+     "narracao": "Na câmera... nada.",
+     "cenario": "farmacia_cftv",
+     "personagem": null,
+     "camera": "parada",
+     "efeito": "luz_piscando",
+     "texto_tela": "CAM 02 | FUNDOS | 03:17",
+     "som": {
+      "busca": [
+       "static noise",
+       "tv static white noise"
+      ],
+      "palavra": "nada"
+     }
+    },
+    {
+     "narracao": "Semana passada, a Bia fugiu dele.",
+     "cenario": "farmacia_fora",
+     "personagem": null,
+     "camera": "pan_direita",
+     "efeito": "luz_piscando",
+     "som": {
+      "busca": [
+       "night crickets suburban ambience"
+      ],
+      "palavra": "fugiu"
+     }
+    },
+    {
+     "narracao": "No vidro, a irmã acenava.",
+     "cenario": "farmacia_fora2",
+     "personagem": null,
+     "foco": [
+      0.46,
+      0.42,
+      2.2
+     ],
+     "camera": "zoom_in",
+     "efeito": "luz_piscando",
+     "som": {
+      "busca": [
+       "knock on glass",
+       "deep cinematic boom impact"
+      ],
+      "palavra": "acenava"
+     }
+    },
+    {
+     "narracao": "Mas a irmã estava em casa.",
+     "cenario": "telefone_casa",
+     "personagem": null,
+     "foco": [
+      0.3,
+      0.4,
+      1.4
+     ],
+     "camera": "zoom_in",
+     "efeito": "tremor",
+     "som": {
+      "busca": [
+       "old telephone dial tone",
+       "dark horror drone low rumble"
+      ],
+      "palavra": "casa"
+     }
+    },
+    {
+     "narracao": "Agora a Bia não fica sozinha.",
+     "cenario": "farmacia_balcao_luz",
+     "personagem": {
+      "pose": "com_gato",
+      "acao": "parado",
+      "posicao": "centro",
+      "tamanho": "perto"
+     },
+     "camera": "zoom_in",
+     "som": {
+      "busca": [
+       "cat purring",
+       "cat meow"
+      ],
+      "palavra": "sozinha"
+     }
+    },
+    {
+     "narracao": "Bula, vem cá!",
+     "cenario": "farmacia_balcao",
+     "personagem": {
+      "pose": "chamando",
+      "acao": "parado",
+      "posicao": "centro",
+      "tamanho": "perto"
+     },
+     "camera": "zoom_in",
+     "som": {
+      "busca": [
+       "fluorescent light flicker buzz"
+      ],
+      "palavra": "Bula"
+     }
+    },
+    {
+     "narracao": "Ela não veio.",
+     "cenario": "farmacia_corredor",
+     "personagem": null,
+     "gato": {
+      "acao": "assustado",
+      "posicao": "centro",
+      "tamanho": "medio"
+     },
+     "camera": "parada",
+     "efeito": "tremor",
+     "som": {
+      "busca": [
+       "cat hiss angry"
+      ],
+      "palavra": "veio"
+     }
+    },
+    {
+     "narracao": "Pegou no colo. Recuou pro caixa.",
+     "cenario": "farmacia_corredor2",
+     "personagem": {
+      "pose": "com_gato",
+      "acao": "parado",
+      "posicao": "centro",
+      "tamanho": "medio"
+     },
+     "camera": "parada",
+     "efeito": "luz_piscando",
+     "som": {
+      "busca": [
+       "footsteps wooden floor slow"
+      ],
+      "palavra": "Recuou"
+     },
+     "foco": [
+      0.5,
+      0.8,
+      1.8
+     ]
+    },
+    {
+     "narracao": "Lá atrás, a porta abriu.",
+     "cenario": "farmacia_deposito",
+     "personagem": null,
+     "foco": [
+      0.47,
+      0.48,
+      1.7
+     ],
+     "camera": "zoom_in",
+     "efeito": "luz_piscando",
+     "texto_tela": "CAM 03 | DEPÓSITO | 03:18",
+     "som": {
+      "busca": [
+       "door creak open slow"
+      ],
+      "palavra": "abriu"
+     }
+    },
+    {
+     "narracao": "Ele estava parado nela.",
+     "cenario": "esp_cliente_estoque",
+     "personagem": null,
+     "camera": "zoom_in",
+     "efeito": "tremor",
+     "thumb": true,
+     "pausa_extra": 0.8,
+     "som": {
+      "busca": "horror stinger hit",
+      "palavra": "parado"
+     }
+    },
+    {
+     "narracao": "Boa noite, Bia.",
+     "cenario": "esp_cliente_estoque",
+     "personagem": null,
+     "foco": [
+      0.46,
+      0.47,
+      2.6
+     ],
+     "camera": "zoom_in",
+     "efeito": "luz_piscando",
+     "pausa_extra": 0.3
+    },
+    {
+     "narracao": "A Bula chiou. Bia não respondeu.",
+     "cenario": "farmacia_balcao2",
+     "personagem": {
+      "pose": "com_gato",
+      "acao": "tremendo",
+      "posicao": "centro",
+      "tamanho": "perto"
+     },
+     "camera": "zoom_in",
+     "efeito": "tremor",
+     "som": {
+      "busca": [
+       "cat hiss angry"
+      ],
+      "palavra": "chiou"
+     },
+     "plano_unico": true
+    },
+    {
+     "narracao": "Sem boa noite... ele não entra.",
+     "cenario": "farmacia_deposito",
+     "personagem": null,
+     "foco": [
+      0.47,
+      0.48,
+      2.4
+     ],
+     "camera": "zoom_out",
+     "efeito": "luz_piscando",
+     "texto_tela": "CAM 03 | DEPÓSITO | 03:19",
+     "som": {
+      "busca": [
+       "door creak open slow"
+      ],
+      "palavra": "entra"
+     }
+    },
+    {
+     "narracao": "Na câmera, ninguém. Nunca tem ninguém.",
+     "cenario": "farmacia_cftv2",
+     "personagem": null,
+     "camera": "parada",
+     "efeito": "luz_piscando",
+     "texto_tela": "CAM 02 | FUNDOS | 03:19",
+     "som": {
+      "busca": [
+       "static noise",
+       "tv static white noise"
+      ],
+      "palavra": "ninguém"
+     }
+    },
+    {
+     "narracao": "E a Bula ainda encara os fundos.",
+     "cenario": "farmacia_corredor",
+     "personagem": null,
+     "gato": {
+      "acao": "sentado",
+      "posicao": "centro",
+      "tamanho": "medio"
+     },
+     "camera": "parada",
+     "efeito": "luz_piscando",
+     "texto_tela": "CAM 01 | CORREDOR | 03:20",
+     "som": {
+      "busca": [
+       "cat growl"
+      ],
+      "palavra": "encara"
+     },
+     "plano_unico": true,
+     "foco": [
+      0.5,
+      0.8,
+      1.8
+     ]
+    },
+    {
+     "narracao": "Você confia na câmera... ou na gata?",
+     "cenario": "farmacia_cftv",
+     "personagem": null,
+     "camera": "zoom_in",
+     "efeito": "tremor",
+     "texto_tela": "CÂMERA OU GATA?",
+     "corte_preto": true,
+     "som": {
+      "busca": [
+       "static noise",
+       "tv static white noise"
+      ],
+      "palavra": "gata"
+     }
+    }
+   ]
+  },
+  "thumb_reaplicada": false
  }
 ]
