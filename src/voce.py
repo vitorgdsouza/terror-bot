@@ -281,6 +281,101 @@ def _explorador(d, x, chao, h, t=0.0, acao="parado", olha=1, look=None):
 
 
 def _astronauta(d, x, chao, h, t=0.0, acao="parado", olha=1):
+    """v2 (Vitor, 18/12): o astronauta no MESMO estilo dos astros que conversam: cabeça grande e redonda dentro de
+    um capacete de vidro, o rosto dos astros (íris, dois brilhos, sobrancelha, bochecha, boca), traje com volume
+    (luz do alto-esquerda, sombra do outro lado). Mesmas poses e o mesmo retorno do antigo (_astronauta_v1)."""
+    if not _ESTILO.get("boneco_v1"):
+        return _astronauta_v2(d, x, chao, h, t, acao, olha)
+    return _astronauta_v1(d, x, chao, h, t, acao, olha)
+
+
+def _astronauta_v2(d, x, chao, h, t=0.0, acao="parado", olha=1):
+    import numpy as np
+    from .astros_falam import rosto, _IRIS_ATUAL, IRIS
+    s = h / 400
+    medo = acao == "tremendo"
+    x = x + (math.sin(t * 47) * 5 * s if medo else 0)
+    pulo = abs(math.sin(t * 3)) * 60 * s if acao == "pulando" else 0
+    bal = math.sin(t * 2.2) * 4 * s if acao in ("parado", "apontando", "segurando") else 0
+    passo = math.sin(t * 7) * 22 * s if acao == "andando" else 0
+    y0 = chao - h + bal - pulo
+    # camada local (RGBA) onde o boneco é desenhado e ganha volume antes de ir para a tela
+    L, T = int(x - 340 * s), int(chao - h - 200 * s)
+    Wl, Hl = int(680 * s), int(h + 230 * s)
+    cam = Image.new("RGBA", (max(8, Wl), max(8, Hl)), (0, 0, 0, 0))
+    g = ImageDraw.Draw(cam)
+    X = lambda v: v - L
+    Y = lambda v: v - T
+    traje, traje_s, detalhe = (242, 244, 250, 255), (205, 212, 228, 255), (255, 140, 60, 255)
+    g.rounded_rectangle((X(x - olha * 98 * s - 32 * s), Y(y0 + 175 * s), X(x - olha * 98 * s + 32 * s), Y(y0 + 300 * s)),
+                        radius=int(20 * s), fill=(190, 198, 216, 255))                                # mochila
+    for lado in (-1, 1):                                                                               # pernas curtas e botas
+        p_ = passo * lado
+        a0, a1 = sorted((x + lado * 12 * s - p_ * lado, x + lado * 60 * s - p_ * lado))
+        g.rounded_rectangle((X(a0), Y(y0 + 290 * s), X(a1), Y(chao - pulo)), radius=int(24 * s), fill=traje)
+        b0, b1 = sorted((x + lado * 6 * s - p_ * lado, x + lado * 68 * s - p_ * lado))
+        g.rounded_rectangle((X(b0), Y(chao - 30 * s - pulo), X(b1), Y(chao + 4 * s - pulo)), radius=int(14 * s), fill=(120, 128, 150, 255))
+    g.ellipse((X(x - 82 * s), Y(y0 + 170 * s), X(x + 82 * s), Y(y0 + 318 * s)), fill=traje)            # corpo redondo
+    g.rounded_rectangle((X(x - 34 * s), Y(y0 + 215 * s), X(x + 34 * s), Y(y0 + 255 * s)), radius=int(10 * s), fill=(170, 178, 200, 255))
+    for k, cor in enumerate(((232, 60, 60, 255), (86, 214, 255, 255), (255, 196, 36, 255))):
+        g.ellipse((X(x - 24 * s + k * 18 * s), Y(y0 + 229 * s), X(x - 12 * s + k * 18 * s), Y(y0 + 241 * s)), fill=cor)
+    g.rectangle((X(x - 80 * s), Y(y0 + 268 * s), X(x + 80 * s), Y(y0 + 280 * s)), fill=detalhe)        # faixa laranja
+    ombro_y = y0 + 195 * s
+    mao = (x + olha * 90 * s, y0 + 285 * s)
+    for lado in (-1, 1):                                                                               # braços
+        bx = x + lado * 78 * s
+        frente = lado == olha
+        if medo:
+            ang = (-2.2 if lado < 0 else -0.94) + math.sin(t * 9 + lado) * 0.08
+            ex, ey = bx + math.cos(ang) * 105 * s, ombro_y + math.sin(ang) * 105 * s
+        elif frente and acao == "apontando":
+            ex, ey = bx + olha * 115 * s, ombro_y - 55 * s + math.sin(t * 3) * 6 * s
+        elif frente and acao == "segurando":
+            ex, ey = bx + olha * 105 * s, ombro_y + 45 * s
+        else:
+            ex, ey = bx + lado * 8 * s, ombro_y + 92 * s + (math.sin(t * 7) * 10 * s * lado if acao == "andando" else 0)
+        g.line((X(bx), Y(ombro_y), X(ex), Y(ey)), fill=traje, width=int(42 * s))
+        g.ellipse((X(bx - 21 * s), Y(ombro_y - 21 * s), X(bx + 21 * s), Y(ombro_y + 21 * s)), fill=traje)
+        g.ellipse((X(ex - 25 * s), Y(ey - 25 * s), X(ex + 25 * s), Y(ey + 25 * s)), fill=detalhe)      # luva laranja
+        if frente:
+            mao = (ex, ey)
+    _ESTILO["mao"] = mao
+    hx, hy, hr = x, y0 + 92 * s, 100 * s                                                               # capacete grande (cabeção)
+    g.ellipse((X(hx - hr), Y(hy - hr), X(hx + hr), Y(hy + hr)), fill=traje)
+    g.ellipse((X(hx - 58 * s), Y(hy + hr * 0.78), X(hx + 58 * s), Y(hy + hr * 1.02)), fill=(170, 178, 200, 255))  # gola
+    # volume: luz do alto-esquerda e sombra do outro lado, como nos astros
+    arr = np.asarray(cam).astype(np.float32)
+    yy, xx = np.mgrid[0:cam.height, 0:cam.width].astype(np.float32)
+    luz = ((X(hx) - xx) * 0.6 + (Y(y0 + 160 * s) - yy) * 0.8) / (260 * s)
+    arr[..., :3] *= np.clip(0.97 + 0.16 * luz, 0.78, 1.06)[..., None]
+    cam = Image.fromarray(arr.clip(0, 255).astype(np.uint8), "RGBA")
+    g = ImageDraw.Draw(cam)
+    # visor: vidro escuro e grande, com a cabeça dentro
+    vr = hr * 0.80
+    g.ellipse((X(hx - vr), Y(hy - vr * 0.92), X(hx + vr), Y(hy + vr * 0.92)), fill=(22, 34, 70, 255))
+    fr = vr * 0.86                                                                                     # o rosto (pele)
+    fy = hy + vr * 0.06
+    g.ellipse((X(hx - fr), Y(fy - fr * 0.9), X(hx + fr), Y(fy + fr * 0.9)), fill=(246, 200, 160, 255))
+    g.chord((X(hx - fr), Y(fy - fr * 0.9), X(hx + fr), Y(fy + fr * 0.9)), -65, 65, fill=(232, 182, 142, 255))
+    g.chord((X(hx - fr), Y(fy - fr * 0.95), X(hx + fr), Y(fy - fr * 0.05)), 180, 360, fill=(96, 60, 36, 255))   # franja
+    _IRIS_ATUAL[0] = "voce"
+    IRIS.setdefault("voce", (110, 70, 40, 255))
+    expr = "choque" if medo else ("fala" if acao in ("apontando", "segurando") else "feliz")
+    pisca = 1.0 if (((t + 1.0) % 3.7) < 0.12 and not medo) else 0.0
+    rosto(cam, X(hx + olha * fr * 0.06), Y(fy + fr * 0.08), fr * 0.95, expr, (olha * 0.4, 0.1),
+          boca_amp=0.6 + 0.4 * abs(math.sin(t * 9)) if acao in ("apontando", "segurando") else 1.0, piscar=pisca)
+    # vidro: reflexo grande e borda clara, por cima do rosto
+    g = ImageDraw.Draw(cam)
+    g.ellipse((X(hx - vr), Y(hy - vr * 0.92), X(hx + vr), Y(hy + vr * 0.92)), outline=(200, 230, 255, 255), width=max(2, int(5 * s)))
+    g.chord((X(hx - vr * 0.86), Y(hy - vr * 0.82), X(hx + vr * 0.3), Y(hy + vr * 0.2)), 200, 250, fill=(255, 255, 255, 110))
+    g.ellipse((X(hx + vr * 0.45), Y(hy - vr * 0.55), X(hx + vr * 0.62), Y(hy - vr * 0.38)), fill=(255, 255, 255, 150))
+    if d._image.mode != "RGBA":                                                                        # sombra no chão
+        d.ellipse((x - 115 * s, chao - 14 * s, x + 115 * s, chao + 14 * s), fill=(0, 0, 0, 70))
+    d._image.paste(cam, (L, T), cam)
+    return hx, hy, hr
+
+
+def _astronauta_v1(d, x, chao, h, t=0.0, acao="parado", olha=1):
     """O "você" do E Se Fosse Real?: o mesmo astronauta do vídeo longo, com volume (sombra de lado, brilho no
     capacete, sombra no chão) e cara dentro do visor. acao: parado | andando | tremendo (medo: braços para cima,
     olhos arregalados) | apontando | segurando (braço para a frente) | pulando. Devolve (hx, hy, hr) do capacete
