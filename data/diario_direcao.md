@@ -1416,3 +1416,11 @@
 - **Mesa do Gerente:** sem mudança (nada entrou na fila nesta rodada).
 - **Aviso no Telegram:** não precisou.
 - **Para a rodada das 07h23 de amanhã:** segue o plano da manhã (agendar Babá e Ceia 1997 cedo; produzir qua 23/12, isca + protocolo com gato; olhar o Guarda-Roupa e a largada da Ceia 1997).
+
+## 19/12 (15h53): rodada de produção (Revisor + Publicador)
+- **Revisor:** nenhum render novo de terror. Os últimos runs do `refazer-video.yml` (13h12 a 13h39 UTC) são todos do outro canal; não mexi neles. Nada rodando. Telefone (nº 89) e Véspera 1998 (nº 90) já conferidos às 07h23 e na fila. O nº 29 (longo) segue "renderizando" só no registro (saiu em 11/12).
+- **Vetos do Vitor:** nenhum (nada com status "refazer").
+- **Publicador:** fila sem mudança, 6 itens, cobre dom 20 a ter 22/12 (Babá + Ceia 1997; Embrulho + Pisca-Pisca; Telefone + Véspera 1998). Faixa das 18h47 de hoje já agendada (Protocolo do Guarda-Roupa). Não há roteiro pendente nem aprovado sem render.
+- **Mesa do Gerente:** sem mudança (nada entrou na fila).
+- **Aviso no Telegram:** não precisou.
+- **Para a rodada das 07h23 de amanhã:** segue o plano (agendar Babá e Ceia 1997 cedo; produzir qua 23/12, isca + protocolo com gato; olhar o Guarda-Roupa e a largada da Ceia 1997).
