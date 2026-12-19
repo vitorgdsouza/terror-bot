@@ -74,6 +74,57 @@ def _eris(R: int) -> Image.Image:
     return out
 
 
+def _encelado(R: int, jatos: bool = False) -> Image.Image:
+    """Encélado: a superfície mais branca do Sistema Solar (neve), poucas crateras no norte e as 4 "listras de tigre"
+    azuladas perto do polo sul. "jatos": os jatos de gelo saindo das listras para baixo (o que alimenta o anel E)."""
+    from .thumb_esfr import _ruido
+    S = int(R * 2.6)
+    c = S / 2
+    yy, xx = np.mgrid[0:S, 0:S].astype(np.float32)
+    dx, dy = (xx - c) / R, (yy - c) / R
+    r = np.sqrt(dx ** 2 + dy ** 2)
+    z = np.sqrt(np.clip(1 - r ** 2, 0, 1))
+    luz = np.clip(dx * -0.4 + dy * -0.45 + z * 0.8, 0, 1)
+    n = _ruido(S, S, max(8, R // 7), 33)
+    base = np.array([240, 246, 252], np.float32)
+    cor = base[None, None, :] * (0.62 + 0.38 * luz[..., None]) + (n[..., None] - 0.5) * np.array([18, 16, 10], np.float32)
+    cor = cor + (np.clip((luz - 0.8) / 0.2, 0, 1) ** 2 * 90)[..., None]
+    al = (np.clip((1.0 - r) * R / 1.5, 0, 1) * 255).astype(np.uint8)
+    out = Image.fromarray(np.concatenate([cor.clip(0, 255).astype(np.uint8), al[..., None]], -1), "RGBA")
+    marcas = Image.new("RGBA", out.size, (0, 0, 0, 0))      # crateras e listras numa camada (desenhar direto no RGBA
+    d = ImageDraw.Draw(marcas)                              # troca o alfa e fura o astro)
+    rnd = random.Random(12)
+    for k in range(9):                                      # poucas crateras, só na metade de cima
+        x, y = c + R * rnd.uniform(-0.8, 0.8), c - R * rnd.uniform(0.35, 0.85)
+        if (x - c) ** 2 + (y - c) ** 2 > (R * 0.9) ** 2:
+            continue
+        rr = R * rnd.uniform(0.04, 0.09)
+        d.ellipse((x - rr, y - rr, x + rr, y + rr), fill=(215, 222, 235, 38), outline=(200, 210, 225, 60), width=2)
+    for k in range(4):                                      # as listras de tigre (azuis, quase paralelas)
+        y0 = c + R * (0.66 + k * 0.075)
+        pts = []
+        for q in range(13):
+            u = -0.62 + q * 0.105
+            x = c + R * u * (0.9 - k * 0.16)
+            y = y0 + R * 0.05 * math.sin(u * 3 + k) + R * 0.06 * u
+            if (x - c) ** 2 + (y - c) ** 2 < (R * 0.97) ** 2:
+                pts.append((x, y))
+        if len(pts) > 1:
+            d.line(pts, fill=(80, 150, 215, 220), width=max(3, int(R * 0.028)))
+    out.alpha_composite(marcas)
+    if jatos:                                               # jatos de gelo em leque saindo do polo sul
+        cam = Image.new("RGBA", out.size, (0, 0, 0, 0))
+        dc = ImageDraw.Draw(cam)
+        for k in range(9):
+            a = math.pi / 2 + (k - 4) * 0.11
+            x0, y0 = c + R * (k - 4) * 0.09, c + R * 0.86
+            L = R * rnd.uniform(0.25, 0.42)
+            dc.polygon([(x0 - R * 0.03, y0), (x0 + R * 0.03, y0), (x0 + math.cos(a) * L + R * 0.08, y0 + math.sin(a) * L),
+                        (x0 + math.cos(a) * L - R * 0.08, y0 + math.sin(a) * L)], fill=(235, 245, 255, 210))
+        out.alpha_composite(cam.filter(ImageFilter.GaussianBlur(max(2, R * 0.025))))
+    return out
+
+
 def _manchas_acesas(g: Image.Image, R: int) -> None:
     """Acende as manchas claras de Ceres (os sais da cratera Occator): brilho branco-azulado em volta de cada uma."""
     a = np.asarray(g).astype(np.float32)
@@ -294,6 +345,8 @@ def astro(nome: str, R: int) -> Image.Image:
         return _halley(R)
     if nome == "halley_nucleo":                            # só o núcleo e a cabeleira (longe do Sol: sem cauda)
         return _halley(R, 0.0)
+    if nome in ("encelado", "encelado_jatos"):            # Encélado, a lua-bola-de-neve de Saturno ("_jatos": jatos de gelo no sul)
+        return _encelado(R, False)                         # os jatos são o efeito "jatos" do plano aberto
     if nome == "eris":                                     # Éris: gelo liso e brilhante (das superfícies mais claras do Sistema Solar),
         return _eris(R)                                    # azul-gelo, sem crateras (para não parecer a Lua) e com a lua Disnomia
     if nome == "plutao_coracao":                           # Plutão virado com o coração (New Horizons, 2015) bem de frente
@@ -630,7 +683,7 @@ IRIS = {"terra": (40, 110, 200, 255), "lua": (110, 115, 140, 255), "marte": (170
         "sol": (220, 120, 20, 255), "sol_juiz": (220, 120, 20, 255), "gigante": (200, 50, 30, 255), "plutao": (120, 80, 60, 255), "eris": (90, 120, 170, 255),
         "venus": (200, 120, 30, 255), "mercurio": (110, 105, 100, 255), "netuno": (30, 70, 190, 255), "fobos": (120, 95, 70, 255),
         "urano": (40, 140, 150, 255), "halley": (60, 150, 200, 255),
-        "ceres": (90, 110, 140, 255), "tita": (190, 110, 30, 255)}
+        "ceres": (90, 110, 140, 255), "tita": (190, 110, 30, 255), "encelado": (60, 140, 210, 255)}
 _IRIS_ATUAL = ["terra"]                                         # cenário v2 (céu com profundidade, luz nos astros)
 
 
@@ -861,7 +914,7 @@ NOMES = {"terra": "terra", "lua": "lua", "sol": "sol", "gigante": "gigante", "ma
          "júpiter": "jupiter", "jupiter": "jupiter", "saturno": "saturno", "plutão": "plutao", "plutao": "plutao", "éris": "eris", "eris": "eris", "netuno": "netuno",
          "vênus": "venus", "venus": "venus", "mercúrio": "mercurio", "mercurio": "mercurio", "netuno": "netuno", "fobos": "fobos", "phobos": "fobos",
          "urano": "urano", "halley": "halley", "cometa": "halley",
-         "ceres": "ceres", "titã": "tita", "tita": "tita"}
+         "ceres": "ceres", "titã": "tita", "tita": "tita", "encélado": "encelado", "encelado": "encelado"}
 
 
 def q_conversa(img: Image.Image, cena: dict, t: float, dur: float, n: int, p=None) -> None:
@@ -946,7 +999,7 @@ def _desenha(img: Image.Image, cena: dict, t: float, dur: float, n: int) -> None
                 else:
                     x, y = x + dx * t, y + dy * t
             quem = NOMES.get(str(cena.get("fala", "")).lower())
-            fal = bool(expr) and (nome == quem or (quem in ("marte", "saturno", "plutao", "venus", "sol", "fobos", "urano", "halley", "ceres", "tita") and nome.startswith(quem)))
+            fal = bool(expr) and (nome == quem or (quem in ("marte", "saturno", "plutao", "venus", "sol", "fobos", "urano", "halley", "ceres", "tita", "encelado") and nome.startswith(quem)))
             amp = _amp_boca(palavras, t) if fal else 0.0
             if fal:                                        # quem fala: halo pulsando e pulinho no ritmo da voz
                 boia -= amp * R * 0.06
@@ -1242,6 +1295,29 @@ def _extras_aberto(img: Image.Image, cena: dict, t: float, dur: float) -> None:
             d.ellipse((px_ - rr, py_ - rr, px_ + rr, py_ + rr), outline=(255, 70, 70, int(220 * (1 - ff))), width=5)
         d.polygon([(px_ - pr * 0.8, py_ - pr * 1.6), (px_ + pr * 0.8, py_ - pr * 1.6), (px_, py_)], fill=(220, 30, 40, 255))
         d.ellipse((px_ - pr, py_ - pr * 2.6, px_ + pr, py_ - pr * 0.8), fill=(235, 40, 50, 255), outline=(255, 255, 255, 255), width=3)
+    if cena.get("jatos") or any(str(x[0]) == "encelado_jatos" for x in astros):   # jatos de gelo saindo do polo sul
+        jx, jy, jR = ax, ay, aR
+        for it in astros:
+            if str(it[0]) == "encelado_jatos":
+                jx, jy, jR = it[1], it[2], it[3]
+        cam = Image.new("RGBA", img.size, (0, 0, 0, 0))
+        dc = ImageDraw.Draw(cam)
+        rnd = random.Random(77)
+        for k in range(7):                                 # leque de jatos (cones claros)
+            a = math.pi / 2 + (k - 3) * 0.16
+            x0, y0 = jx + jR * (k - 3) * 0.1, jy + jR * 0.88
+            L = jR * (1.5 + 0.3 * math.sin(t * 3 + k))
+            w = jR * 0.16
+            dc.polygon([(x0 - jR * 0.025, y0), (x0 + jR * 0.025, y0), (x0 + math.cos(a) * L + w, y0 + math.sin(a) * L),
+                        (x0 + math.cos(a) * L - w, y0 + math.sin(a) * L)], fill=(225, 240, 255, 120))
+        img.alpha_composite(cam.filter(ImageFilter.GaussianBlur(max(3, jR * 0.06))))
+        for k in range(40):                                # grãos de gelo voando
+            a = math.pi / 2 + rnd.uniform(-0.55, 0.55)
+            f = (t * rnd.uniform(0.5, 0.9) + rnd.random()) % 1.0
+            L = jR * (0.9 + f * 1.6)
+            x, y = jx + math.cos(a) * L, jy + jR * 0.3 + math.sin(a) * L
+            r = rnd.uniform(2, 5)
+            d.ellipse((x - r, y - r, x + r, y + r), fill=(235, 245, 255, int(230 * (1 - f))))
     if cena.get("neve"):                                   # neve caindo na tela toda: "cubos" (gelo seco: cubinhos girando),
         tipo = cena["neve"]                                # "agua" (flocos de 6 pontas) ou "some" (flocos que viram gás na descida)
         g = min(1.0, t / 0.4)

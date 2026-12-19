@@ -388,6 +388,8 @@ def arte(r: dict, W: int = 1080, H: int = 1920) -> Image.Image:
         _conversa_natal_49h_thumb(img, W, H)
     elif tipo == "conversa_solsticio":
         _conversa_solsticio_thumb(img, W, H)
+    elif tipo == "conversa_encelado":
+        _conversa_encelado_thumb(img, W, H)
     elif tipo == "mar_leite":
         img = _mar_leite_thumb(img, W, H)
         d = ImageDraw.Draw(img)
@@ -2995,3 +2997,31 @@ def _conversa_solsticio_thumb(img, W, H):
     d.rectangle((px - 30, py - 40, px - 8, py + 40), fill=(255, 255, 255, 255))
     d.rectangle((px + 8, py - 40, px + 30, py + 40), fill=(255, 255, 255, 255))
     _numero_selo(d, W, H, "21/12", "NO POLO NORTE O SOL NEM NASCE", int(H * 0.73), int(H * 0.84))
+
+
+def _conversa_encelado_thumb(img, W, H):
+    """"Os astros conversam" (Encélado, a bola de neve): Encélado enorme e branco de gorro, feliz, com os jatos de gelo
+    saindo do polo sul e neve em volta, Saturno de gorro atrás em choque, UM número (−201 °C) e o selo."""
+    import random as _r
+    _astro_gorro(img, "saturno", int(W * 0.2), int(H * 0.33), int(W * 0.11), "choque", (0.6, 0.5))
+    R, cx, cy = int(W * 0.27), int(W * 0.58), int(H * 0.49)
+    cam = Image.new("RGBA", img.size, (0, 0, 0, 0))
+    dc = ImageDraw.Draw(cam)
+    for k in range(7):                                                 # jatos em leque para baixo
+        a = math.pi / 2 + (k - 3) * 0.17
+        x0, y0, L, w = cx + R * (k - 3) * 0.1, cy + R * 0.85, R * 1.0, R * 0.16
+        dc.polygon([(x0 - 6, y0), (x0 + 6, y0), (x0 + math.cos(a) * L + w, y0 + math.sin(a) * L), (x0 + math.cos(a) * L - w, y0 + math.sin(a) * L)], fill=(225, 240, 255, 130))
+    img.alpha_composite(cam.filter(ImageFilter.GaussianBlur(14)))
+    _glow(img, cx, cy, R * 1.5, (220, 240, 255, 130))
+    _astro_gorro(img, "encelado", cx, cy, R, "feliz", (-0.4, 0.3))
+    d = ImageDraw.Draw(img, "RGBA")
+    rnd = _r.Random(9)
+    for k in range(26):                                                # flocos
+        x, y = rnd.uniform(30, W - 30), rnd.uniform(H * 0.25, H * 0.7)
+        if (x - cx) ** 2 + (y - cy) ** 2 < (R * 1.05) ** 2:
+            continue
+        r = rnd.uniform(7, 14)
+        for q in range(3):
+            a = q * math.pi / 3
+            d.line((x - math.cos(a) * r, y - math.sin(a) * r, x + math.cos(a) * r, y + math.sin(a) * r), fill=(235, 245, 255, 235), width=3)
+    _numero_selo(d, W, H, "−201 °C", "O MAIS BRANCO DO SISTEMA SOLAR", int(H * 0.73), int(H * 0.84))
