@@ -28,15 +28,6 @@
    "roteiro": "roteiros/esfr/esfr_81_natal_49h.json"
   },
   {
-   "run_id": "50058356749",
-   "titulo": "E se Ceres contasse pro Plutão que também já foi planeta?",
-   "titulo_youtube": "CERES também já foi PLANETA? 🥲🪐 #shorts",
-   "legenda": "Ceres contou pro Plutão que também já foi planeta… e foi rebaixada antes dele 🥲🪐\n\n🔭 Ceres foi descoberta em 1º de janeiro de 1801 (EarthSky; Space.com).\n🪐 Primeiro foi classificada como planeta. Depois, quando acharam mais objetos na mesma região, virou asteroide (NASA Dawn; Space.com).\n⬆️ Em 2006 virou planeta-anão, junto com Plutão e Éris (NASA Dawn; EarthSky).\n📏 Tem uns 940 km de diâmetro (NASA Dawn; o Space.com diz uns 950 km) e é o maior objeto do cinturão de asteroides, entre Marte e Júpiter (NASA).\n⚖️ Sozinha, tem 35% da massa de todo o cinturão principal (NASA Dawn).\n🛰️ Foi o primeiro planeta-anão com uma sonda em órbita: a missão Dawn chegou em março de 2015, uns 4 meses antes de a New Horizons passar por Plutão (NASA). Obs.: a NASA dá 5/3 numa página e 6/3 em outra.\n✨ As \"manchas brilhantes\" são depósitos de carbonatos e outros sais; a área mais brilhante fica na cratera Occator (NASA Dawn).\n🧊 Cerca de 25% da massa de Ceres é gelo: é o corpo com mais água do Sistema Solar interior depois da Terra, em quantidade total (NASA Dawn).\n\nQuem aí também defende a Ceres? Deixa um like pra ela! 🥲 E você: quem merecia voltar a ser planeta, a Ceres ou o Plutão? 👇\n\nFontes: NASA (\"Ceres\" e \"Dawn: Ceres\", science.nasa.gov); EarthSky (\"Jan 1, 1801: discovery of Ceres\"); Space.com (\"7 strange facts about dwarf planet Ceres\").\n#ciencia #espaco #ceres #plutao #planetaanao #astronomia #curiosidades #shorts #ese",
-   "tipo": "historia",
-   "adicionado": "2026-12-17 10:17",
-   "roteiro": "roteiros/esfr/esfr_76_ceres_conversa.json"
-  },
-  {
    "run_id": "50492397800",
    "titulo": "E se o Sol avisasse a Terra que vai parar no céu?",
    "titulo_youtube": "Segunda-feira o SOL vai PARAR no céu? ☀️🎄 #shorts #natal",
@@ -44,6 +35,15 @@
    "tipo": "historia",
    "adicionado": "2026-12-19 10:30",
    "roteiro": "roteiros/esfr/esfr_82_solsticio.json"
+  },
+  {
+   "run_id": "50058356749",
+   "titulo": "E se Ceres contasse pro Plutão que também já foi planeta?",
+   "titulo_youtube": "CERES também já foi PLANETA? 🥲🪐 #shorts",
+   "legenda": "Ceres contou pro Plutão que também já foi planeta… e foi rebaixada antes dele 🥲🪐\n\n🔭 Ceres foi descoberta em 1º de janeiro de 1801 (EarthSky; Space.com).\n🪐 Primeiro foi classificada como planeta. Depois, quando acharam mais objetos na mesma região, virou asteroide (NASA Dawn; Space.com).\n⬆️ Em 2006 virou planeta-anão, junto com Plutão e Éris (NASA Dawn; EarthSky).\n📏 Tem uns 940 km de diâmetro (NASA Dawn; o Space.com diz uns 950 km) e é o maior objeto do cinturão de asteroides, entre Marte e Júpiter (NASA).\n⚖️ Sozinha, tem 35% da massa de todo o cinturão principal (NASA Dawn).\n🛰️ Foi o primeiro planeta-anão com uma sonda em órbita: a missão Dawn chegou em março de 2015, uns 4 meses antes de a New Horizons passar por Plutão (NASA). Obs.: a NASA dá 5/3 numa página e 6/3 em outra.\n✨ As \"manchas brilhantes\" são depósitos de carbonatos e outros sais; a área mais brilhante fica na cratera Occator (NASA Dawn).\n🧊 Cerca de 25% da massa de Ceres é gelo: é o corpo com mais água do Sistema Solar interior depois da Terra, em quantidade total (NASA Dawn).\n\nQuem aí também defende a Ceres? Deixa um like pra ela! 🥲 E você: quem merecia voltar a ser planeta, a Ceres ou o Plutão? 👇\n\nFontes: NASA (\"Ceres\" e \"Dawn: Ceres\", science.nasa.gov); EarthSky (\"Jan 1, 1801: discovery of Ceres\"); Space.com (\"7 strange facts about dwarf planet Ceres\").\n#ciencia #espaco #ceres #plutao #planetaanao #astronomia #curiosidades #shorts #ese",
+   "tipo": "historia",
+   "adicionado": "2026-12-17 10:17",
+   "roteiro": "roteiros/esfr/esfr_76_ceres_conversa.json"
   },
   {
    "run_id": "50493355920",
@@ -843,8 +843,8 @@
    "tipo": "historia",
    "adicionado": "2026-12-16 10:17",
    "roteiro": "roteiros/esfr/esfr_73_halley_conversa.json",
-   "postado_em": "2026-12-19 15:17",
-   "obs": "agendado por engano para 18/12 20h17; Vitor muda no Studio para 19/12 12h17"
+   "postado_em": "2026-12-18 23:17",
+   "obs": "saiu em 18/12 às 20h17 (id L1qHBWvvTDA; público com 1.090 views em 19/12 de manhã). Corrigido em 19/12: antes marcava 19/12 12h17 e a reserva achava que a faixa de hoje já tinha vídeo"
   },
   {
    "run_id": 50278888208,
