@@ -910,3 +910,4 @@
 - **Qui 24 (véspera):** **Amigo secreto ep2, "A troca de presentes"** (os mesmos 6, com gorro; cada um dá um fato de presente; gancho: "quem deu o pior presente?") · "PLUTÃO passa o Natal SOZINHO?" (1 ano de Plutão = 248 anos) · Lua + Terra "noite de Natal" curta.
 - **Sex 25:** "NETUNO só fez 1 ANIVERSÁRIO desde que foi descoberto?" (1 volta = 165 anos: 1846 a 2011) · "O SOL de presente: quanto de luz chega no Natal?" · 1 livre (o melhor de 22 a 24 ganha continuação).
 - **26 a 30:** volta ao normal (conversas com astro famoso); **Réveillon 31/12:** "ANO NOVO em cada planeta" (os astros contam 3, 2, 1; quanto dura 1 ano em cada um), com todos juntos.
+- **Rodada das 20h03:** faixa 20h17 já ocupada pelo Natal 49 h (nGaA8qud0xc, agendado para 23:17Z pelo run das 19:04Z). Nada agendado agora. Só ajustei o `postado_em` para 23:17Z e pus o `obs` AGENDADO. Hoje fechou com 3. Fila: 6.
