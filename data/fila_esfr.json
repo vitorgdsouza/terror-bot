@@ -1,15 +1,6 @@
 {
  "itens": [
   {
-   "run_id": "50489905896",
-   "titulo": "E se a Terra perguntasse ao Marte se neva no Natal?",
-   "titulo_youtube": "Em MARTE NEVA... em CUBINHOS? ❄️🔴 #shorts #natal",
-   "legenda": "A Terra perguntou se ia ter Natal com neve em Marte… e a neve de lá é bem estranha ❄️🔴🎄\n\n❄️ Em Marte existem 2 tipos de neve: de gelo de água e de gás carbônico congelado, o \"gelo seco\" (NASA).\n🧊 Os flocos de gelo seco teriam forma de cubo, e não de 6 pontas como na Terra, e seriam menores que a grossura de um fio de cabelo (NASA, JPL). Um estudo do MIT compara o tamanho com o de uma hemácia (MIT News, 2012).\n🌙 Só neva nos lugares mais frios: nos polos, debaixo de nuvens e à noite (NASA).\n🥶 Nos polos, a temperatura chega a uns −123 °C (NASA).\n🛰️ Em 2008, a sonda Phoenix viu neve caindo de nuvens a uns 4 km de altura, e os dados mostraram a neve virando vapor antes de chegar ao chão (NASA). A neve de gelo seco chega ao chão (NASA).\n📅 Um ano de Marte dura uns 687 dias da Terra (MIT; Sky at Night), quase 2 anos nossos (NASA). Obs.: o \"Natal de dois em dois anos\" é brincadeira nossa com esse número.\n\nQuem aí queria ver essa neve? Deixa um like pro Marte! 🥶 E você: faria um boneco de neve de cubinhos? 👇\n\nFontes: NASA/JPL (\"NASA Explores a Winter Wonderland on Mars\", dez/2022); NASA (\"NASA Mars Lander Sees Falling Snow\", set/2008); MIT News (\"CO2 snow on Mars\", jun/2012); BBC Sky at Night Magazine (\"Snow on Mars\").\n#ciencia #espaco #marte #neve #natal #astronomia #curiosidades #shorts #ese",
-   "tipo": "historia",
-   "adicionado": "2026-12-19 10:13",
-   "roteiro": "roteiros/esfr/esfr_80_marte_neve.json"
-  },
-  {
    "run_id": "50490727161",
    "titulo": "E se Saturno lembrasse o Júpiter do quase beijo de Natal?",
    "titulo_youtube": "JÚPITER e SATURNO quase se BEIJARAM no NATAL? 🥹🪐 #shorts",
@@ -856,6 +847,16 @@
    "nao_antes": "2026-12-18T23:00",
    "roteiro": "roteiros/esfr/esfr_78_amigo_secreto.json",
    "postado_em": "2026-12-18 16:53"
+  },
+  {
+   "run_id": "50489905896",
+   "titulo": "E se a Terra perguntasse ao Marte se neva no Natal?",
+   "titulo_youtube": "Em MARTE NEVA... em CUBINHOS? ❄️🔴 #shorts #natal",
+   "legenda": "A Terra perguntou se ia ter Natal com neve em Marte… e a neve de lá é bem estranha ❄️🔴🎄\n\n❄️ Em Marte existem 2 tipos de neve: de gelo de água e de gás carbônico congelado, o \"gelo seco\" (NASA).\n🧊 Os flocos de gelo seco teriam forma de cubo, e não de 6 pontas como na Terra, e seriam menores que a grossura de um fio de cabelo (NASA, JPL). Um estudo do MIT compara o tamanho com o de uma hemácia (MIT News, 2012).\n🌙 Só neva nos lugares mais frios: nos polos, debaixo de nuvens e à noite (NASA).\n🥶 Nos polos, a temperatura chega a uns −123 °C (NASA).\n🛰️ Em 2008, a sonda Phoenix viu neve caindo de nuvens a uns 4 km de altura, e os dados mostraram a neve virando vapor antes de chegar ao chão (NASA). A neve de gelo seco chega ao chão (NASA).\n📅 Um ano de Marte dura uns 687 dias da Terra (MIT; Sky at Night), quase 2 anos nossos (NASA). Obs.: o \"Natal de dois em dois anos\" é brincadeira nossa com esse número.\n\nQuem aí queria ver essa neve? Deixa um like pro Marte! 🥶 E você: faria um boneco de neve de cubinhos? 👇\n\nFontes: NASA/JPL (\"NASA Explores a Winter Wonderland on Mars\", dez/2022); NASA (\"NASA Mars Lander Sees Falling Snow\", set/2008); MIT News (\"CO2 snow on Mars\", jun/2012); BBC Sky at Night Magazine (\"Snow on Mars\").\n#ciencia #espaco #marte #neve #natal #astronomia #curiosidades #shorts #ese",
+   "tipo": "historia",
+   "adicionado": "2026-12-19 10:13",
+   "roteiro": "roteiros/esfr/esfr_80_marte_neve.json",
+   "postado_em": "2026-12-19 13:41"
   }
  ]
 }

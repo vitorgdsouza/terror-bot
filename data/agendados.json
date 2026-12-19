@@ -22801,5 +22801,416 @@
    ]
   },
   "thumb_reaplicada": false
+ },
+ {
+  "id": "AgoHsEcJ680",
+  "publicar_em": "2026-12-19T15:17:00Z",
+  "canal": "esfr",
+  "roteiro": {
+   "formato": "voce",
+   "paleta": "ciencia",
+   "parte": "E SE...",
+   "tipo": "conversa",
+   "serie": "Os astros conversam",
+   "clima": "curioso",
+   "voz": "Puck",
+   "estilo_dialogo": "conversa",
+   "legenda_topo": true,
+   "canal": "esfr",
+   "trilha": "propria",
+   "trilha_volume": 0.22,
+   "tomadas": 2,
+   "gorro": true,
+   "ceu_tema": "gelo",
+   "falantes": {
+    "Terra": "Puck",
+    "Marte": "Fenrir"
+   },
+   "trilha_estilo": "orbita",
+   "titulo": "E se a Terra perguntasse ao Marte se neva no Natal?",
+   "titulo_youtube": "Em MARTE NEVA... em CUBINHOS? ❄️🔴 #shorts #natal",
+   "legenda_post": "A Terra perguntou se ia ter Natal com neve em Marte… e a neve de lá é bem estranha ❄️🔴🎄\n\n❄️ Em Marte existem 2 tipos de neve: de gelo de água e de gás carbônico congelado, o \"gelo seco\" (NASA).\n🧊 Os flocos de gelo seco teriam forma de cubo, e não de 6 pontas como na Terra, e seriam menores que a grossura de um fio de cabelo (NASA, JPL). Um estudo do MIT compara o tamanho com o de uma hemácia (MIT News, 2012).\n🌙 Só neva nos lugares mais frios: nos polos, debaixo de nuvens e à noite (NASA).\n🥶 Nos polos, a temperatura chega a uns −123 °C (NASA).\n🛰️ Em 2008, a sonda Phoenix viu neve caindo de nuvens a uns 4 km de altura, e os dados mostraram a neve virando vapor antes de chegar ao chão (NASA). A neve de gelo seco chega ao chão (NASA).\n📅 Um ano de Marte dura uns 687 dias da Terra (MIT; Sky at Night), quase 2 anos nossos (NASA). Obs.: o \"Natal de dois em dois anos\" é brincadeira nossa com esse número.\n\nQuem aí queria ver essa neve? Deixa um like pro Marte! 🥶 E você: faria um boneco de neve de cubinhos? 👇\n\nFontes: NASA/JPL (\"NASA Explores a Winter Wonderland on Mars\", dez/2022); NASA (\"NASA Mars Lander Sees Falling Snow\", set/2008); MIT News (\"CO2 snow on Mars\", jun/2012); BBC Sky at Night Magazine (\"Snow on Mars\").\n#ciencia #espaco #marte #neve #natal #astronomia #curiosidades #shorts #ese",
+   "thumb_arte": "conversa_marte_neve",
+   "thumb_texto": "EM MARTE NEVA|EM CUBINHOS?",
+   "cenas": [
+    {
+     "fala": "Terra",
+     "narracao": "Marte! Aqui no norte vai ter Natal com neve. E aí, neva aí?",
+     "quadro": "conversa",
+     "modo": "aberto",
+     "astros": [
+      [
+       "terra",
+       300,
+       1060,
+       140,
+       "feliz",
+       [
+        0.6,
+        -0.6
+       ]
+      ],
+      [
+       "marte",
+       730,
+       800,
+       170,
+       "malicia",
+       [
+        -0.6,
+        0.5
+       ]
+      ]
+     ],
+     "titulo": "NEVA EM MARTE?",
+     "pilula": "fica até o fim pra ver o formato do floco",
+     "cor": "ciano",
+     "deriva": [
+      0,
+      0
+     ],
+     "fortes": [
+      "neve"
+     ],
+     "gorro": true,
+     "ceu_tema": "gelo",
+     "impacto": true,
+     "thumb": true,
+     "neve": "cubos"
+    },
+    {
+     "fala": "Marte",
+     "narracao": "Neve eu tenho. Mas a minha é bem estranha.",
+     "quadro": "conversa",
+     "expr": "malicia",
+     "olhar": [
+      0.4,
+      0.1
+     ],
+     "fortes": [
+      "estranha"
+     ],
+     "gorro": true,
+     "ceu_tema": "gelo"
+    },
+    {
+     "fala": "Marte",
+     "narracao": "Eu tenho dois tipos: neve de água e neve de gelo seco.",
+     "quadro": "conversa",
+     "modo": "aberto",
+     "astros": [
+      [
+       "marte",
+       540,
+       900,
+       250,
+       "fala",
+       [
+        0,
+        0.3
+       ]
+      ]
+     ],
+     "titulo": "2 TIPOS DE NEVE",
+     "pilula": "de gelo de água e de gelo seco",
+     "cor": "ciano",
+     "deriva": [
+      0,
+      0
+     ],
+     "fortes": [
+      "dois"
+     ],
+     "gorro": true,
+     "ceu_tema": "gelo",
+     "neve": "agua"
+    },
+    {
+     "fala": "Terra",
+     "narracao": "Gelo seco?! Aquele da fumacinha?",
+     "quadro": "conversa",
+     "expr": "choque",
+     "olhar": [
+      0.4,
+      -0.2
+     ],
+     "fortes": [
+      "seco"
+     ],
+     "gorro": true,
+     "ceu_tema": "gelo"
+    },
+    {
+     "fala": "Marte",
+     "narracao": "Esse mesmo! E os flocos de gelo seco têm forma de cubinho!",
+     "quadro": "conversa",
+     "modo": "aberto",
+     "astros": [
+      [
+       "marte",
+       540,
+       900,
+       250,
+       "feliz",
+       [
+        0,
+        0.3
+       ]
+      ]
+     ],
+     "titulo": "FLOCOS EM CUBO",
+     "pilula": "e não de estrela de 6 pontas",
+     "cor": "amarelo",
+     "deriva": [
+      0,
+      0
+     ],
+     "fortes": [
+      "cubinho"
+     ],
+     "gorro": true,
+     "ceu_tema": "gelo",
+     "neve": "cubos"
+    },
+    {
+     "fala": "Marte",
+     "narracao": "E são menores que a grossura de um fio de cabelo.",
+     "quadro": "conversa",
+     "modo": "aberto",
+     "astros": [
+      [
+       "marte",
+       540,
+       900,
+       250,
+       "malicia",
+       [
+        0,
+        0.3
+       ]
+      ]
+     ],
+     "titulo": "MENOR QUE UM FIO DE CABELO",
+     "pilula": "cada floco de gelo seco",
+     "cor": "amarelo",
+     "deriva": [
+      0,
+      0
+     ],
+     "fortes": [
+      "cabelo"
+     ],
+     "gorro": true,
+     "ceu_tema": "gelo",
+     "neve": "cubos"
+    },
+    {
+     "fala": "Terra",
+     "narracao": "Quem aí queria ver essa neve? Deixa um like pro Marte!",
+     "quadro": "conversa",
+     "expr": "feliz",
+     "olhar": [
+      0,
+      0.6
+     ],
+     "fortes": [
+      "like"
+     ],
+     "gorro": true,
+     "ceu_tema": "gelo"
+    },
+    {
+     "fala": "Marte",
+     "narracao": "Só neva nos meus polos, à noite e debaixo de nuvens.",
+     "quadro": "conversa",
+     "modo": "aberto",
+     "astros": [
+      [
+       "marte",
+       540,
+       900,
+       250,
+       "fala",
+       [
+        0,
+        0.3
+       ]
+      ]
+     ],
+     "titulo": "SÓ NOS POLOS",
+     "pilula": "à noite e com nuvens",
+     "cor": "ciano",
+     "deriva": [
+      0,
+      0
+     ],
+     "fortes": [
+      "polos"
+     ],
+     "gorro": true,
+     "ceu_tema": "gelo",
+     "escuro": true
+    },
+    {
+     "fala": "Marte",
+     "narracao": "Lá faz uns 123 graus abaixo de zero.",
+     "quadro": "conversa",
+     "modo": "aberto",
+     "astros": [
+      [
+       "marte",
+       540,
+       900,
+       250,
+       "tedio",
+       [
+        0,
+        0.3
+       ]
+      ]
+     ],
+     "titulo": "−123 °C",
+     "pilula": "nos polos de Marte",
+     "cor": "ciano",
+     "deriva": [
+      0,
+      0
+     ],
+     "fortes": [
+      "123"
+     ],
+     "gorro": true,
+     "ceu_tema": "gelo",
+     "neve": "cubos"
+    },
+    {
+     "fala": "Terra",
+     "narracao": "E a neve de água? Chega no chão?",
+     "quadro": "conversa",
+     "expr": "choque",
+     "olhar": [
+      0.4,
+      -0.2
+     ],
+     "fortes": [
+      "chão"
+     ],
+     "gorro": true,
+     "ceu_tema": "gelo"
+    },
+    {
+     "fala": "Marte",
+     "narracao": "Em 2008, uma sonda viu ela caindo de uns 4 quilômetros de altura...",
+     "quadro": "conversa",
+     "modo": "aberto",
+     "astros": [
+      [
+       "marte",
+       540,
+       900,
+       250,
+       "fala",
+       [
+        0,
+        0.3
+       ]
+      ]
+     ],
+     "titulo": "2008: NEVE CAINDO",
+     "pilula": "de nuvens a uns 4 km de altura",
+     "cor": "amarelo",
+     "deriva": [
+      0,
+      0
+     ],
+     "fortes": [
+      "2008"
+     ],
+     "gorro": true,
+     "ceu_tema": "gelo",
+     "neve": "agua"
+    },
+    {
+     "fala": "Marte",
+     "narracao": "Mas ela vira gás antes de tocar o chão!",
+     "quadro": "conversa",
+     "modo": "aberto",
+     "astros": [
+      [
+       "marte",
+       540,
+       900,
+       250,
+       "malicia",
+       [
+        0,
+        0.3
+       ]
+      ]
+     ],
+     "titulo": "SOME NO AR",
+     "pilula": "só a de gelo seco chega no chão",
+     "cor": "vermelho",
+     "deriva": [
+      0,
+      0
+     ],
+     "fortes": [
+      "gás"
+     ],
+     "gorro": true,
+     "ceu_tema": "gelo",
+     "neve": "some"
+    },
+    {
+     "fala": "Marte",
+     "narracao": "E meu ano tem 687 dias. Natal aqui? Só de dois em dois anos seus!",
+     "quadro": "conversa",
+     "modo": "aberto",
+     "astros": [
+      [
+       "marte",
+       540,
+       900,
+       250,
+       "feliz",
+       [
+        0,
+        0.3
+       ]
+      ]
+     ],
+     "titulo": "1 ANO = 687 DIAS",
+     "pilula": "quase 2 anos da Terra",
+     "cor": "amarelo",
+     "deriva": [
+      0,
+      0
+     ],
+     "fortes": [
+      "687"
+     ],
+     "gorro": true,
+     "ceu_tema": "gelo",
+     "neve": "cubos"
+    },
+    {
+     "fala": "Terra",
+     "narracao": "E você: faria um boneco de neve de cubinhos?",
+     "quadro": "conversa",
+     "expr": "feliz",
+     "olhar": [
+      0,
+      0.5
+     ],
+     "fortes": [
+      "cubinhos"
+     ],
+     "gorro": true,
+     "ceu_tema": "gelo"
+    }
+   ]
+  },
+  "thumb_reaplicada": false
  }
 ]
