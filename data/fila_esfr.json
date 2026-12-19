@@ -1,15 +1,6 @@
 {
  "itens": [
   {
-   "run_id": "50490727161",
-   "titulo": "E se Saturno lembrasse o Júpiter do quase beijo de Natal?",
-   "titulo_youtube": "JÚPITER e SATURNO quase se BEIJARAM no NATAL? 🥹🪐 #shorts",
-   "legenda": "Saturno lembrou o Júpiter do \"quase beijo\" no Natal de 2020… que deu até apelido de Estrela de Natal 🥹🪐🎄\n\n📅 Em 21/12/2020, Júpiter e Saturno apareceram quase colados no céu, na chamada \"grande conjunção\" (NASA; timeanddate).\n🔭 Só 0,1 grau separava os dois: a espessura de uma moedinha vista com o braço esticado (NASA; Space.com).\n⭐ Teve gente chamando de \"Estrela de Natal\" (Space.com; timeanddate).\n🕰️ Tão perto assim, a última vez tinha sido em 16/7/1623, mas perto do Sol e difícil de ver. Tão perto e fácil de ver à noite, só em 4/3/1226, quase 800 anos antes (NASA; timeanddate; Scientific American).\n🪐 Júpiter dá a volta no Sol em uns 12 anos e Saturno em uns 30, por isso eles se encontram no céu mais ou menos a cada 20 anos. Na maioria das vezes, ficam a cerca de 1 grau um do outro (NASA; timeanddate).\n📏 Mas era só impressão: mesmo \"colados\", os dois estavam a mais de 730 milhões de km um do outro (Scientific American).\n💫 Um encontro tão perto assim só volta em 15/3/2080 (Scientific American; NASA).\n\nQuem aí também torce pelo Júpiter e o Saturno? Deixa um like pra eles! 🥹 E você: vai estar olhando pro céu em 2080? 👇\n\nFontes: NASA (\"Jupiter, Saturn great conjunction: watch best view since Middle Ages\", dez/2020); Space.com (\"'Great conjunction' of Jupiter and Saturn will form a 'Christmas Star'\"); timeanddate (\"The December 2020 Great Conjunction\"); Scientific American (\"Jupiter and Saturn's Great Conjunction Is the Best in 800 Years\").\n#ciencia #espaco #jupiter #saturno #natal #conjuncao #astronomia #curiosidades #shorts #ese",
-   "tipo": "historia",
-   "adicionado": "2026-12-19 10:13",
-   "roteiro": "roteiros/esfr/esfr_79_conjuncao_natal.json"
-  },
-  {
    "run_id": "50491639048",
    "titulo": "E se a Lua contasse pra Terra que o Natal dura 49 horas?",
    "titulo_youtube": "O NATAL dura 49 HORAS na Terra? 🥹🎄 #shorts #natal",
@@ -867,6 +858,16 @@
    "roteiro": "roteiros/esfr/esfr_80_marte_neve.json",
    "postado_em": "2026-12-19 15:17",
    "obs": "AGENDADO direto no YouTube (id AgoHsEcJ680) para 19/12 12h17 de Brasília (15:17Z)"
+  },
+  {
+   "run_id": "50490727161",
+   "titulo": "E se Saturno lembrasse o Júpiter do quase beijo de Natal?",
+   "titulo_youtube": "JÚPITER e SATURNO quase se BEIJARAM no NATAL? 🥹🪐 #shorts",
+   "legenda": "Saturno lembrou o Júpiter do \"quase beijo\" no Natal de 2020… que deu até apelido de Estrela de Natal 🥹🪐🎄\n\n📅 Em 21/12/2020, Júpiter e Saturno apareceram quase colados no céu, na chamada \"grande conjunção\" (NASA; timeanddate).\n🔭 Só 0,1 grau separava os dois: a espessura de uma moedinha vista com o braço esticado (NASA; Space.com).\n⭐ Teve gente chamando de \"Estrela de Natal\" (Space.com; timeanddate).\n🕰️ Tão perto assim, a última vez tinha sido em 16/7/1623, mas perto do Sol e difícil de ver. Tão perto e fácil de ver à noite, só em 4/3/1226, quase 800 anos antes (NASA; timeanddate; Scientific American).\n🪐 Júpiter dá a volta no Sol em uns 12 anos e Saturno em uns 30, por isso eles se encontram no céu mais ou menos a cada 20 anos. Na maioria das vezes, ficam a cerca de 1 grau um do outro (NASA; timeanddate).\n📏 Mas era só impressão: mesmo \"colados\", os dois estavam a mais de 730 milhões de km um do outro (Scientific American).\n💫 Um encontro tão perto assim só volta em 15/3/2080 (Scientific American; NASA).\n\nQuem aí também torce pelo Júpiter e o Saturno? Deixa um like pra eles! 🥹 E você: vai estar olhando pro céu em 2080? 👇\n\nFontes: NASA (\"Jupiter, Saturn great conjunction: watch best view since Middle Ages\", dez/2020); Space.com (\"'Great conjunction' of Jupiter and Saturn will form a 'Christmas Star'\"); timeanddate (\"The December 2020 Great Conjunction\"); Scientific American (\"Jupiter and Saturn's Great Conjunction Is the Best in 800 Years\").\n#ciencia #espaco #jupiter #saturno #natal #conjuncao #astronomia #curiosidades #shorts #ese",
+   "tipo": "historia",
+   "adicionado": "2026-12-19 10:13",
+   "roteiro": "roteiros/esfr/esfr_79_conjuncao_natal.json",
+   "postado_em": "2026-12-19 15:27"
   }
  ]
 }
