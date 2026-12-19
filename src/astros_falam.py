@@ -1218,6 +1218,37 @@ def _extras_aberto(img: Image.Image, cena: dict, t: float, dur: float) -> None:
         hx, hy = ex + ux * L, ey + uy * L
         s_ = max(16, eR * 0.1)
         d.polygon([(hx + ux * s_, hy + uy * s_), (hx - uy * s_ * 0.6, hy + ux * s_ * 0.6), (hx + uy * s_ * 0.6, hy - ux * s_ * 0.6)], fill=(255, 214, 60, 250))
+    if cena.get("neve"):                                   # neve caindo na tela toda: "cubos" (gelo seco: cubinhos girando),
+        tipo = cena["neve"]                                # "agua" (flocos de 6 pontas) ou "some" (flocos que viram gás na descida)
+        g = min(1.0, t / 0.4)
+        rnd = random.Random(57)
+        y_fim = H * 0.64                                   # acima do título do plano aberto
+        for k in range(34):
+            fx = rnd.uniform(40, W - 40) + math.sin(t * 1.4 + k) * 18
+            vel = rnd.uniform(90, 170)
+            fy = 470 + ((t * vel + rnd.random() * (y_fim - 470)) % (y_fim - 470))
+            al = g
+            if tipo == "some":                             # some na metade de baixo: vira vapor antes do chão
+                al *= max(0.0, min(1.0, (y_fim - 120 - fy) / 160))
+                if 0 < al < 0.6:                           # fiapo de vapor onde o floco some
+                    d.ellipse((fx - 22, fy - 8, fx + 22, fy + 8), fill=(220, 235, 255, int(70 * al)))
+            if al <= 0.02:
+                continue
+            r = rnd.uniform(12, 22)
+            if tipo == "cubos":                            # cubinho em 3D (3 faces: topo claro, lados mais escuros), balançando
+                a0 = math.sin(t * rnd.uniform(1.5, 3.0) + k) * 0.5 - math.pi / 2
+                v = [(fx + math.cos(a0 + q * math.pi / 3) * r, fy + math.sin(a0 + q * math.pi / 3) * r) for q in range(6)]
+                c0 = (fx, fy)
+                A = int(245 * al)
+                d.polygon([c0, v[5], v[0], v[1]], fill=(240, 248, 255, A))
+                d.polygon([c0, v[1], v[2], v[3]], fill=(170, 205, 240, A))
+                d.polygon([c0, v[3], v[4], v[5]], fill=(120, 160, 215, A))
+                d.polygon(v, outline=(80, 120, 190, A))
+            else:
+                for q in range(3):                         # floco de 6 pontas
+                    aq = q * math.pi / 3 + t * 0.8 + k
+                    d.line((fx - math.cos(aq) * r, fy - math.sin(aq) * r, fx + math.cos(aq) * r, fy + math.sin(aq) * r),
+                           fill=(235, 245, 255, int(240 * al)), width=3)
     if cena.get("escuro"):                                 # o lado longe do Sol no inverno escuro (metade direita do 1º astro)
         g = min(1.0, t / max(0.5, dur * 0.6))
         sombra = Image.new("RGBA", img.size, (0, 0, 0, 0))

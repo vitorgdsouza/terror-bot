@@ -382,6 +382,8 @@ def arte(r: dict, W: int = 1080, H: int = 1920) -> Image.Image:
         _conversa_tita_thumb(img, W, H)
     elif tipo == "conversa_conjuncao":
         _conversa_conjuncao_thumb(img, W, H)
+    elif tipo == "conversa_marte_neve":
+        _conversa_marte_neve_thumb(img, W, H)
     elif tipo == "mar_leite":
         img = _mar_leite_thumb(img, W, H)
         d = ImageDraw.Draw(img)
@@ -2897,3 +2899,34 @@ def _conversa_conjuncao_thumb(img, W, H):
         L = 70 if k % 2 == 0 else 40
         d.line((hx - math.cos(a) * L, hy + 120 - math.sin(a) * L, hx + math.cos(a) * L, hy + 120 + math.sin(a) * L), fill=(255, 240, 180, 230), width=6)
     _numero_selo(d, W, H, "0,1°", "TÃO PERTO ASSIM SÓ DE NOVO EM 2080", int(H * 0.73), int(H * 0.84))
+
+
+def _cubo_neve(d, x, y, r, inc=0.0):
+    """Floco de gelo seco em cubinho 3D (topo claro, lados mais escuros)."""
+    a0 = -math.pi / 2 + inc
+    v = [(x + math.cos(a0 + q * math.pi / 3) * r, y + math.sin(a0 + q * math.pi / 3) * r) for q in range(6)]
+    d.polygon([(x, y), v[5], v[0], v[1]], fill=(240, 248, 255, 250))
+    d.polygon([(x, y), v[1], v[2], v[3]], fill=(170, 205, 240, 250))
+    d.polygon([(x, y), v[3], v[4], v[5]], fill=(120, 160, 215, 250))
+    d.polygon(v, outline=(70, 110, 180, 255), width=3)
+
+
+def _conversa_marte_neve_thumb(img, W, H):
+    """"Os astros conversam" (neve em Marte): Marte enorme de gorro, com malícia, segurando a "neve" de cubinhos
+    caindo em volta, a Terra pequena em choque, um cubo gigante com a seta, UM número (−123 °C) e o selo."""
+    import random as _r
+    R, cx, cy = int(W * 0.29), int(W * 0.58), int(H * 0.52)
+    _glow(img, cx, cy, R * 1.45, (150, 200, 255, 110))
+    _astro_gorro(img, "marte", cx, cy, R, "malicia", (-0.5, 0.3))
+    _astro_com_rosto(img, "terra", int(W * 0.16), int(H * 0.66), int(W * 0.09), "choque", (0.6, -0.5))
+    d = ImageDraw.Draw(img, "RGBA")
+    rnd = _r.Random(8)
+    for k in range(26):
+        x, y = rnd.uniform(30, W - 30), rnd.uniform(H * 0.27, H * 0.70)
+        if (abs(x - cx) < R * 0.75 and abs(y - cy) < R * 0.6) or (abs(x - W * 0.16) < W * 0.13 and abs(y - H * 0.66) < W * 0.13):
+            continue                                                   # não cobre os rostos
+        _cubo_neve(d, x, y, rnd.uniform(14, 26), rnd.uniform(-0.4, 0.4))
+    bx, by = int(W * 0.17), int(H * 0.40)
+    _cubo_neve(d, bx, by, 82, 0.15)                                    # o cubo grande, em destaque
+    _seta(d, int(W * 0.17), int(H * 0.53), bx + 10, by + 95, larg=26)
+    _numero_selo(d, W, H, "−123 °C", "A NEVE DE MARTE CAI EM CUBINHOS", int(H * 0.73), int(H * 0.84))
