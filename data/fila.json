@@ -1,15 +1,6 @@
 {
  "itens": [
   {
-   "run_id": "48965859314",
-   "titulo": "Protocolo do Guarda-Roupa",
-   "titulo_youtube": "Se o seu cachorro rosnar pro guarda-roupa aberto... não feche a porta 🐕 #shorts",
-   "legenda": "Protocolo do Guarda-Roupa (história de ficção). Se o seu cachorro rosnar pro guarda-roupa aberto de madrugada, siga cada passo, e não chame ele pelo nome: lá dentro, alguém está aprendendo a sua voz. Quantas vezes você chamou o seu cachorro hoje? 👇 #analoghorror #protocolo #terror #cachorro #guardaroupa",
-   "tipo": "protocolo",
-   "adicionado": "2026-12-12 11:18",
-   "aprovacao": 61
-  },
-  {
    "run_id": "50036320780",
    "titulo": "Babá Eletrônica 03:03",
    "titulo_youtube": "A gata encarava o armário do bebê às 3h03... então quem miou na babá eletrônica? 🐈 #shorts",
@@ -452,6 +443,16 @@
    "adicionado": "2026-12-16 11:50",
    "aprovacao": 77,
    "postado_em": "2026-12-19 00:47"
+  },
+  {
+   "run_id": "48965859314",
+   "titulo": "Protocolo do Guarda-Roupa",
+   "titulo_youtube": "Se o seu cachorro rosnar pro guarda-roupa aberto... não feche a porta 🐕 #shorts",
+   "legenda": "Protocolo do Guarda-Roupa (história de ficção). Se o seu cachorro rosnar pro guarda-roupa aberto de madrugada, siga cada passo, e não chame ele pelo nome: lá dentro, alguém está aprendendo a sua voz. Quantas vezes você chamou o seu cachorro hoje? 👇 #analoghorror #protocolo #terror #cachorro #guardaroupa",
+   "tipo": "protocolo",
+   "adicionado": "2026-12-12 11:18",
+   "aprovacao": 61,
+   "postado_em": "2026-12-19 10:25"
   }
  ]
 }
