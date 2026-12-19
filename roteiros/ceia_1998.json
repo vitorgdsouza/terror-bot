@@ -14,7 +14,7 @@
   ],
   "protagonista": null,
   "clima": "suspense",
-  "ritmo": 1.4,
+  "ritmo": 1.25,
   "selo": "FITA 1998",
   "pergunta_thumb": "Quem tava atrás da câmera?",
   "trilha": "dark ambient drone hum",
@@ -28,7 +28,7 @@
     "#terror",
     "#gato"
   ],
-  "resumo": "Fitas de Natal Ep. 3 para ter 22/12 18h47 (dia de história). Pauta 19/12, ideia A adaptada. A série (Ceia 1996: 1.072 views; Ceia 1997 sai dom 20) é antologia de fitas da família; não depende de voto. Pedido do Analista: abrir no gato arrepiado com o carimbo, ameaça até os 8 s e imagem nova a cada ~3 s. 1º quadro: o gato chiando para a janela da cozinha, carimbo DEZ 22 1998 | 22:51 e texto NATAL 1998. Cena 2 (~4 s): close na janela com tremor, 'Na fita, tinha alguém a mais' (ameaça dita até os 8 s). Depois: a fita era pro tio Beto; o irmão acena; a câmera estava na estante, sozinha (escritório, close nas estantes); entre as falas, alguém respirava no microfone (som 'slow breathing close to microphone', que já funcionou na Ceia 1997). Mandam pelo correio (DEZ 23); em janeiro o tio liga (som em cache 'old telephone ringing'): 'Quem é o homem atrás da câmera?'. Rebobinam e pausam na janela: susto em esp_cliente_porta (3ª aparição; a última foi em novembro), close no homem atrás do vidro, carimbo de volta a DEZ 22 1998 22:51. Virada: 'Atrás da câmera. Aqui dentro.' O gato sossega com o irmão, ileso; fecho volta ao 1º quadro (loop) e pergunta 'Quem tava atrás da câmera? Comenta.' Mudanças da pauta: a 'voz a mais no coro de Noite Feliz' virou respiração no microfone e reflexo no vidro, porque a busca de sons exclui canto (lição de 17/12) e a ameaça precisava ser vista. Testei invasor na janela, mas o boneco encapuzado aparecia dentro da cozinha e não combinava com o homem da cena especial. cozinha 3x (1-2 e 14), sala 2x, telefone_casa 2x seguidas, tv_estatica2 2x, demais 1x. data_fita na 1ª cena, na casa (DEZ 23), no telefonema (JAN 09 1999) e de volta na pausa. legenda_y 0,80 nos quadros do gato em close e 0,09 no colo. 15 cenas, ~92 palavras, ritmo 1.4, alvo ~50 s. Quadro de prova local conferido.",
+  "resumo": "Fitas de Natal Ep. 3 para ter 22/12 18h47 (dia de história). Pauta 19/12, ideia A adaptada. A série (Ceia 1996: 1.072 views; Ceia 1997 sai dom 20) é antologia de fitas da família; não depende de voto. Pedido do Analista: abrir no gato arrepiado com o carimbo, ameaça até os 8 s e imagem nova a cada ~3 s. 1º quadro: o gato chiando para a janela da cozinha, carimbo DEZ 22 1998 | 22:51 e texto NATAL 1998. Cena 2 (~4 s): close na janela com tremor, 'Na fita, tinha alguém a mais' (ameaça dita até os 8 s). Depois: a fita era pro tio Beto; o irmão acena; a câmera estava na estante, sozinha (escritório, close nas estantes); entre as falas, alguém respirava no microfone (som 'slow breathing close to microphone', que já funcionou na Ceia 1997). Mandam pelo correio (DEZ 23); em janeiro o tio liga (som em cache 'old telephone ringing'): 'Quem é o homem atrás da câmera?'. Rebobinam e pausam na janela: susto em esp_cliente_porta (3ª aparição; a última foi em novembro), close no homem atrás do vidro, carimbo de volta a DEZ 22 1998 22:51. Virada: 'Atrás da câmera. Aqui dentro.' O gato sossega com o irmão, ileso; fecho volta ao 1º quadro (loop) e pergunta 'Quem tava atrás da câmera? Comenta.' Mudanças da pauta: a 'voz a mais no coro de Noite Feliz' virou respiração no microfone e reflexo no vidro, porque a busca de sons exclui canto (lição de 17/12) e a ameaça precisava ser vista. Testei invasor na janela, mas o boneco encapuzado aparecia dentro da cozinha e não combinava com o homem da cena especial. cozinha 3x (1-2 e 14), sala 2x, telefone_casa 2x seguidas, tv_estatica2 2x, demais 1x. data_fita na 1ª cena, na casa (DEZ 23), no telefonema (JAN 09 1999) e de volta na pausa. legenda_y 0,80 nos quadros do gato em close e 0,09 no colo. 15 cenas, ~92 palavras, ritmo 1.4, alvo ~50 s. Quadro de prova local conferido. Roteirista 19/12, refação 1: o 1º render (run 50477707082) deu 41 s, abaixo de 45, e a melhor tomada teve 89% no Whisper (abaixo de 90). 'tava' virou 'estava' (o Whisper escreve a forma culta) e o ritmo caiu de 1.4 para 1.25.",
   "cenas": [
     {
       "narracao": "O gato chiava pra janela da cozinha.",
@@ -109,7 +109,7 @@
       }
     },
     {
-      "narracao": "A câmera tava na estante. Sozinha.",
+      "narracao": "A câmera estava na estante. Sozinha.",
       "cenario": "escritorio",
       "personagem": null,
       "foco": [
@@ -315,7 +315,7 @@
       "legenda_y": 0.8
     },
     {
-      "narracao": "Quem tava atrás da câmera? Comenta.",
+      "narracao": "Quem estava atrás da câmera? Comenta.",
       "cenario": "tv_estatica2",
       "personagem": null,
       "camera": "zoom_in",
