@@ -1983,8 +1983,8 @@ def quadro(cena: dict, t: float, dur: float, n: int) -> Image.Image:
     a = np.asarray(img).astype(np.float32)
     a += np.random.default_rng(n).normal(0, 5, (H // 4, W // 4, 1)).repeat(4, 0).repeat(4, 1)   # grão
     borda = min(t, dur - t)
-    if borda < 0.08:
-        a *= max(0.0, borda) / 0.08
+    if borda < 0.08 and not ciencia:                      # ESFR: corte seco com soco de zoom (o escurecer de 0,08 s nas
+        a *= max(0.0, borda) / 0.08                        # pontas virava um quadro preto piscando em todo corte; 19/12)
     return Image.fromarray(a.clip(0, 255).astype(np.uint8))
 
 
