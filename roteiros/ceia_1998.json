@@ -16,11 +16,11 @@
   "clima": "suspense",
   "ritmo": 1.25,
   "selo": "FITA 1998",
-  "pergunta_thumb": "Quem tava atrás da câmera?",
+  "pergunta_thumb": "Quem estava atrás da câmera?",
   "trilha": "dark ambient drone hum",
   "trilha_volume": 0.45,
   "titulo_youtube": "O gato chiava pra janela da cozinha... a fita de Natal de 1998 tem alguém a mais 📼 #shorts",
-  "legenda_post": "A Fita da Véspera, 1998 (Fitas de Natal, Ep. 3; história de ficção). Dia 22 de dezembro, a gente gravou uma fita de Natal pro tio Beto, que morava longe. A câmera ficou em cima da estante, sozinha, e todo mundo acenou. O gato passou a gravação inteira chiando pra janela da cozinha, e entre uma fala e outra dá pra ouvir alguém respirando perto do microfone. Mandamos pelo correio. Em janeiro o tio ligou e perguntou: \"quem é o homem atrás da câmera?\". A gente rebobinou e pausou na janela. No vidro, o reflexo de um homem. Ele estava aqui dentro. O gato só sossegou no colo do meu irmão e está bem. Quem tava atrás da câmera? 👇 #analoghorror #vhs #natal #terror #gato",
+  "legenda_post": "A Fita da Véspera, 1998 (Fitas de Natal, Ep. 3; história de ficção). Dia 22 de dezembro, a gente gravou uma fita de Natal pro tio Beto, que morava longe. A câmera ficou em cima da estante, sozinha, e todo mundo acenou. O gato passou a gravação inteira chiando pra janela da cozinha, e entre uma fala e outra dá pra ouvir alguém respirando perto do microfone. Mandamos pelo correio. Em janeiro o tio ligou e perguntou: \"quem é o homem atrás da câmera?\". A gente rebobinou e pausou na janela. No vidro, o reflexo de um homem. Ele estava aqui dentro. O gato só sossegou no colo do meu irmão e está bem. Quem estava atrás da câmera? 👇 #analoghorror #vhs #natal #terror #gato",
   "hashtags": [
     "#analoghorror",
     "#vhs",
@@ -28,7 +28,7 @@
     "#terror",
     "#gato"
   ],
-  "resumo": "Fitas de Natal Ep. 3 para ter 22/12 18h47 (dia de história). Pauta 19/12, ideia A adaptada. A série (Ceia 1996: 1.072 views; Ceia 1997 sai dom 20) é antologia de fitas da família; não depende de voto. Pedido do Analista: abrir no gato arrepiado com o carimbo, ameaça até os 8 s e imagem nova a cada ~3 s. 1º quadro: o gato chiando para a janela da cozinha, carimbo DEZ 22 1998 | 22:51 e texto NATAL 1998. Cena 2 (~4 s): close na janela com tremor, 'Na fita, tinha alguém a mais' (ameaça dita até os 8 s). Depois: a fita era pro tio Beto; o irmão acena; a câmera estava na estante, sozinha (escritório, close nas estantes); entre as falas, alguém respirava no microfone (som 'slow breathing close to microphone', que já funcionou na Ceia 1997). Mandam pelo correio (DEZ 23); em janeiro o tio liga (som em cache 'old telephone ringing'): 'Quem é o homem atrás da câmera?'. Rebobinam e pausam na janela: susto em esp_cliente_porta (3ª aparição; a última foi em novembro), close no homem atrás do vidro, carimbo de volta a DEZ 22 1998 22:51. Virada: 'Atrás da câmera. Aqui dentro.' O gato sossega com o irmão, ileso; fecho volta ao 1º quadro (loop) e pergunta 'Quem tava atrás da câmera? Comenta.' Mudanças da pauta: a 'voz a mais no coro de Noite Feliz' virou respiração no microfone e reflexo no vidro, porque a busca de sons exclui canto (lição de 17/12) e a ameaça precisava ser vista. Testei invasor na janela, mas o boneco encapuzado aparecia dentro da cozinha e não combinava com o homem da cena especial. cozinha 3x (1-2 e 14), sala 2x, telefone_casa 2x seguidas, tv_estatica2 2x, demais 1x. data_fita na 1ª cena, na casa (DEZ 23), no telefonema (JAN 09 1999) e de volta na pausa. legenda_y 0,80 nos quadros do gato em close e 0,09 no colo. 15 cenas, ~92 palavras, ritmo 1.4, alvo ~50 s. Quadro de prova local conferido. Roteirista 19/12, refação 1: o 1º render (run 50477707082) deu 41 s, abaixo de 45, e a melhor tomada teve 89% no Whisper (abaixo de 90). 'tava' virou 'estava' (o Whisper escreve a forma culta) e o ritmo caiu de 1.4 para 1.25.",
+  "resumo": "Fitas de Natal Ep. 3 para ter 22/12 18h47 (dia de história). Pauta 19/12, ideia A adaptada. A série (Ceia 1996: 1.072 views; Ceia 1997 sai dom 20) é antologia de fitas da família; não depende de voto. Pedido do Analista: abrir no gato arrepiado com o carimbo, ameaça até os 8 s e imagem nova a cada ~3 s. 1º quadro: o gato chiando para a janela da cozinha, carimbo DEZ 22 1998 | 22:51 e texto NATAL 1998. Cena 2 (~4 s): close na janela com tremor, 'Na fita, tinha alguém a mais' (ameaça dita até os 8 s). Depois: a fita era pro tio Beto; o irmão acena; a câmera estava na estante, sozinha (escritório, close nas estantes); entre as falas, alguém respirava no microfone (som 'slow breathing close to microphone', que já funcionou na Ceia 1997). Mandam pelo correio (DEZ 23); em janeiro o tio liga (som em cache 'old telephone ringing'): 'Quem é o homem atrás da câmera?'. Rebobinam e pausam na janela: susto em esp_cliente_porta (3ª aparição; a última foi em novembro), close no homem atrás do vidro, carimbo de volta a DEZ 22 1998 22:51. Virada: 'Atrás da câmera. Aqui dentro.' O gato sossega com o irmão, ileso; fecho volta ao 1º quadro (loop) e pergunta 'Quem tava atrás da câmera? Comenta.' Mudanças da pauta: a 'voz a mais no coro de Noite Feliz' virou respiração no microfone e reflexo no vidro, porque a busca de sons exclui canto (lição de 17/12) e a ameaça precisava ser vista. Testei invasor na janela, mas o boneco encapuzado aparecia dentro da cozinha e não combinava com o homem da cena especial. cozinha 3x (1-2 e 14), sala 2x, telefone_casa 2x seguidas, tv_estatica2 2x, demais 1x. data_fita na 1ª cena, na casa (DEZ 23), no telefonema (JAN 09 1999) e de volta na pausa. legenda_y 0,80 nos quadros do gato em close e 0,09 no colo. 15 cenas, ~92 palavras, ritmo 1.4, alvo ~50 s. Quadro de prova local conferido. Roteirista 19/12, refação 1: o 1º render (run 50477707082) deu 41 s, abaixo de 45, e a melhor tomada teve 89% no Whisper (abaixo de 90). 'tava' virou 'estava' (o Whisper escreve a forma culta) e o ritmo caiu de 1.4 para 1.25. Revisor 19/12, refação 2: a legenda (y 0,80) cobria os olhos do gato no 1º quadro e no fecho, foi para 0,30 (entre o carimbo e a janela); escada_cima saía quase preta na virada e virou escritorio (a estante onde a câmera estava, callback da cena 5; escritorio 2x); close mais fechado no homem (foco 2,8) para esconder o balcão/porta da farmácia; 'tava' -> 'estava' no texto na tela, na pergunta_thumb e na legenda_post, igual à narração.",
   "cenas": [
     {
       "narracao": "O gato chiava pra janela da cozinha.",
@@ -49,7 +49,7 @@
         ],
         "palavra": "chiava"
       },
-      "legenda_y": 0.8
+      "legenda_y": 0.3
     },
     {
       "narracao": "Na fita, tinha alguém a mais.",
@@ -235,9 +235,9 @@
       "cenario": "esp_cliente_porta",
       "personagem": null,
       "foco": [
-        0.37,
+        0.39,
         0.42,
-        2.2
+        2.8
       ],
       "camera": "zoom_in",
       "efeito": "tremor",
@@ -258,12 +258,12 @@
     },
     {
       "narracao": "Atrás da câmera. Aqui dentro.",
-      "cenario": "escada_cima",
+      "cenario": "escritorio",
       "personagem": null,
       "foco": [
-        0.53,
-        0.6,
-        1.5
+        0.2,
+        0.42,
+        1.3
       ],
       "camera": "zoom_in",
       "efeito": "luz_piscando",
@@ -312,7 +312,7 @@
         ],
         "palavra": "chia"
       },
-      "legenda_y": 0.8
+      "legenda_y": 0.3
     },
     {
       "narracao": "Quem estava atrás da câmera? Comenta.",
@@ -321,7 +321,7 @@
       "camera": "zoom_in",
       "efeito": "tv_chiando",
       "corte_preto": true,
-      "texto_tela": "QUEM TAVA ATRÁS DA CÂMERA?",
+      "texto_tela": "QUEM ESTAVA | ATRÁS DA CÂMERA?",
       "som": {
         "busca": [
           "vhs tape static",
