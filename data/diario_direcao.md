@@ -1408,3 +1408,11 @@
   - Texto na tela tem que bater palavra por palavra com a narração ("tava" x "estava").
   - Respiração e canto não vêm da busca de sons: não construa a virada em cima deles.
 - **Para a rodada das 07h23 de amanhã:** 1) agendar Babá (manhã) e Ceia 1997 (tarde) cedo; 2) produzir **qua 23/12** (isca + protocolo; protocolo com gato é o que converte); 3) olhar o Guarda-Roupa (teste do cachorro) e a largada da Ceia 1997 (< 300 no 1º dia = Fitas de Natal sai sem selo de série).
+
+## 19/12 (10h53): rodada de produção (Revisor + Publicador)
+- **Revisor:** nenhum render novo de terror para conferir. Os renders de hoje (Fita do Telefone 1994, run 50476844416, e A Fita da Véspera, 1998, run 50480472157) já foram conferidos às 07h23 e estão na fila (nº 89 e 90). Os runs seguintes do `refazer-video.yml` (12h46 a 13h39 UTC) são todos do outro canal; não mexi neles. Nada rodando. Os nº 54, 71, 73 e 82 são renders antigos que outros substituíram. O nº 29 (longo) segue "renderizando" só no registro (saiu em 11/12).
+- **Vetos do Vitor:** nenhum (nada com status "refazer").
+- **Publicador:** as duas faixas de hoje já estão garantidas (CAM Corredor 11h47; Protocolo do Guarda-Roupa 18h47, agendado às 07h23). A fila tem 6 itens e cobre dom 20 a ter 22/12 (Babá + Ceia 1997; Embrulho + Pisca-Pisca; Telefone + Véspera 1998). Alternância certa (sáb protocolo → dom história → seg protocolo → ter história). Não há roteiro pendente nem aprovado sem render.
+- **Mesa do Gerente:** sem mudança (nada entrou na fila nesta rodada).
+- **Aviso no Telegram:** não precisou.
+- **Para a rodada das 07h23 de amanhã:** segue o plano da manhã (agendar Babá e Ceia 1997 cedo; produzir qua 23/12, isca + protocolo com gato; olhar o Guarda-Roupa e a largada da Ceia 1997).
