@@ -1,0 +1,438 @@
+{
+  "formato": "voce",
+  "paleta": "ciencia",
+  "parte": "E SE...",
+  "tipo": "conversa",
+  "serie": "Os astros conversam",
+  "clima": "curioso",
+  "voz": "Puck",
+  "estilo_dialogo": "conversa",
+  "legenda_topo": true,
+  "canal": "esfr",
+  "trilha": "propria",
+  "trilha_volume": 0.22,
+  "tomadas": 2,
+  "gorro": true,
+  "ceu_tema": "quente",
+  "falantes": {
+    "Sol": "Charon",
+    "Terra": "Puck"
+  },
+  "trilha_estilo": "orbita",
+  "titulo": "E se o Sol avisasse a Terra que vai parar no céu?",
+  "titulo_youtube": "Segunda-feira o SOL vai PARAR no céu? ☀️🎄 #shorts #natal",
+  "legenda_post": "O Sol avisou a Terra que segunda-feira vai \"parar\" no céu… e o Natal no Polo Norte vai ser no escuro ☀️🌍🎄\n\n☀️ O solstício de dezembro de 2026 é na segunda, 21/12, às 20h50 UTC (EarthSky; Royal Museums Greenwich), ou seja, 17h50 de Brasília (conta nossa).\n📜 \"Solstício\" vem do latim sol + sistere: \"Sol\" + \"ficar parado\" (timeanddate; Royal Museums Greenwich).\n🎯 Nesse momento, o Sol fica bem em cima do Trópico de Capricórnio, no Hemisfério Sul (timeanddate).\n🌞 É o dia mais longo do ano no Hemisfério Sul e o mais curto no Norte (EarthSky; timeanddate).\n🇬🇧 Em Londres, o dia mais curto tem 7 h 49 min 42 s de luz (Royal Museums Greenwich).\n🌑 Dentro do Círculo Polar Ártico acontece a noite polar: o Sol não nasce (timeanddate).\n🌞 Dentro do Círculo Polar Antártico é o sol da meia-noite: o Sol não se põe (timeanddate).\n🎅 O Papai Noel morando no Polo Norte é folclore, a brincadeira é nossa 😄\n\nQuem aí ama o verão? Deixa um like pro Sol! ☀️ E você: prefere Natal no calor ou no escuro do Polo Norte? 👇\n\nFontes: EarthSky (\"Everything you need to know: December solstice 2026\"); timeanddate (\"December Solstice: longest and shortest day of the year\"); Royal Museums Greenwich (\"When is the winter solstice?\").\n#ciencia #solsticio #verao #natal #sol #terra #astronomia #curiosidades #shorts #ese",
+  "thumb_arte": "conversa_solsticio",
+  "thumb_texto": "O SOL VAI|PARAR NO CÉU?",
+  "cenas": [
+    {
+      "fala": "Sol",
+      "narracao": "Terra! Segunda-feira, eu vou parar no céu!",
+      "quadro": "conversa",
+      "modo": "aberto",
+      "astros": [
+        [
+          "sol",
+          230,
+          760,
+          190,
+          "malicia",
+          [
+            0.6,
+            0.3
+          ]
+        ],
+        [
+          "terra",
+          760,
+          1000,
+          200,
+          "choque",
+          [
+            -0.6,
+            -0.3
+          ]
+        ]
+      ],
+      "titulo": "O SOL VAI PARAR?",
+      "pilula": "fica até o fim: o Natal no escuro",
+      "cor": "vermelho",
+      "deriva": [
+        0,
+        0
+      ],
+      "fortes": [
+        "parar"
+      ],
+      "gorro": true,
+      "ceu_tema": "quente",
+      "impacto": true,
+      "thumb": true
+    },
+    {
+      "fala": "Terra",
+      "narracao": "Parar?! Como assim, Sol?",
+      "quadro": "conversa",
+      "expr": "choque",
+      "olhar": [
+        -0.4,
+        -0.2
+      ],
+      "fortes": [
+        "Parar"
+      ],
+      "gorro": true,
+      "ceu_tema": "quente"
+    },
+    {
+      "fala": "Sol",
+      "narracao": "É o solstício. Em latim, quer dizer: Sol parado.",
+      "quadro": "conversa",
+      "modo": "aberto",
+      "astros": [
+        [
+          "sol",
+          230,
+          760,
+          190,
+          "feliz",
+          [
+            0.6,
+            0.3
+          ]
+        ],
+        [
+          "terra",
+          760,
+          1000,
+          200,
+          "tedio",
+          [
+            -0.6,
+            -0.3
+          ]
+        ]
+      ],
+      "titulo": "SOLSTÍCIO = SOL PARADO",
+      "pilula": "do latim: sol + sistere",
+      "cor": "amarelo",
+      "deriva": [
+        0,
+        0
+      ],
+      "fortes": [
+        "parado"
+      ],
+      "gorro": true,
+      "ceu_tema": "quente"
+    },
+    {
+      "fala": "Sol",
+      "narracao": "Segunda, 21, às 17h50 de Brasília, eu fico bem em cima do Trópico de Capricórnio.",
+      "quadro": "conversa",
+      "modo": "aberto",
+      "astros": [
+        [
+          "terra",
+          760,
+          1000,
+          200,
+          "choque",
+          [
+            -0.6,
+            -0.3
+          ]
+        ],
+        [
+          "sol",
+          230,
+          760,
+          190,
+          "fala",
+          [
+            0.6,
+            0.3
+          ]
+        ]
+      ],
+      "titulo": "21/12 · 17H50",
+      "pilula": "horário de Brasília",
+      "cor": "amarelo",
+      "deriva": [
+        0,
+        0
+      ],
+      "fortes": [
+        "Capricórnio"
+      ],
+      "gorro": true,
+      "ceu_tema": "quente",
+      "luz": true
+    },
+    {
+      "fala": "Terra",
+      "narracao": "Então é o meu dia mais longo aqui no sul!",
+      "quadro": "conversa",
+      "expr": "feliz",
+      "olhar": [
+        -0.3,
+        0.1
+      ],
+      "fortes": [
+        "longo"
+      ],
+      "gorro": true,
+      "ceu_tema": "quente"
+    },
+    {
+      "fala": "Sol",
+      "narracao": "Isso! E no norte, é o dia mais curto do ano.",
+      "quadro": "conversa",
+      "modo": "aberto",
+      "astros": [
+        [
+          "terra",
+          760,
+          1000,
+          200,
+          "triste",
+          [
+            -0.6,
+            -0.3
+          ]
+        ],
+        [
+          "sol",
+          230,
+          760,
+          190,
+          "fala",
+          [
+            0.6,
+            0.3
+          ]
+        ]
+      ],
+      "titulo": "MAIS LONGO NO SUL",
+      "pilula": "e o mais curto no norte",
+      "cor": "amarelo",
+      "deriva": [
+        0,
+        0
+      ],
+      "fortes": [
+        "curto"
+      ],
+      "gorro": true,
+      "ceu_tema": "quente",
+      "escuro": "norte"
+    },
+    {
+      "fala": "Sol",
+      "narracao": "Em Londres, o dia vai ter só 7 horas e 49 minutos.",
+      "quadro": "conversa",
+      "modo": "aberto",
+      "astros": [
+        [
+          "terra",
+          760,
+          1000,
+          200,
+          "choque",
+          [
+            -0.6,
+            -0.3
+          ]
+        ],
+        [
+          "sol",
+          230,
+          760,
+          190,
+          "malicia",
+          [
+            0.6,
+            0.3
+          ]
+        ]
+      ],
+      "titulo": "7H49 DE DIA",
+      "pilula": "em Londres, no solstício",
+      "cor": "ciano",
+      "deriva": [
+        0,
+        0
+      ],
+      "fortes": [
+        "7"
+      ],
+      "gorro": true,
+      "ceu_tema": "quente",
+      "escuro": "norte"
+    },
+    {
+      "fala": "Terra",
+      "narracao": "Quem aí ama o verão? Deixa um like pro Sol!",
+      "quadro": "conversa",
+      "expr": "feliz",
+      "olhar": [
+        0,
+        0.6
+      ],
+      "fortes": [
+        "like"
+      ],
+      "gorro": true,
+      "ceu_tema": "quente"
+    },
+    {
+      "fala": "Sol",
+      "narracao": "E perto do Polo Norte, eu nem nasço!",
+      "quadro": "conversa",
+      "modo": "aberto",
+      "astros": [
+        [
+          "terra",
+          600,
+          920,
+          250,
+          "choque",
+          [
+            -0.3,
+            0.2
+          ]
+        ]
+      ],
+      "titulo": "NOITE POLAR",
+      "pilula": "dentro do Círculo Polar Ártico",
+      "cor": "ciano",
+      "deriva": [
+        0,
+        0
+      ],
+      "fortes": [
+        "nasço"
+      ],
+      "gorro": true,
+      "ceu_tema": "gelo",
+      "escuro": "norte",
+      "neve": "agua"
+    },
+    {
+      "fala": "Terra",
+      "narracao": "Mas é lá que dizem que o Papai Noel mora!",
+      "quadro": "conversa",
+      "expr": "choque",
+      "olhar": [
+        0.3,
+        -0.3
+      ],
+      "fortes": [
+        "Papai"
+      ],
+      "gorro": true,
+      "ceu_tema": "quente"
+    },
+    {
+      "fala": "Sol",
+      "narracao": "Pois é. Ele vai passar o Natal no escuro!",
+      "quadro": "conversa",
+      "modo": "aberto",
+      "astros": [
+        [
+          "terra",
+          760,
+          1000,
+          200,
+          "choque",
+          [
+            -0.6,
+            -0.3
+          ]
+        ],
+        [
+          "sol",
+          230,
+          760,
+          190,
+          "malicia",
+          [
+            0.6,
+            0.3
+          ]
+        ]
+      ],
+      "titulo": "NATAL NO ESCURO",
+      "pilula": "o Sol não aparece o dia todo",
+      "cor": "vermelho",
+      "deriva": [
+        0,
+        0
+      ],
+      "fortes": [
+        "escuro"
+      ],
+      "gorro": true,
+      "ceu_tema": "quente",
+      "escuro": "norte"
+    },
+    {
+      "fala": "Sol",
+      "narracao": "Já perto do Polo Sul, eu não me ponho. É sol a noite toda!",
+      "quadro": "conversa",
+      "modo": "aberto",
+      "astros": [
+        [
+          "terra",
+          760,
+          1000,
+          200,
+          "feliz",
+          [
+            -0.6,
+            -0.3
+          ]
+        ],
+        [
+          "sol",
+          230,
+          760,
+          190,
+          "feliz",
+          [
+            0.6,
+            0.3
+          ]
+        ]
+      ],
+      "titulo": "SOL DA MEIA-NOITE",
+      "pilula": "dentro do Círculo Polar Antártico",
+      "cor": "amarelo",
+      "deriva": [
+        0,
+        0
+      ],
+      "fortes": [
+        "noite"
+      ],
+      "gorro": true,
+      "ceu_tema": "quente",
+      "luz": true
+    },
+    {
+      "fala": "Terra",
+      "narracao": "E você: prefere Natal no calor... ou no escuro do Polo Norte?",
+      "quadro": "conversa",
+      "expr": "feliz",
+      "olhar": [
+        0,
+        0.5
+      ],
+      "fortes": [
+        "calor"
+      ],
+      "gorro": true,
+      "ceu_tema": "quente"
+    }
+  ]
+}

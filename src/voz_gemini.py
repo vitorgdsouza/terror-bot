@@ -368,7 +368,9 @@ def narrar_roteiro(roteiro: dict, cfg: dict, pasta: Path) -> list[dict]:
         ouvidas = _tempos_whisper(candidato)
         nota = _nota_fala(palavras, ouvidas)
         log(f"Tomada {tomada + 1}: {duracao(candidato):.1f}s, o Whisper entendeu {nota:.0%} do texto")
-        if melhor is None or nota > melhor[0]:
+        curta = (roteiro.get("canal") == "esfr" and melhor is not None and nota >= melhor[0] - 0.005
+                 and duracao(candidato) < duracao(melhor[1]) * 0.92)   # Shorts do ESFR: na mesma nota, fica a tomada mais curta (≤ 60 s)
+        if melhor is None or nota > melhor[0] or curta:
             melhor = (nota, candidato, ouvidas)
         if nota >= 0.96:
             break

@@ -384,6 +384,10 @@ def arte(r: dict, W: int = 1080, H: int = 1920) -> Image.Image:
         _conversa_conjuncao_thumb(img, W, H)
     elif tipo == "conversa_marte_neve":
         _conversa_marte_neve_thumb(img, W, H)
+    elif tipo == "conversa_natal_49h":
+        _conversa_natal_49h_thumb(img, W, H)
+    elif tipo == "conversa_solsticio":
+        _conversa_solsticio_thumb(img, W, H)
     elif tipo == "mar_leite":
         img = _mar_leite_thumb(img, W, H)
         d = ImageDraw.Draw(img)
@@ -2930,3 +2934,64 @@ def _conversa_marte_neve_thumb(img, W, H):
     _cubo_neve(d, bx, by, 82, 0.15)                                    # o cubo grande, em destaque
     _seta(d, int(W * 0.17), int(H * 0.53), bx + 10, by + 95, larg=26)
     _numero_selo(d, W, H, "−123 °C", "A NEVE DE MARTE CAI EM CUBINHOS", int(H * 0.73), int(H * 0.84))
+
+
+def _relogio_thumb(d, cx, cy, r, horas=49):
+    """Relógio de parede com o ponteiro dando volta (o dia que não acaba)."""
+    d.ellipse((cx - r - 10, cy - r - 10, cx + r + 10, cy + r + 10), fill=(200, 30, 40, 255))
+    d.ellipse((cx - r, cy - r, cx + r, cy + r), fill=(250, 248, 240, 255))
+    for k in range(12):
+        a = k * math.pi / 6
+        d.line((cx + math.cos(a) * r * 0.8, cy + math.sin(a) * r * 0.8, cx + math.cos(a) * r * 0.92, cy + math.sin(a) * r * 0.92), fill=(30, 30, 40, 255), width=6)
+    d.arc((cx - r * 0.62, cy - r * 0.62, cx + r * 0.62, cy + r * 0.62), -90, 250, fill=(255, 190, 30, 255), width=12)
+    d.line((cx, cy, cx, cy - r * 0.72), fill=(30, 30, 40, 255), width=10)
+    d.line((cx, cy, cx + r * 0.45, cy + r * 0.12), fill=(30, 30, 40, 255), width=12)
+    d.ellipse((cx - 12, cy - 12, cx + 12, cy + 12), fill=(200, 30, 40, 255))
+
+
+def _conversa_natal_49h_thumb(img, W, H):
+    """"Os astros conversam" (o Natal de 49 horas): a Terra enorme de gorro, em choque, com o alfinete vermelho na
+    ilha de Kiritimati, a Lua pequena de gorro contando, um relógio vermelho, UM número (49 HORAS) e o selo."""
+    R, cx, cy = int(W * 0.30), int(W * 0.56), int(H * 0.53)
+    _glow(img, cx, cy, R * 1.45, (120, 180, 255, 110))
+    _astro_gorro(img, "terra", cx, cy, R, "choque", (-0.5, -0.3))
+    _astro_gorro(img, "lua", int(W * 0.84), int(H * 0.31), int(W * 0.085), "malicia", (-0.6, 0.5))
+    d = ImageDraw.Draw(img, "RGBA")
+    px, py, pr = cx - R * 0.8, cy + R * 0.3, 26                       # alfinete na ilha (Pacífico)
+    d.polygon([(px - pr * 0.8, py - pr * 1.6), (px + pr * 0.8, py - pr * 1.6), (px, py)], fill=(220, 30, 40, 255))
+    d.ellipse((px - pr, py - pr * 2.6, px + pr, py - pr * 0.8), fill=(235, 40, 50, 255), outline=(255, 255, 255, 255), width=4)
+    _relogio_thumb(d, int(W * 0.17), int(H * 0.36), 105)
+    _numero_selo(d, W, H, "49 HORAS", "O 1º LUGAR A TER NATAL SE CHAMA NATAL", int(H * 0.73), int(H * 0.84))
+
+
+def _conversa_solsticio_thumb(img, W, H):
+    """"Os astros conversam" (solstício de 21/12): o Sol enorme de gorro "parado" com malícia no alto, a Terra de gorro
+    em choque com a metade de cima (o Ártico) no escuro e neve, o símbolo de pausa, UM número (21/12) e o selo."""
+    import random as _r
+    _glow(img, int(W * 0.2), int(H * 0.36), W * 0.55, (255, 190, 60, 150))
+    _astro_gorro(img, "sol", int(W * 0.24), int(H * 0.38), int(W * 0.21), "malicia", (0.6, 0.4))
+    R, cx, cy = int(W * 0.25), int(W * 0.66), int(H * 0.58)
+    _astro_com_rosto(img, "terra", cx, cy, R, "choque", (-0.5, -0.4))
+    sombra = Image.new("RGBA", img.size, (0, 0, 0, 0))
+    msk = Image.new("L", img.size, 0)
+    ImageDraw.Draw(msk).ellipse((cx - R, cy - R, cx + R, cy + R), fill=255)
+    ImageDraw.Draw(msk).rectangle((0, cy - R * 0.45, W, H), fill=0)
+    sombra.paste((2, 4, 18, 215), (0, 0), msk)
+    img.alpha_composite(sombra.filter(ImageFilter.GaussianBlur(10)))
+    from .astros_falam import astro, _com_gorro
+    base = astro("terra", R)
+    gorro = _com_gorro(Image.new("RGBA", base.size, (0, 0, 0, 0)), R)      # só o gorro, por cima da sombra
+    img.alpha_composite(gorro, (int(cx - gorro.width / 2), int(cy - gorro.height / 2)))
+    d = ImageDraw.Draw(img, "RGBA")
+    rnd = _r.Random(3)
+    for k in range(22):
+        x, y = cx + rnd.uniform(-R, R), cy - R * rnd.uniform(0.5, 1.5)
+        r = rnd.uniform(6, 12)
+        for q in range(3):
+            a = q * math.pi / 3
+            d.line((x - math.cos(a) * r, y - math.sin(a) * r, x + math.cos(a) * r, y + math.sin(a) * r), fill=(235, 245, 255, 230), width=3)
+    px, py = int(W * 0.12), int(H * 0.53)                              # símbolo de pausa: o Sol "parado"
+    d.rounded_rectangle((px - 60, py - 70, px + 60, py + 70), radius=26, fill=(230, 30, 40, 240))
+    d.rectangle((px - 30, py - 40, px - 8, py + 40), fill=(255, 255, 255, 255))
+    d.rectangle((px + 8, py - 40, px + 30, py + 40), fill=(255, 255, 255, 255))
+    _numero_selo(d, W, H, "21/12", "NO POLO NORTE O SOL NEM NASCE", int(H * 0.73), int(H * 0.84))

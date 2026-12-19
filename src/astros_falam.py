@@ -1218,6 +1218,30 @@ def _extras_aberto(img: Image.Image, cena: dict, t: float, dur: float) -> None:
         hx, hy = ex + ux * L, ey + uy * L
         s_ = max(16, eR * 0.1)
         d.polygon([(hx + ux * s_, hy + uy * s_), (hx - uy * s_ * 0.6, hy + ux * s_ * 0.6), (hx + uy * s_ * 0.6, hy - ux * s_ * 0.6)], fill=(255, 214, 60, 250))
+    if cena.get("fusos"):                                  # meridianos (fusos) sobre o 1º astro e a faixa amarela da meia-noite andando
+        cam = Image.new("RGBA", img.size, (0, 0, 0, 0))
+        dc = ImageDraw.Draw(cam)
+        for k in range(-5, 6):
+            ph = k * math.pi / 12
+            rx = abs(math.sin(ph)) * aR
+            dc.ellipse((ax + math.sin(ph) * 0 - rx, ay - aR, ax + rx, ay + aR), outline=(255, 255, 255, 90), width=3)
+        ph = -math.pi / 2 + math.pi * min(1.0, t / max(0.5, dur * 0.95))
+        xm = ax + math.sin(ph) * aR
+        hw = max(10, aR * 0.07 * (0.3 + abs(math.cos(ph))))
+        dc.rectangle((xm - hw, ay - aR, xm + hw, ay + aR), fill=(255, 214, 60, 105))
+        mk = Image.new("L", img.size, 0)
+        ImageDraw.Draw(mk).ellipse((ax - aR, ay - aR, ax + aR, ay + aR), fill=255)
+        cam.putalpha(Image.fromarray(np.minimum(np.asarray(cam.split()[3]), np.asarray(mk))))
+        img.alpha_composite(cam)
+    if cena.get("pino"):                                   # alfinete vermelho pulsando num ponto do 1º astro: [fx, fy] em raios
+        px_, py_ = ax + cena["pino"][0] * aR, ay + cena["pino"][1] * aR
+        pr = aR * 0.09
+        for k in range(2):
+            ff = ((t * 0.9 + k * 0.5) % 1.0)
+            rr = pr * (1.2 + ff * 2.5)
+            d.ellipse((px_ - rr, py_ - rr, px_ + rr, py_ + rr), outline=(255, 70, 70, int(220 * (1 - ff))), width=5)
+        d.polygon([(px_ - pr * 0.8, py_ - pr * 1.6), (px_ + pr * 0.8, py_ - pr * 1.6), (px_, py_)], fill=(220, 30, 40, 255))
+        d.ellipse((px_ - pr, py_ - pr * 2.6, px_ + pr, py_ - pr * 0.8), fill=(235, 40, 50, 255), outline=(255, 255, 255, 255), width=3)
     if cena.get("neve"):                                   # neve caindo na tela toda: "cubos" (gelo seco: cubinhos girando),
         tipo = cena["neve"]                                # "agua" (flocos de 6 pontas) ou "some" (flocos que viram gás na descida)
         g = min(1.0, t / 0.4)
@@ -1252,12 +1276,20 @@ def _extras_aberto(img: Image.Image, cena: dict, t: float, dur: float) -> None:
     if cena.get("escuro"):                                 # o lado longe do Sol no inverno escuro (metade direita do 1º astro)
         g = min(1.0, t / max(0.5, dur * 0.6))
         sombra = Image.new("RGBA", img.size, (0, 0, 0, 0))
-        ImageDraw.Draw(sombra).ellipse((ax - aR * 0.05, ay - aR * 1.02, ax + aR * 1.03, ay + aR * 1.02), fill=(2, 4, 18, int(205 * g)))
+        norte = cena.get("escuro") == "norte"              # "norte": a metade de cima no escuro (noite polar no Ártico)
+        if norte:
+            msk = Image.new("L", img.size, 0)
+            ImageDraw.Draw(msk).ellipse((ax - aR * 1.02, ay - aR * 1.02, ax + aR * 1.02, ay + aR * 1.02), fill=255)
+            ImageDraw.Draw(msk).rectangle((0, ay + aR * 0.12, W, H), fill=0)
+            sombra.paste((2, 4, 18, int(228 * g)), (0, 0), msk)
+        else:
+            ImageDraw.Draw(sombra).ellipse((ax - aR * 0.05, ay - aR * 1.02, ax + aR * 1.03, ay + aR * 1.02), fill=(2, 4, 18, int(205 * g)))
         img.alpha_composite(sombra.filter(ImageFilter.GaussianBlur(aR * 0.08)))
         rnd = random.Random(31)
         for k in range(26):                                # flocos de frio caindo no lado escuro
-            fx = ax + aR * rnd.uniform(0.15, 1.1)
-            fy = ay - aR * 1.1 + ((t * rnd.uniform(40, 90) + rnd.random() * aR * 2.2) % (aR * 2.2))
+            fx = ax + aR * (rnd.uniform(-0.9, 0.9) if norte else rnd.uniform(0.15, 1.1))
+            fy = (ay - aR * 1.1 + ((t * rnd.uniform(40, 90) + rnd.random() * aR) % (aR * 1.05))) if norte else \
+                 ay - aR * 1.1 + ((t * rnd.uniform(40, 90) + rnd.random() * aR * 2.2) % (aR * 2.2))
             r = rnd.uniform(3, 7)
             d.ellipse((fx - r, fy - r, fx + r, fy + r), fill=(200, 235, 255, int(200 * g)))
     if cena.get("batida"):                                 # um corpo do tamanho da Terra vindo de [x0, y0] e batendo no 1º astro
