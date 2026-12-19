@@ -54,6 +54,13 @@ def main():
     for destino in {previas / "ultima_folha.jpg", previas / f"{nome}.jpg"}:
         subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(final), "-vf", f"fps=1/{passo},scale=150:-1,tile=8x7",
                         "-frames:v", "1", "-q:v", "4", str(destino)])
+    try:                                                # diagnóstico: quadros pretos no vídeo (a folha às vezes mostra um)
+        bd = subprocess.run(["ffmpeg", "-i", str(final), "-vf", "blackdetect=d=0.02:pix_th=0.08", "-an", "-f", "null", "-"],
+                            capture_output=True, text=True).stderr
+        pretos = [l.split("]", 1)[-1].strip() for l in bd.splitlines() if "black_start" in l]
+        print("Quadros pretos:", "; ".join(pretos) if pretos else "nenhum", flush=True)
+    except Exception as e:
+        print("blackdetect falhou:", e)
     import time
     canal = {"esfr": "[E Se Fosse Real?] "}.get(r.get("canal", ""), "")
     try:                                                # o Telegram às vezes derruba a conexão; o vídeo já está pronto e
