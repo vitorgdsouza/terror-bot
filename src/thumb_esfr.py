@@ -380,6 +380,8 @@ def arte(r: dict, W: int = 1080, H: int = 1920) -> Image.Image:
         _conversa_ceres_thumb(img, W, H)
     elif tipo == "conversa_tita":
         _conversa_tita_thumb(img, W, H)
+    elif tipo == "conversa_conjuncao":
+        _conversa_conjuncao_thumb(img, W, H)
     elif tipo == "mar_leite":
         img = _mar_leite_thumb(img, W, H)
         d = ImageDraw.Draw(img)
@@ -2863,3 +2865,35 @@ def _mar_leite_thumb(img, W, H):
     _seta(d, int(W * 0.06), int(H * 0.52), int(W * 0.2), int(H * 0.68), larg=24)
     _numero_selo(d, W, H, "100 MIL KM²", "O MAR BRILHOU A NOITE TODA", int(H * 0.73), int(H * 0.84))
     return out
+
+
+def _astro_gorro(img, nome, cx, cy, R, expr, olhar):
+    """Astro com rosto e o gorro de Natal do vídeo (o mesmo `_com_gorro` de src/astros_falam.py)."""
+    from .astros_falam import astro, rosto, _IRIS_ATUAL, _iluminar, IRIS, _com_gorro
+    s = astro(nome, R)
+    if not nome.startswith(("sol", "halley")):
+        s = _iluminar(s, nome, R)
+    s = _com_gorro(s, R)
+    img.alpha_composite(s, (int(cx - s.width / 2), int(cy - s.height / 2)))
+    _IRIS_ATUAL[0] = nome if nome in IRIS else nome.split("_")[0]
+    rosto(img, cx, cy, R, expr, olhar)
+
+
+def _conversa_conjuncao_thumb(img, W, H):
+    """"Os astros conversam" (grande conjunção de 21/12/2020): Júpiter enorme e envergonhado e Saturno de lado,
+    os dois de gorro e quase encostando, um coração e um brilho de estrela entre eles, UM número (0,1°) e o selo."""
+    R1, x1, y1 = int(W * 0.26), int(W * 0.31), int(H * 0.54)
+    R2, x2, y2 = int(W * 0.17), int(W * 0.80), int(H * 0.48)
+    _glow(img, int(W * 0.56), int(H * 0.46), W * 0.5, (255, 220, 140, 120))
+    _astro_gorro(img, "saturno", x2, y2, R2, "malicia", (-0.7, 0.2))
+    _astro_gorro(img, "jupiter", x1, y1, R1, "choque", (0.7, -0.2))
+    d = ImageDraw.Draw(img, "RGBA")
+    hx, hy, hr = int(W * 0.58), int(H * 0.33), 46                           # coraçãozinho entre os dois
+    d.ellipse((hx - hr, hy - hr, hx, hy), fill=(235, 40, 70, 255))
+    d.ellipse((hx, hy - hr, hx + hr, hy), fill=(235, 40, 70, 255))
+    d.polygon([(hx - hr, hy - hr * 0.45), (hx + hr, hy - hr * 0.45), (hx, hy + hr * 0.95)], fill=(235, 40, 70, 255))
+    for k in range(4):                                                     # brilho de estrela (o "ponto só" visto da Terra)
+        a = k * math.pi / 4
+        L = 70 if k % 2 == 0 else 40
+        d.line((hx - math.cos(a) * L, hy + 120 - math.sin(a) * L, hx + math.cos(a) * L, hy + 120 + math.sin(a) * L), fill=(255, 240, 180, 230), width=6)
+    _numero_selo(d, W, H, "0,1°", "TÃO PERTO ASSIM SÓ DE NOVO EM 2080", int(H * 0.73), int(H * 0.84))

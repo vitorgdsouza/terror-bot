@@ -1,0 +1,482 @@
+{
+  "formato": "voce",
+  "paleta": "ciencia",
+  "parte": "E SE...",
+  "tipo": "conversa",
+  "serie": "Os astros conversam",
+  "clima": "curioso",
+  "voz": "Puck",
+  "estilo_dialogo": "conversa",
+  "legenda_topo": true,
+  "canal": "esfr",
+  "trilha": "propria",
+  "trilha_volume": 0.22,
+  "tomadas": 2,
+  "gorro": true,
+  "ceu_tema": "padrao",
+  "falantes": {
+    "Saturno": "Fenrir",
+    "Júpiter": "Charon"
+  },
+  "trilha_estilo": "laboratorio",
+  "titulo": "E se Saturno lembrasse o Júpiter do quase beijo de Natal?",
+  "titulo_youtube": "JÚPITER e SATURNO quase se BEIJARAM no NATAL? 🥹🪐 #shorts",
+  "legenda_post": "Saturno lembrou o Júpiter do \"quase beijo\" no Natal de 2020… que deu até apelido de Estrela de Natal 🥹🪐🎄\n\n📅 Em 21/12/2020, Júpiter e Saturno apareceram quase colados no céu, na chamada \"grande conjunção\" (NASA; timeanddate).\n🔭 Só 0,1 grau separava os dois: a espessura de uma moedinha vista com o braço esticado (NASA; Space.com).\n⭐ Teve gente chamando de \"Estrela de Natal\" (Space.com; timeanddate).\n🕰️ Tão perto assim, a última vez tinha sido em 16/7/1623, mas perto do Sol e difícil de ver. Tão perto e fácil de ver à noite, só em 4/3/1226, quase 800 anos antes (NASA; timeanddate; Scientific American).\n🪐 Júpiter dá a volta no Sol em uns 12 anos e Saturno em uns 30, por isso eles se encontram no céu mais ou menos a cada 20 anos. Na maioria das vezes, ficam a cerca de 1 grau um do outro (NASA; timeanddate).\n📏 Mas era só impressão: mesmo \"colados\", os dois estavam a mais de 730 milhões de km um do outro (Scientific American).\n💫 Um encontro tão perto assim só volta em 15/3/2080 (Scientific American; NASA).\n\nQuem aí também torce pelo Júpiter e o Saturno? Deixa um like pra eles! 🥹 E você: vai estar olhando pro céu em 2080? 👇\n\nFontes: NASA (\"Jupiter, Saturn great conjunction: watch best view since Middle Ages\", dez/2020); Space.com (\"'Great conjunction' of Jupiter and Saturn will form a 'Christmas Star'\"); timeanddate (\"The December 2020 Great Conjunction\"); Scientific American (\"Jupiter and Saturn's Great Conjunction Is the Best in 800 Years\").\n#ciencia #espaco #jupiter #saturno #natal #conjuncao #astronomia #curiosidades #shorts #ese",
+  "thumb_arte": "conversa_conjuncao",
+  "thumb_texto": "O QUASE BEIJO|DE NATAL",
+  "cenas": [
+    {
+      "fala": "Saturno",
+      "narracao": "Júpiter... lembra do nosso quase beijo no Natal de 2020?",
+      "quadro": "conversa",
+      "modo": "aberto",
+      "astros": [
+        [
+          "jupiter",
+          330,
+          900,
+          170,
+          "choque",
+          [
+            0.6,
+            0
+          ]
+        ],
+        [
+          "saturno",
+          760,
+          860,
+          120,
+          "malicia",
+          [
+            -0.6,
+            0.1
+          ]
+        ]
+      ],
+      "titulo": "O QUASE BEIJO DE NATAL",
+      "pilula": "fica até o fim pra saber a distância de verdade",
+      "cor": "vermelho",
+      "deriva": [
+        0,
+        0
+      ],
+      "fortes": [
+        "beijo"
+      ],
+      "impacto": true,
+      "thumb": true,
+      "gorro": true,
+      "ceu_tema": "padrao"
+    },
+    {
+      "fala": "Júpiter",
+      "narracao": "Shhh! A Terra inteira viu aquilo!",
+      "quadro": "conversa",
+      "expr": "choque",
+      "olhar": [
+        0.4,
+        -0.2
+      ],
+      "fortes": [
+        "inteira"
+      ],
+      "gorro": true,
+      "ceu_tema": "padrao"
+    },
+    {
+      "fala": "Saturno",
+      "narracao": "Em 21 de dezembro de 2020, a gente apareceu coladinho no céu.",
+      "quadro": "conversa",
+      "modo": "aberto",
+      "astros": [
+        [
+          "jupiter",
+          300,
+          900,
+          120,
+          "feliz",
+          [
+            0.6,
+            0
+          ]
+        ],
+        [
+          "saturno",
+          860,
+          900,
+          90,
+          "feliz",
+          [
+            -0.6,
+            0
+          ]
+        ]
+      ],
+      "titulo": "21/12/2020",
+      "pilula": "visto da Terra",
+      "cor": "amarelo",
+      "deriva": [
+        -55,
+        0
+      ],
+      "fortes": [
+        "coladinho"
+      ],
+      "gorro": true,
+      "ceu_tema": "padrao"
+    },
+    {
+      "fala": "Júpiter",
+      "narracao": "Só um décimo de grau entre nós. Parecia uma estrela só!",
+      "quadro": "conversa",
+      "modo": "aberto",
+      "astros": [
+        [
+          "saturno",
+          600,
+          860,
+          95,
+          "feliz",
+          [
+            -0.6,
+            0.2
+          ]
+        ],
+        [
+          "jupiter",
+          470,
+          920,
+          130,
+          "feliz",
+          [
+            0.6,
+            -0.1
+          ]
+        ]
+      ],
+      "titulo": "0,1°",
+      "pilula": "a espessura de uma moedinha com o braço esticado",
+      "cor": "amarelo",
+      "deriva": [
+        0,
+        0
+      ],
+      "fortes": [
+        "décimo"
+      ],
+      "gorro": true,
+      "ceu_tema": "padrao"
+    },
+    {
+      "fala": "Saturno",
+      "narracao": "Teve gente chamando a gente de Estrela de Natal!",
+      "quadro": "conversa",
+      "expr": "feliz",
+      "olhar": [
+        -0.3,
+        0.2
+      ],
+      "fortes": [
+        "Natal"
+      ],
+      "gorro": true,
+      "ceu_tema": "padrao"
+    },
+    {
+      "fala": "Saturno",
+      "narracao": "Quem aí torce pela gente? Deixa um like pra nós dois!",
+      "quadro": "conversa",
+      "expr": "feliz",
+      "olhar": [
+        0,
+        0.6
+      ],
+      "fortes": [
+        "like"
+      ],
+      "gorro": true,
+      "ceu_tema": "padrao"
+    },
+    {
+      "fala": "Júpiter",
+      "narracao": "Tão perto assim, só em 1623... mas do lado do Sol.",
+      "quadro": "conversa",
+      "modo": "aberto",
+      "astros": [
+        [
+          "sol",
+          900,
+          780,
+          150,
+          null
+        ],
+        [
+          "jupiter",
+          330,
+          950,
+          140,
+          "tedio",
+          [
+            0.6,
+            -0.2
+          ]
+        ]
+      ],
+      "titulo": "1623",
+      "pilula": "difícil de ver, perto do Sol",
+      "cor": "amarelo",
+      "deriva": [
+        0,
+        0
+      ],
+      "fortes": [
+        "1623"
+      ],
+      "gorro": true,
+      "ceu_tema": "padrao"
+    },
+    {
+      "fala": "Saturno",
+      "narracao": "Tão perto e fácil de ver de noite? Só em 1226!",
+      "quadro": "conversa",
+      "modo": "aberto",
+      "astros": [
+        [
+          "jupiter",
+          330,
+          920,
+          140,
+          "choque",
+          [
+            0.6,
+            0
+          ]
+        ],
+        [
+          "saturno",
+          760,
+          880,
+          110,
+          "feliz",
+          [
+            -0.6,
+            0.1
+          ]
+        ]
+      ],
+      "titulo": "1226",
+      "pilula": "quase 800 anos antes",
+      "cor": "vermelho",
+      "deriva": [
+        0,
+        0
+      ],
+      "fortes": [
+        "1226"
+      ],
+      "gorro": true,
+      "ceu_tema": "padrao"
+    },
+    {
+      "fala": "Júpiter",
+      "narracao": "É que eu dou a volta no Sol em 12 anos. E você, em 30.",
+      "quadro": "conversa",
+      "modo": "aberto",
+      "astros": [
+        [
+          "sol",
+          540,
+          900,
+          110,
+          null
+        ],
+        [
+          "jupiter",
+          540,
+          900,
+          70,
+          "fala",
+          [
+            0,
+            0
+          ]
+        ]
+      ],
+      "titulo": "12 ANOS x 30 ANOS",
+      "pilula": "o tempo de cada volta no Sol",
+      "cor": "amarelo",
+      "deriva": [
+        0,
+        0
+      ],
+      "fortes": [
+        "12",
+        "30"
+      ],
+      "orbitar": [
+        330,
+        150,
+        1
+      ],
+      "gorro": true,
+      "ceu_tema": "padrao"
+    },
+    {
+      "fala": "Saturno",
+      "narracao": "Por isso a gente se encontra a cada 20 anos.",
+      "quadro": "conversa",
+      "modo": "aberto",
+      "astros": [
+        [
+          "jupiter",
+          330,
+          900,
+          130,
+          "triste",
+          [
+            0.6,
+            0
+          ]
+        ],
+        [
+          "saturno",
+          760,
+          880,
+          110,
+          "triste",
+          [
+            -0.6,
+            0.1
+          ]
+        ]
+      ],
+      "titulo": "A CADA 20 ANOS",
+      "pilula": "mas quase sempre a quase 1 grau de distância",
+      "cor": "ciano",
+      "deriva": [
+        0,
+        0
+      ],
+      "fortes": [
+        "20"
+      ],
+      "gorro": true,
+      "ceu_tema": "padrao"
+    },
+    {
+      "fala": "Júpiter",
+      "narracao": "E o segredo? A gente nem chegou perto.",
+      "quadro": "conversa",
+      "expr": "malicia",
+      "olhar": [
+        0.4,
+        0.1
+      ],
+      "fortes": [
+        "segredo"
+      ],
+      "gorro": true,
+      "ceu_tema": "padrao"
+    },
+    {
+      "fala": "Saturno",
+      "narracao": "A gente estava a mais de 730 milhões de quilômetros!",
+      "quadro": "conversa",
+      "modo": "aberto",
+      "astros": [
+        [
+          "jupiter",
+          200,
+          1020,
+          80,
+          "choque",
+          [
+            0.6,
+            -0.3
+          ]
+        ],
+        [
+          "saturno",
+          890,
+          760,
+          60,
+          "choque",
+          [
+            -0.6,
+            0.3
+          ]
+        ]
+      ],
+      "titulo": "730 MILHÕES DE KM",
+      "pilula": "a distância de verdade entre nós",
+      "cor": "vermelho",
+      "deriva": [
+        0,
+        0
+      ],
+      "fortes": [
+        "730"
+      ],
+      "gorro": true,
+      "ceu_tema": "padrao"
+    },
+    {
+      "fala": "Júpiter",
+      "narracao": "O próximo quase beijo? Em 15 de março de 2080.",
+      "quadro": "conversa",
+      "modo": "aberto",
+      "astros": [
+        [
+          "jupiter",
+          400,
+          920,
+          140,
+          "feliz",
+          [
+            0.6,
+            0
+          ]
+        ],
+        [
+          "saturno",
+          700,
+          880,
+          110,
+          "feliz",
+          [
+            -0.6,
+            0.1
+          ]
+        ]
+      ],
+      "titulo": "15/03/2080",
+      "pilula": "tão perto assim, de novo",
+      "cor": "amarelo",
+      "deriva": [
+        0,
+        0
+      ],
+      "fortes": [
+        "2080"
+      ],
+      "gorro": true,
+      "ceu_tema": "padrao"
+    },
+    {
+      "fala": "Saturno",
+      "narracao": "E você: vai estar olhando pro céu em 2080?",
+      "quadro": "conversa",
+      "expr": "feliz",
+      "olhar": [
+        0,
+        0.5
+      ],
+      "fortes": [
+        "2080"
+      ],
+      "gorro": true,
+      "ceu_tema": "padrao"
+    }
+  ]
+}
