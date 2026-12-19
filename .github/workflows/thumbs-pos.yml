@@ -47,7 +47,7 @@ jobs:
         run: |
           git config user.name "bot-terror"
           git config user.email "bot-terror@users.noreply.github.com"
-          git add data/agendados.json data/thumbs_feitas.json 2>/dev/null || true
+          git add data/agendados data/thumbs_ok data/thumbs_feitas.json 2>/dev/null || true
           git diff --cached --quiet && exit 0
           git commit -m "Thumbs reaplicadas depois de publicar"
           for t in 1 2 3; do git pull --rebase -X theirs --autostash && git push && exit 0; sleep 7; done

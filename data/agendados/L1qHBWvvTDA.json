@@ -1,0 +1,382 @@
+{
+ "id": "L1qHBWvvTDA",
+ "publicar_em": "2026-12-18T23:17:00Z",
+ "canal": "esfr",
+ "roteiro": {
+  "formato": "voce",
+  "paleta": "ciencia",
+  "parte": "E SE...",
+  "tipo": "conversa",
+  "serie": "Os astros conversam",
+  "clima": "curioso",
+  "voz": "Puck",
+  "estilo_dialogo": "conversa",
+  "legenda_topo": true,
+  "canal": "esfr",
+  "trilha": "propria",
+  "trilha_volume": 0.22,
+  "tomadas": 2,
+  "falantes": {
+   "Terra": "Puck",
+   "Halley": "Schedar"
+  },
+  "trilha_estilo": "orbita",
+  "titulo": "E se o cometa Halley avisasse a Terra que já está voltando?",
+  "titulo_youtube": "O cometa HALLEY já está VOLTANDO? 🥹☄️ #shorts",
+  "legenda_post": "O cometa Halley contou pra Terra que já deu meia-volta… e marcou a data 🥹☄️🌍\n\n🔙 A última passagem do Halley pelo ponto mais perto do Sol foi em 9/2/1986 (EarthSky).\n🧊 Em 9/12/2023 ele chegou ao ponto mais longe da órbita (afélio), além da órbita de Netuno: 35,14 UA, uns 5,3 bilhões de km do Sol (Universe Today; EarthSky).\n🐢 Lá longe ele anda devagar: uns 0,91 km por segundo (Universe Today).\n🔄 Uma volta leva cerca de 76 anos; varia de uns 74 a 79 (Star Walk; EarthSky).\n📅 A próxima passagem pelo ponto mais perto do Sol é em 28/7/2061 (EarthSky; Universe Today; Star Walk).\n🌠 A Terra cruza a trilha de poeira do Halley 2 vezes por ano: daí vêm as chuvas de meteoros Eta Aquáridas (maio) e Oriônidas (outubro) (EarthSky; Star Walk).\nObs.: as fontes dão de 75 a 76 anos para a volta; usamos “uns 76”.\n\nQuem aí quer ver o Halley em 2061? Deixa um like pra ele! 🥹 E você: vai estar olhando o céu em 2061? 👇\n\nFontes: EarthSky (\"Comet Halley reaches its farthest point from the sun\"; \"Comet Halley, parent of 2 meteor showers\"); Universe Today (\"Famed Halley's Comet passes aphelion this weekend\"); Star Walk (\"See you in 2061: Halley's Comet's comeback\").\n#ciencia #espaco #cometa #halley #meteoros #astronomia #curiosidades #shorts #ese",
+  "thumb_arte": "conversa_halley",
+  "thumb_texto": "O HALLEY JÁ|TÁ VOLTANDO?",
+  "cenas": [
+   {
+    "fala": "Halley",
+    "narracao": "Terra! Eu já dei meia-volta. Tô voltando pra você!",
+    "quadro": "conversa",
+    "modo": "aberto",
+    "astros": [
+     [
+      "terra",
+      300,
+      1060,
+      150,
+      "choque",
+      [
+       0.6,
+       -0.6
+      ]
+     ],
+     [
+      "halley",
+      640,
+      780,
+      130,
+      "feliz",
+      [
+       -0.6,
+       0.5
+      ]
+     ]
+    ],
+    "titulo": "O HALLEY VOLTOU?",
+    "pilula": "fica até o fim pra saber quando ele chega",
+    "cor": "amarelo",
+    "deriva": [
+     0,
+     0
+    ],
+    "fortes": [
+     "voltando"
+    ],
+    "ceu_tema": "gelo",
+    "alvo": [
+     560,
+     860
+    ],
+    "impacto": true,
+    "thumb": true
+   },
+   {
+    "fala": "Terra",
+    "narracao": "Halley?! Você sumiu em 1986!",
+    "quadro": "conversa",
+    "expr": "choque",
+    "olhar": [
+     0.5,
+     -0.3
+    ],
+    "fortes": [
+     "1986"
+    ],
+    "ceu_tema": "gelo"
+   },
+   {
+    "fala": "Halley",
+    "narracao": "Em dezembro de 2023, cheguei no ponto mais longe do Sol.",
+    "quadro": "conversa",
+    "modo": "aberto",
+    "astros": [
+     [
+      "halley_nucleo",
+      540,
+      900,
+      200,
+      "fala",
+      [
+       0,
+       0.3
+      ]
+     ]
+    ],
+    "titulo": "DEZ · 2023",
+    "pilula": "o ponto mais longe da órbita",
+    "cor": "ciano",
+    "deriva": [
+     0,
+     0
+    ],
+    "fortes": [
+     "2023"
+    ],
+    "ceu_tema": "gelo"
+   },
+   {
+    "fala": "Halley",
+    "narracao": "Lá depois de Netuno, a 5,3 bilhões de quilômetros.",
+    "quadro": "conversa",
+    "modo": "aberto",
+    "astros": [
+     [
+      "netuno",
+      260,
+      900,
+      120,
+      null
+     ],
+     [
+      "halley_nucleo",
+      820,
+      860,
+      110,
+      "triste",
+      [
+       -0.6,
+       0
+      ]
+     ]
+    ],
+    "titulo": "5,3 BILHÕES DE KM",
+    "pilula": "além da órbita de Netuno",
+    "cor": "ciano",
+    "deriva": [
+     0,
+     0
+    ],
+    "fortes": [
+     "5,3"
+    ],
+    "ceu_tema": "gelo"
+   },
+   {
+    "fala": "Halley",
+    "narracao": "Lá longe, eu andava a só 0,91 quilômetro por segundo.",
+    "quadro": "conversa",
+    "modo": "aberto",
+    "astros": [
+     [
+      "halley_nucleo",
+      540,
+      900,
+      200,
+      "tedio",
+      [
+       0,
+       0.3
+      ]
+     ]
+    ],
+    "titulo": "0,91 KM/S",
+    "pilula": "a velocidade lá longe",
+    "cor": "amarelo",
+    "deriva": [
+     -15,
+     0
+    ],
+    "fortes": [
+     "0,91"
+    ],
+    "ceu_tema": "gelo"
+   },
+   {
+    "fala": "Terra",
+    "narracao": "Quem aí quer ver o Halley? Deixa um like pra ele!",
+    "quadro": "conversa",
+    "expr": "feliz",
+    "olhar": [
+     0,
+     0.6
+    ],
+    "fortes": [
+     "like"
+    ],
+    "ceu_tema": "gelo"
+   },
+   {
+    "fala": "Halley",
+    "narracao": "Uma volta minha dura uns 76 anos.",
+    "quadro": "conversa",
+    "modo": "aberto",
+    "astros": [
+     [
+      "sol",
+      540,
+      920,
+      100,
+      null
+     ],
+     [
+      "halley",
+      540,
+      920,
+      60,
+      "feliz",
+      [
+       0,
+       0
+      ]
+     ]
+    ],
+    "titulo": "76 ANOS",
+    "pilula": "uma volta inteira em torno do Sol",
+    "cor": "amarelo",
+    "deriva": [
+     0,
+     0
+    ],
+    "fortes": [
+     "76"
+    ],
+    "ceu_tema": "gelo",
+    "orbitar": [
+     420,
+     150,
+     1
+    ]
+   },
+   {
+    "fala": "Halley",
+    "narracao": "Eu chego no dia 28 de julho de 2061.",
+    "quadro": "conversa",
+    "modo": "aberto",
+    "astros": [
+     [
+      "halley",
+      560,
+      880,
+      190,
+      "feliz",
+      [
+       0,
+       0.3
+      ]
+     ]
+    ],
+    "titulo": "28/07/2061",
+    "pilula": "a próxima passagem perto do Sol",
+    "cor": "amarelo",
+    "deriva": [
+     0,
+     0
+    ],
+    "fortes": [
+     "2061"
+    ],
+    "ceu_tema": "gelo"
+   },
+   {
+    "fala": "Terra",
+    "narracao": "Tão longe... vou sentir saudade.",
+    "quadro": "conversa",
+    "expr": "triste",
+    "olhar": [
+     0.3,
+     -0.3
+    ],
+    "fortes": [
+     "saudade"
+    ],
+    "ceu_tema": "gelo"
+   },
+   {
+    "fala": "Halley",
+    "narracao": "Mas eu deixei um presente: a minha poeira no caminho.",
+    "quadro": "conversa",
+    "modo": "aberto",
+    "astros": [
+     [
+      "terra",
+      540,
+      980,
+      220,
+      "choque",
+      [
+       0,
+       -0.5
+      ]
+     ]
+    ],
+    "titulo": "CHUVA DE METEOROS",
+    "pilula": "a poeira do Halley entrando no céu",
+    "cor": "ciano",
+    "deriva": [
+     0,
+     0
+    ],
+    "fortes": [
+     "poeira"
+    ],
+    "ceu_tema": "gelo",
+    "fragmentos": true
+   },
+   {
+    "fala": "Halley",
+    "narracao": "Você passa por ela 2 vezes por ano: em maio e em outubro.",
+    "quadro": "conversa",
+    "modo": "aberto",
+    "astros": [
+     [
+      "terra",
+      540,
+      900,
+      260,
+      "feliz",
+      [
+       0,
+       -0.3
+      ]
+     ]
+    ],
+    "titulo": "MAIO E OUTUBRO",
+    "pilula": "Eta Aquáridas e Oriônidas",
+    "cor": "amarelo",
+    "deriva": [
+     0,
+     0
+    ],
+    "fortes": [
+     "maio",
+     "outubro"
+    ],
+    "ceu_tema": "gelo",
+    "fragmentos": true
+   },
+   {
+    "fala": "Terra",
+    "narracao": "Então as estrelas cadentes são você?!",
+    "quadro": "conversa",
+    "expr": "choque",
+    "olhar": [
+     0.4,
+     -0.3
+    ],
+    "fortes": [
+     "você"
+    ],
+    "ceu_tema": "gelo"
+   },
+   {
+    "fala": "Halley",
+    "narracao": "Pedacinhos de mim! E você: vai olhar o céu em 2061?",
+    "quadro": "conversa",
+    "expr": "feliz",
+    "olhar": [
+     0,
+     0.5
+    ],
+    "fortes": [
+     "2061"
+    ],
+    "ceu_tema": "gelo"
+   }
+  ]
+ },
+ "thumb_reaplicada": false
+}

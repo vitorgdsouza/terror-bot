@@ -6,7 +6,9 @@ from datetime import datetime
 
 import requests
 
-from .agendar_yt import AGENDADOS, RAIZ, _thumb_longo, _versao_do_repo
+import glob, subprocess
+
+from .agendar_yt import RAIZ, _thumb_longo, _versao_do_repo, carregar_agendados, marcar_thumb_ok
 from .analise import DATA, _get, _token
 from .thumb_youtube import _gerar_thumb, definir
 
@@ -18,6 +20,20 @@ def _redespachar(vid: str, quando: str, canal: str) -> None:
                       headers={"Authorization": f"Bearer {os.environ['GH_TOKEN']}", "Accept": "application/vnd.github+json"},
                       json={"ref": "main", "inputs": {"video_id": vid, "quando": quando, "canal": canal}}, timeout=30)
     print("re-agendado:", r.status_code)
+
+
+def _roteiro_pelo_titulo(vid: str):
+    """Reserva: sem registro, acha o roteiro pelo título do vídeo no YouTube."""
+    tit = ((_get(f"{DATA}/videos", _token(), part="snippet", id=vid).get("items") or [{}])[0].get("snippet") or {}).get("title", "")
+    for f in glob.glob(str(RAIZ / "roteiros" / "**" / "*.json"), recursive=True):
+        try:
+            r = json.loads(open(f, encoding="utf-8").read())
+        except Exception:
+            continue
+        if isinstance(r, dict) and tit and (r.get("titulo_youtube") or "").strip()[:100] == tit.strip():
+            print("roteiro pelo título:", f)
+            return r
+    return None
 
 
 def main() -> None:
@@ -32,11 +48,11 @@ def main() -> None:
     if espera > 0:
         print(f"dormindo {int(espera)} s até {quando} + 1 min")
         time.sleep(espera)
-    lst = json.loads(AGENDADOS.read_text(encoding="utf-8"))
-    item = next((a for a in lst if a["id"] == vid), None)
-    if not item:
-        sys.exit(f"{vid} não está em data/agendados.json")
-    rot = _versao_do_repo(item["roteiro"])
+    subprocess.run(["git", "pull", "-q", "--rebase", "--autostash"], cwd=RAIZ)   # a cópia do começo tem horas
+    item = next((a for a in carregar_agendados() if a["id"] == vid), None)
+    rot = _versao_do_repo(item["roteiro"]) if item else _roteiro_pelo_titulo(vid)
+    if not rot:
+        sys.exit(f"{vid}: não achei o registro nem o roteiro pelo título")
     img = _thumb_longo(rot) if rot.get("blocos") else _gerar_thumb(rot, RAIZ / "trabalho" / "thumbs")
     ok = False
     for tentativa in range(8):                       # até ~12 min esperando o YouTube virar o vídeo para público
@@ -55,11 +71,7 @@ def main() -> None:
             print(f"ainda não público ({st.get('privacyStatus')}); tento de novo em 90 s")
         time.sleep(90)
     if ok:
-        lst = json.loads(AGENDADOS.read_text(encoding="utf-8"))
-        for a in lst:
-            if a["id"] == vid:
-                a["thumb_reaplicada"] = True
-        AGENDADOS.write_text(json.dumps(lst, ensure_ascii=False, indent=1), encoding="utf-8")
+        marcar_thumb_ok(vid)
     else:
         sys.exit("não consegui aplicar a thumb na hora; a reserva de hora em hora tenta de novo")
 

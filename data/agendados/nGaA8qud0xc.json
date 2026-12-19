@@ -1,0 +1,437 @@
+{
+ "id": "nGaA8qud0xc",
+ "publicar_em": "2026-12-19T23:17:00Z",
+ "canal": "esfr",
+ "roteiro": {
+  "formato": "voce",
+  "paleta": "ciencia",
+  "parte": "E SE...",
+  "tipo": "conversa",
+  "serie": "Os astros conversam",
+  "clima": "curioso",
+  "voz": "Puck",
+  "estilo_dialogo": "conversa",
+  "legenda_topo": true,
+  "canal": "esfr",
+  "trilha": "propria",
+  "trilha_volume": 0.22,
+  "tomadas": 2,
+  "gorro": true,
+  "ceu_tema": "padrao",
+  "falantes": {
+   "Terra": "Puck",
+   "Lua": "Leda"
+  },
+  "trilha_estilo": "laboratorio",
+  "titulo": "E se a Lua contasse pra Terra que o Natal dura 49 horas?",
+  "titulo_youtube": "O NATAL dura 49 HORAS na Terra? 🥹🎄 #shorts #natal",
+  "legenda_post": "A Lua contou pra Terra que o Natal dura quase 2 dias no planeta… e que o primeiro lugar a ter Natal se chama Natal 🥹🌍🎄\n\n🏝️ O primeiro lugar habitado a chegar num novo dia é Kiritimati, em Kiribati, no Oceano Pacífico: fica no fuso UTC+14, o mais adiantado do mundo (Wikipedia; WorldAtlas; LatestLY).\n🎄 \"Kiritimati\" é a palavra inglesa \"Christmas\" (Natal) escrita no jeito do idioma de lá, o gilbertês; o outro nome é Christmas Island (Wikipedia; WorldAtlas).\n🕖 Por isso, o Natal começa lá quando ainda são 7h do dia 24 em Brasília (conta nossa: meia-noite em UTC+14 = 10h UTC = 7h de Brasília).\n⏳ Os últimos lugares habitados a entrar no dia são Niue e Samoa Americana: leva 25 horas para todos os lugares habitados da Terra chegarem no mesmo dia (National Geographic; LatestLY). As ilhas Baker e Howland, desabitadas, chegam 1 hora depois ainda (National Geographic).\n🧮 49 horas: 25 h até o último lugar habitado entrar no Natal + as 24 h do Natal lá. É conta nossa a partir desses números.\n📜 Em 1995, Kiribati mudou a linha internacional da data para que todas as suas ilhas tivessem o mesmo dia ao mesmo tempo (National Geographic; Wikipedia).\n\nQuem aí queria passar o Natal em Kiritimati? Deixa um like pra ela! 🥹 E você: passaria o Natal no primeiro lugar ou no último? 👇\n\nFontes: National Geographic (\"New Year map: first and last countries and the International Date Line\"); WorldAtlas (\"Which is the first place to experience New Year's Eve?\"); LatestLY (\"Which country celebrates New Year 2026 first and last: why a 26-hour gap exists\"); Wikipedia (\"Kiritimati\").\n#ciencia #terra #natal #fusohorario #curiosidades #geografia #lua #shorts #ese",
+  "thumb_arte": "conversa_natal_49h",
+  "thumb_texto": "UM NATAL|DE 2 DIAS?",
+  "cenas": [
+   {
+    "fala": "Lua",
+    "narracao": "Terra! O seu Natal vai durar quase dois dias inteiros!",
+    "quadro": "conversa",
+    "modo": "aberto",
+    "astros": [
+     [
+      "terra",
+      470,
+      980,
+      250,
+      "choque",
+      [
+       0.5,
+       -0.4
+      ]
+     ],
+     [
+      "lua",
+      860,
+      690,
+      110,
+      "feliz",
+      [
+       -0.6,
+       0.5
+      ]
+     ]
+    ],
+    "titulo": "O NATAL DE 49 HORAS",
+    "pilula": "fica até o fim pra entender a conta",
+    "cor": "vermelho",
+    "deriva": [
+     0,
+     0
+    ],
+    "fortes": [
+     "dois"
+    ],
+    "gorro": true,
+    "ceu_tema": "padrao",
+    "impacto": true,
+    "thumb": true
+   },
+   {
+    "fala": "Terra",
+    "narracao": "Dois dias?! Mas um dia só tem 24 horas!",
+    "quadro": "conversa",
+    "expr": "choque",
+    "olhar": [
+     0.4,
+     -0.2
+    ],
+    "fortes": [
+     "24"
+    ],
+    "gorro": true,
+    "ceu_tema": "padrao"
+   },
+   {
+    "fala": "Lua",
+    "narracao": "Daqui eu vejo: a meia-noite passa por você aos poucos.",
+    "quadro": "conversa",
+    "modo": "aberto",
+    "astros": [
+     [
+      "terra",
+      470,
+      980,
+      250,
+      "tedio",
+      [
+       0.5,
+       -0.4
+      ]
+     ],
+     [
+      "lua",
+      860,
+      690,
+      110,
+      "fala",
+      [
+       -0.6,
+       0.5
+      ]
+     ]
+    ],
+    "titulo": "UM LUGAR DE CADA VEZ",
+    "pilula": "a meia-noite vai andando pelo planeta",
+    "cor": "amarelo",
+    "deriva": [
+     0,
+     0
+    ],
+    "fortes": [
+     "aos"
+    ],
+    "gorro": true,
+    "ceu_tema": "padrao",
+    "fusos": true
+   },
+   {
+    "fala": "Lua",
+    "narracao": "E o primeiro lugar habitado a virar o dia é uma ilha no Pacífico.",
+    "quadro": "conversa",
+    "modo": "aberto",
+    "astros": [
+     [
+      "terra",
+      470,
+      980,
+      250,
+      "choque",
+      [
+       0.5,
+       -0.4
+      ]
+     ],
+     [
+      "lua",
+      860,
+      690,
+      110,
+      "fala",
+      [
+       -0.6,
+       0.5
+      ]
+     ]
+    ],
+    "titulo": "O 1º LUGAR A TER NATAL",
+    "pilula": "uma ilha de Kiribati, no Oceano Pacífico",
+    "cor": "amarelo",
+    "deriva": [
+     0,
+     0
+    ],
+    "fortes": [
+     "ilha"
+    ],
+    "gorro": true,
+    "ceu_tema": "padrao",
+    "pino": [
+     -0.8,
+     0.3
+    ]
+   },
+   {
+    "fala": "Lua",
+    "narracao": "O nome dela é Kiritimati. Quer dizer Christmas, Natal em inglês!",
+    "quadro": "conversa",
+    "modo": "aberto",
+    "astros": [
+     [
+      "terra",
+      470,
+      980,
+      250,
+      "feliz",
+      [
+       0.5,
+       -0.4
+      ]
+     ],
+     [
+      "lua",
+      860,
+      690,
+      110,
+      "malicia",
+      [
+       -0.6,
+       0.5
+      ]
+     ]
+    ],
+    "titulo": "KIRITIMATI = CHRISTMAS",
+    "pilula": "a palavra Natal, escrita no jeito de lá",
+    "cor": "vermelho",
+    "deriva": [
+     0,
+     0
+    ],
+    "fortes": [
+     "Natal"
+    ],
+    "gorro": true,
+    "ceu_tema": "padrao",
+    "pino": [
+     -0.8,
+     0.3
+    ]
+   },
+   {
+    "fala": "Terra",
+    "narracao": "Que fofo! Quem aí queria passar o Natal lá? Deixa um like!",
+    "quadro": "conversa",
+    "expr": "feliz",
+    "olhar": [
+     0,
+     0.6
+    ],
+    "fortes": [
+     "like"
+    ],
+    "gorro": true,
+    "ceu_tema": "padrao"
+   },
+   {
+    "fala": "Lua",
+    "narracao": "Lá, o Natal começa quando no Brasil ainda são 7 da manhã do dia 24.",
+    "quadro": "conversa",
+    "modo": "aberto",
+    "astros": [
+     [
+      "terra",
+      470,
+      980,
+      250,
+      "choque",
+      [
+       0.5,
+       -0.4
+      ]
+     ],
+     [
+      "lua",
+      860,
+      690,
+      110,
+      "fala",
+      [
+       -0.6,
+       0.5
+      ]
+     ]
+    ],
+    "titulo": "7H DO DIA 24",
+    "pilula": "no horário de Brasília",
+    "cor": "amarelo",
+    "deriva": [
+     0,
+     0
+    ],
+    "fortes": [
+     "7"
+    ],
+    "gorro": true,
+    "ceu_tema": "padrao",
+    "pino": [
+     -0.8,
+     0.3
+    ]
+   },
+   {
+    "fala": "Lua",
+    "narracao": "E os últimos lugares habitados só chegam no Natal 25 horas depois!",
+    "quadro": "conversa",
+    "modo": "aberto",
+    "astros": [
+     [
+      "terra",
+      470,
+      980,
+      250,
+      "choque",
+      [
+       0.5,
+       -0.4
+      ]
+     ],
+     [
+      "lua",
+      860,
+      690,
+      110,
+      "malicia",
+      [
+       -0.6,
+       0.5
+      ]
+     ]
+    ],
+    "titulo": "+25 HORAS",
+    "pilula": "Niue e Samoa Americana, também no Pacífico",
+    "cor": "vermelho",
+    "deriva": [
+     0,
+     0
+    ],
+    "fortes": [
+     "25"
+    ],
+    "gorro": true,
+    "ceu_tema": "padrao",
+    "fusos": true
+   },
+   {
+    "fala": "Lua",
+    "narracao": "Somando o dia inteiro de lá, é Natal em algum lugar por 49 horas!",
+    "quadro": "conversa",
+    "modo": "aberto",
+    "astros": [
+     [
+      "terra",
+      470,
+      980,
+      250,
+      "feliz",
+      [
+       0.5,
+       -0.4
+      ]
+     ],
+     [
+      "lua",
+      860,
+      690,
+      110,
+      "feliz",
+      [
+       -0.6,
+       0.5
+      ]
+     ]
+    ],
+    "titulo": "49 HORAS DE NATAL",
+    "pilula": "25 h de espera + 24 h do último dia",
+    "cor": "amarelo",
+    "deriva": [
+     0,
+     0
+    ],
+    "fortes": [
+     "49"
+    ],
+    "gorro": true,
+    "ceu_tema": "padrao",
+    "fusos": true
+   },
+   {
+    "fala": "Lua",
+    "narracao": "Em 1995, esse país até mudou a linha da data de lugar!",
+    "quadro": "conversa",
+    "modo": "aberto",
+    "astros": [
+     [
+      "terra",
+      470,
+      980,
+      250,
+      "choque",
+      [
+       0.5,
+       -0.4
+      ]
+     ],
+     [
+      "lua",
+      860,
+      690,
+      110,
+      "fala",
+      [
+       -0.6,
+       0.5
+      ]
+     ]
+    ],
+    "titulo": "1995",
+    "pilula": "Kiribati mudou a linha internacional da data",
+    "cor": "ciano",
+    "deriva": [
+     0,
+     0
+    ],
+    "fortes": [
+     "1995"
+    ],
+    "gorro": true,
+    "ceu_tema": "padrao",
+    "pino": [
+     -0.8,
+     0.3
+    ]
+   },
+   {
+    "fala": "Terra",
+    "narracao": "E você: passaria o Natal no primeiro lugar... ou no último?",
+    "quadro": "conversa",
+    "expr": "feliz",
+    "olhar": [
+     0,
+     0.5
+    ],
+    "fortes": [
+     "primeiro"
+    ],
+    "gorro": true,
+    "ceu_tema": "padrao"
+   }
+  ]
+ },
+ "thumb_reaplicada": false
+}

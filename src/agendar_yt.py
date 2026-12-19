@@ -6,7 +6,7 @@
 Variáveis: TITULO_YOUTUBE, LEGENDA_POST, PUBLICAR_EM (ISO UTC, ex.: 2026-11-26T19:17:00Z; vazio = fica só privado).
 Se o YouTube travar o vídeo como privado (projeto de API não verificado), o aviso diz isso: aí o Vitor só abre o Studio e publica.
 """
-import json
+import json, time
 import os
 import sys
 from pathlib import Path
@@ -225,16 +225,37 @@ def _esperar_e_reaplicar(vid: str, quando: str, r: dict):
             res = definir(vid, img, tok).get("_status") if img else None
             log(f"Thumb reaplicada no vídeo público {vid}: {res}")
             if res and res < 300:
-                lst = json.loads(AGENDADOS.read_text(encoding="utf-8"))
-                for a in lst:
-                    if a["id"] == vid:
-                        a["thumb_reaplicada"] = True
-                AGENDADOS.write_text(json.dumps(lst, ensure_ascii=False, indent=1), encoding="utf-8")
+                marcar_thumb_ok(vid)
                 return
         time.sleep(90)
 
 
-AGENDADOS = RAIZ / "data" / "agendados.json"
+AGENDADOS = RAIZ / "data" / "agendados.json"          # legado: só leitura (o arquivo único perdia vídeos)
+AGENDADOS_DIR = RAIZ / "data" / "agendados"           # 1 arquivo por vídeo: dois workflows nunca apagam o registro um do outro
+THUMBS_OK = RAIZ / "data" / "thumbs_ok"               # 1 marcador por vídeo com a thumb já reaplicada depois de público
+
+
+def carregar_agendados() -> list:
+    """19/12: o agendados.json único era reescrito inteiro por jobs que dormiam horas com uma cópia velha, e o
+    rebase -X theirs apagava os vídeos novos (Amigo secreto, Halley e Natal 49 h ficaram sem thumb). Agora cada
+    vídeo tem o seu arquivo; o antigo continua sendo lido."""
+    por_id = {}
+    if AGENDADOS.exists():
+        for a in json.loads(AGENDADOS.read_text(encoding="utf-8")):
+            por_id[a["id"]] = a
+    if AGENDADOS_DIR.exists():
+        for f in sorted(AGENDADOS_DIR.glob("*.json")):
+            a = json.loads(f.read_text(encoding="utf-8"))
+            por_id[a["id"]] = a
+    for a in por_id.values():
+        if (THUMBS_OK / a["id"]).exists():
+            a["thumb_reaplicada"] = True
+    return list(por_id.values())
+
+
+def marcar_thumb_ok(vid: str) -> None:
+    THUMBS_OK.mkdir(parents=True, exist_ok=True)
+    (THUMBS_OK / vid).write_text(time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()) + "\n", encoding="utf-8")
 
 
 def _thumb_longo(r: dict) -> Path:
@@ -251,9 +272,9 @@ def _thumb_longo(r: dict) -> Path:
 
 def _registrar(vid: str, quando: str, arq: str, r: dict):
     """Guarda o vídeo agendado: depois de público, a thumb é aplicada de novo (no privado o YouTube às vezes não mostra)."""
-    lst = json.loads(AGENDADOS.read_text(encoding="utf-8")) if AGENDADOS.exists() else []
-    lst.append({"id": vid, "publicar_em": quando, "canal": r.get("canal", "terror"), "roteiro": r, "thumb_reaplicada": False})
-    AGENDADOS.write_text(json.dumps(lst, ensure_ascii=False, indent=1), encoding="utf-8")
+    AGENDADOS_DIR.mkdir(parents=True, exist_ok=True)
+    (AGENDADOS_DIR / f"{vid}.json").write_text(json.dumps({"id": vid, "publicar_em": quando, "canal": r.get("canal", "terror"),
+                                                          "roteiro": r, "thumb_reaplicada": False}, ensure_ascii=False, indent=1), encoding="utf-8")
 
 
 def reaplicar():
@@ -261,10 +282,8 @@ def reaplicar():
     from datetime import datetime, timezone
     from .analise import _token
     from .thumb_youtube import _gerar_thumb, definir
-    if not AGENDADOS.exists():
-        return
     canal = "esfr" if os.environ.get("CANAL") == "esfr" else "terror"
-    lst = json.loads(AGENDADOS.read_text(encoding="utf-8"))
+    lst = carregar_agendados()
     agora = datetime.now(timezone.utc)
     tok = None
     for a in lst:
@@ -285,8 +304,7 @@ def reaplicar():
             st = 0
         print("REAPLICADA", a["id"], st)
         if st and st < 300:
-            a["thumb_reaplicada"] = True
-    AGENDADOS.write_text(json.dumps(lst, ensure_ascii=False, indent=1), encoding="utf-8")
+            marcar_thumb_ok(a["id"])
 
 
 def status(vid: str):
