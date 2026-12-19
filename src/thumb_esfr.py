@@ -390,6 +390,8 @@ def arte(r: dict, W: int = 1080, H: int = 1920) -> Image.Image:
         _conversa_solsticio_thumb(img, W, H)
     elif tipo == "conversa_encelado":
         _conversa_encelado_thumb(img, W, H)
+    elif tipo == "conversa_polo_norte":
+        _conversa_polo_norte_thumb(img, W, H)
     elif tipo == "mar_leite":
         img = _mar_leite_thumb(img, W, H)
         d = ImageDraw.Draw(img)
@@ -3025,3 +3027,29 @@ def _conversa_encelado_thumb(img, W, H):
             a = q * math.pi / 3
             d.line((x - math.cos(a) * r, y - math.sin(a) * r, x + math.cos(a) * r, y + math.sin(a) * r), fill=(235, 245, 255, 235), width=3)
     _numero_selo(d, W, H, "−201 °C", "O MAIS BRANCO DO SISTEMA SOLAR", int(H * 0.73), int(H * 0.84))
+
+
+def _conversa_polo_norte_thumb(img, W, H):
+    """"Os astros conversam" (o Polo Norte não tem chão): a Terra enorme em choque com a calota de gelo e o poste
+    listrado do Polo Norte no alto, um corte do mar embaixo do gelo ao lado (gelo fino, mar fundo), Júpiter de gorro
+    perguntando, UM número (4.000 M) e o selo."""
+    R, cx, cy = int(W * 0.27), int(W * 0.4), int(H * 0.53)
+    _glow(img, cx, cy, R * 1.45, (150, 200, 255, 110))
+    _astro_com_rosto(img, "terra", cx, cy, R, "choque", (0.4, -0.4))
+    d = ImageDraw.Draw(img, "RGBA")
+    cy_ = cy - R * 0.86
+    d.ellipse((cx - R * 0.5, cy_ - R * 0.16, cx + R * 0.5, cy_ + R * 0.16), fill=(240, 248, 255, 250))
+    top, wp = cy_ - R * 0.6, R * 0.04
+    for k in range(7):
+        y0, y1 = top + (cy_ - top) * k / 7, top + (cy_ - top) * (k + 1) / 7
+        d.rectangle((cx - wp, y0, cx + wp, y1), fill=(220, 30, 40, 255) if k % 2 == 0 else (250, 250, 250, 255))
+    d.ellipse((cx - wp * 2, top - wp * 3.6, cx + wp * 2, top + wp * 0.4), fill=(255, 214, 60, 255))
+    x0, x1, y0 = int(W * 0.72), int(W * 0.96), int(H * 0.40)            # corte: placa fina de gelo e o mar fundo
+    d.rectangle((x0, y0, x1, y0 + 26), fill=(240, 248, 255, 255))
+    for k in range(40):
+        y = y0 + 26 + k * 12
+        d.rectangle((x0, y, x1, y + 12), fill=(20, 70 - k, 150 - k * 2, 255))
+    d.line((x0 - 14, y0 + 26, x0 - 14, y0 + 26 + 480), fill=(255, 214, 60, 255), width=6)
+    _astro_gorro(img, "jupiter", int(W * 0.84), int(H * 0.30), int(W * 0.08), "choque", (-0.6, 0.5))
+    d = ImageDraw.Draw(img, "RGBA")
+    _numero_selo(d, W, H, "4.000 M", "EMBAIXO DO GELO, SÓ MAR", int(H * 0.73), int(H * 0.84))

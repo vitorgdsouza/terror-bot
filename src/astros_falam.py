@@ -1318,6 +1318,22 @@ def _extras_aberto(img: Image.Image, cena: dict, t: float, dur: float) -> None:
             x, y = jx + math.cos(a) * L, jy + jR * 0.3 + math.sin(a) * L
             r = rnd.uniform(2, 5)
             d.ellipse((x - r, y - r, x + r, y + r), fill=(235, 245, 255, int(230 * (1 - f))))
+    if cena.get("polo_norte"):                             # a calota de gelo no alto do 1º astro e o "poste" listrado do Polo Norte
+        cam = Image.new("RGBA", img.size, (0, 0, 0, 0))   # (o gelo balança: ele boia no mar)
+        dc = ImageDraw.Draw(cam)
+        sx = math.sin(t * 1.6) * aR * 0.03 + (aR * 0.12 * min(1.0, t / max(0.5, dur)) if cena.get("polo_norte") == "deriva" else 0)
+        cy_ = ay - aR * 0.86
+        dc.ellipse((ax - aR * 0.5 + sx, cy_ - aR * 0.16, ax + aR * 0.5 + sx, cy_ + aR * 0.16), fill=(240, 248, 255, 245))
+        dc.ellipse((ax - aR * 0.38 + sx, cy_ - aR * 0.1, ax + aR * 0.3 + sx, cy_ + aR * 0.08), fill=(210, 228, 245, 255))
+        px_, top = ax + sx, cy_ - aR * 0.55
+        wp = aR * 0.035
+        n = 7
+        for k in range(n):                                 # poste listrado vermelho e branco
+            y0 = top + (cy_ - top) * k / n
+            y1 = top + (cy_ - top) * (k + 1) / n
+            dc.rectangle((px_ - wp, y0, px_ + wp, y1), fill=(220, 30, 40, 255) if k % 2 == 0 else (250, 250, 250, 255))
+        dc.ellipse((px_ - wp * 2, top - wp * 3.6, px_ + wp * 2, top + wp * 0.4), fill=(255, 214, 60, 255))
+        img.alpha_composite(cam)
     if cena.get("neve"):                                   # neve caindo na tela toda: "cubos" (gelo seco: cubinhos girando),
         tipo = cena["neve"]                                # "agua" (flocos de 6 pontas) ou "some" (flocos que viram gás na descida)
         g = min(1.0, t / 0.4)
