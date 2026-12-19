@@ -1381,3 +1381,30 @@
 - **Aviso no Telegram:** não mandado (sem faixa vazia, sem problema para o Vitor resolver).
 - **Aprendizado:** em VHS, confira onde a legenda (0,70 da altura) cai em cima de rosto ou de texto da virada; use `legenda_y` na cena (ex.: 0,25 em cima, 0,80 embaixo, acima do carimbo da data). Título do YouTube: no máximo 100 caracteres contando o `#shorts`.
 - **Para a rodada das 07h23 de amanhã:** agendar CAM Corredor e Guarda-Roupa cedo; produzir **ter 22/12** (isca + história); conferir se a rodada chega até o diário.
+
+## 19/12 (07h23): rodada da manhã da equipe (modo autônomo)
+- **Vetos do Vitor:** nenhum (nada com status "refazer").
+- **Faixa de hoje garantida cedo:** `agendar` tarde (run 50475975348) → **Protocolo do Guarda-Roupa** às 18h47. A isca das 11h47 (CAM Corredor 04:04) já tinha sido agendada pelo cron das 00h45 UTC.
+- **Analista** (subagente; relatório run 50476011803): pauta em `data/pauta/2026-12-19.md`. Canal com **29.172 views (+994) e 90 inscritos (+1)**.
+  - Rendeu: Protocolo da Janela 1.015 em 2 dias (ritmo do Ralo; protocolo com gato segue o que mais traz inscritos). Fita da Ceia 1996 1.072 (quase tudo do feed), mas só 33,5% assistido: o tema chama, a história não segura.
+  - Fracassou: **Turno da Madrugada Ep. 2, 43 views em ~15 h** (Ep. 1 fez 562) → **Ep. 3 em pausa**. CAM Quarto (cachorro) 62 em ~22 h: passou da linha de 50, mas as 2 últimas iscas CFTV com cachorro somam 77. O Guarda-Roupa (cachorro) de hoje fecha o teste. Fita do Sótão parada em 320.
+  - Hipótese do dia 18 fraco: os dois títulos abriam pela hora ("2h51:", "3h17:"). Os que passam de mil abrem no bicho ou em "Se o seu gato...".
+- **Roteirista** (subagente, skills video-making e protocolo-analog-horror):
+  - nº 87 `roteiros/iscas/isca_29_telefone.json`, **Fita do Telefone 1994** (ter 22/12 11h47): a gata chia para o telefone; a secretária grava "Feliz Natal, filho... abre a porta"; `esp_tiago_vidro` no olho mágico; virada: a voz era do pai, que estava filmando calado. "Você atenderia?".
+  - nº 88 `roteiros/ceia_1998.json`, **A Fita da Véspera, 1998** (Fitas de Natal Ep. 3, ter 22/12 18h47): fita de Natal para o tio Beto; o tio liga em janeiro: "quem é o homem atrás da câmera?"; `esp_cliente_porta` em close fechado (sem farmácia); loop no gato.
+- **Revisor** (subagente):
+  - Telefone: PASSOU de primeira. Run 50476844416, 20 s, voz 98%.
+  - Véspera 1998: 2 refações (limite). 1º render 41 s e voz 89% (Roteirista: "tava"→"estava", ritmo 1,25). 2º render (53 s, 96%) reprovado: legenda nos olhos do gato no 1º quadro e no fecho, virada em `escada_cima` quase preta, e "TAVA" na tela contra "estava" na voz. Corrigido (legenda_y 0,30, `escritorio` na virada, close mais fechado). Final: run 50480472157, 45 s, voz 93%.
+  - Coordenação conferiu a folha da Véspera: abre no gato com o carimbo NATAL 1998, susto legível, loop certo.
+- **Publicador:** vídeos nº 89 (Telefone) e nº 90 (Véspera 1998) aprovados e na fila. Legenda da isca agora anuncia "Hoje às 18h47: A Fita da Véspera, 1998." e ganhou `#natal`. Ordem da fila acertada (Embrulho antes do Pisca-Pisca; só visual, o `fila.py` escolhe pelo tipo).
+  - **Fila com 6 itens, cobre dom 20 a ter 22/12:** Babá + Ceia 1997; Embrulho + Pisca-Pisca; Telefone + Véspera 1998.
+- **Diretor de Arte:** sem imagem faltando.
+- **Mesa do Gerente:** 3 linhas novas no Histórico (roteiros nº 87/88, vídeos nº 89 e 90).
+- **Aviso no Telegram:** não mandado (sem faixa vazia, sem problema).
+- **Ressalvas:** a busca de sons trocou "cold wind howling" por "Skoda passing by" e "low eerie drone hit" por "engine noise" na isca do Telefone; ninguém ouviu. O rosto do olho mágico é o boneco do Tiago e o homem da Véspera é o do Cliente das 3h17, ambos sem nome. A Véspera ficou com 45 s, no piso.
+- **Aprendizados:**
+  - Título começa pelo bicho, nunca pela hora.
+  - Em VHS com close de gato, a legenda a 0,80 cai nos olhos; use 0,30 (entre o carimbo e o rosto).
+  - Texto na tela tem que bater palavra por palavra com a narração ("tava" x "estava").
+  - Respiração e canto não vêm da busca de sons: não construa a virada em cima deles.
+- **Para a rodada das 07h23 de amanhã:** 1) agendar Babá (manhã) e Ceia 1997 (tarde) cedo; 2) produzir **qua 23/12** (isca + protocolo; protocolo com gato é o que converte); 3) olhar o Guarda-Roupa (teste do cachorro) e a largada da Ceia 1997 (< 300 no 1º dia = Fitas de Natal sai sem selo de série).
