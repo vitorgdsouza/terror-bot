@@ -1,0 +1,412 @@
+{
+ "id": "rxFJ0j6q6II",
+ "publicar_em": "2026-12-20T23:17:00Z",
+ "canal": "esfr",
+ "roteiro": {
+  "formato": "voce",
+  "paleta": "ciencia",
+  "parte": "E SE...",
+  "tipo": "conversa",
+  "serie": "Os astros conversam",
+  "clima": "curioso",
+  "voz": "Puck",
+  "estilo_dialogo": "conversa",
+  "legenda_topo": true,
+  "canal": "esfr",
+  "trilha": "propria",
+  "trilha_volume": 0.22,
+  "tomadas": 2,
+  "gorro": true,
+  "ceu_tema": "gelo",
+  "falantes": {
+   "Saturno": "Fenrir",
+   "Encélado": "Enceladus"
+  },
+  "trilha_estilo": "laboratorio",
+  "titulo": "E se Saturno descobrisse a bola de neve do Sistema Solar?",
+  "titulo_youtube": "Essa LUA é uma BOLA DE NEVE gigante? ❄️🪐 #shorts #natal",
+  "legenda_post": "Saturno perguntou ao Encélado se ele é a bola de neve do Sistema Solar… e ele ainda deu um presente de Natal pro Saturno 🥹❄️🪐\n\n⚪ Encélado, uma das luas de Saturno, tem a superfície mais branca e que mais reflete luz do Sistema Solar (NASA).\n📏 Tem uns 500 km de um lado ao outro (NASA; Sky at Night).\n💨 Do polo sul saem jatos de vapor d'água e gelo, de rachaduras quentinhas chamadas \"listras de tigre\" (NASA). São 4 rachaduras de uns 135 km cada (NASA Cassini). A sonda Cassini descobriu os jatos em 2005 (NASA).\n❄️ A maior parte do gelo cai de volta como neve (NASA).\n💍 O resto vai para o espaço e alimenta o anel E de Saturno (NASA).\n🌊 Debaixo da casca de gelo, Encélado esconde um oceano global de água salgada (NASA).\n🥶 Na superfície faz uns −201 °C (NASA; a Sky at Night fala em −198 °C).\n🎁 O \"presente de Natal\" é brincadeira nossa 😄\n\nQuem aí quer brincar na neve do Encélado? Deixa um like pra ele! 🥹 E você: teria coragem de pisar nessa neve? 👇\n\nFontes: NASA (\"Enceladus\", science.nasa.gov/saturn/moons/enceladus); NASA (\"Cassini at Enceladus\", science.nasa.gov/mission/cassini/science/enceladus); BBC Sky at Night Magazine (\"Enceladus facts\").\n#ciencia #espaco #saturno #encelado #neve #natal #astronomia #curiosidades #shorts #ese",
+  "thumb_arte": "conversa_encelado",
+  "thumb_texto": "A BOLA DE NEVE|DE SATURNO",
+  "cenas": [
+   {
+    "fala": "Saturno",
+    "narracao": "Encélado! Você é a bola de neve do Sistema Solar?",
+    "quadro": "conversa",
+    "modo": "aberto",
+    "astros": [
+     [
+      "saturno",
+      290,
+      780,
+      150,
+      "choque",
+      [
+       0.6,
+       0.4
+      ]
+     ],
+     [
+      "encelado_jatos",
+      760,
+      1010,
+      170,
+      "feliz",
+      [
+       -0.6,
+       -0.4
+      ]
+     ]
+    ],
+    "titulo": "A BOLA DE NEVE DE SATURNO",
+    "pilula": "fica até o fim: de onde vem a neve",
+    "cor": "ciano",
+    "deriva": [
+     0,
+     0
+    ],
+    "fortes": [
+     "neve"
+    ],
+    "gorro": true,
+    "ceu_tema": "gelo",
+    "impacto": true,
+    "thumb": true,
+    "neve": "agua"
+   },
+   {
+    "fala": "Encélado",
+    "narracao": "Sou! E a mais branquinha de todas!",
+    "quadro": "conversa",
+    "expr": "feliz",
+    "olhar": [
+     -0.3,
+     0.1
+    ],
+    "fortes": [
+     "branquinha"
+    ],
+    "gorro": true,
+    "ceu_tema": "gelo"
+   },
+   {
+    "fala": "Encélado",
+    "narracao": "Eu tenho a superfície mais branca do Sistema Solar.",
+    "quadro": "conversa",
+    "modo": "aberto",
+    "astros": [
+     [
+      "encelado",
+      540,
+      900,
+      240,
+      "feliz",
+      [
+       0,
+       0.3
+      ]
+     ]
+    ],
+    "titulo": "A MAIS BRANCA DE TODAS",
+    "pilula": "a que mais reflete a luz do Sol",
+    "cor": "ciano",
+    "deriva": [
+     0,
+     0
+    ],
+    "fortes": [
+     "branca"
+    ],
+    "gorro": true,
+    "ceu_tema": "gelo"
+   },
+   {
+    "fala": "Encélado",
+    "narracao": "E olha que eu só tenho uns 500 quilômetros!",
+    "quadro": "conversa",
+    "modo": "aberto",
+    "astros": [
+     [
+      "saturno",
+      290,
+      780,
+      150,
+      "choque",
+      [
+       0.6,
+       0.4
+      ]
+     ],
+     [
+      "encelado",
+      760,
+      1010,
+      170,
+      "malicia",
+      [
+       -0.6,
+       -0.4
+      ]
+     ]
+    ],
+    "titulo": "500 KM",
+    "pilula": "de um lado ao outro",
+    "cor": "amarelo",
+    "deriva": [
+     0,
+     0
+    ],
+    "fortes": [
+     "500"
+    ],
+    "gorro": true,
+    "ceu_tema": "gelo"
+   },
+   {
+    "fala": "Saturno",
+    "narracao": "Quem aí quer brincar na neve do Encélado? Deixa um like pra ele!",
+    "quadro": "conversa",
+    "expr": "feliz",
+    "olhar": [
+     0,
+     0.6
+    ],
+    "fortes": [
+     "like"
+    ],
+    "gorro": true,
+    "ceu_tema": "gelo"
+   },
+   {
+    "fala": "Encélado",
+    "narracao": "O meu segredo: jatos de gelo saindo do meu polo sul!",
+    "quadro": "conversa",
+    "modo": "aberto",
+    "astros": [
+     [
+      "encelado_jatos",
+      540,
+      900,
+      240,
+      "malicia",
+      [
+       0,
+       0.3
+      ]
+     ]
+    ],
+    "titulo": "JATOS DE GELO",
+    "pilula": "água e gelo voando pro espaço",
+    "cor": "amarelo",
+    "deriva": [
+     0,
+     0
+    ],
+    "fortes": [
+     "jatos"
+    ],
+    "gorro": true,
+    "ceu_tema": "gelo"
+   },
+   {
+    "fala": "Encélado",
+    "narracao": "Eles saem de rachaduras que chamam de listras de tigre.",
+    "quadro": "conversa",
+    "modo": "aberto",
+    "astros": [
+     [
+      "encelado_jatos",
+      540,
+      900,
+      240,
+      "fala",
+      [
+       0,
+       0.5
+      ]
+     ]
+    ],
+    "titulo": "LISTRAS DE TIGRE",
+    "pilula": "4 rachaduras de uns 135 km cada",
+    "cor": "ciano",
+    "deriva": [
+     0,
+     0
+    ],
+    "fortes": [
+     "tigre"
+    ],
+    "gorro": true,
+    "ceu_tema": "gelo"
+   },
+   {
+    "fala": "Encélado",
+    "narracao": "E quase tudo cai de volta em mim... como neve!",
+    "quadro": "conversa",
+    "modo": "aberto",
+    "astros": [
+     [
+      "encelado",
+      540,
+      900,
+      240,
+      "feliz",
+      [
+       0,
+       0.3
+      ]
+     ]
+    ],
+    "titulo": "VIRA NEVE",
+    "pilula": "a maior parte do gelo cai de volta",
+    "cor": "ciano",
+    "deriva": [
+     0,
+     0
+    ],
+    "fortes": [
+     "neve"
+    ],
+    "gorro": true,
+    "ceu_tema": "gelo",
+    "neve": "agua"
+   },
+   {
+    "fala": "Saturno",
+    "narracao": "E o gelo que não cai?",
+    "quadro": "conversa",
+    "expr": "choque",
+    "olhar": [
+     0.4,
+     0.2
+    ],
+    "fortes": [
+     "não"
+    ],
+    "gorro": true,
+    "ceu_tema": "gelo"
+   },
+   {
+    "fala": "Encélado",
+    "narracao": "Vai pro seu anel E. É o meu presente de Natal pra você!",
+    "quadro": "conversa",
+    "modo": "aberto",
+    "astros": [
+     [
+      "saturno",
+      290,
+      780,
+      150,
+      "feliz",
+      [
+       0.6,
+       0.4
+      ]
+     ],
+     [
+      "encelado_jatos",
+      760,
+      1010,
+      170,
+      "feliz",
+      [
+       -0.6,
+       -0.4
+      ]
+     ]
+    ],
+    "titulo": "O ANEL E DE SATURNO",
+    "pilula": "feito com o gelo dos jatos",
+    "cor": "vermelho",
+    "deriva": [
+     0,
+     0
+    ],
+    "fortes": [
+     "presente"
+    ],
+    "gorro": true,
+    "ceu_tema": "gelo"
+   },
+   {
+    "fala": "Encélado",
+    "narracao": "E embaixo do gelo, eu escondo um oceano de água salgada.",
+    "quadro": "conversa",
+    "modo": "aberto",
+    "astros": [
+     [
+      "encelado",
+      540,
+      900,
+      240,
+      "malicia",
+      [
+       0,
+       0.3
+      ]
+     ]
+    ],
+    "titulo": "OCEANO ESCONDIDO",
+    "pilula": "debaixo da casca de gelo",
+    "cor": "ciano",
+    "deriva": [
+     0,
+     0
+    ],
+    "fortes": [
+     "oceano"
+    ],
+    "gorro": true,
+    "ceu_tema": "gelo"
+   },
+   {
+    "fala": "Encélado",
+    "narracao": "Só não esquece o casaco: aqui faz uns 201 graus abaixo de zero.",
+    "quadro": "conversa",
+    "modo": "aberto",
+    "astros": [
+     [
+      "encelado",
+      540,
+      900,
+      240,
+      "tedio",
+      [
+       0,
+       0.3
+      ]
+     ]
+    ],
+    "titulo": "−201 °C",
+    "pilula": "na superfície",
+    "cor": "ciano",
+    "deriva": [
+     0,
+     0
+    ],
+    "fortes": [
+     "201"
+    ],
+    "gorro": true,
+    "ceu_tema": "gelo",
+    "neve": "agua"
+   },
+   {
+    "fala": "Saturno",
+    "narracao": "E você: teria coragem de pisar nessa neve?",
+    "quadro": "conversa",
+    "expr": "feliz",
+    "olhar": [
+     0,
+     0.5
+    ],
+    "fortes": [
+     "neve"
+    ],
+    "gorro": true,
+    "ceu_tema": "gelo"
+   }
+  ]
+ },
+ "thumb_reaplicada": false
+}

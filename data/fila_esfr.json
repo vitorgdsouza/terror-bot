@@ -1,15 +1,6 @@
 {
  "itens": [
   {
-   "run_id": "50493355920",
-   "titulo": "E se Saturno descobrisse a bola de neve do Sistema Solar?",
-   "titulo_youtube": "Essa LUA é uma BOLA DE NEVE gigante? ❄️🪐 #shorts #natal",
-   "legenda": "Saturno perguntou ao Encélado se ele é a bola de neve do Sistema Solar… e ele ainda deu um presente de Natal pro Saturno 🥹❄️🪐\n\n⚪ Encélado, uma das luas de Saturno, tem a superfície mais branca e que mais reflete luz do Sistema Solar (NASA).\n📏 Tem uns 500 km de um lado ao outro (NASA; Sky at Night).\n💨 Do polo sul saem jatos de vapor d'água e gelo, de rachaduras quentinhas chamadas \"listras de tigre\" (NASA). São 4 rachaduras de uns 135 km cada (NASA Cassini). A sonda Cassini descobriu os jatos em 2005 (NASA).\n❄️ A maior parte do gelo cai de volta como neve (NASA).\n💍 O resto vai para o espaço e alimenta o anel E de Saturno (NASA).\n🌊 Debaixo da casca de gelo, Encélado esconde um oceano global de água salgada (NASA).\n🥶 Na superfície faz uns −201 °C (NASA; a Sky at Night fala em −198 °C).\n🎁 O \"presente de Natal\" é brincadeira nossa 😄\n\nQuem aí quer brincar na neve do Encélado? Deixa um like pra ele! 🥹 E você: teria coragem de pisar nessa neve? 👇\n\nFontes: NASA (\"Enceladus\", science.nasa.gov/saturn/moons/enceladus); NASA (\"Cassini at Enceladus\", science.nasa.gov/mission/cassini/science/enceladus); BBC Sky at Night Magazine (\"Enceladus facts\").\n#ciencia #espaco #saturno #encelado #neve #natal #astronomia #curiosidades #shorts #ese",
-   "tipo": "historia",
-   "adicionado": "2026-12-19 10:40",
-   "roteiro": "roteiros/esfr/esfr_83_encelado_neve.json"
-  },
-  {
    "run_id": "50494222621",
    "titulo": "E se a Terra contasse que a casa do Papai Noel não tem chão?",
    "titulo_youtube": "O POLO NORTE não tem CHÃO? 🎅🧊 #shorts #natal",
@@ -902,6 +893,16 @@
    "roteiro": "roteiros/esfr/esfr_76_ceres_conversa.json",
    "postado_em": "2026-12-20 19:17",
    "obs": "AGENDADO direto no YouTube (id SmTOsyJJCJY) para 20/12 16h17 de Brasília (19:17Z), pelo run 50644983319"
+  },
+  {
+   "run_id": "50493355920",
+   "titulo": "E se Saturno descobrisse a bola de neve do Sistema Solar?",
+   "titulo_youtube": "Essa LUA é uma BOLA DE NEVE gigante? ❄️🪐 #shorts #natal",
+   "legenda": "Saturno perguntou ao Encélado se ele é a bola de neve do Sistema Solar… e ele ainda deu um presente de Natal pro Saturno 🥹❄️🪐\n\n⚪ Encélado, uma das luas de Saturno, tem a superfície mais branca e que mais reflete luz do Sistema Solar (NASA).\n📏 Tem uns 500 km de um lado ao outro (NASA; Sky at Night).\n💨 Do polo sul saem jatos de vapor d'água e gelo, de rachaduras quentinhas chamadas \"listras de tigre\" (NASA). São 4 rachaduras de uns 135 km cada (NASA Cassini). A sonda Cassini descobriu os jatos em 2005 (NASA).\n❄️ A maior parte do gelo cai de volta como neve (NASA).\n💍 O resto vai para o espaço e alimenta o anel E de Saturno (NASA).\n🌊 Debaixo da casca de gelo, Encélado esconde um oceano global de água salgada (NASA).\n🥶 Na superfície faz uns −201 °C (NASA; a Sky at Night fala em −198 °C).\n🎁 O \"presente de Natal\" é brincadeira nossa 😄\n\nQuem aí quer brincar na neve do Encélado? Deixa um like pra ele! 🥹 E você: teria coragem de pisar nessa neve? 👇\n\nFontes: NASA (\"Enceladus\", science.nasa.gov/saturn/moons/enceladus); NASA (\"Cassini at Enceladus\", science.nasa.gov/mission/cassini/science/enceladus); BBC Sky at Night Magazine (\"Enceladus facts\").\n#ciencia #espaco #saturno #encelado #neve #natal #astronomia #curiosidades #shorts #ese",
+   "tipo": "historia",
+   "adicionado": "2026-12-19 10:40",
+   "roteiro": "roteiros/esfr/esfr_83_encelado_neve.json",
+   "postado_em": "2026-12-20 19:17"
   }
  ]
 }
