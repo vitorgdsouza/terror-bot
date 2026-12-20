@@ -1526,7 +1526,7 @@ def _extras_aberto(img: Image.Image, cena: dict, t: float, dur: float) -> None:
         txt = f"{int(total * g):,}".replace(",", ".") + " TERRAS"
         d.text((W / 2 - fnt.getlength(txt) / 2, ay - aR - 130), txt, font=fnt, fill=(255, 214, 60, 255), stroke_width=7, stroke_fill=(0, 0, 0, 255))
     if cena.get("seta_quente"):                            # termômetro de altura: seta subindo "MAIS QUENTE" (Plutão: ar esquenta com a altura)
-        x0 = cena["seta_quente"] if isinstance(cena["seta_quente"], (int, float)) and not isinstance(cena["seta_quente"], bool) else W * 0.86
+        x0 = cena["seta_quente"] if isinstance(cena["seta_quente"], (int, float)) and not isinstance(cena["seta_quente"], bool) else W * 0.80
         g = min(1.0, t / max(0.4, dur * 0.5))
         y1, y0 = H * 0.31, H * 0.62
         ym = y0 - (y0 - y1) * g
@@ -1537,7 +1537,7 @@ def _extras_aberto(img: Image.Image, cena: dict, t: float, dur: float) -> None:
         d.polygon([(x0 - 48, ym + 10), (x0 + 48, ym + 10), (x0, ym - 60)], fill=(255, 90, 50, 255))
         fnt = ImageFont.truetype(str(FONTE), 64)
         for i, ch in enumerate(("+ QUENTE",)):
-            d.text((min(W - 24 - fnt.getlength(ch), x0 - fnt.getlength(ch) / 2), ym - 120), ch, font=fnt, fill=(255, 120, 70, 255), stroke_width=5, stroke_fill=(0, 0, 0, 255))
+            d.text((min(W - 110 - fnt.getlength(ch), x0 - fnt.getlength(ch) / 2), ym - 120), ch, font=fnt, fill=(255, 120, 70, 255), stroke_width=5, stroke_fill=(0, 0, 0, 255))
     if cena.get("pedra"):
         x0, y0, x1, y1 = cena["pedra"]
         x, y = x0 + (x1 - x0) * u, y0 + (y1 - y0) * u
