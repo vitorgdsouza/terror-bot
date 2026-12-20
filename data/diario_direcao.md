@@ -1449,3 +1449,11 @@
   - Virada não pode ser só falada: o que a narração revela tem que estar na imagem.
   - Título com molde repetido derruba até vídeo que segura bem (Sótão). Verbo novo no gato a cada título.
 - **Para a rodada das 07h23 de amanhã:** 1) agendar Embrulho (manhã) e Pisca-Pisca (tarde) cedo; 2) produzir **qui 24/12** (isca + história, véspera de Natal); 3) ver a largada da Ceia 1997 (< 300 no 1º dia = Véspera 1998 sai sem selo de série); 4) pedir ao Diretor de Arte um rosto novo de olho mágico se o recurso continuar.
+
+## 20/12 (10h53): rodada de produção (Revisor + Publicador)
+- **Revisor:** nenhum render novo de terror para conferir. Os renders de hoje (Fita da Porta 1995, run 50615604080, e Protocolo da Campainha, run 50616138059) já foram conferidos às 07h23 e estão na fila (nº 93 e 94). Os runs seguintes do `refazer-video.yml` (12h56 a 13h26 UTC) são todos do outro canal; não mexi neles. Nada rodando. Os nº 54, 71, 73 e 82 são renders antigos que outros substituíram. O nº 29 (longo) segue "renderizando" só no registro (saiu em 11/12).
+- **Vetos do Vitor:** nenhum (nada com status "refazer").
+- **Publicador:** as faixas de hoje já estão agendadas (Babá Eletrônica 11h47; A Fita da Ceia, 1997 18h47). A fila tem 6 itens e cobre seg 21 a qua 23/12 (Embrulho + Pisca-Pisca; Telefone + Véspera 1998; Porta + Campainha). Não há roteiro pendente nem aprovado sem render.
+- **Mesa do Gerente:** sem mudança (nada entrou na fila nesta rodada).
+- **Aviso no Telegram:** não precisou.
+- **Para a rodada das 07h23 de amanhã:** segue o plano (agendar Embrulho e Pisca-Pisca cedo; produzir qui 24/12, isca + história de véspera de Natal; ver a largada da Ceia 1997; rosto novo de olho mágico com o Diretor de Arte).
