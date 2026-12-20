@@ -1,5 +1,5 @@
 {
- "proximo": 91,
+ "proximo": 92,
  "itens": [
   {
    "id": 1,
@@ -1440,6 +1440,22 @@
    "motivo": "",
    "criado": "2026-12-19 11:33",
    "decidido": "2026-12-19 11:34"
+  },
+  {
+   "id": 91,
+   "tipo": "roteiro",
+   "agente": "Roteirista",
+   "titulo": "Fita da Porta 1995",
+   "arquivo": "roteiros/iscas/isca_30_porta.json",
+   "run_id": "",
+   "resumo": "Isca VHS de qua 23/12 11h47 (Fita da Porta 1995): a gata se arrepia na porta, a campainha toca 2x sem ninguém, a gata olha pro teto e a Pisadeira está no telhado (esp_pisadeira); virada: os braços dela alcançam a campainha. Gata ilesa no colo; Natal só pelo carimbo DEZ 23 1995; puxa o Protocolo da Campainha das 18h47.",
+   "titulo_youtube": "A gata se arrepiou na porta... a campainha tocou duas vezes e lá fora não tinha ninguém 📼 #shorts",
+   "legenda": "Fita caseira, 23 de dezembro de 1995 (história de ficção). A gata se arrepiou colada na porta da frente. A campainha tocou, e lá fora não tinha ninguém. Tocou de novo. Aí a gata recuou e olhou pro teto: alguma coisa andava no telhado. Ela pulou no meu colo e ficou bem. Só na fita dá pra entender: os braços daquilo alcançavam a campainha lá de cima. Hoje às 18h47: o Protocolo da Campainha. Você abriria? 👇 #analoghorror #vhs #foundfootage #terror #gato #natal",
+   "tipo_video": "isca",
+   "status": "pendente",
+   "motivo": "",
+   "criado": "2026-12-20 10:35",
+   "decidido": ""
   }
  ]
 }
