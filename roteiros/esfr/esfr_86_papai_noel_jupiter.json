@@ -1,0 +1,351 @@
+{
+ "formato": "voce",
+ "paleta": "ciencia",
+ "parte": "E SE...",
+ "tipo": "conversa",
+ "serie": "Os astros conversam",
+ "clima": "curioso",
+ "voz": "Puck",
+ "estilo_dialogo": "conversa",
+ "legenda_topo": true,
+ "canal": "esfr",
+ "trilha": "propria",
+ "trilha_volume": 0.22,
+ "tomadas": 2,
+ "gorro": true,
+ "ceu_tema": "padrao",
+ "falantes": {
+  "Júpiter": "Charon",
+  "Marte": "Fenrir"
+ },
+ "trilha_estilo": "orbita",
+ "titulo": "E se Júpiter contasse quanto o Papai Noel pesaria lá?",
+ "titulo_youtube": "Quanto o PAPAI NOEL pesaria em JÚPITER? 🎅🪐 #shorts #natal",
+ "thumb_arte": "conversa_papai_noel_jupiter",
+ "thumb_texto": "O PAPAI NOEL|EM JÚPITER?",
+ "legenda_post": "O Marte perguntou se o Papai Noel passa em Júpiter… e o Júpiter avisou que lá ele ia ficar bem mais pesado 🎅🪐\n\n⚖️ A gravidade de Júpiter é cerca de 2,4 vezes a da Terra (Caltech/IPAC Cool Cosmos; Smithsonian; Planetary Society). A ESA arredonda para 2,5 vezes.\n🎅 Quem pesa 100 kg aqui pesaria 240 kg lá (Smithsonian, How Things Fly).\n🌍 Júpiter é tão grande que caberiam mais de 1.300 Terras dentro dele: a ESA diz 1.321; a Planetary Society, 1.431.\n⏱️ O dia de Júpiter dura quase 10 horas: 9,93 h (ESA; Planetary Society).\n🌪️ A Grande Mancha Vermelha é uma tempestade maior que a Terra, com ventos de até 680 km/h (ESA), e existe há pelo menos 200 anos (Planetary Society).\n🎄 Papai Noel visitando Júpiter é brincadeira nossa 😄\n\nQuem aí tem dó do Papai Noel? Deixa um like! 🎅 E você: encarava um Natal em Júpiter? 👇\n\nFontes: Caltech/IPAC Cool Cosmos (\"How strong is the gravity on Jupiter?\"); Smithsonian National Air and Space Museum (How Things Fly, \"What is the gravity on Jupiter compared to Earth?\"); ESA (\"Facts about Jupiter\"); The Planetary Society (\"Jupiter\").\n#ciencia #jupiter #espaco #natal #papainoel #gravidade #astronomia #curiosidades #shorts #ese",
+ "cenas": [
+  {
+   "fala": "Júpiter",
+   "narracao": "Marte, se o Papai Noel vier aqui, ele vai pesar mais que o dobro!",
+   "quadro": "conversa",
+   "modo": "aberto",
+   "astros": [
+    [
+     "jupiter",
+     620,
+     800,
+     230,
+     "malicia",
+     [
+      -0.6,
+      -0.3
+     ]
+    ],
+    [
+     "marte",
+     190,
+     620,
+     105,
+     "choque",
+     [
+      0.6,
+      0.4
+     ]
+    ]
+   ],
+   "titulo": "PAPAI NOEL EM JÚPITER",
+   "pilula": "fica até o fim: o trenó ia sofrer",
+   "cor": "vermelho",
+   "deriva": [
+    0,
+    0
+   ],
+   "fortes": [
+    "dobro"
+   ],
+   "gorro": true,
+   "ceu_tema": "padrao",
+   "impacto": true,
+   "thumb": true
+  },
+  {
+   "fala": "Marte",
+   "narracao": "Mais que o dobro?! Por quê?",
+   "quadro": "conversa",
+   "expr": "choque",
+   "olhar": [
+    0.4,
+    -0.2
+   ],
+   "fortes": [
+    "dobro"
+   ],
+   "gorro": true,
+   "ceu_tema": "padrao"
+  },
+  {
+   "fala": "Júpiter",
+   "narracao": "Porque minha gravidade é umas 2,4 vezes a da Terra.",
+   "quadro": "conversa",
+   "modo": "aberto",
+   "astros": [
+    [
+     "jupiter",
+     540,
+     860,
+     260,
+     "fala",
+     [
+      0,
+      0.3
+     ]
+    ]
+   ],
+   "titulo": "2,4 VEZES",
+   "pilula": "a gravidade de Júpiter, comparada com a da Terra",
+   "cor": "amarelo",
+   "deriva": [
+    0,
+    0
+   ],
+   "fortes": [
+    "2,4"
+   ],
+   "gorro": true,
+   "ceu_tema": "padrao"
+  },
+  {
+   "fala": "Júpiter",
+   "narracao": "Quem pesa 100 quilos na Terra, aqui pesaria 240!",
+   "quadro": "conversa",
+   "modo": "aberto",
+   "astros": [
+    [
+     "jupiter",
+     620,
+     800,
+     230,
+     "feliz",
+     [
+      -0.6,
+      -0.3
+     ]
+    ],
+    [
+     "marte",
+     190,
+     620,
+     105,
+     "choque",
+     [
+      0.6,
+      0.4
+     ]
+    ]
+   ],
+   "titulo": "DE 100 PRA 240 KG",
+   "pilula": "o mesmo corpo, com outra gravidade",
+   "cor": "vermelho",
+   "deriva": [
+    0,
+    0
+   ],
+   "fortes": [
+    "240"
+   ],
+   "gorro": true,
+   "ceu_tema": "padrao",
+   "balanca": [
+    540,
+    1150,
+    100,
+    240
+   ]
+  },
+  {
+   "fala": "Marte",
+   "narracao": "Quem aí tem dó do Papai Noel? Deixa um like!",
+   "quadro": "conversa",
+   "expr": "feliz",
+   "olhar": [
+    0,
+    0.6
+   ],
+   "fortes": [
+    "like"
+   ],
+   "gorro": true,
+   "ceu_tema": "padrao"
+  },
+  {
+   "fala": "Júpiter",
+   "narracao": "E eu sou tão grande que caberiam mais de 1.300 Terras aqui dentro.",
+   "quadro": "conversa",
+   "modo": "aberto",
+   "astros": [
+    [
+     "jupiter",
+     540,
+     900,
+     270,
+     null
+    ]
+   ],
+   "titulo": "+1.300 TERRAS",
+   "pilula": "caberiam dentro de Júpiter",
+   "cor": "amarelo",
+   "deriva": [
+    0,
+    0
+   ],
+   "fortes": [
+    "1.300"
+   ],
+   "gorro": true,
+   "ceu_tema": "padrao",
+   "terrinhas": 1300
+  },
+  {
+   "fala": "Marte",
+   "narracao": "Mil e trezentas?! Ia ter chaminé pra caramba!",
+   "quadro": "conversa",
+   "expr": "choque",
+   "olhar": [
+    0.4,
+    -0.2
+   ],
+   "fortes": [
+    "chaminé"
+   ],
+   "gorro": true,
+   "ceu_tema": "padrao"
+  },
+  {
+   "fala": "Júpiter",
+   "narracao": "Mas ele ia correr: meu dia dura quase 10 horas.",
+   "quadro": "conversa",
+   "modo": "aberto",
+   "astros": [
+    [
+     "jupiter",
+     540,
+     860,
+     260,
+     "malicia",
+     [
+      0,
+      0.3
+     ]
+    ]
+   ],
+   "titulo": "QUASE 10 HORAS",
+   "pilula": "Júpiter dá uma volta em 9,93 horas",
+   "cor": "ciano",
+   "deriva": [
+    0,
+    0
+   ],
+   "fortes": [
+    "10"
+   ],
+   "gorro": true,
+   "ceu_tema": "padrao",
+   "fusos": true
+  },
+  {
+   "fala": "Júpiter",
+   "narracao": "E eu tenho uma tempestade maior que a Terra inteira!",
+   "quadro": "conversa",
+   "modo": "aberto",
+   "astros": [
+    [
+     "jupiter",
+     540,
+     860,
+     260,
+     "choque",
+     [
+      0,
+      0.3
+     ]
+    ]
+   ],
+   "titulo": "MAIOR QUE A TERRA",
+   "pilula": "a Grande Mancha Vermelha",
+   "cor": "vermelho",
+   "deriva": [
+    0,
+    0
+   ],
+   "fortes": [
+    "maior"
+   ],
+   "gorro": true,
+   "ceu_tema": "padrao",
+   "ventos": true
+  },
+  {
+   "fala": "Júpiter",
+   "narracao": "O vento nela chega a 680 quilômetros por hora!",
+   "quadro": "conversa",
+   "modo": "aberto",
+   "astros": [
+    [
+     "jupiter",
+     540,
+     860,
+     260,
+     "malicia",
+     [
+      0,
+      0.3
+     ]
+    ]
+   ],
+   "titulo": "680 KM/H",
+   "pilula": "o trenó ia sair voando",
+   "cor": "amarelo",
+   "deriva": [
+    0,
+    0
+   ],
+   "fortes": [
+    "680"
+   ],
+   "gorro": true,
+   "ceu_tema": "padrao",
+   "ventos": true
+  },
+  {
+   "fala": "Marte",
+   "narracao": "Melhor o trenó passar só aqui por mim!",
+   "quadro": "conversa",
+   "expr": "feliz",
+   "olhar": [
+    0.3,
+    -0.3
+   ],
+   "fortes": [
+    "trenó"
+   ],
+   "gorro": true,
+   "ceu_tema": "padrao"
+  },
+  {
+   "fala": "Júpiter",
+   "narracao": "E você: encarava um Natal em Júpiter, pesando mais que o dobro?",
+   "quadro": "conversa",
+   "expr": "feliz",
+   "olhar": [
+    0,
+    0.5
+   ],
+   "fortes": [
+    "dobro"
+   ],
+   "gorro": true,
+   "ceu_tema": "padrao"
+  }
+ ]
+}

@@ -1405,6 +1405,139 @@ def _extras_aberto(img: Image.Image, cena: dict, t: float, dur: float) -> None:
             for k in range(3):
                 r = aR * (0.2 + 0.5 * f) * (1 + k * 0.35)
                 d.ellipse((x1 - r, y1 - r, x1 + r, y1 + r), fill=(255, 220 - k * 50, 150 - k * 50, int((170 - k * 50) * f)))
+    if cena.get("arvores"):                                # pinheiros nascendo em volta do alto do 1º astro (as "árvores da Lua")
+        nA = int(cena["arvores"]) if isinstance(cena["arvores"], int) and not isinstance(cena["arvores"], bool) else 7
+        luzes = bool(cena.get("luzinhas"))                 # luzinhas de Natal piscando nos pinheiros
+        for k in range(nA):
+            ang = -math.pi / 2 + (k - (nA - 1) / 2) * (1.9 / max(1, nA - 1))
+            g = min(1.0, max(0.0, (t - k * 0.12) / max(0.4, dur * 0.45)))
+            g = 1 - (1 - g) ** 3
+            if g <= 0.01:
+                continue
+            ux, uy = math.cos(ang), math.sin(ang)
+            bx, by = ax + ux * aR * 0.97, ay + uy * aR * 0.97
+            Ht = aR * (0.46 + 0.08 * ((k * 7) % 3)) * g
+            Lw = Ht * 0.42
+            px, py = -uy, ux                               # perpendicular (largura)
+            d.line((bx, by, bx + ux * Ht * 0.25, by + uy * Ht * 0.25), fill=(110, 70, 40, 255), width=max(3, int(Lw * 0.22)))
+            for q in range(3):                             # 3 andares de folhas, do largo (embaixo) ao fino (em cima)
+                b0 = Ht * (0.18 + q * 0.24)
+                tp = Ht * (0.55 + q * 0.22)
+                w = Lw * (1.0 - q * 0.25)
+                verde = (30 + q * 12, 120 + q * 18, 60 + q * 8, 255)
+                d.polygon([(bx + ux * b0 + px * w, by + uy * b0 + py * w), (bx + ux * b0 - px * w, by + uy * b0 - py * w),
+                           (bx + ux * tp, by + uy * tp)], fill=verde)
+                d.line((bx + ux * b0 + px * w, by + uy * b0 + py * w, bx + ux * tp, by + uy * tp), fill=(20, 70, 40, 255), width=2)
+            if luzes and g > 0.8:
+                for q in range(5):
+                    s = 0.25 + q * 0.13
+                    off = (0.5 - ((q * 37) % 10) / 10) * Lw * (1.1 - s)
+                    lx, ly = bx + ux * Ht * s + px * off, by + uy * Ht * s + py * off
+                    on = (int(t * 4) + q + k) % 3 != 0
+                    cor = [(255, 70, 70), (255, 214, 40), (90, 200, 255)][(q + k) % 3]
+                    r = max(3, aR * 0.022)
+                    d.ellipse((lx - r, ly - r, lx + r, ly + r), fill=cor + ((255,) if on else (90,)))
+            if g >= 1 and luzes:                           # estrela no topo
+                sx_, sy_ = bx + ux * Ht * 1.0, by + uy * Ht * 1.0
+                r = aR * 0.05
+                d.polygon([(sx_ + math.cos(-math.pi / 2 + q * math.pi / 5) * (r if q % 2 == 0 else r * 0.45),
+                            sy_ + math.sin(-math.pi / 2 + q * math.pi / 5) * (r if q % 2 == 0 else r * 0.45)) for q in range(10)],
+                          fill=(255, 220, 60, 255))
+    if cena.get("sementes"):                               # a capsulinha com as sementes dando voltas no 1º astro (a Lua): [raio_x, raio_y, voltas]
+        rx_, ry_, vol = cena["sementes"]
+        for k in range(0, 360, 8):
+            d.arc((ax - rx_, ay - ry_, ax + rx_, ay + ry_), k, k + 4, fill=(255, 214, 60, 170), width=5)
+        ang = math.pi * 0.1 + 2 * math.pi * vol * min(1.0, t / max(0.4, dur * 0.9))
+        cx_, cy_ = ax + math.cos(ang) * rx_, ay + math.sin(ang) * ry_
+        atras = math.sin(ang) < 0 and abs(math.cos(ang)) * rx_ < aR * 0.95   # passa atrás do astro na metade de cima
+        if not atras:
+            dirx, diry = -math.sin(ang) * rx_, math.cos(ang) * ry_
+            nn = math.hypot(dirx, diry) or 1
+            dirx, diry = dirx / nn, diry / nn
+            s = 58
+            for k in range(6, 0, -1):                      # rastro
+                d.line((cx_, cy_, cx_ - dirx * s * (0.8 + k * 0.5), cy_ - diry * s * (0.8 + k * 0.5)), fill=(200, 230, 255, 30 + 14 * (6 - k)), width=6 + k * 2)
+            d.polygon([(cx_ + dirx * s, cy_ + diry * s), (cx_ - dirx * s * 0.6 - diry * s * 0.75, cy_ - diry * s * 0.6 + dirx * s * 0.75),
+                       (cx_ - dirx * s * 0.6 + diry * s * 0.75, cy_ - diry * s * 0.6 - dirx * s * 0.75)], fill=(215, 220, 230, 255), outline=(120, 130, 150, 255))
+            for q in range(4):                             # sementinhas brilhando em volta
+                a2 = t * 3 + q * math.pi / 2
+                ex_, ey_ = cx_ + math.cos(a2) * s * 1.3, cy_ + math.sin(a2) * s * 1.3
+                d.ellipse((ex_ - 14, ey_ - 9, ex_ + 14, ey_ + 9), fill=(170, 120, 60, 255), outline=(255, 230, 150, 255), width=2)
+    if cena.get("balanca"):                                # balança de banheiro com o número subindo: [x, y, de, até, "KG"]
+        bx, by, de, ate = cena["balanca"][:4]
+        un = cena["balanca"][4] if len(cena["balanca"]) > 4 else "KG"
+        g = min(1.0, max(0.0, (t - 0.2) / max(0.4, dur * 0.6)))
+        g = 1 - (1 - g) ** 2
+        val = de + (ate - de) * g
+        bw, bh = 300, 230
+        d.rounded_rectangle((bx - bw / 2 + 8, by - bh / 2 + 12, bx + bw / 2 + 8, by + bh / 2 + 12), radius=46, fill=(0, 0, 0, 110))
+        d.rounded_rectangle((bx - bw / 2, by - bh / 2, bx + bw / 2, by + bh / 2), radius=46, fill=(235, 238, 245, 255), outline=(150, 160, 180, 255), width=5)
+        d.rounded_rectangle((bx - bw * 0.36, by - bh * 0.36, bx + bw * 0.36, by - bh * 0.02), radius=14, fill=(25, 35, 45, 255))
+        fnt = ImageFont.truetype(str(FONTE), 56)
+        txt = f"{int(round(val))} {un}"
+        cor = (255, 80, 70, 255) if g > 0.97 and ate > de else (120, 255, 170, 255)
+        d.text((bx - fnt.getlength(txt) / 2, by - bh * 0.33), txt, font=fnt, fill=cor)
+        for q in (-1, 1):                                  # marcas dos pés
+            d.rounded_rectangle((bx + q * bw * 0.2 - 34, by + bh * 0.08, bx + q * bw * 0.2 + 34, by + bh * 0.4), radius=30, fill=(200, 205, 215, 255))
+    if cena.get("cumes"):                                  # serra no pé da tela com os picos ganhando geada branca (Plutão)
+        g = min(1.0, max(0.0, (t - 0.15) / max(0.4, dur * 0.7)))
+        rnd = random.Random(21)
+        base = H * 0.665
+        picos = [(x, base - rnd.uniform(170, 330)) for x in range(-60, W + 120, 150)]
+        cam = Image.new("RGBA", img.size, (0, 0, 0, 0))
+        dc = ImageDraw.Draw(cam)
+        for i, (x, y) in enumerate(picos):
+            larg = rnd.uniform(130, 190)
+            dc.polygon([(x - larg, base), (x, y), (x + larg, base)], fill=(92, 62, 52, 255))
+            dc.polygon([(x, y), (x + larg, base), (x + larg * 0.25, base)], fill=(66, 42, 38, 255))   # lado na sombra
+            if cena.get("cumes") != "sem_geada":
+                cap = (base - y) * (0.12 + 0.30 * g)       # a geada desce do pico conforme o tempo passa
+                f = cap / (base - y)
+                ponta = [(x - larg * f, y + cap), (x, y), (x + larg * f, y + cap)]
+                for q in range(4):                         # borda irregular
+                    ponta.insert(1, (x - larg * f * (1 - (q + 1) / 5), y + cap * (0.75 + 0.2 * ((q * 3) % 2))))
+                dc.polygon(ponta, fill=(240, 244, 255, 255))
+        dc.rectangle((0, base - 2, W, base + 40), fill=(70, 46, 40, 255))
+        for k in range(12):                                # névoa azulada no pé da serra (profundidade)
+            yy = base - 4 - k * 6
+            dc.rectangle((0, yy - 6, W, yy), fill=(150, 175, 215, int(60 * (1 - k / 12))))
+        img.alpha_composite(cam)
+        for k in range(14 if cena.get("cumes") != "sem_geada" else 0):   # brilhinhos da geada
+            x, y = picos[k % len(picos)]
+            a = (math.sin(t * 3 + k) + 1) / 2
+            r = 6 + 5 * a
+            d.line((x - r, y + 20, x + r, y + 20), fill=(255, 255, 255, int(220 * a * g)), width=3)
+            d.line((x, y + 20 - r, x, y + 20 + r), fill=(255, 255, 255, int(220 * a * g)), width=3)
+    if cena.get("terrinhas"):                              # Terrinhas enchendo o 1º astro (quantas cabem dentro), com o contador
+        total = int(cena["terrinhas"]) if not isinstance(cena["terrinhas"], bool) else 1300
+        g = min(1.0, max(0.0, (t - 0.15) / max(0.4, dur * 0.75)))
+        rnd = random.Random(13)
+        r = max(9, aR * 0.055)
+        pts = []
+        for k in range(900):
+            px_, py_ = rnd.uniform(-1, 1), rnd.uniform(-1, 1)
+            if px_ * px_ + py_ * py_ < 0.8:
+                pts.append((ax + px_ * aR, ay + py_ * aR))
+        pts.sort(key=lambda p: -p[1])                      # enchem de baixo para cima
+        for k, (x, y) in enumerate(pts[: int(len(pts) * g)]):
+            d.ellipse((x - r, y - r, x + r, y + r), fill=(40, 110, 230, 235), outline=(255, 255, 255, 120))
+            d.ellipse((x - r * 0.5, y - r * 0.4, x + r * 0.1, y + r * 0.3), fill=(70, 170, 80, 235))
+        fnt = ImageFont.truetype(str(FONTE), 92)
+        txt = f"{int(total * g):,}".replace(",", ".") + " TERRAS"
+        d.text((W / 2 - fnt.getlength(txt) / 2, ay - aR - 130), txt, font=fnt, fill=(255, 214, 60, 255), stroke_width=7, stroke_fill=(0, 0, 0, 255))
+    if cena.get("seta_quente"):                            # termômetro de altura: seta subindo "MAIS QUENTE" (Plutão: ar esquenta com a altura)
+        x0 = cena["seta_quente"] if isinstance(cena["seta_quente"], (int, float)) and not isinstance(cena["seta_quente"], bool) else W * 0.86
+        g = min(1.0, t / max(0.4, dur * 0.5))
+        y1, y0 = H * 0.31, H * 0.62
+        ym = y0 - (y0 - y1) * g
+        for k in range(30):
+            yy = y0 - (y0 - ym) * k / 30
+            f = k / 30
+            d.line((x0 - 22, yy, x0 + 22, yy), fill=(int(80 + 175 * f), int(160 - 60 * f), int(255 - 215 * f), 255), width=int((y0 - ym) / 30) + 2)
+        d.polygon([(x0 - 48, ym + 10), (x0 + 48, ym + 10), (x0, ym - 60)], fill=(255, 90, 50, 255))
+        fnt = ImageFont.truetype(str(FONTE), 64)
+        for i, ch in enumerate(("+ QUENTE",)):
+            d.text((min(W - 24 - fnt.getlength(ch), x0 - fnt.getlength(ch) / 2), ym - 120), ch, font=fnt, fill=(255, 120, 70, 255), stroke_width=5, stroke_fill=(0, 0, 0, 255))
     if cena.get("pedra"):
         x0, y0, x1, y1 = cena["pedra"]
         x, y = x0 + (x1 - x0) * u, y0 + (y1 - y0) * u

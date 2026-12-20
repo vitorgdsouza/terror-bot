@@ -392,6 +392,12 @@ def arte(r: dict, W: int = 1080, H: int = 1920) -> Image.Image:
         _conversa_encelado_thumb(img, W, H)
     elif tipo == "conversa_polo_norte":
         _conversa_polo_norte_thumb(img, W, H)
+    elif tipo == "conversa_arvores_lua":
+        _conversa_arvores_lua_thumb(img, W, H)
+    elif tipo == "conversa_papai_noel_jupiter":
+        _conversa_papai_noel_jupiter_thumb(img, W, H)
+    elif tipo == "conversa_plutao_neve":
+        _conversa_plutao_neve_thumb(img, W, H)
     elif tipo == "mar_leite":
         img = _mar_leite_thumb(img, W, H)
         d = ImageDraw.Draw(img)
@@ -3053,3 +3059,50 @@ def _conversa_polo_norte_thumb(img, W, H):
     _astro_gorro(img, "jupiter", int(W * 0.84), int(H * 0.30), int(W * 0.08), "choque", (-0.6, 0.5))
     d = ImageDraw.Draw(img, "RGBA")
     _numero_selo(d, W, H, "4.000 M", "EMBAIXO DO GELO, SÓ MAR", int(H * 0.73), int(H * 0.84))
+
+
+def _efeito_video(img, cena, t=9.0, dur=1.0):
+    """Reaproveita um efeito do plano aberto do vídeo (src/astros_falam.py) na thumb vertical (1080x1920)."""
+    from .astros_falam import _extras_aberto
+    _extras_aberto(img, dict(cena), t, dur)
+
+
+def _conversa_arvores_lua_thumb(img, W, H):
+    """"Os astros conversam" (as árvores da Lua): a Terra enorme em choque com pinheiros de luzinhas nascendo no alto,
+    a Lua de gorro contando, com a capsulinha das sementes dando a volta nela, a seta vermelha, UM número (1971) e o selo."""
+    R, cx, cy = int(W * 0.25), int(W * 0.42), int(H * 0.56)
+    _glow(img, cx, cy, R * 1.45, (120, 200, 140, 110))
+    _astro_com_rosto(img, "terra", cx, cy, R, "choque", (0.5, -0.4))
+    _efeito_video(img, {"astros": [["terra", cx, cy, R, None]], "arvores": 7, "luzinhas": True})
+    lx, ly, lr = int(W * 0.80), int(H * 0.33), int(W * 0.11)
+    _astro_gorro(img, "lua", lx, ly, lr, "malicia", (-0.6, 0.5))
+    _efeito_video(img, {"astros": [["lua", lx, ly, lr, None]], "sementes": [lr * 1.7, lr * 0.6, 1]}, t=0.62, dur=1.1)
+    d = ImageDraw.Draw(img, "RGBA")
+    _seta(d, int(W * 0.10), int(H * 0.30), int(cx - R * 0.55), int(cy - R * 1.05), larg=24)
+    _numero_selo(d, W, H, "1971", "ELAS DERAM A VOLTA NA LUA", int(H * 0.73), int(H * 0.84))
+
+
+def _conversa_papai_noel_jupiter_thumb(img, W, H):
+    """"Os astros conversam" (o Papai Noel em Júpiter): Júpiter enorme de gorro, com malícia, a balança de banheiro
+    gigante no vermelho, Marte pequeno de gorro em choque, a seta vermelha na balança, UM número (240 KG) e o selo."""
+    R, cx, cy = int(W * 0.27), int(W * 0.60), int(H * 0.47)
+    _glow(img, cx, cy, R * 1.45, (255, 190, 120, 110))
+    _astro_gorro(img, "jupiter", cx, cy, R, "malicia", (-0.6, 0.4))
+    _astro_gorro(img, "marte", int(W * 0.16), int(H * 0.33), int(W * 0.09), "choque", (0.6, 0.4))
+    _efeito_video(img, {"astros": [["jupiter", cx, cy, R, None]], "balanca": [int(W * 0.24), int(H * 0.62), 100, 240]})
+    d = ImageDraw.Draw(img, "RGBA")
+    _seta(d, int(W * 0.06), int(H * 0.47), int(W * 0.16), int(H * 0.58), larg=24)
+    _numero_selo(d, W, H, "240 KG", "MAIS QUE O DOBRO DO PESO", int(H * 0.73), int(H * 0.84))
+
+
+def _conversa_plutao_neve_thumb(img, W, H):
+    """"Os astros conversam" (neve em Plutão): Plutão enorme de gorro, com malícia, a serra de picos brancos embaixo,
+    a Terra pequena de gorro em choque, a seta vermelha num pico, UM número (4 KM) e o selo."""
+    R, cx, cy = int(W * 0.25), int(W * 0.60), int(H * 0.42)
+    _glow(img, cx, cy, R * 1.45, (200, 220, 255, 110))
+    _astro_gorro(img, "plutao", cx, cy, R, "malicia", (-0.6, 0.4))
+    _astro_gorro(img, "terra", int(W * 0.16), int(H * 0.33), int(W * 0.085), "choque", (0.6, 0.4))
+    _efeito_video(img, {"astros": [["plutao", cx, cy, R, None]], "cumes": True})
+    d = ImageDraw.Draw(img, "RGBA")
+    _seta(d, int(W * 0.08), int(H * 0.45), int(W * 0.17), int(H * 0.53), larg=24)
+    _numero_selo(d, W, H, "4 KM", "O BRANCO NÃO É NEVE: É METANO", int(H * 0.73), int(H * 0.84))
