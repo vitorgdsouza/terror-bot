@@ -28,7 +28,7 @@
     "#gato",
     "#natal"
   ],
-  "resumo": "Isca VHS caseira para qua 23/12 11h47 (Fitas de Natal); puxa o Protocolo da Campainha (18h47). Pauta 20/12, ideia A, com um ajuste: a pauta deixava a isca sem cena especial, mas a DIRECAO (padrão das iscas) pede uma no susto, então o 'teto' virou esp_pisadeira (a Pisadeira anda pelos telhados; fora da lista de evitar, última vez em 16/12). Título abre na gata com verbo novo ('se arrepiou'), sem hora, forma diferente da isca antiga 'Câmera da campainha'. Natal só pelo carimbo DEZ 23 1995 e pelo texto NATAL 1995, sem árvore. 1º quadro: a gata arrepiada colada na porta da frente (porta_entrada), carimbo 03:10. A campainha toca (som de campainha), lá fora ninguém (casa_fora, close na varanda), toca de novo. A gata recua e olha pro teto; esp_pisadeira em cima do telhado (som de passos, sem respiração/canto). A gata pula no colo do narrador, ilesa. Virada: os braços dela alcançavam a campainha lá de cima (casa_fora, close do telhado à varanda). Pergunta: Você abriria? + chamada do protocolo. porta_entrada 3x (1, 2, 4), casa_fora 2x (3, 8), demais 1x. 9 cenas, ~45 palavras, ritmo 1.6, alvo ~19 s. Quadro de prova local para a legenda.",
+  "resumo": "Isca VHS caseira para qua 23/12 11h47 (Fitas de Natal); puxa o Protocolo da Campainha (18h47). Pauta 20/12, ideia A, com um ajuste: a pauta deixava a isca sem cena especial, mas a DIRECAO (padrão das iscas) pede uma no susto, então o 'teto' virou esp_pisadeira (a Pisadeira anda pelos telhados; fora da lista de evitar, última vez em 16/12). Título abre na gata com verbo novo ('se arrepiou'), sem hora, forma diferente da isca antiga 'Câmera da campainha'. Natal só pelo carimbo DEZ 23 1995 e pelo texto NATAL 1995, sem árvore. 1º quadro: a gata arrepiada colada na porta da frente (porta_entrada), carimbo 03:10. A campainha toca (som de campainha), lá fora ninguém (casa_fora, close na varanda), toca de novo. A gata recua e olha pro teto; esp_pisadeira em cima do telhado (som de passos, sem respiração/canto). A gata pula no colo do narrador, ilesa. Virada: os braços dela alcançavam a campainha lá de cima (casa_fora, close do telhado à varanda). Pergunta: Você abriria? + chamada do protocolo. porta_entrada 3x (1, 2, 4), casa_fora 2x (3, 8), demais 1x. 9 cenas, ~45 palavras, ritmo 1.6, alvo ~19 s. Quadro de prova local para a legenda. Revisor 20/12: cena 5 com close na gata (foco) e passos rangendo no 'teto'; virada (cena 8) em close das garras da Pisadeira na beira do telhado (esp_pisadeira, foco), sem texto na tela por cima do rosto.",
   "cenas": [
     {
       "narracao": "A gata se arrepiou na porta.",
@@ -130,11 +130,15 @@
       "efeito": "luz_piscando",
       "som": {
         "busca": [
-          "low eerie drone hit",
-          "deep cinematic boom impact"
+          "footsteps wooden floor slow"
         ],
         "palavra": "teto"
-      }
+      },
+      "foco": [
+        0.38,
+        0.75,
+        1.6
+      ]
     },
     {
       "narracao": "Alguma coisa andava no telhado.",
@@ -171,17 +175,16 @@
     },
     {
       "narracao": "Os braços dela alcançavam a campainha lá de cima.",
-      "cenario": "casa_fora",
+      "cenario": "esp_pisadeira",
       "personagem": null,
       "foco": [
-        0.68,
         0.5,
-        2.0
+        0.42,
+        1.7
       ],
       "camera": "zoom_in",
       "efeito": "luz_piscando",
       "plano_unico": true,
-      "texto_tela": "03:12",
       "hora_fita": [
         3,
         12,

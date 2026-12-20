@@ -22,7 +22,7 @@
     "#gato",
     "#natal"
   ],
-  "resumo": "Protocolo para qua 23/12 18h47, puxado pela isca Fita da Porta 1995. Pauta 20/12, ideia A, com ajustes. Gato (protocolo com gato é o que converte), verbo novo no título ('fugir'), sem hora, 94 caracteres; diferente do Protocolo 3h17 (campainha da farmácia) e da isca antiga 'Câmera da campainha'. Natal só pela fala ('desejar feliz Natal' com a voz de alguém da casa) e por som de sininho, sem árvore; nada de canto (a busca de sons não entrega). Ameaça clara até ~5 s ('quem está na porta não é visita'). Regras: (1) olhe pelo olho mágico uma vez só: na primeira a varanda está vazia, na segunda ele está colado no vidro (esp_tiago_campainha, o rosto no olho mágico, sem nome; sombra 'cliente', cujo cânone é a campainha e o rosto diferente a cada noite); (2) se chamar o seu nome, não responda: ele só entra se alguém responder; (3) se desejar feliz Natal com a voz de alguém da casa, conte quem está dormindo: se ninguém faltar, a voz é dele (sensorial: contar). Parte mais importante (contradiz o instinto de pegar o bicho): não tire o gato do esconderijo; se a campainha parar e ele não sair, olhe pra onde ele olha: está olhando pra trás de você (o perigo já entrou). Fecho acusa e faz rever: 'Você acabou de olhar duas vezes' (o vídeo mostra o olho mágico na cena 4 e o rosto na 5). Gato nunca tocado nem ferido. 17 cenas, ~109 palavras, ritmo 1.15, alvo 45-48 s.",
+  "resumo": "Protocolo para qua 23/12 18h47, puxado pela isca Fita da Porta 1995. Pauta 20/12, ideia A, com ajustes. Gato (protocolo com gato é o que converte), verbo novo no título ('fugir'), sem hora, 94 caracteres; diferente do Protocolo 3h17 (campainha da farmácia) e da isca antiga 'Câmera da campainha'. Natal só pela fala ('desejar feliz Natal' com a voz de alguém da casa) e por som de sininho, sem árvore; nada de canto (a busca de sons não entrega). Ameaça clara até ~5 s ('quem está na porta não é visita'). Regras: (1) olhe pelo olho mágico uma vez só: na primeira a varanda está vazia, na segunda ele está colado no vidro (esp_tiago_campainha, o rosto no olho mágico, sem nome; sombra 'cliente', cujo cânone é a campainha e o rosto diferente a cada noite); (2) se chamar o seu nome, não responda: ele só entra se alguém responder; (3) se desejar feliz Natal com a voz de alguém da casa, conte quem está dormindo: se ninguém faltar, a voz é dele (sensorial: contar). Parte mais importante (contradiz o instinto de pegar o bicho): não tire o gato do esconderijo; se a campainha parar e ele não sair, olhe pra onde ele olha: está olhando pra trás de você (o perigo já entrou). Fecho acusa e faz rever: 'Você acabou de olhar duas vezes' (o vídeo mostra o olho mágico na cena 4 e o rosto na 5). Gato nunca tocado nem ferido. 17 cenas, ~109 palavras, ritmo 1.15, alvo 45-48 s. Revisor 20/12: a busca 'sleigh bells jingle' trouxe 'Ho Ho Ho, Merry Christmas!' (voz em inglês); trocado pelo sininho do cache (small bell jingle).",
   "cenas": [
     {
       "narracao": "Se o seu gato fugir quando a campainha tocar...",
@@ -120,8 +120,7 @@
       ],
       "som": {
         "busca": [
-          "sleigh bells jingle",
-          "small bell ringing"
+          "small bell jingle"
         ],
         "palavra": "Natal"
       }
