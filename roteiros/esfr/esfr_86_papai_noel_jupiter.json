@@ -103,7 +103,7 @@
     ]
    ],
    "titulo": "2,4 VEZES",
-   "pilula": "a gravidade de Júpiter, comparada com a da Terra",
+   "pilula": "comparada com a gravidade da Terra",
    "cor": "amarelo",
    "deriva": [
     0,
@@ -312,6 +312,38 @@
    ],
    "fortes": [
     "680"
+   ],
+   "gorro": true,
+   "ceu_tema": "padrao",
+   "ventos": true
+  },
+  {
+   "fala": "Júpiter",
+   "narracao": "E essa tempestade já dura pelo menos 200 anos.",
+   "quadro": "conversa",
+   "modo": "aberto",
+   "astros": [
+    [
+     "jupiter",
+     540,
+     860,
+     260,
+     "tedio",
+     [
+      0,
+      0.3
+     ]
+    ]
+   ],
+   "titulo": "+200 ANOS",
+   "pilula": "a tempestade que não para",
+   "cor": "vermelho",
+   "deriva": [
+    0,
+    0
+   ],
+   "fortes": [
+    "200"
    ],
    "gorro": true,
    "ceu_tema": "padrao",
