@@ -1,0 +1,232 @@
+{
+ "id": "ya8_GSXUjjQ",
+ "publicar_em": "2026-12-20T14:47:00Z",
+ "canal": "terror",
+ "roteiro": {
+  "titulo": "Babá Eletrônica 03:03",
+  "tipo": "isca",
+  "serie": "A Câmera do Pet",
+  "estilo": "vhs",
+  "pixel": 6,
+  "data_fita": "DEZ 20 2026",
+  "hora_fita": [
+   3,
+   3,
+   0
+  ],
+  "protagonista": "mulher",
+  "clima": "suspense",
+  "ritmo": 1.45,
+  "selo": "BABÁ 03:03",
+  "pergunta_thumb": "Você ia lá ver?",
+  "trilha": "dark ambient drone hum",
+  "trilha_volume": 0.45,
+  "final": true,
+  "titulo_youtube": "A gata encarava o armário do bebê às 3h03... então quem miou na babá eletrônica? 🐈 #shorts",
+  "legenda_post": "Babá eletrônica, 3h03 (história de ficção). O bebê dormia no nosso quarto. No quarto vazio dele, a gata encarava o armário entreaberto. Pela babá eletrônica veio um murmúrio grave, arrastado. O armário abriu mais um dedo, a gata soprou e fugiu (ela está bem). Aí a voz chamou meu nome. A gata estava no meu colo... então quem miou na babá depois? Hoje às 18h47: A Fita da Ceia, 1997. Você ia lá ver? 👇 #analoghorror #foundfootage #terror #gato #natal",
+  "hashtags": [
+   "#analoghorror",
+   "#foundfootage",
+   "#terror",
+   "#gato",
+   "#natal"
+  ],
+  "resumo": "Isca de câmera de cômodo (babá eletrônica, VHS/CFTV dentro da casa) para dom 20/12 11h47 (pauta 17/12: CAM Pet 71% e Porão 59% = bicho encarando um buraco da casa; Natal só pelo SOM, sem árvore, porque a CAM Sala com árvore fez 9). 1º quadro: a gata arrepiada encarando o vão preto do armário (cenário armario), carimbo BABÁ ELETRÔNICA | 03:03. Logo em seguida o berço vazio (o bebê dorme com os pais, nunca em risco). Pela babá alguém cantarola Noite Feliz (domínio público, só o som, sem letra); o armário abre mais um dedo (close no vão); a gata sopra e foge ilesa; susto em poco_sorriso num close só de breu, olhos e sorriso (o vão do armário), com som_especial false. A voz chama a dona pelo nome; virada: a gata está no colo dela... e um miado sai da babá no quarto vazio (imitador, tema mais forte do gênero). Fecha na mesma imagem do armário sem a gata (loop) com 'Você ia lá ver?'. Puxa A Fita da Ceia, 1997 (18h47). 9 cenas, ~52 palavras, ritmo 1.45, alvo ~21 s.",
+  "cenas": [
+   {
+    "narracao": "A gata encarava o armário do bebê.",
+    "cenario": "armario",
+    "personagem": null,
+    "gato": {
+     "acao": "assustado",
+     "posicao": "centro",
+     "tamanho": "medio"
+    },
+    "foco": [
+     0.52,
+     0.72,
+     1.25
+    ],
+    "camera": "parada",
+    "efeito": "luz_piscando",
+    "texto_tela": "BABÁ ELETRÔNICA | 03:03",
+    "som": {
+     "busca": [
+      "angry cat hiss growl",
+      "cat hissing"
+     ],
+     "palavra": "encarava"
+    }
+   },
+   {
+    "narracao": "O bebê dormia com a gente.",
+    "cenario": "quarto_crianca",
+    "personagem": null,
+    "foco": [
+     0.78,
+     0.6,
+     1.6
+    ],
+    "camera": "zoom_in",
+    "efeito": "luz_piscando",
+    "texto_tela": "QUARTO BEBÊ | 03:03",
+    "som": {
+     "busca": [
+      "eerie wind chime",
+      "small bell jingle"
+     ],
+     "palavra": "bebê"
+    }
+   },
+   {
+    "narracao": "Pela babá, alguém cantarolou Noite Feliz.",
+    "cenario": "quarto_crianca",
+    "personagem": null,
+    "foco": [
+     0.4,
+     0.45,
+     1.5
+    ],
+    "camera": "zoom_in",
+    "efeito": "luz_piscando",
+    "texto_tela": "ÁUDIO ON | 03:03",
+    "som": {
+     "busca": [
+      "creepy humming",
+      "woman humming lullaby",
+      "music box lullaby"
+     ],
+     "palavra": "cantarolou"
+    }
+   },
+   {
+    "narracao": "O armário abriu mais um dedo.",
+    "cenario": "armario",
+    "personagem": null,
+    "foco": [
+     0.57,
+     0.48,
+     2.2
+    ],
+    "camera": "zoom_in",
+    "efeito": "luz_piscando",
+    "texto_tela": "03:04",
+    "som": {
+     "busca": [
+      "door creak",
+      "slow door creak"
+     ],
+     "palavra": "abriu"
+    }
+   },
+   {
+    "narracao": "A gata soprou e fugiu.",
+    "cenario": "corredor",
+    "personagem": null,
+    "gato": {
+     "acao": "assustado",
+     "posicao": "centro",
+     "tamanho": "perto"
+    },
+    "camera": "zoom_in",
+    "texto_tela": "CORREDOR | 03:04",
+    "som": {
+     "busca": [
+      "cat hiss",
+      "cat hissing"
+     ],
+     "palavra": "soprou"
+    },
+    "foco": [
+     0.5,
+     0.78,
+     1.4
+    ]
+   },
+   {
+    "narracao": "No escuro, um sorriso.",
+    "cenario": "poco_sorriso",
+    "personagem": null,
+    "foco": [
+     0.555,
+     0.7,
+     4.6
+    ],
+    "camera": "zoom_in",
+    "efeito": "tremor",
+    "thumb": true,
+    "pausa_extra": 0.4,
+    "som": {
+     "busca": "horror stinger hit",
+     "palavra": "sorriso"
+    },
+    "som_especial": false
+   },
+   {
+    "narracao": "Chamou meu nome.",
+    "cenario": "quarto_porta_fechada",
+    "personagem": null,
+    "foco": [
+     0.5,
+     0.55,
+     2.0
+    ],
+    "camera": "zoom_in",
+    "efeito": "luz_piscando",
+    "texto_tela": "03:04",
+    "som": {
+     "busca": [
+      "creepy whisper",
+      "woman whisper creepy"
+     ],
+     "palavra": "nome"
+    }
+   },
+   {
+    "narracao": "A gata estava no meu colo.",
+    "cenario": "quarto",
+    "personagem": {
+     "pose": "com_gato",
+     "acao": "tremendo",
+     "posicao": "centro",
+     "tamanho": "perto"
+    },
+    "camera": "zoom_in",
+    "efeito": "tremor",
+    "som": {
+     "busca": [
+      "cat purring"
+     ],
+     "palavra": "colo"
+    }
+   },
+   {
+    "narracao": "Então quem miou? Você ia lá ver?",
+    "cenario": "armario",
+    "personagem": null,
+    "foco": [
+     0.52,
+     0.72,
+     1.25
+    ],
+    "camera": "parada",
+    "efeito": "luz_piscando",
+    "texto_tela": "VOCÊ IA LÁ VER?",
+    "corte_preto": true,
+    "hora_fita": [
+     3,
+     5,
+     0
+    ],
+    "som": {
+     "busca": [
+      "cat meow echo",
+      "cat meow at night"
+     ],
+     "palavra": "miou"
+    }
+   }
+  ]
+ },
+ "thumb_reaplicada": false
+}
