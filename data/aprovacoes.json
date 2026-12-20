@@ -1,5 +1,5 @@
 {
- "proximo": 94,
+ "proximo": 95,
  "itens": [
   {
    "id": 1,
@@ -1488,6 +1488,22 @@
    "motivo": "",
    "criado": "2026-12-20 11:00",
    "decidido": "2026-12-20 11:01"
+  },
+  {
+   "id": 94,
+   "tipo": "video",
+   "agente": "Publicador",
+   "titulo": "Protocolo da Campainha",
+   "arquivo": "roteiros/protocolo_14_campainha.json",
+   "run_id": "50616138059",
+   "resumo": "Revisor passou na refação 1: 48 s, Enceladus alerta 99%, esp_tiago_campainha no olho mágico, sininho no lugar do Ho Ho Ho, gato nunca tocado. Faixa: qua 23/12 18h47.",
+   "titulo_youtube": "Se o seu gato fugir quando a campainha tocar... não olhe pelo olho mágico duas vezes 🐈 #shorts",
+   "legenda": "Protocolo da Campainha (história de ficção). Se o seu gato fugir pra debaixo do sofá quando a campainha tocar de madrugada, quem está na porta não é visita. Olhe pelo olho mágico uma vez só. Se ele chamar o seu nome, não responda. Se ele desejar feliz Natal com a voz de alguém da casa, conte quem está dormindo. E não tire o gato do esconderijo: se ele não sair, olhe pra onde ele olha. Quantas vezes você olhou? 👇 #analoghorror #protocolo #terror #gato #natal",
+   "tipo_video": "protocolo",
+   "status": "pendente",
+   "motivo": "",
+   "criado": "2026-12-20 11:01",
+   "decidido": ""
   }
  ]
 }
