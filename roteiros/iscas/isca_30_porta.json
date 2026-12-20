@@ -1,0 +1,215 @@
+{
+  "titulo": "Fita da Porta 1995",
+  "tipo": "isca",
+  "serie": "Fitas de Natal",
+  "estilo": "vhs",
+  "pixel": 6,
+  "data_fita": "DEZ 23 1995",
+  "hora_fita": [
+    3,
+    10,
+    0
+  ],
+  "protagonista": null,
+  "clima": "suspense",
+  "ritmo": 1.6,
+  "selo": "VHS NATAL 1995",
+  "pergunta_thumb": "Você abriria?",
+  "trilha": "dark ambient drone hum",
+  "trilha_volume": 0.45,
+  "final": true,
+  "titulo_youtube": "A gata se arrepiou na porta... a campainha tocou duas vezes e lá fora não tinha ninguém 📼 #shorts",
+  "legenda_post": "Fita caseira, 23 de dezembro de 1995 (história de ficção). A gata se arrepiou colada na porta da frente. A campainha tocou, e lá fora não tinha ninguém. Tocou de novo. Aí a gata recuou e olhou pro teto: alguma coisa andava no telhado. Ela pulou no meu colo e ficou bem. Só na fita dá pra entender: os braços daquilo alcançavam a campainha lá de cima. Hoje às 18h47: o Protocolo da Campainha. Você abriria? 👇 #analoghorror #vhs #foundfootage #terror #gato #natal",
+  "hashtags": [
+    "#analoghorror",
+    "#vhs",
+    "#foundfootage",
+    "#terror",
+    "#gato",
+    "#natal"
+  ],
+  "resumo": "Isca VHS caseira para qua 23/12 11h47 (Fitas de Natal); puxa o Protocolo da Campainha (18h47). Pauta 20/12, ideia A, com um ajuste: a pauta deixava a isca sem cena especial, mas a DIRECAO (padrão das iscas) pede uma no susto, então o 'teto' virou esp_pisadeira (a Pisadeira anda pelos telhados; fora da lista de evitar, última vez em 16/12). Título abre na gata com verbo novo ('se arrepiou'), sem hora, forma diferente da isca antiga 'Câmera da campainha'. Natal só pelo carimbo DEZ 23 1995 e pelo texto NATAL 1995, sem árvore. 1º quadro: a gata arrepiada colada na porta da frente (porta_entrada), carimbo 03:10. A campainha toca (som de campainha), lá fora ninguém (casa_fora, close na varanda), toca de novo. A gata recua e olha pro teto; esp_pisadeira em cima do telhado (som de passos, sem respiração/canto). A gata pula no colo do narrador, ilesa. Virada: os braços dela alcançavam a campainha lá de cima (casa_fora, close do telhado à varanda). Pergunta: Você abriria? + chamada do protocolo. porta_entrada 3x (1, 2, 4), casa_fora 2x (3, 8), demais 1x. 9 cenas, ~45 palavras, ritmo 1.6, alvo ~19 s. Quadro de prova local para a legenda.",
+  "cenas": [
+    {
+      "narracao": "A gata se arrepiou na porta.",
+      "cenario": "porta_entrada",
+      "personagem": null,
+      "gato": {
+        "acao": "assustado",
+        "posicao": "centro",
+        "tamanho": "perto"
+      },
+      "camera": "parada",
+      "efeito": "luz_piscando",
+      "texto_tela": "NATAL 1995 | 03:10",
+      "thumb": true,
+      "som": {
+        "busca": [
+          "angry cat hiss growl",
+          "cat hissing"
+        ],
+        "palavra": "arrepiou"
+      },
+      "legenda_y": 0.3
+    },
+    {
+      "narracao": "Aí a campainha tocou.",
+      "cenario": "porta_entrada",
+      "personagem": null,
+      "foco": [
+        0.3,
+        0.42,
+        1.8
+      ],
+      "chacoalha": true,
+      "camera": "zoom_in",
+      "som": {
+        "busca": [
+          "doorbell ding dong",
+          "doorbell ringing"
+        ],
+        "palavra": "campainha"
+      }
+    },
+    {
+      "narracao": "Lá fora, ninguém.",
+      "cenario": "casa_fora",
+      "personagem": null,
+      "foco": [
+        0.7,
+        0.56,
+        2.4
+      ],
+      "camera": "zoom_in",
+      "efeito": "luz_piscando",
+      "texto_tela": "03:10",
+      "som": {
+        "busca": [
+          "night crickets ambience",
+          "crickets night"
+        ],
+        "palavra": "ninguém"
+      }
+    },
+    {
+      "narracao": "Tocou de novo.",
+      "cenario": "porta_entrada",
+      "personagem": null,
+      "foco": [
+        0.42,
+        0.47,
+        2.4
+      ],
+      "chacoalha": true,
+      "camera": "zoom_in",
+      "efeito": "tremor",
+      "texto_tela": "03:11",
+      "hora_fita": [
+        3,
+        11,
+        0
+      ],
+      "som": {
+        "busca": [
+          "doorbell ding dong",
+          "doorbell ringing"
+        ],
+        "palavra": "Tocou"
+      }
+    },
+    {
+      "narracao": "A gata recuou... e olhou pro teto.",
+      "cenario": "corredor",
+      "personagem": null,
+      "gato": {
+        "acao": "assustado",
+        "posicao": "centro",
+        "tamanho": "medio"
+      },
+      "camera": "zoom_out",
+      "efeito": "luz_piscando",
+      "som": {
+        "busca": [
+          "low eerie drone hit",
+          "deep cinematic boom impact"
+        ],
+        "palavra": "teto"
+      }
+    },
+    {
+      "narracao": "Alguma coisa andava no telhado.",
+      "cenario": "esp_pisadeira",
+      "personagem": null,
+      "camera": "zoom_in",
+      "efeito": "tremor",
+      "pausa_extra": 0.3,
+      "som": {
+        "busca": [
+          "horror stinger hit"
+        ],
+        "palavra": "telhado"
+      }
+    },
+    {
+      "narracao": "A gata pulou no meu colo.",
+      "cenario": "sala",
+      "personagem": {
+        "pose": "com_gato",
+        "acao": "tremendo",
+        "posicao": "centro",
+        "tamanho": "perto"
+      },
+      "camera": "zoom_in",
+      "efeito": "tremor",
+      "som": {
+        "busca": [
+          "cat purring"
+        ],
+        "palavra": "colo"
+      },
+      "legenda_y": 0.09
+    },
+    {
+      "narracao": "Os braços dela alcançavam a campainha lá de cima.",
+      "cenario": "casa_fora",
+      "personagem": null,
+      "foco": [
+        0.68,
+        0.5,
+        2.0
+      ],
+      "camera": "zoom_in",
+      "efeito": "luz_piscando",
+      "plano_unico": true,
+      "texto_tela": "03:12",
+      "hora_fita": [
+        3,
+        12,
+        0
+      ],
+      "som": {
+        "busca": [
+          "doorbell ding dong",
+          "doorbell ringing"
+        ],
+        "palavra": "campainha"
+      }
+    },
+    {
+      "narracao": "Você abriria?",
+      "cenario": "tv_estatica2",
+      "personagem": null,
+      "camera": "zoom_in",
+      "efeito": "tv_chiando",
+      "corte_preto": true,
+      "texto_tela": "HOJE 18H47 | PROTOCOLO DA CAMPAINHA",
+      "som": {
+        "busca": [
+          "vhs tape static",
+          "tv static white noise"
+        ],
+        "palavra": "abriria"
+      }
+    }
+  ]
+}
