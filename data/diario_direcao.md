@@ -1457,3 +1457,10 @@
 - **Mesa do Gerente:** sem mudança (nada entrou na fila nesta rodada).
 - **Aviso no Telegram:** não precisou.
 - **Para a rodada das 07h23 de amanhã:** segue o plano (agendar Embrulho e Pisca-Pisca cedo; produzir qui 24/12, isca + história de véspera de Natal; ver a largada da Ceia 1997; rosto novo de olho mágico com o Diretor de Arte).
+
+## 20/12 (15h53): rodada de produção (Revisor + Publicador)
+- **Revisor:** nenhum render novo de terror. O último run de terror do `refazer-video.yml` é o Protocolo da Campainha (run 50616138059, já na fila como nº 94); os seguintes (12h56 a 13h26 UTC) são do outro canal e não mexi neles. Nada rodando. Os nº 54, 71, 73 e 82 são renders antigos já substituídos; o nº 29 (longo) segue "renderizando" só no registro (saiu em 11/12).
+- **Vetos do Vitor:** nenhum (nada com status "refazer").
+- **Publicador:** faixas de hoje já agendadas (Babá Eletrônica 11h47; A Fita da Ceia, 1997 18h47). Fila com 6 itens, cobre seg 21 a qua 23/12 (Embrulho + Pisca-Pisca; Telefone + Véspera 1998; Porta + Campainha). Sem roteiro pendente ou aprovado sem render.
+- **Mesa do Gerente:** sem mudança (nada entrou na fila). **Telegram:** não precisou.
+- **Para a rodada das 07h23 de amanhã:** agendar Embrulho e Pisca-Pisca cedo; produzir qui 24/12 (isca + história de véspera de Natal); ver a largada da Ceia 1997; rosto novo de olho mágico com o Diretor de Arte.
