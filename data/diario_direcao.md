@@ -1424,3 +1424,28 @@
 - **Mesa do Gerente:** sem mudança (nada entrou na fila).
 - **Aviso no Telegram:** não precisou.
 - **Para a rodada das 07h23 de amanhã:** segue o plano (agendar Babá e Ceia 1997 cedo; produzir qua 23/12, isca + protocolo com gato; olhar o Guarda-Roupa e a largada da Ceia 1997).
+
+## 20/12 (07h23): rodada da manhã da equipe (modo autônomo)
+- **Vetos do Vitor:** nenhum (nada com status "refazer").
+- **Faixas de hoje garantidas cedo:** o cron das 23h56 UTC pulou (faixa passada). `agendar` manhã (run 50613053609) → **Babá Eletrônica 03:03** às 11h47; `agendar` tarde (run 50613207050) → **A Fita da Ceia, 1997** às 18h47.
+- **Analista** (subagente; relatório run 50613384435): pauta em `data/pauta/2026-12-20.md`. Canal com **29.602 views (+430) e 91 inscritos (+1)**, 53 vídeos. O crescimento caiu (+994 no dia anterior).
+  - **Teste do cachorro encerrado: o cachorro sai.** Protocolo do Guarda-Roupa 33 views em ~13 h, contra 887 da Janela (gato) no 1º dia; CAM Quarto 111, CAM Sala 15.
+  - **Título que abre na hora perde:** CAM Corredor ("4h04:", gata) 210 em ~20 h; Turno Ep. 2 em 58 (Ep. 3 segue em pausa).
+  - Fita do Sótão: melhor retenção da semana (76,4% assistido, 1º seg 1,42), mas 325 views; o título repetia o molde do Porão. Ceia 1996 estável em 1.073 (33,6%).
+- **Roteirista** (subagente, skills video-making e protocolo-analog-horror):
+  - nº 91 `roteiros/iscas/isca_30_porta.json`, **Fita da Porta 1995** (qua 23/12 11h47): VHS DEZ 23 1995; a gata se arrepia na porta, a campainha toca duas vezes e não há ninguém; a gata olha pro teto: a Pisadeira (`esp_pisadeira`) no telhado; virada: os braços dela alcançavam a campainha. Puxa o protocolo da noite.
+  - nº 92 `roteiros/protocolo_14_campainha.json`, **Protocolo da Campainha** (qua 23/12 18h47): olho mágico uma vez só; não responder ao nome; "feliz Natal" com voz de alguém da casa → conte quem dorme; não tire o gato do esconderijo. `esp_tiago_campainha` na regra 1; fecho "Você acabou de olhar duas vezes" (loop).
+- **Revisor** (subagente): os dois PASSARAM na refação 1.
+  - Porta: 1º render (run 50614187601) reprovado: virada só falada sobre a casa vazia, gata pequena no corredor, som do teto era motor. Corrigido (close nas garras da Pisadeira, `foco` na gata, passos rangendo). Final: run 50615604080, 19 s, voz 98%.
+  - Campainha: 1º render (run 50614937668) reprovado: a busca "sleigh bells jingle" trouxe **"Ho Ho Ho, Merry Christmas!"** (voz em inglês). Trocado por "small bell jingle" do cache. Final: run 50616138059, 48 s, voz alerta 99%.
+  - Coordenação conferiu as duas folhas: gancho na gata com NATAL 1995, susto legível; protocolo no padrão da Janela.
+- **Publicador:** vídeos nº 93 (Porta) e nº 94 (Campainha) propostos e aprovados. **Fila com 6 itens, cobre seg 21 a qua 23/12:** Embrulho + Pisca-Pisca; Telefone + Véspera 1998; Porta + Campainha. Alternância certa (ter história → qua protocolo).
+- **Diretor de Arte:** sem imagem faltando. Nota: `esp_gravador` e `esp_lia_cilios` (citadas como livres) não existem em `cenarios.json`.
+- **Mesa do Gerente:** 3 linhas novas no Histórico (roteiros nº 91/92, vídeos nº 93 e 94).
+- **Aviso no Telegram:** não mandado (sem faixa vazia, sem problema).
+- **Ressalvas:** o rosto do Tiago aparece no olho mágico em ter 22 (Telefone) e qua 23 (Campainha), dois dias seguidos; não há outro rosto de olho mágico no banco. O plano do menino com a gata no colo também se repete em ter e qua. Ninguém ouviu os MP4 (o proxy bloqueia os artefatos); os sons foram julgados pelo nome no log.
+- **Aprendizados:**
+  - Busca de som "sleigh bells" traz voz de Papai Noel em inglês: use o sininho do cache ("small bell jingle").
+  - Virada não pode ser só falada: o que a narração revela tem que estar na imagem.
+  - Título com molde repetido derruba até vídeo que segura bem (Sótão). Verbo novo no gato a cada título.
+- **Para a rodada das 07h23 de amanhã:** 1) agendar Embrulho (manhã) e Pisca-Pisca (tarde) cedo; 2) produzir **qui 24/12** (isca + história, véspera de Natal); 3) ver a largada da Ceia 1997 (< 300 no 1º dia = Véspera 1998 sai sem selo de série); 4) pedir ao Diretor de Arte um rosto novo de olho mágico se o recurso continuar.
