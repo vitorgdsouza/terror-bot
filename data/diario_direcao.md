@@ -1490,3 +1490,10 @@
   - Carimbo VHS em duas linhas (título + hora) borra; junte em uma linha.
   - Verbo do gato no título: já usados chiar, se arrepiar, encarar, bufar, fugir, não deixar, se esconder.
 - **Para a rodada das 07h23 de amanhã:** 1) agendar Telefone (manhã) e Véspera 1998 (tarde) cedo; 2) produzir **sex 25/12** (isca + protocolo com gato; dia de Natal); 3) ver os números de Embrulho e Pisca-Pisca; 4) com a queda de 4 dias, testar gancho mais forte nos 2 primeiros segundos das histórias (ameaça na imagem antes de 3 s) e pedir ao Diretor de Arte um rosto/antagonista novo para sair do rodízio da farmácia.
+
+## 21/12 (10h53): rodada de produção (Revisor + Publicador)
+- **Revisor:** nenhum render novo de terror para conferir. Os renders de hoje (Fita da Escada 1993, run 50787533810, e A Fita da Missa do Galo, 1989, run 50788616726) já foram conferidos na rodada das 07h23 e estão na fila (nº 97 e 98). Os runs seguintes do `refazer-video.yml` (12h48 a 13h05 UTC) são do outro canal; não mexi neles. Nada rodando. Os itens de roteiro "renderizado" antigos já têm vídeo na fila ou foram substituídos. O nº 29 (longo) segue "renderizando" só no registro (saiu em 11/12).
+- **Vetos do Vitor:** nenhum (nada com status "refazer").
+- **Publicador:** faixas de hoje já agendadas (Fita do Embrulho 1991 11h47; Protocolo do Pisca-Pisca 18h47). Fila com 6 itens, cobre ter 22 a qui 24/12 (Telefone + Véspera 1998; Porta + Campainha; Escada + Missa do Galo). Alternância certa. Sem roteiro pendente ou aprovado sem render.
+- **Mesa do Gerente:** sem mudança (nada novo entrou na fila nesta rodada). **Telegram:** não precisou.
+- **Para a rodada das 07h23 de amanhã:** segue o plano da manhã (agendar Telefone e Véspera 1998 cedo; produzir sex 25/12, isca + protocolo com gato; ver Embrulho e Pisca-Pisca; gancho mais forte nos 2 primeiros segundos; rosto novo com o Diretor de Arte).
