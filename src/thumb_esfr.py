@@ -398,6 +398,8 @@ def arte(r: dict, W: int = 1080, H: int = 1920) -> Image.Image:
         _conversa_papai_noel_jupiter_thumb(img, W, H)
     elif tipo == "conversa_plutao_neve":
         _conversa_plutao_neve_thumb(img, W, H)
+    elif tipo == "conversa_lua_costas":
+        _conversa_lua_costas_thumb(img, W, H)
     elif tipo == "mar_leite":
         img = _mar_leite_thumb(img, W, H)
         d = ImageDraw.Draw(img)
@@ -3106,3 +3108,18 @@ def _conversa_plutao_neve_thumb(img, W, H):
     d = ImageDraw.Draw(img, "RGBA")
     _seta(d, int(W * 0.08), int(H * 0.45), int(W * 0.17), int(H * 0.53), larg=24)
     _numero_selo(d, W, H, "4 KM", "O BRANCO NÃO É NEVE: É METANO", int(H * 0.73), int(H * 0.84))
+
+
+def _conversa_lua_costas_thumb(img, W, H):
+    """"Os astros conversam" (a Lua nunca dá as costas): a Lua enorme de gorro, com malícia, metade de trás
+    num degradê escuro com "?" (o lado que ninguém vê daqui), a Terra pequena de gorro em choque, a seta vermelha,
+    UM número (59%) e o selo."""
+    R, cx, cy = int(W * 0.27), int(W * 0.58), int(H * 0.45)
+    _glow(img, cx, cy, R * 1.45, (220, 225, 240, 110))
+    _astro_gorro(img, "lua", cx, cy, R, "malicia", (-0.6, 0.4))
+    _astro_gorro(img, "terra", int(W * 0.16), int(H * 0.30), int(W * 0.085), "choque", (0.6, 0.4))
+    d = ImageDraw.Draw(img, "RGBA")
+    f = ImageFont.truetype(str(FONTE), int(R * 0.55))
+    d.text((cx + R * 0.95, cy - R * 1.05), "?", font=f, fill=(255, 214, 60, 255), stroke_width=8, stroke_fill=(0, 0, 0, 255))
+    _seta(d, int(W * 0.08), int(H * 0.50), int(cx - R * 0.95), int(cy + R * 0.1), larg=24)
+    _numero_selo(d, W, H, "59%", "É O MÁXIMO QUE VOCÊ VÊ DELA", int(H * 0.73), int(H * 0.84))
