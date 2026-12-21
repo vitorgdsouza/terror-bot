@@ -963,3 +963,4 @@
   9. "BETELGEUSE vai EXPLODIR?" (supernova; pode ser daqui a 100 mil anos)
   10. Tribunal dos Astros ep3 "Plutão contra os cientistas" (série com votação, para comentários)
 - **Regras:** títulos sem emoji de Natal e sem #natal; sem gorro; checar cada fato em NASA/ESA/fonte sólida.
+- **21/12 18h20 · Re-renders sem Natal concluídos:** Saturno boia 50888806845 (92-94%), Plutão neve 50889290971 (98%), Lua costas 50895609091 (94%), Sirius 50895677035 (94-95%). run_id trocados na fila. Fila sem nenhum vídeo de Natal.
