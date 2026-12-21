@@ -1,0 +1,117 @@
+{
+ "id": "6ZvpuUteFUA",
+ "publicar_em": "2026-12-21T23:17:00Z",
+ "canal": "esfr",
+ "roteiro": {
+  "formato": "voce",
+  "paleta": "ciencia",
+  "parte": "E SE...",
+  "tipo": "historia",
+  "clima": "curioso",
+  "voz": "Puck",
+  "canal": "esfr",
+  "trilha": "propria",
+  "trilha_estilo": "laboratorio",
+  "trilha_volume": 0.28,
+  "tomadas": 2,
+  "personagem": "explorador",
+  "protagonista": "pesquisadora_cachos",
+  "titulo": "E se você navegasse num mar que brilha?",
+  "titulo_youtube": "Marinheiros juravam que o MAR BRILHAVA... e era VERDADE 🌊✨ #shorts",
+  "legenda_post": "Marinheiros contaram por séculos que, em algumas noites, o mar inteiro ficava branco e brilhando. Parecia lenda… até a ciência ver do espaço 🌊✨\n\n📜 Há relatos de marinheiros por séculos. Um banco de dados recente reuniu menos de 400 registros em 400 anos (National Geographic).\n🖋️ Em 27/7/1854, o capitão de um navio dos EUA escreveu que o mar parecia \"uma planície coberta de neve\" (Astronomy).\n🛰️ De fim de julho ao começo de setembro de 2019, satélites viram um mar de leite ao sul de Java, na Indonésia, com mais de 100.000 km² (PNAS 2022). A Scientific American compara ao tamanho da Islândia e diz que foi o maior já registrado.\n⛵ Um veleiro de 16 m com 7 pessoas passou por dentro dele na noite de 2/8/2019: foram cerca de 8 horas atravessando o brilho (PNAS).\n💡 Pela tripulação, a luz vinha de uns 10 m abaixo da superfície. Num balde de água do mar, viram pontinhos de brilho fixo que apagavam quando a água era mexida (PNAS).\n🦠 A explicação mais aceita: bactérias luminosas que, quando ficam numerosas o bastante, acendem juntas (o \"quorum sensing\") (PNAS; Astronomy).\n🌙 A luz é fraca: some na luz do dia e na luz da Lua (National Geographic). Os sensores dos satélites que veem isso captam luz um bilhão de vezes mais fraca que a do Sol (PNAS).\n📸 As fotos da tripulação foram chamadas de a primeira fotografia conhecida de um mar de leite (Scientific American).\nObs.: as fontes divergem sobre quanto durou o evento de 2019 (45 noites na Scientific American; \"mais de um mês\" na Astronomy) e sobre a cor (branca no diário de bordo, esverdeada em outros relatos).\n\nVocê teria coragem de navegar por um mar que brilha? 👇\n\nFontes: PNAS 2022, \"Boat encounter with the 2019 Java bioluminescent milky sea\" (pmc.ncbi.nlm.nih.gov/articles/PMC9303900); Scientific American (\"Eerie photo proves the existence of milky seas\"); Astronomy (\"Earth's 'milky seas' observed from space and sea\"); National Geographic (\"milky seas database\").\n#ciencia #oceano #mar #bioluminescencia #misterio #curiosidades #shorts #ese",
+  "thumb_arte": "mar_leite",
+  "thumb_texto": "E SE O MAR|BRILHASSE?",
+  "cenas": [
+   {
+    "narracao": "E se você navegasse à noite num mar que brilha inteiro?",
+    "quadro": "mar_leite",
+    "medo": true,
+    "thumb": true
+   },
+   {
+    "narracao": "Marinheiros contam isso há séculos. Parecia lenda.",
+    "quadro": "mar_leite",
+    "modo": "lenda",
+    "carimbo": true
+   },
+   {
+    "narracao": "Em 1854, um capitão escreveu: parecia neve sobre o mar.",
+    "quadro": "mar_leite",
+    "modo": "diario",
+    "ano": "1854",
+    "frase": "COMO UMA PLANÍCIE COBERTA DE NEVE"
+   },
+   {
+    "narracao": "Em 400 anos, foram menos de 400 relatos.",
+    "quadro": "mar_leite",
+    "modo": "registros",
+    "ate": 400
+   },
+   {
+    "narracao": "Até que, em 2019, satélites viram o mar acender.",
+    "quadro": "mar_leite",
+    "modo": "satelite",
+    "medida": "2019 · JAVA"
+   },
+   {
+    "narracao": "Mais de 100 mil quilômetros quadrados brilhando.",
+    "quadro": "mar_leite",
+    "modo": "area",
+    "ate": 100000
+   },
+   {
+    "narracao": "Do tamanho da Islândia! O maior já registrado.",
+    "quadro": "mar_leite",
+    "modo": "area",
+    "ate": 100000,
+    "medida": "DO TAMANHO DA ISLÂNDIA",
+    "fixo": true
+   },
+   {
+    "narracao": "E um veleiro de 16 metros passou bem no meio.",
+    "quadro": "mar_leite",
+    "modo": "iate",
+    "medida": "VELEIRO DE 16 M"
+   },
+   {
+    "narracao": "Foram umas 8 horas atravessando o brilho.",
+    "quadro": "mar_leite",
+    "modo": "iate",
+    "ate": 8
+   },
+   {
+    "narracao": "A luz vinha de baixo, uns 10 metros de fundo.",
+    "quadro": "mar_leite",
+    "modo": "fundo",
+    "ate": 10
+   },
+   {
+    "narracao": "Num balde, pontinhos acesos que apagavam quando a água mexia.",
+    "quadro": "mar_leite",
+    "modo": "balde"
+   },
+   {
+    "narracao": "A explicação: bactérias que acendem juntas quando são muitas.",
+    "quadro": "mar_leite",
+    "modo": "bacterias",
+    "medida": "BACTÉRIAS"
+   },
+   {
+    "narracao": "Mas a luz é tão fraca que a Lua apaga tudo.",
+    "quadro": "mar_leite",
+    "modo": "lua"
+   },
+   {
+    "narracao": "E a tripulação fez a primeira foto conhecida disso.",
+    "quadro": "mar_leite",
+    "modo": "foto"
+   },
+   {
+    "narracao": "Você teria coragem de navegar por esse mar?",
+    "quadro": "mar_leite",
+    "pergunta": true
+   }
+  ]
+ },
+ "thumb_reaplicada": false
+}
