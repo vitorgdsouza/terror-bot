@@ -1,5 +1,5 @@
 {
- "proximo": 97,
+ "proximo": 98,
  "itens": [
   {
    "id": 1,
@@ -1536,6 +1536,22 @@
    "motivo": "",
    "criado": "2026-12-21 10:54",
    "decidido": "2026-12-21 10:55"
+  },
+  {
+   "id": 97,
+   "tipo": "video",
+   "agente": "Publicador",
+   "titulo": "Fita da Escada 1993",
+   "arquivo": "roteiros/iscas/isca_31_escada.json",
+   "run_id": "50787533810",
+   "resumo": "Revisor: PASSOU na refação 1 (legenda da virada 0,76 fora do 03:02; escada com foco 1,3). 24 s, Enceladus Gemini 97%. Gato ileso. Ressalva: mesmo rosto no susto e na virada. Faixa: qui 24/12 11h47.",
+   "titulo_youtube": "O gato não deixava a gente descer na véspera de Natal... e lá embaixo tinha alguém 📼 #shorts",
+   "legenda": "Fita caseira, véspera de Natal de 1993 (história de ficção). A gente sentou no alto da escada pra esperar o Papai Noel, com a câmera no degrau. O gato deitou na nossa frente e não deixava ninguém descer. Pouco antes da meia-noite, a porta da frente abriu e alguém andou devagar pela sala. Lá de baixo, ele olhou pra cima. Não era o Papai Noel. O gato subiu correndo com a gente e está bem. A fita ficou gravando: às três da manhã, ele ainda esperava no pé da escada. Hoje às 18h47: A Fita da Missa do Galo. Você descia? 👇 #analoghorror #vhs #foundfootage #terror #gato #natal",
+   "tipo_video": "isca",
+   "status": "pendente",
+   "motivo": "",
+   "criado": "2026-12-21 11:28",
+   "decidido": ""
   }
  ]
 }
