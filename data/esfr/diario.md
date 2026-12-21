@@ -946,3 +946,20 @@
 - **Testar depois:** a voz nova Zephyr (Sirius) contra as outras; Saturno boia (sem Natal) contra as conversas de Natal de quarta. **Para qui 24 e sex 25 (rodada de amanhã):** amigo secreto ep. 2 (24/12), "Plutão passa o Natal sozinho?" (248 anos; Plutão neve sai na terça, então só na quinta ou sexta), Tribunal ep. 3, Réveillon (31/12: Samoa pulou um dia em 2011). **Cortado da pauta:** "Netuno só fez 1 aniversário" (o vídeo 62 já disse 165 anos e 1846; seria repetir). Evitar tema de calendário puro (o solstício travou; o periélio, com conflito, foi a 1.120).
 - **12h17 (rodada das 12h03):** Polo Norte ("E se a Terra contasse que a casa do Papai Noel não tem chão?") AGENDADO direto no YouTube, id TEr9_Xl3boE, sai às 15:17Z (run 50829282378: Subiu, Agendado, thumb ok; o upload demorou ~14 min no runner). Fila: 8.
 - **16h17 (rodada das 16h03):** árvores da Lua ("E se a Lua contasse que tem árvore no Brasil que já foi até ela?") AGENDADA direto no YouTube, id Xx3sGDxROTg, saiu às 19:17Z (run 50876208183: Subiu, Agendado, thumb ok; thumb reaplicada no vídeo público, 200). Fila: 7.
+
+## Seg 21/12 17h15 · SAI O TEMA NATAL (decisão do Vitor: "Natal não está pegando views")
+- **Números que confirmam:** Polo Norte 88 em 5 h, solstício 170, Marte neve 971, Natal 49 h 1.052. Os melhores da semana não eram de Natal: Halley 1.859, Netuno 1.863, Fobos 2.044 (o de Natal que foi bem, a superlua com 4.858, era sobre a LUA).
+- **Feito:** Papai Noel em Júpiter saiu da fila (fica em `reserva`). Saturno boia, Plutão neve, Lua costas e Sirius: sem gorro, sem falas e sem título de Natal, re-render um por vez (cada `run_id` da fila é trocado quando o render novo passa no Revisor). Titã não tinha Natal. **Amigo secreto ep2 e o resto da pauta de Natal de 22 a 25/12 estão CANCELADOS.** O Réveillon de 31/12 continua em aberto (decidir pelos números da semana).
+- **O que funciona (para a pauta daqui em diante):** astro FAMOSO + pergunta de AMEAÇA ou MUDANÇA, em conversa. Lua indo embora 6,1 mil, Plutão quer voltar 6,1 mil, Vênus gêmea 5,2 mil, Fobos vai cair 2 mil, Netuno sozinho 1,9 mil, Halley voltando 1,9 mil.
+- **Pauta nova (sem Natal), na ordem de força:**
+  1. "O SOL vai ENGOLIR a Terra?" (gigante vermelha em ~5 bilhões de anos)
+  2. "SATURNO está PERDENDO os anéis?" (chuva dos anéis; ~100 a 300 milhões de anos; NASA)
+  3. "A TERRA tem uma SEGUNDA LUA?" (quase-luas, Kamo'oalewa; mini-luas temporárias)
+  4. "Um ASTEROIDE vai passar RASPANDO em 2029?" (Apophis, 13/04/2029, mais perto que os satélites geoestacionários; sem pânico, é fato)
+  5. "MARTE já teve OCEANO?" (Marte + Terra)
+  6. "Em NETUNO chove DIAMANTE?"
+  7. "A LUA já teve AR?" (atmosfera temporária do vulcanismo, há ~3,5 bilhões de anos)
+  8. "JÚPITER protege a Terra?" (o que a ciência diz: ajuda e atrapalha)
+  9. "BETELGEUSE vai EXPLODIR?" (supernova; pode ser daqui a 100 mil anos)
+  10. Tribunal dos Astros ep3 "Plutão contra os cientistas" (série com votação, para comentários)
+- **Regras:** títulos sem emoji de Natal e sem #natal; sem gorro; checar cada fato em NASA/ESA/fonte sólida.
