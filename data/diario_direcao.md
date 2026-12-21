@@ -1464,3 +1464,29 @@
 - **Publicador:** faixas de hoje já agendadas (Babá Eletrônica 11h47; A Fita da Ceia, 1997 18h47). Fila com 6 itens, cobre seg 21 a qua 23/12 (Embrulho + Pisca-Pisca; Telefone + Véspera 1998; Porta + Campainha). Sem roteiro pendente ou aprovado sem render.
 - **Mesa do Gerente:** sem mudança (nada entrou na fila). **Telegram:** não precisou.
 - **Para a rodada das 07h23 de amanhã:** agendar Embrulho e Pisca-Pisca cedo; produzir qui 24/12 (isca + história de véspera de Natal); ver a largada da Ceia 1997; rosto novo de olho mágico com o Diretor de Arte.
+
+## 21/12 (07h23): rodada da manhã da equipe (modo autônomo)
+- **Vetos do Vitor:** nenhum (nada com status "refazer").
+- **Faixas de hoje:** a Fita do Embrulho 1991 já tinha sido agendada pelo cron das 00h33 UTC (11h47). `agendar` tarde (run 50779781201) → **Protocolo do Pisca-Pisca** às 18h47.
+- **Analista** (subagente; relatório run 50779843544): pauta em `data/pauta/2026-12-21.md`. Canal com **29.844 views (+242) e 92 inscritos (+1)**. O crescimento diário cai há 4 dias: +1.463, +994, +430, +242.
+  - **Ceia 1997: 39 views em ~13 h** (a Ceia 1996 fez 1.069 no mesmo tempo) → abaixo de 300, a regra vale: **Véspera 1998 sai sem selo de série**.
+  - Babá 03:03: 54 em ~20 h. Guarda-Roupa: 69 em ~37 h (cachorro confirmado fora). CAM Corredor parou em 220. Fita do Sótão parou em 325 com a melhor retenção do mês (76,1%). Janela 1.049 (59,5%, 4 inscritos).
+  - **Leitura:** 6 posts seguidos abaixo de 230, inclusive com gato; a queda não é só do cachorro. Títulos repetiam molde ("chiar" em Embrulho, Pisca-Pisca, Telefone e Véspera); título de continuação não abre; a história perde metade do público entre 5 e 8 s.
+- **Publicador (fila já existente):** tirado "Fitas de Natal, Ep. 3" da legenda da Véspera 1998 (roteiro e item da fila). Títulos de ter 22 sem "chiar": Telefone → "A gata fugiu do telefone tocando... a secretária eletrônica gravou a voz de quem filmava 📼 #shorts"; Véspera → "O gato bufava pra janela da cozinha... a fita de Natal gravou alguém a mais 📼 #shorts".
+- **Roteirista** (subagente, skill video-making):
+  - nº 95 `roteiros/iscas/isca_31_escada.json`, **Fita da Escada 1993** (qui 24/12 11h47): as crianças esperam o Papai Noel no alto da escada; o gato não deixa descer; passos na sala; "lá embaixo, alguém olhou pra cima" (`esp_cliente_balcao2`); virada às 03:02: ele ainda esperava lá embaixo. Puxa a história da noite. 3 renders (virada invisível; 26 s).
+  - nº 96 `roteiros/missa_do_galo_1989.json`, **A Fita da Missa do Galo, 1989** (qui 24/12 18h47): a família foi à missa e deixou a câmera ligada; às 00h41 "a gente" entra rindo baixinho; a de verdade só chegou à 1h30 e a porta estava trancada por dentro; homem na porta do fundo (`esp_cliente_estoque`); gato escondido e ileso; loop no 1º quadro. Avulsa.
+- **Revisor** (subagente): os dois PASSARAM na refação 1.
+  - Escada: legenda da virada em 0,76 (estava em cima do "03:02"), escada com foco 1,3 (estava quase preta). Final: run 50787533810, 24 s, voz 97%.
+  - Missa do Galo: carimbo junto em uma linha "NATAL 1989 - 00:41" (estava borrado). Final: run 50788616726, 58 s, voz 96%.
+  - Coordenação conferiu as duas folhas: isca abre no gato com NATAL 1993; história legível, virada na imagem.
+- **Publicador:** vídeos nº 97 (Escada) e nº 98 (Missa do Galo) propostos e aprovados. **Fila com 6 itens, cobre ter 22 a qui 24/12:** Telefone + Véspera 1998; Porta + Campainha; Escada + Missa do Galo. Alternância certa (qua protocolo → qui história).
+- **Diretor de Arte:** sem imagem faltando.
+- **Mesa do Gerente:** 3 linhas novas no Histórico (roteiros nº 95/96, vídeos nº 97 e 98).
+- **Aviso no Telegram:** não mandado (sem faixa vazia, sem problema para o Vitor resolver).
+- **Ressalvas:** terceiro dia seguido com rosto da farmácia (Cliente das 3h17 / encapuzado), sempre sem nome. Na isca, o susto e a virada usam a mesma cena especial. Na história, uma cena de corredor é bem escura e o 1º quadro (olhos do gato no escuro) é discreto como gancho. Sons de busca sem nome em parte; ninguém ouviu os MP4.
+- **Aprendizados:**
+  - O banco não tem figura de gorro/saco nem família no sofá: tema que depende de figura nova precisa do Diretor de Arte antes.
+  - Carimbo VHS em duas linhas (título + hora) borra; junte em uma linha.
+  - Verbo do gato no título: já usados chiar, se arrepiar, encarar, bufar, fugir, não deixar, se esconder.
+- **Para a rodada das 07h23 de amanhã:** 1) agendar Telefone (manhã) e Véspera 1998 (tarde) cedo; 2) produzir **sex 25/12** (isca + protocolo com gato; dia de Natal); 3) ver os números de Embrulho e Pisca-Pisca; 4) com a queda de 4 dias, testar gancho mais forte nos 2 primeiros segundos das histórias (ameaça na imagem antes de 3 s) e pedir ao Diretor de Arte um rosto/antagonista novo para sair do rodízio da farmácia.
