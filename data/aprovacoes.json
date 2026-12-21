@@ -1,5 +1,5 @@
 {
- "proximo": 98,
+ "proximo": 99,
  "itens": [
   {
    "id": 1,
@@ -1552,6 +1552,22 @@
    "motivo": "",
    "criado": "2026-12-21 11:28",
    "decidido": "2026-12-21 11:30"
+  },
+  {
+   "id": 98,
+   "tipo": "video",
+   "agente": "Publicador",
+   "titulo": "A Fita da Missa do Galo, 1989",
+   "arquivo": "roteiros/missa_do_galo_1989.json",
+   "run_id": "50788616726",
+   "resumo": "Revisor: PASSOU na refação 1 (carimbo NATAL 1989 - 00:41 legível). 58 s, Enceladus Gemini 96%, 18 cenas. Conflito antes de 5 s, virada visível (porta trancada por dentro + homem na porta do fundo), gato ileso, final em loop. Ressalvas: corredor escuro numa cena; 1º quadro discreto. Avulsa, sem selo. Faixa: qui 24/12 18h47.",
+   "titulo_youtube": "O gato se escondeu quando a família voltou da Missa do Galo... mas a gente chegou depois 📼 #shorts",
+   "legenda": "A Fita da Missa do Galo, 1989 (história de ficção). Na véspera de Natal a família foi pra Missa do Galo e deixou a câmera ligada, filmando a sala. O gato ficou em casa. Na fita, à meia-noite e quarenta, a porta abre e a gente entra rindo baixinho, com as nossas vozes. Ninguém acende a luz. O gato corre pra baixo da cama. Só que a gente só voltou da missa à uma e meia, e a porta estava trancada por dentro. Rebobinamos até a nossa chegada: na porta do fundo, alguém olhava a gente entrar. Ele nunca saiu de casa. O gato só saiu de manhã e está bem. Quantos voltaram da missa? 👇 #analoghorror #vhs #natal #terror #gato",
+   "tipo_video": "historia",
+   "status": "pendente",
+   "motivo": "",
+   "criado": "2026-12-21 11:30",
+   "decidido": ""
   }
  ]
 }
