@@ -1497,3 +1497,10 @@
 - **Publicador:** faixas de hoje já agendadas (Fita do Embrulho 1991 11h47; Protocolo do Pisca-Pisca 18h47). Fila com 6 itens, cobre ter 22 a qui 24/12 (Telefone + Véspera 1998; Porta + Campainha; Escada + Missa do Galo). Alternância certa. Sem roteiro pendente ou aprovado sem render.
 - **Mesa do Gerente:** sem mudança (nada novo entrou na fila nesta rodada). **Telegram:** não precisou.
 - **Para a rodada das 07h23 de amanhã:** segue o plano da manhã (agendar Telefone e Véspera 1998 cedo; produzir sex 25/12, isca + protocolo com gato; ver Embrulho e Pisca-Pisca; gancho mais forte nos 2 primeiros segundos; rosto novo com o Diretor de Arte).
+
+## 21/12 (15h53): rodada de produção (Revisor + Publicador)
+- **Revisor:** nenhum render novo de terror. O último run de terror do `refazer-video.yml` é A Fita da Missa do Galo, 1989 (run 50788616726, já na fila como nº 98); os seguintes (12h48 a 13h05 UTC) são do outro canal e não mexi neles. Nada rodando. O nº 29 (longo) segue "renderizando" só no registro (saiu em 11/12); o nº 2 "revisado" é antigo (19/11).
+- **Vetos do Vitor:** nenhum (nada com status "refazer").
+- **Publicador:** faixas de hoje já agendadas (Fita do Embrulho 1991 11h47; Protocolo do Pisca-Pisca 18h47). Fila com 6 itens, cobre ter 22 a qui 24/12 (Telefone + Véspera 1998; Porta + Campainha; Escada + Missa do Galo). Sem roteiro pendente ou aprovado sem render.
+- **Mesa do Gerente:** sem mudança (nada entrou na fila nesta rodada). **Telegram:** não precisou.
+- **Para a rodada das 07h23 de amanhã:** segue o plano (agendar Telefone e Véspera 1998 cedo; produzir sex 25/12, isca + protocolo com gato; ver Embrulho e Pisca-Pisca; gancho mais forte nos 2 primeiros segundos; rosto novo com o Diretor de Arte).
