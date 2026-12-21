@@ -1,0 +1,439 @@
+{
+ "formato": "voce",
+ "paleta": "ciencia",
+ "parte": "E SE...",
+ "tipo": "conversa",
+ "serie": "Os astros conversam",
+ "clima": "curioso",
+ "voz": "Puck",
+ "estilo_dialogo": "conversa",
+ "legenda_topo": true,
+ "canal": "esfr",
+ "trilha": "propria",
+ "trilha_volume": 0.22,
+ "tomadas": 2,
+ "gorro": true,
+ "ceu_tema": "padrao",
+ "falantes": {
+  "Sirius": "Zephyr",
+  "Sol": "Charon"
+ },
+ "trilha_estilo": "laboratorio",
+ "titulo": "E se a estrela mais brilhante da noite contasse ao Sol que brilha mais que ele?",
+ "titulo_youtube": "Essa ESTRELA brilha 25 VEZES mais que o SOL? ✨🎄 #shorts #natal",
+ "thumb_arte": "conversa_sirius",
+ "thumb_texto": "A ESTRELA|DO NATAL?",
+ "legenda_post": "A Sirius contou pro Sol que, na noite de Natal, quem brilha no céu é ela… e o Sol ficou com ciúme ☀️✨🎄\n\n⭐ Sirius é a estrela mais brilhante do céu da noite (Space.com; EarthSky).\n💡 Ela solta umas 25 vezes mais luz que o Sol (Space.com; o EarthSky fala em 26 vezes).\n📏 Fica a 8,6 anos-luz daqui: a luz dela leva 8,6 anos para chegar (Space.com; EarthSky; Sky & Telescope).\n🌌 As Três Marias (o cinturão de Órion) servem de \"seta\" para achar Sirius (Space.com; Sky & Telescope).\n🌙 Em dezembro, ela nasce no meio da noite (EarthSky), e no Hemisfério Sul fica alta no céu nas noites de verão (Space.com).\n🌈 O pisca-pisca colorido vem do ar da Terra, agitado, que separa as cores da luz branca dela, principalmente perto do horizonte (Space.com; EarthSky).\n⚪ Sirius tem uma companheira, Sirius B: uma anã branca do tamanho da Terra (EarthSky), com 98% da massa do Sol (Space.com, medida do Hubble de 2005). Ela foi vista pela primeira vez em 1862 (Space.com; Sky & Telescope).\n🎄 O gorro de Natal e o ciúme do Sol são brincadeira nossa 😄\n\nQuem aí vai procurar a Sirius no Natal? Deixa um like pra ela! ✨ E você: consegue achar as Três Marias no céu? 👇\n\nFontes: Space.com (\"Sirius: The brightest star in Earth's night sky\"); EarthSky (\"Sirius, the brightest star\" e \"Is Sirius the most luminous star in the sky?\"); Sky & Telescope (\"Meet Sirius, the brightest star\").\n#ciencia #espaco #sirius #estrela #tresmarias #natal #astronomia #curiosidades #shorts #ese",
+ "cenas": [
+  {
+   "fala": "Sirius",
+   "narracao": "Sol, na noite de Natal quem brilha no céu sou eu!",
+   "quadro": "conversa",
+   "modo": "aberto",
+   "astros": [
+    [
+     "sol",
+     300,
+     1000,
+     200,
+     "choque",
+     [
+      0.6,
+      -0.4
+     ]
+    ],
+    [
+     "sirius",
+     800,
+     700,
+     150,
+     "malicia",
+     [
+      -0.6,
+      0.4
+     ]
+    ]
+   ],
+   "titulo": "A ESTRELA DA NOITE DE NATAL",
+   "pilula": "fica até o fim: ela tem um segredo",
+   "cor": "vermelho",
+   "deriva": [
+    0,
+    0
+   ],
+   "fortes": [
+    "eu"
+   ],
+   "gorro": true,
+   "ceu_tema": "padrao",
+   "impacto": true,
+   "thumb": true
+  },
+  {
+   "fala": "Sol",
+   "narracao": "Você?! O mais brilhante aqui sou eu!",
+   "quadro": "conversa",
+   "expr": "choque",
+   "olhar": [
+    0.4,
+    -0.2
+   ],
+   "fortes": [
+    "eu"
+   ],
+   "gorro": true,
+   "ceu_tema": "padrao"
+  },
+  {
+   "fala": "Sirius",
+   "narracao": "De dia, sim. Mas de noite, eu sou a estrela mais brilhante do céu.",
+   "quadro": "conversa",
+   "modo": "aberto",
+   "astros": [
+    [
+     "sirius",
+     560,
+     800,
+     240,
+     "malicia",
+     [
+      0,
+      0.3
+     ]
+    ]
+   ],
+   "titulo": "A MAIS BRILHANTE",
+   "pilula": "de todas as estrelas do céu da noite",
+   "cor": "amarelo",
+   "deriva": [
+    0,
+    0
+   ],
+   "fortes": [
+    "brilhante"
+   ],
+   "gorro": true,
+   "ceu_tema": "padrao"
+  },
+  {
+   "fala": "Sirius",
+   "narracao": "E eu solto umas 25 vezes mais luz que você.",
+   "quadro": "conversa",
+   "modo": "aberto",
+   "astros": [
+    [
+     "sol",
+     300,
+     1000,
+     200,
+     "choque",
+     [
+      0.6,
+      -0.4
+     ]
+    ],
+    [
+     "sirius",
+     800,
+     700,
+     150,
+     "feliz",
+     [
+      -0.6,
+      0.4
+     ]
+    ]
+   ],
+   "titulo": "25 VEZES",
+   "pilula": "mais luz que o Sol",
+   "cor": "vermelho",
+   "deriva": [
+    0,
+    0
+   ],
+   "fortes": [
+    "25"
+   ],
+   "gorro": true,
+   "ceu_tema": "padrao"
+  },
+  {
+   "fala": "Sol",
+   "narracao": "25 vezes?! Então por que eu pareço maior?",
+   "quadro": "conversa",
+   "expr": "choque",
+   "olhar": [
+    0.4,
+    -0.2
+   ],
+   "fortes": [
+    "maior"
+   ],
+   "gorro": true,
+   "ceu_tema": "padrao"
+  },
+  {
+   "fala": "Sirius",
+   "narracao": "Porque eu tô longe: a 8,6 anos-luz daqui.",
+   "quadro": "conversa",
+   "modo": "aberto",
+   "astros": [
+    [
+     "sirius",
+     560,
+     800,
+     240,
+     "tedio",
+     [
+      0,
+      0.3
+     ]
+    ]
+   ],
+   "titulo": "8,6 ANOS-LUZ",
+   "pilula": "a luz dela leva 8,6 anos pra chegar aqui",
+   "cor": "ciano",
+   "deriva": [
+    0,
+    0
+   ],
+   "fortes": [
+    "8,6"
+   ],
+   "gorro": true,
+   "ceu_tema": "padrao"
+  },
+  {
+   "fala": "Sirius",
+   "narracao": "Quem aí vai me procurar no céu do Natal? Deixa um like!",
+   "quadro": "conversa",
+   "modo": "aberto",
+   "astros": [
+    [
+     "sirius",
+     560,
+     800,
+     240,
+     "feliz",
+     [
+      0,
+      0.3
+     ]
+    ]
+   ],
+   "titulo": "PROCURA NO NATAL",
+   "pilula": "no Brasil, ela fica alta nas noites de verão",
+   "cor": "amarelo",
+   "deriva": [
+    0,
+    0
+   ],
+   "fortes": [
+    "like"
+   ],
+   "gorro": true,
+   "ceu_tema": "padrao"
+  },
+  {
+   "fala": "Sirius",
+   "narracao": "E é fácil me achar: as Três Marias apontam pra mim!",
+   "quadro": "conversa",
+   "modo": "aberto",
+   "astros": [
+    [
+     "sirius",
+     760,
+     820,
+     170,
+     "fala",
+     [
+      -0.6,
+      -0.3
+     ]
+    ]
+   ],
+   "titulo": "AS TRÊS MARIAS",
+   "pilula": "o cinturão de Órion aponta pra Sirius",
+   "cor": "amarelo",
+   "deriva": [
+    0,
+    0
+   ],
+   "fortes": [
+    "Marias"
+   ],
+   "gorro": true,
+   "ceu_tema": "padrao",
+   "tres_marias": true
+  },
+  {
+   "fala": "Sol",
+   "narracao": "E esse pisca-pisca colorido? É enfeite de Natal?",
+   "quadro": "conversa",
+   "expr": "malicia",
+   "olhar": [
+    0.4,
+    -0.2
+   ],
+   "fortes": [
+    "colorido"
+   ],
+   "gorro": true,
+   "ceu_tema": "padrao"
+  },
+  {
+   "fala": "Sirius",
+   "narracao": "Não! É o ar da Terra que espalha a minha luz em cores.",
+   "quadro": "conversa",
+   "modo": "aberto",
+   "astros": [
+    [
+     "sirius",
+     560,
+     800,
+     240,
+     "fala",
+     [
+      0,
+      0.3
+     ]
+    ]
+   ],
+   "titulo": "PISCA-PISCA",
+   "pilula": "o ar agitado separa as cores da luz",
+   "cor": "ciano",
+   "deriva": [
+    0,
+    0
+   ],
+   "fortes": [
+    "cores"
+   ],
+   "gorro": true,
+   "ceu_tema": "padrao",
+   "cores": true
+  },
+  {
+   "fala": "Sol",
+   "narracao": "E você vive sozinha aí no céu?",
+   "quadro": "conversa",
+   "expr": "tedio",
+   "olhar": [
+    0.4,
+    -0.2
+   ],
+   "fortes": [
+    "sozinha"
+   ],
+   "gorro": true,
+   "ceu_tema": "padrao"
+  },
+  {
+   "fala": "Sirius",
+   "narracao": "Não! Tenho uma companheira: uma anã branca do tamanho da Terra.",
+   "quadro": "conversa",
+   "modo": "aberto",
+   "astros": [
+    [
+     "sirius",
+     560,
+     800,
+     220,
+     "feliz",
+     [
+      0.5,
+      0.2
+     ]
+    ],
+    [
+     "ana_branca",
+     900,
+     620,
+     22,
+     null
+    ]
+   ],
+   "titulo": "SIRIUS B",
+   "pilula": "uma anã branca, do tamanho da Terra",
+   "cor": "amarelo",
+   "deriva": [
+    0,
+    0
+   ],
+   "fortes": [
+    "companheira"
+   ],
+   "gorro": true,
+   "ceu_tema": "padrao",
+   "orbitar": [
+    340,
+    200,
+    1
+   ]
+  },
+  {
+   "fala": "Sirius",
+   "narracao": "E ela tem quase a massa do Sol inteiro!",
+   "quadro": "conversa",
+   "modo": "aberto",
+   "astros": [
+    [
+     "sol",
+     300,
+     1000,
+     200,
+     "choque",
+     [
+      0.6,
+      -0.4
+     ]
+    ],
+    [
+     "sirius",
+     780,
+     700,
+     150,
+     "malicia",
+     [
+      -0.6,
+      0.4
+     ]
+    ],
+    [
+     "ana_branca",
+     960,
+     560,
+     20,
+     null
+    ]
+   ],
+   "titulo": "98% DO SOL",
+   "pilula": "a massa dessa bolinha do tamanho da Terra",
+   "cor": "vermelho",
+   "deriva": [
+    0,
+    0
+   ],
+   "fortes": [
+    "massa"
+   ],
+   "gorro": true,
+   "ceu_tema": "padrao"
+  },
+  {
+   "fala": "Sirius",
+   "narracao": "Na noite de Natal, olha pro céu. Você vai conseguir me achar?",
+   "quadro": "conversa",
+   "expr": "feliz",
+   "olhar": [
+    0,
+    0.5
+   ],
+   "fortes": [
+    "achar"
+   ],
+   "gorro": true,
+   "ceu_tema": "padrao"
+  }
+ ]
+}

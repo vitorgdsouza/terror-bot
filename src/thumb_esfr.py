@@ -398,6 +398,10 @@ def arte(r: dict, W: int = 1080, H: int = 1920) -> Image.Image:
         _conversa_papai_noel_jupiter_thumb(img, W, H)
     elif tipo == "conversa_plutao_neve":
         _conversa_plutao_neve_thumb(img, W, H)
+    elif tipo == "conversa_saturno_boia":
+        _conversa_saturno_boia_thumb(img, W, H)
+    elif tipo == "conversa_sirius":
+        _conversa_sirius_thumb(img, W, H)
     elif tipo == "conversa_lua_costas":
         _conversa_lua_costas_thumb(img, W, H)
     elif tipo == "mar_leite":
@@ -3123,3 +3127,29 @@ def _conversa_lua_costas_thumb(img, W, H):
     d.text((cx + R * 0.95, cy - R * 1.05), "?", font=f, fill=(255, 214, 60, 255), stroke_width=8, stroke_fill=(0, 0, 0, 255))
     _seta(d, int(W * 0.08), int(H * 0.50), int(cx - R * 0.95), int(cy + R * 0.1), larg=24)
     _numero_selo(d, W, H, "59%", "É O MÁXIMO QUE VOCÊ VÊ DELA", int(H * 0.73), int(H * 0.84))
+
+
+def _conversa_sirius_thumb(img, W, H):
+    """"Os astros conversam" (Sirius, a estrela da noite de Natal): Sirius enorme, branco-azulada, de gorro e com malícia,
+    o pisca-pisca colorido em volta, as Três Marias apontando para ela, o Sol pequeno de gorro em choque,
+    UM número (25X) e o selo."""
+    R, cx, cy = int(W * 0.25), int(W * 0.60), int(H * 0.47)
+    _glow(img, cx, cy, R * 1.6, (150, 190, 255, 130))
+    _efeito_video(img, {"astros": [["sirius", cx, cy, R, None]], "cores": True}, t=0.0)
+    _efeito_video(img, {"astros": [["sirius", cx, cy, R, None]], "tres_marias": True}, t=2.0, dur=1.0)
+    _astro_gorro(img, "sirius", cx, cy, R, "malicia", (-0.6, 0.4))
+    _astro_gorro(img, "sol", int(W * 0.17), int(H * 0.60), int(W * 0.10), "choque", (0.6, -0.4))
+    d = ImageDraw.Draw(img, "RGBA")
+    _numero_selo(d, W, H, "25X", "MAIS LUZ QUE O SOL", int(H * 0.73), int(H * 0.84))
+
+
+def _conversa_saturno_boia_thumb(img, W, H):
+    """"Os astros conversam" (Saturno boiaria): Saturno enorme de gorro, com malícia, boiando numa banheira gigante,
+    a Terra pequena de gorro em choque, a seta vermelha na água, UM número (0,687) e o selo."""
+    R, cx, cy = int(W * 0.17), int(W * 0.55), int(H * 0.46)
+    _astro_gorro(img, "saturno", cx, cy, R, "malicia", (-0.6, 0.4))
+    _efeito_video(img, {"astros": [["saturno", cx, cy, R, None]], "agua": True}, t=0.0)
+    _astro_gorro(img, "terra", int(W * 0.16), int(H * 0.29), int(W * 0.085), "choque", (0.6, 0.4))
+    d = ImageDraw.Draw(img, "RGBA")
+    _seta(d, int(W * 0.10), int(H * 0.40), int(W * 0.24), int(H * 0.50), larg=24)
+    _numero_selo(d, W, H, "0,687", "MAIS LEVE QUE A ÁGUA", int(H * 0.73), int(H * 0.84))

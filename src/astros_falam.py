@@ -48,6 +48,40 @@ def sol(R: int, raiva: float = 0.0) -> Image.Image:
     return out
 
 
+def _sirius(R: int) -> Image.Image:
+    """Sirius: estrela branco-azulada (tipo A, mais quente que o Sol), com granulação fina e halo azul."""
+    from .thumb_esfr import _ruido
+    S = int(R * 2.8)
+    c = S / 2
+    X = (np.arange(S)[None, :] - c) / R
+    Y = (np.arange(S)[:, None] - c) / R
+    r = np.sqrt(X ** 2 + Y ** 2)
+    g = _ruido(S, S, max(4, R // 14), 7)
+    borda = np.clip(1 - r, 0, 1) ** 0.35
+    base = np.array([200, 222, 255])
+    cor = base[None, None] * (0.80 + 0.30 * borda[..., None]) * (0.90 + 0.2 * g[..., None])
+    a = np.clip((1 - r) * R, 0, 1) * 255
+    disco = Image.fromarray(np.dstack([cor.clip(0, 255), a]).astype("uint8"), "RGBA")
+    out = Image.new("RGBA", (S, S), (0, 0, 0, 0))
+    halo = Image.new("RGBA", (S, S), (0, 0, 0, 0))
+    ImageDraw.Draw(halo).ellipse((c - R * 1.28, c - R * 1.28, c + R * 1.28, c + R * 1.28), fill=(140, 185, 255, 210))
+    out.alpha_composite(halo.filter(ImageFilter.GaussianBlur(R * 0.16)))
+    out.alpha_composite(disco)
+    return out
+
+
+def _ana_branca(R: int) -> Image.Image:
+    """Anã branca (Sirius B): bolinha branca muito brilhante, com brilho em volta."""
+    S = int(R * 4)
+    c = S / 2
+    out = Image.new("RGBA", (S, S), (0, 0, 0, 0))
+    halo = Image.new("RGBA", (S, S), (0, 0, 0, 0))
+    ImageDraw.Draw(halo).ellipse((c - R * 1.7, c - R * 1.7, c + R * 1.7, c + R * 1.7), fill=(210, 230, 255, 200))
+    out.alpha_composite(halo.filter(ImageFilter.GaussianBlur(R * 0.5)))
+    ImageDraw.Draw(out).ellipse((c - R, c - R, c + R, c + R), fill=(250, 252, 255, 255))
+    return out
+
+
 def _eris(R: int) -> Image.Image:
     from .thumb_esfr import _ruido
     S = int(R * 2.6)
@@ -308,6 +342,10 @@ def astro(nome: str, R: int) -> Image.Image:
         return _sol_juiz(R)
     if nome == "gigante":
         return sol(R, 1.0)
+    if nome == "sirius":
+        return _sirius(R)
+    if nome == "ana_branca":
+        return _ana_branca(R)
     if nome in ("terra_mutante", "terra_quarteto", "terra_616", "terra2"):        # Terras de outros universos, só nas CORES (sem logo, sem personagem)
         t = terra(R)
         a = np.asarray(t).astype(np.float32)
@@ -644,7 +682,7 @@ def _sprite(nome: str, R: int) -> Image.Image:
     k = (nome, R, _GORRO[0])
     if k not in _CACHE:
         im = _iluminar(astro(nome, R), nome, R) if _V2["on"] else astro(nome, R)
-        if _GORRO[0] and nome not in ("sol_juiz",):
+        if _GORRO[0] and nome not in ("sol_juiz", "ana_branca"):
             im = _com_gorro(im, R)
         _CACHE[k] = im
     return _CACHE[k]
@@ -683,7 +721,8 @@ IRIS = {"terra": (40, 110, 200, 255), "lua": (110, 115, 140, 255), "marte": (170
         "sol": (220, 120, 20, 255), "sol_juiz": (220, 120, 20, 255), "gigante": (200, 50, 30, 255), "plutao": (120, 80, 60, 255), "eris": (90, 120, 170, 255),
         "venus": (200, 120, 30, 255), "mercurio": (110, 105, 100, 255), "netuno": (30, 70, 190, 255), "fobos": (120, 95, 70, 255),
         "urano": (40, 140, 150, 255), "halley": (60, 150, 200, 255),
-        "ceres": (90, 110, 140, 255), "tita": (190, 110, 30, 255), "encelado": (60, 140, 210, 255)}
+        "ceres": (90, 110, 140, 255), "tita": (190, 110, 30, 255), "encelado": (60, 140, 210, 255),
+        "sirius": (50, 100, 210, 255), "ana_branca": (120, 140, 170, 255)}
 _IRIS_ATUAL = ["terra"]                                         # cenário v2 (céu com profundidade, luz nos astros)
 
 
@@ -870,7 +909,7 @@ BORDA_COR = {"terra": (110, 180, 255), "lua": (200, 210, 230), "marte": (255, 15
 def _iluminar(a: Image.Image, nome: str, R: int) -> Image.Image:
     """Luz de cinema no astro: luz do lado esquerdo-alto, sombra suave do lado oposto e uma borda de
     atmosfera (rim light) com a cor do astro. Não mexe no Sol (ele é a luz)."""
-    if nome in ("sol", "gigante") or nome.startswith("fobos") or nome.startswith("halley"):     # Fobos já tem luz própria (forma de batata)
+    if nome in ("sol", "gigante", "sirius", "ana_branca") or nome.startswith("fobos") or nome.startswith("halley"):     # Fobos já tem luz própria (forma de batata)
         return a
     S = a.width
     c = S / 2
@@ -914,7 +953,8 @@ NOMES = {"terra": "terra", "lua": "lua", "sol": "sol", "gigante": "gigante", "ma
          "júpiter": "jupiter", "jupiter": "jupiter", "saturno": "saturno", "plutão": "plutao", "plutao": "plutao", "éris": "eris", "eris": "eris", "netuno": "netuno",
          "vênus": "venus", "venus": "venus", "mercúrio": "mercurio", "mercurio": "mercurio", "netuno": "netuno", "fobos": "fobos", "phobos": "fobos",
          "urano": "urano", "halley": "halley", "cometa": "halley",
-         "ceres": "ceres", "titã": "tita", "tita": "tita", "encélado": "encelado", "encelado": "encelado"}
+         "ceres": "ceres", "titã": "tita", "tita": "tita", "encélado": "encelado", "encelado": "encelado",
+         "sirius": "sirius"}
 
 
 def q_conversa(img: Image.Image, cena: dict, t: float, dur: float, n: int, p=None) -> None:
@@ -999,7 +1039,7 @@ def _desenha(img: Image.Image, cena: dict, t: float, dur: float, n: int) -> None
                 else:
                     x, y = x + dx * t, y + dy * t
             quem = NOMES.get(str(cena.get("fala", "")).lower())
-            fal = bool(expr) and (nome == quem or (quem in ("marte", "saturno", "plutao", "venus", "sol", "fobos", "urano", "halley", "ceres", "tita", "encelado") and nome.startswith(quem)))
+            fal = bool(expr) and (nome == quem or (quem in ("marte", "saturno", "plutao", "venus", "sol", "fobos", "urano", "halley", "ceres", "tita", "encelado", "sirius") and nome.startswith(quem)))
             amp = _amp_boca(palavras, t) if fal else 0.0
             if fal:                                        # quem fala: halo pulsando e pulinho no ritmo da voz
                 boia -= amp * R * 0.06
@@ -1538,6 +1578,45 @@ def _extras_aberto(img: Image.Image, cena: dict, t: float, dur: float) -> None:
         fnt = ImageFont.truetype(str(FONTE), 64)
         for i, ch in enumerate(("+ QUENTE",)):
             d.text((min(W - 110 - fnt.getlength(ch), x0 - fnt.getlength(ch) / 2), ym - 120), ch, font=fnt, fill=(255, 120, 70, 255), stroke_width=5, stroke_fill=(0, 0, 0, 255))
+    if cena.get("tres_marias"):                            # as Três Marias (cinturão de Órion) e a linha tracejada apontando para o 1º astro
+        pts = [(W * 0.12, H * 0.31), (W * 0.20, H * 0.335), (W * 0.28, H * 0.36)]
+        for k, (x, y) in enumerate(pts):
+            br = 0.75 + 0.25 * math.sin(t * 5 + k)
+            d.ellipse((x - 40, y - 40, x + 40, y + 40), fill=(170, 200, 255, int(70 * br)))
+            d.ellipse((x - 15, y - 15, x + 15, y + 15), fill=(235, 242, 255, 255))
+            d.line((x - 30, y, x + 30, y), fill=(235, 242, 255, 200), width=3)
+            d.line((x, y - 30, x, y + 30), fill=(235, 242, 255, 200), width=3)
+        x0, y0 = pts[-1][0] + 40, pts[-1][1] + 14
+        x1, y1 = ax - aR * 0.95, ay - aR * 0.3
+        g = min(1.0, t / max(0.4, dur * 0.6))
+        L = math.hypot(x1 - x0, y1 - y0)
+        ux, uy = (x1 - x0) / L, (y1 - y0) / L
+        for k in range(0, int(L * g), 36):
+            d.line((x0 + ux * k, y0 + uy * k, x0 + ux * min(k + 20, L * g), y0 + uy * min(k + 20, L * g)), fill=(255, 214, 60, 255), width=9)
+        if g >= 1.0:
+            hx, hy = x1, y1
+            d.polygon([(hx + ux * 30, hy + uy * 30), (hx - uy * 22, hy + ux * 22), (hx + uy * 22, hy - ux * 22)], fill=(255, 214, 60, 255))
+    if cena.get("agua"):                                   # banheira gigante: água azul cobrindo a parte de baixo do 1º astro (ele boiando)
+        topo = ay + aR * 0.58 + math.sin(t * 2.2) * aR * 0.04
+        fundo = min(H * 0.66, ay + aR * 1.7)
+        larg = W * 0.92
+        x0, x1 = W / 2 - larg / 2, W / 2 + larg / 2
+        pts = [(x0, fundo)] + [(x0 + larg * k / 40, topo + math.sin(k * 0.7 + t * 3) * 10) for k in range(41)] + [(x1, fundo)]
+        d.polygon(pts, fill=(60, 150, 235, 150))
+        for k in range(41):
+            x = x0 + larg * k / 40
+            d.line((x, topo + math.sin(k * 0.7 + t * 3) * 10, x + larg / 40, topo + math.sin((k + 1) * 0.7 + t * 3) * 10), fill=(200, 235, 255, 230), width=6)
+        d.rounded_rectangle((x0 - 18, topo - 30, x0 + 6, fundo + 20), 10, fill=(245, 245, 250, 255))     # borda da banheira
+        d.rounded_rectangle((x1 - 6, topo - 30, x1 + 18, fundo + 20), 10, fill=(245, 245, 250, 255))
+        d.rounded_rectangle((x0 - 18, fundo, x1 + 18, fundo + 26), 12, fill=(245, 245, 250, 255))
+    if cena.get("cores"):                                  # pisca-pisca colorido: o ar da Terra separando as cores da luz da estrela
+        paleta = [(255, 80, 80), (255, 200, 60), (80, 220, 120), (80, 160, 255), (200, 110, 255)]
+        cr = paleta[int(t * 7) % len(paleta)]
+        for k in range(8):
+            ang = k * math.pi / 4 + t * 0.6
+            L = aR * (1.35 + 0.25 * math.sin(t * 9 + k))
+            d.line((ax + math.cos(ang) * aR * 1.08, ay + math.sin(ang) * aR * 1.08, ax + math.cos(ang) * L, ay + math.sin(ang) * L),
+                   fill=cr + (230,), width=10)
     if cena.get("pedra"):
         x0, y0, x1, y1 = cena["pedra"]
         x, y = x0 + (x1 - x0) * u, y0 + (y1 - y0) * u
