@@ -964,3 +964,4 @@
   10. Tribunal dos Astros ep3 "Plutão contra os cientistas" (série com votação, para comentários)
 - **Regras:** títulos sem emoji de Natal e sem #natal; sem gorro; checar cada fato em NASA/ESA/fonte sólida.
 - **21/12 18h20 · Re-renders sem Natal concluídos:** Saturno boia 50888806845 (92-94%), Plutão neve 50889290971 (98%), Lua costas 50895609091 (94%), Sirius 50895677035 (94-95%). run_id trocados na fila. Fila sem nenhum vídeo de Natal.
+- **20h17 (rodada das 20h03):** faixa já ocupada pelo mar de leite ("E se você navegasse num mar que brilha?"), AGENDADO direto no YouTube, id 6ZvpuUteFUA, sai às 23:17Z (run 50884037594 às 19:46Z: Subiu, Agendado, thumb ok). Nada agendado agora; só ajustei o `postado_em` para 23:17Z e pus o `obs` AGENDADO. Hoje: 3 de 3. Fila: 5.
