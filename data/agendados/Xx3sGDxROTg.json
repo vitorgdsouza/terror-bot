@@ -1,0 +1,441 @@
+{
+ "id": "Xx3sGDxROTg",
+ "publicar_em": "2026-12-21T19:17:00Z",
+ "canal": "esfr",
+ "roteiro": {
+  "formato": "voce",
+  "paleta": "ciencia",
+  "parte": "E SE...",
+  "tipo": "conversa",
+  "serie": "Os astros conversam",
+  "clima": "curioso",
+  "voz": "Puck",
+  "estilo_dialogo": "conversa",
+  "legenda_topo": true,
+  "canal": "esfr",
+  "trilha": "propria",
+  "trilha_volume": 0.22,
+  "tomadas": 2,
+  "gorro": true,
+  "ceu_tema": "padrao",
+  "falantes": {
+   "Lua": "Leda",
+   "Terra": "Puck"
+  },
+  "trilha_estilo": "laboratorio",
+  "titulo": "E se a Lua contasse que tem árvore no Brasil que já foi até ela?",
+  "titulo_youtube": "Tem ÁRVORE no BRASIL que já FOI pra LUA? 🥹🌲 #shorts #natal",
+  "thumb_arte": "conversa_arvores_lua",
+  "thumb_texto": "ESSA ÁRVORE|JÁ FOI PRA LUA?",
+  "legenda_post": "A Lua contou pra Terra que tem árvore plantada aqui que já deu a volta nela… e que tem uma no Brasil 🥹🌙🌲\n\n🚀 Em 1971, a missão Apollo 14 levou centenas de sementes de árvore até a Lua: a NASA fala em \"possivelmente 2.000 ou mais\" (NASA; NSSDC/NASA; National Geographic).\n🌙 As sementes não pousaram: ficaram no módulo de comando, dando voltas na Lua, em fevereiro de 1971 (NASA; National Geographic).\n🌲 Eram 5 tipos: pinheiro-taeda, sicômoro, liquidâmbar, sequoia e abeto-de-douglas (NASA; NSSDC/NASA).\n💥 Na volta, os saquinhos estouraram durante a descontaminação, e as sementes ficaram espalhadas numa câmara de vácuo. Mesmo assim, a maioria germinou normalmente (NASA; National Geographic).\n🌳 A maioria das mudas foi doada em 1975 e 1976 para serem plantadas nos 200 anos da independência dos EUA (NASA).\n🇧🇷 A NASA conta que árvores da Lua também foram plantadas no Brasil; a lista da NASA (NSSDC) cita Brasília (1980) e o Rio Grande do Sul (1981 e 1982). A lista não diz se elas ainda estão vivas.\n🌱 Em 2022, uma nova geração de sementes de árvore voou em volta da Lua na missão Artemis I (NASA).\n🎄 As luzinhas de Natal nas árvores do vídeo são brincadeira nossa 😄\n\nQuem aí queria uma árvore da Lua? Deixa um like pra ela! 🥹 E você: plantaria uma árvore que já foi pra Lua? 👇\n\nFontes: NASA (\"Moon Trees: Living Tributes to Lunar Exploration\"); NASA NSSDC (\"The 'Moon Trees'\"); National Geographic (\"Moon trees that traveled to space now live on Earth\", 2019).\n#ciencia #lua #espaco #arvores #natal #nasa #curiosidades #astronomia #shorts #ese",
+  "cenas": [
+   {
+    "fala": "Lua",
+    "narracao": "Terra! Tem árvore aí no Brasil que já deu a volta em mim!",
+    "quadro": "conversa",
+    "modo": "aberto",
+    "astros": [
+     [
+      "terra",
+      420,
+      1000,
+      240,
+      "choque",
+      [
+       0.5,
+       -0.4
+      ]
+     ],
+     [
+      "lua",
+      860,
+      680,
+      110,
+      "feliz",
+      [
+       -0.6,
+       0.5
+      ]
+     ]
+    ],
+    "titulo": "A ÁRVORE QUE FOI À LUA",
+    "pilula": "fica até o fim: tem uma no Brasil",
+    "cor": "vermelho",
+    "deriva": [
+     0,
+     0
+    ],
+    "fortes": [
+     "Brasil"
+    ],
+    "gorro": false,
+    "ceu_tema": "padrao",
+    "arvores": 5,
+    "luzinhas": true,
+    "impacto": true,
+    "thumb": true
+   },
+   {
+    "fala": "Terra",
+    "narracao": "Árvore?! Na Lua?!",
+    "quadro": "conversa",
+    "expr": "choque",
+    "olhar": [
+     0.4,
+     -0.2
+    ],
+    "fortes": [
+     "Lua"
+    ],
+    "gorro": true,
+    "ceu_tema": "padrao"
+   },
+   {
+    "fala": "Lua",
+    "narracao": "Em 1971, uma nave trouxe centenas de sementes de árvore.",
+    "quadro": "conversa",
+    "modo": "aberto",
+    "astros": [
+     [
+      "lua",
+      540,
+      880,
+      230,
+      "fala",
+      [
+       0,
+       0.3
+      ]
+     ]
+    ],
+    "titulo": "1971",
+    "pilula": "sementes de árvore a caminho da Lua",
+    "cor": "amarelo",
+    "deriva": [
+     0,
+     0
+    ],
+    "fortes": [
+     "1971"
+    ],
+    "gorro": true,
+    "ceu_tema": "padrao",
+    "sementes": [
+     400,
+     150,
+     1
+    ]
+   },
+   {
+    "fala": "Lua",
+    "narracao": "Mas elas não pousaram: ficaram na nave, dando voltas em mim.",
+    "quadro": "conversa",
+    "modo": "aberto",
+    "astros": [
+     [
+      "lua",
+      540,
+      880,
+      230,
+      "malicia",
+      [
+       0,
+       0.3
+      ]
+     ]
+    ],
+    "titulo": "EM ÓRBITA DA LUA",
+    "pilula": "as sementes nunca tocaram o chão",
+    "cor": "ciano",
+    "deriva": [
+     0,
+     0
+    ],
+    "fortes": [
+     "voltas"
+    ],
+    "gorro": true,
+    "ceu_tema": "padrao",
+    "sementes": [
+     400,
+     150,
+     2
+    ]
+   },
+   {
+    "fala": "Terra",
+    "narracao": "Quem aí queria uma árvore da Lua? Deixa um like!",
+    "quadro": "conversa",
+    "expr": "feliz",
+    "olhar": [
+     0,
+     0.6
+    ],
+    "fortes": [
+     "like"
+    ],
+    "gorro": true,
+    "ceu_tema": "padrao"
+   },
+   {
+    "fala": "Lua",
+    "narracao": "Eram 5 tipos: pinheiro, sequoia, sicômoro, liquidâmbar e abeto.",
+    "quadro": "conversa",
+    "modo": "aberto",
+    "astros": [
+     [
+      "terra",
+      420,
+      1000,
+      240,
+      "feliz",
+      [
+       0.5,
+       -0.4
+      ]
+     ],
+     [
+      "lua",
+      860,
+      680,
+      110,
+      "fala",
+      [
+       -0.6,
+       0.5
+      ]
+     ]
+    ],
+    "titulo": "5 TIPOS DE ÁRVORE",
+    "pilula": "todas sementes que deram a volta na Lua",
+    "cor": "amarelo",
+    "deriva": [
+     0,
+     0
+    ],
+    "fortes": [
+     "5"
+    ],
+    "gorro": false,
+    "ceu_tema": "padrao",
+    "arvores": 5
+   },
+   {
+    "fala": "Lua",
+    "narracao": "Na volta, o saquinho estourou numa câmara de vácuo!",
+    "quadro": "conversa",
+    "modo": "aberto",
+    "astros": [
+     [
+      "terra",
+      420,
+      1000,
+      240,
+      "choque",
+      [
+       0.5,
+       -0.4
+      ]
+     ],
+     [
+      "lua",
+      860,
+      680,
+      110,
+      "choque",
+      [
+       -0.6,
+       0.5
+      ]
+     ]
+    ],
+    "titulo": "O SAQUINHO ESTOUROU",
+    "pilula": "na descontaminação, já de volta à Terra",
+    "cor": "vermelho",
+    "deriva": [
+     0,
+     0
+    ],
+    "fortes": [
+     "estourou"
+    ],
+    "gorro": true,
+    "ceu_tema": "padrao",
+    "sementes": [
+     160,
+     60,
+     3
+    ]
+   },
+   {
+    "fala": "Terra",
+    "narracao": "E as sementes morreram?",
+    "quadro": "conversa",
+    "expr": "triste",
+    "olhar": [
+     0.4,
+     -0.2
+    ],
+    "fortes": [
+     "morreram"
+    ],
+    "gorro": true,
+    "ceu_tema": "padrao"
+   },
+   {
+    "fala": "Lua",
+    "narracao": "Nada! A maioria brotou e virou árvore em 1975 e 1976.",
+    "quadro": "conversa",
+    "modo": "aberto",
+    "astros": [
+     [
+      "terra",
+      420,
+      1000,
+      240,
+      "feliz",
+      [
+       0.5,
+       -0.4
+      ]
+     ],
+     [
+      "lua",
+      860,
+      680,
+      110,
+      "feliz",
+      [
+       -0.6,
+       0.5
+      ]
+     ]
+    ],
+    "titulo": "1975 E 1976",
+    "pilula": "árvores da Lua plantadas nos EUA",
+    "cor": "amarelo",
+    "deriva": [
+     0,
+     0
+    ],
+    "fortes": [
+     "1976"
+    ],
+    "gorro": false,
+    "ceu_tema": "padrao",
+    "arvores": 7
+   },
+   {
+    "fala": "Lua",
+    "narracao": "E teve árvore da Lua plantada no Brasil também!",
+    "quadro": "conversa",
+    "modo": "aberto",
+    "astros": [
+     [
+      "terra",
+      420,
+      1000,
+      240,
+      "choque",
+      [
+       0.5,
+       -0.4
+      ]
+     ],
+     [
+      "lua",
+      860,
+      680,
+      110,
+      "malicia",
+      [
+       -0.6,
+       0.5
+      ]
+     ]
+    ],
+    "titulo": "NO BRASIL TAMBÉM",
+    "pilula": "Brasília e Rio Grande do Sul",
+    "cor": "vermelho",
+    "deriva": [
+     0,
+     0
+    ],
+    "fortes": [
+     "Brasil"
+    ],
+    "gorro": false,
+    "ceu_tema": "padrao",
+    "arvores": 7,
+    "luzinhas": true
+   },
+   {
+    "fala": "Terra",
+    "narracao": "Então eu tenho um pedacinho da viagem à Lua!",
+    "quadro": "conversa",
+    "expr": "feliz",
+    "olhar": [
+     0.3,
+     -0.3
+    ],
+    "fortes": [
+     "pedacinho"
+    ],
+    "gorro": true,
+    "ceu_tema": "padrao"
+   },
+   {
+    "fala": "Lua",
+    "narracao": "E em 2022, uma nova leva de sementes deu a volta em mim!",
+    "quadro": "conversa",
+    "modo": "aberto",
+    "astros": [
+     [
+      "lua",
+      540,
+      880,
+      230,
+      "feliz",
+      [
+       0,
+       0.3
+      ]
+     ]
+    ],
+    "titulo": "2022",
+    "pilula": "uma nova geração de árvores da Lua",
+    "cor": "ciano",
+    "deriva": [
+     0,
+     0
+    ],
+    "fortes": [
+     "2022"
+    ],
+    "gorro": true,
+    "ceu_tema": "padrao",
+    "sementes": [
+     400,
+     150,
+     1
+    ]
+   },
+   {
+    "fala": "Terra",
+    "narracao": "E você: plantaria uma árvore que já foi pra Lua?",
+    "quadro": "conversa",
+    "expr": "feliz",
+    "olhar": [
+     0,
+     0.5
+    ],
+    "fortes": [
+     "plantaria"
+    ],
+    "gorro": true,
+    "ceu_tema": "padrao"
+   }
+  ]
+ },
+ "thumb_reaplicada": false
+}
