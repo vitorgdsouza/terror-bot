@@ -12,7 +12,7 @@
  "trilha": "propria",
  "trilha_volume": 0.22,
  "tomadas": 2,
- "gorro": true,
+ "gorro": false,
  "ceu_tema": "padrao",
  "falantes": {
   "Saturno": "Fenrir",
@@ -23,7 +23,7 @@
  "titulo_youtube": "SATURNO BOIARIA numa BANHEIRA? 🪐🛁 #shorts",
  "thumb_arte": "conversa_saturno_boia",
  "thumb_texto": "SATURNO|BOIA NA ÁGUA?",
- "legenda_post": "O Saturno contou pra Terra que, se existisse uma banheira gigante, ele ia boiar… e é verdade 🪐🛁\n\n🪐 Saturno é o único planeta do Sistema Solar com densidade média menor que a da água (NASA).\n⚖️ A densidade média dele é de 0,687 g/cm³; a da água é 1 g/cm³ (BBC Sky at Night).\n🛁 Por isso, \"boiaria numa banheira, se existisse uma tão gigante\" (NASA; Sky at Night; Live Science).\n📏 Saturno tem uns 120.500 km de largura no equador, 9 vezes mais largo que a Terra (NASA).\n🏋️ A massa dele é 95 vezes a da Terra (Sky at Night): é muita massa espalhada num volume enorme.\n🎈 Ele é feito principalmente de hidrogênio e hélio (NASA; Sky at Night; Live Science).\n⏱️ Um dia em Saturno dura só 10,7 horas (NASA; Live Science).\n🎄 O gorro de Natal é brincadeira nossa 😄\n\nQuem aí queria ver Saturno boiando? Deixa um like pra ele! 🪐 E você: entraria nessa banheira? 👇\n\nFontes: NASA (\"Saturn: Facts\", science.nasa.gov); BBC Sky at Night Magazine (\"Saturn could float on water\", 2025); Live Science (\"Saturn: Facts about the ringed planet\").\n#ciencia #espaco #saturno #planetas #densidade #astronomia #curiosidades #shorts #ese",
+ "legenda_post": "O Saturno contou pra Terra que, se existisse uma banheira gigante, ele ia boiar… e é verdade 🪐🛁\n\n🪐 Saturno é o único planeta do Sistema Solar com densidade média menor que a da água (NASA).\n⚖️ A densidade média dele é de 0,687 g/cm³; a da água é 1 g/cm³ (BBC Sky at Night).\n🛁 Por isso, \"boiaria numa banheira, se existisse uma tão gigante\" (NASA; Sky at Night; Live Science).\n📏 Saturno tem uns 120.500 km de largura no equador, 9 vezes mais largo que a Terra (NASA).\n🏋️ A massa dele é 95 vezes a da Terra (Sky at Night): é muita massa espalhada num volume enorme.\n🎈 Ele é feito principalmente de hidrogênio e hélio (NASA; Sky at Night; Live Science).\n⏱️ Um dia em Saturno dura só 10,7 horas (NASA; Live Science).\n\nQuem aí queria ver Saturno boiando? Deixa um like pra ele! 🪐 E você: entraria nessa banheira? 👇\n\nFontes: NASA (\"Saturn: Facts\", science.nasa.gov); BBC Sky at Night Magazine (\"Saturn could float on water\", 2025); Live Science (\"Saturn: Facts about the ringed planet\").\n#ciencia #espaco #saturno #planetas #densidade #astronomia #curiosidades #shorts #ese",
  "cenas": [
   {
    "fala": "Saturno",
@@ -64,7 +64,7 @@
    "fortes": [
     "boiar"
    ],
-   "gorro": true,
+   "gorro": false,
    "ceu_tema": "padrao",
    "impacto": true,
    "thumb": true,
@@ -82,7 +82,7 @@
    "fortes": [
     "enorme"
    ],
-   "gorro": true,
+   "gorro": false,
    "ceu_tema": "padrao"
   },
   {
@@ -124,7 +124,7 @@
    "fortes": [
     "9"
    ],
-   "gorro": true,
+   "gorro": false,
    "ceu_tema": "padrao"
   },
   {
@@ -155,7 +155,7 @@
    "fortes": [
     "95"
    ],
-   "gorro": true,
+   "gorro": false,
    "ceu_tema": "padrao"
   },
   {
@@ -170,7 +170,7 @@
    "fortes": [
     "pesadão"
    ],
-   "gorro": true,
+   "gorro": false,
    "ceu_tema": "padrao"
   },
   {
@@ -201,7 +201,7 @@
    "fortes": [
     "hidrogênio"
    ],
-   "gorro": true,
+   "gorro": false,
    "ceu_tema": "padrao"
   },
   {
@@ -216,7 +216,7 @@
    "fortes": [
     "like"
    ],
-   "gorro": true,
+   "gorro": false,
    "ceu_tema": "padrao"
   },
   {
@@ -247,7 +247,7 @@
    "fortes": [
     "0,687"
    ],
-   "gorro": true,
+   "gorro": false,
    "ceu_tema": "padrao",
    "agua": true
   },
@@ -279,7 +279,7 @@
    "fortes": [
     "único"
    ],
-   "gorro": true,
+   "gorro": false,
    "ceu_tema": "padrao",
    "agua": true
   },
@@ -295,7 +295,7 @@
    "fortes": [
     "tamanho"
    ],
-   "gorro": true,
+   "gorro": false,
    "ceu_tema": "padrao"
   },
   {
@@ -326,7 +326,7 @@
    "fortes": [
     "120.500"
    ],
-   "gorro": true,
+   "gorro": false,
    "ceu_tema": "padrao"
   },
   {
@@ -357,7 +357,7 @@
    "fortes": [
     "10,7"
    ],
-   "gorro": true,
+   "gorro": false,
    "ceu_tema": "padrao"
   },
   {
@@ -372,7 +372,7 @@
    "fortes": [
     "banheira"
    ],
-   "gorro": true,
+   "gorro": false,
    "ceu_tema": "padrao"
   }
  ]

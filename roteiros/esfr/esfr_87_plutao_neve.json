@@ -12,7 +12,7 @@
  "trilha": "propria",
  "trilha_volume": 0.22,
  "tomadas": 2,
- "gorro": true,
+ "gorro": false,
  "ceu_tema": "gelo",
  "falantes": {
   "Plutão": "Umbriel",
@@ -20,10 +20,10 @@
  },
  "trilha_estilo": "laboratorio",
  "titulo": "E se Plutão contasse que também tem montanha com pico branco?",
- "titulo_youtube": "PLUTÃO tem MONTANHA com NEVE? 🥶🏔️ #shorts #natal",
+ "titulo_youtube": "PLUTÃO tem MONTANHA com NEVE? 🥶🏔️ #shorts",
  "thumb_arte": "conversa_plutao_neve",
  "thumb_texto": "NEVE EM|PLUTÃO?",
- "legenda_post": "O Plutão contou pra Terra que também tem montanha de pico branco… só que não é neve 🥶🏔️🪐\n\n🛰️ A sonda New Horizons passou por Plutão em 14/07/2015 e fotografou montanhas com o topo branco (NASA; Science News).\n🏔️ As montanhas têm uns 4 km de altura (a NPR diz 2,5 milhas; a conversão é nossa) e são feitas de gelo de água (NPR).\n❄️ O branco no topo é metano que congelou e grudou nos picos, como geada (NASA).\n☁️ Não neva: em Plutão não se formam nuvens, e esse gelo não cai do céu (NPR, sobre o estudo publicado na Nature Communications em out/2020).\n🌡️ Na Terra, o ar esfria quanto mais alto. Em Plutão é ao contrário: o ar esquenta com a altura, e lá em cima tem mais metano, que vira geada nos picos (NPR; CNN).\n🌍 Plutão é o único lugar do Sistema Solar, além da Terra, conhecido por ter montanhas de pico branco (NPR).\n🎄 O \"Natal branco\" em Plutão é brincadeira nossa 😄\n\nQuem aí queria ver o Natal branco de Plutão? Deixa um like pra ele! 🥶 E você: escalaria uma montanha de gelo em Plutão? 👇\n\nFontes: NASA Photojournal (\"Methane Snow on Pluto's Peaks\", 2016); NASA (\"Pluto's Methane Snowcaps on the Edge of Darkness\", 2016); NPR (\"Pluto Has White-Capped Mountains, But Not Because There's Snow\", 2020); CNN (out/2020); Science News (2016).\n#ciencia #plutao #espaco #neve #natal #montanhas #astronomia #curiosidades #shorts #ese",
+ "legenda_post": "O Plutão contou pra Terra que também tem montanha de pico branco… só que não é neve 🥶🏔️🪐\n\n🛰️ A sonda New Horizons passou por Plutão em 14/07/2015 e fotografou montanhas com o topo branco (NASA; Science News).\n🏔️ As montanhas têm uns 4 km de altura (a NPR diz 2,5 milhas; a conversão é nossa) e são feitas de gelo de água (NPR).\n❄️ O branco no topo é metano que congelou e grudou nos picos, como geada (NASA).\n☁️ Não neva: em Plutão não se formam nuvens, e esse gelo não cai do céu (NPR, sobre o estudo publicado na Nature Communications em out/2020).\n🌡️ Na Terra, o ar esfria quanto mais alto. Em Plutão é ao contrário: o ar esquenta com a altura, e lá em cima tem mais metano, que vira geada nos picos (NPR; CNN).\n🌍 Plutão é o único lugar do Sistema Solar, além da Terra, conhecido por ter montanhas de pico branco (NPR).\n O \"pico branco\" em Plutão é brincadeira nossa 😄\n\nQuem aí queria ver essa montanha de Plutão? Deixa um like pra ele! 🥶 E você: escalaria uma montanha de gelo em Plutão? 👇\n\nFontes: NASA Photojournal (\"Methane Snow on Pluto's Peaks\", 2016); NASA (\"Pluto's Methane Snowcaps on the Edge of Darkness\", 2016); NPR (\"Pluto Has White-Capped Mountains, But Not Because There's Snow\", 2020); CNN (out/2020); Science News (2016).\n#ciencia #plutao #espaco #neve #montanhas #astronomia #curiosidades #shorts #ese",
  "cenas": [
   {
    "fala": "Plutão",
@@ -54,7 +54,7 @@
      ]
     ]
    ],
-   "titulo": "NATAL BRANCO EM PLUTÃO?",
+   "titulo": "PICO BRANCO EM PLUTÃO?",
    "pilula": "fica até o fim: não é neve",
    "cor": "vermelho",
    "deriva": [
@@ -64,7 +64,7 @@
    "fortes": [
     "neve"
    ],
-   "gorro": true,
+   "gorro": false,
    "ceu_tema": "gelo",
    "cumes": true,
    "impacto": true,
@@ -82,7 +82,7 @@
    "fortes": [
     "branco"
    ],
-   "gorro": true,
+   "gorro": false,
    "ceu_tema": "gelo"
   },
   {
@@ -113,7 +113,7 @@
    "fortes": [
     "2015"
    ],
-   "gorro": true,
+   "gorro": false,
    "ceu_tema": "gelo",
    "voyager": true
   },
@@ -145,13 +145,13 @@
    "fortes": [
     "4"
    ],
-   "gorro": true,
+   "gorro": false,
    "ceu_tema": "gelo",
    "cumes": "sem_geada"
   },
   {
    "fala": "Terra",
-   "narracao": "Quem aí queria ver esse Natal branco? Deixa um like pro Plutão!",
+   "narracao": "Quem aí queria escalar essa montanha? Deixa um like pro Plutão!",
    "quadro": "conversa",
    "expr": "feliz",
    "olhar": [
@@ -161,7 +161,7 @@
    "fortes": [
     "like"
    ],
-   "gorro": true,
+   "gorro": false,
    "ceu_tema": "gelo"
   },
   {
@@ -192,7 +192,7 @@
    "fortes": [
     "metano"
    ],
-   "gorro": true,
+   "gorro": false,
    "ceu_tema": "gelo",
    "cumes": true
   },
@@ -208,7 +208,7 @@
    "fortes": [
     "céu"
    ],
-   "gorro": true,
+   "gorro": false,
    "ceu_tema": "gelo"
   },
   {
@@ -239,7 +239,7 @@
    "fortes": [
     "neva"
    ],
-   "gorro": true,
+   "gorro": false,
    "ceu_tema": "gelo",
    "cumes": "sem_geada"
   },
@@ -282,7 +282,7 @@
    "fortes": [
     "esquenta"
    ],
-   "gorro": true,
+   "gorro": false,
    "ceu_tema": "gelo",
    "seta_quente": true
   },
@@ -314,7 +314,7 @@
    "fortes": [
     "gruda"
    ],
-   "gorro": true,
+   "gorro": false,
    "ceu_tema": "gelo",
    "cumes": true
   },
@@ -330,7 +330,7 @@
    "fortes": [
     "branco"
    ],
-   "gorro": true,
+   "gorro": false,
    "ceu_tema": "gelo"
   },
   {
@@ -372,7 +372,7 @@
    "fortes": [
     "Ninguém"
    ],
-   "gorro": true,
+   "gorro": false,
    "ceu_tema": "gelo",
    "cumes": true
   },
@@ -388,7 +388,7 @@
    "fortes": [
     "escalaria"
    ],
-   "gorro": true,
+   "gorro": false,
    "ceu_tema": "gelo"
   }
  ]

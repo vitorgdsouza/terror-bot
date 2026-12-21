@@ -12,7 +12,7 @@
  "trilha": "propria",
  "trilha_volume": 0.22,
  "tomadas": 2,
- "gorro": true,
+ "gorro": false,
  "ceu_tema": "padrao",
  "falantes": {
   "Terra": "Puck",
@@ -20,10 +20,10 @@
  },
  "trilha_estilo": "orbita",
  "titulo": "E se a Lua contasse que nunca deu as costas pra Terra?",
- "titulo_youtube": "A LUA nunca te deu as COSTAS? 🥹🌕 #shorts #natal",
+ "titulo_youtube": "A LUA nunca te deu as COSTAS? 🥹🌕 #shorts",
  "thumb_arte": "conversa_lua_costas",
  "thumb_texto": "A LUA ESCONDE|UM LADO?",
- "legenda_post": "A Lua contou pra Terra que nunca deu as costas pra ela… nem uma vez 🥹🌕🌍\n\n🔄 A Lua dá uma volta em torno da Terra a cada 27,3 dias, e leva o mesmo tempo para girar em torno de si mesma (Astronomy.com; o Space.com diz \"cerca de 27 dias\").\n🧲 Isso se chama travamento de maré: a força de maré da Terra foi freando o giro da Lua até ele ficar igual ao tempo da volta (timeanddate; Live Science).\n👀 Por isso, daqui a gente vê sempre a mesma face. Com o \"balanço\" da Lua (libração), dá para ver até 59% da superfície ao longo do tempo, mas só 50% de cada vez (timeanddate; Space.com; Astronomy.com).\n📸 O outro lado só foi fotografado em outubro de 1959, pela sonda soviética Luna 3 (timeanddate; Astronomy.com).\n☀️ \"Lado escuro\" é mito: o lado oculto tem dia e noite como o lado que a gente vê, e fica todo iluminado na Lua Nova (timeanddate; Space.com).\n🤖 O primeiro pouso suave no lado oculto foi em 3 de janeiro de 2019, da missão chinesa Chang'e 4 com o robô Yutu-2 (timeanddate; Astronomy.com).\n🎄 O gorro de Natal é brincadeira nossa 😄\n\nQuem aí ama a Lua? Deixa um like pra ela! 🥹 E você: queria ver o lado oculto da Lua? 👇\n\nFontes: timeanddate (\"The Far Side of the Moon\"); Live Science (\"Why can't we see the far side of the moon?\"); Space.com (\"Secrets from the far side of the moon\"); Astronomy.com (\"How Luna 3 first unveiled the Moon's farside\").\n#ciencia #lua #espaco #ladooculto #natal #astronomia #curiosidades #shorts #ese",
+ "legenda_post": "A Lua contou pra Terra que nunca deu as costas pra ela… nem uma vez 🥹🌕🌍\n\n🔄 A Lua dá uma volta em torno da Terra a cada 27,3 dias, e leva o mesmo tempo para girar em torno de si mesma (Astronomy.com; o Space.com diz \"cerca de 27 dias\").\n🧲 Isso se chama travamento de maré: a força de maré da Terra foi freando o giro da Lua até ele ficar igual ao tempo da volta (timeanddate; Live Science).\n👀 Por isso, daqui a gente vê sempre a mesma face. Com o \"balanço\" da Lua (libração), dá para ver até 59% da superfície ao longo do tempo, mas só 50% de cada vez (timeanddate; Space.com; Astronomy.com).\n📸 O outro lado só foi fotografado em outubro de 1959, pela sonda soviética Luna 3 (timeanddate; Astronomy.com).\n☀️ \"Lado escuro\" é mito: o lado oculto tem dia e noite como o lado que a gente vê, e fica todo iluminado na Lua Nova (timeanddate; Space.com).\n🤖 O primeiro pouso suave no lado oculto foi em 3 de janeiro de 2019, da missão chinesa Chang'e 4 com o robô Yutu-2 (timeanddate; Astronomy.com).\n\nQuem aí ama a Lua? Deixa um like pra ela! 🥹 E você: queria ver o lado oculto da Lua? 👇\n\nFontes: timeanddate (\"The Far Side of the Moon\"); Live Science (\"Why can't we see the far side of the moon?\"); Space.com (\"Secrets from the far side of the moon\"); Astronomy.com (\"How Luna 3 first unveiled the Moon's farside\").\n#ciencia #lua #espaco #ladooculto #astronomia #curiosidades #shorts #ese",
  "cenas": [
   {
    "fala": "Lua",
@@ -64,7 +64,7 @@
    "fortes": [
     "costas"
    ],
-   "gorro": true,
+   "gorro": false,
    "ceu_tema": "padrao",
    "impacto": true,
    "thumb": true
@@ -81,7 +81,7 @@
    "fortes": [
     "voltas"
    ],
-   "gorro": true,
+   "gorro": false,
    "ceu_tema": "padrao"
   },
   {
@@ -123,7 +123,7 @@
    "fortes": [
     "27,3"
    ],
-   "gorro": true,
+   "gorro": false,
    "ceu_tema": "padrao",
    "orbitar": [
     330,
@@ -159,7 +159,7 @@
    "fortes": [
     "mesmos"
    ],
-   "gorro": true,
+   "gorro": false,
    "ceu_tema": "padrao"
   },
   {
@@ -174,7 +174,7 @@
    "fortes": [
     "like"
    ],
-   "gorro": true,
+   "gorro": false,
    "ceu_tema": "padrao"
   },
   {
@@ -216,7 +216,7 @@
    "fortes": [
     "você"
    ],
-   "gorro": true,
+   "gorro": false,
    "ceu_tema": "padrao"
   },
   {
@@ -231,7 +231,7 @@
    "fortes": [
     "nunca"
    ],
-   "gorro": true,
+   "gorro": false,
    "ceu_tema": "padrao"
   },
   {
@@ -262,7 +262,7 @@
    "fortes": [
     "59%"
    ],
-   "gorro": true,
+   "gorro": false,
    "ceu_tema": "padrao"
   },
   {
@@ -293,7 +293,7 @@
    "fortes": [
     "1959"
    ],
-   "gorro": true,
+   "gorro": false,
    "ceu_tema": "padrao",
    "voyager": true
   },
@@ -309,7 +309,7 @@
    "fortes": [
     "escuro"
    ],
-   "gorro": true,
+   "gorro": false,
    "ceu_tema": "padrao"
   },
   {
@@ -340,7 +340,7 @@
    "fortes": [
     "dia"
    ],
-   "gorro": true,
+   "gorro": false,
    "ceu_tema": "padrao"
   },
   {
@@ -371,12 +371,12 @@
    "fortes": [
     "2019"
    ],
-   "gorro": true,
+   "gorro": false,
    "ceu_tema": "padrao"
   },
   {
    "fala": "Lua",
-   "narracao": "Na noite de Natal, olha pra mim. Você queria ver o meu outro lado?",
+   "narracao": "Hoje à noite, olha pra mim. Você queria ver o meu outro lado?",
    "quadro": "conversa",
    "expr": "feliz",
    "olhar": [
@@ -386,7 +386,7 @@
    "fortes": [
     "outro"
    ],
-   "gorro": true,
+   "gorro": false,
    "ceu_tema": "padrao"
   }
  ]

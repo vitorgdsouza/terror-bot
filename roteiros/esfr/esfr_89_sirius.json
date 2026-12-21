@@ -12,7 +12,7 @@
  "trilha": "propria",
  "trilha_volume": 0.22,
  "tomadas": 2,
- "gorro": true,
+ "gorro": false,
  "ceu_tema": "padrao",
  "falantes": {
   "Sirius": "Zephyr",
@@ -20,14 +20,14 @@
  },
  "trilha_estilo": "laboratorio",
  "titulo": "E se a estrela mais brilhante da noite contasse ao Sol que brilha mais que ele?",
- "titulo_youtube": "Essa ESTRELA brilha 25 VEZES mais que o SOL? ✨🎄 #shorts #natal",
+ "titulo_youtube": "Essa ESTRELA brilha 25 VEZES mais que o SOL? ✨ #shorts",
  "thumb_arte": "conversa_sirius",
- "thumb_texto": "A ESTRELA|DO NATAL?",
- "legenda_post": "A Sirius contou pro Sol que, na noite de Natal, quem brilha no céu é ela… e o Sol ficou com ciúme ☀️✨🎄\n\n⭐ Sirius é a estrela mais brilhante do céu da noite (Space.com; EarthSky).\n💡 Ela solta umas 25 vezes mais luz que o Sol (Space.com; o EarthSky fala em 26 vezes).\n📏 Fica a 8,6 anos-luz daqui: a luz dela leva 8,6 anos para chegar (Space.com; EarthSky; Sky & Telescope).\n🌌 As Três Marias (o cinturão de Órion) servem de \"seta\" para achar Sirius (Space.com; Sky & Telescope).\n🌙 Em dezembro, ela nasce no meio da noite (EarthSky), e no Hemisfério Sul fica alta no céu nas noites de verão (Space.com).\n🌈 O pisca-pisca colorido vem do ar da Terra, agitado, que separa as cores da luz branca dela, principalmente perto do horizonte (Space.com; EarthSky).\n⚪ Sirius tem uma companheira, Sirius B: uma anã branca do tamanho da Terra (EarthSky), com 98% da massa do Sol (Space.com, medida do Hubble de 2005). Ela foi vista pela primeira vez em 1862 (Space.com; Sky & Telescope).\n🎄 O gorro de Natal e o ciúme do Sol são brincadeira nossa 😄\n\nQuem aí vai procurar a Sirius no Natal? Deixa um like pra ela! ✨ E você: consegue achar as Três Marias no céu? 👇\n\nFontes: Space.com (\"Sirius: The brightest star in Earth's night sky\"); EarthSky (\"Sirius, the brightest star\" e \"Is Sirius the most luminous star in the sky?\"); Sky & Telescope (\"Meet Sirius, the brightest star\").\n#ciencia #espaco #sirius #estrela #tresmarias #natal #astronomia #curiosidades #shorts #ese",
+ "thumb_texto": "A ESTRELA|MAIS BRILHANTE?",
+ "legenda_post": "A Sirius contou pro Sol que, de noite, quem brilha no céu é ela… e o Sol ficou com ciúme ☀️✨\n\n⭐ Sirius é a estrela mais brilhante do céu da noite (Space.com; EarthSky).\n💡 Ela solta umas 25 vezes mais luz que o Sol (Space.com; o EarthSky fala em 26 vezes).\n📏 Fica a 8,6 anos-luz daqui: a luz dela leva 8,6 anos para chegar (Space.com; EarthSky; Sky & Telescope).\n🌌 As Três Marias (o cinturão de Órion) servem de \"seta\" para achar Sirius (Space.com; Sky & Telescope).\n🌙 Em dezembro, ela nasce no meio da noite (EarthSky), e no Hemisfério Sul fica alta no céu nas noites de verão (Space.com).\n🌈 O pisca-pisca colorido vem do ar da Terra, agitado, que separa as cores da luz branca dela, principalmente perto do horizonte (Space.com; EarthSky).\n⚪ Sirius tem uma companheira, Sirius B: uma anã branca do tamanho da Terra (EarthSky), com 98% da massa do Sol (Space.com, medida do Hubble de 2005). Ela foi vista pela primeira vez em 1862 (Space.com; Sky & Telescope).\n\nQuem aí vai procurar a Sirius no céu hoje? Deixa um like pra ela! ✨ E você: consegue achar as Três Marias no céu? 👇\n\nFontes: Space.com (\"Sirius: The brightest star in Earth's night sky\"); EarthSky (\"Sirius, the brightest star\" e \"Is Sirius the most luminous star in the sky?\"); Sky & Telescope (\"Meet Sirius, the brightest star\").\n#ciencia #espaco #sirius #estrela #tresmarias #astronomia #curiosidades #shorts #ese",
  "cenas": [
   {
    "fala": "Sirius",
-   "narracao": "Sol, na noite de Natal quem brilha no céu sou eu!",
+   "narracao": "Sol, de noite quem brilha no céu sou eu!",
    "quadro": "conversa",
    "modo": "aberto",
    "astros": [
@@ -54,7 +54,7 @@
      ]
     ]
    ],
-   "titulo": "A ESTRELA DA NOITE DE NATAL",
+   "titulo": "A ESTRELA MAIS BRILHANTE DA NOITE",
    "pilula": "fica até o fim: ela tem um segredo",
    "cor": "vermelho",
    "deriva": [
@@ -64,7 +64,7 @@
    "fortes": [
     "eu"
    ],
-   "gorro": true,
+   "gorro": false,
    "ceu_tema": "padrao",
    "impacto": true,
    "thumb": true
@@ -81,7 +81,7 @@
    "fortes": [
     "eu"
    ],
-   "gorro": true,
+   "gorro": false,
    "ceu_tema": "padrao"
   },
   {
@@ -112,7 +112,7 @@
    "fortes": [
     "brilhante"
    ],
-   "gorro": true,
+   "gorro": false,
    "ceu_tema": "padrao"
   },
   {
@@ -154,7 +154,7 @@
    "fortes": [
     "25"
    ],
-   "gorro": true,
+   "gorro": false,
    "ceu_tema": "padrao"
   },
   {
@@ -169,7 +169,7 @@
    "fortes": [
     "maior"
    ],
-   "gorro": true,
+   "gorro": false,
    "ceu_tema": "padrao"
   },
   {
@@ -200,12 +200,12 @@
    "fortes": [
     "8,6"
    ],
-   "gorro": true,
+   "gorro": false,
    "ceu_tema": "padrao"
   },
   {
    "fala": "Sirius",
-   "narracao": "Quem aí vai me procurar no céu do Natal? Deixa um like!",
+   "narracao": "Quem aí vai me procurar no céu hoje? Deixa um like!",
    "quadro": "conversa",
    "modo": "aberto",
    "astros": [
@@ -221,7 +221,7 @@
      ]
     ]
    ],
-   "titulo": "PROCURA NO NATAL",
+   "titulo": "PROCURA HOJE À NOITE",
    "pilula": "no Brasil, ela fica alta nas noites de verão",
    "cor": "amarelo",
    "deriva": [
@@ -231,7 +231,7 @@
    "fortes": [
     "like"
    ],
-   "gorro": true,
+   "gorro": false,
    "ceu_tema": "padrao"
   },
   {
@@ -262,13 +262,13 @@
    "fortes": [
     "Marias"
    ],
-   "gorro": true,
+   "gorro": false,
    "ceu_tema": "padrao",
    "tres_marias": true
   },
   {
    "fala": "Sol",
-   "narracao": "E esse pisca-pisca colorido? É enfeite de Natal?",
+   "narracao": "E esse pisca-pisca colorido? É enfeite de árvore?",
    "quadro": "conversa",
    "expr": "malicia",
    "olhar": [
@@ -278,7 +278,7 @@
    "fortes": [
     "colorido"
    ],
-   "gorro": true,
+   "gorro": false,
    "ceu_tema": "padrao"
   },
   {
@@ -309,7 +309,7 @@
    "fortes": [
     "cores"
    ],
-   "gorro": true,
+   "gorro": false,
    "ceu_tema": "padrao",
    "cores": true
   },
@@ -325,7 +325,7 @@
    "fortes": [
     "sozinha"
    ],
-   "gorro": true,
+   "gorro": false,
    "ceu_tema": "padrao"
   },
   {
@@ -363,7 +363,7 @@
    "fortes": [
     "companheira"
    ],
-   "gorro": true,
+   "gorro": false,
    "ceu_tema": "padrao",
    "orbitar": [
     340,
@@ -417,12 +417,12 @@
    "fortes": [
     "massa"
    ],
-   "gorro": true,
+   "gorro": false,
    "ceu_tema": "padrao"
   },
   {
    "fala": "Sirius",
-   "narracao": "Na noite de Natal, olha pro céu. Você vai conseguir me achar?",
+   "narracao": "Hoje à noite, olha pro céu. Você vai conseguir me achar?",
    "quadro": "conversa",
    "expr": "feliz",
    "olhar": [
@@ -432,7 +432,7 @@
    "fortes": [
     "achar"
    ],
-   "gorro": true,
+   "gorro": false,
    "ceu_tema": "padrao"
   }
  ]
