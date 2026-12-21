@@ -27,7 +27,7 @@
     "#gato",
     "#natal"
   ],
-  "resumo": "Isca VHS para qui 24/12 11h47 (véspera de Natal), pauta 21/12 ideia 1 adaptada; avulsa, sem selo de série. Puxa A Fita da Missa do Galo (18h47). 1º quadro: o gato eriçado no alto da escada (escada_cima, close), carimbo NATAL 1993 | 23:52. A porta da frente abre, passos na sala, o gato rosna pro pé da escada; susto em esp_cliente_balcao2 (livre no banco; close no rosto encapuzado, a cabeça estala): 'Lá embaixo, alguém olhou pra cima. Não era o Papai Noel.' O gato sobe correndo com as crianças (ileso). Virada na imagem: às 03:02 (DEZ 25) o vulto de olhos claros ainda espera no pé da escada (ameaca olhos em escada_cima). Ajuste da pauta: não há figura de gorro e saco no banco, nem andar de costas; a figura ficou sem roupa de Natal e a virada é ele ainda esperando, mostrada na imagem. Sem árvore, presente, ceia, campainha ou olho mágico; sem o plano do menino com gato no colo. escada_cima 3x (1, 7, 9), sala 2x, escada 2x, demais 1x. Título abre no gato com 'não deixava' (molde do Quintal, 1.019), sem hora, 93 caracteres. 10 cenas, 60 palavras, ritmo 1.6, alvo ~20 s. Quadro de prova local conferido (legenda fora do rosto no susto, carimbo vira DEZ 25 às 3h).",
+  "resumo": "Isca VHS para qui 24/12 11h47 (véspera de Natal), pauta 21/12 ideia 1 adaptada; avulsa, sem selo de série. Puxa A Fita da Missa do Galo (18h47). 1º quadro: o gato eriçado no alto da escada (escada_cima, close), carimbo NATAL 1993 | 23:52. A porta da frente abre, passos na sala, o gato rosna pro pé da escada; susto em esp_cliente_balcao2 (livre no banco; close no rosto encapuzado, a cabeça estala): 'Lá embaixo, alguém olhou pra cima. Não era o Papai Noel.' O gato sobe correndo com as crianças (ileso). Virada na imagem: às 03:02 (DEZ 25) o vulto de olhos claros ainda espera no pé da escada (ameaca olhos em escada_cima). Ajuste da pauta: não há figura de gorro e saco no banco, nem andar de costas; a figura ficou sem roupa de Natal e a virada é ele ainda esperando, mostrada na imagem. Sem árvore, presente, ceia, campainha ou olho mágico; sem o plano do menino com gato no colo. escada_cima 3x (1, 7, 9), sala 2x, escada 2x, demais 1x. Título abre no gato com 'não deixava' (molde do Quintal, 1.019), sem hora, 93 caracteres. 10 cenas, 60 palavras, ritmo 1.6, alvo ~20 s. Quadro de prova local conferido (legenda fora do rosto no susto, carimbo vira DEZ 25 às 3h). Refação 1 (Roteirista, 21/12): no 1º render (run 50781418547, 24 s, voz 97%) o vulto da virada quase sumia no escuro; ganhou close (foco 0,5/0,42/1,8) e legenda a 0,25, acima do rosto.",
   "cenas": [
     {
       "narracao": "O gato não deixava a gente descer.",
@@ -218,7 +218,13 @@
         ],
         "palavra": "esperava"
       },
-      "data_fita": "DEZ 25 1993"
+      "data_fita": "DEZ 25 1993",
+      "foco": [
+        0.5,
+        0.42,
+        1.8
+      ],
+      "legenda_y": 0.25
     },
     {
       "narracao": "Você descia? Comenta.",
