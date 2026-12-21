@@ -1,15 +1,6 @@
 {
  "itens": [
   {
-   "run_id": "50282900871",
-   "titulo": "Protocolo do Pisca-Pisca",
-   "titulo_youtube": "Se o seu gato chiar pro pisca-pisca que respira... não tire da tomada 🐈 #shorts",
-   "legenda": "Protocolo do Pisca-Pisca (história de ficção). Se o seu gato chiar para o pisca-pisca da janela e as luzinhas piscarem devagar, como quem respira, siga cada passo: não tire da tomada, não chame o gato, não conte as luzinhas. Se uma piscar fora do ritmo, cubra a janela. E se o pisca-pisca apagar sozinho, não religue até amanhecer. Quantas luzinhas você contou? 👇 #analoghorror #protocolo #terror #gato #natal",
-   "tipo": "protocolo",
-   "adicionado": "2026-12-18 18:58",
-   "aprovacao": 85
-  },
-  {
    "run_id": "50476844416",
    "titulo": "Fita do Telefone 1994",
    "titulo_youtube": "A gata chiava pro telefone... a secretária eletrônica gravou a voz de quem filmava 📼 #shorts",
@@ -492,6 +483,16 @@
    "adicionado": "2026-12-18 19:03",
    "aprovacao": 86,
    "postado_em": "2026-12-21 00:34"
+  },
+  {
+   "run_id": "50282900871",
+   "titulo": "Protocolo do Pisca-Pisca",
+   "titulo_youtube": "Se o seu gato chiar pro pisca-pisca que respira... não tire da tomada 🐈 #shorts",
+   "legenda": "Protocolo do Pisca-Pisca (história de ficção). Se o seu gato chiar para o pisca-pisca da janela e as luzinhas piscarem devagar, como quem respira, siga cada passo: não tire da tomada, não chame o gato, não conte as luzinhas. Se uma piscar fora do ritmo, cubra a janela. E se o pisca-pisca apagar sozinho, não religue até amanhecer. Quantas luzinhas você contou? 👇 #analoghorror #protocolo #terror #gato #natal",
+   "tipo": "protocolo",
+   "adicionado": "2026-12-18 18:58",
+   "aprovacao": 85,
+   "postado_em": "2026-12-21 10:24"
   }
  ]
 }

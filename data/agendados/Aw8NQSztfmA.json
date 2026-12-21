@@ -1,0 +1,218 @@
+{
+ "id": "Aw8NQSztfmA",
+ "publicar_em": "2026-12-21T21:47:00Z",
+ "canal": "terror",
+ "roteiro": {
+  "titulo": "Protocolo do Pisca-Pisca",
+  "tipo": "protocolo",
+  "formato": "protocolo",
+  "serie": "Protocolos de bicho",
+  "rotulo": "PROTOCOLO DO PISCA-PISCA",
+  "selo": "PROTOCOLO",
+  "sombra": "abismo",
+  "pergunta_thumb": "Quantas luzinhas você contou?",
+  "clima": "alerta",
+  "ritmo": 1.15,
+  "final": true,
+  "trilha": "dark ambient drone hum heavy breathing low",
+  "trilha_volume": 0.6,
+  "titulo_youtube": "Se o seu gato chiar pro pisca-pisca que respira... não tire da tomada 🐈 #shorts",
+  "titulo_thumb": "Se o seu gato|chiar pro pisca-pisca",
+  "legenda_post": "Protocolo do Pisca-Pisca (história de ficção). Se o seu gato chiar para o pisca-pisca da janela e as luzinhas piscarem devagar, como quem respira, siga cada passo: não tire da tomada, não chame o gato, não conte as luzinhas. Se uma piscar fora do ritmo, cubra a janela. E se o pisca-pisca apagar sozinho, não religue até amanhecer. Quantas luzinhas você contou? 👇 #analoghorror #protocolo #terror #gato #natal",
+  "hashtags": [
+   "#analoghorror",
+   "#protocolo",
+   "#terror",
+   "#gato",
+   "#natal"
+  ],
+  "resumo": "Protocolo para seg 21/12 18h47, puxado pela isca Fita do Embrulho 1991. Pauta 18/12: protocolo com gato é o que segura e converte (Ralo 14 inscritos; Janela 887 no 1º dia); última segunda antes do Natal. Abre diferente da Janela (gato CHIANDO para o pisca-pisca, não 'encarar a janela'). Cânone do Abismo: não suporta luz direta (por isso não tire da tomada), imita quem você ama (não chame o gato: ele aprende o nome), pega os bichos primeiro. Regras: (1) não chame o gato; (2) não conte as luzinhas: sempre sobra uma, e a que sobra é o olho dele (sensorial: contar); (3) uma fora do ritmo = cubra a janela sem olhar; susto janela_poco ('ele está colado no vidro'), foco só no rosto do Abismo atrás do vidro (o gato da ilustração fica fora do quadro). Parte mais importante: se apagar sozinho, não religue até amanhecer: quem tirou da tomada já está aqui dentro, e com a luz ele saberia que você viu (contradiz o instinto). Fecho acusa: quantas luzinhas você contou? Detalhe para rever: o pisca-pisca tem 6 lâmpadas no começo e 7 no fim. Ícone novo pisca_pisca (src/protocolo.py) que acende e apaga num fôlego; variantes :fora, :apagado, :mais. Gato nunca tocado nem ferido.",
+  "cenas": [
+   {
+    "narracao": "Se o seu gato chiar para o pisca-pisca...",
+    "ambiente": "nenhum",
+    "icones": [
+     "gato:assustado",
+     "pisca_pisca"
+    ],
+    "thumb": true,
+    "som": {
+     "busca": [
+      "emergency alert beep",
+      "tv static white noise"
+     ],
+     "palavra": "Se"
+    }
+   },
+   {
+    "narracao": "...e as luzinhas piscarem como quem respira...",
+    "ambiente": "nenhum",
+    "icones": [
+     "pisca_pisca",
+     "janela"
+    ],
+    "som": {
+     "busca": [
+      "heavy breathing creepy",
+      "heavy breathing slow"
+     ],
+     "palavra": "respira"
+    }
+   },
+   {
+    "narracao": "Não tire da tomada.",
+    "ambiente": "nenhum",
+    "destaque": "não tire da tomada"
+   },
+   {
+    "narracao": "Só a luz segura ele lá fora.",
+    "ambiente": "nenhum",
+    "icones": [
+     "pisca_pisca",
+     "parar"
+    ]
+   },
+   {
+    "narracao": "Primeiro: não chame o gato.",
+    "ambiente": "nenhum",
+    "destaque": "não chame o gato"
+   },
+   {
+    "narracao": "Ele aprende o nome. E chama também.",
+    "ambiente": "nenhum",
+    "icones": [
+     "som",
+     "gato:sentado"
+    ],
+    "som": {
+     "busca": [
+      "creepy whisper",
+      "whisper echo"
+     ],
+     "palavra": "chama"
+    }
+   },
+   {
+    "narracao": "Segundo: não conte as luzinhas.",
+    "ambiente": "nenhum",
+    "destaque": "não conte as luzinhas"
+   },
+   {
+    "narracao": "Se contar, sempre sobra uma.",
+    "ambiente": "nenhum",
+    "icones": [
+     "pisca_pisca:mais"
+    ]
+   },
+   {
+    "narracao": "A que sobra é o olho dele.",
+    "ambiente": "nenhum",
+    "icones": [
+     "olho"
+    ],
+    "som": {
+     "busca": [
+      "deep cinematic boom impact"
+     ],
+     "palavra": "olho"
+    }
+   },
+   {
+    "narracao": "Terceiro: se uma piscar fora do ritmo...",
+    "ambiente": "nenhum",
+    "icones": [
+     "pisca_pisca:fora",
+     "relogio"
+    ]
+   },
+   {
+    "narracao": "...cubra a janela. Sem olhar.",
+    "ambiente": "nenhum",
+    "destaque": "cubra a janela"
+   },
+   {
+    "narracao": "Ele está colado no vidro.",
+    "ambiente": "nenhum",
+    "cenario": "janela_poco",
+    "personagem": null,
+    "foco": [
+     0.665,
+     0.235,
+     3.4
+    ],
+    "camera": "zoom_in",
+    "efeito": "luz_piscando",
+    "pausa_extra": 0.5,
+    "texto_tela": "ELE ESTÁ NO VIDRO",
+    "som": {
+     "busca": [
+      "horror stinger hit"
+     ],
+     "palavra": "colado"
+    }
+   },
+   {
+    "narracao": "E a parte mais importante.",
+    "ambiente": "nenhum",
+    "destaque": "a parte mais importante"
+   },
+   {
+    "narracao": "Se o pisca-pisca apagar sozinho...",
+    "ambiente": "nenhum",
+    "icones": [
+     "pisca_pisca:apagado"
+    ],
+    "som": {
+     "busca": [
+      "power down electricity",
+      "light switch off"
+     ],
+     "palavra": "apagar"
+    }
+   },
+   {
+    "narracao": "...não religue até amanhecer.",
+    "ambiente": "nenhum",
+    "destaque": "não religue"
+   },
+   {
+    "narracao": "Quem tirou da tomada já está aqui dentro.",
+    "ambiente": "nenhum",
+    "icones": [
+     "pegadas",
+     "casa"
+    ],
+    "som": {
+     "busca": [
+      "footsteps wooden floor slow"
+     ],
+     "palavra": "dentro"
+    }
+   },
+   {
+    "narracao": "Com a luz, ele saberia que você viu.",
+    "ambiente": "nenhum",
+    "icones": [
+     "olho",
+     "alerta"
+    ]
+   },
+   {
+    "narracao": "Quantas luzinhas você contou?",
+    "ambiente": "nenhum",
+    "icones": [
+     "pisca_pisca:mais",
+     "gato:sentado"
+    ],
+    "som": {
+     "busca": [
+      "emergency alert beep",
+      "tv static white noise"
+     ],
+     "palavra": "contou"
+    }
+   }
+  ]
+ },
+ "thumb_reaplicada": false
+}
