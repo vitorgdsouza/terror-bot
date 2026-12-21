@@ -26,7 +26,7 @@
     "#terror",
     "#gato"
   ],
-  "resumo": "História VHS avulsa (sem selo de série) para qui 24/12 18h47, véspera de Natal; pauta 21/12 ideia 2 adaptada ao banco. 1º quadro: os olhos do gato no escuro embaixo da cama (debaixo_cama), carimbo NATAL 1989 | 00:41, e a frase 'A gente só voltou da missa à uma e meia.'; cena 2 (~4 s): close na porta tremendo, 'Mas na fita, a porta abre antes.' (conflito antes de 5 s). Rebobina (DEZ 24 23:22): a família vai à Missa do Galo e deixa a câmera filmando a sala; o gato fica. 00:41 (DEZ 25): a porta abre, entram rindo com as nossas vozes, ninguém acende a luz, o gato corre pra baixo da cama, passos na escada. 01:30: a família de verdade chega; a porta estava trancada por dentro. Rebobinam até a chegada: susto em esp_cliente_estoque (livre; close no homem parado na porta do fundo, a cabeça estala) 'Na porta do fundo, alguém olhava a gente entrar. Ele nunca saiu de casa.' O gato sai de manhã, ileso (07:12); fecho volta ao 1º quadro (loop) e pergunta 'Quantos voltaram da missa? Comenta.' Ajustes da pauta: não há ilustração da família no sofá; a virada ficou na imagem do homem na porta e na porta trancada por dentro. Gato embaixo da cama (debaixo_cama) em vez do sofá, para não repetir sala. Sem árvore, presente, ceia, coro, campainha, olho mágico ou menino com gato no colo. porta_entrada 3x (2, 6, 12, nunca seguidas), sala 2x, cozinha 2x, debaixo_cama 2x, tv_estatica2 2x, esp 2x seguidas, demais 1x. Título abre no gato com verbo novo 'se escondeu', sem hora, 96 caracteres. 18 cenas, ~120 palavras, ritmo 1.35, alvo ~55 s. Quadro de prova local conferido.",
+  "resumo": "História VHS avulsa (sem selo de série) para qui 24/12 18h47, véspera de Natal; pauta 21/12 ideia 2 adaptada ao banco. 1º quadro: os olhos do gato no escuro embaixo da cama (debaixo_cama), carimbo NATAL 1989 | 00:41, e a frase 'A gente só voltou da missa à uma e meia.'; cena 2 (~4 s): close na porta tremendo, 'Mas na fita, a porta abre antes.' (conflito antes de 5 s). Rebobina (DEZ 24 23:22): a família vai à Missa do Galo e deixa a câmera filmando a sala; o gato fica. 00:41 (DEZ 25): a porta abre, entram rindo com as nossas vozes, ninguém acende a luz, o gato corre pra baixo da cama, passos na escada. 01:30: a família de verdade chega; a porta estava trancada por dentro. Rebobinam até a chegada: susto em esp_cliente_estoque (livre; close no homem parado na porta do fundo, a cabeça estala) 'Na porta do fundo, alguém olhava a gente entrar. Ele nunca saiu de casa.' O gato sai de manhã, ileso (07:12); fecho volta ao 1º quadro (loop) e pergunta 'Quantos voltaram da missa? Comenta.' Ajustes da pauta: não há ilustração da família no sofá; a virada ficou na imagem do homem na porta e na porta trancada por dentro. Gato embaixo da cama (debaixo_cama) em vez do sofá, para não repetir sala. Sem árvore, presente, ceia, coro, campainha, olho mágico ou menino com gato no colo. porta_entrada 3x (2, 6, 12, nunca seguidas), sala 2x, cozinha 2x, debaixo_cama 2x, tv_estatica2 2x, esp 2x seguidas, demais 1x. Título abre no gato com verbo novo 'se escondeu', sem hora, 96 caracteres. 18 cenas, ~120 palavras, ritmo 1.35, alvo ~55 s. Quadro de prova local conferido. Revisor (21/12, refação 1): carimbo do 1º e do penúltimo quadro numa linha só, 'NATAL 1989 - 00:41' (o '00:41' na caixa roxa saía borrado no VHS).",
   "cenas": [
     {
       "narracao": "A gente só voltou da missa à uma e meia.",
@@ -39,7 +39,7 @@
       },
       "camera": "parada",
       "efeito": "luz_piscando",
-      "texto_tela": "NATAL 1989 | 00:41",
+      "texto_tela": "NATAL 1989 - 00:41",
       "thumb": true,
       "som": {
         "busca": [
@@ -343,7 +343,7 @@
       },
       "camera": "parada",
       "efeito": "luz_piscando",
-      "texto_tela": "NATAL 1989 | 00:41",
+      "texto_tela": "NATAL 1989 - 00:41",
       "hora_fita": [
         0,
         41,
