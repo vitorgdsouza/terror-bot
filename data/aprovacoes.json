@@ -1,5 +1,5 @@
 {
- "proximo": 101,
+ "proximo": 102,
  "itens": [
   {
    "id": 1,
@@ -1600,6 +1600,22 @@
    "motivo": "",
    "criado": "2026-12-22 10:36",
    "decidido": "2026-12-22 10:41"
+  },
+  {
+   "id": 101,
+   "tipo": "video",
+   "agente": "Publicador",
+   "titulo": "Fita da Parede 1992",
+   "arquivo": "roteiros/iscas/isca_32_parede.json",
+   "run_id": "51038144975",
+   "resumo": "Revisor: PASSOU na refação 1 (som de lenha trocado por arranhão em madeira). 22 s, Enceladus suspense 100%. Carimbo NATAL 1992 em uma linha, virada visível (Abismo dentro da parede), gata ilesa. Ressalva: ameaça entra ~3,5 s; cena da parede escura mas legível. Faixa: sex 25/12 11h47.",
+   "titulo_youtube": "A gata arranhou a parede na madrugada de Natal... e alguém arranhou de volta 📼 #shorts",
+   "legenda": "Fita caseira, manhã de Natal de 1992 (história de ficção). A casa dormia depois da ceia e a câmera ficou no tripé da cozinha. A gata passou a madrugada arranhando a parede. Pouco antes das seis, alguma coisa começou a arranhar do outro lado, no mesmo ritmo dela. Ela parou. O de dentro, não. A gata saiu da cozinha e está bem. A fita gravou quem arranhava. Hoje às 18h47: o Protocolo da Fita de Natal. Você abria a parede? 👇 #analoghorror #vhs #foundfootage #terror #gato #natal",
+   "tipo_video": "isca",
+   "status": "pendente",
+   "motivo": "",
+   "criado": "2026-12-22 10:59",
+   "decidido": ""
   }
  ]
 }
