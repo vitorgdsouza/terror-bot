@@ -991,3 +991,4 @@
 - **Conversas de astros:** não produzir mais. As 5 que estão prontas só tapam faixa vazia.
 - **Render:** leva uns 25 min no GitHub (sem placa de vídeo).
 - **Medir amanhã:** views em 4 h, % assistida e comentários do piloto contra a mediana das conversas. A parte 2 (qui ou sex) usa o comentário mais curtido e o placar real.
+- **20h17 (rodada das 20h03):** faixa já ocupada pelo Plutão neve (esfr_87), AGENDADO direto no YouTube pelo run 51166382433 às 20:50Z, id oiLbl5OPH4s, sai às 23:17Z (Subiu, Agendado, thumb ok). Nada agendado agora; só ajustei o `postado_em` para 23:17Z e pus o `obs` AGENDADO. Hoje: 3 de 3. Fila: 6 (1º: piloto da Batalha, qua 12h17).
