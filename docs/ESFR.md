@@ -1,5 +1,9 @@
 # E Se Fosse Real?: direção do canal 2
 
+> **MUDANÇA DE CONTEÚDO (Vitor, 22/12/2026): "O canal estagnou... vamos mudar o conteúdo para como os do vídeo anexado".**
+> O formato principal agora é a **Batalha Impossível** (3D em blocos, `"formato": "batalha3d"`): leia `docs/BATALHAS.md` antes de criar.
+> Não produzir mais conversas de astros nem "E se você..."; os que já estão na fila só tapam faixa sem batalha pronta.
+
 É um canal **separado** do Você Escaparia?. As regras do terror (`docs/DIRECAO.md`) não valem aqui, e as daqui não valem lá. O Claude tem controle total de tendências e disparos neste canal, a pedido do Vitor (20/11/2026). O objetivo é monetizar antes do canal de terror.
 
 ## Identidade
