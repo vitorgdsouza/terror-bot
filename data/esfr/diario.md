@@ -982,3 +982,4 @@
 - **Fila: 8** (hoje: Saturno boia 12h17, Titã 16h17, Plutão neve 20h17; qua: Lua costas, Sirius, **Sol engolir**; qui: **segunda lua**, **Netuno diamante**). Depois de hoje ficam 5: amanhã a rodada precisa fazer pelo menos 1 (melhor 3, para fechar sexta).
 - **Vídeo longo:** terça, não é dia; segue a decisão de 19/12 (nada de longo por enquanto).
 - **Testar depois:** a voz nova Achird (Kamo'oalewa) e o 1º personagem "rocha" (não planeta) contra as conversas de planeta; o Sol como ameaça (Sol engolir) contra o periélio/solstício, que travaram. Pauta que sobra para qua/qui: "A LUA já teve AR?", "BETELGEUSE vai EXPLODIR?" (cuidado: o 14 já era Betelgeuse, mudar o ângulo), Tribunal ep. 3. Réveillon de 31/12 continua em aberto.
+- **12h17 (rodada das ~12h03):** Saturno boia (esfr_90) AGENDADO direto no YouTube, id xrwDhsLQAB8, run 51090387682 (Subiu, Agendado, thumb ok; thumb reaplicada no vídeo público, 200). Fila: 7.
