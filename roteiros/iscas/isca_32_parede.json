@@ -1,0 +1,215 @@
+{
+  "titulo": "Fita da Parede 1992",
+  "tipo": "isca",
+  "estilo": "vhs",
+  "pixel": 6,
+  "data_fita": "DEZ 25 1992",
+  "hora_fita": [
+    5,
+    58,
+    0
+  ],
+  "protagonista": null,
+  "clima": "suspense",
+  "ritmo": 1.6,
+  "selo": "VHS NATAL 1992",
+  "pergunta_thumb": "Você abria a parede?",
+  "trilha": "dark ambient drone hum",
+  "trilha_volume": 0.45,
+  "final": true,
+  "titulo_youtube": "A gata arranhou a parede na madrugada de Natal... e alguém arranhou de volta 📼 #shorts",
+  "legenda_post": "Fita caseira, manhã de Natal de 1992 (história de ficção). A casa dormia depois da ceia e a câmera ficou no tripé da cozinha. A gata passou a madrugada arranhando a parede. Pouco antes das seis, alguma coisa começou a arranhar do outro lado, no mesmo ritmo dela. Ela parou. O de dentro, não. A gata saiu da cozinha e está bem. A fita gravou quem arranhava. Hoje às 18h47: o Protocolo da Fita de Natal. Você abria a parede? 👇 #analoghorror #vhs #foundfootage #terror #gato #natal",
+  "hashtags": [
+    "#analoghorror",
+    "#vhs",
+    "#foundfootage",
+    "#terror",
+    "#gato",
+    "#natal"
+  ],
+  "resumo": "Isca VHS para sex 25/12 11h47 (dia de Natal), pauta 22/12 ideia 1; avulsa. Puxa o Protocolo da Fita de Natal (18h47). 1º quadro: a gata eriçada (cozinha, assustado, perto, centro) contra a parede, carimbo em uma linha NATAL 1992 - 05:58, som de unha no reboco. Ameaça na imagem antes de 3 s: cena 2 dentro da parede (parede_dentro) com o Abismo passando pelo vão (passando, medio), 'do outro lado, arranhavam de volta'. Meio: close na parede da cozinha tremendo (foco + chacoalha) no ritmo dela; a gata para, o de dentro não; o vão por dentro tremendo, mais rápido. A gata sai correndo pelo corredor, ilesa (nunca tocada). Virada na imagem: parede_dentro com o Abismo de pé no vão, encarando (medio, centro; no quadro de prova, rosto legível), 06:02, 'aí a fita pegou quem arranhava'. Fecho: TV chiando, 'Você abria a parede?' + HOJE 18H47. Ajuste da pauta: sem cena especial (todas as livres estão no rodízio ou no protocolo do mesmo dia: esp_moradora fica para a noite); a ameaça é a do motor, conforme a pauta (tira o rodízio do jeito mais barato). Gato não tem ação de arranhar: 'assustado' junto dos arranhões. Cenários: cozinha 3x (1, 3, 4; no máximo 2 seguidas), parede_dentro 3x (2, 5, 7; nunca seguidas), corredor 1x, tv_estatica2 1x. Título abre no gato, verbo novo 'arranhar', sem hora, sem o molde 'a fita gravou'. Sem árvore, presente, ceia, pisca-pisca, campainha, telefone, escada; sem 'sleigh bells'. 8 cenas, 46 palavras, ritmo 1.6, alvo ~19 s. Quadros de prova locais: o objeto 'arranhoes' na cozinha cai na janela e quase some (tirado); 'relance' não aparecia no quadro (trocado por 'passando'); 'espiando' ficava pequeno na borda (trocado por 'encarando').",
+  "cenas": [
+    {
+      "narracao": "A gata arranhou a parede a noite inteira.",
+      "cenario": "cozinha",
+      "personagem": null,
+      "gato": {
+        "acao": "assustado",
+        "posicao": "centro",
+        "tamanho": "perto"
+      },
+      "camera": "parada",
+      "efeito": "luz_piscando",
+      "texto_tela": "NATAL 1992 - 05:58",
+      "thumb": true,
+      "som": {
+        "busca": [
+          "cat scratching wall",
+          "scratching wood"
+        ],
+        "palavra": "arranhou"
+      },
+      "legenda_y": 0.8
+    },
+    {
+      "narracao": "Do outro lado, arranhavam de volta.",
+      "cenario": "parede_dentro",
+      "personagem": null,
+      "ameaca": {
+        "tipo": "abismo",
+        "acao": "passando",
+        "posicao": "centro",
+        "tamanho": "medio"
+      },
+      "camera": "zoom_in",
+      "efeito": "luz_piscando",
+      "texto_tela": "05:58",
+      "som": {
+        "busca": [
+          "scratching inside wall",
+          "fingernails scratching wood"
+        ],
+        "palavra": "volta"
+      }
+    },
+    {
+      "narracao": "No mesmo ritmo dela.",
+      "cenario": "cozinha",
+      "personagem": null,
+      "camera": "zoom_in",
+      "chacoalha": true,
+      "texto_tela": "05:59",
+      "hora_fita": [
+        5,
+        59,
+        0
+      ],
+      "som": {
+        "busca": [
+          "scratching wood",
+          "fingernails scratching wood"
+        ],
+        "palavra": "ritmo"
+      },
+      "foco": [
+        0.3,
+        0.5,
+        1.8
+      ]
+    },
+    {
+      "narracao": "A gata parou. O de dentro, não.",
+      "cenario": "cozinha",
+      "personagem": null,
+      "gato": {
+        "acao": "parado",
+        "posicao": "centro",
+        "tamanho": "medio"
+      },
+      "camera": "parada",
+      "efeito": "luz_piscando",
+      "texto_tela": "06:00",
+      "hora_fita": [
+        6,
+        0,
+        0
+      ],
+      "som": {
+        "busca": [
+          "scratching inside wall",
+          "scratching wood"
+        ],
+        "palavra": "dentro"
+      }
+    },
+    {
+      "narracao": "Ficou mais rápido... mais perto.",
+      "cenario": "parede_dentro",
+      "personagem": null,
+      "foco": [
+        0.5,
+        0.62,
+        1.6
+      ],
+      "chacoalha": true,
+      "camera": "zoom_in",
+      "efeito": "tremor",
+      "texto_tela": "06:01",
+      "hora_fita": [
+        6,
+        1,
+        0
+      ],
+      "som": {
+        "busca": [
+          "fast scratching wood",
+          "scratching inside wall"
+        ],
+        "palavra": "rápido"
+      }
+    },
+    {
+      "narracao": "Ela fugiu da cozinha. Ficou bem.",
+      "cenario": "corredor",
+      "personagem": null,
+      "gato": {
+        "acao": "correndo",
+        "posicao": "centro",
+        "tamanho": "medio"
+      },
+      "camera": "pan_direita",
+      "texto_tela": "06:01",
+      "som": {
+        "busca": [
+          "cat running paws floor",
+          "cat meow scared"
+        ],
+        "palavra": "fugiu"
+      }
+    },
+    {
+      "narracao": "Aí a fita pegou quem arranhava.",
+      "cenario": "parede_dentro",
+      "personagem": null,
+      "ameaca": {
+        "tipo": "abismo",
+        "acao": "encarando",
+        "posicao": "centro",
+        "tamanho": "medio"
+      },
+      "camera": "zoom_in",
+      "efeito": "luz_piscando",
+      "pausa_extra": 0.4,
+      "plano_unico": true,
+      "texto_tela": "06:02",
+      "hora_fita": [
+        6,
+        2,
+        0
+      ],
+      "som": {
+        "busca": [
+          "horror stinger hit"
+        ],
+        "palavra": "pegou"
+      },
+      "legenda_y": 0.82
+    },
+    {
+      "narracao": "Você abria a parede?",
+      "cenario": "tv_estatica2",
+      "personagem": null,
+      "camera": "zoom_in",
+      "efeito": "tv_chiando",
+      "corte_preto": true,
+      "texto_tela": "HOJE 18H47 | PROTOCOLO DA FITA DE NATAL",
+      "som": {
+        "busca": [
+          "vhs tape static",
+          "tv static white noise"
+        ],
+        "palavra": "abria"
+      }
+    }
+  ]
+}
