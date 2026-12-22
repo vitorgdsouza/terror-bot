@@ -1528,3 +1528,10 @@
   - Buscas de som com "wood" trazem lenha/serra: para arranhão use "Wood Surface Scratching" do cache. Miado: evite resultados com "vet" (gente falando).
   - O molde "Se o seu gato... não..." é o que mais abre hoje (Pisca-Pisca 982 em 13 h): manter nos protocolos, com verbo novo a cada vez.
 - **Para a rodada das 07h23 de amanhã:** 1) agendar Porta (manhã) e Campainha (tarde) cedo; 2) produzir **sáb 26/12** (isca + história; pós-Natal, sem selo de sequência e sem hora na frente do título); 3) ver Telefone e Véspera 1998; 4) gancho com ameaça antes de 3 s; rosto/antagonista novo com o Diretor de Arte se o rodízio continuar.
+
+## 22/12 (10h53): rodada de produção (Revisor + Publicador)
+- **Revisor:** nenhum render novo de terror para conferir. Os renders de hoje (Fita da Parede 1992, run 51038144975, e Protocolo da Fita de Natal, run 51039334160) já foram conferidos na rodada das 07h23 e estão na fila (nº 101 e 102). Os runs seguintes do `refazer-video.yml` (12h49 a 13h42 UTC) são do outro canal; não mexi neles. Nada rodando. Os roteiros "renderizado" antigos já têm vídeo na fila ou foram substituídos. O nº 29 (longo) segue "renderizando" só no registro (saiu em 11/12).
+- **Vetos do Vitor:** nenhum (nada com status "refazer").
+- **Publicador:** faixas de hoje já agendadas (Fita do Telefone 1994 11h47; A Fita da Véspera, 1998 18h47). Fila com 6 itens, cobre qua 23 a sex 25/12 (Porta + Campainha; Escada + Missa do Galo; Parede + Fita de Natal). Alternância certa. Sem roteiro pendente ou aprovado sem render.
+- **Mesa do Gerente:** sem mudança (nada novo entrou na fila nesta rodada). **Telegram:** não precisou.
+- **Para a rodada das 07h23 de amanhã:** segue o plano da manhã (agendar Porta e Campainha cedo; produzir sáb 26/12, isca + história pós-Natal, sem selo de sequência e sem hora na frente do título; ver Telefone e Véspera 1998; ameaça antes de 3 s; rosto novo com o Diretor de Arte).
