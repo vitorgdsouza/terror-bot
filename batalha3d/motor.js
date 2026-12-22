@@ -80,10 +80,10 @@ class Malha{
  cx(x,y,z,w,h,d,co,k=0,rot=null,a=1){const c=cor(co),R=rot?M.mul(M.ry(rot[1]||0),M.mul(M.rx(rot[0]||0),M.rz(rot[2]||0))):null;
   const T=p=>{if(R)p=[0,1,2].map(i=>R[i]*p[0]+R[4+i]*p[1]+R[8+i]*p[2]);return p},s=[w/2,h/2,d/2];
   for(const[A,B,C,sg]of FACES){const n=[0,0,0];n[A]=sg;const q=[[-1,-1],[1,-1],[1,1],[-1,1]].map(([u,v])=>{const p=[0,0,0];p[A]=sg*s[A];p[B]=u*s[B];p[C]=v*s[C];const r=T(p);return[r[0]+x,r[1]+y,r[2]+z]});const m=T(n);const o=sg>0?[0,1,2,0,2,3]:[0,2,1,0,3,2];this.tri(o.map(i=>q[i]),o.map(()=>m),c,a,k)}return this}
- esf(x,y,z,rx,ry,rz,co,k=0,N=16){const c=cor(co),f=(i,j)=>{const a=i/N*Math.PI,b=j/N*2*Math.PI;return[Math.sin(a)*Math.cos(b),Math.cos(a),Math.sin(a)*Math.sin(b)]};
+ esf(x,y,z,rx,ry,rz,co,k=0,N=this.Nesf||16){const c=cor(co),f=(i,j)=>{const a=i/N*Math.PI,b=j/N*2*Math.PI;return[Math.sin(a)*Math.cos(b),Math.cos(a),Math.sin(a)*Math.sin(b)]};
   for(let i=0;i<N;i++)for(let j=0;j<N;j++){const q=[f(i,j),f(i,j+1),f(i+1,j+1),f(i+1,j)],o=[0,1,2,0,2,3];this.tri(o.map(e=>[q[e][0]*rx+x,q[e][1]*ry+y,q[e][2]*rz+z]),o.map(e=>q[e]),c,0,k)}return this}
  olhos(x,y,z,r,pal,frente=1){this.piv[11]=[0,y+r*1.3,z]; // par de olhões com pupila, brilho e pálpebra
-  for(const s of[-1,1]){this.esf(s*x,y,z,r,r,r*.9,'#ffffff',5);this.esf(s*x*.93,y,z+r*.55*frente,r*.6,r*.6,r*.45,'#15121c',12);this.esf(s*x*.93-r*.2,y+r*.24,z+r*.95*frente,r*.17,r*.17,r*.08,'#ffffff',12,8);
+  for(const s of[-1,1]){this.esf(s*x,y,z,r,r,r*.9,'#ffffff',5);this.esf(s*x*.93,y,z+r*.55*frente,r*.6,r*.6,r*.45,'#15121c',12);this.esf(s*x*.93-r*.2,y+r*.24,z+r*.95*frente,r*.17,r*.17,r*.08,'#ffffff',12,6);
    this.cx(s*x,y+r*1.02,z+r*.05,r*2.12,r*.55,r*2.1,pal,11,null,.0+1)}return this}
  fim(){const a=new Float32Array(this.v),vao=gl.createVertexArray();gl.bindVertexArray(vao);const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,a,gl.STATIC_DRAW);
   [[0,3,0],[1,3,12],[2,4,24],[3,4,40]].forEach(([l,n,o])=>{gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,n,gl.FLOAT,false,56,o)});
