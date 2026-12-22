@@ -1,15 +1,6 @@
 {
  "itens": [
   {
-   "run_id": "50059600395",
-   "titulo": "E se Titã contasse pra Terra que é parecida com ela?",
-   "titulo_youtube": "Essa LUA tem CHUVA, RIOS e MARES como a Terra? 🥹🟠 #shorts",
-   "legenda": "Titã contou pra Terra que é o único lugar com chuva, rios e mares como ela… só que de metano 🥹🟠🌍\n\n🪐 Titã é a maior lua de Saturno e a 2ª maior do Sistema Solar; só Ganimedes, de Júpiter, é maior, por 2% (NASA).\n📏 É maior que o planeta Mercúrio (NASA; ESA).\n🌫️ É a única lua do Sistema Solar com atmosfera densa (NASA; ESA). O ar é uns 95% nitrogênio e 5% metano; o gás principal é o mesmo da Terra, o nitrogênio (NASA; ESA).\n🌧️ Tem nuvens, chuva, rios, lagos e mares de hidrocarbonetos líquidos, como metano e etano. É o único lugar além da Terra com líquido na superfície (NASA).\n🥶 Lá faz uns −179 °C (NASA; Space.com; a ESA arredonda para −180 °C).\n💨 A pressão do ar na superfície é uns 60% maior que na Terra (NASA; Space.com: 1,6 bar).\n🪂 Em 14/1/2005, a sonda Huygens, da ESA, pousou em Titã de paraquedas: o primeiro pouso no Sistema Solar exterior (ESA; Space.com; NASA).\n🌊 A NASA diz que Titã esconde um oceano de água líquida (provavelmente com sais e amônia) debaixo do gelo; o Space.com diz que ainda falta confirmar.\n\nQuem aí quer conhecer a Titã? Deixa um like pra ela! 🥹 E você: moraria num lugar onde chove metano? 👇\n\nFontes: NASA (\"Titan: facts\" e \"Cassini: Titan\", science.nasa.gov); ESA Kids (\"Titan\"); Space.com (\"Titan: facts about Saturn's largest moon\").\n#ciencia #espaco #tita #saturno #lua #astronomia #curiosidades #shorts #ese",
-   "tipo": "historia",
-   "adicionado": "2026-12-17 10:17",
-   "roteiro": "roteiros/esfr/esfr_77_tita_conversa.json"
-  },
-  {
    "run_id": 50889290971,
    "titulo": "E se Plutão contasse que também tem montanha com pico branco?",
    "titulo_youtube": "PLUTÃO tem MONTANHA com NEVE? 🥶🏔️ #shorts",
@@ -957,6 +948,16 @@
    "roteiro": "roteiros/esfr/esfr_90_saturno_boia.json",
    "postado_em": "2026-12-22 15:17",
    "obs": "AGENDADO direto no YouTube (id xrwDhsLQAB8) para 22/12 12h17 de Brasília (15:17Z), pelo run 51090387682 (Subiu, Agendado, thumb ok)."
+  },
+  {
+   "run_id": "50059600395",
+   "titulo": "E se Titã contasse pra Terra que é parecida com ela?",
+   "titulo_youtube": "Essa LUA tem CHUVA, RIOS e MARES como a Terra? 🥹🟠 #shorts",
+   "legenda": "Titã contou pra Terra que é o único lugar com chuva, rios e mares como ela… só que de metano 🥹🟠🌍\n\n🪐 Titã é a maior lua de Saturno e a 2ª maior do Sistema Solar; só Ganimedes, de Júpiter, é maior, por 2% (NASA).\n📏 É maior que o planeta Mercúrio (NASA; ESA).\n🌫️ É a única lua do Sistema Solar com atmosfera densa (NASA; ESA). O ar é uns 95% nitrogênio e 5% metano; o gás principal é o mesmo da Terra, o nitrogênio (NASA; ESA).\n🌧️ Tem nuvens, chuva, rios, lagos e mares de hidrocarbonetos líquidos, como metano e etano. É o único lugar além da Terra com líquido na superfície (NASA).\n🥶 Lá faz uns −179 °C (NASA; Space.com; a ESA arredonda para −180 °C).\n💨 A pressão do ar na superfície é uns 60% maior que na Terra (NASA; Space.com: 1,6 bar).\n🪂 Em 14/1/2005, a sonda Huygens, da ESA, pousou em Titã de paraquedas: o primeiro pouso no Sistema Solar exterior (ESA; Space.com; NASA).\n🌊 A NASA diz que Titã esconde um oceano de água líquida (provavelmente com sais e amônia) debaixo do gelo; o Space.com diz que ainda falta confirmar.\n\nQuem aí quer conhecer a Titã? Deixa um like pra ela! 🥹 E você: moraria num lugar onde chove metano? 👇\n\nFontes: NASA (\"Titan: facts\" e \"Cassini: Titan\", science.nasa.gov); ESA Kids (\"Titan\"); Space.com (\"Titan: facts about Saturn's largest moon\").\n#ciencia #espaco #tita #saturno #lua #astronomia #curiosidades #shorts #ese",
+   "tipo": "historia",
+   "adicionado": "2026-12-17 10:17",
+   "roteiro": "roteiros/esfr/esfr_77_tita_conversa.json",
+   "postado_em": "2026-12-22 17:30"
   }
  ],
  "reserva": [
