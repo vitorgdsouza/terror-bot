@@ -1,0 +1,401 @@
+{
+ "id": "oiLbl5OPH4s",
+ "publicar_em": "2026-12-22T23:17:00Z",
+ "canal": "esfr",
+ "roteiro": {
+  "formato": "voce",
+  "paleta": "ciencia",
+  "parte": "E SE...",
+  "tipo": "conversa",
+  "serie": "Os astros conversam",
+  "clima": "curioso",
+  "voz": "Puck",
+  "estilo_dialogo": "conversa",
+  "legenda_topo": true,
+  "canal": "esfr",
+  "trilha": "propria",
+  "trilha_volume": 0.22,
+  "tomadas": 2,
+  "gorro": false,
+  "ceu_tema": "gelo",
+  "falantes": {
+   "Plutão": "Umbriel",
+   "Terra": "Puck"
+  },
+  "trilha_estilo": "laboratorio",
+  "titulo": "E se Plutão contasse que também tem montanha com pico branco?",
+  "titulo_youtube": "PLUTÃO tem MONTANHA com NEVE? 🥶🏔️ #shorts",
+  "thumb_arte": "conversa_plutao_neve",
+  "thumb_texto": "NEVE EM|PLUTÃO?",
+  "legenda_post": "O Plutão contou pra Terra que também tem montanha de pico branco… só que não é neve 🥶🏔️🪐\n\n🛰️ A sonda New Horizons passou por Plutão em 14/07/2015 e fotografou montanhas com o topo branco (NASA; Science News).\n🏔️ As montanhas têm uns 4 km de altura (a NPR diz 2,5 milhas; a conversão é nossa) e são feitas de gelo de água (NPR).\n❄️ O branco no topo é metano que congelou e grudou nos picos, como geada (NASA).\n☁️ Não neva: em Plutão não se formam nuvens, e esse gelo não cai do céu (NPR, sobre o estudo publicado na Nature Communications em out/2020).\n🌡️ Na Terra, o ar esfria quanto mais alto. Em Plutão é ao contrário: o ar esquenta com a altura, e lá em cima tem mais metano, que vira geada nos picos (NPR; CNN).\n🌍 Plutão é o único lugar do Sistema Solar, além da Terra, conhecido por ter montanhas de pico branco (NPR).\n O \"pico branco\" em Plutão é brincadeira nossa 😄\n\nQuem aí queria ver essa montanha de Plutão? Deixa um like pra ele! 🥶 E você: escalaria uma montanha de gelo em Plutão? 👇\n\nFontes: NASA Photojournal (\"Methane Snow on Pluto's Peaks\", 2016); NASA (\"Pluto's Methane Snowcaps on the Edge of Darkness\", 2016); NPR (\"Pluto Has White-Capped Mountains, But Not Because There's Snow\", 2020); CNN (out/2020); Science News (2016).\n#ciencia #plutao #espaco #neve #montanhas #astronomia #curiosidades #shorts #ese",
+  "cenas": [
+   {
+    "fala": "Plutão",
+    "narracao": "Terra, eu também tenho montanha de pico branco! Mas não é neve...",
+    "quadro": "conversa",
+    "modo": "aberto",
+    "astros": [
+     [
+      "plutao",
+      560,
+      680,
+      220,
+      "malicia",
+      [
+       -0.5,
+       -0.3
+      ]
+     ],
+     [
+      "terra",
+      190,
+      640,
+      95,
+      "choque",
+      [
+       0.6,
+       0.2
+      ]
+     ]
+    ],
+    "titulo": "PICO BRANCO EM PLUTÃO?",
+    "pilula": "fica até o fim: não é neve",
+    "cor": "vermelho",
+    "deriva": [
+     0,
+     0
+    ],
+    "fortes": [
+     "neve"
+    ],
+    "gorro": false,
+    "ceu_tema": "gelo",
+    "cumes": true,
+    "impacto": true,
+    "thumb": true
+   },
+   {
+    "fala": "Terra",
+    "narracao": "Pico branco? Em você?!",
+    "quadro": "conversa",
+    "expr": "choque",
+    "olhar": [
+     0.4,
+     -0.2
+    ],
+    "fortes": [
+     "branco"
+    ],
+    "gorro": false,
+    "ceu_tema": "gelo"
+   },
+   {
+    "fala": "Plutão",
+    "narracao": "Uma sonda passou por mim em 2015 e fotografou tudo.",
+    "quadro": "conversa",
+    "modo": "aberto",
+    "astros": [
+     [
+      "plutao_coracao",
+      540,
+      860,
+      250,
+      "feliz",
+      [
+       0,
+       0.3
+      ]
+     ]
+    ],
+    "titulo": "14/07/2015",
+    "pilula": "a sonda que passou por Plutão",
+    "cor": "amarelo",
+    "deriva": [
+     0,
+     0
+    ],
+    "fortes": [
+     "2015"
+    ],
+    "gorro": false,
+    "ceu_tema": "gelo",
+    "voyager": true
+   },
+   {
+    "fala": "Plutão",
+    "narracao": "Tenho montanhas de uns 4 quilômetros de altura!",
+    "quadro": "conversa",
+    "modo": "aberto",
+    "astros": [
+     [
+      "plutao",
+      540,
+      720,
+      240,
+      "fala",
+      [
+       0,
+       0.3
+      ]
+     ]
+    ],
+    "titulo": "4 KM DE ALTURA",
+    "pilula": "montanhas feitas de gelo de água",
+    "cor": "ciano",
+    "deriva": [
+     0,
+     0
+    ],
+    "fortes": [
+     "4"
+    ],
+    "gorro": false,
+    "ceu_tema": "gelo",
+    "cumes": "sem_geada"
+   },
+   {
+    "fala": "Terra",
+    "narracao": "Quem aí queria escalar essa montanha? Deixa um like pro Plutão!",
+    "quadro": "conversa",
+    "expr": "feliz",
+    "olhar": [
+     0,
+     0.6
+    ],
+    "fortes": [
+     "like"
+    ],
+    "gorro": false,
+    "ceu_tema": "gelo"
+   },
+   {
+    "fala": "Plutão",
+    "narracao": "E o branco lá em cima é metano congelado.",
+    "quadro": "conversa",
+    "modo": "aberto",
+    "astros": [
+     [
+      "plutao",
+      540,
+      720,
+      240,
+      "malicia",
+      [
+       0,
+       0.3
+      ]
+     ]
+    ],
+    "titulo": "METANO CONGELADO",
+    "pilula": "uma geada grudada nos picos",
+    "cor": "amarelo",
+    "deriva": [
+     0,
+     0
+    ],
+    "fortes": [
+     "metano"
+    ],
+    "gorro": false,
+    "ceu_tema": "gelo",
+    "cumes": true
+   },
+   {
+    "fala": "Terra",
+    "narracao": "Mas não cai do céu, que nem neve?",
+    "quadro": "conversa",
+    "expr": "choque",
+    "olhar": [
+     0.4,
+     -0.2
+    ],
+    "fortes": [
+     "céu"
+    ],
+    "gorro": false,
+    "ceu_tema": "gelo"
+   },
+   {
+    "fala": "Plutão",
+    "narracao": "Não! Aqui não se formam nuvens. Não neva.",
+    "quadro": "conversa",
+    "modo": "aberto",
+    "astros": [
+     [
+      "plutao",
+      540,
+      720,
+      240,
+      "tedio",
+      [
+       0,
+       0.3
+      ]
+     ]
+    ],
+    "titulo": "NÃO NEVA",
+    "pilula": "em Plutão, não se formam nuvens",
+    "cor": "vermelho",
+    "deriva": [
+     0,
+     0
+    ],
+    "fortes": [
+     "neva"
+    ],
+    "gorro": false,
+    "ceu_tema": "gelo",
+    "cumes": "sem_geada"
+   },
+   {
+    "fala": "Plutão",
+    "narracao": "É que aqui o ar esquenta quanto mais alto você sobe.",
+    "quadro": "conversa",
+    "modo": "aberto",
+    "astros": [
+     [
+      "plutao",
+      560,
+      680,
+      220,
+      "fala",
+      [
+       -0.5,
+       -0.3
+      ]
+     ],
+     [
+      "terra",
+      190,
+      640,
+      95,
+      "choque",
+      [
+       0.6,
+       0.2
+      ]
+     ]
+    ],
+    "titulo": "AO CONTRÁRIO DA TERRA",
+    "pilula": "em Plutão, o ar mais alto é mais quente",
+    "cor": "vermelho",
+    "deriva": [
+     0,
+     0
+    ],
+    "fortes": [
+     "esquenta"
+    ],
+    "gorro": false,
+    "ceu_tema": "gelo",
+    "seta_quente": true
+   },
+   {
+    "fala": "Plutão",
+    "narracao": "Lá em cima tem mais metano, e ele gruda nos picos.",
+    "quadro": "conversa",
+    "modo": "aberto",
+    "astros": [
+     [
+      "plutao",
+      540,
+      720,
+      240,
+      "feliz",
+      [
+       0,
+       0.3
+      ]
+     ]
+    ],
+    "titulo": "GEADA NOS PICOS",
+    "pilula": "o metano congela no topo das montanhas",
+    "cor": "ciano",
+    "deriva": [
+     0,
+     0
+    ],
+    "fortes": [
+     "gruda"
+    ],
+    "gorro": false,
+    "ceu_tema": "gelo",
+    "cumes": true
+   },
+   {
+    "fala": "Terra",
+    "narracao": "E alguém mais tem pico branco, além de nós dois?",
+    "quadro": "conversa",
+    "expr": "choque",
+    "olhar": [
+     0.4,
+     -0.2
+    ],
+    "fortes": [
+     "branco"
+    ],
+    "gorro": false,
+    "ceu_tema": "gelo"
+   },
+   {
+    "fala": "Plutão",
+    "narracao": "Ninguém! Só eu e você no Sistema Solar inteiro!",
+    "quadro": "conversa",
+    "modo": "aberto",
+    "astros": [
+     [
+      "plutao",
+      560,
+      680,
+      220,
+      "feliz",
+      [
+       -0.5,
+       -0.3
+      ]
+     ],
+     [
+      "terra",
+      190,
+      640,
+      95,
+      "feliz",
+      [
+       0.6,
+       0.2
+      ]
+     ]
+    ],
+    "titulo": "SÓ A TERRA E PLUTÃO",
+    "pilula": "montanhas de pico branco conhecidas",
+    "cor": "amarelo",
+    "deriva": [
+     0,
+     0
+    ],
+    "fortes": [
+     "Ninguém"
+    ],
+    "gorro": false,
+    "ceu_tema": "gelo",
+    "cumes": true
+   },
+   {
+    "fala": "Plutão",
+    "narracao": "E você: escalaria uma montanha de gelo aqui em Plutão?",
+    "quadro": "conversa",
+    "expr": "feliz",
+    "olhar": [
+     0,
+     0.5
+    ],
+    "fortes": [
+     "escalaria"
+    ],
+    "gorro": false,
+    "ceu_tema": "gelo"
+   }
+  ]
+ },
+ "thumb_reaplicada": false
+}

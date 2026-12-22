@@ -1,15 +1,6 @@
 {
  "itens": [
   {
-   "run_id": 50889290971,
-   "titulo": "E se Plutão contasse que também tem montanha com pico branco?",
-   "titulo_youtube": "PLUTÃO tem MONTANHA com NEVE? 🥶🏔️ #shorts",
-   "legenda": "O Plutão contou pra Terra que também tem montanha de pico branco… só que não é neve 🥶🏔️🪐\n\n🛰️ A sonda New Horizons passou por Plutão em 14/07/2015 e fotografou montanhas com o topo branco (NASA; Science News).\n🏔️ As montanhas têm uns 4 km de altura (a NPR diz 2,5 milhas; a conversão é nossa) e são feitas de gelo de água (NPR).\n❄️ O branco no topo é metano que congelou e grudou nos picos, como geada (NASA).\n☁️ Não neva: em Plutão não se formam nuvens, e esse gelo não cai do céu (NPR, sobre o estudo publicado na Nature Communications em out/2020).\n🌡️ Na Terra, o ar esfria quanto mais alto. Em Plutão é ao contrário: o ar esquenta com a altura, e lá em cima tem mais metano, que vira geada nos picos (NPR; CNN).\n🌍 Plutão é o único lugar do Sistema Solar, além da Terra, conhecido por ter montanhas de pico branco (NPR).\n\nQuem aí queria ver a neve de Plutão? Deixa um like pra ele! 🥶 E você: escalaria uma montanha de gelo em Plutão? 👇\n\nFontes: NASA Photojournal (\"Methane Snow on Pluto's Peaks\", 2016); NASA (\"Pluto's Methane Snowcaps on the Edge of Darkness\", 2016); NPR (\"Pluto Has White-Capped Mountains, But Not Because There's Snow\", 2020); CNN (out/2020); Science News (2016).\n#ciencia #plutao #espaco #neve #montanhas #astronomia #curiosidades #shorts #ese",
-   "tipo": "historia",
-   "adicionado": "2026-12-20 10:45",
-   "roteiro": "roteiros/esfr/esfr_87_plutao_neve.json"
-  },
-  {
    "run_id": 50895609091,
    "titulo": "E se a Lua contasse que nunca deu as costas pra Terra?",
    "titulo_youtube": "A LUA nunca te deu as COSTAS? 🥹🌕 #shorts",
@@ -959,6 +950,16 @@
    "roteiro": "roteiros/esfr/esfr_77_tita_conversa.json",
    "postado_em": "2026-12-22 19:17",
    "obs": "AGENDADO direto no YouTube (id vTfNmWVys2Q) para 22/12 16h17 de Brasília (19:17Z), pelo run 51123374124 da rotina de reserva (Subiu, Agendado, thumb ok)."
+  },
+  {
+   "run_id": 50889290971,
+   "titulo": "E se Plutão contasse que também tem montanha com pico branco?",
+   "titulo_youtube": "PLUTÃO tem MONTANHA com NEVE? 🥶🏔️ #shorts",
+   "legenda": "O Plutão contou pra Terra que também tem montanha de pico branco… só que não é neve 🥶🏔️🪐\n\n🛰️ A sonda New Horizons passou por Plutão em 14/07/2015 e fotografou montanhas com o topo branco (NASA; Science News).\n🏔️ As montanhas têm uns 4 km de altura (a NPR diz 2,5 milhas; a conversão é nossa) e são feitas de gelo de água (NPR).\n❄️ O branco no topo é metano que congelou e grudou nos picos, como geada (NASA).\n☁️ Não neva: em Plutão não se formam nuvens, e esse gelo não cai do céu (NPR, sobre o estudo publicado na Nature Communications em out/2020).\n🌡️ Na Terra, o ar esfria quanto mais alto. Em Plutão é ao contrário: o ar esquenta com a altura, e lá em cima tem mais metano, que vira geada nos picos (NPR; CNN).\n🌍 Plutão é o único lugar do Sistema Solar, além da Terra, conhecido por ter montanhas de pico branco (NPR).\n\nQuem aí queria ver a neve de Plutão? Deixa um like pra ele! 🥶 E você: escalaria uma montanha de gelo em Plutão? 👇\n\nFontes: NASA Photojournal (\"Methane Snow on Pluto's Peaks\", 2016); NASA (\"Pluto's Methane Snowcaps on the Edge of Darkness\", 2016); NPR (\"Pluto Has White-Capped Mountains, But Not Because There's Snow\", 2020); CNN (out/2020); Science News (2016).\n#ciencia #plutao #espaco #neve #montanhas #astronomia #curiosidades #shorts #ese",
+   "tipo": "historia",
+   "adicionado": "2026-12-20 10:45",
+   "roteiro": "roteiros/esfr/esfr_87_plutao_neve.json",
+   "postado_em": "2026-12-22 20:50"
   }
  ],
  "reserva": [
