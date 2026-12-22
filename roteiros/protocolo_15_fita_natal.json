@@ -22,7 +22,7 @@
     "#gato",
     "#natal"
   ],
-  "resumo": "Protocolo para sex 25/12 18h47 (dia de Natal), puxado pela isca Fita da Parede 1992; pauta 22/12 ideia 2. Molde que rendeu (Pisca-Pisca 982, Janela 1.058): 'Se o seu gato [verbo]... não [regra]', verbo novo 'sair'. 1º segundo: tv_estatica chiando com o gato correndo pra fora da sala (ilustrado, com o alerta por cima). Antagonista: a Moradora do 13º, cujo cânone é 'só aparece em tela' e 'se encarar demais, ela chega mais perto' (sombra 'moradora' no fundo de todas as telas de alerta: ameaça na imagem desde a 2ª cena; ícone 'moradora'). Regras: (1) não pause nem rebobine: pausada, ela sai da tela (soa estranho); (2) não olhe pro corredor de verdade, só pra TV: na tela ela só anda quando você pisca; (3) conte quem está no sofá da fita (sensorial: contar); um a mais = não diga o nome dele; (4) quando acabar, tire da tomada, nunca no botão. A parte mais importante: se aparecer REC no canto, a fita está gravando agora (tv_estatica2 com REC e corte seco para esp_moradora no corredor, texto REC 25 DEZ: a virada está na imagem). O gato fica encolhido junto do sofá, ileso (cena sala, gato escondido; o motor não põe o gato debaixo do móvel, então a fala não diz 'debaixo'). Fecho em loop: 'Ela já está no seu corredor... e a fita vai começar de novo' cola na 1ª frase 'Se o seu gato sair da sala quando a fita começar'. Cenas ilustradas: tv_estatica, tv_estatica2, esp_moradora, sala (cada uma 1x). Sem árvore, presente, ceia, pisca-pisca, campainha, olho mágico, telefone, escada; sem 'sleigh bells'. 19 cenas, ~114 palavras (Campainha: 109 palavras = 48 s), ritmo 1.15, alvo ~48 s. Quadros de prova locais: os símbolos ▶ e ● saíam como quadradinho na fonte (tirados); a Moradora ficava pequena no fundo do corredor (foco 0,5/0,5/1,7); o gato escondido 'perto' saía cortado na sala (medio).",
+  "resumo": "Protocolo para sex 25/12 18h47 (dia de Natal), puxado pela isca Fita da Parede 1992; pauta 22/12 ideia 2. Molde que rendeu (Pisca-Pisca 982, Janela 1.058): 'Se o seu gato [verbo]... não [regra]', verbo novo 'sair'. 1º segundo: tv_estatica chiando com o gato correndo pra fora da sala (ilustrado, com o alerta por cima). Antagonista: a Moradora do 13º, cujo cânone é 'só aparece em tela' e 'se encarar demais, ela chega mais perto' (sombra 'moradora' no fundo de todas as telas de alerta: ameaça na imagem desde a 2ª cena; ícone 'moradora'). Regras: (1) não pause nem rebobine: pausada, ela sai da tela (soa estranho); (2) não olhe pro corredor de verdade, só pra TV: na tela ela só anda quando você pisca; (3) conte quem está no sofá da fita (sensorial: contar); um a mais = não diga o nome dele; (4) quando acabar, tire da tomada, nunca no botão. A parte mais importante: se aparecer REC no canto, a fita está gravando agora (tv_estatica2 com REC e corte seco para esp_moradora no corredor, texto REC 25 DEZ: a virada está na imagem). O gato fica encolhido junto do sofá, ileso (cena sala, gato escondido; o motor não põe o gato debaixo do móvel, então a fala não diz 'debaixo'). Fecho em loop: 'Ela já está no seu corredor... e a fita vai começar de novo' cola na 1ª frase 'Se o seu gato sair da sala quando a fita começar'. Cenas ilustradas: tv_estatica, tv_estatica2, esp_moradora, sala (cada uma 1x). Sem árvore, presente, ceia, pisca-pisca, campainha, olho mágico, telefone, escada; sem 'sleigh bells'. 19 cenas, ~114 palavras (Campainha: 109 palavras = 48 s), ritmo 1.15, alvo ~48 s. Quadros de prova locais: os símbolos ▶ e ● saíam como quadradinho na fonte (tirados); a Moradora ficava pequena no fundo do corredor (foco 0,5/0,5/1,7); o gato escondido 'perto' saía cortado na sala (medio). Revisor 22/12: 'conte o sofá da fita' virou 'conte quem está no sofá'; gato da sala em 'longe' (em 'medio' saía cortado na borda, embaixo da legenda); sussurro 'Phantoms' Whispers' trocado por som do cache (risco de voz em inglês).",
   "cenas": [
     {
       "narracao": "Se o seu gato sair da sala quando a fita começar...",
@@ -113,7 +113,7 @@
       }
     },
     {
-      "narracao": "Terceiro: conte o sofá da fita.",
+      "narracao": "Terceiro: conte quem está no sofá.",
       "ambiente": "nenhum",
       "icones": [
         "pessoa:sentado",
@@ -134,8 +134,7 @@
       "destaque": "não diga o nome",
       "som": {
         "busca": [
-          "creepy whisper",
-          "whisper echo"
+          "deep cinematic boom impact"
         ],
         "palavra": "nome"
       }
@@ -204,7 +203,7 @@
       "gato": {
         "acao": "escondido",
         "posicao": "esquerda",
-        "tamanho": "medio"
+        "tamanho": "longe"
       },
       "camera": "zoom_in",
       "efeito": "luz_piscando",
