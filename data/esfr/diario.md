@@ -984,3 +984,10 @@
 - **Testar depois:** a voz nova Achird (Kamo'oalewa) e o 1º personagem "rocha" (não planeta) contra as conversas de planeta; o Sol como ameaça (Sol engolir) contra o periélio/solstício, que travaram. Pauta que sobra para qua/qui: "A LUA já teve AR?", "BETELGEUSE vai EXPLODIR?" (cuidado: o 14 já era Betelgeuse, mudar o ângulo), Tribunal ep. 3. Réveillon de 31/12 continua em aberto.
 - **12h17 (rodada das ~12h03):** Saturno boia (esfr_90) AGENDADO direto no YouTube, id xrwDhsLQAB8, run 51090387682 (Subiu, Agendado, thumb ok; thumb reaplicada no vídeo público, 200). Fila: 7.
 - **16h17 (rodada das 16h03):** faixa já ocupada pelo Titã ("E se Titã contasse pra Terra que é parecida com ela?"), AGENDADO direto no YouTube pela rotina de reserva, id vTfNmWVys2Q, sai às 19:17Z (run 51123374124 às 17:29Z: Subiu, Agendado, thumb ok). Nada agendado agora; só ajustei o `postado_em` para 19:17Z e pus o `obs` AGENDADO. Hoje: 2 de 3. Fila: 6.
+
+## Ter 22/12 19h20 · MUDANÇA DE CONTEÚDO (Vitor): Batalha Impossível
+- **Pedido:** "O canal estagnou... vamos mudar o conteúdo para como os do vídeo anexado". Formato novo em `docs/BATALHAS.md`; motor 3D próprio em `batalha3d/` + `src/batalha.py`. Personagens, textos e piadas são nossos.
+- **Piloto:** esfr_100 "10 mil T-Rex vs 1 galinha" (Jurema), run 51178651970: 52,3 s, Whisper 93%, enviado ao Telegram do Vitor. É o PRIMEIRO da fila (qua 23/12, 12h17). Se ele vetar, tirar da fila.
+- **Conversas de astros:** não produzir mais. As 5 que estão prontas só tapam faixa vazia.
+- **Render:** leva uns 25 min no GitHub (sem placa de vídeo).
+- **Medir amanhã:** views em 4 h, % assistida e comentários do piloto contra a mediana das conversas. A parte 2 (qui ou sex) usa o comentário mais curtido e o placar real.
