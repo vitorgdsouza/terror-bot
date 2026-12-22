@@ -1,0 +1,411 @@
+{
+ "formato": "voce",
+ "paleta": "ciencia",
+ "parte": "E SE...",
+ "tipo": "conversa",
+ "serie": "Os astros conversam",
+ "clima": "curioso",
+ "voz": "Puck",
+ "estilo_dialogo": "conversa",
+ "legenda_topo": true,
+ "canal": "esfr",
+ "trilha": "propria",
+ "trilha_volume": 0.22,
+ "tomadas": 2,
+ "gorro": false,
+ "ceu_tema": "padrao",
+ "falantes": {
+  "Terra": "Puck",
+  "Netuno": "Iapetus"
+ },
+ "trilha_estilo": "laboratorio",
+ "titulo": "E se Netuno contasse pra Terra que lá dentro chove diamante?",
+ "titulo_youtube": "Em NETUNO chove DIAMANTE? 💎🔵 #shorts",
+ "thumb_arte": "conversa_netuno_diamante",
+ "thumb_texto": "CHOVE DIAMANTE|EM NETUNO?",
+ "legenda_post": "O Netuno contou pra Terra que, lá no fundo dele, chove diamante… e um laboratório já fez isso 💎🔵🌍\n\n🔵 Netuno e Urano têm metano, uma molécula de carbono e hidrogênio. É o metano que dá a cor azul de Netuno (SLAC).\n💎 A pressão gigante lá dentro aperta o carbono e o hidrogênio até virarem diamantes sólidos, a mais de 8.000 km abaixo da superfície (SLAC; Astronomy).\n🧪 Em 2017, cientistas do SLAC, na Califórnia, fizeram isso em laboratório: ondas de choque de laser num plástico (poliestireno). Foi a primeira observação clara de diamante se formando assim (SLAC; Nature Astronomy).\n🗜️ O choque chegou a quase 1,5 milhão de vezes a pressão do ar na Terra (Eos).\n🔬 Nasceram diamantes de poucos nanômetros, em 1 nanossegundo ou menos (SLAC; Eos).\n⬇️ Os diamantes afundariam devagar, por milhares de anos, e podem formar uma camada grossa em volta do núcleo (SLAC).\n💡 A ideia foi proposta em 1981 (Eos). O laboratório mostrou que é possível, mas ninguém mediu isso dentro de Netuno ainda.\n♻️ Em 2022, o mesmo grupo fez nanodiamantes com plástico de garrafa (PET), com pressão e temperatura menores (SLAC).\n\nQuem aí queria uma chuva dessas? Deixa um like pro Netuno! 💎 E você: encararia a viagem por um diamante? 👇\n\nFontes: SLAC (\"Scientists create diamond rain that forms in the interior of icy giant planets\", 2017; \"Diamond rain on giant icy planets could be more common than previously thought\", 2022); Astronomy (\"Uranus and Neptune: Cloudy with a chance of diamonds\", 2017); Eos (\"Diamonds Really Do Rain on Neptune, Experiments Conclude\", 2017); Smithsonian Magazine (2017).\n#ciencia #espaco #netuno #diamante #urano #astronomia #curiosidades #shorts #ese",
+ "cenas": [
+  {
+   "fala": "Netuno",
+   "narracao": "Terra, aqui dentro de mim chove diamante!",
+   "quadro": "conversa",
+   "modo": "aberto",
+   "astros": [
+    [
+     "terra",
+     300,
+     1000,
+     150,
+     "choque",
+     [
+      0.6,
+      -0.4
+     ]
+    ],
+    [
+     "netuno",
+     740,
+     740,
+     230,
+     "malicia",
+     [
+      -0.6,
+      0.4
+     ]
+    ]
+   ],
+   "titulo": "CHOVE DIAMANTE EM NETUNO?",
+   "pilula": "fica até o fim: já fizeram isso num laboratório",
+   "cor": "vermelho",
+   "deriva": [
+    0,
+    0
+   ],
+   "fortes": [
+    "diamante"
+   ],
+   "gorro": false,
+   "ceu_tema": "padrao",
+   "impacto": true,
+   "thumb": true,
+   "diamantes": true
+  },
+  {
+   "fala": "Terra",
+   "narracao": "Diamante?! Tipo joia?!",
+   "quadro": "conversa",
+   "expr": "choque",
+   "olhar": [
+    0.4,
+    -0.2
+   ],
+   "fortes": [
+    "joia"
+   ],
+   "gorro": false,
+   "ceu_tema": "padrao"
+  },
+  {
+   "fala": "Netuno",
+   "narracao": "Tipo joia! Mas lá no fundo, a mais de 8.000 quilômetros.",
+   "quadro": "conversa",
+   "modo": "aberto",
+   "astros": [
+    [
+     "netuno",
+     540,
+     800,
+     250,
+     "feliz",
+     [
+      0,
+      0.3
+     ]
+    ]
+   ],
+   "titulo": "8.000 KM",
+   "pilula": "abaixo da superfície de Netuno e de Urano",
+   "cor": "amarelo",
+   "deriva": [
+    0,
+    0
+   ],
+   "fortes": [
+    "8.000"
+   ],
+   "gorro": false,
+   "ceu_tema": "padrao"
+  },
+  {
+   "fala": "Netuno",
+   "narracao": "Eu tenho metano, que é carbono e hidrogênio. É ele que me deixa azul.",
+   "quadro": "conversa",
+   "modo": "aberto",
+   "astros": [
+    [
+     "netuno",
+     540,
+     800,
+     250,
+     "fala",
+     [
+      0,
+      0.3
+     ]
+    ]
+   ],
+   "titulo": "METANO",
+   "pilula": "carbono + hidrogênio: é o que deixa Netuno azul",
+   "cor": "ciano",
+   "deriva": [
+    0,
+    0
+   ],
+   "fortes": [
+    "metano"
+   ],
+   "gorro": false,
+   "ceu_tema": "padrao"
+  },
+  {
+   "fala": "Netuno",
+   "narracao": "Aqui o aperto é tanto que o carbono vira diamante.",
+   "quadro": "conversa",
+   "modo": "aberto",
+   "astros": [
+    [
+     "netuno",
+     540,
+     800,
+     250,
+     "malicia",
+     [
+      0,
+      0.3
+     ]
+    ]
+   ],
+   "titulo": "PRESSÃO GIGANTE",
+   "pilula": "o carbono do metano vira diamante sólido",
+   "cor": "vermelho",
+   "deriva": [
+    0,
+    0
+   ],
+   "fortes": [
+    "diamante"
+   ],
+   "gorro": false,
+   "ceu_tema": "padrao",
+   "diamantes": true
+  },
+  {
+   "fala": "Terra",
+   "narracao": "Uau! Quem aí queria essa chuva? Deixa um like pro Netuno!",
+   "quadro": "conversa",
+   "expr": "feliz",
+   "olhar": [
+    0,
+    0.6
+   ],
+   "fortes": [
+    "like"
+   ],
+   "gorro": false,
+   "ceu_tema": "padrao"
+  },
+  {
+   "fala": "Terra",
+   "narracao": "Mas como alguém sabe disso? Ninguém foi aí!",
+   "quadro": "conversa",
+   "expr": "malicia",
+   "olhar": [
+    0.4,
+    -0.2
+   ],
+   "fortes": [
+    "Ninguém"
+   ],
+   "gorro": false,
+   "ceu_tema": "padrao"
+  },
+  {
+   "fala": "Netuno",
+   "narracao": "Em 2017, cientistas fizeram diamante com plástico e laser.",
+   "quadro": "conversa",
+   "modo": "aberto",
+   "astros": [
+    [
+     "netuno",
+     540,
+     800,
+     250,
+     "feliz",
+     [
+      0,
+      0.3
+     ]
+    ]
+   ],
+   "titulo": "2017",
+   "pilula": "num laboratório na Califórnia (SLAC)",
+   "cor": "amarelo",
+   "deriva": [
+    0,
+    0
+   ],
+   "fortes": [
+    "2017"
+   ],
+   "gorro": false,
+   "ceu_tema": "padrao"
+  },
+  {
+   "fala": "Netuno",
+   "narracao": "O choque chegou a 1,5 milhão de vezes a pressão do seu ar.",
+   "quadro": "conversa",
+   "modo": "aberto",
+   "astros": [
+    [
+     "terra",
+     300,
+     1000,
+     150,
+     "choque",
+     [
+      0.6,
+      -0.4
+     ]
+    ],
+    [
+     "netuno",
+     740,
+     740,
+     230,
+     "fala",
+     [
+      -0.6,
+      0.4
+     ]
+    ]
+   ],
+   "titulo": "1,5 MILHÃO",
+   "pilula": "de vezes a pressão do ar na Terra",
+   "cor": "vermelho",
+   "deriva": [
+    0,
+    0
+   ],
+   "fortes": [
+    "1,5"
+   ],
+   "gorro": false,
+   "ceu_tema": "padrao"
+  },
+  {
+   "fala": "Netuno",
+   "narracao": "E nasceram diamantes minúsculos, de poucos nanômetros.",
+   "quadro": "conversa",
+   "modo": "aberto",
+   "astros": [
+    [
+     "netuno",
+     540,
+     800,
+     250,
+     "feliz",
+     [
+      0,
+      0.3
+     ]
+    ]
+   ],
+   "titulo": "NANODIAMANTES",
+   "pilula": "minúsculos: em 1 nanossegundo ou menos",
+   "cor": "ciano",
+   "deriva": [
+    0,
+    0
+   ],
+   "fortes": [
+    "nanômetros"
+   ],
+   "gorro": false,
+   "ceu_tema": "padrao",
+   "diamantes": true
+  },
+  {
+   "fala": "Terra",
+   "narracao": "E esses diamantes caem pra onde?",
+   "quadro": "conversa",
+   "expr": "choque",
+   "olhar": [
+    0.4,
+    -0.2
+   ],
+   "fortes": [
+    "onde"
+   ],
+   "gorro": false,
+   "ceu_tema": "padrao"
+  },
+  {
+   "fala": "Netuno",
+   "narracao": "Afundam devagar, por milhares de anos, até perto do meu núcleo.",
+   "quadro": "conversa",
+   "modo": "aberto",
+   "astros": [
+    [
+     "netuno",
+     540,
+     800,
+     250,
+     "fala",
+     [
+      0,
+      0.3
+     ]
+    ]
+   ],
+   "titulo": "MILHARES DE ANOS",
+   "pilula": "pode haver uma camada de diamante no núcleo",
+   "cor": "amarelo",
+   "deriva": [
+    0,
+    0
+   ],
+   "fortes": [
+    "núcleo"
+   ],
+   "gorro": false,
+   "ceu_tema": "padrao",
+   "diamantes": true
+  },
+  {
+   "fala": "Netuno",
+   "narracao": "A ideia é de 1981. E até hoje, ninguém veio aqui conferir.",
+   "quadro": "conversa",
+   "modo": "aberto",
+   "astros": [
+    [
+     "netuno",
+     540,
+     800,
+     250,
+     "tedio",
+     [
+      0,
+      0.3
+     ]
+    ]
+   ],
+   "titulo": "1981",
+   "pilula": "o laboratório mostrou que é possível",
+   "cor": "vermelho",
+   "deriva": [
+    0,
+    0
+   ],
+   "fortes": [
+    "1981"
+   ],
+   "gorro": false,
+   "ceu_tema": "padrao"
+  },
+  {
+   "fala": "Netuno",
+   "narracao": "E você? Encararia essa viagem por um diamante?",
+   "quadro": "conversa",
+   "expr": "feliz",
+   "olhar": [
+    0,
+    0.5
+   ],
+   "fortes": [
+    "diamante"
+   ],
+   "gorro": false,
+   "ceu_tema": "padrao"
+  }
+ ]
+}

@@ -408,6 +408,12 @@ def arte(r: dict, W: int = 1080, H: int = 1920) -> Image.Image:
         _conversa_sirius_thumb(img, W, H)
     elif tipo == "conversa_lua_costas":
         _conversa_lua_costas_thumb(img, W, H)
+    elif tipo == "conversa_sol_engolir":
+        _conversa_sol_engolir_thumb(img, W, H)
+    elif tipo == "conversa_segunda_lua":
+        _conversa_segunda_lua_thumb(img, W, H)
+    elif tipo == "conversa_netuno_diamante":
+        _conversa_netuno_diamante_thumb(img, W, H)
     elif tipo == "mar_leite":
         img = _mar_leite_thumb(img, W, H)
         d = ImageDraw.Draw(img)
@@ -3158,3 +3164,45 @@ def _conversa_saturno_boia_thumb(img, W, H):
     d = ImageDraw.Draw(img, "RGBA")
     _seta(d, int(W * 0.10), int(H * 0.40), int(W * 0.24), int(H * 0.50), larg=24)
     _numero_selo(d, W, H, "0,687", "MAIS LEVE QUE A ÁGUA", int(H * 0.73), int(H * 0.84))
+
+
+def _conversa_sol_engolir_thumb(img, W, H):
+    """"Os astros conversam" (o Sol vai engolir a Terra?): o Sol gigante vermelho enorme, com malícia, vazando pela
+    borda, a Terra pequena em choque bem na frente dele, a seta vermelha na Terra, UM número (5 BILHÕES) e o selo."""
+    R, cx, cy = int(W * 0.42), int(W * 0.78), int(H * 0.47)
+    _glow(img, cx, cy, R * 1.35, (255, 90, 40, 120))
+    _astro_gorro(img, "gigante", cx, cy, R, "malicia", (-0.7, 0.2))
+    _efeito_video(img, {"astros": [["gigante", cx, cy, R, None]], "calor": True}, t=1.5, dur=3.0)
+    tx, ty, tR = int(W * 0.22), int(H * 0.50), int(W * 0.10)
+    _astro_gorro(img, "terra", tx, ty, tR, "choque", (0.7, 0.0))
+    d = ImageDraw.Draw(img, "RGBA")
+    _seta(d, int(W * 0.06), int(H * 0.36), int(tx - tR * 0.5), int(ty - tR * 0.9), larg=24)
+    _numero_selo(d, W, H, "5 BILHÕES", "DE ANOS ATÉ O SOL VIRAR GIGANTE", int(H * 0.73), int(H * 0.84))
+
+
+def _conversa_segunda_lua_thumb(img, W, H):
+    """"Os astros conversam" (a Terra tem uma 2ª lua?): a Terra enorme em choque, a Lua de um lado e a quase-lua
+    Kamo'oalewa (rochinha) do outro, com malícia e a seta vermelha nela, UM número (2 LUAS?) e o selo."""
+    R, cx, cy = int(W * 0.24), int(W * 0.40), int(H * 0.50)
+    _glow(img, cx, cy, R * 1.4, (120, 180, 255, 110))
+    _astro_gorro(img, "terra", cx, cy, R, "choque", (0.6, -0.3))
+    _astro_gorro(img, "lua", int(W * 0.15), int(H * 0.28), int(W * 0.07), "tedio", (0.6, 0.4))
+    kx, ky, kR = int(W * 0.80), int(H * 0.36), int(W * 0.12)
+    _glow(img, kx, ky, kR * 1.5, (255, 220, 120, 90))
+    _astro_gorro(img, "kamooalewa", kx, ky, kR, "malicia", (-0.6, 0.4))
+    d = ImageDraw.Draw(img, "RGBA")
+    _seta(d, int(W * 0.94), int(H * 0.52), int(kx + kR * 0.2), int(ky + kR * 0.95), larg=24)
+    _numero_selo(d, W, H, "58 M", "E PODE SER UM PEDAÇO DA LUA", int(H * 0.73), int(H * 0.84))
+
+
+def _conversa_netuno_diamante_thumb(img, W, H):
+    """"Os astros conversam" (chove diamante em Netuno?): Netuno enorme com malícia, a chuva de diamantes brilhando
+    em volta, a Terra pequena em choque, a seta vermelha num diamante, UM número (8.000 KM) e o selo."""
+    R, cx, cy = int(W * 0.27), int(W * 0.58), int(H * 0.47)
+    _glow(img, cx, cy, R * 1.45, (90, 150, 255, 130))
+    _astro_gorro(img, "netuno", cx, cy, R, "malicia", (-0.6, 0.4))
+    _efeito_video(img, {"astros": [["netuno", cx, cy, R, None]], "diamantes": True}, t=2.0, dur=3.0)
+    _astro_gorro(img, "terra", int(W * 0.16), int(H * 0.31), int(W * 0.085), "choque", (0.6, 0.4))
+    d = ImageDraw.Draw(img, "RGBA")
+    _seta(d, int(W * 0.08), int(H * 0.47), int(W * 0.24), int(H * 0.56), larg=24)
+    _numero_selo(d, W, H, "8.000 KM", "LÁ DENTRO CHOVE DIAMANTE", int(H * 0.73), int(H * 0.84))

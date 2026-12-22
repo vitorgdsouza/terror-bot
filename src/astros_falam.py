@@ -213,7 +213,7 @@ def _sol_juiz(R: int) -> Image.Image:
     return out
 
 
-def _fobos(R: int, sulcos_brilho: float = 0.0) -> Image.Image:
+def _fobos(R: int, sulcos_brilho: float = 0.0, sulcos: bool = True, base_cor=(138, 124, 112), seed: int = 7) -> Image.Image:
     """Fobos, a lua de Marte: uma "batata" escura (rocha tipo C, quase preta), cheia de crateras, com a cratera
     Stickney enorme na borda direita e os sulcos compridos e paralelos (as "estrias" que a gravidade de Marte
     está fazendo). "sulcos_brilho" de 0 a 1 acende os sulcos em amarelo (para apontar as estrias)."""
@@ -229,9 +229,9 @@ def _fobos(R: int, sulcos_brilho: float = 0.0) -> Image.Image:
     z = np.sqrt(np.clip(1 - q ** 2, 0, 1))
     luz = np.clip(dx / borda * -0.5 + dy / borda * -0.45 + z * 0.75, 0, 1)
     n = _ruido(S, S, max(6, R // 8), 31)
-    base = np.array([138, 124, 112], np.float32)
+    base = np.array(base_cor, np.float32)
     cor = base[None, None, :] * (0.32 + 0.68 * luz[..., None]) + (n[..., None] - 0.5) * 46
-    rnd = np.random.RandomState(7)
+    rnd = np.random.RandomState(seed)
     def cratera(cx, cy, rr, fundo=0.55):
         dd = np.sqrt((xx - cx) ** 2 + (yy - cy) ** 2) / rr
         dentro = dd < 1
@@ -243,11 +243,14 @@ def _fobos(R: int, sulcos_brilho: float = 0.0) -> Image.Image:
     for _ in range(38):
         a, r_ = rnd.uniform(0, 2 * np.pi), np.sqrt(rnd.uniform(0, 0.8))
         m *= cratera(c + np.cos(a) * r_ * R * 1.0, c + np.sin(a) * r_ * R * 0.78, R * rnd.uniform(0.025, 0.085))
-    m *= cratera(c + R * 0.74, c + R * 0.28, R * 0.3, 0.45)                     # Stickney (9,7 km num astro de 27 km)
+    if sulcos:
+        m *= cratera(c + R * 0.74, c + R * 0.28, R * 0.3, 0.45)                 # Stickney (9,7 km num astro de 27 km)
     cor = cor * m[..., None]
     al = (np.clip((borda - rho) * R / 1.5, 0, 1) * 255).astype(np.uint8)
     img = np.concatenate([cor.clip(0, 255).astype(np.uint8), al[..., None]], -1)
     out = Image.fromarray(img, "RGBA")
+    if not sulcos:                                                             # rocha sem as estrias de Fobos (ex.: Kamo'oalewa)
+        return out
     sul = Image.new("RGBA", (S, S), (0, 0, 0, 0))
     d = ImageDraw.Draw(sul)
     for k in range(9):                                                         # sulcos paralelos, levemente curvos
@@ -379,6 +382,8 @@ def astro(nome: str, R: int) -> Image.Image:
         return _fobos(R)
     if nome == "fobos_estrias":                            # o mesmo Fobos com os sulcos acesos em amarelo
         return _fobos(R, 1.0)
+    if nome == "kamooalewa":                               # Kamo'oalewa, a quase-lua da Terra: rochinha cinza com crateras, sem as estrias
+        return _fobos(R, sulcos=False, base_cor=(168, 162, 156), seed=11)   # (a rocha que pode ter saído da Lua)
     if nome == "halley":                                   # o cometa Halley com a cabeleira e as caudas
         return _halley(R)
     if nome == "halley_nucleo":                            # só o núcleo e a cabeleira (longe do Sol: sem cauda)
@@ -954,7 +959,7 @@ NOMES = {"terra": "terra", "lua": "lua", "sol": "sol", "gigante": "gigante", "ma
          "vênus": "venus", "venus": "venus", "mercúrio": "mercurio", "mercurio": "mercurio", "netuno": "netuno", "fobos": "fobos", "phobos": "fobos",
          "urano": "urano", "halley": "halley", "cometa": "halley",
          "ceres": "ceres", "titã": "tita", "tita": "tita", "encélado": "encelado", "encelado": "encelado",
-         "sirius": "sirius"}
+         "sirius": "sirius", "kamo'oalewa": "kamooalewa", "kamooalewa": "kamooalewa"}
 
 
 def q_conversa(img: Image.Image, cena: dict, t: float, dur: float, n: int, p=None) -> None:
@@ -1405,6 +1410,27 @@ def _extras_aberto(img: Image.Image, cena: dict, t: float, dur: float) -> None:
                     aq = q * math.pi / 3 + t * 0.8 + k
                     d.line((fx - math.cos(aq) * r, fy - math.sin(aq) * r, fx + math.cos(aq) * r, fy + math.sin(aq) * r),
                            fill=(235, 245, 255, int(240 * al)), width=3)
+    if cena.get("diamantes"):                              # chuva de diamantes: pedrinhas lapidadas brilhando, caindo devagar (Netuno/Urano)
+        g = min(1.0, t / 0.4)
+        rnd = random.Random(83)
+        y_fim = H * 0.64
+        for k in range(30):
+            fx = rnd.uniform(50, W - 50) + math.sin(t * 1.1 + k) * 12
+            vel = rnd.uniform(70, 140)
+            fy = 470 + ((t * vel + rnd.random() * (y_fim - 470)) % (y_fim - 470))
+            r = rnd.uniform(14, 26)
+            A = int(245 * g)
+            topo, meio, base_ = (fx, fy - r * 0.55), fy - r * 0.15, (fx, fy + r * 0.85)
+            e, dd = (fx - r * 0.7, meio), (fx + r * 0.7, meio)
+            d.polygon([topo, e, (fx, meio)], fill=(235, 250, 255, A))            # coroa (faces claras)
+            d.polygon([topo, (fx, meio), dd], fill=(170, 225, 255, A))
+            d.polygon([e, (fx, meio), base_], fill=(120, 200, 250, A))          # pavilhão (faces mais escuras)
+            d.polygon([(fx, meio), dd, base_], fill=(80, 160, 235, A))
+            d.polygon([topo, dd, base_, e], outline=(255, 255, 255, A))
+            if (int(t * 6) + k) % 5 == 0:                                       # brilho piscando
+                br = r * 0.9
+                d.line((fx - br, fy - r * 0.2, fx + br, fy - r * 0.2), fill=(255, 255, 255, A), width=3)
+                d.line((fx, fy - r * 0.2 - br, fx, fy - r * 0.2 + br), fill=(255, 255, 255, A), width=3)
     if cena.get("escuro"):                                 # o lado longe do Sol no inverno escuro (metade direita do 1º astro)
         g = min(1.0, t / max(0.5, dur * 0.6))
         sombra = Image.new("RGBA", img.size, (0, 0, 0, 0))

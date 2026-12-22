@@ -1,0 +1,457 @@
+{
+ "formato": "voce",
+ "paleta": "ciencia",
+ "parte": "E SE...",
+ "tipo": "conversa",
+ "serie": "Os astros conversam",
+ "clima": "curioso",
+ "voz": "Puck",
+ "estilo_dialogo": "conversa",
+ "legenda_topo": true,
+ "canal": "esfr",
+ "trilha": "propria",
+ "trilha_volume": 0.22,
+ "tomadas": 2,
+ "gorro": false,
+ "ceu_tema": "padrao",
+ "falantes": {
+  "Terra": "Puck",
+  "Kamo'oalewa": "Achird"
+ },
+ "trilha_estilo": "orbita",
+ "titulo": "E se uma rochinha contasse pra Terra que é a segunda lua dela?",
+ "titulo_youtube": "A TERRA tem uma SEGUNDA LUA? 🥹🌑 #shorts",
+ "thumb_arte": "conversa_segunda_lua",
+ "thumb_texto": "A TERRA TEM|2 LUAS?",
+ "legenda_post": "Uma rochinha contou pra Terra que anda do lado dela há muito tempo… e que pode ser um pedaço da Lua 🥹🌑🌍\n\n🔭 Kamo'oalewa foi descoberta em 2016 pelo telescópio Pan-STARRS, no Havaí (Live Science; Universidade do Arizona).\n🎡 Ela tem no máximo uns 58 metros, o tamanho de uma roda-gigante (Live Science).\n🔄 É uma quase-lua: gira em volta do Sol, mas fica perto da Terra e parece rodear a gente. Não é presa pela gravidade da Terra como a Lua (Planetary Society; National Geographic).\n📏 No ponto mais perto, fica a uns 14,4 milhões de km, quase 40 vezes a distância até a Lua (Live Science).\n🌕 Em 2021, a luz refletida por ela bateu com a das rochas da Lua trazidas pelas missões Apollo (Universidade do Arizona; Live Science).\n💥 Um estudo de 2024 sugere que ela saiu de uma batida que abriu a cratera Giordano Bruno, no lado oculto da Lua (BBC Science Focus).\n🚀 A missão chinesa Tianwen-2, lançada em 2025, vai visitar Kamo'oalewa e coletar amostras (Planetary Society).\n⏳ Ela deve ficar nessa órbita por mais uns 300 anos (Live Science; Universidade do Arizona; National Geographic).\n\nQuem aí quer conhecer a segunda lua? Deixa um like pra ela! 🥹 E você: sabia que a Terra tinha uma quase-lua? 👇\n\nFontes: Live Science (\"Ferris-wheel-size chunk of the moon is orbiting suspiciously close to Earth\"); University of Arizona News (\"Near-Earth Asteroid Might be a Lost Fragment of the Moon\", 2021); The Planetary Society (\"Earth's quasi-moons, minimoons, and ghost moons\"); National Geographic (\"Earth always has more moons than you think\"); BBC Science Focus (\"Origin of Earth's 'second moon' discovered\", 2024).\n#ciencia #espaco #lua #quaselua #kamooalewa #astronomia #curiosidades #shorts #ese",
+ "cenas": [
+  {
+   "fala": "Kamo'oalewa",
+   "narracao": "Terra, você tem uma segunda lua… e sou eu!",
+   "quadro": "conversa",
+   "modo": "aberto",
+   "astros": [
+    [
+     "terra",
+     470,
+     980,
+     240,
+     "choque",
+     [
+      0.5,
+      -0.4
+     ]
+    ],
+    [
+     "lua",
+     180,
+     640,
+     70,
+     "choque",
+     [
+      0.6,
+      0.3
+     ]
+    ],
+    [
+     "kamooalewa",
+     860,
+     680,
+     90,
+     "malicia",
+     [
+      -0.6,
+      0.5
+     ]
+    ]
+   ],
+   "titulo": "A TERRA TEM 2 LUAS?",
+   "pilula": "fica até o fim: ela pode ser um pedaço da Lua",
+   "cor": "vermelho",
+   "deriva": [
+    0,
+    0
+   ],
+   "fortes": [
+    "segunda"
+   ],
+   "gorro": false,
+   "ceu_tema": "padrao",
+   "impacto": true,
+   "thumb": true
+  },
+  {
+   "fala": "Terra",
+   "narracao": "Quem é você?! Eu nunca te vi!",
+   "quadro": "conversa",
+   "expr": "choque",
+   "olhar": [
+    0.4,
+    -0.2
+   ],
+   "fortes": [
+    "nunca"
+   ],
+   "gorro": false,
+   "ceu_tema": "padrao"
+  },
+  {
+   "fala": "Kamo'oalewa",
+   "narracao": "Sou Kamo'oalewa. Me acharam em 2016, com um telescópio no Havaí.",
+   "quadro": "conversa",
+   "modo": "aberto",
+   "astros": [
+    [
+     "kamooalewa",
+     540,
+     800,
+     200,
+     "feliz",
+     [
+      0,
+      0.3
+     ]
+    ]
+   ],
+   "titulo": "2016",
+   "pilula": "achada pelo telescópio Pan-STARRS, no Havaí",
+   "cor": "amarelo",
+   "deriva": [
+    0,
+    0
+   ],
+   "fortes": [
+    "2016"
+   ],
+   "gorro": false,
+   "ceu_tema": "padrao"
+  },
+  {
+   "fala": "Kamo'oalewa",
+   "narracao": "Sou pequena: no máximo 58 metros, igual a uma roda-gigante.",
+   "quadro": "conversa",
+   "modo": "aberto",
+   "astros": [
+    [
+     "kamooalewa",
+     540,
+     800,
+     160,
+     "fala",
+     [
+      0,
+      0.3
+     ]
+    ]
+   ],
+   "titulo": "58 METROS",
+   "pilula": "no máximo: o tamanho de uma roda-gigante",
+   "cor": "ciano",
+   "deriva": [
+    0,
+    0
+   ],
+   "fortes": [
+    "58"
+   ],
+   "gorro": false,
+   "ceu_tema": "padrao"
+  },
+  {
+   "fala": "Terra",
+   "narracao": "E você gira em volta de mim, igual a Lua?",
+   "quadro": "conversa",
+   "expr": "malicia",
+   "olhar": [
+    0.4,
+    -0.2
+   ],
+   "fortes": [
+    "volta"
+   ],
+   "gorro": false,
+   "ceu_tema": "padrao"
+  },
+  {
+   "fala": "Kamo'oalewa",
+   "narracao": "Não. Eu giro em volta do Sol, mas sempre pertinho de você.",
+   "quadro": "conversa",
+   "modo": "aberto",
+   "astros": [
+    [
+     "terra",
+     540,
+     860,
+     190,
+     "choque",
+     [
+      0.3,
+      -0.3
+     ]
+    ],
+    [
+     "kamooalewa",
+     860,
+     860,
+     60,
+     "fala",
+     [
+      -0.6,
+      0.2
+     ]
+    ]
+   ],
+   "titulo": "QUASE-LUA",
+   "pilula": "gira em volta do Sol, mas parece rodear a Terra",
+   "cor": "amarelo",
+   "deriva": [
+    0,
+    0
+   ],
+   "fortes": [
+    "Sol"
+   ],
+   "gorro": false,
+   "ceu_tema": "padrao",
+   "orbitar": [
+    330,
+    180,
+    1
+   ]
+  },
+  {
+   "fala": "Terra",
+   "narracao": "Que fofa! Quem aí quer conhecer minha segunda lua? Deixa um like!",
+   "quadro": "conversa",
+   "expr": "feliz",
+   "olhar": [
+    0,
+    0.6
+   ],
+   "fortes": [
+    "like"
+   ],
+   "gorro": false,
+   "ceu_tema": "padrao"
+  },
+  {
+   "fala": "Kamo'oalewa",
+   "narracao": "No ponto mais perto, eu fico a 14,4 milhões de quilômetros.",
+   "quadro": "conversa",
+   "modo": "aberto",
+   "astros": [
+    [
+     "terra",
+     260,
+     980,
+     130,
+     "choque",
+     [
+      0.6,
+      -0.3
+     ]
+    ],
+    [
+     "kamooalewa",
+     820,
+     700,
+     90,
+     "fala",
+     [
+      -0.6,
+      0.4
+     ]
+    ]
+   ],
+   "titulo": "14,4 MILHÕES DE KM",
+   "pilula": "quase 40 vezes a distância até a Lua",
+   "cor": "vermelho",
+   "deriva": [
+    0,
+    0
+   ],
+   "fortes": [
+    "14,4"
+   ],
+   "gorro": false,
+   "ceu_tema": "padrao"
+  },
+  {
+   "fala": "Kamo'oalewa",
+   "narracao": "E a minha luz bate com as rochas que a Apollo trouxe da Lua.",
+   "quadro": "conversa",
+   "modo": "aberto",
+   "astros": [
+    [
+     "lua",
+     330,
+     820,
+     150,
+     "choque",
+     [
+      0.6,
+      0
+     ]
+    ],
+    [
+     "kamooalewa",
+     780,
+     820,
+     110,
+     "malicia",
+     [
+      -0.6,
+      0
+     ]
+    ]
+   ],
+   "titulo": "IGUAL À LUA",
+   "pilula": "a luz dela bate com as rochas da Apollo (2021)",
+   "cor": "ciano",
+   "deriva": [
+    0,
+    0
+   ],
+   "fortes": [
+    "Apollo"
+   ],
+   "gorro": false,
+   "ceu_tema": "padrao"
+  },
+  {
+   "fala": "Kamo'oalewa",
+   "narracao": "Eu posso ser um pedaço que saiu da Lua numa batida.",
+   "quadro": "conversa",
+   "modo": "aberto",
+   "astros": [
+    [
+     "lua",
+     380,
+     900,
+     230,
+     "tedio",
+     [
+      0.6,
+      -0.3
+     ]
+    ],
+    [
+     "kamooalewa",
+     820,
+     620,
+     80,
+     "feliz",
+     [
+      -0.6,
+      0.4
+     ]
+    ]
+   ],
+   "titulo": "UM PEDAÇO DA LUA?",
+   "pilula": "talvez da cratera Giordano Bruno (estudo de 2024)",
+   "cor": "vermelho",
+   "deriva": [
+    0,
+    0
+   ],
+   "fortes": [
+    "pedaço"
+   ],
+   "gorro": false,
+   "ceu_tema": "padrao"
+  },
+  {
+   "fala": "Kamo'oalewa",
+   "narracao": "Em 2025, a China mandou uma sonda pra buscar pedaços de mim.",
+   "quadro": "conversa",
+   "modo": "aberto",
+   "astros": [
+    [
+     "kamooalewa",
+     540,
+     800,
+     200,
+     "choque",
+     [
+      0,
+      0.3
+     ]
+    ]
+   ],
+   "titulo": "2025",
+   "pilula": "a sonda Tianwen-2 vai coletar amostras",
+   "cor": "amarelo",
+   "deriva": [
+    0,
+    0
+   ],
+   "fortes": [
+    "2025"
+   ],
+   "gorro": false,
+   "ceu_tema": "padrao",
+   "voyager": true
+  },
+  {
+   "fala": "Terra",
+   "narracao": "Então você fica comigo pra sempre?",
+   "quadro": "conversa",
+   "expr": "feliz",
+   "olhar": [
+    0.4,
+    -0.2
+   ],
+   "fortes": [
+    "sempre"
+   ],
+   "gorro": false,
+   "ceu_tema": "padrao"
+  },
+  {
+   "fala": "Kamo'oalewa",
+   "narracao": "Só por mais uns 300 anos. Depois, eu vou embora.",
+   "quadro": "conversa",
+   "modo": "aberto",
+   "astros": [
+    [
+     "kamooalewa",
+     540,
+     800,
+     200,
+     "triste",
+     [
+      0,
+      0.3
+     ]
+    ]
+   ],
+   "titulo": "300 ANOS",
+   "pilula": "depois, ela escapa dessa órbita",
+   "cor": "ciano",
+   "deriva": [
+    0,
+    0
+   ],
+   "fortes": [
+    "300"
+   ],
+   "gorro": false,
+   "ceu_tema": "padrao"
+  },
+  {
+   "fala": "Terra",
+   "narracao": "E você? Sabia que eu tinha uma segunda lua?",
+   "quadro": "conversa",
+   "expr": "feliz",
+   "olhar": [
+    0,
+    0.5
+   ],
+   "fortes": [
+    "segunda"
+   ],
+   "gorro": false,
+   "ceu_tema": "padrao"
+  }
+ ]
+}
