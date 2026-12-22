@@ -82,7 +82,7 @@ class Palco:
 def _trecho(x: dict, a: int, b: int, destino: Path) -> Path:
     palco = Palco(x)
     ff = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "image2pipe", "-c:v", "mjpeg", "-r", str(FPS), "-i", "-",
-                           "-c:v", "libx264", "-preset", "medium", "-crf", "18", "-pix_fmt", "yuv420p", "-r", str(FPS), str(destino)],
+                           "-c:v", "libx264", "-preset", "medium", "-crf", "21", "-maxrate", "6M", "-bufsize", "12M", "-pix_fmt", "yuv420p", "-r", str(FPS), str(destino)],
                           stdin=subprocess.PIPE)
     for n in range(a, b):
         ff.stdin.write(palco.quadro(n / FPS))
