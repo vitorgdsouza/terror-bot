@@ -48,7 +48,7 @@ function mundo(t,cam,atores){ // cam:{e,c,fov}; atores:[{m,lod,lista,pm,vel}]
  for(const a of lotes)if(a.longe!==2||raio>=60)lote(P1,a.m,raio>=60&&a.longe?a.lista.slice(0,6000):a.lista,a.pm,a.vel);lote(P1,CEN.m,[[0,0,0,0,1,0,0,0]],IDM,0);
  gl.disable(gl.POLYGON_OFFSET_FILL);gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.viewport(0,0,W,H);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.uniform1i(u.sombra,0);gl.bindTexture(gl.TEXTURE_2D,smT);
  for(const a of lotes)lote(P1,a.m,a.lista,a.pm,a.vel);lote(P1,CEN.m,[[0,0,0,0,1,0,0,0]],IDM,0);
- gl.useProgram(P2.p);gl.depthFunc(gl.LEQUAL);gl.uniform3fv(P2.u.a,cor(th.ceu));gl.uniform3fv(P2.u.b,cb);gl.uniform3fv(P2.u.sol,sol);gl.uniform3f(P2.u.X,V[0],V[4],V[8]);gl.uniform3f(P2.u.Y,V[1],V[5],V[9]);gl.uniform3f(P2.u.Z,V[2],V[6],V[10]);gl.uniform1f(P2.u.tf,Math.tan(cam.fov*Math.PI/360));gl.drawArrays(gl.TRIANGLES,0,3);
+ gl.useProgram(P2.p);gl.depthFunc(gl.LEQUAL);gl.uniform3fv(P2.u.a,cor(th.ceu));gl.uniform3fv(P2.u.b,cb);gl.uniform3fv(P2.u.sol,sol);gl.uniform3f(P2.u.X,V[0],V[4],V[8]);gl.uniform3f(P2.u.Y,V[1],V[5],V[9]);gl.uniform3f(P2.u.Z,V[2],V[6],V[10]);gl.uniform1f(P2.u.asp,W/H);gl.uniform1f(P2.u.tf,Math.tan(cam.fov*Math.PI/360));gl.drawArrays(gl.TRIANGLES,0,3);
  cam.VP=VP}
 function naTela(cam,p){const v=cam.VP,w=v[3]*p[0]+v[7]*p[1]+v[11]*p[2]+v[15];return[(1+(v[0]*p[0]+v[4]*p[1]+v[8]*p[2]+v[12])/w)*W/2,(1-(v[1]*p[0]+v[5]*p[1]+v[9]*p[2]+v[13])/w)*H/2]}
 // ---------- planos de câmera. k = 0..1 dentro da cena, s = segundos

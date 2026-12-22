@@ -1,6 +1,6 @@
 // Motor 3D de blocos do "E Se Fosse Real?" (batalhas). WebGL2 puro, sem bibliotecas. window.quadro(t) desenha 1 quadro.
 "use strict";
-const W=1080,H=1920;
+const _q=new URLSearchParams(location.search),W=+_q.get("w")||1080,H=+_q.get("h")||1920;
 // ---------- matemática
 const M={
  id:()=>[1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1],
@@ -60,8 +60,8 @@ void main(){ if(sombra){o=vec4(1);return;}
 const VC=COMUM+`
 out vec2 u;void main(){vec2 p=vec2((gl_VertexID<<1)&2,gl_VertexID&2);u=p;gl_Position=vec4(p*2.-1.,.99999,1.);}`;
 const FC=COMUM+`
-in vec2 u;out vec4 o;uniform vec3 a,b,sol;uniform vec4 cam;uniform vec3 X,Y,Z;uniform float tf;
-void main(){vec2 p=(u*2.-1.);vec3 d=normalize(X*p.x*tf*.5625+Y*p.y*tf-Z);float k=pow(clamp(d.y*1.7,0.,1.),.7);
+in vec2 u;out vec4 o;uniform vec3 a,b,sol;uniform vec4 cam;uniform vec3 X,Y,Z;uniform float tf,asp;
+void main(){vec2 p=(u*2.-1.);vec3 d=normalize(X*p.x*tf*asp+Y*p.y*tf-Z);float k=pow(clamp(d.y*1.7,0.,1.),.7);
  vec3 c=mix(b,a,k);float s=max(dot(d,sol),0.);c+=vec3(1.,.85,.5)*(pow(s,900.)*4.+pow(s,12.)*.12);
  c=c*(1.+c*.12)/(1.+c*.35)*1.22;o=vec4(pow(clamp(c,0.,1.),vec3(1./2.2)),1.);}`;
 function prog(v,f){const p=gl.createProgram();for(const[t,s]of[[gl.VERTEX_SHADER,v],[gl.FRAGMENT_SHADER,f]]){const x=gl.createShader(t);gl.shaderSource(x,s);gl.compileShader(x);if(!gl.getShaderParameter(x,gl.COMPILE_STATUS))throw gl.getShaderInfoLog(x);gl.attachShader(p,x)}gl.linkProgram(p);if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw gl.getProgramInfoLog(p);

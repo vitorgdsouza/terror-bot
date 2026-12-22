@@ -56,7 +56,7 @@ def preparar(r: dict, vozes: list | None = None) -> dict:
 
 # ------------------------------------------------------------------ navegador
 class Palco:
-    def __init__(self, r: dict):
+    def __init__(self, r: dict, tam: tuple = (1080, 1920)):
         from playwright.sync_api import sync_playwright
         self.pw = sync_playwright().start()
         try:
@@ -66,7 +66,7 @@ class Palco:
         self.pg = self.nav.new_page()
         erros = []
         self.pg.on("pageerror", lambda e: erros.append(str(e)))
-        self.pg.goto((PASTA / "index.html").as_uri())
+        self.pg.goto((PASTA / "index.html").as_uri() + f"?w={tam[0]}&h={tam[1]}")
         if erros:
             raise RuntimeError("motor 3D: " + "; ".join(erros))
         self.pg.evaluate("r => window.abrir(r)", r)
