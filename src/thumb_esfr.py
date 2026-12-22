@@ -65,6 +65,9 @@ def _ceu(W: int, H: int) -> Image.Image:
 ARTE_HORIZONTAL = {"conversa_jupiter", "incursao", "conversa", "venus", "lua_some", "sem_traje", "buraco_negro", "fermi", "bussola", "sinal", "megatsunami", "raio", "tunguska"}                               # artes que têm composição própria em 16:9
 
 
+_THUMB_GORRO = [False]
+
+
 def arte(r: dict, W: int = 1080, H: int = 1920) -> Image.Image:
     """A imagem principal da thumb: um desenho feito para ela (thumb_arte) ou um quadro do vídeo com zoom."""
     from .voce import _ESTILO
@@ -72,6 +75,7 @@ def arte(r: dict, W: int = 1080, H: int = 1920) -> Image.Image:
     _ESTILO["personagem"] = r.get("personagem") or "astronauta"
     _ESTILO["_n"] = 0
     _ESTILO["elenco"] = None
+    _THUMB_GORRO[0] = bool(r.get("gorro"))                  # gorro de Natal só se o roteiro pedir (21/12: sai o tema Natal)
     if _ESTILO["personagem"] == "explorador":            # o mesmo protagonista do vídeo
         from .voce import protagonista_de
         _ESTILO["protagonista"] = protagonista_de(r)
@@ -2895,7 +2899,8 @@ def _astro_gorro(img, nome, cx, cy, R, expr, olhar):
     s = astro(nome, R)
     if not nome.startswith(("sol", "halley")):
         s = _iluminar(s, nome, R)
-    s = _com_gorro(s, R)
+    if _THUMB_GORRO[0]:
+        s = _com_gorro(s, R)
     img.alpha_composite(s, (int(cx - s.width / 2), int(cy - s.height / 2)))
     _IRIS_ATUAL[0] = nome if nome in IRIS else nome.split("_")[0]
     rosto(img, cx, cy, R, expr, olhar)
