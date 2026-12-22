@@ -1535,3 +1535,10 @@
 - **Publicador:** faixas de hoje já agendadas (Fita do Telefone 1994 11h47; A Fita da Véspera, 1998 18h47). Fila com 6 itens, cobre qua 23 a sex 25/12 (Porta + Campainha; Escada + Missa do Galo; Parede + Fita de Natal). Alternância certa. Sem roteiro pendente ou aprovado sem render.
 - **Mesa do Gerente:** sem mudança (nada novo entrou na fila nesta rodada). **Telegram:** não precisou.
 - **Para a rodada das 07h23 de amanhã:** segue o plano da manhã (agendar Porta e Campainha cedo; produzir sáb 26/12, isca + história pós-Natal, sem selo de sequência e sem hora na frente do título; ver Telefone e Véspera 1998; ameaça antes de 3 s; rosto novo com o Diretor de Arte).
+
+## 22/12 (15h53): rodada de produção (Revisor + Publicador)
+- **Revisor:** nenhum render novo de terror. O último run de terror do `refazer-video.yml` é o Protocolo da Fita de Natal (run 51039334160, já na fila como nº 102); os seguintes (12h59 a 13h42 UTC) são do outro canal e não mexi neles. Nada rodando. Os roteiros "renderizado" antigos já têm vídeo na fila ou foram substituídos; o nº 29 (longo) segue "renderizando" só no registro (saiu em 11/12).
+- **Vetos do Vitor:** nenhum (nada com status "refazer").
+- **Publicador:** faixas de hoje já agendadas (Fita do Telefone 1994 11h47; A Fita da Véspera, 1998 18h47). Fila com 6 itens, cobre qua 23 a sex 25/12 (Porta + Campainha; Escada + Missa do Galo; Parede + Fita de Natal). Alternância certa. Sem roteiro pendente ou aprovado sem render.
+- **Mesa do Gerente:** sem mudança (nada entrou na fila nesta rodada). **Telegram:** não precisou.
+- **Para a rodada das 07h23 de amanhã:** segue o plano (agendar Porta e Campainha cedo; produzir sáb 26/12, isca + história pós-Natal, sem selo de sequência e sem hora na frente do título; ver Telefone e Véspera 1998; ameaça antes de 3 s; rosto novo com o Diretor de Arte).
