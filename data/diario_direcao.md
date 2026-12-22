@@ -1504,3 +1504,27 @@
 - **Publicador:** faixas de hoje já agendadas (Fita do Embrulho 1991 11h47; Protocolo do Pisca-Pisca 18h47). Fila com 6 itens, cobre ter 22 a qui 24/12 (Telefone + Véspera 1998; Porta + Campainha; Escada + Missa do Galo). Sem roteiro pendente ou aprovado sem render.
 - **Mesa do Gerente:** sem mudança (nada entrou na fila nesta rodada). **Telegram:** não precisou.
 - **Para a rodada das 07h23 de amanhã:** segue o plano (agendar Telefone e Véspera 1998 cedo; produzir sex 25/12, isca + protocolo com gato; ver Embrulho e Pisca-Pisca; gancho mais forte nos 2 primeiros segundos; rosto novo com o Diretor de Arte).
+
+## 22/12 (07h23): rodada da manhã da equipe (modo autônomo)
+- **Vetos do Vitor:** nenhum (nada com status "refazer").
+- **Faixas de hoje garantidas cedo:** `agendar` manhã (run 51033383775) → **Fita do Telefone 1994** às 11h47; `agendar` tarde (run 51033686455) → **A Fita da Véspera, 1998** às 18h47.
+- **Analista** (subagente; relatório run 51033758819): pauta em `data/pauta/2026-12-22.md`. Canal com **30.077 views (+233) e 95 inscritos (+3)** (contador atrasado).
+  - **Protocolo do Pisca-Pisca: 982 views em ~13 h**, no ritmo da Ceia 1996 (1.069) e acima da Janela (887 no 1º dia). O molde "Se o seu gato... não..." reabriu o feed.
+  - Embrulho 1991: 196 em ~20 h (3,6× a Babá, mas fraco). Ceia 1997: 39 em 13 h, 82 em 37 h → fracasso confirmado (título de sequência não abre).
+  - CAM Corredor: 79,8% assistido e parou em 226 → hora na frente do título derruba até isca que segura.
+- **Roteirista** (subagente, skills video-making e protocolo-analog-horror):
+  - nº 99 `roteiros/iscas/isca_32_parede.json`, **Fita da Parede 1992** (sex 25/12 11h47): NATAL 1992 - 05:58; a gata arranha a parede e algo arranha de volta no mesmo ritmo; virada às 06:02: o Abismo de pé dentro da parede (`parede_dentro`); gata foge ilesa; puxa o protocolo da noite. Sem cena especial (as livres estavam no rodízio).
+  - nº 100 `roteiros/protocolo_15_fita_natal.json`, **Protocolo da Fita de Natal** (sex 25/12 18h47): 4 regras (não pausar nem rebobinar; olhar só pra TV; contar quem está no sofá; tirar da tomada); susto REC → `esp_moradora` no corredor; gato encolhido no tapete, ileso; fecho em loop. Título no molde do Pisca-Pisca, verbo novo "sair".
+- **Revisor** (subagente): os dois PASSARAM na refação 1.
+  - Parede: 1º render (run 51035509672) reprovado: a busca "scratching wood" trouxe som de **cortar lenha** (3×, inclusive no gancho) e o miado era "Cat scared at vet" (risco de fala). Trocados por sons do cache. Final: run 51038144975, 22 s, voz 100%.
+  - Fita de Natal: 1º render (run 51036830443) reprovado: fala "conte o sofá da fita" estranha, gato cortado sob a legenda, sussurro "Phantoms' Whispers" com risco de inglês. Final: run 51039334160, 49 s, voz alerta 97%, 19 cenas.
+  - Coordenação conferiu as duas folhas: carimbo legível, virada na imagem, gato ileso nos dois.
+- **Publicador:** vídeos nº 101 (Parede) e nº 102 (Fita de Natal) propostos e aprovados. **Fila com 6 itens, cobre qua 23 a sex 25/12:** Porta + Campainha; Escada + Missa do Galo; Parede + Fita de Natal. Alternância certa (qui história → sex protocolo).
+- **Diretor de Arte:** sem imagem faltando.
+- **Mesa do Gerente:** 3 linhas novas no Histórico (roteiros nº 99/100, vídeos nº 101 e 102).
+- **Aviso no Telegram:** não mandado (sem faixa vazia, sem problema).
+- **Ressalvas:** na isca a ameaça entra ~3,5 s e a cena dentro da parede é escura (legível); no protocolo a ameaça na imagem entra ~3,7 s. Ninguém ouviu os MP4 (proxy bloqueia); sons julgados pelo nome no log. A trilha dos protocolos é sempre a mesma.
+- **Aprendizados:**
+  - Buscas de som com "wood" trazem lenha/serra: para arranhão use "Wood Surface Scratching" do cache. Miado: evite resultados com "vet" (gente falando).
+  - O molde "Se o seu gato... não..." é o que mais abre hoje (Pisca-Pisca 982 em 13 h): manter nos protocolos, com verbo novo a cada vez.
+- **Para a rodada das 07h23 de amanhã:** 1) agendar Porta (manhã) e Campainha (tarde) cedo; 2) produzir **sáb 26/12** (isca + história; pós-Natal, sem selo de sequência e sem hora na frente do título); 3) ver Telefone e Véspera 1998; 4) gancho com ameaça antes de 3 s; rosto/antagonista novo com o Diretor de Arte se o rodízio continuar.
