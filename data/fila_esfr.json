@@ -1,15 +1,6 @@
 {
  "itens": [
   {
-   "run_id": 50888806845,
-   "titulo": "E se Saturno contasse que boiaria numa banheira?",
-   "titulo_youtube": "SATURNO BOIARIA numa BANHEIRA? 🪐🛁 #shorts",
-   "legenda": "O Saturno contou pra Terra que, se existisse uma banheira gigante, ele ia boiar… e é verdade 🪐🛁\n\n🪐 Saturno é o único planeta do Sistema Solar com densidade média menor que a da água (NASA).\n⚖️ A densidade média dele é de 0,687 g/cm³; a da água é 1 g/cm³ (BBC Sky at Night).\n🛁 Por isso, \"boiaria numa banheira, se existisse uma tão gigante\" (NASA; Sky at Night; Live Science).\n📏 Saturno tem uns 120.500 km de largura no equador, 9 vezes mais largo que a Terra (NASA).\n🏋️ A massa dele é 95 vezes a da Terra (Sky at Night): é muita massa espalhada num volume enorme.\n🎈 Ele é feito principalmente de hidrogênio e hélio (NASA; Sky at Night; Live Science).\n⏱️ Um dia em Saturno dura só 10,7 horas (NASA; Live Science).\n\nQuem aí queria ver Saturno boiando? Deixa um like pra ele! 🪐 E você: entraria nessa banheira? 👇\n\nFontes: NASA (\"Saturn: Facts\", science.nasa.gov); BBC Sky at Night Magazine (\"Saturn could float on water\", 2025); Live Science (\"Saturn: Facts about the ringed planet\").\n#ciencia #espaco #saturno #planetas #densidade #astronomia #curiosidades #shorts #ese",
-   "tipo": "historia",
-   "adicionado": "2026-12-21 10:45",
-   "roteiro": "roteiros/esfr/esfr_90_saturno_boia.json"
-  },
-  {
    "run_id": "50059600395",
    "titulo": "E se Titã contasse pra Terra que é parecida com ela?",
    "titulo_youtube": "Essa LUA tem CHUVA, RIOS e MARES como a Terra? 🥹🟠 #shorts",
@@ -955,6 +946,16 @@
    "roteiro": "roteiros/esfr/esfr_75_mar_leite.json",
    "postado_em": "2026-12-21 23:17",
    "obs": "AGENDADO direto no YouTube (id 6ZvpuUteFUA) para 21/12 20h17 de Brasília (23:17Z), pelo run 50884037594 (Subiu, Agendado, thumb ok)."
+  },
+  {
+   "run_id": 50888806845,
+   "titulo": "E se Saturno contasse que boiaria numa banheira?",
+   "titulo_youtube": "SATURNO BOIARIA numa BANHEIRA? 🪐🛁 #shorts",
+   "legenda": "O Saturno contou pra Terra que, se existisse uma banheira gigante, ele ia boiar… e é verdade 🪐🛁\n\n🪐 Saturno é o único planeta do Sistema Solar com densidade média menor que a da água (NASA).\n⚖️ A densidade média dele é de 0,687 g/cm³; a da água é 1 g/cm³ (BBC Sky at Night).\n🛁 Por isso, \"boiaria numa banheira, se existisse uma tão gigante\" (NASA; Sky at Night; Live Science).\n📏 Saturno tem uns 120.500 km de largura no equador, 9 vezes mais largo que a Terra (NASA).\n🏋️ A massa dele é 95 vezes a da Terra (Sky at Night): é muita massa espalhada num volume enorme.\n🎈 Ele é feito principalmente de hidrogênio e hélio (NASA; Sky at Night; Live Science).\n⏱️ Um dia em Saturno dura só 10,7 horas (NASA; Live Science).\n\nQuem aí queria ver Saturno boiando? Deixa um like pra ele! 🪐 E você: entraria nessa banheira? 👇\n\nFontes: NASA (\"Saturn: Facts\", science.nasa.gov); BBC Sky at Night Magazine (\"Saturn could float on water\", 2025); Live Science (\"Saturn: Facts about the ringed planet\").\n#ciencia #espaco #saturno #planetas #densidade #astronomia #curiosidades #shorts #ese",
+   "tipo": "historia",
+   "adicionado": "2026-12-21 10:45",
+   "roteiro": "roteiros/esfr/esfr_90_saturno_boia.json",
+   "postado_em": "2026-12-22 15:18"
   }
  ],
  "reserva": [
