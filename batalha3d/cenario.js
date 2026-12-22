@@ -1,0 +1,31 @@
+// Ambientes: chão, horizonte e objetos em blocos. O herói fica na origem; o exército fica em z<-20; o "lar" fica em z>4.
+const TEMAS={
+ fazenda:{chao:'#6aa345',ceu:'#3f8fdc',ceuB:'#cfe6f5',longe:'vulcao',lar:'galinheiro'},
+ lagoa:{chao:'#5f9c48',ceu:'#4a97d8',ceuB:'#d4e8f2',longe:'serra',lar:'lagoa'},
+ savana:{chao:'#d2a94c',ceu:'#e58a3c',ceuB:'#fbe0a8',longe:'serra',lar:'acacias',luz:'#ffe0b0'},
+ neve:{chao:'#c3d2e0',ceu:'#5a9bd0',ceuB:'#dfeefa',longe:'serra',lar:'iglu'},
+ deserto:{chao:'#d3a960',ceu:'#4aa3dc',ceuB:'#f6e6c4',longe:'serra',lar:'oasis'},
+ vulcao:{chao:'#5a4a4c',ceu:'#7a2f2c',ceuB:'#f0a060',longe:'vulcao',lar:'pedras',luz:'#ffc79a'}
+};
+function montarCenario(nome){const th=TEMAS[nome]||TEMAS.fazenda,m=new Malha(),r=rnd(7);
+ m.cx(0,-.5,0,3000,1,3000,th.chao,0,null,.9); // chão com textura de blocos no mundo
+ const arv=(x,z,s=1,f='#2f8a3c')=>{m.cx(x,1.6*s,z,.8*s,3.2*s,.8*s,'#7a5230').cx(x,4.2*s,z,3.4*s,2*s,3.4*s,f).cx(x,5.8*s,z,2.2*s,1.4*s,2.2*s,f)};
+ const pedra=(x,z,s)=>m.cx(x,s*.35,z,s*1.2,s*.8,s,'#8a8f98',0,[0,x]);
+ if(th.lar==='galinheiro'){
+  m.cx(7,2.2,14,8,4.4,6,'#c8402f').cx(7,2.2,10.95,2,3,.1,'#5a2418').cx(3.6,2.6,10.95,1.4,1.4,.12,'#ffe49a').cx(10.4,2.6,10.95,1.4,1.4,.12,'#ffe49a');
+  m.cx(4.9,5.3,14,5.6,.5,7.4,'#8a4a30',0,[0,0,.6]).cx(9.1,5.3,14,5.6,.5,7.4,'#8a4a30',0,[0,0,-.6]).cx(7,5.2,11.2,3,1.4,.3,'#c8402f');
+  for(let x=-16;x<=18;x+=2.4)m.cx(x,.75,19.5,.3,1.5,.3,'#f3ead8');m.cx(1,1.1,19.5,36,.22,.16,'#f3ead8').cx(1,.6,19.5,36,.22,.16,'#f3ead8');
+  for(const[x,z,h]of[[-7,9,1],[-8.7,9.4,1],[-7.8,9.2,2.2],[12.5,8,1]])m.cx(x,.6*h+(h>1?.4:0),z,1.6,1.2,1.2,'#e6bd45',0,[0,x]);
+  for(let i=0;i<9;i++)for(let j=0;j<4;j++){const x=-20+i*1.1,z=13+j*1.5;m.cx(x,1.1,z,.22,2.2,.22,'#4c9a34').cx(x+.2,1.4,z,.6,.12,.2,'#5fb040',0,[0,i]).cx(x,1.75,z+.14,.24,.5,.2,'#f3c83a')}
+  arv(-9,20,1.3);arv(16,22,1.5);arv(-16,26,1.7,'#3b9a48');arv(24,16,1.2);arv(2,28,1.6,'#3b9a48')}
+ else if(th.lar==='lagoa'){m.cx(0,.03,15,26,.08,15,'#e2cf94').cx(0,.06,15,24,.1,13,'#3d9fd6').cx(-4,.09,13,5,.1,1,'#7cc8ec').cx(6,.09,17,7,.1,1,'#7cc8ec');for(const x of[-14,-7,1,9,16])arv(x,26+(x&3),1.5,x&1?'#3b9a48':'#2f8a3c');for(let i=0;i<14;i++)m.cx(-12+r()*24,.7,8+r()*.8,.14,1.4,.14,'#3c8a3a')}
+ else if(th.lar==='acacias'){for(const[x,z,s]of[[-10,14,1.2],[9,17,1.5],[0,26,1.8],[18,12,1.1]])m.cx(x,2*s,z,.6*s,4*s,.6*s,'#6b4a2c').cx(x,4.3*s,z,6*s,.8*s,5*s,'#7d8f2e').cx(x+s,5*s,z,3.4*s,.6*s,3*s,'#93a63a');pedra(-5,10,2);pedra(6,9,1.4)}
+ else if(th.lar==='iglu'){for(const[w,y]of[[6,.7],[5.4,2],[4,3.1],[2,3.9]])m.cx(5,y,14,w,1.4,w,'#f7fbff');m.cx(5,1,10.6,2.2,2,1.4,'#dcebf7').cx(5,.8,9.86,1.3,1.6,.1,'#33506e');for(const x of[-12,-6,14,20])arv(x,20,1.4,'#cfe3ee')}
+ else if(th.lar==='oasis'){m.cx(0,.05,14,14,.1,8,'#3d9fd6');for(const x of[-9,-5,8,12]){for(let i=0;i<5;i++)m.cx(x+i*.15,.7+i*1.2,17,.6,1.3,.6,'#9a6b3a');for(let k=0;k<6;k++)m.cx(x+.7+Math.cos(k)*1.5,6.4,17+Math.sin(k)*1.5,2.6,.2,.7,'#3f9a3c',0,[0,-k,-.3])}}
+ else{for(let i=0;i<22;i++)pedra(-24+r()*48,9+r()*18,1+r()*3)}
+ // horizonte
+ if(th.longe==='vulcao'){for(let i=0;i<9;i++)m.cx(-60,i*22,-820,300-i*28,24,120-i*8,i>6?'#7d5a55':'#6c7a86');m.cx(-60,196,-820,60,8,50,'#ff7a2a',0,null,0);for(let i=0;i<7;i++)m.cx(-60+i*16+r()*20,225+i*24,-830,60+i*12,34,50,'#e9e6e4',0,[0,0,.1],0)}
+ for(let i=0;i<34;i++){const a=i/34*6.283,s=40+r()*70;if(th.longe==='vulcao'&&Math.sin(a)<-.75)continue;m.cx(Math.cos(a)*900,s*.3,Math.sin(a)*900,s*2.6,s,s*2.4,'#7f9aa8',0,[0,a]).cx(Math.cos(a)*900,s*.9,Math.sin(a)*900,s*1.4,s*.7,s*1.3,'#93adb9',0,[0,a])}
+ for(let i=0;i<26;i++){const x=-500+r()*1000,y=110+r()*90,z=-700+r()*1200,s=16+r()*22;m.cx(x,y,z,s*2.4,s*.5,s*1.4,'#ffffff',0,null,0).cx(x+s*.3,y+s*.35,z,s*1.2,s*.5,s,'#ffffff',0,null,0)}
+ for(let i=0;i<260;i++){const x=-60+r()*120,z=-150+r()*180;if(Math.abs(x)<2&&Math.abs(z)<2)continue;const f=i%5===0?['#fff','#ffd84a','#ff8fb0'][i%3]:th.chao;m.cx(x,.14,z,.14,.3,.14,th.chao).cx(x+.16,.1,z,.1,.2,.1,th.chao);if(f!==th.chao&&th.lar!=='iglu')m.cx(x,.34,z,.2,.14,.2,f,0,null,0)}
+ return{th,m:m.fim()}}

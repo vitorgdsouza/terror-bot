@@ -1,0 +1,347 @@
+"""Batalhas em blocos 3D do E Se Fosse Real? (formato "batalha3d", desde 22/12/2026).
+
+O motor fica em batalha3d/ (WebGL2 puro, roda no Chrome sem placa de vídeo). O roteiro é um JSON em roteiros/esfr/ com
+"formato": "batalha3d"; o guia de escrita está em docs/BATALHAS.md.
+    python -m src.batalha previa roteiros/esfr/x.json [saida.jpg]   -> folha com 3 quadros por cena, com tempos estimados
+    python -m src.batalha thumb  roteiros/esfr/x.json               -> assets/batalha/thumbs/<x>.jpg (vai no commit)
+O render de verdade é o refazer-video.yml de sempre (voz do Gemini -> montar()).
+"""
+import base64
+import json
+import re
+import subprocess
+import sys
+import wave
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+
+import numpy as np
+
+from .util import RAIZ, log
+
+PASTA = RAIZ / "batalha3d"
+THUMBS = RAIZ / "assets" / "batalha" / "thumbs"
+FPS, SR = 30, 44100
+ARGS = ["--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist",
+        "--allow-file-access-from-files"]
+
+
+# ------------------------------------------------------------------ tempos
+def preparar(r: dict, vozes: list | None = None) -> dict:
+    """Junta o roteiro com os tempos das palavras. Sem voz (prévia), estima 2,7 palavras por segundo."""
+    x = json.loads(json.dumps({k: v for k, v in r.items() if not k.startswith("_")}))
+    ini = 0.0
+    for i, c in enumerate(x["cenas"]):
+        for k in [k for k in c if k.startswith("_")]:
+            c.pop(k)
+        pals = c["narracao"].split()
+        extra = float(c.get("pausa_extra") or 0)
+        if vozes:
+            v = vozes[i]
+            c["palavras"] = [{"t": p["texto"], "i": round(p["inicio"], 3), "f": round(p["fim"], 3)} for p in v["palavras"]]
+            dur = v["duracao"]
+        else:
+            t, c["palavras"] = 0.05, []
+            for p in pals:
+                d = 0.14 + 0.05 * len(p)
+                c["palavras"].append({"t": p, "i": t, "f": t + d})
+                t += d + (0.22 if re.search(r"[.!?…]$", p) else 0)
+            dur = t
+        c["inicio"], c["dur"], c["_voz"] = round(ini, 4), round((dur + extra) * FPS) / FPS, dur
+        ini += c["dur"]
+    x["total"] = ini
+    x["fonte"] = "../assets/fontes/ArchivoBlack-Regular.ttf"
+    return x
+
+
+# ------------------------------------------------------------------ navegador
+class Palco:
+    def __init__(self, r: dict):
+        from playwright.sync_api import sync_playwright
+        self.pw = sync_playwright().start()
+        try:
+            self.nav = self.pw.chromium.launch(args=ARGS)
+        except Exception:                                    # no GitHub usa o Chrome que já vem na máquina
+            self.nav = self.pw.chromium.launch(args=ARGS, channel="chrome")
+        self.pg = self.nav.new_page()
+        erros = []
+        self.pg.on("pageerror", lambda e: erros.append(str(e)))
+        self.pg.goto((PASTA / "index.html").as_uri())
+        if erros:
+            raise RuntimeError("motor 3D: " + "; ".join(erros))
+        self.pg.evaluate("r => window.abrir(r)", r)
+
+    def quadro(self, t: float) -> bytes:
+        return base64.b64decode(self.pg.evaluate("t => window.quadro(t)", t).split(",", 1)[1])
+
+    def fechar(self):
+        self.nav.close()
+        self.pw.stop()
+
+
+def _trecho(x: dict, a: int, b: int, destino: Path) -> Path:
+    palco = Palco(x)
+    ff = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "image2pipe", "-c:v", "mjpeg", "-r", str(FPS), "-i", "-",
+                           "-c:v", "libx264", "-preset", "medium", "-crf", "18", "-pix_fmt", "yuv420p", "-r", str(FPS), str(destino)],
+                          stdin=subprocess.PIPE)
+    for n in range(a, b):
+        ff.stdin.write(palco.quadro(n / FPS))
+        if (n - a) % 150 == 0:
+            log(f"  3D: quadro {n} (trecho {a}-{b})")
+    ff.stdin.close()
+    if ff.wait():
+        raise RuntimeError("ffmpeg falhou no trecho 3D")
+    palco.fechar()
+    return destino
+
+
+# ------------------------------------------------------------------ som (tudo sintetizado aqui, sem direitos de ninguém)
+def _env(n, a=0.004, d=6.0):
+    t = np.arange(n) / SR
+    return np.minimum(t / a, 1) * np.exp(-d * t)
+
+
+def _nota(f, dur, tipo="pluck"):
+    n = int(dur * SR)
+    t = np.arange(n) / SR
+    if tipo == "pluck":
+        return (np.sin(2 * np.pi * f * t) + .5 * np.sin(4 * np.pi * f * t) * np.exp(-9 * t) + .22 * np.sin(6 * np.pi * f * t) * np.exp(-16 * t)) * _env(n, .003, 7)
+    if tipo == "baixo":
+        return np.tanh(1.8 * np.sin(2 * np.pi * f * t) + .3 * np.sin(4 * np.pi * f * t)) * _env(n, .006, 4)
+    return sum(np.sin(2 * np.pi * f * k * t + k) / k for k in range(1, 7)) * np.minimum(1, t / .05) * np.exp(-1.6 * t) * .4      # metal
+
+
+def _ruido(dur, seed=0):
+    return np.random.default_rng(seed).normal(0, 1, int(dur * SR))
+
+
+def _batida(q):
+    if q == "bumbo":
+        t = np.arange(int(.32 * SR)) / SR
+        return np.sin(2 * np.pi * (48 * t + 95 / 28 * (1 - np.exp(-28 * t)))) * np.exp(-9 * t)
+    if q == "caixa":
+        n = _ruido(.16, 1)
+        t = np.arange(len(n)) / SR
+        return (np.diff(n, prepend=0) * .5 + np.sin(2 * np.pi * 190 * t)) * np.exp(-24 * t) * .6
+    n = _ruido(.05, 2)
+    return np.diff(np.diff(n, prepend=0), prepend=0) * np.exp(-90 * np.arange(len(n)) / SR) * .3
+
+
+def _poe(buf, s, t, g=1.0):
+    i = int(t * SR)
+    if i < 0 or i >= len(buf):
+        return
+    s = s[:len(buf) - i]
+    buf[i:i + len(s)] += s * g
+
+
+def trilha(total: float, virada: float) -> np.ndarray:
+    """Marcha cômica em menor (contrabaixo saltado, pizzicato e metais); depois de `virada` entra a bateria cheia."""
+    bpm = 126
+    b = 60 / bpm
+    out = np.zeros(int((total + 2) * SR))
+    hz = lambda m: 440 * 2 ** ((m - 69) / 12)
+    acordes = [(45, (57, 60, 64)), (45, (57, 60, 64)), (41, (57, 60, 65)), (40, (56, 59, 64))]          # Am Am F E
+    mel = [69, None, 72, 71, 69, None, 64, None, 69, 71, 72, 74, 76, None, 72, None, 77, None, 76, 74, 72, None, 69, None, 71, 68, 71, 74, 71, None, 68, None]
+    n = int(total / b) + 1
+    for i in range(n):
+        t, (raiz, ac) = i * b, acordes[(i // 4) % 4]
+        cheio = t >= virada
+        _poe(out, _nota(hz(raiz if i % 2 == 0 else raiz + 7), b * .9, "baixo"), t, .34)
+        for a in ac:
+            _poe(out, _nota(hz(a), b * .5), t + b / 2, .09)
+        for j in (0, 1):
+            m = mel[(i * 2 + j) % 32]
+            if m and (cheio or (i // 16) % 2):
+                _poe(out, _nota(hz(m), .3), t + j * b / 2, .13)
+        _poe(out, _batida("prato"), t + b / 2, .5 if cheio else .28)
+        if i % 2 == 0 or cheio:
+            _poe(out, _batida("bumbo"), t, .5 if cheio else .36)
+        if i % 2 == 1:
+            _poe(out, _batida("caixa"), t, .34 if cheio else .16)
+        if cheio and i % 8 == 0:
+            for a in (raiz + 12, raiz + 19):
+                _poe(out, _nota(hz(a), 1.1, "metal"), t, .1)
+    return out[:int(total * SR)]
+
+
+def _sfx(nome):
+    t = lambda d: np.arange(int(d * SR)) / SR
+    if nome == "pop":
+        x = t(.09)
+        return np.sin(2 * np.pi * (420 * x + 3800 * x * x)) * np.exp(-26 * x) * .7
+    if nome == "vento":
+        n = np.convolve(_ruido(.45, 3), np.ones(14) / 14, "same")
+        return n * np.sin(np.pi * np.linspace(0, 1, len(n))) ** 2 * 1.1
+    if nome == "pancada":
+        x = t(.7)
+        return (np.sin(2 * np.pi * (38 * x + 4 * (1 - np.exp(-20 * x)))) + .25 * np.convolve(_ruido(.7, 4), np.ones(40) / 6, "same")) * np.exp(-6 * x)
+    if nome == "tique":
+        x = t(.05)
+        return np.sin(2 * np.pi * 1900 * x) * np.exp(-80 * x) * .5
+    if nome == "rugido":
+        x = t(1.3)
+        f = 62 + 26 * np.sin(np.pi * x / 1.3)
+        s = np.tanh(3 * np.sin(2 * np.pi * np.cumsum(f) / SR + 2.5 * np.sin(2 * np.pi * 27 * x)))
+        return (s * .5 + np.convolve(_ruido(1.3, 5), np.ones(22) / 7, "same") * .5) * np.sin(np.pi * np.clip(x / 1.3, 0, 1)) ** .6 * .8
+    if nome == "cacarejo":
+        o = np.zeros(int(.75 * SR))
+        for i, (a, d, f) in enumerate([(0, .08, 620), (.13, .08, 640), (.26, .08, 640), (.4, .3, 880)]):
+            x = t(d)
+            s = sum(np.sin(2 * np.pi * k * (f * x + 60 * np.sin(np.pi * x / d) * x)) / k for k in range(1, 7))
+            _poe(o, s * np.sin(np.pi * x / d) ** .5, a, .28)
+        return o
+    if nome == "sino":
+        o = np.zeros(int(.7 * SR))
+        _poe(o, _nota(1318.5, .6), 0, .6)
+        _poe(o, _nota(1760, .6), .08, .5)
+        return o
+    if nome == "racha":
+        o = np.zeros(int(.5 * SR))
+        for i, a in enumerate((0, .06, .1, .19, .23)):
+            _poe(o, _ruido(.03, 8 + i) * np.exp(-150 * t(.03)), a, .8)
+        return o
+    raise KeyError(nome)
+
+
+def _achar(c, p, padrao=0.0):
+    from .voz_gemini import _norm
+    if isinstance(p, (int, float)):
+        return float(p)
+    return next((w["i"] for w in c["palavras"] if _norm(w["t"]) == _norm(str(p))), padrao)
+
+
+def _efeitos(x: dict, total: float) -> np.ndarray:
+    out = np.zeros(int(total * SR) + SR)
+    for n, c in enumerate(x["cenas"]):
+        t0 = c["inicio"]
+        if n:
+            _poe(out, _sfx("vento"), t0 - .2, .22)
+        for q in c.get("titulo", []):
+            _poe(out, _sfx("pancada"), t0 + _achar(c, q.get("quando", 0)), .55)
+        for chave in ("ficha", "fato"):
+            if c.get(chave):
+                _poe(out, _sfx("sino"), t0 + _achar(c, c[chave].get("quando", 0)), .3)
+        if c.get("relogio"):
+            for k in range(int(c["dur"]) + 1):
+                _poe(out, _sfx("tique"), t0 + k, .4)
+        for q in c.get("regras", []):
+            a = t0 + _achar(c, q["quando"])
+            for k in range(min(q["n"], 12)):
+                _poe(out, _sfx("pop"), a + k * .075, .5)
+        for q in c.get("baloes", []):
+            _poe(out, _sfx("pop"), t0 + _achar(c, q["quando"]), .6)
+        for q in c.get("sons", []):
+            _poe(out, _sfx(q["som"]), t0 + _achar(c, q.get("quando", 0)), q.get("vol", .5))
+    return out[:int(total * SR)]
+
+
+def _wav(arq: Path, a: np.ndarray) -> Path:
+    with wave.open(str(arq), "wb") as w:
+        w.setnchannels(1), w.setsampwidth(2), w.setframerate(SR)
+        w.writeframes((np.clip(a, -1, 1) * 32767).astype("<i2").tobytes())
+    return arq
+
+
+def _ler(arq) -> np.ndarray:
+    p = subprocess.run(["ffmpeg", "-loglevel", "error", "-i", str(arq), "-f", "s16le", "-ac", "1", "-ar", str(SR), "-"], capture_output=True, check=True)
+    return np.frombuffer(p.stdout, "<i2").astype(np.float64) / 32768
+
+
+def audio(x: dict, vozes: list | None, destino: Path) -> Path:
+    total = x["total"]
+    fala = np.zeros(int(total * SR))
+    for c, v in zip(x["cenas"], vozes or []):
+        _poe(fala, _ler(v["arquivo"]), c["inicio"])
+    virada = next((c["inicio"] for c in x["cenas"] if c.get("regras")), total * .5)
+    mus = trilha(total, virada)
+    jan = int(.06 * SR)
+    nivel = np.sqrt(np.convolve(fala ** 2, np.ones(jan) / jan, "same"))
+    abaixa = 1 - .5 * np.clip(np.convolve(nivel, np.ones(jan * 3) / (jan * 3), "same") / .06, 0, 1)      # a música abaixa na fala
+    mix = fala * 1.0 + mus * abaixa * float(x.get("trilha_volume", .42)) + _efeitos(x, total) * .55
+    bruto = _wav(destino.with_name("mix_bruto.wav"), mix / max(1, np.abs(mix).max() / .97))
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(bruto), "-af", "loudnorm=I=-14:TP=-1.2:LRA=9", "-ar", "48000", "-b:a", "192k", str(destino)], check=True)
+    return destino
+
+
+# ------------------------------------------------------------------ vídeo final (chamado por src/montagem.py)
+def montar(roteiro: dict, vozes: list, cfg: dict, pasta: Path) -> Path:
+    pasta.mkdir(parents=True, exist_ok=True)
+    x = preparar(roteiro, vozes)
+    n = round(x["total"] * FPS)
+    log(f"Batalha 3D: {x['total']:.1f}s, {n} quadros")
+    import os
+    p = max(1, min(4, (os.cpu_count() or 2)))
+    lim = [round(n * i / p) for i in range(p + 1)]
+    with ThreadPoolExecutor(p) as ex:                       # o Playwright síncrono precisa de uma thread por navegador
+        partes = list(ex.map(lambda i: _trecho(x, lim[i], lim[i + 1], pasta / f"parte_{i}.mp4"), range(p)))
+    lista = pasta / "partes.txt"
+    lista.write_text("".join(f"file '{q.resolve()}'\n" for q in partes))
+    som = audio(x, vozes, pasta / "som.m4a")
+    final = pasta / "video_final.mp4"
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", str(lista), "-i", str(som),
+                    "-c:v", "copy", "-c:a", "copy", "-shortest", "-movflags", "+faststart", str(final)], check=True)
+    return final
+
+
+# ------------------------------------------------------------------ thumb e prévia
+def _render_thumb(r: dict) -> bytes:
+    x = preparar(r)
+    x["_thumb"] = True
+    c = x["cenas"][int(r.get("thumb_cena", 0))]
+    c.update({"titulo": r.get("thumb_titulo") or x["cenas"][0].get("titulo"), "ficha": None, "relogio": None, "placar": None, "regras": None})
+    c.update(r.get("thumb_plano") or {})
+    palco = Palco(x)
+    img = palco.quadro(c["inicio"] + c["dur"] * float(r.get("thumb_momento", .5)))
+    palco.fechar()
+    return img
+
+
+def _nome(r: dict) -> str:
+    return re.sub(r"[^a-z0-9]+", "_", str(r.get("thumb_arte") or r["titulo"]).lower()).strip("_")
+
+
+def thumbs(r: dict, pasta: Path) -> tuple[Path, Path]:
+    """Thumb vertical (a do Short) e horizontal. Usa a pronta do repositório; se não houver, desenha na hora."""
+    from io import BytesIO
+
+    from PIL import Image, ImageFilter
+    pasta.mkdir(parents=True, exist_ok=True)
+    pronta = THUMBS / f"{_nome(r)}.jpg"
+    v = Image.open(BytesIO(pronta.read_bytes() if pronta.exists() else _render_thumb(r))).convert("RGB")
+    vert, hor = pasta / "thumb_vertical.jpg", pasta / "thumb_horizontal.jpg"
+    v.save(vert, quality=92)
+    h = v.resize((1280, 2276)).crop((0, 700, 1280, 1420)).filter(ImageFilter.GaussianBlur(22)).point(lambda p: int(p * .6))
+    m = v.resize((405, 720), Image.LANCZOS)
+    h.paste(m, (437, 0))
+    h.save(hor, quality=92)
+    return vert, hor
+
+
+def main():
+    modo, arq = sys.argv[1], Path(sys.argv[2])
+    r = json.loads(arq.read_text(encoding="utf-8"))
+    if modo == "thumb":
+        THUMBS.mkdir(parents=True, exist_ok=True)
+        d = THUMBS / f"{_nome(r)}.jpg"
+        d.write_bytes(_render_thumb(r))
+        print(d)
+    elif modo == "previa":
+        from io import BytesIO
+
+        from PIL import Image
+        x = preparar(r)
+        palco = Palco(x)
+        q = [Image.open(BytesIO(palco.quadro(c["inicio"] + c["dur"] * k))).resize((270, 480)) for c in x["cenas"] for k in (.12, .55, .95)]
+        palco.fechar()
+        col = 9
+        f = Image.new("RGB", (270 * col, 480 * -(-len(q) // col)))
+        for i, im in enumerate(q):
+            f.paste(im, (i % col * 270, i // col * 480))
+        d = sys.argv[3] if len(sys.argv) > 3 else "previa.jpg"
+        f.save(d, quality=88)
+        print(d, f"{x['total']:.1f}s estimados,", sum(len(c["narracao"].split()) for c in x["cenas"]), "palavras")
+
+
+if __name__ == "__main__":
+    main()

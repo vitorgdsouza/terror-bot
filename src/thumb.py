@@ -373,6 +373,9 @@ def _thumb_celular(r: dict, pasta: Path) -> tuple[Path, Path]:
 
 
 def gerar_thumbs(r: dict, pasta: Path) -> tuple[Path, Path]:
+    if r.get("formato") == "batalha3d":
+        from .batalha import thumbs
+        return thumbs(r, pasta)
     if r.get("thumb_modelo") == "celular" and r.get("canal") != "esfr":
         pasta.mkdir(parents=True, exist_ok=True)
         return _thumb_celular(r, pasta)

@@ -294,6 +294,9 @@ def _trilha(total: float, cfg: dict, roteiro: dict | None = None) -> list:
 
 def montar_video(roteiro: dict, vozes: list, cfg: dict, pasta: Path) -> Path:
     """Anima cada cena (src/animacao.py), junta tudo e coloca legendas e trilha."""
+    if roteiro.get("formato") == "batalha3d":            # batalhas em blocos 3D do ESFR (motor próprio, batalha3d/)
+        from .batalha import montar
+        return montar(roteiro, vozes, cfg, pasta)
     from .animacao import marcar_revelacao, renderizar_cena, renderizar_clipe
     pasta.mkdir(parents=True, exist_ok=True)
     marcar_revelacao(roteiro)
