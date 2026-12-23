@@ -1,15 +1,6 @@
 {
  "itens": [
   {
-   "run_id": 50895609091,
-   "titulo": "E se a Lua contasse que nunca deu as costas pra Terra?",
-   "titulo_youtube": "A LUA nunca te deu as COSTAS? 🥹🌕 #shorts",
-   "legenda": "A Lua contou pra Terra que nunca deu as costas pra ela… nem uma vez 🥹🌕🌍\n\n🔄 A Lua dá uma volta em torno da Terra a cada 27,3 dias, e leva o mesmo tempo para girar em torno de si mesma (Astronomy.com; o Space.com diz \"cerca de 27 dias\").\n🧲 Isso se chama travamento de maré: a força de maré da Terra foi freando o giro da Lua até ele ficar igual ao tempo da volta (timeanddate; Live Science).\n👀 Por isso, daqui a gente vê sempre a mesma face. Com o \"balanço\" da Lua (libração), dá para ver até 59% da superfície ao longo do tempo, mas só 50% de cada vez (timeanddate; Space.com; Astronomy.com).\n📸 O outro lado só foi fotografado em outubro de 1959, pela sonda soviética Luna 3 (timeanddate; Astronomy.com).\n☀️ \"Lado escuro\" é mito: o lado oculto tem dia e noite como o lado que a gente vê, e fica todo iluminado na Lua Nova (timeanddate; Space.com).\n🤖 O primeiro pouso suave no lado oculto foi em 3 de janeiro de 2019, da missão chinesa Chang'e 4 com o robô Yutu-2 (timeanddate; Astronomy.com).\n\nQuem aí ama a Lua? Deixa um like pra ela! 🥹 E você: queria ver o lado oculto da Lua? 👇\n\nFontes: timeanddate (\"The Far Side of the Moon\"); Live Science (\"Why can't we see the far side of the moon?\"); Space.com (\"Secrets from the far side of the moon\"); Astronomy.com (\"How Luna 3 first unveiled the Moon's farside\").\n#ciencia #lua #espaco #ladooculto #astronomia #curiosidades #shorts #ese",
-   "tipo": "historia",
-   "adicionado": "2026-12-21 10:20",
-   "roteiro": "roteiros/esfr/esfr_88_lua_costas.json"
-  },
-  {
    "run_id": 51336357896,
    "roteiro": "roteiros/esfr/esfr_103_lobos_bode.json",
    "titulo": "E se 20 mil lobos cercassem um bode?",
@@ -1011,6 +1002,16 @@
    "adicionado": "2026-12-22",
    "postado_em": "2026-12-23 19:17",
    "obs": "AGENDADO direto no YouTube (id UIvpb4r095E) para 23/12 16h17 de Brasília (19:17Z), pelo run 51390855109 (Subiu, Agendado, thumb ok)."
+  },
+  {
+   "run_id": 50895609091,
+   "titulo": "E se a Lua contasse que nunca deu as costas pra Terra?",
+   "titulo_youtube": "A LUA nunca te deu as COSTAS? 🥹🌕 #shorts",
+   "legenda": "A Lua contou pra Terra que nunca deu as costas pra ela… nem uma vez 🥹🌕🌍\n\n🔄 A Lua dá uma volta em torno da Terra a cada 27,3 dias, e leva o mesmo tempo para girar em torno de si mesma (Astronomy.com; o Space.com diz \"cerca de 27 dias\").\n🧲 Isso se chama travamento de maré: a força de maré da Terra foi freando o giro da Lua até ele ficar igual ao tempo da volta (timeanddate; Live Science).\n👀 Por isso, daqui a gente vê sempre a mesma face. Com o \"balanço\" da Lua (libração), dá para ver até 59% da superfície ao longo do tempo, mas só 50% de cada vez (timeanddate; Space.com; Astronomy.com).\n📸 O outro lado só foi fotografado em outubro de 1959, pela sonda soviética Luna 3 (timeanddate; Astronomy.com).\n☀️ \"Lado escuro\" é mito: o lado oculto tem dia e noite como o lado que a gente vê, e fica todo iluminado na Lua Nova (timeanddate; Space.com).\n🤖 O primeiro pouso suave no lado oculto foi em 3 de janeiro de 2019, da missão chinesa Chang'e 4 com o robô Yutu-2 (timeanddate; Astronomy.com).\n\nQuem aí ama a Lua? Deixa um like pra ela! 🥹 E você: queria ver o lado oculto da Lua? 👇\n\nFontes: timeanddate (\"The Far Side of the Moon\"); Live Science (\"Why can't we see the far side of the moon?\"); Space.com (\"Secrets from the far side of the moon\"); Astronomy.com (\"How Luna 3 first unveiled the Moon's farside\").\n#ciencia #lua #espaco #ladooculto #astronomia #curiosidades #shorts #ese",
+   "tipo": "historia",
+   "adicionado": "2026-12-21 10:20",
+   "roteiro": "roteiros/esfr/esfr_88_lua_costas.json",
+   "postado_em": "2026-12-23 20:44"
   }
  ],
  "reserva": [

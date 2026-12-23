@@ -1,0 +1,399 @@
+{
+ "id": "MOxbR072Klw",
+ "publicar_em": "2026-12-23T23:17:00Z",
+ "canal": "esfr",
+ "roteiro": {
+  "formato": "voce",
+  "paleta": "ciencia",
+  "parte": "E SE...",
+  "tipo": "conversa",
+  "serie": "Os astros conversam",
+  "clima": "curioso",
+  "voz": "Puck",
+  "estilo_dialogo": "conversa",
+  "legenda_topo": true,
+  "canal": "esfr",
+  "trilha": "propria",
+  "trilha_volume": 0.22,
+  "tomadas": 2,
+  "gorro": false,
+  "ceu_tema": "padrao",
+  "falantes": {
+   "Terra": "Puck",
+   "Lua": "Leda"
+  },
+  "trilha_estilo": "orbita",
+  "titulo": "E se a Lua contasse que nunca deu as costas pra Terra?",
+  "titulo_youtube": "A LUA nunca te deu as COSTAS? 🥹🌕 #shorts",
+  "thumb_arte": "conversa_lua_costas",
+  "thumb_texto": "A LUA ESCONDE|UM LADO?",
+  "legenda_post": "A Lua contou pra Terra que nunca deu as costas pra ela… nem uma vez 🥹🌕🌍\n\n🔄 A Lua dá uma volta em torno da Terra a cada 27,3 dias, e leva o mesmo tempo para girar em torno de si mesma (Astronomy.com; o Space.com diz \"cerca de 27 dias\").\n🧲 Isso se chama travamento de maré: a força de maré da Terra foi freando o giro da Lua até ele ficar igual ao tempo da volta (timeanddate; Live Science).\n👀 Por isso, daqui a gente vê sempre a mesma face. Com o \"balanço\" da Lua (libração), dá para ver até 59% da superfície ao longo do tempo, mas só 50% de cada vez (timeanddate; Space.com; Astronomy.com).\n📸 O outro lado só foi fotografado em outubro de 1959, pela sonda soviética Luna 3 (timeanddate; Astronomy.com).\n☀️ \"Lado escuro\" é mito: o lado oculto tem dia e noite como o lado que a gente vê, e fica todo iluminado na Lua Nova (timeanddate; Space.com).\n🤖 O primeiro pouso suave no lado oculto foi em 3 de janeiro de 2019, da missão chinesa Chang'e 4 com o robô Yutu-2 (timeanddate; Astronomy.com).\n\nQuem aí ama a Lua? Deixa um like pra ela! 🥹 E você: queria ver o lado oculto da Lua? 👇\n\nFontes: timeanddate (\"The Far Side of the Moon\"); Live Science (\"Why can't we see the far side of the moon?\"); Space.com (\"Secrets from the far side of the moon\"); Astronomy.com (\"How Luna 3 first unveiled the Moon's farside\").\n#ciencia #lua #espaco #ladooculto #astronomia #curiosidades #shorts #ese",
+  "cenas": [
+   {
+    "fala": "Lua",
+    "narracao": "Terra, sabia que eu nunca te dei as costas? Nem uma vez!",
+    "quadro": "conversa",
+    "modo": "aberto",
+    "astros": [
+     [
+      "terra",
+      470,
+      980,
+      250,
+      "choque",
+      [
+       0.5,
+       -0.4
+      ]
+     ],
+     [
+      "lua",
+      860,
+      690,
+      110,
+      "malicia",
+      [
+       -0.6,
+       0.5
+      ]
+     ]
+    ],
+    "titulo": "A LUA NUNCA VIRA DE COSTAS",
+    "pilula": "fica até o fim: tem um lado que você nunca viu",
+    "cor": "vermelho",
+    "deriva": [
+     0,
+     0
+    ],
+    "fortes": [
+     "costas"
+    ],
+    "gorro": false,
+    "ceu_tema": "padrao",
+    "impacto": true,
+    "thumb": true
+   },
+   {
+    "fala": "Terra",
+    "narracao": "Nunca?! Mas você vive dando voltas em mim!",
+    "quadro": "conversa",
+    "expr": "choque",
+    "olhar": [
+     0.4,
+     -0.2
+    ],
+    "fortes": [
+     "voltas"
+    ],
+    "gorro": false,
+    "ceu_tema": "padrao"
+   },
+   {
+    "fala": "Lua",
+    "narracao": "Eu dou uma volta em você a cada 27,3 dias.",
+    "quadro": "conversa",
+    "modo": "aberto",
+    "astros": [
+     [
+      "terra",
+      540,
+      860,
+      190,
+      "choque",
+      [
+       0.3,
+       -0.3
+      ]
+     ],
+     [
+      "lua",
+      860,
+      860,
+      80,
+      "fala",
+      [
+       -0.6,
+       0.2
+      ]
+     ]
+    ],
+    "titulo": "27,3 DIAS",
+    "pilula": "uma volta inteira em torno da Terra",
+    "cor": "amarelo",
+    "deriva": [
+     0,
+     0
+    ],
+    "fortes": [
+     "27,3"
+    ],
+    "gorro": false,
+    "ceu_tema": "padrao",
+    "orbitar": [
+     330,
+     180,
+     1
+    ]
+   },
+   {
+    "fala": "Lua",
+    "narracao": "E levo os mesmos 27,3 dias pra girar em mim mesma.",
+    "quadro": "conversa",
+    "modo": "aberto",
+    "astros": [
+     [
+      "lua",
+      540,
+      780,
+      250,
+      "fala",
+      [
+       0,
+       0.3
+      ]
+     ]
+    ],
+    "titulo": "GIRO = VOLTA",
+    "pilula": "por isso, a mesma cara fica virada pra Terra",
+    "cor": "ciano",
+    "deriva": [
+     0,
+     0
+    ],
+    "fortes": [
+     "mesmos"
+    ],
+    "gorro": false,
+    "ceu_tema": "padrao"
+   },
+   {
+    "fala": "Terra",
+    "narracao": "Que fofo! Quem aí ama a Lua? Deixa um like pra ela!",
+    "quadro": "conversa",
+    "expr": "feliz",
+    "olhar": [
+     0,
+     0.6
+    ],
+    "fortes": [
+     "like"
+    ],
+    "gorro": false,
+    "ceu_tema": "padrao"
+   },
+   {
+    "fala": "Lua",
+    "narracao": "Quem me deixou assim foi você, com a força da sua gravidade.",
+    "quadro": "conversa",
+    "modo": "aberto",
+    "astros": [
+     [
+      "terra",
+      470,
+      980,
+      250,
+      "tedio",
+      [
+       0.5,
+       -0.4
+      ]
+     ],
+     [
+      "lua",
+      860,
+      690,
+      110,
+      "malicia",
+      [
+       -0.6,
+       0.5
+      ]
+     ]
+    ],
+    "titulo": "TRAVAMENTO DE MARÉ",
+    "pilula": "a gravidade da Terra freou o giro da Lua",
+    "cor": "vermelho",
+    "deriva": [
+     0,
+     0
+    ],
+    "fortes": [
+     "você"
+    ],
+    "gorro": false,
+    "ceu_tema": "padrao"
+   },
+   {
+    "fala": "Terra",
+    "narracao": "Então tem um lado seu que eu nunca vi?",
+    "quadro": "conversa",
+    "expr": "choque",
+    "olhar": [
+     0.4,
+     -0.2
+    ],
+    "fortes": [
+     "nunca"
+    ],
+    "gorro": false,
+    "ceu_tema": "padrao"
+   },
+   {
+    "fala": "Lua",
+    "narracao": "Quase. Eu balanço um pouquinho, e você vê 59% de mim.",
+    "quadro": "conversa",
+    "modo": "aberto",
+    "astros": [
+     [
+      "lua",
+      540,
+      780,
+      250,
+      "malicia",
+      [
+       0,
+       0.3
+      ]
+     ]
+    ],
+    "titulo": "59%",
+    "pilula": "da superfície, somando o balanço da Lua",
+    "cor": "amarelo",
+    "deriva": [
+     0,
+     0
+    ],
+    "fortes": [
+     "59%"
+    ],
+    "gorro": false,
+    "ceu_tema": "padrao"
+   },
+   {
+    "fala": "Lua",
+    "narracao": "Meu outro lado só foi fotografado em 1959, por uma sonda.",
+    "quadro": "conversa",
+    "modo": "aberto",
+    "astros": [
+     [
+      "lua",
+      540,
+      780,
+      250,
+      "fala",
+      [
+       0,
+       0.3
+      ]
+     ]
+    ],
+    "titulo": "1959",
+    "pilula": "a primeira foto do lado oculto",
+    "cor": "ciano",
+    "deriva": [
+     0,
+     0
+    ],
+    "fortes": [
+     "1959"
+    ],
+    "gorro": false,
+    "ceu_tema": "padrao",
+    "voyager": true
+   },
+   {
+    "fala": "Terra",
+    "narracao": "E lá é escuro, né? O lado escuro da Lua!",
+    "quadro": "conversa",
+    "expr": "choque",
+    "olhar": [
+     0.4,
+     -0.2
+    ],
+    "fortes": [
+     "escuro"
+    ],
+    "gorro": false,
+    "ceu_tema": "padrao"
+   },
+   {
+    "fala": "Lua",
+    "narracao": "Nada disso! Lá também tem dia e noite, igual aqui.",
+    "quadro": "conversa",
+    "modo": "aberto",
+    "astros": [
+     [
+      "lua",
+      540,
+      780,
+      250,
+      "tedio",
+      [
+       0,
+       0.3
+      ]
+     ]
+    ],
+    "titulo": "NÃO É ESCURO",
+    "pilula": "o lado oculto também recebe a luz do Sol",
+    "cor": "vermelho",
+    "deriva": [
+     0,
+     0
+    ],
+    "fortes": [
+     "dia"
+    ],
+    "gorro": false,
+    "ceu_tema": "padrao"
+   },
+   {
+    "fala": "Lua",
+    "narracao": "E o primeiro pouso lá só aconteceu em 2019. Um robô!",
+    "quadro": "conversa",
+    "modo": "aberto",
+    "astros": [
+     [
+      "lua",
+      540,
+      780,
+      250,
+      "feliz",
+      [
+       0,
+       0.3
+      ]
+     ]
+    ],
+    "titulo": "2019",
+    "pilula": "o primeiro pouso no lado oculto",
+    "cor": "amarelo",
+    "deriva": [
+     0,
+     0
+    ],
+    "fortes": [
+     "2019"
+    ],
+    "gorro": false,
+    "ceu_tema": "padrao"
+   },
+   {
+    "fala": "Lua",
+    "narracao": "Hoje à noite, olha pra mim. Você queria ver o meu outro lado?",
+    "quadro": "conversa",
+    "expr": "feliz",
+    "olhar": [
+     0,
+     0.5
+    ],
+    "fortes": [
+     "outro"
+    ],
+    "gorro": false,
+    "ceu_tema": "padrao"
+   }
+  ]
+ },
+ "thumb_reaplicada": false
+}
