@@ -1,0 +1,287 @@
+{
+ "id": "j-4dR0OfZto",
+ "publicar_em": "2026-12-23T15:17:00Z",
+ "canal": "esfr",
+ "roteiro": {
+  "formato": "batalha3d",
+  "tipo": "batalha",
+  "serie": "Batalha Impossível",
+  "canal": "esfr",
+  "voz": "Puck",
+  "clima": "locutor",
+  "ritmo": 1.08,
+  "tomadas": 3,
+  "titulo": "E se 10 mil T-Rex atacassem uma galinha?",
+  "titulo_youtube": "10 MIL T-REX vs 1 GALINHA 🦖🐔 Quem vence? #shorts",
+  "thumb_arte": "trex_galinha",
+  "thumb_texto": "10 MIL T-REX|VS 1 GALINHA",
+  "legenda_post": "10 mil T-Rex. 1 galinha. 24 horas. 🦖🐔\n\nA Jurema precisa de reforço: 👍 curtida = 1 galinha, 💬 comentário = 2, 🔔 inscrição = 10. O placar da parte 2 usa os números de verdade deste vídeo!\n\nManda o seu plano nos comentários 👇 O mais curtido acontece na PARTE 2.\n\n🔬 É real: as aves são dinossauros! Elas vêm do mesmo grande grupo do T-Rex, os terópodes, e proteínas achadas num osso de T-Rex se pareceram mais com as de galinha e avestruz (Science, 2008).\n🍌 O T-Rex adulto tinha dentes de 30 cm, contando a raiz (Australian Museum).\n\nAnimação original feita em 3D. #trex #dinossauro #galinha #batalha #animacao #curiosidades #shorts #ese",
+  "ambiente": "fazenda",
+  "prazo_h": 24,
+  "inimigo": {
+   "bicho": "trex",
+   "na_tela": 10000
+  },
+  "heroi": {
+   "bicho": "galinha",
+   "visual": {
+    "chapeu": "panela"
+   }
+  },
+  "textos": {
+   "bando": "GALINHAS",
+   "aliado": "GALINHA",
+   "aliados": "GALINHAS"
+  },
+  "thumb_cena": 4,
+  "thumb_momento": 0.75,
+  "cenas": [
+   {
+    "narracao": "10 mil T-Rex contra uma galinha!",
+    "plano": "enxame",
+    "sem_legenda": true,
+    "titulo": [
+     {
+      "t": "10 MIL",
+      "am": 1,
+      "tam": 210,
+      "quando": "10",
+      "y": 260
+     },
+     {
+      "t": "T-REX",
+      "tam": 170,
+      "quando": "T-Rex",
+      "y": 435
+     },
+     {
+      "t": "VS",
+      "vs": 1,
+      "quando": "contra",
+      "y": 570
+     },
+     {
+      "t": "1 GALINHA",
+      "am": 1,
+      "tam": 160,
+      "quando": "uma",
+      "y": 705
+     }
+    ],
+    "sons": [
+     {
+      "som": "rugido",
+      "quando": 0.1,
+      "vol": 0.5
+     }
+    ]
+   },
+   {
+    "narracao": "É dinossauro até o horizonte.",
+    "plano": "horizonte",
+    "destaque": [
+     "dinossauro"
+    ]
+   },
+   {
+    "narracao": "E eles têm dente maior que uma banana!",
+    "plano": "boca",
+    "destaque": [
+     "dente",
+     "banana"
+    ],
+    "sons": [
+     {
+      "som": "rugido",
+      "quando": "dente",
+      "vol": 0.6
+     }
+    ]
+   },
+   {
+    "narracao": "Do outro lado, a Jurema. 2 quilos, e uma panela na cabeça.",
+    "plano": "heroi_frente",
+    "atua": "brava",
+    "destaque": [
+     "jurema",
+     "panela"
+    ],
+    "ficha": {
+     "nome": "JUREMA",
+     "info": "2 KG · RAINHA DO GALINHEIRO",
+     "quando": "Jurema"
+    },
+    "sons": [
+     {
+      "som": "cacarejo",
+      "quando": "Jurema",
+      "vol": 0.5
+     }
+    ]
+   },
+   {
+    "narracao": "Ela não fugiu. Ela não piou. Ela ficou foi ofendida!",
+    "plano": "cerco",
+    "destaque": [
+     "ofendida"
+    ]
+   },
+   {
+    "narracao": "Porque galinha é parente do T-Rex. De verdade! Isso aqui é briga de família.",
+    "plano": "heroi_lado",
+    "atua": "brava",
+    "destaque": [
+     "parente",
+     "família"
+    ],
+    "fato": {
+     "t": "AVES SÃO DINOSSAUROS",
+     "quando": "parente"
+    }
+   },
+   {
+    "narracao": "O ataque começa em 24 horas. Sozinha, a Jurema vira nugget.",
+    "plano": "marcha",
+    "destaque": [
+     "ataque",
+     "nugget"
+    ],
+    "relogio": {
+     "sub": "PRO ATAQUE",
+     "quando": "24"
+    }
+   },
+   {
+    "narracao": "Ela precisa de um exército. E o exército é você!",
+    "plano": "heroi_frente",
+    "atua": "grita",
+    "destaque": [
+     "exército",
+     "você"
+    ],
+    "relogio": {
+     "sub": "PRO ATAQUE",
+     "quando": 0
+    },
+    "sons": [
+     {
+      "som": "cacarejo",
+      "quando": "você",
+      "vol": 0.6
+     }
+    ]
+   },
+   {
+    "narracao": "Curtiu? Entra uma galinha. Comentou? Entram duas. Se inscreveu? Chega o galinheiro inteiro!",
+    "plano": "recruta",
+    "placar": true,
+    "destaque": [
+     "curtiu",
+     "comentou",
+     "inscreveu",
+     "galinheiro"
+    ],
+    "regras": [
+     {
+      "t": "♥ CURTIDA",
+      "n": 1,
+      "quando": "Curtiu"
+     },
+     {
+      "t": "✎ COMENTÁRIO",
+      "n": 2,
+      "quando": "Comentou"
+     },
+     {
+      "t": "+ INSCRIÇÃO",
+      "n": 10,
+      "quando": "inscreveu"
+     }
+    ]
+   },
+   {
+    "narracao": "Só que galinha sem plano é marmita.",
+    "plano": "cerco",
+    "placar": true,
+    "destaque": [
+     "plano",
+     "marmita"
+    ]
+   },
+   {
+    "narracao": "Então manda o seu! Canhão de ovo? Dentista pra T-Rex? Cocoricó no ouvido até eles desistirem?",
+    "plano": "planos",
+    "placar": true,
+    "destaque": [
+     "ovo",
+     "dentista",
+     "cocoricó"
+    ],
+    "baloes": [
+     {
+      "t": "CANHÃO DE OVO?",
+      "quando": "Canhão"
+     },
+     {
+      "t": "DENTISTA?",
+      "quando": "Dentista"
+     },
+     {
+      "t": "COCORICÓ 24H?",
+      "quando": "Cocoricó"
+     }
+    ]
+   },
+   {
+    "narracao": "O comentário mais curtido acontece na parte 2.",
+    "plano": "frente_a_frente",
+    "placar": true,
+    "destaque": [
+     "comentário",
+     "parte"
+    ],
+    "cartao": {
+     "t": "O SEU PLANO AQUI",
+     "quando": 0,
+     "parte": "parte"
+    }
+   },
+   {
+    "narracao": "Mas a Jurema já botou o plano dela. Só que esse ovo... não é de galinha!",
+    "plano": "surpresa",
+    "placar": true,
+    "faixa": "COMENTA SEU PLANO!",
+    "revela": "botou",
+    "abre": "não",
+    "pausa_extra": 0.7,
+    "destaque": [
+     "plano",
+     "ovo",
+     "galinha"
+    ],
+    "sons": [
+     {
+      "som": "pop",
+      "quando": "botou",
+      "vol": 1
+     },
+     {
+      "som": "racha",
+      "quando": "não",
+      "vol": 0.9
+     },
+     {
+      "som": "rugido",
+      "quando": "galinha",
+      "vol": 0.35
+     }
+    ]
+   }
+  ],
+  "thumb_plano": {
+   "plano": "poster",
+   "atua": "brava"
+  }
+ },
+ "thumb_reaplicada": false
+}
