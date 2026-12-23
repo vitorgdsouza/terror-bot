@@ -1542,3 +1542,30 @@
 - **Publicador:** faixas de hoje já agendadas (Fita do Telefone 1994 11h47; A Fita da Véspera, 1998 18h47). Fila com 6 itens, cobre qua 23 a sex 25/12 (Porta + Campainha; Escada + Missa do Galo; Parede + Fita de Natal). Alternância certa. Sem roteiro pendente ou aprovado sem render.
 - **Mesa do Gerente:** sem mudança (nada entrou na fila nesta rodada). **Telegram:** não precisou.
 - **Para a rodada das 07h23 de amanhã:** segue o plano (agendar Porta e Campainha cedo; produzir sáb 26/12, isca + história pós-Natal, sem selo de sequência e sem hora na frente do título; ver Telefone e Véspera 1998; ameaça antes de 3 s; rosto novo com o Diretor de Arte).
+
+## 23/12 (07h23): rodada da manhã da equipe (modo autônomo)
+- **Vetos do Vitor:** nenhum (nada com status "refazer").
+- **Faixas de hoje:** a Fita da Porta 1995 já tinha sido agendada pelo cron da madrugada (11h47). `agendar` tarde (run 51308719549) → **Protocolo da Campainha** às 18h47.
+- **Analista** (subagente; relatório run 51308789643): pauta em `data/pauta/2026-12-23.md`. Canal com **31.434 views (+1.357, mas ~950 disso é o contador recuperando atraso; nos vídeos foram ~+400) e 95 inscritos (=)**.
+  - Fita do Telefone 1994: 171 em ~20 h (igual ao Embrulho). Véspera 1998: 60 em ~13 h (fraca; acima da Ceia 1997).
+  - Pisca-Pisca parou em 1.058 (+76 em 24 h). **Teto dos protocolos ~1.000–1.100** (Ralo 1.105, Ceia 1996 1.074, Janela 1.060): o feed mostra a ~mil e para; passar disso pede mais % assistido.
+  - Ceia 1997 (analytics chegou): 21,8% assistido, cai para 67% no 5º s e 17% na metade → o problema é o começo. Babá: 78,7% assistido.
+  - ~97% do tráfego é feed de Shorts. Histórias com "Natal" no título fizeram 88 e 60: tirar Natal do título.
+- **Roteirista** (subagente, skill video-making):
+  - nº 103 `roteiros/iscas/isca_33_porao.json`, **Fita do Porão 1990** (sáb 26/12 11h47): DEZ 26 1990 - 23:40; a gata trava no degrau do porão; o pai guarda os enfeites e alguém no escuro empilha caixas no mesmo ritmo; virada às 23:58: o pai já subiu e a pilha cresce. Sem cena especial (Abismo do motor entre os lençóis).
+  - nº 104 `roteiros/gata_nao_quis_entrar.json`, **A gata não quis entrar** (sáb 26/12 18h47): volta de viagem, gata trava na calçada com o vulto na janela já no 1º quadro; a fita da sala mostra alguém morando na casa (TV, prato lavado, cama); `esp_pele_corredor` no susto; gata no colo da mãe, ilesa; fecho volta à janela. Sem selo, sem hora e sem Natal no título.
+  - 1º render da isca trouxe sons errados da busca ("urban rave" no ambiente, "Box_Shatter" de vidro, "Hiss Roar"); trocados por sons do cache.
+- **Revisor** (subagente): os dois PASSARAM.
+  - Porão: 2 refações (o máximo). O Abismo só mostra o rosto em "encarando/aproximando/perto"; em silhueta pequena some no escuro (gancho sem ameaça). Pai agachado pegava no vento. Final: run 51324309458, 21 s, voz 96%.
+  - Gata: 1 refação (legendas em cima dos rostos nas cenas 3, 15 e 16; frase "a três passos da TV" sem lógica). Final: run 51320422470, 54 s, voz 96%.
+  - Erro do Revisor: disparou um render enquanto um do ESFR rodava; cancelou aos 13 s, sem efeito.
+  - Coordenação conferiu as duas folhas: carimbo legível, ameaça no 1º quadro, gata ilesa nos dois.
+- **Publicador:** vídeos nº 105 (Porão) e nº 106 (Gata) propostos e aprovados. **Fila com 6 itens, cobre qui 24 a sáb 26/12:** Escada + Missa do Galo; Parede + Fita de Natal; Porão + Gata. Alternância certa (sex protocolo → sáb história).
+- **Diretor de Arte:** faltou uma cena especial de porão para a isca (usados os reservas `porao`, `porao_duarte`, `farmacia_deposito`). Prompt pronto para `esp_porao_caixas` mandado ao Vitor no aviso.
+- **Mesa do Gerente:** 3 linhas novas no Histórico (roteiros nº 103/104, vídeos nº 105 e 106).
+- **Ressalvas:** isca sem `esp_` no susto e vulto do gancho só em silhueta; `esp_pele_corredor` em 2 cenas seguidas; som da gata subindo é passo de sapato; o pai é o boneco padrão. Ninguém ouviu os MP4.
+- **Aprendizados:**
+  - Abismo do motor: para aparecer, use ação "encarando/aproximando/perto"; silhueta pequena no escuro some no render. Em gancho, silhueta grande e recortada contra área clara.
+  - A gata só pode ficar no chão do cenário (não em capacho/degrau elevado); escreva a narração de acordo.
+  - Busca de sons segue arriscada: prefira buscas que já estão em `data/sons`.
+- **Para a rodada das 07h23 de amanhã:** 1) agendar Escada (manhã) e Missa do Galo (tarde) cedo; 2) produzir **dom 27/12** (isca + protocolo com gato, molde "Se o seu gato... não...", verbo novo); 3) ver Porta e Campainha; 4) se o Vitor mandar `esp_porao_caixas`, cadastrar.
