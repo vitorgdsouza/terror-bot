@@ -1569,3 +1569,10 @@
   - A gata só pode ficar no chão do cenário (não em capacho/degrau elevado); escreva a narração de acordo.
   - Busca de sons segue arriscada: prefira buscas que já estão em `data/sons`.
 - **Para a rodada das 07h23 de amanhã:** 1) agendar Escada (manhã) e Missa do Galo (tarde) cedo; 2) produzir **dom 27/12** (isca + protocolo com gato, molde "Se o seu gato... não...", verbo novo); 3) ver Porta e Campainha; 4) se o Vitor mandar `esp_porao_caixas`, cadastrar.
+
+## 23/12 (10h53): rodada de produção (Revisor + Publicador)
+- **Revisor:** nenhum render novo de terror. Os renders de hoje (Fita do Porão 1990, run 51324309458, e A gata não quis entrar, run 51320422470) já foram conferidos na rodada das 07h23 e estão na fila (nº 105 e 106). Os runs seguintes do `refazer-video.yml` (12h49 a 13h25 UTC) são do outro canal; não mexi neles. Nada rodando. Os roteiros "renderizado" antigos já têm vídeo na fila ou foram substituídos; o nº 29 (longo) segue "renderizando" só no registro (saiu em 11/12).
+- **Vetos do Vitor:** nenhum (nada com status "refazer").
+- **Publicador:** faixas de hoje já agendadas (Fita da Porta 1995 11h47; Protocolo da Campainha 18h47). Fila com 6 itens, cobre qui 24 a sáb 26/12 (Escada + Missa do Galo; Parede + Fita de Natal; Porão + Gata). Alternância certa. Sem roteiro pendente ou aprovado sem render.
+- **Mesa do Gerente:** sem mudança (nada novo entrou na fila nesta rodada). **Telegram:** não precisou.
+- **Para a rodada das 07h23 de amanhã:** segue o plano da manhã (agendar Escada e Missa do Galo cedo; produzir dom 27/12, isca + protocolo com gato; ver Porta e Campainha; cadastrar `esp_porao_caixas` se o Vitor mandar).
