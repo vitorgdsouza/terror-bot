@@ -1,0 +1,209 @@
+{
+ "id": "Xl6etVuBksE",
+ "publicar_em": "2026-12-23T21:47:00Z",
+ "canal": "terror",
+ "roteiro": {
+  "titulo": "Protocolo da Campainha",
+  "tipo": "protocolo",
+  "formato": "protocolo",
+  "serie": "Protocolos de bicho",
+  "rotulo": "PROTOCOLO DA CAMPAINHA",
+  "selo": "PROTOCOLO",
+  "sombra": "cliente",
+  "pergunta_thumb": "Quantas vezes você olhou?",
+  "clima": "alerta",
+  "ritmo": 1.15,
+  "final": true,
+  "trilha": "dark ambient drone hum heavy breathing low",
+  "trilha_volume": 0.6,
+  "titulo_youtube": "Se o seu gato fugir quando a campainha tocar... não olhe pelo olho mágico duas vezes 🐈 #shorts",
+  "titulo_thumb": "Se o seu gato|fugir da campainha",
+  "legenda_post": "Protocolo da Campainha (história de ficção). Se o seu gato fugir pra debaixo do sofá quando a campainha tocar de madrugada, quem está na porta não é visita. Olhe pelo olho mágico uma vez só. Se ele chamar o seu nome, não responda. Se ele desejar feliz Natal com a voz de alguém da casa, conte quem está dormindo. E não tire o gato do esconderijo: se ele não sair, olhe pra onde ele olha. Quantas vezes você olhou? 👇 #analoghorror #protocolo #terror #gato #natal",
+  "hashtags": [
+   "#analoghorror",
+   "#protocolo",
+   "#terror",
+   "#gato",
+   "#natal"
+  ],
+  "resumo": "Protocolo para qua 23/12 18h47, puxado pela isca Fita da Porta 1995. Pauta 20/12, ideia A, com ajustes. Gato (protocolo com gato é o que converte), verbo novo no título ('fugir'), sem hora, 94 caracteres; diferente do Protocolo 3h17 (campainha da farmácia) e da isca antiga 'Câmera da campainha'. Natal só pela fala ('desejar feliz Natal' com a voz de alguém da casa) e por som de sininho, sem árvore; nada de canto (a busca de sons não entrega). Ameaça clara até ~5 s ('quem está na porta não é visita'). Regras: (1) olhe pelo olho mágico uma vez só: na primeira a varanda está vazia, na segunda ele está colado no vidro (esp_tiago_campainha, o rosto no olho mágico, sem nome; sombra 'cliente', cujo cânone é a campainha e o rosto diferente a cada noite); (2) se chamar o seu nome, não responda: ele só entra se alguém responder; (3) se desejar feliz Natal com a voz de alguém da casa, conte quem está dormindo: se ninguém faltar, a voz é dele (sensorial: contar). Parte mais importante (contradiz o instinto de pegar o bicho): não tire o gato do esconderijo; se a campainha parar e ele não sair, olhe pra onde ele olha: está olhando pra trás de você (o perigo já entrou). Fecho acusa e faz rever: 'Você acabou de olhar duas vezes' (o vídeo mostra o olho mágico na cena 4 e o rosto na 5). Gato nunca tocado nem ferido. 17 cenas, ~109 palavras, ritmo 1.15, alvo 45-48 s. Revisor 20/12: a busca 'sleigh bells jingle' trouxe 'Ho Ho Ho, Merry Christmas!' (voz em inglês); trocado pelo sininho do cache (small bell jingle).",
+  "cenas": [
+   {
+    "narracao": "Se o seu gato fugir quando a campainha tocar...",
+    "ambiente": "nenhum",
+    "icones": [
+     "gato:correndo",
+     "sino"
+    ],
+    "thumb": true,
+    "som": {
+     "busca": [
+      "emergency alert beep",
+      "tv static white noise"
+     ],
+     "palavra": "Se"
+    }
+   },
+   {
+    "narracao": "...quem está na porta não é visita.",
+    "ambiente": "nenhum",
+    "icones": [
+     "porta",
+     "alerta"
+    ],
+    "som": {
+     "busca": [
+      "doorbell ding dong",
+      "doorbell ringing"
+     ],
+     "palavra": "porta"
+    }
+   },
+   {
+    "narracao": "Primeiro: olhe pelo olho mágico uma vez só.",
+    "ambiente": "nenhum",
+    "destaque": "uma vez só"
+   },
+   {
+    "narracao": "Na primeira, a varanda está vazia.",
+    "ambiente": "nenhum",
+    "icones": [
+     "olho_magico",
+     "casa"
+    ]
+   },
+   {
+    "narracao": "Na segunda, ele está colado no vidro.",
+    "ambiente": "nenhum",
+    "cenario": "esp_tiago_campainha",
+    "personagem": null,
+    "camera": "zoom_in",
+    "efeito": "luz_piscando",
+    "pausa_extra": 0.4,
+    "som": {
+     "busca": [
+      "horror stinger hit"
+     ],
+     "palavra": "colado"
+    }
+   },
+   {
+    "narracao": "Segundo: se ele chamar o seu nome...",
+    "ambiente": "nenhum",
+    "icones": [
+     "som",
+     "porta"
+    ],
+    "som": {
+     "busca": [
+      "creepy whisper",
+      "whisper echo"
+     ],
+     "palavra": "nome"
+    }
+   },
+   {
+    "narracao": "...não responda.",
+    "ambiente": "nenhum",
+    "destaque": "não responda"
+   },
+   {
+    "narracao": "Ele só entra se alguém responder.",
+    "ambiente": "nenhum",
+    "icones": [
+     "porta_aberta",
+     "parar"
+    ]
+   },
+   {
+    "narracao": "Terceiro: se ele desejar feliz Natal...",
+    "ambiente": "nenhum",
+    "icones": [
+     "sino",
+     "som"
+    ],
+    "som": {
+     "busca": [
+      "small bell jingle"
+     ],
+     "palavra": "Natal"
+    }
+   },
+   {
+    "narracao": "...com a voz de alguém da casa...",
+    "ambiente": "nenhum",
+    "icones": [
+     "pessoa:frente",
+     "casa"
+    ]
+   },
+   {
+    "narracao": "...conte quem está dormindo.",
+    "ambiente": "nenhum",
+    "destaque": "conte quem está dormindo"
+   },
+   {
+    "narracao": "Se ninguém faltar, a voz é dele.",
+    "ambiente": "nenhum",
+    "icones": [
+     "cama",
+     "alerta"
+    ],
+    "som": {
+     "busca": [
+      "deep cinematic boom impact"
+     ],
+     "palavra": "dele"
+    }
+   },
+   {
+    "narracao": "E a parte mais importante.",
+    "ambiente": "nenhum",
+    "destaque": "a parte mais importante"
+   },
+   {
+    "narracao": "Não tire o gato do esconderijo.",
+    "ambiente": "nenhum",
+    "destaque": "não tire o gato"
+   },
+   {
+    "narracao": "Se a campainha parar e ele não sair...",
+    "ambiente": "nenhum",
+    "icones": [
+     "gato:escondido",
+     "relogio"
+    ]
+   },
+   {
+    "narracao": "...olhe pra onde ele olha. Atrás de você.",
+    "ambiente": "nenhum",
+    "icones": [
+     "gato:olhos_escuro",
+     "pessoa:costas"
+    ],
+    "som": {
+     "busca": [
+      "footsteps wooden floor slow"
+     ],
+     "palavra": "Atrás"
+    }
+   },
+   {
+    "narracao": "Você acabou de olhar duas vezes.",
+    "ambiente": "nenhum",
+    "icones": [
+     "olho_magico",
+     "olho"
+    ],
+    "som": {
+     "busca": [
+      "emergency alert beep",
+      "tv static white noise"
+     ],
+     "palavra": "duas"
+    }
+   }
+  ]
+ },
+ "thumb_reaplicada": false
+}
