@@ -1,15 +1,6 @@
 {
  "itens": [
   {
-   "run_id": 51216699601,
-   "roteiro": "roteiros/esfr/esfr_101_casa_subterranea.json",
-   "titulo": "E se você morasse debaixo da terra?",
-   "titulo_youtube": "E se você morasse DEBAIXO DA TERRA? 🕳️🏠 #shorts",
-   "legenda": "Um buraco, um sofá e um monte de problema: a casa debaixo da terra que faz a própria luz, o próprio ar e até o gás do fogão. 🕳️🏠 E o vizinho? Esse não tem solução.\n\nVocê moraria aqui? 👇\n\n🔬 É real:\n• Em Coober Pedy, na Austrália, cerca de metade dos moradores vive em casas escavadas, que ficam na faixa dos 24 °C o ano todo (Smithsonian Magazine).\n• Biodigestores domésticos transformam esgoto e restos de comida em gás de cozinha. O que sobra precisa ser tratado antes de virar adubo (OMS).\n\n⚠️ É uma animação! Escavar de verdade pode desabar e precisa de engenheiro.\n\n#curiosidades #ciencia #engenharia #casa #sustentabilidade #animacao #shorts #ese",
-   "tipo": "historia",
-   "adicionado": "2026-12-22"
-  },
-  {
    "run_id": 50895609091,
    "titulo": "E se a Lua contasse que nunca deu as costas pra Terra?",
    "titulo_youtube": "A LUA nunca te deu as COSTAS? 🥹🌕 #shorts",
@@ -1009,6 +1000,16 @@
    "adicionado": "2026-12-22",
    "postado_em": "2026-12-23 15:17",
    "obs": "AGENDADO direto no YouTube"
+  },
+  {
+   "run_id": 51216699601,
+   "roteiro": "roteiros/esfr/esfr_101_casa_subterranea.json",
+   "titulo": "E se você morasse debaixo da terra?",
+   "titulo_youtube": "E se você morasse DEBAIXO DA TERRA? 🕳️🏠 #shorts",
+   "legenda": "Um buraco, um sofá e um monte de problema: a casa debaixo da terra que faz a própria luz, o próprio ar e até o gás do fogão. 🕳️🏠 E o vizinho? Esse não tem solução.\n\nVocê moraria aqui? 👇\n\n🔬 É real:\n• Em Coober Pedy, na Austrália, cerca de metade dos moradores vive em casas escavadas, que ficam na faixa dos 24 °C o ano todo (Smithsonian Magazine).\n• Biodigestores domésticos transformam esgoto e restos de comida em gás de cozinha. O que sobra precisa ser tratado antes de virar adubo (OMS).\n\n⚠️ É uma animação! Escavar de verdade pode desabar e precisa de engenheiro.\n\n#curiosidades #ciencia #engenharia #casa #sustentabilidade #animacao #shorts #ese",
+   "tipo": "historia",
+   "adicionado": "2026-12-22",
+   "postado_em": "2026-12-23 17:11"
   }
  ],
  "reserva": [
