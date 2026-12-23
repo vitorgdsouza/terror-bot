@@ -992,3 +992,9 @@
 - **Render:** leva uns 25 min no GitHub (sem placa de vídeo).
 - **Medir amanhã:** views em 4 h, % assistida e comentários do piloto contra a mediana das conversas. A parte 2 (qui ou sex) usa o comentário mais curtido e o placar real.
 - **20h17 (rodada das 20h03):** faixa já ocupada pelo Plutão neve (esfr_87), AGENDADO direto no YouTube pelo run 51166382433 às 20:50Z, id oiLbl5OPH4s, sai às 23:17Z (Subiu, Agendado, thumb ok). Nada agendado agora; só ajustei o `postado_em` para 23:17Z e pus o `obs` AGENDADO. Hoje: 3 de 3. Fila: 6 (1º: piloto da Batalha, qua 12h17).
+
+## Ter 22/12 22h · Segundo formato novo: "E Se Você Construísse?" (docs/OFICINA.md)
+- **Vitor:** gostou muito do piloto da batalha e mandou outro Short de referência (construção em corte). "As batalhas 3D e vídeos dinâmicos como esse serão os carros-chefe do canal". Guia em `docs/OFICINA.md`, motor em `oficina/`.
+- **Piloto:** esfr_101 "E se você morasse debaixo da terra?", run 51211244548: 78,7 s, Whisper 97%, no Telegram do Vitor. Fila: qua 23/12 às 16h17, logo depois da batalha das 12h17.
+- **Identidade:** logo e banner novos entregues ao Vitor (`assets/identidade/esfr_*_v3`), ele troca à mão.
+- **Medir:** comparar os dois pilotos (views em 4 h, % assistida, comentários). O de construção é mais longo: olhar em que segundo a retenção cai.
