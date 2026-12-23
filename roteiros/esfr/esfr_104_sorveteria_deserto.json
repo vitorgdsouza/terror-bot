@@ -1,0 +1,496 @@
+{
+ "formato": "oficina",
+ "cena_js": "sorveteria_deserto",
+ "personagem": "arqueologa",
+ "tipo": "oficina",
+ "serie": "E Se Você Construísse?",
+ "canal": "esfr",
+ "voz": "Puck",
+ "clima": "construtor",
+ "ritmo": 1.08,
+ "tomadas": 3,
+ "trilha_estilo": "oficina",
+ "titulo": "E se você abrisse uma sorveteria no meio do deserto?",
+ "titulo_youtube": "E se você abrisse uma SORVETERIA no DESERTO? 🍦🐪 #shorts",
+ "thumb_arte": "sorveteria_deserto",
+ "thumb_texto": "SORVETERIA NO|DESERTO?",
+ "thumb_evento": "cliente",
+ "thumb_mais": 0.6,
+ "thumb_cam": {
+  "x": 230,
+  "y": -290,
+  "z": 1.15
+ },
+ "legenda_post": "Sem geladeira, sem tomada e com um sol de rachar: a sorveteria do deserto que faz gelo de madrugada e guarda numa cúpula de barro. 🍦🐪 E a cliente mais fiel não paga.\n\nQual sabor você vendia aqui? 👇\n\n🔬 É real:\n• Os yakhchals, cúpulas de barro do antigo Irã, guardam gelo desde pelo menos 400 a.C. O gelo se formava de madrugada em piscinas rasas na sombra de muros altos, soltando calor para o céu limpo; as paredes têm pelo menos 2 m na base e o gelo durava até o fim do verão (Wikipedia: Yakhchāl; Archaeology Now).\n• O gelo era guardado num poço fundo, em camadas com palha (Archaeology Now).\n• O qanat é um túnel levemente inclinado que leva a água por gravidade, sem bomba, com poços de visita ao longo do caminho (Wikipedia: Qanat).\n• Em Dubai há sorvete feito com leite de camela à venda até em supermercado (Culture Trip, 2019).\n\n⚠️ É uma animação! Escavar túnel e poço é perigoso: desabamentos podem matar. Obra de verdade só com profissional.\n\n#curiosidades #ciencia #deserto #sorvete #camelo #engenharia #animacao #shorts #ese",
+ "eventos": {
+  "ini": [
+   0,
+   0
+  ],
+  "titulo1": [
+   0,
+   "sorveteria",
+   -0.1
+  ],
+  "titulo2": [
+   0,
+   "deserto",
+   -0.1
+  ],
+  "barraca": [
+   0,
+   "leite",
+   -0.3
+  ],
+  "derrete": [
+   1,
+   "derrete",
+   -0.3
+  ],
+  "tomada": [
+   1,
+   "gelo",
+   -0.2
+  ],
+  "noite": [
+   2,
+   "noite",
+   -0.4
+  ],
+  "piscina": [
+   3,
+   "piscina",
+   -0.3
+  ],
+  "muro": [
+   3,
+   "muro",
+   -0.4
+  ],
+  "solta": [
+   3,
+   "calor",
+   -0.3
+  ],
+  "congela": [
+   3,
+   "congela",
+   -0.4
+  ],
+  "real": [
+   4,
+   "real",
+   -0.3
+  ],
+  "dia": [
+   5,
+   "sol",
+   -0.3
+  ],
+  "poca": [
+   5,
+   "poça",
+   -0.4
+  ],
+  "cupula": [
+   6,
+   "yakhchal",
+   -0.4
+  ],
+  "parede": [
+   6,
+   "parede",
+   -0.2
+  ],
+  "poco": [
+   6,
+   "poço",
+   -0.3
+  ],
+  "palha": [
+   6,
+   "palha",
+   -0.3
+  ],
+  "dura": [
+   7,
+   "verão",
+   -0.4
+  ],
+  "agua_q": [
+   8,
+   "água",
+   -0.4
+  ],
+  "qanat": [
+   9,
+   "qanat",
+   -0.4
+  ],
+  "sozinha": [
+   9,
+   "sozinha",
+   -0.4
+  ],
+  "camelo": [
+   10,
+   "camela",
+   -0.5
+  ],
+  "camelo_chega": [
+   10,
+   "camela",
+   0.3
+  ],
+  "bebe": [
+   10,
+   "bebe",
+   -0.2
+  ],
+  "leite_q": [
+   11,
+   "leite",
+   -0.3
+  ],
+  "paga": [
+   11,
+   "paga",
+   -0.3
+  ],
+  "cheia": [
+   11,
+   "paga",
+   -0.3
+  ],
+  "balde": [
+   11,
+   "paga",
+   0.7
+  ],
+  "dubai": [
+   11,
+   "sorvete",
+   -0.3
+  ],
+  "ciclo": [
+   12,
+   "ciclo",
+   -0.3
+  ],
+  "c1": [
+   12,
+   "montanha",
+   -0.2
+  ],
+  "c2": [
+   12,
+   "noite",
+   -0.2
+  ],
+  "c3": [
+   12,
+   "guarda",
+   -0.1
+  ],
+  "c4": [
+   12,
+   "leite",
+   -0.2
+  ],
+  "problema": [
+   13,
+   "problema",
+   -0.3
+  ],
+  "cliente": [
+   13,
+   "cliente",
+   -0.4
+  ],
+  "final": [
+   14,
+   0
+  ]
+ },
+ "camera": [
+  {
+   "x": 120,
+   "y": -300,
+   "z": 1.0
+  },
+  {
+   "ev": "derrete",
+   "x": 40,
+   "y": -250,
+   "z": 1.45,
+   "d": 0.5
+  },
+  {
+   "ev": "noite",
+   "x": -470,
+   "y": -320,
+   "z": 0.95,
+   "d": 0.9
+  },
+  {
+   "ev": "piscina",
+   "x": -580,
+   "y": -230,
+   "z": 1.3,
+   "d": 0.6
+  },
+  {
+   "ev": "real",
+   "x": -560,
+   "y": -260,
+   "z": 1.05,
+   "d": 0.6
+  },
+  {
+   "ev": "dia",
+   "x": -560,
+   "y": -230,
+   "z": 1.25,
+   "d": 0.5
+  },
+  {
+   "ev": "cupula",
+   "x": 640,
+   "y": -330,
+   "z": 0.95,
+   "d": 0.8
+  },
+  {
+   "ev": "poco",
+   "x": 660,
+   "y": 40,
+   "z": 1.05,
+   "d": 0.7
+  },
+  {
+   "ev": "dura",
+   "x": 680,
+   "y": -200,
+   "z": 0.9,
+   "d": 0.6
+  },
+  {
+   "ev": "agua_q",
+   "x": -1200,
+   "y": -300,
+   "z": 0.85,
+   "d": 0.9
+  },
+  {
+   "ev": "qanat",
+   "x": -1300,
+   "y": 40,
+   "z": 0.6,
+   "d": 0.8
+  },
+  {
+   "ev": "camelo",
+   "x": -280,
+   "y": -280,
+   "z": 1.05,
+   "d": 0.7
+  },
+  {
+   "ev": "bebe",
+   "x": -330,
+   "y": -180,
+   "z": 1.25,
+   "d": 0.5
+  },
+  {
+   "ev": "leite_q",
+   "x": 80,
+   "y": -280,
+   "z": 1.05,
+   "d": 0.8
+  },
+  {
+   "ev": "dubai",
+   "x": 120,
+   "y": -300,
+   "z": 1.25,
+   "d": 0.6
+  },
+  {
+   "ev": "ciclo",
+   "x": -480,
+   "y": -120,
+   "z": 0.4,
+   "d": 1.0
+  },
+  {
+   "ev": "problema",
+   "x": 210,
+   "y": -280,
+   "z": 1.25,
+   "d": 0.7
+  },
+  {
+   "ev": "final",
+   "x": 120,
+   "y": -260,
+   "z": 0.9,
+   "d": 1.0
+  }
+ ],
+ "tremores": [
+  "tomada",
+  "qanat",
+  "bebe"
+ ],
+ "sons": [
+  {
+   "som": "pop",
+   "ev": "barraca",
+   "vol": 0.6
+  },
+  {
+   "som": "bolhas",
+   "ev": "derrete",
+   "vol": 0.4
+  },
+  {
+   "som": "pancada",
+   "ev": "tomada",
+   "vol": 0.5
+  },
+  {
+   "som": "vento",
+   "ev": "noite",
+   "vol": 0.6
+  },
+  {
+   "som": "bolhas",
+   "ev": "piscina",
+   "vol": 0.6
+  },
+  {
+   "som": "tijolos",
+   "ev": "muro",
+   "vol": 0.6
+  },
+  {
+   "som": "racha",
+   "ev": "congela",
+   "vol": 0.9
+  },
+  {
+   "som": "sino",
+   "ev": "real",
+   "vol": 0.4
+  },
+  {
+   "som": "bolhas",
+   "ev": "poca",
+   "vol": 0.5
+  },
+  {
+   "som": "tijolos",
+   "ev": "cupula",
+   "vol": 0.8
+  },
+  {
+   "som": "pop",
+   "ev": "palha",
+   "vol": 0.5
+  },
+  {
+   "som": "pancada",
+   "ev": "qanat",
+   "vol": 0.7
+  },
+  {
+   "som": "chuva",
+   "ev": "sozinha",
+   "vol": 0.6
+  },
+  {
+   "som": "bolhas",
+   "ev": "bebe",
+   "vol": 0.9
+  },
+  {
+   "som": "pop",
+   "ev": "balde",
+   "vol": 0.6
+  },
+  {
+   "som": "sino",
+   "ev": "dubai",
+   "vol": 0.4
+  },
+  {
+   "som": "sino",
+   "ev": "ciclo",
+   "vol": 0.5
+  },
+  {
+   "som": "risada",
+   "ev": "cliente",
+   "vol": 0.6
+  },
+  {
+   "som": "pop",
+   "ev": "final",
+   "vol": 0.6
+  }
+ ],
+ "cenas": [
+  {
+   "narracao": "E se você abrisse uma sorveteria no meio do deserto? É só leite, açúcar e gelo!"
+  },
+  {
+   "narracao": "Só que o sol derrete tudo antes da casquinha. E gelo? Aqui não tem nem tomada!"
+  },
+  {
+   "narracao": "Então você espera a noite. No deserto, ela esfria rápido."
+  },
+  {
+   "narracao": "Você enche uma piscina rasinha, na sombra de um muro alto. De madrugada, a água solta calor pro céu limpo... e congela!"
+  },
+  {
+   "narracao": "E isso é real: no Irã, faziam gelo assim há mais de 2 mil anos!",
+   "pausa_extra": 0.3
+  },
+  {
+   "narracao": "Só que o sol nasce, e o gelo vira poça.",
+   "pausa_extra": 0.3
+  },
+  {
+   "narracao": "Então você guarda o gelo num yakhchal: uma cúpula de barro com parede de 2 metros, e um poço fundo, com palha entre o gelo."
+  },
+  {
+   "narracao": "Resolvido? Ele dura até o fim do verão!"
+  },
+  {
+   "narracao": "Aí vem a pergunta: de onde vem a água, no meio do deserto?"
+  },
+  {
+   "narracao": "Você cava um qanat: um túnel que desce da montanha bem de leve e traz a água sozinha, sem bomba nenhuma."
+  },
+  {
+   "narracao": "Beleza, mas chega uma camela... e bebe a piscina inteira.",
+   "pausa_extra": 0.4
+  },
+  {
+   "narracao": "E o leite? Vaca aqui não aguenta. Então a camela paga a água... com leite! E sorvete de leite de camela existe: em Dubai, tem até no mercado."
+  },
+  {
+   "narracao": "Agora fecha o ciclo: a montanha manda a água, a noite faz o gelo, a cúpula guarda, a camela dá o leite... e sai sorvete no deserto!",
+   "pausa_extra": 0.3
+  },
+  {
+   "narracao": "Só tem um problema: a camela descobriu que sorvete é bom. Agora ela é a sua maior cliente... e não paga.",
+   "pausa_extra": 0.4
+  },
+  {
+   "narracao": "Qual sabor você vendia aqui? Comenta!",
+   "pausa_extra": 0.5
+  }
+ ]
+}

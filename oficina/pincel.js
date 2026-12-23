@@ -102,6 +102,19 @@ function tatu(x,y,e,t,o={}){const an=o.anda?Math.sin(t*13):0,ca='#b98d5e',c2='#8
   for(let i=0;i<5;i++){const a=-60+i*26;forma(c=>{c.moveTo(a,-27);c.quadraticCurveTo(a-12,-70,a+6,-96+Math.abs(i-2)*7)},null,5,c2)}
   if(o.boia){oval(-6,-24,104,27,VM,7);for(let i=0;i<5;i++)no(-88+i*41,-24+Math.sin(i*.8)*8,1,.2,()=>rr(-9,-21,18,42,5,'#fff',0));oval(-6,-24,104,27,null,7)}
   if(o.mala)no(-20,-122,1,Math.sin(t*9)*.04,()=>{rr(-46,-36,92,64,10,'#3f7fc4',6);rr(-16,-52,32,18,8,null,7);linha([[-20,-36],[-20,28]],'#2b5c94',7);linha([[20,-36],[20,28]],'#2b5c94',7)})})}
+// Camela: pés no chão em (x,y), olha para a direita (dir -1 vira). o.abaixa 0..1 (pescoço até o chão), o.anda, o.mastiga, o.mao() desenha algo na boca
+function camelo(x,y,e,t,o={}){const c='#d9a560',c2='#b9823f',cl='#f0c98a',an=o.anda?Math.sin(t*9):0,ab=suave(o.abaixa||0);no(x,y,[e*(o.dir||1),e],0,()=>{
+  oval(0,4,150,14,'rgba(40,20,10,.25)',0);
+  for(const[a,s,cc]of[[-80,1,c2],[60,-1,c2],[-56,-1,c],[84,1,c]]){const q=an*24*s,p=[[a,-210],[a+q*.3,-110],[a+q,-8]];linha(p,LN,40);linha(p,cc,28);oval(a+q,-8,22,12,'#8a5a30',5);oval(a+q*.3,-110,16,14,cc,0)}
+  linha(curva([-118,-250],[-150,-230],[-150,-170],[-140,-150],10),LN,14);linha(curva([-118,-250],[-150,-230],[-150,-170],[-140,-150],10),c2,7);oval(-140,-146,12,16,'#7a4a24',4);
+  forma(q=>{q.moveTo(-125,-230);q.bezierCurveTo(-130,-300,-90,-300,-60,-292);q.bezierCurveTo(-40,-400,40,-400,56,-292);q.bezierCurveTo(100,-296,135,-280,128,-226);q.bezierCurveTo(110,-180,-110,-176,-125,-230)},gradR(-10,-330,220,cl,c,c2),7);
+  oval(-4,-360,30,14,'rgba(255,255,255,.22)',0,-.2);
+  const nx=mix(170,190,ab),ny=mix(-420,-40,ab),pc=curva([110,-262],[150,-280],[mix(140,200,ab),mix(-330,-120,ab)],[nx-14,ny+20],16);linha(pc,LN,64);linha(pc,c,50);linha(pc.map(q=>[q[0]-10,q[1]]),cl,12);
+  no(nx,ny,1,mix(.15,.9,ab)+Math.sin(t*2)*.03,()=>{for(const s of[-1,1])oval(-28+s*8,-30,9,16,c2,5,s*.3);forma(q=>{q.moveTo(-40,-18);q.bezierCurveTo(-30,-44,40,-40,64,-8);q.bezierCurveTo(74,10,60,26,40,24);q.bezierCurveTo(0,30,-46,22,-40,-18)},gradR(0,-20,90,cl,c),6);oval(58,0,6,5,'#5a3418',0);
+   const m=o.mastiga?Math.abs(Math.sin(t*10))*6:0;linha([[30,16+m*.4],[48,14+m],[62,12]],LN,5);
+   olho(4,-14,13,{pisca:piscar(t,.6),ox:o.ox??.5,oy:o.oy??0,ab:o.expr==='malandra'?.6:1});for(let i=0;i<3;i++)linha([[-6+i*8,-28],[-10+i*9,-38]],LN,4);if(o.expr==='malandra')linha([[-12,-32],[18,-26]],LN,7);
+   if(o.mao)no(66,16,1,0,o.mao)});
+  if(o.lenco)poli([[96,-268],[150,-300],[140,-236]],VM,5)})}
 // ---------- cenário de superfície
 const CEU={dia:['#4aa6ea','#bfe6fb'],quente:['#f2a04c','#ffe3a4'],chuva:['#55667f','#a4b2c2'],noite:['#141a4a','#3d4a8f'],tarde:['#f08a5d','#ffd8a0']};
 const hex=c=>[1,3,5].map(i=>parseInt(c.slice(i,i+2),16)),mc=(a,b,k)=>{const A=hex(a),B=hex(b);return`rgb(${A.map((v,i)=>Math.round(mix(v,B[i],k)))})`};
