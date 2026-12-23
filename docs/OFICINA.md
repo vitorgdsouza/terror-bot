@@ -29,10 +29,10 @@ Nada!"), o final (nem sempre um ciclo) e o tamanho do título. Se der para troca
 | Ambiente | Personagem | Tarefa | Bicho que atrapalha |
 |---|---|---|---|
 | Subsolo (feito, esfr_101) | obra | morar debaixo da terra | tatu |
-| Fundo do mar | mergulhadora | abrir uma pizzaria submarina | polvo |
+| Fundo do mar (feito, esfr_102) | mergulhadora | abrir uma pizzaria submarina | polvo |
 | Lua | astronauta | plantar uma horta | robô rabugento |
 | Gelo da Antártida | polar (cientista) | tomar um banho quente | pinguim ladrão |
-| Deserto | arqueologa | fazer sorvete sem energia | camelo |
+| Deserto (feito, esfr_104: sorveteria com yakhchal e qanat) | arqueologa | fazer sorvete sem energia | camela |
 | Ilha de lixo no oceano | mecanico | virar o lixo num barco | gaivota |
 | Copa de uma árvore gigante | crianca | montar um parque de diversões | preguiça |
 | Dentro de um vulcão extinto | mecanico | fabricar energia para a cidade | cabra |
