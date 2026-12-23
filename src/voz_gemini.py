@@ -30,6 +30,9 @@ ESTILOS = {
     "locutor": ("Leia em português do Brasil como um narrador jovem e carismático de vídeo curto de humor, narrando uma batalha "
                 "absurda como se fosse a coisa mais séria do mundo: voz masculina clara, energia alta, ritmo rápido, tom de desafio, "
                 "ênfase forte nos números, deboche seco no fim das frases engraçadas e perguntas bem curiosas. Pausas curtíssimas"),
+    "construtor": ("Leia em português do Brasil como um narrador jovem, simpático e divertido de vídeo curto que mostra uma construção "
+                   "maluca passo a passo: voz masculina clara, ritmo ágil, tom de quem conta uma novidade para um amigo, suspense leve "
+                   "nos problemas ('Só que...'), satisfação nas soluções ('Então você...') e deboche carinhoso nas piadas. Pausas curtas"),
     "conversa": ("Leia em português do Brasil esta conversa entre dois astros personagens de um vídeo curto de ciência: "
                  "vozes expressivas e emotivas, como desenho animado para todas as idades, ritmo rápido, "
                  "reagindo de verdade ao que o outro diz (surpresa, tristeza, carinho). Não leia os nomes antes dos dois-pontos"),
@@ -217,7 +220,7 @@ def alinhar(palavras: list[str], reconhecidas: list[dict], total: float) -> list
 def escolher_estilo(roteiro: dict, cfg_voz: dict) -> str:
     estilos = cfg_voz.get("estilos") or ["calma", "suspense"]
     clima = str(roteiro.get("clima", "")).strip().lower()
-    if clima in ESTILOS and (roteiro.get("formato") == "protocolo" or clima in ("curioso", "locutor")):
+    if clima in ESTILOS and (roteiro.get("formato") == "protocolo" or clima in ("curioso", "locutor", "construtor")):
         return clima
     return clima if clima in estilos else cfg_voz.get("estilo_padrao", estilos[-1])
 

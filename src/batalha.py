@@ -57,6 +57,9 @@ def preparar(r: dict, vozes: list | None = None) -> dict:
 # ------------------------------------------------------------------ navegador
 class Palco:
     def __init__(self, r: dict, tam: tuple = (1080, 1920)):
+        pasta, extra = PASTA, ""
+        if r.get("formato") == "oficina":                    # "E Se Você Construísse?": motor 2D em corte (oficina/)
+            pasta, extra = RAIZ / "oficina", "&cena=" + r["cena_js"]
         from playwright.sync_api import sync_playwright
         self.pw = sync_playwright().start()
         try:
@@ -66,7 +69,7 @@ class Palco:
         self.pg = self.nav.new_page()
         erros = []
         self.pg.on("pageerror", lambda e: erros.append(str(e)))
-        self.pg.goto((PASTA / "index.html").as_uri() + f"?w={tam[0]}&h={tam[1]}")
+        self.pg.goto((pasta / "index.html").as_uri() + f"?w={tam[0]}&h={tam[1]}{extra}")
         if erros:
             raise RuntimeError("motor 3D: " + "; ".join(erros))
         self.pg.evaluate("r => window.abrir(r)", r)
@@ -165,6 +168,34 @@ def trilha(total: float, virada: float) -> np.ndarray:
     return out[:int(total * SR)]
 
 
+def trilha_oficina(total: float) -> np.ndarray:
+    """Trilha de obra feliz, em sol maior: banjo dedilhado, contrabaixo saltado, assobio e percussão de madeira."""
+    b = 60 / 116
+    out = np.zeros(int((total + 2) * SR))
+    hz = lambda m: 440 * 2 ** ((m - 69) / 12)
+    ac = [(43, (59, 62, 67)), (43, (59, 62, 67)), (48, (60, 64, 67)), (50, (57, 62, 66)), (43, (59, 62, 67)), (40, (59, 64, 67)), (48, (60, 64, 67)), (50, (57, 62, 66))]
+    mel = [74, None, 71, 74, 79, None, 78, 76, 76, None, 72, 76, 74, None, 69, None, 71, None, 74, 71, 76, None, 74, None, 72, 74, 76, 79, 78, None, 74, None]
+    for i in range(int(total / b) + 1):
+        t, (raiz, a) = i * b, ac[(i // 4) % 8]
+        _poe(out, _nota(hz(raiz if i % 2 == 0 else raiz + 7), b * .8, "baixo"), t, .3)
+        for j, q in enumerate((0, 2, 1, 2)):
+            _poe(out, _nota(hz(a[q] + (12 if j == 3 else 0)), .28), t + j * b / 4, .085)
+        if (i // 32) % 2 == 1:                               # assobio entra em blocos alternados
+            for j in (0, 1):
+                m = mel[(i * 2 + j) % 32]
+                if m:
+                    n = int(.26 * SR)
+                    x = np.arange(n) / SR
+                    _poe(out, np.sin(2 * np.pi * hz(m) * x + .5 * np.sin(2 * np.pi * 5.5 * x)) * np.sin(np.pi * np.linspace(0, 1, n)) ** .5, t + j * b / 2, .07)
+        _poe(out, _batida("prato"), t + b / 2, .3)
+        if i % 2 == 0:
+            _poe(out, _batida("bumbo"), t, .36)
+        else:
+            x = np.arange(int(.09 * SR)) / SR
+            _poe(out, np.sin(2 * np.pi * 820 * x) * np.exp(-55 * x), t, .28)
+    return out[:int(total * SR)]
+
+
 def _sfx(nome):
     t = lambda d: np.arange(int(d * SR)) / SR
     if nome == "pop":
@@ -201,6 +232,28 @@ def _sfx(nome):
         for i, a in enumerate((0, .06, .1, .19, .23)):
             _poe(o, _ruido(.03, 8 + i) * np.exp(-150 * t(.03)), a, .8)
         return o
+    if nome == "risada":
+        o = np.zeros(int(.9 * SR))
+        for i in range(6):
+            x = t(.09)
+            f = 430 - i * 22
+            _poe(o, sum(np.sin(2 * np.pi * k * f * x + k) / k for k in range(1, 6)) * np.sin(np.pi * x / .09), i * .13, .35)
+        return o
+    if nome == "tijolos":
+        o = np.zeros(int(1.2 * SR))
+        for i in range(9):
+            x = t(.07)
+            _poe(o, (np.sin(2 * np.pi * (320 + i * 28) * x) + .5 * _ruido(.07, 20 + i)[:len(x)]) * np.exp(-60 * x), i * .085, .5)
+        return o
+    if nome == "chuva":
+        n = np.diff(_ruido(3.4, 31), prepend=0)
+        return n * .25 * np.minimum(1, np.linspace(0, 8, len(n))) * np.minimum(1, np.linspace(5, 0, len(n)))
+    if nome == "bolhas":
+        o, r = np.zeros(int(1.1 * SR)), np.random.default_rng(6)
+        for i in range(11):
+            x = t(.07)
+            _poe(o, np.sin(2 * np.pi * ((260 + r.random() * 380) * x + 2600 * x * x)) * np.exp(-34 * x), i * .09, .5)
+        return o
     raise KeyError(nome)
 
 
@@ -213,6 +266,12 @@ def _achar(c, p, padrao=0.0):
 
 def _efeitos(x: dict, total: float) -> np.ndarray:
     out = np.zeros(int(total * SR) + SR)
+    if x.get("formato") == "oficina":                        # sons presos aos eventos da animação
+        for q in x.get("sons", []):
+            n, onde, *mais = x["eventos"][q["ev"]]
+            c = x["cenas"][n]
+            _poe(out, _sfx(q["som"]), c["inicio"] + _achar(c, onde) + (mais[0] if mais else 0), q.get("vol", .5))
+        return out[:int(total * SR)]
     for n, c in enumerate(x["cenas"]):
         t0 = c["inicio"]
         if n:
@@ -254,7 +313,7 @@ def audio(x: dict, vozes: list | None, destino: Path) -> Path:
     for c, v in zip(x["cenas"], vozes or []):
         _poe(fala, _ler(v["arquivo"]), c["inicio"])
     virada = next((c["inicio"] for c in x["cenas"] if c.get("regras")), total * .5)
-    mus = trilha(total, virada)
+    mus = trilha_oficina(total) if x.get("trilha_estilo") == "oficina" else trilha(total, virada)
     jan = int(.06 * SR)
     nivel = np.sqrt(np.convolve(fala ** 2, np.ones(jan) / jan, "same"))
     abaixa = 1 - .5 * np.clip(np.convolve(nivel, np.ones(jan * 3) / (jan * 3), "same") / .06, 0, 1)      # a música abaixa na fala
@@ -288,6 +347,14 @@ def montar(roteiro: dict, vozes: list, cfg: dict, pasta: Path) -> Path:
 def _render_thumb(r: dict) -> bytes:
     x = preparar(r)
     x["_thumb"] = True
+    if r.get("formato") == "oficina":
+        x["_cam"] = r["thumb_cam"]
+        n, onde, *mais = r["eventos"][r["thumb_evento"]]
+        c = x["cenas"][n]
+        palco = Palco(x)
+        img = palco.quadro(c["inicio"] + _achar(c, onde) + (mais[0] if mais else 0) + r.get("thumb_mais", 0))
+        palco.fechar()
+        return img
     c = x["cenas"][int(r.get("thumb_cena", 0))]
     c.update({"titulo": r.get("thumb_titulo") or x["cenas"][0].get("titulo"), "ficha": None, "relogio": None, "placar": None, "regras": None})
     c.update(r.get("thumb_plano") or {})
