@@ -254,6 +254,19 @@ def _sfx(nome):
             x = t(.07)
             _poe(o, np.sin(2 * np.pi * ((260 + r.random() * 380) * x + 2600 * x * x)) * np.exp(-34 * x), i * .09, .5)
         return o
+    if nome == "uivo":
+        x = t(1.7)
+        f = 330 + 230 * np.sin(np.pi * np.clip(x / 1.2, 0, 1)) ** .7 - 60 * np.clip((x - 1.2) / .5, 0, 1)
+        f = f * (1 + .012 * np.sin(2 * np.pi * 5.5 * x))
+        ph = 2 * np.pi * np.cumsum(f) / SR
+        s = np.sin(ph) + .35 * np.sin(2 * ph) + .12 * np.sin(3 * ph)
+        return s * np.sin(np.pi * np.clip(x / 1.7, 0, 1)) ** .8 * .45
+    if nome == "balido":
+        x = t(.75)
+        f = 470 + 40 * np.sin(np.pi * x / .75)
+        ph = 2 * np.pi * np.cumsum(f) / SR
+        s = sum(np.sin(k * ph) / k for k in range(1, 8)) * (.6 + .4 * np.sin(2 * np.pi * 23 * x))
+        return s * np.sin(np.pi * np.clip(x / .75, 0, 1)) ** .5 * .35
     raise KeyError(nome)
 
 

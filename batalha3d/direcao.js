@@ -64,6 +64,7 @@ function plano(c,s,k,t){const hh=Math.max(HER.alt,HER.esp*.75)*(R.heroi.escala||
  case'heroi_lado':{return{cam:{e:[mix(-2.9,-2.4,k)*hh,hh*.75,mix(-1.3,-1.7,k)*hh],c:[0,hh*.62,-hh*.12],fov:40,raio:14},a:[h(Math.PI-.25,c.atua),aliados(t,nb)]}}
  case'heroi_lar':{const a=suave(k);return{cam:{e:[mix(1.2,-1.6,a)*hh,mix(1.6,2.6,a)*hh,mix(-3.4,-5.4,a)*hh],c:[hh*.5,hh*.9,mix(2,4,a)*hh],fov:52,raio:34},a:[h(Math.PI+.3,c.atua),aliados(t,nb)]}}
  case'cerco':{const a=suave(k),z=mix(ie*2.6,ie*1.3,k);return{cam:{e:nb?[mix(.9,.3,a)*hh,mix(3.7,3.1,a)*hh,mix(6.4,5.4,a)*hh]:[mix(1.3,.7,a)*hh,mix(1.2,1,a)*hh,mix(3.6,2.7,a)*hh],c:[0,nb?hh*1.2:hh*1.15,-ie*.8],fov:55,raio:70,sombra:[0,0,-ie*1.2]},a:[h(Math.PI,c.atua),{...exercito(t,z),perto:ie*3.5},aliados(t,nb)].slice(0,nb?3:2)}}
+ case'orbita':{const a=mix(c.de??1.9,c.ate??.9,suave(k)),r=hh*2.5;return{cam:{e:[Math.sin(a)*r,hh*.85,Math.cos(a)*r],c:[0,hh*.62,-hh*.2],fov:46,raio:40,sombra:[0,0,-ie]},a:[h(Math.PI,c.atua),{...exercito(t,ie*2.4),perto:ie*3},aliados(t,nb)]}}
  case'poster':{return{cam:{e:[.35*hh,mix(.72,.66,k)*hh,mix(2.75,2.5,k)*hh],c:[0,hh*1.22,-hh*.5],fov:58,raio:60,sol:[.45,.75,.6],sombra:[0,0,-ie*.8]},a:[h(.08,c.atua||'susto'),{...exercito(t,ie*.95),perto:ie*3}]}}
  case'marcha':{return{cam:{e:[mix(-ie,ie*.4,k),ih*2.3,mix(ie*1.4,ie*.6,k)],c:[0,0,-ie*5],fov:55,raio:85,sombra:[0,0,-ie*4]},a:[{...exercito(t,ie*.3-0*k),perto:ie*3}]}}
  case'recruta':{const m=c._marcos||[];const n=m.reduce((q,x)=>s>=x.i?q+x.n:q,nb);const ent=q=>{let ac=nb;for(const x of m){if(q<ac+x.n)return c.inicio+x.i+(q-ac)*Math.min(.08,.9/x.n);ac+=x.n}return 0};const a=suave(s/ c.dur);
@@ -72,8 +73,10 @@ function plano(c,s,k,t){const hh=Math.max(HER.alt,HER.esp*.75)*(R.heroi.escala||
  case'frente_a_frente':{return{cam:{e:[mix(-3,2,k),mix(9,12,k),mix(9,12,k)],c:[0,4.2,-ie*1.6],fov:58,raio:75,sombra:[0,0,-ie]},a:[h(Math.PI),aliados(t,nb),{...exercito(t,ie*1.9,.6),perto:ie*3}]}}
  case'surpresa':{ // o herói faz força, sai de lado e revela o ovo (ou outro objeto) que se mexe
    const q=quando(c,c.revela,c.dur*.45),k2=suave((s-q+.15)/.5),ov=malha(c.objeto||'ovo'),e=(c.objeto_escala||1.05)*Math.max(.01,salta((s-q+.05)/.4)),tr=s>q+.9?Math.sin(t*38)*.05*((Math.sin(t*5)>-.2)?1:0):0,ab=c.abre?suave((s-quando(c,c.abre,c.dur*.8))/.35):0;
-   const pm=matrizes(ov,{0:[0,0,tr],10:[-.5*ab,0,.12*ab]},{10:[0,.42*ab,0]});const a=[h(Math.PI-.35*k2,s<q?'esforco':'susto',{x:-.72*hh*k2,z:-.1,cab:[.1,s>q?-.45:0,0]}),{m:ov,lista:[[.4,0,-.1,Math.PI,e,0,0,0]],pm,vel:0},aliados(t,nb)];
+   const qr=c.rola?quando(c,c.rola,c.dur*.7):1e9,dz=s>qr?Math.pow(s-qr,1.6)*(c.rola_vel||2.2):0; // "rola": o objeto sai rolando para trás do herói (+z)
+   const pm=matrizes(ov,{0:[0,0,tr],5:[dz/((c.objeto_escala||1.05)*.5),0,0],10:[-.5*ab,0,.12*ab]},{10:[0,.42*ab,0]});const a=[h(Math.PI-.35*k2,s<q?'esforco':'susto',{x:-.72*hh*k2,z:-.1,cab:[.1,s>q?-.45:0,0]}),{m:ov,lista:[[.4,0,-.1+dz,Math.PI,e,0,0,0]],pm,vel:0},aliados(t,nb)];
    if(ab>0.02)a.push({m:_filhote(),lista:[[.4,.5*e+.14*ab,-.1,Math.PI,.155*e,0,0,0]],pm:pose(INI,'',t,{palp:-.1,boca:.1}),vel:0});
+   if(c.rola)return{cam:{e:[mix(.3,1.6,k2)*hh,hh*mix(1.05,1.9,k2),-mix(3,4.2,k2)*hh],c:[-.12*hh*k2,hh*.5,dz*.55],fov:mix(46,60,k2),raio:30},a};
    return{cam:{e:[mix(.3,.1,k2)*hh,hh*1.05,-mix(3,3.5,k2)*hh+ab*hh*.75],c:[-.12*hh*k2,hh*mix(.62,.5,Math.max(k2*.5,ab)),0],fov:mix(46,56,k2),raio:15},a}}
  }throw'plano desconhecido: '+c.plano}
 const _filhote=()=>malha(R.inimigo.bicho,{...(R.inimigo.visual||{})});
@@ -83,7 +86,7 @@ function txt(s,x,y,tam,co=BR,o={}){g.save();g.translate(x,y);g.rotate(o.rot||0);
 function placa(s,x,y,tam,fundo,co,o={}){g.save();g.translate(x,y);g.rotate(o.rot||0);g.scale(o.e??1,o.e??1);g.globalAlpha=o.al??1;g.font=`${tam}px Bloco`;const w=o.w||g.measureText(s).width+tam*1.1,h=tam*1.55;g.beginPath();g.roundRect(-w/2,-h/2,w,h,tam*.32);g.fillStyle=fundo;g.fill();g.lineWidth=tam*.13;g.strokeStyle=o.borda||PT;g.stroke();g.fillStyle=co;g.textBaseline='middle';g.textAlign=o.d?'left':'center';g.fillText(s,o.d?-w/2+tam*.6:0,tam*.05);if(o.d){g.textAlign='right';g.fillStyle=o.cd||co;g.fillText(o.d,w/2-tam*.6,tam*.05)}g.restore()}
 const relogio=s=>[s/3600,s/60%60,s%60].map(x=>String(Math.floor(x)).padStart(2,'0')).join(':');
 function legenda(c,s){const g0=c._grupos;if(!g0||c.sem_legenda)return;const G=g0.find((q,i)=>s>=q.i-.02&&s<(g0[i+1]?g0[i+1].i:q.f+.5));if(!G)return;const vis=G.p.filter(p=>s>=p.i-.03);if(!vis.length)return;
- let tam=92;g.font=`${tam}px Bloco`;const esp=tam*.27,todo=G.p.reduce((a,p)=>a+g.measureText(p.v).width+esp,-esp);if(todo>900)tam*=900/todo;g.font=`${tam}px Bloco`;const L=vis.map(p=>g.measureText(p.v).width),tt=L.reduce((a,b)=>a+b,0)+esp*(L.length-1);let x=W/2-tt/2;vis.forEach((p,i)=>{const k=salta((s-p.i+.03)/.16);txt(p.v,x+L[i]/2,1215,tam,p.d?AM:BR,{e:.6+.4*k});x+=L[i]+esp})}
+ let tam=92;g.font=`${tam}px Bloco`;const esp=tam*.27,todo=G.p.reduce((a,p)=>a+g.measureText(p.v).width+esp,-esp);if(todo>900)tam*=900/todo;g.font=`${tam}px Bloco`;const L=vis.map(p=>g.measureText(p.v).width),tt=L.reduce((a,b)=>a+b,0)+esp*(L.length-1);let x=W/2-tt/2;vis.forEach((p,i)=>{const k=salta((s-p.i+.03)/.16);txt(p.v,x+L[i]/2,c.leg_y||1215,tam,p.d?AM:BR,{e:.6+.4*k});x+=L[i]+esp})}
 function sobre(c,s,t,cam){const T=R.textos||{};
  if(c.titulo){const l=c.titulo,y0=250;l.forEach((q,i)=>{const at=q.quando!=null?quando(c,q.quando,i*.5):i*.5;if(s<at-.03&&!(R._thumb))return;const k=R._thumb?1:salta((s-at+.03)/.25);if(q.vs)placa(q.t,W/2,q.y||y0+i*140,56,VM,BR,{e:k});else txt(q.t,W/2,q.y||y0+i*140,q.tam||150,q.am?AM:BR,{e:.5+.5*k,max:960})})}
  if(c.ficha){const at=quando(c,c.ficha.quando,0);if(s>=at){const k=salta((s-at)/.3);placa(c.ficha.nome,W/2,330,84,AM,PT,{rot:-.04,e:k});txt(c.ficha.info,W/2,450,46,BR,{e:k,max:940})}}
