@@ -36,25 +36,44 @@ const piscar=(t,s=0)=>((t+s)%3.3)<.12?1:0;
 function braco(x0,y0,a1,a2,l,w,manga,pele){const x1=x0+Math.cos(a1)*l,y1=y0+Math.sin(a1)*l,x2=x1+Math.cos(a2)*l,y2=y1+Math.sin(a2)*l;linha([[x0,y0],[x1,y1],[x2,y2]],LN,w+11);linha([[x0,y0],[x1,y1],[mix(x1,x2,.72),mix(y1,y2,.72)]],manga,w);oval(x2,y2,w*.6,w*.6,pele,5);return[x2,y2]}
 // "você": capacete de obra amarelo com lanterna, moletom laranja, calça verde-água. Pés em (x,y); altura ~300
 const POSES={parado:[1.9,1.4,1.24,1.74],festa:[-2.2,-1.75,-.94,-1.4],pensa:[1.9,1.2,.95,-1.75],aponta:[1.9,1.4,-.35,-.2],sustos:[2.6,-2.0,.55,-1.15],segura:[1.5,.25,1.2,-.05],nariz:[2.2,-1.1,.95,-2.05],dorme:[1.75,1.6,1.4,1.55],cruza:[1.75,.35,1.4,2.75],cintura:[2.35,.55,.8,2.6]};
-function voce(x,y,e,t,o={}){const A=POSES[o.pose||'parado'],B=POSES[o.de||o.pose||'parado'],k=suave((o.kp??1)),an=A.map((v,i)=>mix(B[i],v,k)),pele='#b9774a',pel2='#a2643b',mo='#ff8a34',mo2='#e56c1a',ca='#2f9aa0';const ex=o.expr||'feliz',dir=o.dir||1,res=Math.sin(t*3.2)*2.5,and=o.anda?Math.sin(t*11):0,pul=o.pula?Math.abs(Math.sin(t*8))*22:0;
+// LOOKS: cada construção usa um personagem diferente (voce(x,y,e,t,{look:'mergulhadora',...})). Crie outros à vontade.
+// pele, pele2 (sombra), roupa, roupa2, calca, calca2, cabelo, tipo de cabelo e chapéu
+const LOOKS={
+ obra:{},
+ mergulhadora:{pele:'#e0a37a',pele2:'#c58458',roupa:'#2b6fb8',roupa2:'#1f5490',calca:'#1f5490',calca2:'#184373',cabelo:'#7a2f1c',pent:'rabo',chapeu:'oculos'},
+ astronauta:{pele:'#8a5636',pele2:'#6f4127',roupa:'#eef1f7',roupa2:'#cfd6e4',calca:'#eef1f7',calca2:'#cfd6e4',cabelo:'#241a1c',pent:'curto',chapeu:'bolha'},
+ polar:{pele:'#d9a072',pele2:'#bd8255',roupa:'#b8423a',roupa2:'#8f2f2a',calca:'#5b4a6e',calca2:'#463857',cabelo:'#1f1a22',pent:'franja',chapeu:'pelo'},
+ arqueologa:{pele:'#f0bd94',pele2:'#d79a6e',roupa:'#c9a662',roupa2:'#a98746',calca:'#7d6a45',calca2:'#625234',cabelo:'#c8652a',pent:'tranca',chapeu:'explorador'},
+ mecanico:{pele:'#6f4630',pele2:'#573423',roupa:'#3a7d54',roupa2:'#2b6041',calca:'#2f3f5c',calca2:'#243148',cabelo:'#d9d4d0',pent:'curto',chapeu:'bone',barba:'#d9d4d0'},
+ crianca:{pele:'#eab78c',pele2:'#cf9568',roupa:'#ffd335',roupa2:'#e0ae14',calca:'#d94f70',calca2:'#b53b59',cabelo:'#3a221a',pent:'cachos'}};
+function cabeloTras(L){if(!L.cabelo)return;const c=L.cabelo;if(L.pent==='rabo')forma(q=>{q.moveTo(50,-50);q.bezierCurveTo(130,-70,120,40,84,60);q.bezierCurveTo(96,10,80,-10,56,-14);q.closePath()},c,6);if(L.pent==='tranca')for(let i=0;i<4;i++)oval(-72-i*3,28+i*26,17-i*2,17,c,6);if(L.pent==='cachos')for(const[a,b,r]of[[-66,-34,30],[66,-34,30],[-74,4,24],[74,4,24],[0,-72,36],[-38,-66,32],[38,-66,32]])oval(a,b,r,r,c,6)}
+function cabeloFrente(L){if(!L.cabelo)return;const c=L.cabelo;if(L.pent==='cachos'){for(const[a,b,r]of[[-44,-46,20],[-14,-54,21],[18,-54,21],[46,-44,20]])oval(a,b,r,r,c,0);return}forma(q=>{q.moveTo(-72,-10);q.bezierCurveTo(-84,-96,84,-96,72,-10);if(L.pent==='franja'){q.quadraticCurveTo(50,-34,0,-34);q.quadraticCurveTo(-50,-34,-72,-10)}else{q.bezierCurveTo(56,-40,20,-52,-6,-38);q.bezierCurveTo(-34,-52,-58,-40,-72,-10)}q.closePath()},c,6)}
+function chapeu(L){switch(L.chapeu){
+ case'oculos':linha([[-74,-34],[74,-34]],LN,15);linha([[-74,-34],[74,-34]],'#ffb02e',7);rr(-50,-62,100,42,18,'rgba(150,225,255,.85)',7);linha([[-30,-52],[-14,-32]],'rgba(255,255,255,.8)',6);break;
+ case'bolha':oval(0,-2,104,102,'rgba(190,230,255,.22)',8);forma(q=>q.arc(0,-2,82,3.5,4.4),null,9,'rgba(255,255,255,.75)');rr(-60,84,120,24,12,'#cfd6e4',6);break;
+ case'pelo':for(let i=0;i<13;i++){const a=2.75+i/12*3.92;oval(Math.cos(a)*84,Math.sin(a)*84-2,23,23,'#f3e6d2',5)}for(let i=0;i<13;i++){const a=2.75+i/12*3.92;oval(Math.cos(a)*84,Math.sin(a)*84-2,19,19,'#f3e6d2',0)}break;
+ case'explorador':oval(0,-38,116,20,'#a98746',7);forma(q=>{q.moveTo(-64,-42);q.bezierCurveTo(-60,-122,-14,-104,0,-98);q.bezierCurveTo(14,-104,60,-122,64,-42);q.closePath()},'#c9a662',7);rr(-64,-60,128,18,4,'#6b3f27',4);break;
+ case'bone':forma(q=>{q.moveTo(-72,-26);q.bezierCurveTo(-76,-108,76,-108,72,-26);q.closePath()},'#d23c2e',7);forma(q=>{q.moveTo(30,-36);q.quadraticCurveTo(100,-44,122,-18);q.quadraticCurveTo(70,-24,28,-22);q.closePath()},'#a82c22',6);break}}
+function voce(x,y,e,t,o={}){const L=LOOKS[o.look||R.personagem||'obra']||{};const A=POSES[o.pose||'parado'],B=POSES[o.de||o.pose||'parado'],k=suave((o.kp??1)),an=A.map((v,i)=>mix(B[i],v,k)),pele=L.pele||'#b9774a',pel2=L.pele2||'#a2643b',mo=L.roupa||'#ff8a34',mo2=L.roupa2||'#e56c1a',ca=L.calca||'#2f9aa0';const ex=o.expr||'feliz',dir=o.dir||1,res=Math.sin(t*3.2)*2.5,and=o.anda?Math.sin(t*11):0,pul=o.pula?Math.abs(Math.sin(t*8))*22:0;
  no(x,y-pul,[e*dir,e],o.rot||0,()=>{if(!o.semSombra)oval(0,2+pul,78,11,'rgba(20,10,20,.28)',0);
-  for(const s of[-1,1]){const q=and*26*s;linha([[s*24,-104],[s*25+q*.4,-58],[s*26+q,-20]],LN,49);linha([[s*24,-104],[s*25+q*.4,-58],[s*26+q,-20]],s<0?'#26858b':ca,38);rr(s*26+q-24,-32,58,32,13,'#7b4a2c',6)}
+  for(const s of[-1,1]){const q=and*26*s;linha([[s*24,-104],[s*25+q*.4,-58],[s*26+q,-20]],LN,49);linha([[s*24,-104],[s*25+q*.4,-58],[s*26+q,-20]],s<0?(L.calca2||'#26858b'):ca,38);rr(s*26+q-24,-32,58,32,13,'#7b4a2c',6)}
   if(an.length){braco(-46,-176+res,an[0],an[1],46,30,mo2,pel2)}
   forma(c=>{c.moveTo(-50,-196+res);c.bezierCurveTo(-66,-150,-60,-100,-54,-88);c.quadraticCurveTo(0,-74,54,-88);c.bezierCurveTo(60,-100,66,-150,50,-196+res);c.quadraticCurveTo(0,-214+res,-50,-196+res)},gr(-60,0,60,0,mo,mo,mo2),7);
   rr(-30,-134,60,34,10,mo2,4);linha([[-8,-192+res],[-9,-166+res]],'#fff3e0',5);linha([[9,-192+res],[10,-170+res]],'#fff3e0',5);
   const m=braco(46,-176+res,an[2],an[3],46,30,mo,pele);
   no(0,-262+res*1.4,1,(o.cab||0)+Math.sin(t*2.1)*.025,()=>{
-   oval(-70,6,14,19,pel2,6);oval(70,6,14,19,pele,6);
-   forma(c=>{c.moveTo(-70,-20);c.bezierCurveTo(-78,52,-40,74,0,74);c.bezierCurveTo(40,74,78,52,70,-20);c.bezierCurveTo(60,-80,-60,-80,-70,-20)},gradR(-20,-10,110,'#c98656',pele,pel2),7);
+   cabeloTras(L);oval(-70,6,14,19,pel2,6);oval(70,6,14,19,pele,6);
+   forma(c=>{c.moveTo(-70,-20);c.bezierCurveTo(-78,52,-40,74,0,74);c.bezierCurveTo(40,74,78,52,70,-20);c.bezierCurveTo(60,-80,-60,-80,-70,-20)},gradR(-20,-10,110,pele,pele,pel2),7);if(L.barba)forma(q=>{q.moveTo(-70,14);q.bezierCurveTo(-66,96,66,96,70,14);q.bezierCurveTo(46,42,24,30,0,32);q.bezierCurveTo(-24,30,-46,42,-70,14)},L.barba,5);cabeloFrente(L);
    const ol={tonto:.45,sono:.3,susto:1.25,bravo:.8,nojo:.6}[ex]??1,ox=o.ox??.25,oy=o.oy??0;
    if(ex==='dorme'){for(const s of[-1,1])forma(c=>c.arc(s*30,6,15,.2,2.94),null,6)}else for(const s of[-1,1])olho(s*30,2,19,{ab:ol,pisca:piscar(t),ox,oy});
    const sb={susto:-16,bravo:9,nojo:5,tonto:2}[ex]??-5,ic={bravo:.4,susto:-.25,nojo:.25,tonto:-.3}[ex]??-.08;for(const s of[-1,1])no(s*31,-27+sb*.6,1,s*ic,()=>linha([[-15,0],[15,0]],'#3a2018',9));
-   oval(6,24,9,7,'#94562f',0);for(const s of[-1,1])oval(s*50,32,12,8,'rgba(255,110,80,.35)',0);
+   oval(6,24,9,7,L.pele2||'#94562f',0);for(const s of[-1,1])oval(s*50,32,12,8,'rgba(255,110,80,.35)',0);
    if(ex==='feliz')forma(c=>{c.moveTo(-20,40);c.quadraticCurveTo(2,66,26,38);c.closePath()},'#7a1f2b',5);else if(ex==='grita'){oval(3,50,21,15+Math.abs(Math.sin(t*14))*7,'#7a1f2b',5);oval(3,58,12,7,'#ef6b77',0)}else if(ex==='susto')oval(3,50,11,14,'#7a1f2b',5);else if(ex==='nojo')forma(c=>{c.moveTo(-18,52);c.quadraticCurveTo(-8,42,2,52);c.quadraticCurveTo(12,60,22,48)},null,6);else if(ex==='tonto'||ex==='triste')forma(c=>{c.moveTo(-16,54);c.quadraticCurveTo(3,40,22,54)},null,6);else forma(c=>{c.moveTo(-13,48);c.quadraticCurveTo(4,56,20,46)},null,6);
+   if(o.look||R.personagem?(L.chapeu||L.cabelo):0){chapeu(L)}else{
    // capacete
    forma(c=>{c.moveTo(-76,-24);c.bezierCurveTo(-80,-112,80,-112,76,-24);c.closePath()},gradR(-24,-70,120,'#ffe873','#ffc81f','#eba400'),7);rr(-88,-34,176,20,10,'#ffc81f',6);rr(-11,-94,22,62,9,'#ffdc4f',5);
    oval(0,-46,17,17,'#5d6472',5);oval(0,-46,10,10,o.lanterna?'#fffbd0':'#cfd6df',0);if(o.lanterna){g.save();g.globalCompositeOperation='screen';oval(0,-46,60,60,gradR(0,-46,60,'rgba(255,250,190,.9)','rgba(255,240,150,0)'),0);g.restore()}
-   if(o.sujo){for(const[a,b,r]of[[-40,30,9],[36,-4,7],[14,44,6],[-52,-60,12],[40,-66,9]])oval(a,b,r*1.4,r,'#6d4128',0)}});
+   }if(o.sujo){for(const[a,b,r]of[[-40,30,9],[36,-4,7],[14,44,6],[-52,-60,12],[40,-66,9]])oval(a,b,r*1.4,r,'#6d4128',0)}});
   if(o.mao)no(m[0],m[1],1,0,()=>o.mao());if(an[2]<0&&an[0]<-1.5||0){}
  })}
 // Seu Tatu: o vizinho reclamão. Barriga no chão em (x,y)
