@@ -71,7 +71,10 @@ def main():
     except Exception as e:
         log(f"Envio ao Telegram falhou ({e}); o vídeo segue pronto no artifact")
     if canal:                                           # o canal 2 é separado: nunca vira o "pendente" do /postar do terror
-        telegram.enviar_mensagem(f"{canal}Este vídeo é do canal E Se Fosse Real? e sai pela fila dele (12h17 e 20h17).")
+        try:                                            # o Telegram limita mensagens seguidas (429): isso não pode derrubar o render
+            telegram.enviar_mensagem(f"{canal}Este vídeo é do canal E Se Fosse Real? e sai pela fila dele (12h17 e 20h17).")
+        except Exception as e:
+            log(f"Aviso ao Telegram falhou ({e})")
         return
     from .postar import marcar_pendente
     marcar_pendente(r["titulo"], r)

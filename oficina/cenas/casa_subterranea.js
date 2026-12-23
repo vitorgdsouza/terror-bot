@@ -69,8 +69,9 @@ function desenharMundo(cam,t){
  if(wl<PISO-3){g.save();g.beginPath();sala(g,arco);g.clip();agua(-430,430,wl,PISO,t);g.restore()}
  personagens(t,wl);
  // terra que desabou
- if(ha('cai')&&!ha('firme2')){const s=1-suave(k('arco',.5,-.55)),f=quica(k('cai',.55));if(s>0){g.save();g.beginPath();g.rect(-426,-200,852,PISO+200);g.clip();const y=mix(-300,470,f)+(1-s)*500;forma(c=>{c.moveTo(-440,PISO+60);c.lineTo(-440,y+150);c.bezierCurveTo(-300,y+40,-160,y+90,-40,y);c.bezierCurveTo(90,y-20,220,y+110,440,y+120);c.lineTo(440,PISO+60);c.closePath()},gr(0,y,0,PISO,'#99582f','#7a4428'),9);const r=rnd(8);for(let i=0;i<40;i++)oval(-400+r()*800,y+130+r()*330,8+r()*18,7+r()*12,r()>.5?'#c98a5c':'#6b3c24',4,r()*3);g.restore();if(f>.5)enterrado(t,y)}
+ if(ha('cai')&&!ha('firme2')){const s=1-suave(k('arco',.4)),f=quica(k('cai',.55));if(s>0){g.save();g.beginPath();g.rect(-426,-200,852,PISO+200);g.clip();const y=mix(-300,470,f)+(1-s)*500;forma(c=>{c.moveTo(-440,PISO+60);c.lineTo(-440,y+150);c.bezierCurveTo(-300,y+40,-160,y+90,-40,y);c.bezierCurveTo(90,y-20,220,y+110,440,y+120);c.lineTo(440,PISO+60);c.closePath()},gr(0,y,0,PISO,'#99582f','#7a4428'),9);const r=rnd(8);for(let i=0;i<40;i++)oval(-400+r()*800,y+130+r()*330,8+r()*18,7+r()*12,r()>.5?'#c98a5c':'#6b3c24',4,r()*3);g.restore();if(f>.5&&!ha('arco'))enterrado(t,y)}
   poeira(0,560,k('cai',.9,.15),14,'#c99a6b',430)}
+ if(ha('arco'))poeira(20,720,k('arco',.75),16,'#c99a6b',420);
  // escuridão + luzes
  if(nivel>.01){g.save();g.beginPath();sala(g,arco);g.clip();const lx=VX,ly=VY-300;const G=g.createRadialGradient(lx,ly,30,lx+60,ly+60,330);const m=ha('noite')||ha('escuro');G.addColorStop(0,`rgba(12,8,34,${nivel*.08})`);G.addColorStop(1,`rgba(12,8,34,${nivel})`);g.fillStyle=m?G:`rgba(12,8,34,${nivel})`;g.fillRect(-440,300,880,620);g.restore()}
  if(ha('bateria')){const p=curva([-350,520],[-160,600],[160,600],[350,520]);g.save();g.globalCompositeOperation='screen';[2,6,10,14,18,22].forEach((i,j)=>{if(k('bateria',.12,j*.09)>0){g.fillStyle=gradR(p[i][0],p[i][1]+18,150,'rgba(255,225,130,.55)','rgba(255,200,90,0)');g.fillRect(p[i][0]-150,p[i][1]-132,300,300)}});g.restore()}
