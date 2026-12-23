@@ -3,7 +3,7 @@
 > **MUDANÇA DE CONTEÚDO (Vitor, 22/12/2026): "O canal estagnou... vamos mudar o conteúdo para como os do vídeo anexado".**
 > O formato principal agora é a **Batalha Impossível** (3D em blocos, `"formato": "batalha3d"`): leia `docs/BATALHAS.md` antes de criar.
 > A segunda linha é **E Se Você Construísse?** (construção em corte, `"formato": "oficina"`): leia `docs/OFICINA.md`.
-> Não produzir mais conversas de astros nem "E se você..."; os que já estão na fila só tapam faixa sem batalha pronta.
+> **Os planetas continuam (Vitor, 23/12):** "Não podemos esquecer do que já fomos, os planetas são importantes". Grade diária: 12h17 batalha, 16h17 construção, 20h17 conversa de astros (astro famoso, pergunta de ameaça ou mudança). Os antigos "E se você..." com quadros soltos não voltam.
 
 É um canal **separado** do Você Escaparia?. As regras do terror (`docs/DIRECAO.md`) não valem aqui, e as daqui não valem lá. O Claude tem controle total de tendências e disparos neste canal, a pedido do Vitor (20/11/2026). O objetivo é monetizar antes do canal de terror.
 

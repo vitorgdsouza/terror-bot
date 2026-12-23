@@ -998,3 +998,6 @@
 - **Piloto:** esfr_101 "E se você morasse debaixo da terra?", run 51216699601: 88,3 s, Whisper 97%, no Telegram do Vitor. Fila: qua 23/12 às 16h17, logo depois da batalha das 12h17.
 - **Identidade:** logo e banner novos entregues ao Vitor (`assets/identidade/esfr_*_v3`), ele troca à mão.
 - **Medir:** comparar os dois pilotos (views em 4 h, % assistida, comentários). O de construção é mais longo: olhar em que segundo a retenção cai.
+
+## Qua 23/12 08h25 · Grade nova aprovada pelo Vitor
+- **Por dia: 1 batalha (12h17) + 1 construção (16h17) + 1 conversa de astros (20h17).** "Os planetas são importantes." A fila sai na ordem dos itens: manter sempre batalha, construção, planetas, repetindo. Se uma faixa falhar ou a ordem desencontrar, reordenar a fila.
