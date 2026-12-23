@@ -1576,3 +1576,10 @@
 - **Publicador:** faixas de hoje já agendadas (Fita da Porta 1995 11h47; Protocolo da Campainha 18h47). Fila com 6 itens, cobre qui 24 a sáb 26/12 (Escada + Missa do Galo; Parede + Fita de Natal; Porão + Gata). Alternância certa. Sem roteiro pendente ou aprovado sem render.
 - **Mesa do Gerente:** sem mudança (nada novo entrou na fila nesta rodada). **Telegram:** não precisou.
 - **Para a rodada das 07h23 de amanhã:** segue o plano da manhã (agendar Escada e Missa do Galo cedo; produzir dom 27/12, isca + protocolo com gato; ver Porta e Campainha; cadastrar `esp_porao_caixas` se o Vitor mandar).
+
+## 23/12 (15h53): rodada de produção (Revisor + Publicador)
+- **Revisor:** nenhum render novo de terror. O último run de terror do `refazer-video.yml` segue sendo a Fita do Porão 1990 (run 51324309458, na fila como nº 105); os seguintes (12h49 e 13h25 UTC) são do outro canal e não mexi neles. Nada rodando. Os roteiros "renderizado" antigos já têm vídeo na fila ou foram substituídos; o nº 29 (longo) segue "renderizando" só no registro (saiu em 11/12).
+- **Vetos do Vitor:** nenhum (nada com status "refazer").
+- **Publicador:** fila com 6 itens, cobre qui 24 a sáb 26/12 (Escada + Missa do Galo; Parede + Fita de Natal; Porão + Gata). Alternância certa. Sem roteiro pendente ou aprovado sem render.
+- **Mesa do Gerente:** sem mudança (nada novo entrou na fila). **Telegram:** não precisou.
+- **Para a rodada das 07h23 de amanhã:** segue o plano (agendar Escada e Missa do Galo cedo; produzir dom 27/12, isca + protocolo com gato; ver Porta e Campainha; cadastrar `esp_porao_caixas` se o Vitor mandar).
