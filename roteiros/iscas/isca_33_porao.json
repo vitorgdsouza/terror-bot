@@ -26,7 +26,7 @@
     "#terror",
     "#gato"
   ],
-  "resumo": "Isca VHS para sáb 26/12 11h47, pauta 23/12 opção A; avulsa, sem selo de sequência e sem hora no título. Puxa a história das 18h47 (A gata não quis entrar). 1º quadro: porão com a gata eriçada no pé da escada (direita) e o Abismo de pé no escuro do fundo (esquerda, encarando, longe): ameaça visível no 1º quadro; carimbo em uma linha DEZ 26 1990 - 23:40. O pai (boneco adulto, sem nome) guarda as caixas de enfeite; ao empilhar uma, ouve outra lá no fundo; close nas caixas tremendo 'no mesmo ritmo dele'. A gata recua e sobe a escada correndo, ilesa (nunca tocada). Susto: o Abismo espiando entre os lençóis do porão (porao_duarte), 'aí a fita pegou quem empilhava'. Virada na imagem: 23:58, o pai já subiu e a pilha de caixas cresce. Fecho: TV chiando, 'Quem ajudou o pai?' + HOJE 18H47. Ajuste da pauta: o banco não tem a mão saindo do escuro nem cena especial de porão; as especiais livres (esp_pele_corredor) ficam para a história do mesmo dia e esp_assobiador/esp_passageiro/esp_stu_tunel não cabem no porão. O susto usa a ameaça do motor (espiando), como na Parede. Cenários: porao 3x (1, 4, 8; nunca seguidas), farmacia_deposito 2x como o canto de caixas (sem nada de farmácia à vista), porao_duarte 2x, escada 1x, tv_estatica2 1x. Verbo novo 'travar'; sem 'respira', sem Natal no título. 9 cenas, 50 palavras, ritmo 1.55, alvo ~22 s. Quadros de prova locais conferidos. Roteirista 23/12, refação 1 (render 51311054703, 22 s, voz 98%): a busca do ambiente do porão ('basement ambience dark drone') trouxe 'Outside an urban rave' (música de festa) e 'cardboard box drop' trouxe 'Box_Shatter' (vidro quebrando); 'angry cat hiss growl' trouxe 'Hiss Roar'. Trocados por sons do cache: ambiente 'dark horror drone low rumble' nas cenas de porão, 'drawer slam' (mexendo em caixas) nas caixas, 'cat hiss angry', 'tv static white noise'.",
+  "resumo": "Isca VHS para sáb 26/12 11h47, pauta 23/12 opção A; avulsa, sem selo de sequência e sem hora no título. Puxa a história das 18h47 (A gata não quis entrar). 1º quadro: porão com a gata eriçada no pé da escada (direita) e o Abismo de pé no escuro do fundo (esquerda, encarando, longe): ameaça visível no 1º quadro; carimbo em uma linha DEZ 26 1990 - 23:40. O pai (boneco adulto, sem nome) guarda as caixas de enfeite; ao empilhar uma, ouve outra lá no fundo; close nas caixas tremendo 'no mesmo ritmo dele'. A gata recua e sobe a escada correndo, ilesa (nunca tocada). Susto: o Abismo espiando entre os lençóis do porão (porao_duarte), 'aí a fita pegou quem empilhava'. Virada na imagem: 23:58, o pai já subiu e a pilha de caixas cresce. Fecho: TV chiando, 'Quem ajudou o pai?' + HOJE 18H47. Ajuste da pauta: o banco não tem a mão saindo do escuro nem cena especial de porão; as especiais livres (esp_pele_corredor) ficam para a história do mesmo dia e esp_assobiador/esp_passageiro/esp_stu_tunel não cabem no porão. O susto usa a ameaça do motor (espiando), como na Parede. Cenários: porao 3x (1, 4, 8; nunca seguidas), farmacia_deposito 2x como o canto de caixas (sem nada de farmácia à vista), porao_duarte 2x, escada 1x, tv_estatica2 1x. Verbo novo 'travar'; sem 'respira', sem Natal no título. 9 cenas, 50 palavras, ritmo 1.55, alvo ~22 s. Quadros de prova locais conferidos. Roteirista 23/12, refação 1 (render 51311054703, 22 s, voz 98%): a busca do ambiente do porão ('basement ambience dark drone') trouxe 'Outside an urban rave' (música de festa) e 'cardboard box drop' trouxe 'Box_Shatter' (vidro quebrando); 'angry cat hiss growl' trouxe 'Hiss Roar'. Trocados por sons do cache: ambiente 'dark horror drone low rumble' nas cenas de porão, 'drawer slam' (mexendo em caixas) nas caixas, 'cat hiss angry', 'tv static white noise'. Revisor 23/12, refação (render 51312489643, 22 s, voz 96%): reprovado porque o Abismo saía só como silhueta escura (o rosto só revela com 'encarando'/'aproximando'/'perto' no último terço): no 1º quadro ficava invisível no canto escuro (esquerda) e o susto 'espiando' era um vulto preto quase invisível; e o pai agachado pegava no vento com a legenda em cima da cabeça. Correção: silhueta à direita, contra a parede iluminada perto da escada (lê no 1º quadro); susto com o Abismo 'encarando' à direita entre os lençóis (rosto revelado); pai de costas ao lado da pilha de caixas, legenda no alto. Quadros de prova locais conferidos.",
   "cenas": [
     {
       "narracao": "A gata travou no degrau do porão.",
@@ -40,7 +40,7 @@
       "ameaca": {
         "tipo": "abismo",
         "acao": "encarando",
-        "posicao": "esquerda",
+        "posicao": "direita",
         "tamanho": "longe"
       },
       "camera": "parada",
@@ -60,7 +60,7 @@
       "narracao": "O pai guardava os enfeites.",
       "cenario": "farmacia_deposito",
       "personagem": {
-        "pose": "agachado",
+        "pose": "costas",
         "acao": "parado",
         "posicao": "esquerda",
         "tamanho": "medio"
@@ -77,7 +77,8 @@
           "drawer slam"
         ],
         "palavra": "enfeites"
-      }
+      },
+      "legenda_y": 0.3
     },
     {
       "narracao": "Empilhou uma. Lá no fundo, outra.",
@@ -171,7 +172,7 @@
       "personagem": null,
       "ameaca": {
         "tipo": "abismo",
-        "acao": "espiando",
+        "acao": "encarando",
         "posicao": "direita",
         "tamanho": "medio"
       },
