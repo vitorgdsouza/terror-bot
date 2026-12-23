@@ -1002,4 +1002,5 @@
 ## Qua 23/12 08h25 · Grade nova aprovada pelo Vitor
 - **Por dia: 1 batalha (12h17) + 1 construção (16h17) + 1 conversa de astros (20h17).** "Os planetas são importantes." A fila sai na ordem dos itens: manter sempre batalha, construção, planetas, repetindo. Se uma faixa falhar ou a ordem desencontrar, reordenar a fila.
 - **Regra nova do Vitor para as construções (23/12 08h23):** "têm que ser dinâmicas, mudando ambientes, personagens, tarefas". Tabela de 8 mundos e 7 personagens em `docs/OFICINA.md`. O próximo NÃO pode ser no subsolo, nem com o capacete amarelo, nem uma casa.
-- **08h30:** a construção "pizzaria no fundo do mar" (esfr_102, mergulhadora e polvo) está sendo feita na conversa com o Vitor. A rotina das 9h41 NÃO deve fazê-la: escolha outro mundo da tabela.
+- **08h30:** a construção "pizzaria no fundo do mar" (esfr_102, mergulhadora e polvo) FICOU PRONTA (run 51321845273, 84 s, Whisper 98%), marcada para qui 24/12 às 16h17 com nao_antes. A rotina das 9h41 NÃO deve fazê-la: escolha outro mundo da tabela.
+- **Falta para qui 24/12:** a batalha das 12h17 (a rotina das 9h41 faz) e a conversa de astros das 20h17 (já há prontas: Sirius, Sol engolir, segunda Lua, Netuno). **Render:** desde hoje cada canal tem a sua fila no `refazer-video.yml`; ainda é um por vez dentro do canal.

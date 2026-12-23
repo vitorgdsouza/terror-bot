@@ -19,7 +19,7 @@ permissions:
 
 
 concurrency:                 # um render por vez: em paralelo estoura a cota da voz e cai na voz reserva
-  group: video
+  group: video-${{ startsWith(github.event.inputs.roteiro, 'roteiros/esfr/') && 'esfr' || 'terror' }}   # um por canal: cada canal tem a sua cota de voz
   cancel-in-progress: false
 
 jobs:
