@@ -26,7 +26,7 @@
     "#terror",
     "#gato"
   ],
-  "resumo": "História VHS avulsa (sem selo de série) para sáb 26/12 18h47; pauta 23/12 opção 1. 1º quadro: casa_fora em close (foco) com a gata eriçada na calçada e o Abismo já na janela acesa (na_janela) + carimbo em uma linha DEZ 26 1996 - 22:10; 1ª frase é o conflito: 'A gata não quis entrar em casa.' Promessa paga até ~10 s: a mãe (narradora, boneco mulher) entra mesmo assim; a filmadora da sala gravou os dois dias fora (REW). Na fita: alguém de pé na sala no escuro (Abismo encarando, longe), a TV ligando sozinha, um prato lavado na pia, alguém passando no fundo do corredor, a cama remexida. FF até hoje: ele ouviu a nossa chave e correu pro fundo do corredor. Susto: esp_pele_corredor (livre desde 19/12), 'Ele nunca saiu de casa.' + close no olho 'Estava ali. A três passos da TV.' A mãe sai correndo; lá fora a gata pula no colo dela, ilesa (nunca tocada, ficou fora o tempo todo). Fecho volta à casa com o vulto na janela (loop com o 1º quadro), 22:14, e 'A fita ainda está gravando. Você entraria?'. Ajustes da pauta: o banco não tem família na porta nem filha; a gata fica com a narradora. O vulto do 1º quadro está na janela acesa (a porta de casa_fora não tem vidro). Gato só desenha no chão do cenário: por isso 'travou na calçada' em vez de capacho. Lucas e farmácia fora. Cenários: casa_fora 3x (1, 2, 17), porta_entrada 3x (3, 11, 15), sala 2x, corredor 2x, esp_pele_corredor 2x seguidas, tv_estatica 1x, tv_estatica2 2x, pia_detalhe, quarto, rua 1x. Título abre no gato com verbo novo 'não querer entrar', sem Natal e sem hora. 18 cenas. Quadros de prova locais conferidos (sala com o Abismo de pé, não agachado).",
+  "resumo": "História VHS avulsa (sem selo de série) para sáb 26/12 18h47; pauta 23/12 opção 1. 1º quadro: casa_fora em close (foco) com a gata eriçada na calçada e o Abismo já na janela acesa (na_janela) + carimbo em uma linha DEZ 26 1996 - 22:10; 1ª frase é o conflito: 'A gata não quis entrar em casa.' Promessa paga até ~10 s: a mãe (narradora, boneco mulher) entra mesmo assim; a filmadora da sala gravou os dois dias fora (REW). Na fita: alguém de pé na sala no escuro (Abismo encarando, longe), a TV ligando sozinha, um prato lavado na pia, alguém passando no fundo do corredor, a cama remexida. FF até hoje: ele ouviu a nossa chave e correu pro fundo do corredor. Susto: esp_pele_corredor (livre desde 19/12), 'Ele nunca saiu de casa.' + close no olho 'Estava ali. A três passos da TV.' A mãe sai correndo; lá fora a gata pula no colo dela, ilesa (nunca tocada, ficou fora o tempo todo). Fecho volta à casa com o vulto na janela (loop com o 1º quadro), 22:14, e 'A fita ainda está gravando. Você entraria?'. Ajustes da pauta: o banco não tem família na porta nem filha; a gata fica com a narradora. O vulto do 1º quadro está na janela acesa (a porta de casa_fora não tem vidro). Gato só desenha no chão do cenário: por isso 'travou na calçada' em vez de capacho. Lucas e farmácia fora. Cenários: casa_fora 3x (1, 2, 17), porta_entrada 3x (3, 11, 15), sala 2x, corredor 2x, esp_pele_corredor 2x seguidas, tv_estatica 1x, tv_estatica2 2x, pia_detalhe, quarto, rua 1x. Título abre no gato com verbo novo 'não querer entrar', sem Natal e sem hora. 18 cenas. Quadros de prova locais conferidos (sala com o Abismo de pé, não agachado). Sons: só buscas que já estão no cache (data/sons), para não cair em música/voz da busca nova (lição da isca do Porão no mesmo dia); ambiente da porta e da rua fixado no cache.",
   "cenas": [
     {
       "narracao": "A gata não quis entrar em casa.",
@@ -49,8 +49,7 @@
       "thumb": true,
       "som": {
         "busca": [
-          "angry cat hiss growl",
-          "cat hissing"
+          "cat hiss angry"
         ],
         "palavra": "entrar"
       },
@@ -74,7 +73,7 @@
       "efeito": "luz_piscando",
       "som": {
         "busca": [
-          "cat hissing"
+          "cat hiss angry"
         ],
         "palavra": "Travou"
       },
@@ -106,7 +105,8 @@
           "door creak open slow"
         ],
         "palavra": "entrou"
-      }
+      },
+      "ambiente": "quiet house night ambience"
     },
     {
       "narracao": "A filmadora da sala gravou tudo.",
@@ -117,8 +117,7 @@
       "texto_tela": "<< REW",
       "som": {
         "busca": [
-          "vcr rewind",
-          "vhs tape static"
+          "tv static white noise"
         ],
         "palavra": "gravou"
       }
@@ -188,7 +187,7 @@
       ],
       "som": {
         "busca": [
-          "water dripping sink"
+          "bathroom dripping water ambience"
         ],
         "palavra": "prato"
       }
@@ -238,7 +237,7 @@
       ],
       "som": {
         "busca": [
-          "bed creak"
+          "footsteps wooden floor slow"
         ],
         "palavra": "cama"
       }
@@ -252,8 +251,7 @@
       "texto_tela": ">> FF",
       "som": {
         "busca": [
-          "vcr fast forward",
-          "vhs tape static"
+          "tv static white noise"
         ],
         "palavra": "Adiantei"
       }
@@ -279,10 +277,11 @@
       ],
       "som": {
         "busca": [
-          "keys unlocking door"
+          "door creak open slow"
         ],
         "palavra": "chave"
-      }
+      },
+      "ambiente": "quiet house night ambience"
     },
     {
       "narracao": "E correu pro fundo do corredor.",
@@ -331,7 +330,7 @@
       "plano_unico": true,
       "som": {
         "busca": [
-          "low eerie drone"
+          "dark horror drone low rumble"
         ],
         "palavra": "três"
       }
@@ -349,10 +348,11 @@
       "efeito": "tremor",
       "som": {
         "busca": [
-          "door slam"
+          "running footsteps wooden floor"
         ],
         "palavra": "Saí"
-      }
+      },
+      "ambiente": "quiet house night ambience"
     },
     {
       "narracao": "Lá fora, a gata pulou no meu colo.",
@@ -366,10 +366,11 @@
       "camera": "zoom_in",
       "som": {
         "busca": [
-          "cat purring"
+          "cat meow"
         ],
         "palavra": "colo"
-      }
+      },
+      "ambiente": "night crickets suburban ambience"
     },
     {
       "narracao": "Ela está bem. Ela sabia.",
@@ -391,7 +392,7 @@
       ],
       "som": {
         "busca": [
-          "low eerie drone"
+          "dark horror drone low rumble"
         ],
         "palavra": "sabia"
       },
@@ -412,7 +413,6 @@
       "texto_tela": "REC | VOCÊ ENTRARIA?",
       "som": {
         "busca": [
-          "vhs tape static",
           "tv static white noise"
         ],
         "palavra": "entraria"
