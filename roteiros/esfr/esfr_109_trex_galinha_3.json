@@ -1,0 +1,384 @@
+{
+ "formato": "batalha3d",
+ "tipo": "batalha",
+ "serie": "Batalha Impossível",
+ "canal": "esfr",
+ "voz": "Puck",
+ "clima": "locutor",
+ "ritmo": 1.08,
+ "tomadas": 3,
+ "titulo": "A galinha contra a mãe T-Rex: parte 3",
+ "titulo_youtube": "A MÃE T-REX veio BUSCAR o FILHOTE da GALINHA 😱🥚 PARTE 3 #shorts",
+ "thumb_arte": "trex_galinha_3",
+ "thumb_texto": "PARTE 3|A MÃE T-REX",
+ "legenda_post": "PARTE 3! Vocês votaram e o filhote FICA. 🦖💛 E o plano veio dos comentários: galinhas em formação e raio de fedor!\n\nE o GALO TITÃ, também ideia de vocês: AMIGO ou INIMIGO? 👇 O voto decide a PARTE 4.\n\n🔬 É real: aves e jacarés, os parentes vivos mais próximos dos dinossauros, cuidam dos filhotes. Os cientistas acham que muitos dinossauros também cuidavam (Museu de História Natural de Londres).\n\nAnimação original feita em 3D. #trex #dinossauro #galinha #batalha #parte3 #animacao #shorts #ese",
+ "ambiente": "fazenda",
+ "prazo_h": 24,
+ "inimigo": {
+  "bicho": "trex",
+  "na_tela": 10000
+ },
+ "heroi": {
+  "bicho": "galinha",
+  "visual": {
+   "chapeu": "panela"
+  }
+ },
+ "textos": {
+  "bando": "GALINHAS",
+  "aliado": "GALINHA",
+  "aliados": "GALINHAS"
+ },
+ "thumb_cena": 4,
+ "cenas": [
+  {
+   "narracao": "A mãe T-Rex veio buscar o filhote. E a Jurema disse: não!",
+   "plano": "mae",
+   "surge": -1.1,
+   "sem_legenda": true,
+   "titulo": [
+    {
+     "t": "1 MÃE T-REX",
+     "am": 1,
+     "tam": 130,
+     "quando": 0,
+     "y": 230
+    },
+    {
+     "t": "VS",
+     "vs": 1,
+     "quando": 0.35,
+     "y": 345
+    },
+    {
+     "t": "1 GALINHA",
+     "tam": 130,
+     "quando": 0.6,
+     "y": 460
+    },
+    {
+     "t": "PARTE 3",
+     "vs": 1,
+     "quando": "Jurema",
+     "y": 590
+    }
+   ],
+   "sons": [
+    {
+     "som": "rugido",
+     "quando": 0.3,
+     "vol": 0.9
+    },
+    {
+     "som": "pancada",
+     "quando": 0.1,
+     "vol": 1
+    },
+    {
+     "som": "cacarejo",
+     "quando": "não",
+     "vol": 0.8
+    }
+   ]
+  },
+  {
+   "narracao": "Foram vocês que votaram: o filhote fica! E a mãe não gostou nada.",
+   "plano": "brava",
+   "ruge": "gostou",
+   "destaque": [
+    "fica",
+    "nada"
+   ],
+   "sons": [
+    {
+     "som": "sino",
+     "quando": "fica",
+     "vol": 0.5
+    },
+    {
+     "som": "rugido",
+     "quando": "gostou",
+     "vol": 1.1
+    }
+   ]
+  },
+  {
+   "narracao": "Aí um de vocês mandou o plano: galinhas em formação, soltando raio de fedor!",
+   "plano": "heroi_frente",
+   "atua": "brava",
+   "destaque": [
+    "raio",
+    "fedor"
+   ],
+   "cartao": {
+    "de": "UM DE VOCÊS",
+    "t": "FORMAÇÃO E RAIO DE FEDOR!",
+    "quando": "plano",
+    "parte": 99,
+    "rod": "♥ DIRETO DOS COMENTÁRIOS"
+   },
+   "sons": [
+    {
+     "som": "sino",
+     "quando": "plano",
+     "vol": 0.5
+    }
+   ]
+  },
+  {
+   "narracao": "Vermelha! Azul! Amarela! Rosa! E... Jurema, com a panela!",
+   "plano": "esquadrao",
+   "entram": [
+    "Vermelha",
+    "Azul",
+    "Amarela",
+    "Rosa"
+   ],
+   "jurema": "Jurema",
+   "destaque": [
+    "Jurema",
+    "panela"
+   ],
+   "sons": [
+    {
+     "som": "pancada",
+     "quando": "Vermelha",
+     "vol": 0.6
+    },
+    {
+     "som": "pancada",
+     "quando": "Azul",
+     "vol": 0.6
+    },
+    {
+     "som": "pancada",
+     "quando": "Amarela",
+     "vol": 0.6
+    },
+    {
+     "som": "pancada",
+     "quando": "Rosa",
+     "vol": 0.6
+    },
+    {
+     "som": "cacarejo",
+     "quando": "Jurema",
+     "vol": 0.9
+    },
+    {
+     "som": "sino",
+     "quando": "panela",
+     "vol": 0.6
+    }
+   ],
+   "leg_y": 1450
+  },
+  {
+   "narracao": "Esquadrão... fedor!",
+   "plano": "raio",
+   "lanca": "fedor",
+   "sem_legenda": true,
+   "pausa_extra": 2.2,
+   "titulo": [
+    {
+     "t": "RAIO DE FEDOR!",
+     "am": 1,
+     "tam": 150,
+     "quando": "fedor",
+     "y": 300
+    }
+   ],
+   "sons": [
+    {
+     "som": "assobio",
+     "quando": "fedor",
+     "vol": 0.8
+    },
+    {
+     "som": "explosao",
+     "quando": 1.6,
+     "vol": 1
+    },
+    {
+     "som": "bolhas",
+     "quando": 1.9,
+     "vol": 0.6
+    }
+   ]
+  },
+  {
+   "narracao": "Ela tossiu. Ela chorou. E continuou ali! Porque mãe é mãe.",
+   "plano": "brava",
+   "ruge": "continuou",
+   "destaque": [
+    "continuou",
+    "mãe"
+   ],
+   "sons": [
+    {
+     "som": "rugido",
+     "quando": "continuou",
+     "vol": 0.8
+    }
+   ]
+  },
+  {
+   "narracao": "E isso é sério: galinha e jacaré, parentes vivos dos dinossauros, também defendem os filhotes!",
+   "plano": "heroi_lado",
+   "atua": "brava",
+   "destaque": [
+    "defendem",
+    "filhotes"
+   ],
+   "fato": {
+    "t": "ELES CUIDAM DOS FILHOTES",
+    "quando": "parentes"
+   },
+   "sons": [
+    {
+     "som": "sino",
+     "quando": "parentes",
+     "vol": 0.4
+    }
+   ]
+  },
+  {
+   "narracao": "Foi aí que o filhote entrou no meio. Olhou pra uma... olhou pra outra... e abraçou as duas!",
+   "plano": "meio",
+   "entra": "entrou",
+   "vira": "outra",
+   "coracoes": "abraçou",
+   "pausa_extra": 0.4,
+   "destaque": [
+    "filhote",
+    "duas"
+   ],
+   "sons": [
+    {
+     "som": "sino",
+     "quando": "entrou",
+     "vol": 0.5
+    },
+    {
+     "som": "festa",
+     "quando": "abraçou",
+     "vol": 0.5
+    }
+   ]
+  },
+  {
+   "narracao": "E a mãe T-Rex... mudou de lado! Agora são dois T-Rex no time da Jurema.",
+   "plano": "familia",
+   "senta": "mudou",
+   "pausa_extra": 0.5,
+   "destaque": [
+    "mudou",
+    "dois"
+   ],
+   "titulo": [
+    {
+     "t": "+2 T-REX!",
+     "am": 1,
+     "tam": 190,
+     "quando": "dois",
+     "y": 300
+    }
+   ],
+   "sons": [
+    {
+     "som": "pancada",
+     "quando": "mudou",
+     "vol": 1.2
+    },
+    {
+     "som": "festa",
+     "quando": "dois",
+     "vol": 0.8
+    }
+   ],
+   "leg_y": 1560
+  },
+  {
+   "narracao": "Só que o cheiro acordou alguém. Alguém... com crista.",
+   "plano": "galo",
+   "surge": "crista",
+   "canta": 99,
+   "pausa_extra": 1.0,
+   "destaque": [
+    "acordou",
+    "crista"
+   ],
+   "sons": [
+    {
+     "som": "explosao",
+     "quando": "crista",
+     "vol": 0.7
+    },
+    {
+     "som": "pancada",
+     "quando": "crista",
+     "vol": 1.2
+    }
+   ]
+  },
+  {
+   "narracao": "O galo titã! Ele é amigo, ou inimigo? Vocês decidem a parte 4!",
+   "plano": "galo",
+   "canta": "titã",
+   "treme": "galo",
+   "destaque": [
+    "titã",
+    "amigo",
+    "inimigo"
+   ],
+   "baloes": [
+    {
+     "t": "AMIGO!",
+     "quando": "amigo"
+    },
+    {
+     "t": "INIMIGO!",
+     "quando": "inimigo"
+    }
+   ],
+   "faixa": "AMIGO OU INIMIGO?",
+   "faixa_y": 250,
+   "sons": [
+    {
+     "som": "cacarejo",
+     "quando": "galo",
+     "vol": 1.2
+    },
+    {
+     "som": "rugido",
+     "quando": "titã",
+     "vol": 0.5
+    }
+   ]
+  }
+ ],
+ "thumb_plano": {
+  "plano": "mae",
+  "surge": -3
+ },
+ "thumb_momento": 0.6,
+ "thumb_titulo": [
+  {
+   "t": "PARTE 3",
+   "vs": 1,
+   "y": 170
+  },
+  {
+   "t": "DEVOLVE MEU",
+   "tam": 140,
+   "y": 300
+  },
+  {
+   "t": "FILHOTE!",
+   "am": 1,
+   "tam": 180,
+   "y": 450
+  }
+ ],
+ "bando_inicial": 616
+}
