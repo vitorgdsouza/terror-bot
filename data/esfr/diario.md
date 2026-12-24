@@ -1024,3 +1024,6 @@
 - **Números do T-Rex parte 1 em 20 h:** 1.400 views, 59 curtidas, 34 comentários (18 do público, o resto são as respostas do canal). Canal: 398 -> 447 inscritos (+49 em ~23 h; a média da semana era 18 por dia). Comentário mais curtido (3): bomba de ovos podres.
 - **Casa debaixo da terra:** 1.130 em 16 h, 22 curtidas, 0 comentários. **Lua de costas:** 1.079 em 12 h, 42 curtidas.
 - A leitura de comentários pela API falha (o token do canal não tem permissão). Dá para ler na página pública `watch?v=<id>` com o navegador.
+- **PARTE 2 AGENDADA** para hoje 12h17 (esfr_105, run 51578049994, 54,6 s, Whisper 89%). O `esfr-agendar-auto.yml` foi religado. Hoje: 16h17 pizzaria, 20h17 Sirius. Sex 25/12: lobos vs bode 12h17, sorveteria 16h17, Sol engolir 20h17.
+- **PARTE 3 depende do voto nos comentários da parte 2: DEVOLVE ou FICA com o filhote.** Contar os votos na página pública (fora as respostas do canal), usar o resultado real. O placar da parte 2 foi 59 curtidas + 34 comentários x2 + 49 inscritos do canal x10 = 617.
+- **Motor 3D, planos novos:** chegada, exercitos, nariz, ninho, bomba, nojo, fuga, filhote, mae; campos `conta`, `coracoes`, `faixa_y`; sons explosao, assobio, festa.
