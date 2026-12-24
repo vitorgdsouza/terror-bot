@@ -1583,3 +1583,28 @@
 - **Publicador:** fila com 6 itens, cobre qui 24 a sáb 26/12 (Escada + Missa do Galo; Parede + Fita de Natal; Porão + Gata). Alternância certa. Sem roteiro pendente ou aprovado sem render.
 - **Mesa do Gerente:** sem mudança (nada novo entrou na fila). **Telegram:** não precisou.
 - **Para a rodada das 07h23 de amanhã:** segue o plano (agendar Escada e Missa do Galo cedo; produzir dom 27/12, isca + protocolo com gato; ver Porta e Campainha; cadastrar `esp_porao_caixas` se o Vitor mandar).
+
+## 24/12 (07h23): rodada da manhã da equipe (modo autônomo)
+- **Vetos do Vitor:** nenhum (nada com status "refazer").
+- **Faixas de hoje:** a Fita da Escada 1993 já tinha sido agendada pelo cron da madrugada (11h47). `agendar` tarde (run 51565024386) → **A Fita da Missa do Galo, 1989** às 18h47 (y3OsZb3G7jk).
+- **Analista** (subagente; relatório run 51565164495, que saiu "failure" só porque o aviso do Telegram perdeu a conexão; o run das 06h44 só fez thumbs): pauta em `data/pauta/2026-12-24.md`. Canal com **31.710 views (+276) e 102 inscritos (+7, melhor dia do mês)**.
+  - **Protocolo da Campainha: 727 views em ~13 h**, rumo ao teto de ~1.000; provável fonte dos +7 inscritos.
+  - **Fita da Porta 1995: 15 views em ~20 h, a pior isca do canal.** Hipótese: mesmo gancho do principal do dia ("a campainha tocou duas vezes") e 4º vídeo de campainha.
+  - Pisca-Pisca 1.079 (54,5% assistido, 3 inscritos; perde 40% entre 5 e 14 s). Telefone 227, Véspera 1998 101, Embrulho 286. Iscas de dezembro não passam de 300; as de novembro, com título curto de impossibilidade, fizeram 1.170–1.307.
+- **Roteirista** (subagente, skills video-making e protocolo-analog-horror):
+  - nº 107 `roteiros/iscas/isca_34_garagem_fita.json`, **Fita da Garagem 1996** (dom 27/12 11h47): DEZ 27 1996 - 22:10; quatro voltam de viagem, a fita mostra cinco; `esp_passageiro` no retrovisor; virada "a câmera foi atrás"; "quem filmou?". Gancho diferente do protocolo do dia.
+  - nº 108 `roteiros/protocolo_16_quarto_hospedes.json`, **Protocolo do Quarto de Hóspedes** (dom 27/12 18h47): "Se o seu gato recuar da porta do quarto de hóspedes... não arrume a cama" (verbo novo: recuar); 3 regras + "não olhe pra cima"; `esp_abismo_teto` no susto; gato ileso.
+- **Revisor** (subagente): os dois PASSARAM na refação 1.
+  - Garagem: 1º render (run 51566697072) com 25,2 s e cena 4 sem som ambiente; ritmo 1.55 → 1.7 e grilos do cache. Final: run 51568917808, 24 s, voz 100%.
+  - Quarto de Hóspedes: 1º render (run 51567635036) trouxe de novo o sussurro "Phantoms' Whispers" (risco de inglês); trocado por arranhão do cache. Final: run 51570067369, 45 s, voz 97%.
+  - Coordenação conferiu as duas folhas: carimbo legível, ameaça no 1º quadro, susto especial, gato ileso.
+- **Publicador:** vídeos nº 109 (Garagem) e nº 110 (Quarto de Hóspedes) propostos e aprovados. **Fila com 6 itens, cobre sex 25 a dom 27/12:** Parede + Fita de Natal; Porão + Gata; Garagem + Quarto de Hóspedes. Alternância certa (sáb história → dom protocolo).
+- **Diretor de Arte:** sem imagem faltando. `esp_porao_caixas` ainda não chegou.
+- **Mesa do Gerente:** 3 linhas novas no Histórico (roteiros nº 107/108, vídeos nº 109 e 110).
+- **Aviso no Telegram:** não mandado (sem faixa vazia, sem problema).
+- **Ressalvas:** isca no limite de cima (24 s; a voz sai lenta mesmo com ritmo 1.7); na cena 4 da isca o carimbo passa sobre as costas da gata; `esp_abismo_teto` tem fundo de túnel num protocolo de quarto (já usado assim em Ralo, Guarda-roupa e Janela); patas do gato sob a legenda no 1º quadro do protocolo. Ninguém ouviu os MP4.
+- **Aprendizados:**
+  - Isca e principal do mesmo dia com ganchos diferentes (objeto, lugar, som): a Porta repetiu a Campainha e fez 15 contra 727.
+  - Busca "creepy whisper" sempre traz "Phantoms' Whispers": não usar; prefira os sons do cache.
+  - Isca de ~54 palavras passa de 24 s: mire em ~45 palavras.
+- **Para a rodada das 07h23 de amanhã:** 1) agendar Parede (manhã) e Fita de Natal (tarde) cedo; 2) produzir **seg 28/12** (isca + história; título curto de impossibilidade na isca, sem "Natal" e sem hora na frente); 3) ver Escada e Missa do Galo; 4) cadastrar `esp_porao_caixas` se o Vitor mandar.
