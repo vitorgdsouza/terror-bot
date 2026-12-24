@@ -1039,3 +1039,7 @@
 - **Fila: 9** (hoje: pizzaria 16h17, Sirius 20h17; sex: lobos vs bode 12h17, sorveteria 16h17, Sol engolir 20h17; sáb: **leões vs pinguim** 12h17, **horta na Lua** 16h17, segunda Lua 20h17; depois Netuno). Hoje fecha com 3 (T-Rex 2, pizzaria, Sirius).
 - **Próximas:** construção de dom 27 (mundos livres da tabela: gelo da Antártida, ilha de lixo, copa da árvore, vulcão extinto; não repetir astronauta nem robô); batalha de dom 27 = parte 2 dos lobos (se houver comentários) ou parte 3 do T-Rex; conversa de astros nova (sobram só segunda Lua e Netuno): Saturno está perdendo os anéis?, sem tema de Natal.
 - 24/12 16h03: pizzaria no fundo do mar agendada para 16h17 (run 51649400710, id mDHv0XHI3PA, Subiu, Agendado, thumb ok). Hoje: 2 de 3 (falta Sirius 20h17). Fila com 8. Obs.: a reserva automática das 14h07 (esfr-agendar-auto) não rodou hoje; a última execução dele foi 00h12.
+
+## Qui 24/12 17h30 · Pedidos do Vitor para sex 25/12
+- **Construção especial de Natal (esfr_108, Papai Noel entra pela chaminé)** para 25/12 às 16h17: em produção na conversa com ele. A sorveteria passa para depois.
+- **Faixa extra (18h17)** para a continuação da Jurema (parte 3) sair no mesmo dia dos lobos vs bode (12h17). Em produção na conversa. As rotinas NÃO devem fazer a parte 3.
