@@ -267,6 +267,18 @@ def _sfx(nome):
         ph = 2 * np.pi * np.cumsum(f) / SR
         s = sum(np.sin(k * ph) / k for k in range(1, 8)) * (.6 + .4 * np.sin(2 * np.pi * 23 * x))
         return s * np.sin(np.pi * np.clip(x / .75, 0, 1)) ** .5 * .35
+    if nome == "explosao":
+        x = t(2.0)
+        n = np.convolve(_ruido(2.0, 41), np.ones(60) / 8, "same")
+        return np.tanh(2.2 * (np.sin(2 * np.pi * (30 * x + 9 * (1 - np.exp(-9 * x)))) + n)) * np.exp(-2.3 * x) * .9
+    if nome == "assobio":                                   # bomba caindo
+        x = t(1.1)
+        return np.sin(2 * np.pi * (1500 * x - 430 * x * x)) * .22 * np.minimum(1, x * 20)
+    if nome == "festa":                                     # galinheiro comemorando
+        o = np.zeros(int(1.9 * SR))
+        for i in range(9):
+            _poe(o, _sfx("cacarejo"), (i * .37) % 1.15, .3)
+        return o
     raise KeyError(nome)
 
 

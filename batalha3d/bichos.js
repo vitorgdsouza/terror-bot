@@ -56,6 +56,8 @@ const BICHOS={
  bolaneve(o={}){const m=new Malha(),c=o.cor||'#f2f8fd',d=o.cor2||'#b9d0e4';m.pivo(5,0,.5,0); // bola de diâmetro 1 que pode rolar (parte 5)
   const N=12;for(let i=0;i<N;i++){const y=(i+.5)/N,r=Math.sqrt(Math.max(.01,.25-(y-.5)**2))*2,h=1/N+.006;m.cx(0,y,0,r,h,r*.62,c,5).cx(0,y,0,r*.62,h,r,c,5).cx(0,y,0,r*.86,h,r*.86,i%4===1?d:c,5,[0,.785])}
   for(const[x,y,z]of[[.32,.72,.3],[-.34,.36,.32],[.12,.22,-.44],[-.22,.82,-.28],[.44,.4,-.1]])m.cx(x,y,z,.16,.13,.16,d,5);m.alt=1;m.passo=1;m.esp=1;return m.fim()},
+ bloco(o={}){const m=new Malha();m.cx(0,0,0,1,1,1,o.cor||'#8fd12f',0,null,.9);m.alt=1;m.passo=1;m.esp=1;return m.fim()},
+ bomba(o={}){const m=new Malha();m.pivo(5,0,1.1,0);const L=[[.9,.22],[1.3,.32],[1.52,.42],[1.5,.42],[1.26,.36],[.86,.28],[.42,.16]];let y=0;L.forEach(([w,h],i)=>{m.cx(0,y+h/2,0,w,h,w,i%2?'#a9b04a':'#c7cc6a',5);if(i%2)m.cx(w*.28,y+h/2,w/2,.3,.24,.08,'#5f7a1e',5).cx(-w/2,y+h/2,.2,.08,.24,.34,'#5f7a1e',5);y+=h});m.cx(0,y+.18,0,.12,.4,.12,'#4a3a2a',5).cx(0,y+.44,0,.24,.2,.24,'#ff8a1e',5,null,0);m.alt=y;m.passo=1;m.esp=2;return m.fim()},
  ovo(o={}){const m=new Malha(),c=o.cor||'#efe6d2',p=o.cor2||'#6a56a8';m.pivo(5,0,0,0).pivo(10,0,.95,0);const L=[[.62,.18],[.86,.24],[.98,.3],[.94,.3],[.78,.26],[.52,.2],[.26,.12]];let y=0;L.forEach(([w,h],i)=>{m.cx(0,y+h/2,0,w,h,w,c,i>3?10:5);if(i%2)m.cx(w*.3,y+h/2,w/2,.2,.16,.06,p,i>3?10:5).cx(-w/2,y+h/2,.1,.06,.16,.22,p,i>3?10:5);y+=h});m.alt=1.6;m.passo=1;m.esp=1;return m.fim()}
 };
 // Fichas prontas: use estes nomes no roteiro (inimigo.bicho, heroi.bicho). "o" pode ser trocado em inimigo.visual / heroi.visual.
@@ -64,7 +66,7 @@ const ELENCO={
  galinha:['ave',{}],pato:['ave',{cor:'#f5cf3a',cor2:'#e0b020',crista:'#f5cf3a'}],pinguim:['ave',{cor:'#2b3242',cor2:'#f3f3f0',crista:'#2b3242'}],corvo:['ave',{cor:'#25232f',cor2:'#3a3648',crista:'#25232f',pe:'#444'}],
  leao:['quadrupede',{juba:'#7a3f16'}],urso:['quadrupede',{cor:'#6b4630',cor2:'#4a2f20',larg:1.5,corpo:1.4,cab:1.2,olho:.2}],lobo:['quadrupede',{cor:'#7d8796',cor2:'#4a5160',barriga:'#d9dee6',focinho:.7,orelha:.4,larg:.85}],
  elefante:['quadrupede',{cor:'#8f97a6',cor2:'#767e8e',larg:2.4,comp:3.6,perna:1.6,corpo:2.2,cab:1.8,tromba:1,olho:.18}],touro:['quadrupede',{cor:'#3b2a28',cor2:'#221615',chifre:1,larg:1.4,corpo:1.35,foc:'#b58a78'}],bode:['quadrupede',{cor:'#ece7dc',cor2:'#8c7d6a',chifre:1,larg:.8,comp:1.7,cab:.85}],bode_cachecol:['quadrupede',{cor:'#e6dccb',cor2:'#7d6c58',chifre:1,larg:.8,comp:1.7,cab:.85,barba:'#cfc3ae',cachecol:['#2f9a52','#f5c83a']}],preguica:['quadrupede',{cor:'#a08664',cor2:'#6b553a',foc:'#d8c4a0',perna:.6,orelha:.05}],
- formiga:['formiga',{}],ovo:['ovo',{}],bolaneve:['bolaneve',{}]
+ formiga:['formiga',{}],ovo:['ovo',{}],bolaneve:['bolaneve',{}],bloco:['bloco',{}],bomba:['bomba',{}],ovopodre:['ovo',{cor:'#c2c65e',cor2:'#6d8a22'}]
 };
 const _mc={};
 // nível: 0 = completo · 1 = simples (longe) · 2 = miniatura (muito longe) · 'multidao' = completo com olhos leves
