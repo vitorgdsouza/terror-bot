@@ -267,6 +267,16 @@ def _sfx(nome):
         ph = 2 * np.pi * np.cumsum(f) / SR
         s = sum(np.sin(k * ph) / k for k in range(1, 8)) * (.6 + .4 * np.sin(2 * np.pi * 23 * x))
         return s * np.sin(np.pi * np.clip(x / .75, 0, 1)) ** .5 * .35
+    if nome == "zurro":                                     # pinguim-africano: "ii-óó" de jumento, 3 vezes
+        o = np.zeros(int(1.7 * SR))
+        for i in range(3):
+            for j, (f0, d) in enumerate(((820, .2), (360, .3))):
+                x = t(d)
+                f = f0 * (1 + .08 * np.sin(np.pi * x / d)) * (1 + .015 * np.sin(2 * np.pi * 31 * x))
+                ph = 2 * np.pi * np.cumsum(f) / SR
+                sg = sum(np.sin(k * ph) / k ** .8 for k in range(1, 9)) * (.7 + .3 * np.sin(2 * np.pi * 47 * x))
+                _poe(o, np.tanh(1.6 * sg) * np.sin(np.pi * np.clip(x / d, 0, 1)) ** .5, i * .55 + j * .22, .3)
+        return o
     if nome == "explosao":
         x = t(2.0)
         n = np.convolve(_ruido(2.0, 41), np.ones(60) / 8, "same")

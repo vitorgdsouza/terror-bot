@@ -15,16 +15,18 @@ const BICHOS={
   else{m.cx(0,4.95,3.3,1.42,.2,1.7,'#fffdf2',5,null,0).cx(0,4.5,-.2,1.95,.12,2.4,e).cx(-.6,6.2,2.6,.6,.6,.5,'#ffffff',5,null,0).cx(.6,6.2,2.6,.6,.6,.5,'#ffffff',5,null,0)}
   m.alt=6.4;m.passo=5;m.esp=8.5;return m.fim()},
 
- ave(o={},lod){const m=new Malha(),c=o.cor||'#f6f1e6',e=o.cor2||'#ddd2bd',cr=o.crista||'#e23b3b',bi='#ffb02e',pe=o.pe||'#f0912c';
+ ave(o={},lod){const m=new Malha(),c=o.cor||'#f6f1e6',e=o.cor2||'#ddd2bd',cr=o.crista||'#e23b3b',bi=o.bico||'#ffb02e',pe=o.pe||'#f0912c';
   m.pivo(1,-.2,.5,0).pivo(2,.2,.5,0).pivo(5,0,1.05,.32).pivo(6,0,1.42,.72).pivo(7,0,.95,-.5).pivo(8,-.42,1,.05).pivo(9,.42,1,.05).pivo(10,0,1.85,.42).pivo(11,0,1.7,.6);
   for(const[k,s]of[[1,-1],[2,1]])m.cx(s*.2,.28,0,.1,.55,.1,pe,k).cx(s*.2,.05,.09,.3,.1,.36,pe,k);
   m.cx(0,.78,0,.84,.72,1.05,c).cx(0,.62,.02,.88,.3,.8,e);
   m.cx(0,1.1,-.62,.5,.6,.24,c,7,[.35]).cx(0,1.38,-.8,.36,.42,.2,e,7,[.5]);
-  m.cx(0,1.32,.42,.52,.95,.5,c,5).cx(0,1.42,.8,.26,.16,.32,bi,5).cx(0,1.29,.76,.22,.1,.26,'#e08a1c',6).cx(0,1.12,.7,.18,.24,.12,cr,6);
+  m.cx(0,1.32,.42,.52,.95,.5,c,5).cx(0,1.42,.8,.26,.16,.32,bi,5).cx(0,1.29,.76,.22,.1,.26,o.bico||'#e08a1c',6).cx(0,1.12,.7,.18,.24,.12,cr,6);
   if(!lod||o.crista!==null){m.cx(0,1.88,.52,.12,.2,.16,cr,o.chapeu?10:5).cx(0,1.92,.34,.12,.28,.18,cr,o.chapeu?10:5).cx(0,1.87,.16,.12,.18,.14,cr,o.chapeu?10:5)}
   m.cx(-.46,.85,-.02,.12,.44,.72,e,8).cx(.46,.85,-.02,.12,.44,.72,e,9);
   if(!lod)m.olhos(.24,1.66,.6,.21,c);else m.cx(-.2,1.62,.68,.2,.2,.08,'#ffffff',5,null,0).cx(.2,1.62,.68,.2,.2,.08,'#ffffff',5,null,0).cx(-.2,1.6,.72,.09,.1,.06,'#15121c',5,null,0).cx(.2,1.6,.72,.09,.1,.06,'#15121c',5,null,0);
   if(o.chapeu==='panela')m.cx(0,2.02,.4,.72,.36,.7,'#8d97a8',10).cx(0,1.86,.4,.84,.08,.82,'#b9c2d0',10).cx(.66,1.96,.4,.6,.1,.14,'#3a3f4c',10).cx(0,2.24,.4,.16,.1,.16,'#3a3f4c',10);
+  if(o.mancha){m.cx(0,.74,.535,.56,.52,.03,e).cx(0,.97,.552,.64,.07,.03,'#1b1d26').cx(-.3,.8,.545,.07,.3,.03,'#1b1d26').cx(.3,.8,.545,.07,.3,.03,'#1b1d26');m.cx(0,1.07,.675,.5,.42,.02,e,5).cx(0,.99,.68,.52,.06,.02,'#1b1d26',5);for(const s of[-1,1])m.cx(s*.25,1.955,.62,.4,.05,.34,o.mancha,5,null,0).cx(s*.28,1.48,.66,.08,.22,.03,e,5)} // pinguim-africano: peito branco, faixa preta em ferradura e mancha rosa
+  if(o.chapeu==='boia')for(let i=0;i<10;i++){const a=i/10*6.283;m.cx(Math.sin(a)*.62,.62,Math.cos(a)*.7,.42,.24,.26,i%2?'#ffffff':'#f0304a',0,[0,a])}
   if(o.chapeu==='gravata')m.cx(-.14,1,.72,.2,.2,.1,'#e23b3b',5).cx(.14,1,.72,.2,.2,.1,'#e23b3b',5);
   m.alt=1.9;m.passo=11;m.esp=1.9;return m.fim()},
 
@@ -56,6 +58,9 @@ const BICHOS={
  bolaneve(o={}){const m=new Malha(),c=o.cor||'#f2f8fd',d=o.cor2||'#b9d0e4';m.pivo(5,0,.5,0); // bola de diâmetro 1 que pode rolar (parte 5)
   const N=12;for(let i=0;i<N;i++){const y=(i+.5)/N,r=Math.sqrt(Math.max(.01,.25-(y-.5)**2))*2,h=1/N+.006;m.cx(0,y,0,r,h,r*.62,c,5).cx(0,y,0,r*.62,h,r,c,5).cx(0,y,0,r*.86,h,r*.86,i%4===1?d:c,5,[0,.785])}
   for(const[x,y,z]of[[.32,.72,.3],[-.34,.36,.32],[.12,.22,-.44],[-.22,.82,-.28],[.44,.4,-.1]])m.cx(x,y,z,.16,.13,.16,d,5);m.alt=1;m.passo=1;m.esp=1;return m.fim()},
+ gelo(o={}){const m=new Malha(),c=o.cor||'#bfe8fb',d=o.cor2||'#e9f8ff';m.pivo(5,0,0,0); // bloco de gelo que derrete pela base (esc na parte 5)
+  m.cx(0,.5,0,1,1,1,c,5,null,.78).cx(-.18,.62,.505,.16,.6,.02,d,5,null,0).cx(.22,.8,.505,.1,.3,.02,d,5,null,0).cx(.505,.55,-.1,.02,.5,.14,d,5,null,0).cx(0,1.005,0,.9,.02,.9,d,5,null,.9);m.alt=1;m.passo=1;m.esp=1;return m.fim()},
+ poca(o={}){const m=new Malha();m.cx(0,.015,0,1,.03,1,o.cor||'#6ec0ea',0,null,.85).cx(.15,.035,.1,.5,.01,.3,'#bfe8fb',0,null,0);m.alt=.03;m.passo=1;m.esp=1;return m.fim()},
  bloco(o={}){const m=new Malha();m.cx(0,0,0,1,1,1,o.cor||'#8fd12f',0,null,.9);m.alt=1;m.passo=1;m.esp=1;return m.fim()},
  bomba(o={}){const m=new Malha();m.pivo(5,0,1.1,0);const L=[[.9,.22],[1.3,.32],[1.52,.42],[1.5,.42],[1.26,.36],[.86,.28],[.42,.16]];let y=0;L.forEach(([w,h],i)=>{m.cx(0,y+h/2,0,w,h,w,i%2?'#a9b04a':'#c7cc6a',5);if(i%2)m.cx(w*.28,y+h/2,w/2,.3,.24,.08,'#5f7a1e',5).cx(-w/2,y+h/2,.2,.08,.24,.34,'#5f7a1e',5);y+=h});m.cx(0,y+.18,0,.12,.4,.12,'#4a3a2a',5).cx(0,y+.44,0,.24,.2,.24,'#ff8a1e',5,null,0);m.alt=y;m.passo=1;m.esp=2;return m.fim()},
  ovo(o={}){const m=new Malha(),c=o.cor||'#efe6d2',p=o.cor2||'#6a56a8';m.pivo(5,0,0,0).pivo(10,0,.95,0);const L=[[.62,.18],[.86,.24],[.98,.3],[.94,.3],[.78,.26],[.52,.2],[.26,.12]];let y=0;L.forEach(([w,h],i)=>{m.cx(0,y+h/2,0,w,h,w,c,i>3?10:5);if(i%2)m.cx(w*.3,y+h/2,w/2,.2,.16,.06,p,i>3?10:5).cx(-w/2,y+h/2,.1,.06,.16,.22,p,i>3?10:5);y+=h});m.alt=1.6;m.passo=1;m.esp=1;return m.fim()}
@@ -66,7 +71,7 @@ const ELENCO={
  galinha:['ave',{}],pato:['ave',{cor:'#f5cf3a',cor2:'#e0b020',crista:'#f5cf3a'}],pinguim:['ave',{cor:'#2b3242',cor2:'#f3f3f0',crista:'#2b3242'}],corvo:['ave',{cor:'#25232f',cor2:'#3a3648',crista:'#25232f',pe:'#444'}],
  leao:['quadrupede',{juba:'#7a3f16'}],urso:['quadrupede',{cor:'#6b4630',cor2:'#4a2f20',larg:1.5,corpo:1.4,cab:1.2,olho:.2}],lobo:['quadrupede',{cor:'#7d8796',cor2:'#4a5160',barriga:'#d9dee6',focinho:.7,orelha:.4,larg:.85}],
  elefante:['quadrupede',{cor:'#8f97a6',cor2:'#767e8e',larg:2.4,comp:3.6,perna:1.6,corpo:2.2,cab:1.8,tromba:1,olho:.18}],touro:['quadrupede',{cor:'#3b2a28',cor2:'#221615',chifre:1,larg:1.4,corpo:1.35,foc:'#b58a78'}],bode:['quadrupede',{cor:'#ece7dc',cor2:'#8c7d6a',chifre:1,larg:.8,comp:1.7,cab:.85}],bode_cachecol:['quadrupede',{cor:'#e6dccb',cor2:'#7d6c58',chifre:1,larg:.8,comp:1.7,cab:.85,barba:'#cfc3ae',cachecol:['#2f9a52','#f5c83a']}],preguica:['quadrupede',{cor:'#a08664',cor2:'#6b553a',foc:'#d8c4a0',perna:.6,orelha:.05}],
- formiga:['formiga',{}],ovo:['ovo',{}],bolaneve:['bolaneve',{}],bloco:['bloco',{}],bomba:['bomba',{}],ovopodre:['ovo',{cor:'#c2c65e',cor2:'#6d8a22'}]
+ formiga:['formiga',{}],ovo:['ovo',{}],bolaneve:['bolaneve',{}],bloco:['bloco',{}],gelo:['gelo',{}],poca:['poca',{}],pinguim_africano:['ave',{cor:'#262a36',cor2:'#f5f4ef',crista:'#262a36',bico:'#2c2c34',pe:'#3a3438',mancha:'#ff8fa8',chapeu:'boia'}],bomba:['bomba',{}],ovopodre:['ovo',{cor:'#c2c65e',cor2:'#6d8a22'}]
 };
 const _mc={};
 // nível: 0 = completo · 1 = simples (longe) · 2 = miniatura (muito longe) · 'multidao' = completo com olhos leves

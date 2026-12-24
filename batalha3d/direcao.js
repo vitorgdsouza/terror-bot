@@ -74,7 +74,9 @@ function plano(c,s,k,t){const hh=Math.max(HER.alt,HER.esp*.75)*(R.heroi.escala||
  case'surpresa':{ // o herói faz força, sai de lado e revela o ovo (ou outro objeto) que se mexe
    const q=quando(c,c.revela,c.dur*.45),k2=suave((s-q+.15)/.5),ov=malha(c.objeto||'ovo'),e=(c.objeto_escala||1.05)*Math.max(.01,salta((s-q+.05)/.4)),tr=s>q+.9?Math.sin(t*38)*.05*((Math.sin(t*5)>-.2)?1:0):0,ab=c.abre?suave((s-quando(c,c.abre,c.dur*.8))/.35):0;
    const qr=c.rola?quando(c,c.rola,c.dur*.7):1e9,dz=s>qr?Math.pow(s-qr,1.6)*(c.rola_vel||2.2):0; // "rola": o objeto sai rolando para trás do herói (+z)
-   const pm=matrizes(ov,{0:[0,0,tr],5:[dz/((c.objeto_escala||1.05)*.5),0,0],10:[-.5*ab,0,.12*ab]},{10:[0,.42*ab,0]});const a=[h(Math.PI-.35*k2,s<q?'esforco':'susto',{x:-.72*hh*k2,z:-.1,cab:[.1,s>q?-.45:0,0]}),{m:ov,lista:[[.4,0,-.1+dz,Math.PI,e,0,0,0]],pm,vel:0},aliados(t,nb)];
+   const qd=c.derrete?quando(c,c.derrete,c.dur*.7):1e9,u=suave((s-qd)/1.8); // "derrete": o objeto baixa e espalha numa poça
+   const pm=matrizes(ov,{0:[0,0,tr*(1-u)],5:[dz/((c.objeto_escala||1.05)*.5),0,0],10:[-.5*ab,0,.12*ab]},{10:[0,.42*ab,0]},c.derrete?{5:[1+.25*u,Math.max(.04,1-.94*u),1+.25*u]}:{});const a=[h(Math.PI-.35*k2,s<q?'esforco':'susto',{x:-.72*hh*k2,z:-.1,cab:[.1,s>q?-.45:0,0]}),{m:ov,lista:[[.4,0,-.1+dz,Math.PI,e,0,0,0]],pm,vel:0},aliados(t,nb)];
+   if(c.derrete&&u>0)a.push({m:malha('poca'),lista:[[.4,0,-.1,0,e*(1.1+1.6*u),0,0,0]],pm:IDM,vel:0});
    if(ab>0.02)a.push({m:_filhote(),lista:[[.4,.5*e+.14*ab,-.1,Math.PI,.155*e,0,0,0]],pm:pose(INI,'',t,{palp:-.1,boca:.1}),vel:0});
    if(c.rola)return{cam:{e:[mix(.3,1.6,k2)*hh,hh*mix(1.05,1.9,k2),-mix(3,4.2,k2)*hh],c:[-.12*hh*k2,hh*.5,dz*.55],fov:mix(46,60,k2),raio:30},a};
    return{cam:{e:[mix(.3,.1,k2)*hh,hh*1.05,-mix(3,3.5,k2)*hh+ab*hh*.75],c:[-.12*hh*k2,hh*mix(.62,.5,Math.max(k2*.5,ab)),0],fov:mix(46,56,k2),raio:15},a}}
