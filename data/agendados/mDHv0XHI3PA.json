@@ -1,0 +1,615 @@
+{
+ "id": "mDHv0XHI3PA",
+ "publicar_em": "2026-12-24T19:17:00Z",
+ "canal": "esfr",
+ "roteiro": {
+  "formato": "oficina",
+  "cena_js": "pizzaria_mar",
+  "personagem": "mergulhadora",
+  "tipo": "oficina",
+  "serie": "E Se Você Construísse?",
+  "canal": "esfr",
+  "voz": "Puck",
+  "clima": "construtor",
+  "ritmo": 1.08,
+  "tomadas": 3,
+  "trilha_estilo": "oficina",
+  "titulo": "E se você abrisse uma pizzaria no fundo do mar?",
+  "titulo_youtube": "E se você abrisse uma PIZZARIA no FUNDO DO MAR? 🍕🐙 #shorts",
+  "thumb_arte": "pizzaria_mar",
+  "thumb_texto": "PIZZARIA NO|FUNDO DO MAR?",
+  "legenda_post": "Forno, porta, cliente... e o mar inteiro querendo entrar. 🍕🌊 E o pior ladrão de pizza do oceano tem oito braços. 🐙\n\nQue sabor você pediria? 👇\n\n🔬 É real:\n• No Jules' Undersea Lodge, na Flórida, um mergulhador entrega pizza numa caixa à prova d'água, e a entrada é uma \"piscina lunar\": um buraco no chão que a pressão do ar não deixa inundar (PADI, Culture Trip).\n• Polvos já foram filmados abrindo potes, até por dentro (JSTOR Daily).\n\n⚠️ É uma animação! Mergulho de verdade exige curso e instrutor.\n\n#curiosidades #ciencia #fundodomar #pizza #polvo #animacao #shorts #ese",
+  "thumb_evento": "contrata",
+  "thumb_mais": 0.9,
+  "thumb_cam": {
+   "x": 0,
+   "y": 330,
+   "z": 1.02
+  },
+  "cenas": [
+   {
+    "narracao": "E se você abrisse uma pizzaria no fundo do mar? É só descer um forno, abrir a porta e esperar o cliente!",
+    "pausa_extra": 0.1
+   },
+   {
+    "narracao": "Aí você abre a porta... e quem entra é o mar.",
+    "pausa_extra": 0.5
+   },
+   {
+    "narracao": "Então a porta vai pro chão! O ar lá dentro empurra pra baixo com a mesma força que a água empurra pra cima. É igual a um copo virado na pia: a água não sobe."
+   },
+   {
+    "narracao": "Beleza! Mas o ar vai ficando velho. Então uma boia lá na superfície manda ar fresco por uma mangueira."
+   },
+   {
+    "narracao": "Hora da pizza! Só que a massa não cresce. A pressão espreme as bolhas do fermento! O jeito é esperar bem mais."
+   },
+   {
+    "narracao": "Aí você acende o forno a lenha. E ele come o ar e enche tudo de fumaça!"
+   },
+   {
+    "narracao": "Troca! Uma turbina gira com a correnteza, e o forno agora é elétrico. Pizza pronta!"
+   },
+   {
+    "narracao": "Primeira entrega! E ela chega assim... Virou sopa.",
+    "pausa_extra": 0.5
+   },
+   {
+    "narracao": "Então ela vai numa maleta que não deixa entrar água. E isso existe! Num hotel submarino da Flórida, um mergulhador entrega pizza de verdade."
+   },
+   {
+    "narracao": "O cliente adora! Mas na hora de ir embora, ele não pode subir correndo. O corpo precisa voltar devagar, com paradas."
+   },
+   {
+    "narracao": "E o que você faz com cliente parado, sem poder sair? Vende sobremesa!"
+   },
+   {
+    "narracao": "Tudo perfeito. Até que as pizzas começam a sumir.",
+    "pausa_extra": 1.0
+   },
+   {
+    "narracao": "É um polvo! Ele abre pote, abre maleta, e já comeu quatorze."
+   },
+   {
+    "narracao": "Dá pra brigar? Não. Dá pra contratar! Oito braços, oito pizzas de uma vez!",
+    "pausa_extra": 0.4
+   },
+   {
+    "narracao": "E aí, que sabor você pediria no fundo do mar?",
+    "pausa_extra": 0.5
+   }
+  ],
+  "eventos": {
+   "ini": [
+    0,
+    0
+   ],
+   "desce": [
+    0,
+    0.0
+   ],
+   "titulo1": [
+    0,
+    "pizzaria",
+    -0.1
+   ],
+   "titulo2": [
+    0,
+    "fundo",
+    -0.1
+   ],
+   "forno": [
+    0,
+    "forno",
+    -0.4
+   ],
+   "forno_bate": [
+    0,
+    "forno",
+    0.05
+   ],
+   "porta": [
+    1,
+    "porta",
+    -0.2
+   ],
+   "entra": [
+    1,
+    "mar",
+    -0.55
+   ],
+   "buraco": [
+    2,
+    "chão",
+    -0.3
+   ],
+   "ar_igual": [
+    2,
+    "chão",
+    0.1
+   ],
+   "pressao": [
+    2,
+    "empurra",
+    -0.2
+   ],
+   "copo": [
+    2,
+    "copo",
+    -0.2
+   ],
+   "ar_acaba": [
+    3,
+    "ar",
+    -0.2
+   ],
+   "mangueira": [
+    3,
+    "boia",
+    -0.3
+   ],
+   "fresco": [
+    3,
+    "fresco",
+    0.2
+   ],
+   "fresco2": [
+    4,
+    0
+   ],
+   "massa": [
+    4,
+    "pizza",
+    -0.3
+   ],
+   "espreme": [
+    4,
+    "pressão",
+    -0.2
+   ],
+   "tempo": [
+    4,
+    "esperar",
+    -0.2
+   ],
+   "lenha": [
+    5,
+    "lenha",
+    -0.3
+   ],
+   "fumaca": [
+    5,
+    "fumaça",
+    -0.6
+   ],
+   "turbina": [
+    6,
+    "turbina",
+    -0.2
+   ],
+   "eletrico": [
+    6,
+    "elétrico",
+    -0.3
+   ],
+   "limpo": [
+    7,
+    0
+   ],
+   "pronta": [
+    6,
+    "pronta",
+    -0.4
+   ],
+   "entrega": [
+    7,
+    0
+   ],
+   "nada": [
+    7,
+    0.0
+   ],
+   "sopa": [
+    7,
+    "assim",
+    0.15
+   ],
+   "maleta0": [
+    8,
+    0.0
+   ],
+   "leva": [
+    8,
+    "água",
+    -0.1
+   ],
+   "real": [
+    8,
+    "Flórida",
+    -0.6
+   ],
+   "adora": [
+    9,
+    0.0
+   ],
+   "embora": [
+    9,
+    "embora",
+    0.1
+   ],
+   "corda": [
+    9,
+    "correndo",
+    -0.9
+   ],
+   "sobremesa": [
+    10,
+    "sobremesa",
+    -0.35
+   ],
+   "vende": [
+    10,
+    "Vende",
+    -0.2
+   ],
+   "sopa_fim": [
+    8,
+    0.0
+   ],
+   "pilha": [
+    11,
+    0.0
+   ],
+   "sumir": [
+    11,
+    "sumir",
+    -0.5
+   ],
+   "sombra": [
+    11,
+    "sumir",
+    0.5
+   ],
+   "polvo": [
+    12,
+    "polvo",
+    -0.35
+   ],
+   "briga": [
+    13,
+    0
+   ],
+   "contrata": [
+    13,
+    "contratar",
+    -0.3
+   ],
+   "pergunta_final": [
+    14,
+    "sabor",
+    -0.3
+   ]
+  },
+  "camera": [
+   {
+    "x": 0,
+    "y": 480,
+    "z": 0.92
+   },
+   {
+    "ev": "porta",
+    "x": -150,
+    "y": 430,
+    "z": 1.2,
+    "d": 0.5
+   },
+   {
+    "ev": "entra",
+    "at": 0.3,
+    "x": 0,
+    "y": 430,
+    "z": 1.03,
+    "d": 0.6
+   },
+   {
+    "ev": "buraco",
+    "x": -170,
+    "y": 560,
+    "z": 1.2,
+    "d": 0.5
+   },
+   {
+    "ev": "copo",
+    "x": 60,
+    "y": 560,
+    "z": 1.0,
+    "d": 0.5
+   },
+   {
+    "ev": "ar_acaba",
+    "x": 40,
+    "y": 430,
+    "z": 1.12,
+    "d": 0.5
+   },
+   {
+    "ev": "mangueira",
+    "x": 220,
+    "y": -1480,
+    "z": 0.85,
+    "d": 1.0
+   },
+   {
+    "ev": "fresco",
+    "at": -0.1,
+    "x": 0,
+    "y": 420,
+    "z": 1.03,
+    "d": 0.9
+   },
+   {
+    "ev": "massa",
+    "x": 60,
+    "y": 470,
+    "z": 1.5,
+    "d": 0.6
+   },
+   {
+    "ev": "lenha",
+    "x": 140,
+    "y": 440,
+    "z": 1.25,
+    "d": 0.5
+   },
+   {
+    "ev": "fumaca",
+    "x": 0,
+    "y": 430,
+    "z": 1.05,
+    "d": 0.5
+   },
+   {
+    "ev": "turbina",
+    "x": 760,
+    "y": 560,
+    "z": 0.95,
+    "d": 0.6
+   },
+   {
+    "ev": "eletrico",
+    "x": 170,
+    "y": 450,
+    "z": 1.25,
+    "d": 0.7
+   },
+   {
+    "ev": "nada",
+    "x": -700,
+    "y": 500,
+    "z": 0.98,
+    "d": 0.7
+   },
+   {
+    "ev": "sopa",
+    "x": -820,
+    "y": 500,
+    "z": 1.25,
+    "d": 0.4
+   },
+   {
+    "ev": "maleta0",
+    "x": -40,
+    "y": 480,
+    "z": 1.15,
+    "d": 0.5
+   },
+   {
+    "ev": "leva",
+    "x": -720,
+    "y": 500,
+    "z": 1.0,
+    "d": 0.8
+   },
+   {
+    "ev": "adora",
+    "x": 0,
+    "y": 440,
+    "z": 1.2,
+    "d": 0.6
+   },
+   {
+    "ev": "corda",
+    "x": -700,
+    "y": 300,
+    "z": 0.85,
+    "d": 0.7
+   },
+   {
+    "ev": "corda",
+    "at": 0.7,
+    "x": -690,
+    "y": -180,
+    "z": 0.95,
+    "d": 1.5
+   },
+   {
+    "ev": "pilha",
+    "x": 0,
+    "y": 420,
+    "z": 1.1,
+    "d": 0.8
+   },
+   {
+    "ev": "sumir",
+    "x": -70,
+    "y": 440,
+    "z": 1.3,
+    "d": 0.5
+   },
+   {
+    "ev": "polvo",
+    "x": -130,
+    "y": 430,
+    "z": 1.1,
+    "d": 0.4
+   },
+   {
+    "ev": "contrata",
+    "x": 0,
+    "y": 410,
+    "z": 1.03,
+    "d": 0.5
+   },
+   {
+    "ev": "pergunta_final",
+    "x": 0,
+    "y": 430,
+    "z": 0.9,
+    "d": 1.2
+   }
+  ],
+  "tremores": [
+   "forno_bate",
+   "entra",
+   "polvo"
+  ],
+  "sons": [
+   {
+    "som": "bolhas",
+    "ev": "desce",
+    "vol": 0.8
+   },
+   {
+    "som": "pancada",
+    "ev": "forno_bate",
+    "vol": 0.9
+   },
+   {
+    "som": "pop",
+    "ev": "porta",
+    "vol": 0.6
+   },
+   {
+    "som": "chuva",
+    "ev": "entra",
+    "vol": 1.0
+   },
+   {
+    "som": "pancada",
+    "ev": "entra",
+    "vol": 0.7
+   },
+   {
+    "som": "pop",
+    "ev": "buraco",
+    "vol": 0.7
+   },
+   {
+    "som": "sino",
+    "ev": "copo",
+    "vol": 0.35
+   },
+   {
+    "som": "vento",
+    "ev": "mangueira",
+    "vol": 0.7
+   },
+   {
+    "som": "bolhas",
+    "ev": "fresco",
+    "vol": 0.6
+   },
+   {
+    "som": "pop",
+    "ev": "massa",
+    "vol": 0.6
+   },
+   {
+    "som": "bolhas",
+    "ev": "espreme",
+    "vol": 0.4
+   },
+   {
+    "som": "tique",
+    "ev": "tempo",
+    "vol": 0.8
+   },
+   {
+    "som": "vento",
+    "ev": "lenha",
+    "vol": 0.6
+   },
+   {
+    "som": "vento",
+    "ev": "turbina",
+    "vol": 0.8
+   },
+   {
+    "som": "sino",
+    "ev": "eletrico",
+    "vol": 0.4
+   },
+   {
+    "som": "sino",
+    "ev": "pronta",
+    "vol": 0.45
+   },
+   {
+    "som": "bolhas",
+    "ev": "nada",
+    "vol": 0.7
+   },
+   {
+    "som": "bolhas",
+    "ev": "sopa",
+    "vol": 0.8
+   },
+   {
+    "som": "pop",
+    "ev": "maleta0",
+    "vol": 0.7
+   },
+   {
+    "som": "sino",
+    "ev": "real",
+    "vol": 0.4
+   },
+   {
+    "som": "bolhas",
+    "ev": "corda",
+    "vol": 0.7
+   },
+   {
+    "som": "sino",
+    "ev": "sobremesa",
+    "vol": 0.45
+   },
+   {
+    "som": "pop",
+    "ev": "sumir",
+    "vol": 0.8
+   },
+   {
+    "som": "pancada",
+    "ev": "polvo",
+    "vol": 0.9
+   },
+   {
+    "som": "risada",
+    "ev": "polvo",
+    "vol": 0.7
+   },
+   {
+    "som": "sino",
+    "ev": "contrata",
+    "vol": 0.5
+   },
+   {
+    "som": "pop",
+    "ev": "pergunta_final",
+    "vol": 0.6
+   }
+  ]
+ },
+ "thumb_reaplicada": false
+}

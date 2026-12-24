@@ -11,16 +11,6 @@
    "nao_antes": "2026-12-25T15:00"
   },
   {
-   "run_id": 51321845273,
-   "roteiro": "roteiros/esfr/esfr_102_pizzaria_mar.json",
-   "titulo": "E se você abrisse uma pizzaria no fundo do mar?",
-   "titulo_youtube": "E se você abrisse uma PIZZARIA no FUNDO DO MAR? 🍕🐙 #shorts",
-   "legenda": "Forno, porta, cliente... e o mar inteiro querendo entrar. 🍕🌊 E o pior ladrão de pizza do oceano tem oito braços. 🐙\n\nQue sabor você pediria? 👇\n\n🔬 É real:\n• No Jules' Undersea Lodge, na Flórida, um mergulhador entrega pizza numa caixa à prova d'água, e a entrada é uma \"piscina lunar\": um buraco no chão que a pressão do ar não deixa inundar (PADI, Culture Trip).\n• Polvos já foram filmados abrindo potes, até por dentro (JSTOR Daily).\n\n⚠️ É uma animação! Mergulho de verdade exige curso e instrutor.\n\n#curiosidades #ciencia #fundodomar #pizza #polvo #animacao #shorts #ese",
-   "tipo": "historia",
-   "adicionado": "2026-12-23",
-   "nao_antes": "2026-12-24T19:00"
-  },
-  {
    "run_id": 50895677035,
    "titulo": "E se a estrela mais brilhante da noite contasse ao Sol que brilha mais que ele?",
    "titulo_youtube": "Essa ESTRELA brilha 25 VEZES mais que o SOL? ✨🌟 #shorts",
@@ -1045,6 +1035,17 @@
    "nao_antes": "2026-12-24T15:00",
    "postado_em": "2026-12-24 15:17",
    "obs": "AGENDADO direto no YouTube"
+  },
+  {
+   "run_id": 51321845273,
+   "roteiro": "roteiros/esfr/esfr_102_pizzaria_mar.json",
+   "titulo": "E se você abrisse uma pizzaria no fundo do mar?",
+   "titulo_youtube": "E se você abrisse uma PIZZARIA no FUNDO DO MAR? 🍕🐙 #shorts",
+   "legenda": "Forno, porta, cliente... e o mar inteiro querendo entrar. 🍕🌊 E o pior ladrão de pizza do oceano tem oito braços. 🐙\n\nQue sabor você pediria? 👇\n\n🔬 É real:\n• No Jules' Undersea Lodge, na Flórida, um mergulhador entrega pizza numa caixa à prova d'água, e a entrada é uma \"piscina lunar\": um buraco no chão que a pressão do ar não deixa inundar (PADI, Culture Trip).\n• Polvos já foram filmados abrindo potes, até por dentro (JSTOR Daily).\n\n⚠️ É uma animação! Mergulho de verdade exige curso e instrutor.\n\n#curiosidades #ciencia #fundodomar #pizza #polvo #animacao #shorts #ese",
+   "tipo": "historia",
+   "adicionado": "2026-12-23",
+   "nao_antes": "2026-12-24T19:00",
+   "postado_em": "2026-12-24 19:18"
   }
  ],
  "reserva": [
