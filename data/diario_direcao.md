@@ -1608,3 +1608,10 @@
   - Busca "creepy whisper" sempre traz "Phantoms' Whispers": não usar; prefira os sons do cache.
   - Isca de ~54 palavras passa de 24 s: mire em ~45 palavras.
 - **Para a rodada das 07h23 de amanhã:** 1) agendar Parede (manhã) e Fita de Natal (tarde) cedo; 2) produzir **seg 28/12** (isca + história; título curto de impossibilidade na isca, sem "Natal" e sem hora na frente); 3) ver Escada e Missa do Galo; 4) cadastrar `esp_porao_caixas` se o Vitor mandar.
+
+## 24/12 (10h53): rodada de produção (Revisor + Publicador)
+- **Revisor:** nenhum render novo de terror. Os renders de hoje (Fita da Garagem 1996, run 51568917808, e Protocolo do Quarto de Hóspedes, run 51570067369) já foram conferidos na rodada das 07h23 e estão na fila (nº 109 e 110). Os runs seguintes do `refazer-video.yml` (11h44 a 13h35 UTC) são do outro canal; não mexi neles. Nada rodando. Os roteiros "renderizado" antigos já têm vídeo na fila ou foram substituídos; o nº 29 (longo) segue "renderizando" só no registro (saiu em 11/12).
+- **Vetos do Vitor:** nenhum (nada com status "refazer").
+- **Publicador:** faixas de hoje já agendadas (Fita da Escada 1993 11h47; Missa do Galo 1989 18h47). O "Thumb na hora da publicação" está rodando, à espera do horário. Fila com 6 itens, cobre sex 25 a dom 27/12 (Parede + Fita de Natal; Porão + Gata; Garagem + Quarto de Hóspedes). Alternância certa. Sem roteiro pendente ou aprovado sem render.
+- **Mesa do Gerente:** sem mudança (nada novo entrou na fila). **Telegram:** não precisou.
+- **Para a rodada das 07h23 de amanhã:** segue o plano (agendar Parede e Fita de Natal cedo; produzir seg 28/12, isca + história, isca com título curto de impossibilidade; ver Escada e Missa do Galo; cadastrar `esp_porao_caixas` se o Vitor mandar).
