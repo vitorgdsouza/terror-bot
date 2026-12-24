@@ -1018,3 +1018,9 @@
 - **Testar depois:** batalha com herói dormindo e final sem "ovo" contra o piloto; a 1ª construção com camela/deserto contra as do subsolo e do mar; se a construção de 83 s segura a retenção (olhar em que segundo cai). Ideia de batalha seguinte: outro ambiente (savana, deserto ou vulcão), herói pequeno e teimoso diferente (pato? preguiça?).
 - **16h17 (rodada das 16h03 de qua 23/12):** faixa já ocupada pela casa debaixo da terra (esfr_101), AGENDADA direto no YouTube pelo run 51390855109 às 17:11Z, id UIvpb4r095E, sai às 19:17Z (Subiu, Agendado, thumb ok). Nada agendado agora; só ajustei o `postado_em` para 19:17Z e pus o `obs` AGENDADO. Hoje: 2 de 3 (falta 20h17: Lua costas). Fila: 8.
 - **20h17 (rodada das 20h03 de qua 23/12):** faixa já ocupada pela Lua costas (esfr_88), AGENDADA direto no YouTube pelo run 51432712734 às 20:44Z, id MOxbR072Klw, sai às 23:17Z (Subiu, Agendado, thumb ok; o passo do FFmpeg estourou 6 min mas o upload seguiu). Nada agendado agora; só ajustei o `postado_em` para 23:17Z e pus o `obs` AGENDADO. Hoje: 3 de 3. Fila: 7.
+
+## Qui 24/12 08h45 · PARTE 2 do T-Rex está sendo feita na conversa com o Vitor, para HOJE às 12h17
+- **Quem ler isto (rotinas): não agende nada para as 12h17 de hoje e não faça a parte 2.** O `esfr-agendar-auto.yml` está DESLIGADO de propósito até ela ser agendada. "Lobos vs bode" (esfr_103) passa para sex 25/12 às 12h17.
+- **Números do T-Rex parte 1 em 20 h:** 1.400 views, 59 curtidas, 34 comentários (18 do público, o resto são as respostas do canal). Canal: 398 -> 447 inscritos (+49 em ~23 h; a média da semana era 18 por dia). Comentário mais curtido (3): bomba de ovos podres.
+- **Casa debaixo da terra:** 1.130 em 16 h, 22 curtidas, 0 comentários. **Lua de costas:** 1.079 em 12 h, 42 curtidas.
+- A leitura de comentários pela API falha (o token do canal não tem permissão). Dá para ler na página pública `watch?v=<id>` com o navegador.
