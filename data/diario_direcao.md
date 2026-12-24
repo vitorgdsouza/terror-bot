@@ -1615,3 +1615,10 @@
 - **Publicador:** faixas de hoje já agendadas (Fita da Escada 1993 11h47; Missa do Galo 1989 18h47). O "Thumb na hora da publicação" está rodando, à espera do horário. Fila com 6 itens, cobre sex 25 a dom 27/12 (Parede + Fita de Natal; Porão + Gata; Garagem + Quarto de Hóspedes). Alternância certa. Sem roteiro pendente ou aprovado sem render.
 - **Mesa do Gerente:** sem mudança (nada novo entrou na fila). **Telegram:** não precisou.
 - **Para a rodada das 07h23 de amanhã:** segue o plano (agendar Parede e Fita de Natal cedo; produzir seg 28/12, isca + história, isca com título curto de impossibilidade; ver Escada e Missa do Galo; cadastrar `esp_porao_caixas` se o Vitor mandar).
+
+## 24/12 (15h53): rodada de produção (Revisor + Publicador)
+- **Revisor:** nenhum render novo de terror desde as 10h53. Últimos do `refazer-video.yml` são do outro canal (não mexi). Nada rodando nem "renderizando" há mais de 40 min (o nº 29, longo, segue só no registro).
+- **Vetos do Vitor:** nenhum (nada com status "refazer").
+- **Publicador:** fila com 6 itens, cobre sex 25 a dom 27/12 (Parede + Fita de Natal; Porão + Gata; Garagem + Quarto de Hóspedes). Missa do Galo 1989 agendada para 18h47 de hoje; o "Thumb na hora da publicação" (run 51614569664) segue esperando o horário. Sem roteiro pendente ou aprovado sem render.
+- **Mesa do Gerente:** sem mudança (nada novo entrou na fila). **Telegram:** não precisou.
+- **Para a rodada das 07h23 de amanhã:** segue o plano (agendar Parede e Fita de Natal cedo; produzir seg 28/12, isca + história; ver Escada e Missa do Galo; cadastrar `esp_porao_caixas` se o Vitor mandar).
