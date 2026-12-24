@@ -1,0 +1,423 @@
+{
+ "id": "9-jnXlh2UjI",
+ "publicar_em": "2026-12-25T23:17:00Z",
+ "canal": "esfr",
+ "roteiro": {
+  "formato": "voce",
+  "paleta": "ciencia",
+  "parte": "E SE...",
+  "tipo": "conversa",
+  "serie": "Os astros conversam",
+  "clima": "curioso",
+  "voz": "Puck",
+  "estilo_dialogo": "conversa",
+  "legenda_topo": true,
+  "canal": "esfr",
+  "trilha": "propria",
+  "trilha_volume": 0.22,
+  "tomadas": 2,
+  "gorro": false,
+  "ceu_tema": "padrao",
+  "falantes": {
+   "Terra": "Puck",
+   "Sol": "Gacrux"
+  },
+  "titulo": "E se o Sol contasse pra Terra que um dia vai engolir ela?",
+  "titulo_youtube": "O SOL vai ENGOLIR a TERRA? 😱☀️ #shorts",
+  "thumb_arte": "conversa_sol_engolir",
+  "thumb_texto": "O SOL VAI|ENGOLIR A TERRA?",
+  "legenda_post": "O Sol contou pra Terra que um dia vai crescer tanto que pode engolir ela… 😱☀️🌍\n\n🔴 Daqui a uns 5 bilhões de anos, o Sol vira uma gigante vermelha (Space.com; a NASA fala em uns 6 bilhões).\n📏 No tamanho máximo, a superfície do Sol passa uns 20% além da órbita atual da Terra (Scientific American).\n💡 Nessa fase, ele vai brilhar umas 3.000 vezes mais que hoje (Scientific American).\n🪐 Mercúrio e Vênus: os cientistas têm certeza de que serão engolidos. A Terra ainda está em debate, mas os modelos recentes indicam que ela provavelmente não sai inteira (NASA; Space.com).\n🌊 Muito antes disso, em algumas centenas de milhões de anos, o Sol já vai estar quente o bastante para começar a evaporar os oceanos (Space.com).\n⚪ No fim, o Sol vira uma anã branca, com quase toda a massa espremida numa bola do tamanho da Terra (Space.com).\n\nQuem aí ama a Terra? Deixa um like pra ela! 🥹 E você: acha que a Terra escapa? 👇\n\nFontes: NASA (\"Chapter 6: Aging Into Gianthood\", science.nasa.gov); Space.com (\"Red giant stars: Facts, definition & the future of the sun\"); Scientific American (\"The Sun Will Eventually Engulf Earth—Maybe\").\n#ciencia #espaco #sol #gigantevermelha #terra #astronomia #curiosidades #shorts #ese",
+  "cenas": [
+   {
+    "fala": "Sol",
+    "narracao": "Terra, eu preciso te contar… um dia eu vou te engolir.",
+    "quadro": "conversa",
+    "modo": "aberto",
+    "astros": [
+     [
+      "terra",
+      300,
+      1000,
+      150,
+      "choque",
+      [
+       0.6,
+       -0.4
+      ]
+     ],
+     [
+      "gigante",
+      760,
+      760,
+      300,
+      "malicia",
+      [
+       -0.6,
+       0.4
+      ]
+     ]
+    ],
+    "titulo": "O SOL VAI ENGOLIR A TERRA?",
+    "pilula": "fica até o fim: o perigo chega antes",
+    "cor": "vermelho",
+    "deriva": [
+     0,
+     0
+    ],
+    "fortes": [
+     "engolir"
+    ],
+    "gorro": false,
+    "ceu_tema": "padrao",
+    "impacto": true,
+    "thumb": true
+   },
+   {
+    "fala": "Terra",
+    "narracao": "Me engolir?! Quando?!",
+    "quadro": "conversa",
+    "expr": "choque",
+    "olhar": [
+     0.4,
+     -0.2
+    ],
+    "fortes": [
+     "Quando"
+    ],
+    "gorro": false,
+    "ceu_tema": "padrao"
+   },
+   {
+    "fala": "Sol",
+    "narracao": "Daqui a uns 5 bilhões de anos, eu viro uma gigante vermelha.",
+    "quadro": "conversa",
+    "modo": "aberto",
+    "astros": [
+     [
+      "gigante",
+      540,
+      820,
+      300,
+      "fala",
+      [
+       0,
+       0.3
+      ]
+     ]
+    ],
+    "titulo": "5 BILHÕES DE ANOS",
+    "pilula": "até o Sol virar uma gigante vermelha",
+    "cor": "amarelo",
+    "deriva": [
+     0,
+     0
+    ],
+    "fortes": [
+     "5"
+    ],
+    "gorro": false,
+    "ceu_tema": "padrao"
+   },
+   {
+    "fala": "Sol",
+    "narracao": "Eu vou crescer até passar 20% além da sua órbita.",
+    "quadro": "conversa",
+    "modo": "aberto",
+    "astros": [
+     [
+      "gigante",
+      700,
+      820,
+      330,
+      "malicia",
+      [
+       -0.6,
+       0.2
+      ]
+     ],
+     [
+      "terra",
+      250,
+      820,
+      70,
+      "choque",
+      [
+       0.6,
+       0
+      ]
+     ]
+    ],
+    "titulo": "20% ALÉM",
+    "pilula": "da órbita atual da Terra, no tamanho máximo",
+    "cor": "vermelho",
+    "deriva": [
+     0,
+     0
+    ],
+    "fortes": [
+     "20%"
+    ],
+    "gorro": false,
+    "ceu_tema": "padrao"
+   },
+   {
+    "fala": "Sol",
+    "narracao": "E vou brilhar umas 3.000 vezes mais que hoje.",
+    "quadro": "conversa",
+    "modo": "aberto",
+    "astros": [
+     [
+      "gigante",
+      540,
+      820,
+      300,
+      "feliz",
+      [
+       0,
+       0.3
+      ]
+     ]
+    ],
+    "titulo": "3.000 VEZES",
+    "pilula": "mais brilho que o Sol de hoje",
+    "cor": "amarelo",
+    "deriva": [
+     0,
+     0
+    ],
+    "fortes": [
+     "3.000"
+    ],
+    "gorro": false,
+    "ceu_tema": "padrao",
+    "calor": true
+   },
+   {
+    "fala": "Terra",
+    "narracao": "Socorro! Quem aí ama a Terra? Deixa um like pra me salvar!",
+    "quadro": "conversa",
+    "expr": "triste",
+    "olhar": [
+     0,
+     0.6
+    ],
+    "fortes": [
+     "like"
+    ],
+    "gorro": false,
+    "ceu_tema": "padrao"
+   },
+   {
+    "fala": "Sol",
+    "narracao": "Mercúrio e Vênus, com certeza, eu engulo.",
+    "quadro": "conversa",
+    "modo": "aberto",
+    "astros": [
+     [
+      "gigante",
+      760,
+      820,
+      300,
+      "malicia",
+      [
+       -0.6,
+       0
+      ]
+     ],
+     [
+      "mercurio",
+      300,
+      700,
+      60,
+      "choque",
+      [
+       0.6,
+       0.2
+      ]
+     ],
+     [
+      "venus",
+      300,
+      960,
+      90,
+      "choque",
+      [
+       0.6,
+       -0.2
+      ]
+     ]
+    ],
+    "titulo": "MERCÚRIO E VÊNUS",
+    "pilula": "os cientistas têm certeza: esses vão",
+    "cor": "vermelho",
+    "deriva": [
+     0,
+     0
+    ],
+    "fortes": [
+     "Mercúrio"
+    ],
+    "gorro": false,
+    "ceu_tema": "padrao"
+   },
+   {
+    "fala": "Terra",
+    "narracao": "E eu? Eu escapo?",
+    "quadro": "conversa",
+    "expr": "choque",
+    "olhar": [
+     0.4,
+     -0.2
+    ],
+    "fortes": [
+     "escapo"
+    ],
+    "gorro": false,
+    "ceu_tema": "padrao"
+   },
+   {
+    "fala": "Sol",
+    "narracao": "Não se sabe. Mas os modelos novos dizem: você não sai inteira.",
+    "quadro": "conversa",
+    "modo": "aberto",
+    "astros": [
+     [
+      "terra",
+      300,
+      1000,
+      150,
+      "triste",
+      [
+       0.6,
+       -0.4
+      ]
+     ],
+     [
+      "gigante",
+      760,
+      760,
+      300,
+      "tedio",
+      [
+       -0.6,
+       0.4
+      ]
+     ]
+    ],
+    "titulo": "AINDA EM DEBATE",
+    "pilula": "os modelos recentes: a Terra não sai inteira",
+    "cor": "ciano",
+    "deriva": [
+     0,
+     0
+    ],
+    "fortes": [
+     "inteira"
+    ],
+    "gorro": false,
+    "ceu_tema": "padrao"
+   },
+   {
+    "fala": "Terra",
+    "narracao": "Ufa, pelo menos eu tenho 5 bilhões de anos de paz!",
+    "quadro": "conversa",
+    "expr": "feliz",
+    "olhar": [
+     0.4,
+     -0.2
+    ],
+    "fortes": [
+     "paz"
+    ],
+    "gorro": false,
+    "ceu_tema": "padrao"
+   },
+   {
+    "fala": "Sol",
+    "narracao": "Não. Em centenas de milhões de anos, já começo a secar seus oceanos.",
+    "quadro": "conversa",
+    "modo": "aberto",
+    "astros": [
+     [
+      "terra",
+      540,
+      820,
+      260,
+      "choque",
+      [
+       0,
+       -0.3
+      ]
+     ]
+    ],
+    "titulo": "CENTENAS DE MILHÕES DE ANOS",
+    "pilula": "o calor começa a evaporar os oceanos",
+    "cor": "vermelho",
+    "deriva": [
+     0,
+     0
+    ],
+    "fortes": [
+     "oceanos"
+    ],
+    "gorro": false,
+    "ceu_tema": "padrao",
+    "calor": true
+   },
+   {
+    "fala": "Sol",
+    "narracao": "E no fim, eu viro uma anã branca do seu tamanho.",
+    "quadro": "conversa",
+    "modo": "aberto",
+    "astros": [
+     [
+      "ana_branca",
+      700,
+      820,
+      120,
+      null
+     ],
+     [
+      "terra",
+      330,
+      820,
+      120,
+      "choque",
+      [
+       0.6,
+       0
+      ]
+     ]
+    ],
+    "titulo": "ANÃ BRANCA",
+    "pilula": "o que sobra do Sol: uma bola do tamanho da Terra",
+    "cor": "amarelo",
+    "deriva": [
+     0,
+     0
+    ],
+    "fortes": [
+     "anã"
+    ],
+    "gorro": false,
+    "ceu_tema": "padrao"
+   },
+   {
+    "fala": "Terra",
+    "narracao": "E você? Acha que eu escapo do Sol?",
+    "quadro": "conversa",
+    "expr": "triste",
+    "olhar": [
+     0,
+     0.5
+    ],
+    "fortes": [
+     "escapo"
+    ],
+    "gorro": false,
+    "ceu_tema": "padrao"
+   }
+  ]
+ },
+ "thumb_reaplicada": false
+}

@@ -11,16 +11,6 @@
    "nao_antes": "2026-12-27T19:00"
   },
   {
-   "run_id": 51061588615,
-   "titulo": "E se o Sol contasse pra Terra que um dia vai engolir ela?",
-   "titulo_youtube": "O SOL vai ENGOLIR a TERRA? 😱☀️ #shorts",
-   "legenda": "O Sol contou pra Terra que um dia vai crescer tanto que pode engolir ela… 😱☀️🌍\n\n🔴 Daqui a uns 5 bilhões de anos, o Sol vira uma gigante vermelha (Space.com; a NASA fala em uns 6 bilhões).\n📏 No tamanho máximo, a superfície do Sol passa uns 20% além da órbita atual da Terra (Scientific American).\n💡 Nessa fase, ele vai brilhar umas 3.000 vezes mais que hoje (Scientific American).\n🪐 Mercúrio e Vênus: os cientistas têm certeza de que serão engolidos. A Terra ainda está em debate, mas os modelos recentes indicam que ela provavelmente não sai inteira (NASA; Space.com).\n🌊 Muito antes disso, em algumas centenas de milhões de anos, o Sol já vai estar quente o bastante para começar a evaporar os oceanos (Space.com).\n⚪ No fim, o Sol vira uma anã branca, com quase toda a massa espremida numa bola do tamanho da Terra (Space.com).\n\nQuem aí ama a Terra? Deixa um like pra ela! 🥹 E você: acha que a Terra escapa? 👇\n\nFontes: NASA (\"Chapter 6: Aging Into Gianthood\", science.nasa.gov); Space.com (\"Red giant stars: Facts, definition & the future of the sun\"); Scientific American (\"The Sun Will Eventually Engulf Earth—Maybe\").\n#ciencia #espaco #sol #gigantevermelha #terra #astronomia #curiosidades #shorts #ese",
-   "tipo": "historia",
-   "adicionado": "2026-12-22 10:00",
-   "roteiro": "roteiros/esfr/esfr_91_sol_engolir.json",
-   "nao_antes": "2026-12-25T23:00"
-  },
-  {
    "run_id": "51589413329",
    "roteiro": "roteiros/esfr/esfr_106_leoes_pinguim.json",
    "titulo": "E se 10 mil leões cercassem um pinguim?",
@@ -1073,6 +1063,17 @@
    "adicionado": "2026-12-24 21:36",
    "nao_antes": "2026-12-25T21:00",
    "postado_em": "2026-12-25 21:17"
+  },
+  {
+   "run_id": 51061588615,
+   "titulo": "E se o Sol contasse pra Terra que um dia vai engolir ela?",
+   "titulo_youtube": "O SOL vai ENGOLIR a TERRA? 😱☀️ #shorts",
+   "legenda": "O Sol contou pra Terra que um dia vai crescer tanto que pode engolir ela… 😱☀️🌍\n\n🔴 Daqui a uns 5 bilhões de anos, o Sol vira uma gigante vermelha (Space.com; a NASA fala em uns 6 bilhões).\n📏 No tamanho máximo, a superfície do Sol passa uns 20% além da órbita atual da Terra (Scientific American).\n💡 Nessa fase, ele vai brilhar umas 3.000 vezes mais que hoje (Scientific American).\n🪐 Mercúrio e Vênus: os cientistas têm certeza de que serão engolidos. A Terra ainda está em debate, mas os modelos recentes indicam que ela provavelmente não sai inteira (NASA; Space.com).\n🌊 Muito antes disso, em algumas centenas de milhões de anos, o Sol já vai estar quente o bastante para começar a evaporar os oceanos (Space.com).\n⚪ No fim, o Sol vira uma anã branca, com quase toda a massa espremida numa bola do tamanho da Terra (Space.com).\n\nQuem aí ama a Terra? Deixa um like pra ela! 🥹 E você: acha que a Terra escapa? 👇\n\nFontes: NASA (\"Chapter 6: Aging Into Gianthood\", science.nasa.gov); Space.com (\"Red giant stars: Facts, definition & the future of the sun\"); Scientific American (\"The Sun Will Eventually Engulf Earth—Maybe\").\n#ciencia #espaco #sol #gigantevermelha #terra #astronomia #curiosidades #shorts #ese",
+   "tipo": "historia",
+   "adicionado": "2026-12-22 10:00",
+   "roteiro": "roteiros/esfr/esfr_91_sol_engolir.json",
+   "nao_antes": "2026-12-25T23:00",
+   "postado_em": "2026-12-25 23:17"
   }
  ],
  "reserva": [
