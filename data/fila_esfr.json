@@ -1,16 +1,6 @@
 {
  "itens": [
   {
-   "run_id": 51663035996,
-   "roteiro": "roteiros/esfr/esfr_109_trex_galinha_3.json",
-   "titulo": "A galinha contra a mãe T-Rex: parte 3",
-   "titulo_youtube": "A MÃE T-REX veio BUSCAR o FILHOTE da GALINHA 😱🥚 PARTE 3 #shorts",
-   "legenda": "PARTE 3! Vocês votaram e o filhote FICA. 🦖💛 E o plano veio dos comentários: galinhas em formação e raio de fedor!\n\nE o GALO TITÃ, também ideia de vocês: AMIGO ou INIMIGO? 👇 O voto decide a PARTE 4.\n\n🔬 É real: aves e jacarés, os parentes vivos mais próximos dos dinossauros, cuidam dos filhotes. Os cientistas acham que muitos dinossauros também cuidavam (Museu de História Natural de Londres).\n\nAnimação original feita em 3D. #trex #dinossauro #galinha #batalha #parte3 #animacao #shorts #ese",
-   "tipo": "batalha",
-   "adicionado": "2026-12-24 21:36",
-   "nao_antes": "2026-12-25T21:00"
-  },
-  {
    "run_id": 51343376232,
    "roteiro": "roteiros/esfr/esfr_104_sorveteria_deserto.json",
    "titulo": "E se você abrisse uma sorveteria no meio do deserto?",
@@ -1072,6 +1062,17 @@
    "adicionado": "2026-12-24 20:52",
    "nao_antes": "2026-12-25T19:00",
    "postado_em": "2026-12-25 19:17"
+  },
+  {
+   "run_id": 51663035996,
+   "roteiro": "roteiros/esfr/esfr_109_trex_galinha_3.json",
+   "titulo": "A galinha contra a mãe T-Rex: parte 3",
+   "titulo_youtube": "A MÃE T-REX veio BUSCAR o FILHOTE da GALINHA 😱🥚 PARTE 3 #shorts",
+   "legenda": "PARTE 3! Vocês votaram e o filhote FICA. 🦖💛 E o plano veio dos comentários: galinhas em formação e raio de fedor!\n\nE o GALO TITÃ, também ideia de vocês: AMIGO ou INIMIGO? 👇 O voto decide a PARTE 4.\n\n🔬 É real: aves e jacarés, os parentes vivos mais próximos dos dinossauros, cuidam dos filhotes. Os cientistas acham que muitos dinossauros também cuidavam (Museu de História Natural de Londres).\n\nAnimação original feita em 3D. #trex #dinossauro #galinha #batalha #parte3 #animacao #shorts #ese",
+   "tipo": "batalha",
+   "adicionado": "2026-12-24 21:36",
+   "nao_antes": "2026-12-25T21:00",
+   "postado_em": "2026-12-25 21:17"
   }
  ],
  "reserva": [
