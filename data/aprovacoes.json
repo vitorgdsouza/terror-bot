@@ -1,5 +1,5 @@
 {
- "proximo": 110,
+ "proximo": 111,
  "itens": [
   {
    "id": 1,
@@ -1744,6 +1744,22 @@
    "motivo": "",
    "criado": "2026-12-24 11:01",
    "decidido": "2026-12-24 11:02"
+  },
+  {
+   "id": 110,
+   "tipo": "video",
+   "agente": "Publicador",
+   "titulo": "Protocolo do Quarto de Hóspedes",
+   "arquivo": "roteiros/protocolo_16_quarto_hospedes.json",
+   "run_id": "51570067369",
+   "resumo": "Revisor 24/12: voz Enceladus 97%, 45 s, ameaça e gato no 1º quadro, 1 susto especial (fundo de túnel, como nos protocolos anteriores), gato ileso; 1 refação para tirar sussurro com risco de inglês. Faixa: dom 27/12 18h47.",
+   "titulo_youtube": "Se o seu gato recuar da porta do quarto de hóspedes... não arrume a cama 🐈 #shorts",
+   "legenda": "Protocolo do Quarto de Hóspedes (história de ficção). As visitas foram embora de manhã, mas à noite a cama do quarto de hóspedes está desfeita de novo, e o seu gato recua da porta. Escute da porta e não entre. Se o colchão ranger quando você respirar, respire mais devagar: ele está aprendendo o seu ritmo. Se a visita chamar lá de dentro, diga que ela já foi embora. Não estique o lençol: cama arrumada é convite. E se o gato parar de olhar pra cama... não olhe pra cima. Você olhou? 👇 #analoghorror #protocolo #terror #gato #visitas",
+   "tipo_video": "protocolo",
+   "status": "pendente",
+   "motivo": "",
+   "criado": "2026-12-24 11:03",
+   "decidido": ""
   }
  ]
 }
