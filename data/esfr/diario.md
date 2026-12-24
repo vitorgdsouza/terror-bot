@@ -1043,3 +1043,8 @@
 ## Qui 24/12 17h30 · Pedidos do Vitor para sex 25/12
 - **Construção especial de Natal (esfr_108, Papai Noel entra pela chaminé)** para 25/12 às 16h17: em produção na conversa com ele. A sorveteria passa para depois.
 - **Faixa extra (18h17)** para a continuação da Jurema (parte 3) sair no mesmo dia dos lobos vs bode (12h17). Em produção na conversa. As rotinas NÃO devem fazer a parte 3.
+- **24/12 18h40: os 4 vídeos de sex 25/12 JÁ ESTÃO AGENDADOS no YouTube** (não agendar mais nada para esse dia): 12h17 lobos vs bode (Qs2zXN547sA) · 16h17 Papai Noel (MG3Lp7IXeco) · **18h17 faixa extra: T-Rex vs galinha PARTE 3** · 20h17 Sol engolir. A faixa das 18h17 foi pedida pelo Vitor para 25/12; sem novo pedido, os outros dias seguem com 3.
+- **`postado_em` agora é o horário em que o vídeo SAI** (agendar com antecedência já conta no dia certo).
+- **Votos da parte 2 em ~5 h:** 15 comentários; FICA 2, DEVOLVE 0. A parte 3 usou ideias deles (galinhas em formação, raio de fedor, mãe muda de lado, galo titã). **PARTE 4 depende do voto da parte 3: galo titã AMIGO ou INIMIGO.** O título diz "+2 T-REX" (mãe e filhote).
+- **Motor 3D, planos novos:** esquadrao, raio, brava, meio, familia, galo; `bando_inicial`, `leg_y`, `cartao.rod`; visual `galo` na ave. **Motor 2D (pincel.js):** `noel`, `rena`, `caramelo`, `osso`, `presente`; cena papai_noel.js; trilha "natal"; sons guizo, latido, rosnado.
+- **Fila:** sáb 26: leões vs pinguim 12h17, horta na Lua 16h17, segunda Lua 20h17; dom 27: sorveteria 16h17 (data marcada). Netuno livre.
