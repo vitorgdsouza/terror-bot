@@ -11,15 +11,6 @@
    "nao_antes": "2026-12-25T15:00"
   },
   {
-   "run_id": 50895677035,
-   "titulo": "E se a estrela mais brilhante da noite contasse ao Sol que brilha mais que ele?",
-   "titulo_youtube": "Essa ESTRELA brilha 25 VEZES mais que o SOL? ✨🌟 #shorts",
-   "legenda": "A Sirius contou pro Sol que, de noite, quem brilha no céu é ela… e o Sol ficou com ciúme ☀️✨\n\n⭐ Sirius é a estrela mais brilhante do céu da noite (Space.com; EarthSky).\n💡 Ela solta umas 25 vezes mais luz que o Sol (Space.com; o EarthSky fala em 26 vezes).\n📏 Fica a 8,6 anos-luz daqui: a luz dela leva 8,6 anos para chegar (Space.com; EarthSky; Sky & Telescope).\n🌌 As Três Marias (o cinturão de Órion) servem de \"seta\" para achar Sirius (Space.com; Sky & Telescope).\n🌙 Em dezembro, ela nasce no meio da noite (EarthSky), e no Hemisfério Sul fica alta no céu nas noites de verão (Space.com).\n🌈 O pisca-pisca colorido vem do ar da Terra, agitado, que separa as cores da luz branca dela, principalmente perto do horizonte (Space.com; EarthSky).\n⚪ Sirius tem uma companheira, Sirius B: uma anã branca do tamanho da Terra (EarthSky), com 98% da massa do Sol (Space.com, medida do Hubble de 2005). Ela foi vista pela primeira vez em 1862 (Space.com; Sky & Telescope).\n😄 O ciúme do Sol é brincadeira nossa\n\nQuem aí vai procurar a Sirius hoje à noite? Deixa um like pra ela! ✨ E você: consegue achar as Três Marias no céu? 👇\n\nFontes: Space.com (\"Sirius: The brightest star in Earth's night sky\"); EarthSky (\"Sirius, the brightest star\" e \"Is Sirius the most luminous star in the sky?\"); Sky & Telescope (\"Meet Sirius, the brightest star\").\n#ciencia #espaco #sirius #estrela #tresmarias #astronomia #curiosidades #shorts #ese",
-   "tipo": "historia",
-   "adicionado": "2026-12-21 10:35",
-   "roteiro": "roteiros/esfr/esfr_89_sirius.json"
-  },
-  {
    "run_id": 51343376232,
    "roteiro": "roteiros/esfr/esfr_104_sorveteria_deserto.json",
    "titulo": "E se você abrisse uma sorveteria no meio do deserto?",
@@ -1047,6 +1038,16 @@
    "nao_antes": "2026-12-24T19:00",
    "postado_em": "2026-12-24 19:17",
    "obs": "AGENDADO direto no YouTube (id mDHv0XHI3PA) para 24/12 16h17 de Brasília (19:17Z), pelo run 51649400710 (Subiu, Agendado, thumb ok)."
+  },
+  {
+   "run_id": 50895677035,
+   "titulo": "E se a estrela mais brilhante da noite contasse ao Sol que brilha mais que ele?",
+   "titulo_youtube": "Essa ESTRELA brilha 25 VEZES mais que o SOL? ✨🌟 #shorts",
+   "legenda": "A Sirius contou pro Sol que, de noite, quem brilha no céu é ela… e o Sol ficou com ciúme ☀️✨\n\n⭐ Sirius é a estrela mais brilhante do céu da noite (Space.com; EarthSky).\n💡 Ela solta umas 25 vezes mais luz que o Sol (Space.com; o EarthSky fala em 26 vezes).\n📏 Fica a 8,6 anos-luz daqui: a luz dela leva 8,6 anos para chegar (Space.com; EarthSky; Sky & Telescope).\n🌌 As Três Marias (o cinturão de Órion) servem de \"seta\" para achar Sirius (Space.com; Sky & Telescope).\n🌙 Em dezembro, ela nasce no meio da noite (EarthSky), e no Hemisfério Sul fica alta no céu nas noites de verão (Space.com).\n🌈 O pisca-pisca colorido vem do ar da Terra, agitado, que separa as cores da luz branca dela, principalmente perto do horizonte (Space.com; EarthSky).\n⚪ Sirius tem uma companheira, Sirius B: uma anã branca do tamanho da Terra (EarthSky), com 98% da massa do Sol (Space.com, medida do Hubble de 2005). Ela foi vista pela primeira vez em 1862 (Space.com; Sky & Telescope).\n😄 O ciúme do Sol é brincadeira nossa\n\nQuem aí vai procurar a Sirius hoje à noite? Deixa um like pra ela! ✨ E você: consegue achar as Três Marias no céu? 👇\n\nFontes: Space.com (\"Sirius: The brightest star in Earth's night sky\"); EarthSky (\"Sirius, the brightest star\" e \"Is Sirius the most luminous star in the sky?\"); Sky & Telescope (\"Meet Sirius, the brightest star\").\n#ciencia #espaco #sirius #estrela #tresmarias #astronomia #curiosidades #shorts #ese",
+   "tipo": "historia",
+   "adicionado": "2026-12-21 10:35",
+   "roteiro": "roteiros/esfr/esfr_89_sirius.json",
+   "postado_em": "2026-12-24 19:54"
   }
  ],
  "reserva": [
