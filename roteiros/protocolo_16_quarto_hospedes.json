@@ -22,7 +22,7 @@
     "#gato",
     "#visitas"
   ],
-  "resumo": "Protocolo para dom 27/12 18h47, pauta 24/12 opção 1, molde 'Se o seu gato... não...' com verbo novo (recuar), sem hora e sem Natal no título. Tema pós-festas: as visitas foram embora e ficou alguém a mais no quarto de hóspedes. Gancho diferente da isca do dia (lá: garagem, carro, fita; aqui: quarto, cama, respiração). 1º quadro ilustrado (quarto): o Abismo 'encarando', médio, à esquerda, junto da cama (rosto pálido legível no escuro), e o gato eriçado no chão à direita, longe dele: ameaça visível no 1º quadro. Regras: (1) escute da porta e não entre; se o colchão ranger quando você respirar, respire mais devagar: ele está aprendendo o seu ritmo (sensorial + estranha, até ~20 s); (2) se a visita chamar lá de dentro, diga que ela já foi embora (estranha); (3) não estique o lençol: cama arrumada é convite pra mais uma noite (a regra do título). Parte mais importante (contradiz o instinto): se o gato parar de olhar pra cama, não olhe pra cima; susto com esp_abismo_teto ('Ele saiu da cama. Está no teto.'). Fecho acusa e faz rever: 'Você olhou. Agora ele sabe qual é o seu quarto.' Gato nunca tocado nem ferido. Sons do cache (rangido de assoalho, sussurro e bipe já usados nos protocolos). 18 cenas, ~111 palavras, ritmo 1.15, alvo 47-52 s.",
+  "resumo": "Protocolo para dom 27/12 18h47, pauta 24/12 opção 1, molde 'Se o seu gato... não...' com verbo novo (recuar), sem hora e sem Natal no título. Tema pós-festas: as visitas foram embora e ficou alguém a mais no quarto de hóspedes. Gancho diferente da isca do dia (lá: garagem, carro, fita; aqui: quarto, cama, respiração). 1º quadro ilustrado (quarto): o Abismo 'encarando', médio, à esquerda, junto da cama (rosto pálido legível no escuro), e o gato eriçado no chão à direita, longe dele: ameaça visível no 1º quadro. Regras: (1) escute da porta e não entre; se o colchão ranger quando você respirar, respire mais devagar: ele está aprendendo o seu ritmo (sensorial + estranha, até ~20 s); (2) se a visita chamar lá de dentro, diga que ela já foi embora (estranha); (3) não estique o lençol: cama arrumada é convite pra mais uma noite (a regra do título). Parte mais importante (contradiz o instinto): se o gato parar de olhar pra cama, não olhe pra cima; susto com esp_abismo_teto ('Ele saiu da cama. Está no teto.'). Fecho acusa e faz rever: 'Você olhou. Agora ele sabe qual é o seu quarto.' Gato nunca tocado nem ferido. Sons do cache (rangido de assoalho, sussurro e bipe já usados nos protocolos). 18 cenas, ~111 palavras, ritmo 1.15, alvo 47-52 s. Revisor 24/12: o 1º render (run 51567635036) buscou 'creepy whisper' e veio Phantoms Whispers, o mesmo sussurro tirado do Protocolo da Fita de Natal em 22/12 (risco de voz em inglês; a busca não estava no cache): trocado pelo arranhão na porta do cache (scratching wood door). O bipe (MaxTempAlert) e a trilha (ooooo + Chorus and Reverb) ficam: são os mesmos dos Protocolos da Campainha e da Fita de Natal.",
   "cenas": [
     {
       "narracao": "Se o seu gato recuar da porta do quarto de hóspedes...",
@@ -128,8 +128,7 @@
       ],
       "som": {
         "busca": [
-          "creepy whisper",
-          "whisper echo"
+          "scratching wood door"
         ],
         "palavra": "chamar"
       }
