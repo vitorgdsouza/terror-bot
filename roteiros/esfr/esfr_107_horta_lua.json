@@ -1,0 +1,478 @@
+{
+ "formato": "oficina",
+ "tipo": "oficina",
+ "serie": "E Se Você Construísse?",
+ "canal": "esfr",
+ "voz": "Puck",
+ "clima": "construtor",
+ "ritmo": 1.08,
+ "tomadas": 3,
+ "trilha_estilo": "oficina",
+ "cena_js": "horta_lua",
+ "personagem": "astronauta",
+ "titulo": "E se você plantasse uma horta na Lua?",
+ "titulo_youtube": "E se você plantasse uma HORTA na LUA? 🥬🌕 #shorts",
+ "thumb_arte": "horta_lua",
+ "thumb_texto": "HORTA NA|LUA?",
+ "thumb_evento": "problema",
+ "thumb_mais": 0.2,
+ "thumb_cam": {
+  "x": 20,
+  "y": -230,
+  "z": 1.3
+ },
+ "legenda_post": "Terra de pó de rocha, nada de ar, noite de duas semanas e um robô que odeia planta: a horta mais difícil do Sistema Solar. 🥬🌕🤖\n\nO que você plantava primeiro na Lua? 👇\n\n🔬 É real:\n• Em 2022, cientistas da Universidade da Flórida plantaram arabidopsis em 1 grama de solo lunar das missões Apollo 11, 12 e 17. Brotou! Mas as plantas cresceram mais devagar e mais fracas que na terra da Terra (NASA, Communications Biology, 2022).\n• Em 2018, a NASA confirmou gelo de água nas partes mais escuras e frias dos polos da Lua, na sombra de crateras onde a luz do Sol nunca chega (NASA/JPL).\n• Perto do polo sul, a borda de algumas crateras recebe sol por mais tempo; no resto da Lua são umas duas semanas de dia e duas de noite (NASA).\n• Na Estação Espacial, o sistema de suporte de vida recupera 98% da água, inclusive a do xixi e a umidade do suor e da respiração (NASA, 2023).\n\n⚠️ É uma animação! Eletricidade e equipamentos de pressão e água de verdade só com profissional.\n\n#lua #horta #espaco #nasa #engenharia #curiosidades #animacao #shorts #ese",
+ "eventos": {
+  "ini": [
+   0,
+   0
+  ],
+  "titulo1": [
+   0,
+   "horta",
+   -0.1
+  ],
+  "titulo2": [
+   0,
+   "Lua?",
+   -0.1
+  ],
+  "semente": [
+   0,
+   "semente",
+   -0.2
+  ],
+  "po": [
+   1,
+   "pó",
+   -0.3
+  ],
+  "real": [
+   2,
+   "real",
+   -0.3
+  ],
+  "broto": [
+   2,
+   "brotou",
+   -0.3
+  ],
+  "seca": [
+   3,
+   "seca",
+   -0.3
+  ],
+  "domo": [
+   4,
+   "estufa",
+   -0.3
+  ],
+  "ar": [
+   4,
+   "ar",
+   -0.2
+  ],
+  "agua_q": [
+   5,
+   "água?",
+   -0.3
+  ],
+  "cratera": [
+   6,
+   "cratera",
+   -0.3
+  ],
+  "gelo": [
+   6,
+   "gelo!",
+   -0.3
+  ],
+  "cano": [
+   7,
+   "cano.",
+   -0.4
+  ],
+  "noite": [
+   8,
+   "noite",
+   -0.3
+  ],
+  "murcha": [
+   8,
+   "murcha.",
+   -0.3
+  ],
+  "painel": [
+   9,
+   "painel",
+   -0.3
+  ],
+  "led": [
+   9,
+   "LED",
+   -0.3
+  ],
+  "xixi": [
+   10,
+   "xixi?",
+   -0.3
+  ],
+  "real3": [
+   10,
+   "Estação",
+   -0.3
+  ],
+  "robo": [
+   11,
+   "robô",
+   -0.5
+  ],
+  "robo_chega": [
+   11,
+   "robô",
+   0.4
+  ],
+  "aspira": [
+   11,
+   "aspira",
+   -0.3
+  ],
+  "emprego": [
+   12,
+   "emprego",
+   -0.3
+  ],
+  "regador": [
+   12,
+   "regador",
+   -0.2
+  ],
+  "ciclo": [
+   13,
+   "ciclo:",
+   -0.3
+  ],
+  "c1": [
+   13,
+   "gelo",
+   -0.2
+  ],
+  "c2": [
+   13,
+   "salada,",
+   -0.2
+  ],
+  "c3": [
+   13,
+   "você...",
+   -0.2
+  ],
+  "c4": [
+   13,
+   "xixi",
+   -0.2
+  ],
+  "problema": [
+   14,
+   "problema:",
+   -0.3
+  ],
+  "rega": [
+   14,
+   "rega",
+   -0.3
+  ],
+  "final": [
+   15,
+   0
+  ]
+ },
+ "camera": [
+  {
+   "x": -150,
+   "y": -250,
+   "z": 1.35
+  },
+  {
+   "ev": "po",
+   "x": -130,
+   "y": -120,
+   "z": 1.7,
+   "d": 0.5
+  },
+  {
+   "ev": "real",
+   "x": -110,
+   "y": -170,
+   "z": 1.5,
+   "d": 0.5
+  },
+  {
+   "ev": "domo",
+   "x": -60,
+   "y": -300,
+   "z": 1.15,
+   "d": 0.6
+  },
+  {
+   "ev": "agua_q",
+   "x": -380,
+   "y": -300,
+   "z": 1.1,
+   "d": 0.7
+  },
+  {
+   "ev": "cratera",
+   "x": -1200,
+   "y": 0,
+   "z": 0.85,
+   "d": 0.8
+  },
+  {
+   "ev": "cano",
+   "x": -650,
+   "y": -200,
+   "z": 0.62,
+   "d": 0.8
+  },
+  {
+   "ev": "noite",
+   "x": -250,
+   "y": -300,
+   "z": 1.0,
+   "d": 0.6
+  },
+  {
+   "ev": "painel",
+   "x": -800,
+   "y": -250,
+   "z": 1.0,
+   "d": 0.7
+  },
+  {
+   "ev": "led",
+   "x": -100,
+   "y": -300,
+   "z": 1.1,
+   "d": 0.7
+  },
+  {
+   "ev": "xixi",
+   "x": 110,
+   "y": -200,
+   "z": 1.6,
+   "d": 0.6
+  },
+  {
+   "ev": "robo",
+   "x": 280,
+   "y": -260,
+   "z": 1.25,
+   "d": 0.6
+  },
+  {
+   "ev": "aspira",
+   "x": 220,
+   "y": -230,
+   "z": 1.4,
+   "d": 0.5
+  },
+  {
+   "ev": "emprego",
+   "x": 100,
+   "y": -250,
+   "z": 1.3,
+   "d": 0.6
+  },
+  {
+   "ev": "ciclo",
+   "x": -560,
+   "y": -170,
+   "z": 0.5,
+   "d": 1.0
+  },
+  {
+   "ev": "problema",
+   "x": 60,
+   "y": -260,
+   "z": 1.25,
+   "d": 0.7
+  },
+  {
+   "ev": "final",
+   "x": -150,
+   "y": -320,
+   "z": 0.95,
+   "d": 1.0
+  }
+ ],
+ "tremores": [
+  "po",
+  "robo",
+  "aspira"
+ ],
+ "sons": [
+  {
+   "som": "pop",
+   "ev": "semente",
+   "vol": 0.6
+  },
+  {
+   "som": "pancada",
+   "ev": "po",
+   "vol": 0.5
+  },
+  {
+   "som": "sino",
+   "ev": "real",
+   "vol": 0.4
+  },
+  {
+   "som": "pop",
+   "ev": "broto",
+   "vol": 0.6
+  },
+  {
+   "som": "vento",
+   "ev": "seca",
+   "vol": 0.6
+  },
+  {
+   "som": "tijolos",
+   "ev": "domo",
+   "vol": 0.7
+  },
+  {
+   "som": "bolhas",
+   "ev": "ar",
+   "vol": 0.6
+  },
+  {
+   "som": "sino",
+   "ev": "gelo",
+   "vol": 0.4
+  },
+  {
+   "som": "bolhas",
+   "ev": "cano",
+   "vol": 0.6
+  },
+  {
+   "som": "vento",
+   "ev": "noite",
+   "vol": 0.6
+  },
+  {
+   "som": "pancada",
+   "ev": "painel",
+   "vol": 0.6
+  },
+  {
+   "som": "sino",
+   "ev": "led",
+   "vol": 0.5
+  },
+  {
+   "som": "bolhas",
+   "ev": "xixi",
+   "vol": 0.5
+  },
+  {
+   "som": "sino",
+   "ev": "real3",
+   "vol": 0.4
+  },
+  {
+   "som": "pancada",
+   "ev": "robo",
+   "vol": 0.6
+  },
+  {
+   "som": "vento",
+   "ev": "aspira",
+   "vol": 0.9
+  },
+  {
+   "som": "pop",
+   "ev": "emprego",
+   "vol": 0.6
+  },
+  {
+   "som": "sino",
+   "ev": "ciclo",
+   "vol": 0.5
+  },
+  {
+   "som": "chuva",
+   "ev": "rega",
+   "vol": 0.6
+  },
+  {
+   "som": "risada",
+   "ev": "problema",
+   "vol": 0.5
+  },
+  {
+   "som": "pop",
+   "ev": "final",
+   "vol": 0.6
+  }
+ ],
+ "cenas": [
+  {
+   "narracao": "E se você plantasse uma horta na Lua? É só terra, semente e água!"
+  },
+  {
+   "narracao": "Só que a terra da Lua é pó de rocha: sem minhoca, sem adubo, sem nada."
+  },
+  {
+   "narracao": "Mas é real: em 2022, cientistas plantaram em terra trazida pelas missões Apollo... e brotou!",
+   "pausa_extra": 0.3
+  },
+  {
+   "narracao": "Só que aqui fora não tem ar. A plantinha seca na hora."
+  },
+  {
+   "narracao": "Então você monta uma estufa: um domo cheio de ar por dentro."
+  },
+  {
+   "narracao": "Aí vem a pergunta: e a água? Na Lua não chove."
+  },
+  {
+   "narracao": "Então você vai até uma cratera perto do polo sul. Lá no fundo, onde o sol nunca bate, tem gelo!",
+   "pausa_extra": 0.3
+  },
+  {
+   "narracao": "Você derrete o gelo e manda pro domo por um cano."
+  },
+  {
+   "narracao": "Beleza, mas a noite na Lua dura duas semanas. Sem sol, a horta murcha."
+  },
+  {
+   "narracao": "Então você põe um painel solar na borda da cratera, onde o sol bate por mais tempo. E luz de LED pra noite."
+  },
+  {
+   "narracao": "E o xixi? Vira água de novo! Na Estação Espacial, a NASA já recupera 98% da água, até a do xixi.",
+   "pausa_extra": 0.3
+  },
+  {
+   "narracao": "Resolvido? Nada! O robô da base é rabugento: acha que planta é sujeira... e aspira tudo!",
+   "pausa_extra": 0.4
+  },
+  {
+   "narracao": "Então você dá um emprego pra ele: regador oficial da Lua."
+  },
+  {
+   "narracao": "Agora fecha o ciclo: o gelo vira água, a água vira salada, a salada vira você... e o seu xixi vira água de novo!",
+   "pausa_extra": 0.3
+  },
+  {
+   "narracao": "Só tem um problema: o robô amou o emprego. Agora ele rega de cinco em cinco minutos...",
+   "pausa_extra": 0.5
+  },
+  {
+   "narracao": "O que você plantava primeiro na Lua? Comenta!",
+   "pausa_extra": 0.5
+  }
+ ]
+}

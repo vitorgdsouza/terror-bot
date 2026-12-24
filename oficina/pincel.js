@@ -115,6 +115,25 @@ function camelo(x,y,e,t,o={}){const c='#d9a560',c2='#b9823f',cl='#f0c98a',an=o.a
    olho(4,-14,13,{pisca:piscar(t,.6),ox:o.ox??.5,oy:o.oy??0,ab:o.expr==='malandra'?.6:1});for(let i=0;i<3;i++)linha([[-6+i*8,-28],[-10+i*9,-38]],LN,4);if(o.expr==='malandra')linha([[-12,-32],[18,-26]],LN,7);
    if(o.mao)no(66,16,1,0,o.mao)});
   if(o.lenco)poli([[96,-268],[150,-300],[140,-236]],VM,5)})}
+// Robô rabugento (base na Lua): rodas no chão em (x,y), olha para a direita (dir -1 vira). o.expr 'bravo'|'feliz', o.anda,
+// o.aspira (mangueira de aspirador na frente, 0..1 de força), o.regador (segura um regador), o.rega (água saindo), o.coracao
+function robo(x,y,e,t,o={}){const an=o.anda?Math.sin(t*14):0,c='#c9d2de',c2='#8d9aac',ex=o.expr||'bravo';no(x,y,[e*(o.dir||1),e],o.anda?an*.02:0,()=>{
+  oval(0,4,96,11,'rgba(20,10,20,.28)',0);
+  for(const a of[-48,48]){no(a,-30,1,(o.anda?t*9:0),()=>{oval(0,0,30,30,'#3a3f4c',6);linha([[-20,0],[20,0]],'#7d8797',6);linha([[0,-20],[0,20]],'#7d8797',6)})}
+  rr(-78,-178,156,140,22,gr(-78,0,78,0,c,c,c2),7);rr(-46,-140,92,58,10,'#3a3f4c',5);for(let i=0;i<3;i++)oval(-26+i*26,-111,9,9,['#ef3b4c','#ffd335','#4fd37a'][i],0,0);
+  if(o.aspira!=null){const f=o.aspira;const p=curva([60,-90],[150,-90],[150,-20],[210,-10],14);linha(p,LN,30);linha(p,'#5b6478',20);poli([[196,-34],[250,-30],[256,8],[196,10]],'#7d8797',6);
+   if(f>0)for(let i=0;i<6;i++){const u=((t*2.6+i/6)%1);const px=mix(420,250,u),py=-20+Math.sin(i*2.1+t*3)*60*(1-u);linha([[px,py],[px+30*(1-u),py]],'rgba(255,255,255,.7)',5)}}
+  const ab=ex==='bravo'?.55:1;
+  no(0,-232+Math.sin(t*3)*3,1,(o.cab||0)+Math.sin(t*1.7)*.03,()=>{linha([[0,-56],[0,-92]],LN,8);oval(0,-98,13,13,Math.sin(t*6)>0?'#ef3b4c':'#ffb0b8',5);
+   rr(-72,-58,144,112,26,gr(-72,0,72,0,'#e9eef5',c,c2),7);rr(-56,-40,112,74,18,'#1f2a3a',5);
+   olho(-20,-4,20,{ab,pisca:piscar(t,.4),ox:o.ox??.4,oy:o.oy??0});olho(24,-4,20,{ab,pisca:piscar(t,.4),ox:o.ox??.4,oy:o.oy??0});
+   if(ex==='bravo'){linha([[-42,-30],[-4,-20]],'#ffd335',7);linha([[46,-30],[8,-20]],'#ffd335',7);linha([[-14,24],[2,20],[18,24]],'#ffd335',5)}
+   else forma(q=>{q.moveTo(-16,18);q.quadraticCurveTo(2,34,20,18)},null,5,'#ffd335')});
+  const m=braco(-70,-150,2.2,1.9,40,22,c2,'#7d8797');
+  if(o.regador)no(92,-120,1,o.rega?-.35:0,()=>{linha([[-40,-40],[-10,-62],[26,-40]],LN,8);rr(-42,-44,74,62,12,'#3fae6a',6);poli([[30,-30],[86,-56],[92,-46],[32,-14]],'#3fae6a',5);oval(90,-52,9,12,'#2f8a52',4,-.5);
+   if(o.rega)for(let i=0;i<7;i++){const u=((t*1.8+i/7)%1);gota(96+u*40+Math.sin(i)*10,-48+u*170,6)}});
+  else braco(70,-150,.9,1.5,40,22,c2,'#7d8797');
+  if(o.coracao)for(let i=0;i<3;i++){const u=(t*.6+i/3)%1;no(60+i*30,-300-u*120,.6+u*.4,0,()=>forma(q=>{q.moveTo(0,16);q.bezierCurveTo(-34,-8,-18,-34,0,-16);q.bezierCurveTo(18,-34,34,-8,0,16)},VM,5),1-u)}})}
 // ---------- cenário de superfície
 const CEU={dia:['#4aa6ea','#bfe6fb'],quente:['#f2a04c','#ffe3a4'],chuva:['#55667f','#a4b2c2'],noite:['#141a4a','#3d4a8f'],tarde:['#f08a5d','#ffd8a0']};
 const hex=c=>[1,3,5].map(i=>parseInt(c.slice(i,i+2),16)),mc=(a,b,k)=>{const A=hex(a),B=hex(b);return`rgb(${A.map((v,i)=>Math.round(mix(v,B[i],k)))})`};
