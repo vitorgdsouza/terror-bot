@@ -196,6 +196,30 @@ def trilha_oficina(total: float) -> np.ndarray:
     return out[:int(total * SR)]
 
 
+def trilha_natal(total: float) -> np.ndarray:
+    """Melodia natalina NOSSA (não é nenhuma canção conhecida): sinos, guizos, contrabaixo de mansinho e pizzicato, em dó maior."""
+    b = 60 / 120
+    out = np.zeros(int((total + 2) * SR))
+    hz = lambda m: 440 * 2 ** ((m - 69) / 12)
+    ac = [(48, (64, 67, 72)), (45, (64, 69, 72)), (41, (65, 69, 72)), (43, (62, 67, 71)), (48, (64, 67, 72)), (40, (64, 67, 71)), (41, (65, 69, 72)), (43, (65, 67, 71))]
+    mel = [76, None, 79, 77, 72, None, 76, None, 74, 72, 77, None, 71, None, 74, None, 79, None, 84, 83, 79, None, 76, None, 77, 81, 79, 77, 74, None, 71, 67]
+    guizo = _batida("prato")
+    for i in range(int(total / b) + 1):
+        t, (raiz, a) = i * b, ac[(i // 4) % 8]
+        _poe(out, _nota(hz(raiz if i % 2 == 0 else raiz + 7), b * .8, "baixo"), t, .28)
+        for q in a:
+            _poe(out, _nota(hz(q), b * .4), t + b / 2, .06)
+        for j in (0, 1):
+            m = mel[(i * 2 + j) % 32]
+            if m:
+                _poe(out, _nota(hz(m + 12), .6), t + j * b / 2, .10)
+                _poe(out, _nota(hz(m + 24), .4), t + j * b / 2, .03)
+            _poe(out, guizo, t + j * b / 2, .42 if j == 0 else .26)
+        if i % 4 == 0:
+            _poe(out, _batida("bumbo"), t, .3)
+    return out[:int(total * SR)]
+
+
 def _sfx(nome):
     t = lambda d: np.arange(int(d * SR)) / SR
     if nome == "pop":
@@ -289,6 +313,21 @@ def _sfx(nome):
         for i in range(9):
             _poe(o, _sfx("cacarejo"), (i * .37) % 1.15, .3)
         return o
+    if nome == "guizo":                                     # guizos do trenó
+        o = np.zeros(int(1.8 * SR))
+        for i in range(8):
+            for f in (3100, 4150, 5230):
+                _poe(o, _nota(f, .25), i * .21, .16 if i % 2 else .24)
+        return o
+    if nome == "latido":
+        o = np.zeros(int(.6 * SR))
+        for a in (0, .26):
+            x = t(.15)
+            _poe(o, np.tanh(2.5 * sum(np.sin(2 * np.pi * k * (430 * x - 700 * x * x)) / k for k in range(1, 6))) * np.sin(np.pi * x / .15), a, .5)
+        return o
+    if nome == "rosnado":
+        x = t(1.0)
+        return np.tanh(3 * np.sin(2 * np.pi * 88 * x + 3 * np.sin(2 * np.pi * 31 * x))) * np.sin(np.pi * x) * .5
     raise KeyError(nome)
 
 
@@ -348,7 +387,7 @@ def audio(x: dict, vozes: list | None, destino: Path) -> Path:
     for c, v in zip(x["cenas"], vozes or []):
         _poe(fala, _ler(v["arquivo"]), c["inicio"])
     virada = next((c["inicio"] for c in x["cenas"] if c.get("regras")), total * .5)
-    mus = trilha_oficina(total) if x.get("trilha_estilo") == "oficina" else trilha(total, virada)
+    mus = {"oficina": trilha_oficina, "natal": trilha_natal}[x["trilha_estilo"]](total) if x.get("trilha_estilo") else trilha(total, virada)
     jan = int(.06 * SR)
     nivel = np.sqrt(np.convolve(fala ** 2, np.ones(jan) / jan, "same"))
     abaixa = 1 - .5 * np.clip(np.convolve(nivel, np.ones(jan * 3) / (jan * 3), "same") / .06, 0, 1)      # a música abaixa na fala
