@@ -1,0 +1,580 @@
+{
+ "id": "MG3Lp7IXeco",
+ "publicar_em": "2026-12-25T19:17:00Z",
+ "canal": "esfr",
+ "roteiro": {
+  "formato": "oficina",
+  "cena_js": "papai_noel",
+  "tipo": "oficina",
+  "serie": "E Se Você Construísse?",
+  "canal": "esfr",
+  "voz": "Puck",
+  "clima": "construtor",
+  "ritmo": 1.08,
+  "tomadas": 3,
+  "trilha_estilo": "natal",
+  "titulo": "Como o Papai Noel entra na sua casa?",
+  "titulo_youtube": "Como o PAPAI NOEL entra na SUA CASA? 🎅🏠 #shorts",
+  "thumb_arte": "papai_noel",
+  "thumb_texto": "COMO O PAPAI NOEL|ENTRA NA SUA CASA?",
+  "legenda_post": "Telhado, chaminé, lareira acesa e um vira-lata caramelo de guarda. 🎅🐕 A missão mais difícil do ano, vista por dentro!\n\nE você, o que ganhou do Papai Noel? 👇🎁\n\n🔬 É real: desde 1955 os militares dos Estados Unidos (hoje o NORAD) \"acompanham\" a viagem do Papai Noel na noite de Natal. Tudo começou com a ligação de uma criança para o telefone do coronel Harry Shoup (Smithsonian e Força Aérea dos EUA).\n\nFeliz Natal! 🎄 Animação original do canal. #natal #papainoel #caramelo #animacao #curiosidades #shorts #ese",
+  "thumb_evento": "entala",
+  "thumb_mais": 0.5,
+  "thumb_cam": {
+   "x": 0,
+   "y": 250,
+   "z": 0.86
+  },
+  "camera": [
+   {
+    "x": 0,
+    "y": -260,
+    "z": 0.72
+   },
+   {
+    "ev": "pousa",
+    "at": 0.4,
+    "x": 0,
+    "y": -170,
+    "z": 1.0,
+    "d": 0.9
+   },
+   {
+    "ev": "barulho",
+    "x": -40,
+    "y": 60,
+    "z": 1.02,
+    "d": 0.4
+   },
+   {
+    "ev": "meias",
+    "x": 30,
+    "y": -240,
+    "z": 1.5,
+    "d": 0.5
+   },
+   {
+    "ev": "sobe",
+    "x": 170,
+    "y": -300,
+    "z": 1.35,
+    "d": 0.5
+   },
+   {
+    "ev": "entala",
+    "x": 250,
+    "y": -240,
+    "z": 1.75,
+    "d": 0.35
+   },
+   {
+    "ev": "saco",
+    "x": 200,
+    "y": 60,
+    "z": 1.0,
+    "d": 0.5
+   },
+   {
+    "ev": "murcha",
+    "x": 260,
+    "y": -190,
+    "z": 1.7,
+    "d": 0.4
+   },
+   {
+    "ev": "desce",
+    "x": 210,
+    "y": 560,
+    "z": 1.15,
+    "d": 0.9
+   },
+   {
+    "ev": "fogo",
+    "x": 230,
+    "y": 652,
+    "z": 1.55,
+    "d": 0.4
+   },
+   {
+    "ev": "neve",
+    "x": 190,
+    "y": 625,
+    "z": 1.4,
+    "d": 0.4
+   },
+   {
+    "ev": "sala",
+    "x": 90,
+    "y": 604,
+    "z": 1.3,
+    "d": 0.5
+   },
+   {
+    "ev": "cao",
+    "x": 70,
+    "y": 652,
+    "z": 1.55,
+    "d": 0.4
+   },
+   {
+    "ev": "osso",
+    "x": 60,
+    "y": 615,
+    "z": 1.35,
+    "d": 0.5
+   },
+   {
+    "ev": "escuro",
+    "x": 0,
+    "y": 579,
+    "z": 1.2,
+    "d": 0.6
+   },
+   {
+    "ev": "tijolinho",
+    "x": 20,
+    "y": 652,
+    "z": 1.55,
+    "d": 0.3
+   },
+   {
+    "ev": "guia",
+    "x": -100,
+    "y": 592,
+    "z": 1.25,
+    "d": 0.6
+   },
+   {
+    "ev": "arvore",
+    "x": -210,
+    "y": 615,
+    "z": 1.35,
+    "d": 0.5
+   },
+   {
+    "ev": "come",
+    "x": -160,
+    "y": 659,
+    "z": 1.6,
+    "d": 0.5
+   },
+   {
+    "ev": "naocabe",
+    "x": 130,
+    "y": 579,
+    "z": 1.2,
+    "d": 0.7
+   },
+   {
+    "ev": "crianca",
+    "x": 60,
+    "y": 604,
+    "z": 1.3,
+    "d": 0.5
+   },
+   {
+    "ev": "porta",
+    "x": -240,
+    "y": 515,
+    "z": 1.0,
+    "d": 0.8
+   },
+   {
+    "ev": "voa",
+    "x": 60,
+    "y": -420,
+    "z": 0.72,
+    "d": 0.9
+   },
+   {
+    "ev": "pergunta_final",
+    "x": 0,
+    "y": 120,
+    "z": 0.74,
+    "d": 1.2
+   }
+  ],
+  "tremores": [
+   "barulho",
+   "entala",
+   "tijolinho"
+  ],
+  "eventos": {
+   "ini": [
+    0,
+    0
+   ],
+   "titulo1": [
+    0,
+    0.05
+   ],
+   "titulo2": [
+    0,
+    "entra",
+    -0.1
+   ],
+   "pousa": [
+    0,
+    0.3
+   ],
+   "barulho": [
+    1,
+    "telha",
+    -0.35
+   ],
+   "meias": [
+    2,
+    "casco",
+    -0.1
+   ],
+   "sobe": [
+    3,
+    0.0
+   ],
+   "entala": [
+    3,
+    "entala",
+    -0.15
+   ],
+   "saco": [
+    4,
+    "saco",
+    -0.2
+   ],
+   "murcha": [
+    4,
+    "murcha",
+    -0.45
+   ],
+   "desce": [
+    4,
+    "desce",
+    -0.1
+   ],
+   "fogo": [
+    5,
+    "lareira",
+    -0.2
+   ],
+   "neve": [
+    6,
+    "neve",
+    -0.2
+   ],
+   "sala": [
+    7,
+    "sala",
+    -0.35
+   ],
+   "cao": [
+    7,
+    "cachorro",
+    -0.6
+   ],
+   "latido": [
+    7,
+    "cachorro",
+    0.05
+   ],
+   "osso": [
+    8,
+    "osso",
+    -0.3
+   ],
+   "amigo": [
+    8,
+    "caramelo",
+    -0.1
+   ],
+   "escuro": [
+    9,
+    "escuro",
+    -0.3
+   ],
+   "tijolinho": [
+    9,
+    "chão",
+    -0.1
+   ],
+   "guia": [
+    10,
+    "caramelo",
+    -0.2
+   ],
+   "arvore": [
+    10,
+    "árvore",
+    -0.35
+   ],
+   "biscoito": [
+    11,
+    "lado",
+    -0.2
+   ],
+   "come": [
+    11,
+    "come",
+    -0.1
+   ],
+   "gordo": [
+    11,
+    "todos",
+    0.1
+   ],
+   "naocabe": [
+    12,
+    "subir",
+    -0.2
+   ],
+   "porta0": [
+    13,
+    0.0
+   ],
+   "crianca": [
+    13,
+    "alguém",
+    -0.2
+   ],
+   "shh": [
+    13,
+    "Shhh",
+    -0.1
+   ],
+   "porta": [
+    14,
+    "porta",
+    -0.5
+   ],
+   "voa": [
+    15,
+    0.0
+   ],
+   "real": [
+    15,
+    "real",
+    -0.1
+   ],
+   "pergunta_final": [
+    16,
+    "ganhou",
+    -0.4
+   ]
+  },
+  "sons": [
+   {
+    "som": "vento",
+    "ev": "pousa",
+    "vol": 0.8
+   },
+   {
+    "som": "tijolos",
+    "ev": "barulho",
+    "vol": 1
+   },
+   {
+    "som": "pancada",
+    "ev": "barulho",
+    "vol": 0.8
+   },
+   {
+    "som": "pop",
+    "ev": "meias",
+    "vol": 0.7
+   },
+   {
+    "som": "sino",
+    "ev": "meias",
+    "vol": 0.4
+   },
+   {
+    "som": "pancada",
+    "ev": "entala",
+    "vol": 0.8
+   },
+   {
+    "som": "vento",
+    "ev": "saco",
+    "vol": 0.7
+   },
+   {
+    "som": "pop",
+    "ev": "murcha",
+    "vol": 0.7
+   },
+   {
+    "som": "vento",
+    "ev": "desce",
+    "vol": 0.9
+   },
+   {
+    "som": "pancada",
+    "ev": "fogo",
+    "vol": 0.6
+   },
+   {
+    "som": "bolhas",
+    "ev": "neve",
+    "vol": 0.7
+   },
+   {
+    "som": "vento",
+    "ev": "neve",
+    "vol": 0.6
+   },
+   {
+    "som": "pop",
+    "ev": "sala",
+    "vol": 0.7
+   },
+   {
+    "som": "rosnado",
+    "ev": "cao",
+    "vol": 0.8
+   },
+   {
+    "som": "sino",
+    "ev": "amigo",
+    "vol": 0.5
+   },
+   {
+    "som": "latido",
+    "ev": "amigo",
+    "vol": 0.7
+   },
+   {
+    "som": "pop",
+    "ev": "escuro",
+    "vol": 0.5
+   },
+   {
+    "som": "pancada",
+    "ev": "tijolinho",
+    "vol": 0.6
+   },
+   {
+    "som": "racha",
+    "ev": "tijolinho",
+    "vol": 0.8
+   },
+   {
+    "som": "vento",
+    "ev": "guia",
+    "vol": 0.4
+   },
+   {
+    "som": "sino",
+    "ev": "arvore",
+    "vol": 0.5
+   },
+   {
+    "som": "racha",
+    "ev": "come",
+    "vol": 0.4
+   },
+   {
+    "som": "pancada",
+    "ev": "naocabe",
+    "vol": 0.7
+   },
+   {
+    "som": "pop",
+    "ev": "crianca",
+    "vol": 0.8
+   },
+   {
+    "som": "sino",
+    "ev": "shh",
+    "vol": 0.4
+   },
+   {
+    "som": "vento",
+    "ev": "porta",
+    "vol": 0.6
+   },
+   {
+    "som": "guizo",
+    "ev": "voa",
+    "vol": 0.8
+   },
+   {
+    "som": "sino",
+    "ev": "real",
+    "vol": 0.4
+   },
+   {
+    "som": "guizo",
+    "ev": "pergunta_final",
+    "vol": 0.6
+   },
+   {
+    "som": "guizo",
+    "ev": "pousa",
+    "vol": 0.7
+   }
+  ],
+  "cenas": [
+   {
+    "narracao": "Como o Papai Noel entra na sua casa sem ninguém ver? É só pousar no telhado, descer a chaminé e deixar o presente!",
+    "pausa_extra": 0.1
+   },
+   {
+    "narracao": "Só que rena em cima de telha faz um barulhão!",
+    "pausa_extra": 0.5
+   },
+   {
+    "narracao": "Então cada casco ganha uma meia. Silêncio total."
+   },
+   {
+    "narracao": "Aí ele entra na chaminé... e entala na barriga!",
+    "pausa_extra": 0.6
+   },
+   {
+    "narracao": "Então o saco vai primeiro, ele prende o ar, murcha a barriga, e desce!"
+   },
+   {
+    "narracao": "Só que a lareira tá acesa! Quente, quente, quente!",
+    "pausa_extra": 0.4
+   },
+   {
+    "narracao": "Por isso ele traz neve do Polo Norte no bolso. Apagou!",
+    "pausa_extra": 0.3
+   },
+   {
+    "narracao": "Pronto, ele tá na sala! Coberto de fuligem, de cara com o cachorro."
+   },
+   {
+    "narracao": "Calma. Um osso de presente, e o caramelo virou ajudante."
+   },
+   {
+    "narracao": "Agora é achar a árvore no escuro. Com brinquedo espalhado pelo chão!",
+    "pausa_extra": 0.6
+   },
+   {
+    "narracao": "Então o caramelo vai na frente, e ele só segue. Presente na árvore!"
+   },
+   {
+    "narracao": "E do lado, biscoito e leite. Ele come um. Come dois. Come todos.",
+    "pausa_extra": 0.5
+   },
+   {
+    "narracao": "Na hora de subir... não cabe mais na chaminé!",
+    "pausa_extra": 0.6
+   },
+   {
+    "narracao": "E pra piorar, tem alguém na escada. Shhh! Segredo nosso, tá?"
+   },
+   {
+    "narracao": "Então ele sai pela porta da frente, igual todo mundo.",
+    "pausa_extra": 0.7
+   },
+   {
+    "narracao": "E isso é real: desde 1955, os militares dos Estados Unidos acompanham o trenó dele no radar, toda noite de Natal."
+   },
+   {
+    "narracao": "E você, o que ganhou do Papai Noel?",
+    "pausa_extra": 0.8
+   }
+  ]
+ },
+ "thumb_reaplicada": false
+}

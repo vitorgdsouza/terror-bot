@@ -1,16 +1,6 @@
 {
  "itens": [
   {
-   "run_id": 51662508776,
-   "roteiro": "roteiros/esfr/esfr_108_papai_noel.json",
-   "titulo": "Como o Papai Noel entra na sua casa?",
-   "titulo_youtube": "Como o PAPAI NOEL entra na SUA CASA? 🎅🏠 #shorts",
-   "legenda": "Telhado, chaminé, lareira acesa e um vira-lata caramelo de guarda. 🎅🐕 A missão mais difícil do ano, vista por dentro!\n\nE você, o que ganhou do Papai Noel? 👇🎁\n\n🔬 É real: desde 1955 os militares dos Estados Unidos (hoje o NORAD) \"acompanham\" a viagem do Papai Noel na noite de Natal. Tudo começou com a ligação de uma criança para o telefone do coronel Harry Shoup (Smithsonian e Força Aérea dos EUA).\n\nFeliz Natal! 🎄 Animação original do canal. #natal #papainoel #caramelo #animacao #curiosidades #shorts #ese",
-   "tipo": "oficina",
-   "adicionado": "2026-12-24 20:52",
-   "nao_antes": "2026-12-25T19:00"
-  },
-  {
    "run_id": 51343376232,
    "roteiro": "roteiros/esfr/esfr_104_sorveteria_deserto.json",
    "titulo": "E se você abrisse uma sorveteria no meio do deserto?",
@@ -1061,6 +1051,17 @@
    "adicionado": "2026-12-23 10:40",
    "nao_antes": "2026-12-25T15:00",
    "postado_em": "2026-12-25 15:17"
+  },
+  {
+   "run_id": 51662508776,
+   "roteiro": "roteiros/esfr/esfr_108_papai_noel.json",
+   "titulo": "Como o Papai Noel entra na sua casa?",
+   "titulo_youtube": "Como o PAPAI NOEL entra na SUA CASA? 🎅🏠 #shorts",
+   "legenda": "Telhado, chaminé, lareira acesa e um vira-lata caramelo de guarda. 🎅🐕 A missão mais difícil do ano, vista por dentro!\n\nE você, o que ganhou do Papai Noel? 👇🎁\n\n🔬 É real: desde 1955 os militares dos Estados Unidos (hoje o NORAD) \"acompanham\" a viagem do Papai Noel na noite de Natal. Tudo começou com a ligação de uma criança para o telefone do coronel Harry Shoup (Smithsonian e Força Aérea dos EUA).\n\nFeliz Natal! 🎄 Animação original do canal. #natal #papainoel #caramelo #animacao #curiosidades #shorts #ese",
+   "tipo": "oficina",
+   "adicionado": "2026-12-24 20:52",
+   "nao_antes": "2026-12-25T19:00",
+   "postado_em": "2026-12-25 19:17"
   }
  ],
  "reserva": [
