@@ -1,0 +1,384 @@
+{
+ "id": "y3OsZb3G7jk",
+ "publicar_em": "2026-12-24T21:47:00Z",
+ "canal": "terror",
+ "roteiro": {
+  "titulo": "A Fita da Missa do Galo, 1989",
+  "tipo": "historia",
+  "final": true,
+  "estilo": "vhs",
+  "pixel": 6,
+  "data_fita": "DEZ 25 1989",
+  "hora_fita": [
+   0,
+   41,
+   0
+  ],
+  "protagonista": null,
+  "clima": "suspense",
+  "ritmo": 1.35,
+  "selo": "FITA 1989",
+  "pergunta_thumb": "Quantos voltaram da missa?",
+  "trilha": "dark ambient drone hum",
+  "trilha_volume": 0.45,
+  "titulo_youtube": "O gato se escondeu quando a família voltou da Missa do Galo... mas a gente chegou depois 📼 #shorts",
+  "legenda_post": "A Fita da Missa do Galo, 1989 (história de ficção). Na véspera de Natal a família foi pra Missa do Galo e deixou a câmera ligada, filmando a sala. O gato ficou em casa. Na fita, à meia-noite e quarenta, a porta abre e a gente entra rindo baixinho, com as nossas vozes. Ninguém acende a luz. O gato corre pra baixo da cama. Só que a gente só voltou da missa à uma e meia, e a porta estava trancada por dentro. Rebobinamos até a nossa chegada: na porta do fundo, alguém olhava a gente entrar. Ele nunca saiu de casa. O gato só saiu de manhã e está bem. Quantos voltaram da missa? 👇 #analoghorror #vhs #natal #terror #gato",
+  "hashtags": [
+   "#analoghorror",
+   "#vhs",
+   "#natal",
+   "#terror",
+   "#gato"
+  ],
+  "resumo": "História VHS avulsa (sem selo de série) para qui 24/12 18h47, véspera de Natal; pauta 21/12 ideia 2 adaptada ao banco. 1º quadro: os olhos do gato no escuro embaixo da cama (debaixo_cama), carimbo NATAL 1989 | 00:41, e a frase 'A gente só voltou da missa à uma e meia.'; cena 2 (~4 s): close na porta tremendo, 'Mas na fita, a porta abre antes.' (conflito antes de 5 s). Rebobina (DEZ 24 23:22): a família vai à Missa do Galo e deixa a câmera filmando a sala; o gato fica. 00:41 (DEZ 25): a porta abre, entram rindo com as nossas vozes, ninguém acende a luz, o gato corre pra baixo da cama, passos na escada. 01:30: a família de verdade chega; a porta estava trancada por dentro. Rebobinam até a chegada: susto em esp_cliente_estoque (livre; close no homem parado na porta do fundo, a cabeça estala) 'Na porta do fundo, alguém olhava a gente entrar. Ele nunca saiu de casa.' O gato sai de manhã, ileso (07:12); fecho volta ao 1º quadro (loop) e pergunta 'Quantos voltaram da missa? Comenta.' Ajustes da pauta: não há ilustração da família no sofá; a virada ficou na imagem do homem na porta e na porta trancada por dentro. Gato embaixo da cama (debaixo_cama) em vez do sofá, para não repetir sala. Sem árvore, presente, ceia, coro, campainha, olho mágico ou menino com gato no colo. porta_entrada 3x (2, 6, 12, nunca seguidas), sala 2x, cozinha 2x, debaixo_cama 2x, tv_estatica2 2x, esp 2x seguidas, demais 1x. Título abre no gato com verbo novo 'se escondeu', sem hora, 96 caracteres. 18 cenas, ~120 palavras, ritmo 1.35, alvo ~55 s. Quadro de prova local conferido. Revisor (21/12, refação 1): carimbo do 1º e do penúltimo quadro numa linha só, 'NATAL 1989 - 00:41' (o '00:41' na caixa roxa saía borrado no VHS).",
+  "cenas": [
+   {
+    "narracao": "A gente só voltou da missa à uma e meia.",
+    "cenario": "debaixo_cama",
+    "personagem": null,
+    "gato": {
+     "acao": "olhos_escuro",
+     "posicao": "centro",
+     "tamanho": "perto"
+    },
+    "camera": "parada",
+    "efeito": "luz_piscando",
+    "texto_tela": "NATAL 1989 - 00:41",
+    "thumb": true,
+    "som": {
+     "busca": [
+      "cat growl",
+      "cat hissing"
+     ],
+     "palavra": "missa"
+    },
+    "legenda_y": 0.3
+   },
+   {
+    "narracao": "Mas na fita, a porta abre antes.",
+    "cenario": "porta_entrada",
+    "personagem": null,
+    "foco": [
+     0.3,
+     0.48,
+     2.2
+    ],
+    "chacoalha": true,
+    "camera": "zoom_in",
+    "efeito": "tremor",
+    "som": {
+     "busca": [
+      "door creak open slow"
+     ],
+     "palavra": "porta"
+    }
+   },
+   {
+    "narracao": "Véspera de Natal. Fomos pra Missa do Galo.",
+    "cenario": "tv_estatica2",
+    "personagem": null,
+    "camera": "zoom_in",
+    "efeito": "tv_chiando",
+    "texto_tela": "<< REW",
+    "data_fita": "DEZ 24 1989",
+    "hora_fita": [
+     23,
+     22,
+     0
+    ],
+    "som": {
+     "busca": [
+      "vcr rewind",
+      "vhs tape static"
+     ],
+     "palavra": "Véspera"
+    }
+   },
+   {
+    "narracao": "A câmera ficou ligada, filmando a sala.",
+    "cenario": "sala",
+    "personagem": null,
+    "camera": "zoom_in",
+    "texto_tela": "23:24",
+    "hora_fita": [
+     23,
+     24,
+     0
+    ],
+    "som": {
+     "busca": [
+      "quiet house room tone night clock ticking"
+     ],
+     "palavra": "câmera"
+    }
+   },
+   {
+    "narracao": "O gato ficou em casa. Sozinho.",
+    "cenario": "cozinha",
+    "personagem": null,
+    "gato": {
+     "acao": "sentado",
+     "posicao": "centro",
+     "tamanho": "medio"
+    },
+    "camera": "zoom_in",
+    "som": {
+     "busca": [
+      "cat meow"
+     ],
+     "palavra": "Sozinho"
+    }
+   },
+   {
+    "narracao": "Meia-noite e quarenta, a porta abriu.",
+    "cenario": "porta_entrada",
+    "personagem": null,
+    "camera": "zoom_out",
+    "efeito": "luz_piscando",
+    "texto_tela": "00:41",
+    "data_fita": "DEZ 25 1989",
+    "hora_fita": [
+     0,
+     41,
+     0
+    ],
+    "som": {
+     "busca": [
+      "door creak open slow"
+     ],
+     "palavra": "abriu"
+    }
+   },
+   {
+    "narracao": "Entraram rindo baixinho. Com as nossas vozes.",
+    "cenario": "corredor",
+    "personagem": null,
+    "foco": [
+     0.5,
+     0.5,
+     1.6
+    ],
+    "camera": "zoom_in",
+    "efeito": "luz_piscando",
+    "som": {
+     "busca": [
+      "footsteps wooden floor slow"
+     ],
+     "palavra": "vozes"
+    }
+   },
+   {
+    "narracao": "Ninguém acendeu a luz.",
+    "cenario": "sala",
+    "personagem": null,
+    "foco": [
+     0.52,
+     0.45,
+     2.0
+    ],
+    "camera": "zoom_in",
+    "som": {
+     "busca": [
+      "light switch off",
+      "power down electricity"
+     ],
+     "palavra": "luz"
+    }
+   },
+   {
+    "narracao": "O gato correu pra baixo da cama.",
+    "cenario": "quarto",
+    "personagem": null,
+    "gato": {
+     "acao": "correndo",
+     "posicao": "centro",
+     "tamanho": "perto"
+    },
+    "camera": "zoom_in",
+    "som": {
+     "busca": [
+      "running footsteps wooden floor"
+     ],
+     "palavra": "correu"
+    },
+    "legenda_y": 0.3
+   },
+   {
+    "narracao": "Passos subindo a escada. Devagar.",
+    "cenario": "escada",
+    "personagem": null,
+    "foco": [
+     0.5,
+     0.45,
+     1.6
+    ],
+    "camera": "zoom_in",
+    "efeito": "luz_piscando",
+    "som": {
+     "busca": [
+      "footsteps wooden floor slow"
+     ],
+     "palavra": "Passos"
+    }
+   },
+   {
+    "narracao": "À uma e meia, a gente chegou de verdade.",
+    "cenario": "casa_fora",
+    "personagem": null,
+    "camera": "pan_direita",
+    "texto_tela": "01:30",
+    "hora_fita": [
+     1,
+     30,
+     0
+    ],
+    "som": {
+     "busca": [
+      "night crickets suburban ambience"
+     ],
+     "palavra": "verdade"
+    }
+   },
+   {
+    "narracao": "A porta estava trancada. Por dentro.",
+    "cenario": "porta_entrada",
+    "personagem": null,
+    "foco": [
+     0.35,
+     0.47,
+     2.8
+    ],
+    "chacoalha": true,
+    "camera": "zoom_in",
+    "efeito": "tremor",
+    "som": {
+     "busca": [
+      "deep cinematic boom impact"
+     ],
+     "palavra": "dentro"
+    }
+   },
+   {
+    "narracao": "Rebobinamos até a nossa chegada.",
+    "cenario": "tv_estatica",
+    "personagem": null,
+    "camera": "zoom_in",
+    "efeito": "tv_chiando",
+    "texto_tela": "<< REW | 01:30",
+    "som": {
+     "busca": [
+      "vcr rewind",
+      "vhs tape static"
+     ],
+     "palavra": "Rebobinamos"
+    }
+   },
+   {
+    "narracao": "Na porta do fundo, alguém olhava a gente entrar.",
+    "cenario": "esp_cliente_estoque",
+    "personagem": null,
+    "foco": [
+     0.5,
+     0.5,
+     1.8
+    ],
+    "camera": "zoom_in",
+    "efeito": "tremor",
+    "pausa_extra": 0.4,
+    "plano_unico": true,
+    "som": {
+     "busca": [
+      "horror stinger hit"
+     ],
+     "palavra": "alguém"
+    }
+   },
+   {
+    "narracao": "Ele nunca saiu de casa.",
+    "cenario": "esp_cliente_estoque",
+    "personagem": null,
+    "foco": [
+     0.5,
+     0.5,
+     3.0
+    ],
+    "camera": "zoom_in",
+    "efeito": "luz_piscando",
+    "plano_unico": true,
+    "som": {
+     "busca": [
+      "footsteps wooden floor slow"
+     ],
+     "palavra": "nunca"
+    }
+   },
+   {
+    "narracao": "O gato só saiu de manhã. Está bem.",
+    "cenario": "cozinha",
+    "personagem": null,
+    "gato": {
+     "acao": "miando",
+     "posicao": "centro",
+     "tamanho": "medio"
+    },
+    "camera": "zoom_in",
+    "data_fita": "DEZ 25 1989",
+    "hora_fita": [
+     7,
+     12,
+     0
+    ],
+    "texto_tela": "07:12",
+    "som": {
+     "busca": [
+      "cat purring"
+     ],
+     "palavra": "bem"
+    }
+   },
+   {
+    "narracao": "Na fita, ele ainda olha pra porta.",
+    "cenario": "debaixo_cama",
+    "personagem": null,
+    "gato": {
+     "acao": "olhos_escuro",
+     "posicao": "centro",
+     "tamanho": "perto"
+    },
+    "camera": "parada",
+    "efeito": "luz_piscando",
+    "texto_tela": "NATAL 1989 - 00:41",
+    "hora_fita": [
+     0,
+     41,
+     0
+    ],
+    "som": {
+     "busca": [
+      "cat growl",
+      "cat hissing"
+     ],
+     "palavra": "porta"
+    },
+    "legenda_y": 0.3
+   },
+   {
+    "narracao": "Quantos voltaram da missa? Comenta.",
+    "cenario": "tv_estatica2",
+    "personagem": null,
+    "camera": "zoom_in",
+    "efeito": "tv_chiando",
+    "corte_preto": true,
+    "texto_tela": "QUANTOS VOLTARAM | DA MISSA?",
+    "som": {
+     "busca": [
+      "vhs tape static",
+      "tv static white noise"
+     ],
+     "palavra": "Comenta"
+    }
+   }
+  ]
+ },
+ "thumb_reaplicada": false
+}
