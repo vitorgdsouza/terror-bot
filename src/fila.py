@@ -113,7 +113,8 @@ def feito() -> None:
         return
     i = int(os.environ.get("INDICE") or 0)
     it = f["itens"].pop(i if i < len(f["itens"]) else 0)
-    it["postado_em"] = time.strftime("%Y-%m-%d %H:%M")
+    pub = os.environ.get("PUBLICAR_EM", "")[:16] if CANAL == "esfr" else ""   # agendado com antecedência conta no dia em que SAI
+    it["postado_em"] = pub.replace("T", " ") if len(pub) == 16 else time.strftime("%Y-%m-%d %H:%M")
     f["postados"].append(it)
     salvar(f)
     restam = len(f["itens"])
