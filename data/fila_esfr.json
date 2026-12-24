@@ -1,16 +1,6 @@
 {
  "itens": [
   {
-   "run_id": 51578049994,
-   "roteiro": "roteiros/esfr/esfr_105_trex_galinha_2.json",
-   "titulo": "10 mil T-Rex contra 1 galinha: parte 2",
-   "titulo_youtube": "10 MIL T-REX vs 1 GALINHA: o PLANO de VOCÊS 🥚💥 PARTE 2 #shorts",
-   "legenda": "PARTE 2! O plano mais curtido por vocês foi... uma bomba de ovo podre. 🥚💥🦖\n\nPlacar de verdade da parte 1 em 20 horas: 59 curtidas + 34 comentários (valem 2) + 49 inscritos novos no canal (valem 10) = 617 galinhas!\n\nE agora? DEVOLVE o filhote ou FICA com ele? 👇 O voto de vocês decide a PARTE 3.\n\n🔬 É real: o T-Rex provavelmente tinha o melhor olfato entre os dinossauros carnívoros. Os cientistas mediram o espaço do bulbo olfativo nos crânios (Zelenitsky e colegas, 2008; estudo de 2019 da University College Dublin).\n\nAnimação original feita em 3D. #trex #dinossauro #galinha #batalha #parte2 #animacao #shorts #ese",
-   "tipo": "historia",
-   "adicionado": "2026-12-24",
-   "nao_antes": "2026-12-24T15:00"
-  },
-  {
    "run_id": 51336357896,
    "roteiro": "roteiros/esfr/esfr_103_lobos_bode.json",
    "titulo": "E se 20 mil lobos cercassem um bode?",
@@ -1024,6 +1014,17 @@
    "roteiro": "roteiros/esfr/esfr_88_lua_costas.json",
    "postado_em": "2026-12-23 23:17",
    "obs": "AGENDADO direto no YouTube (id MOxbR072Klw) para 23/12 20h17 de Brasília (23:17Z), pelo run 51432712734 (Subiu, Agendado, thumb ok)."
+  },
+  {
+   "run_id": 51578049994,
+   "roteiro": "roteiros/esfr/esfr_105_trex_galinha_2.json",
+   "titulo": "10 mil T-Rex contra 1 galinha: parte 2",
+   "titulo_youtube": "10 MIL T-REX vs 1 GALINHA: o PLANO de VOCÊS 🥚💥 PARTE 2 #shorts",
+   "legenda": "PARTE 2! O plano mais curtido por vocês foi... uma bomba de ovo podre. 🥚💥🦖\n\nPlacar de verdade da parte 1 em 20 horas: 59 curtidas + 34 comentários (valem 2) + 49 inscritos novos no canal (valem 10) = 617 galinhas!\n\nE agora? DEVOLVE o filhote ou FICA com ele? 👇 O voto de vocês decide a PARTE 3.\n\n🔬 É real: o T-Rex provavelmente tinha o melhor olfato entre os dinossauros carnívoros. Os cientistas mediram o espaço do bulbo olfativo nos crânios (Zelenitsky e colegas, 2008; estudo de 2019 da University College Dublin).\n\nAnimação original feita em 3D. #trex #dinossauro #galinha #batalha #parte2 #animacao #shorts #ese",
+   "tipo": "historia",
+   "adicionado": "2026-12-24",
+   "nao_antes": "2026-12-24T15:00",
+   "postado_em": "2026-12-24 12:21"
   }
  ],
  "reserva": [

@@ -1,0 +1,380 @@
+{
+ "id": "2AR4BDhglXQ",
+ "publicar_em": "2026-12-24T15:17:00Z",
+ "canal": "esfr",
+ "roteiro": {
+  "formato": "batalha3d",
+  "tipo": "batalha",
+  "serie": "Batalha Impossível",
+  "canal": "esfr",
+  "voz": "Puck",
+  "clima": "locutor",
+  "ritmo": 1.08,
+  "tomadas": 3,
+  "titulo": "10 mil T-Rex contra 1 galinha: parte 2",
+  "titulo_youtube": "10 MIL T-REX vs 1 GALINHA: o PLANO de VOCÊS 🥚💥 PARTE 2 #shorts",
+  "thumb_arte": "trex_galinha_2",
+  "thumb_texto": "PARTE 2|BOMBA DE FEDOR",
+  "legenda_post": "PARTE 2! O plano mais curtido por vocês foi... uma bomba de ovo podre. 🥚💥🦖\n\nPlacar de verdade da parte 1 em 20 horas: 59 curtidas + 34 comentários (valem 2) + 49 inscritos novos no canal (valem 10) = 617 galinhas!\n\nE agora? DEVOLVE o filhote ou FICA com ele? 👇 O voto de vocês decide a PARTE 3.\n\n🔬 É real: o T-Rex provavelmente tinha o melhor olfato entre os dinossauros carnívoros. Os cientistas mediram o espaço do bulbo olfativo nos crânios (Zelenitsky e colegas, 2008; estudo de 2019 da University College Dublin).\n\nAnimação original feita em 3D. #trex #dinossauro #galinha #batalha #parte2 #animacao #shorts #ese",
+  "ambiente": "fazenda",
+  "prazo_h": 24,
+  "inimigo": {
+   "bicho": "trex",
+   "na_tela": 10000
+  },
+  "heroi": {
+   "bicho": "galinha",
+   "visual": {
+    "chapeu": "panela"
+   }
+  },
+  "textos": {
+   "bando": "GALINHAS",
+   "aliado": "GALINHA",
+   "aliados": "GALINHAS"
+  },
+  "thumb_cena": 1,
+  "cenas": [
+   {
+    "narracao": "As 24 horas acabaram. E os 10 mil T-Rex chegaram!",
+    "plano": "cerco",
+    "atua": "brava",
+    "sem_legenda": true,
+    "titulo": [
+     {
+      "t": "10 MIL T-REX",
+      "am": 1,
+      "tam": 130,
+      "quando": 0,
+      "y": 230
+     },
+     {
+      "t": "VS",
+      "vs": 1,
+      "quando": 0.35,
+      "y": 345
+     },
+     {
+      "t": "1 GALINHA",
+      "tam": 130,
+      "quando": 0.6,
+      "y": 460
+     },
+     {
+      "t": "PARTE 2",
+      "vs": 1,
+      "quando": "chegaram",
+      "y": 590
+     }
+    ],
+    "sons": [
+     {
+      "som": "rugido",
+      "quando": "T-Rex",
+      "vol": 0.7
+     }
+    ]
+   },
+   {
+    "narracao": "Mas a Jurema não tá mais sozinha. 59 curtidas, 34 comentários, 49 inscritos novos!",
+    "plano": "chegada",
+    "destaque": [
+     "curtidas",
+     "comentários",
+     "inscritos"
+    ],
+    "regras": [
+     {
+      "t": "♥ 59 CURTIDAS",
+      "n": 59,
+      "quando": "59"
+     },
+     {
+      "t": "✎ 34 COMENTÁRIOS x2",
+      "n": 68,
+      "quando": "34"
+     },
+     {
+      "t": "+ 49 INSCRITOS x10",
+      "n": 490,
+      "quando": "49"
+     }
+    ],
+    "sons": [
+     {
+      "som": "festa",
+      "quando": "49",
+      "vol": 0.6
+     }
+    ]
+   },
+   {
+    "narracao": "Isso dá 617 galinhas! E é número de verdade.",
+    "plano": "exercitos",
+    "destaque": [
+     "verdade"
+    ],
+    "conta": {
+     "n": 617,
+     "sub": "GALINHAS",
+     "quando": "617"
+    },
+    "sons": [
+     {
+      "som": "festa",
+      "quando": "galinhas",
+      "vol": 0.6
+     }
+    ]
+   },
+   {
+    "narracao": "E o plano mais curtido por vocês foi... uma bomba de ovo podre!",
+    "plano": "heroi_frente",
+    "atua": "brava",
+    "destaque": [
+     "bomba",
+     "podre"
+    ],
+    "cartao": {
+     "de": "UM DE VOCÊS",
+     "t": "FAZ UMA BOMBA DE OVOS PODRES!",
+     "quando": "foi",
+     "parte": 99
+    },
+    "sons": [
+     {
+      "som": "sino",
+      "quando": "foi",
+      "vol": 0.5
+     }
+    ]
+   },
+   {
+    "narracao": "Parece piada, mas é genial. O T-Rex provavelmente tinha o melhor nariz de todos os dinossauros carnívoros!",
+    "plano": "nariz",
+    "destaque": [
+     "genial",
+     "nariz"
+    ],
+    "fato": {
+     "t": "NARIZ DE CAMPEÃO",
+     "quando": "nariz"
+    }
+   },
+   {
+    "narracao": "Então as 617 botaram ovo. E deixaram tudo no sol...",
+    "plano": "ninho",
+    "apodrece": "sol",
+    "pausa_extra": 0.7,
+    "destaque": [
+     "ovo",
+     "sol"
+    ],
+    "sons": [
+     {
+      "som": "tijolos",
+      "quando": 0.5,
+      "vol": 0.7
+     },
+     {
+      "som": "cacarejo",
+      "quando": "ovo",
+      "vol": 0.6
+     },
+     {
+      "som": "bolhas",
+      "quando": "sol",
+      "vol": 0.7
+     }
+    ]
+   },
+   {
+    "narracao": "Três... dois... um...",
+    "plano": "heroi_frente",
+    "atua": "brava",
+    "relogio": {
+     "sub": "PRO FEDOR",
+     "quando": 99
+    }
+   },
+   {
+    "narracao": "Fogo!",
+    "plano": "bomba",
+    "lanca": 0.15,
+    "estoura": 1.35,
+    "sem_legenda": true,
+    "pausa_extra": 2.6,
+    "titulo": [
+     {
+      "t": "FEDOOOOR!",
+      "am": 1,
+      "tam": 190,
+      "quando": 1.6,
+      "y": 300
+     }
+    ],
+    "sons": [
+     {
+      "som": "assobio",
+      "quando": 0.2,
+      "vol": 0.8
+     },
+     {
+      "som": "explosao",
+      "quando": 1.35,
+      "vol": 1.3
+     },
+     {
+      "som": "bolhas",
+      "quando": 1.7,
+      "vol": 0.5
+     }
+    ]
+   },
+   {
+    "narracao": "Eles tentaram tapar o nariz. Com esse bracinho!",
+    "plano": "nojo",
+    "braco": "bracinho",
+    "destaque": [
+     "nariz",
+     "bracinho"
+    ],
+    "sons": [
+     {
+      "som": "rugido",
+      "quando": 0.2,
+      "vol": 0.5
+     },
+     {
+      "som": "risada",
+      "quando": "bracinho",
+      "vol": 0.6
+     }
+    ]
+   },
+   {
+    "narracao": "E aí, os 10 mil T-Rex deram meia-volta!",
+    "plano": "fuga",
+    "pausa_extra": 0.5,
+    "titulo": [
+     {
+      "t": "VITÓRIA!",
+      "am": 1,
+      "tam": 200,
+      "quando": "meia-volta",
+      "y": 300
+     }
+    ],
+    "sons": [
+     {
+      "som": "pancada",
+      "quando": 0.5,
+      "vol": 0.8
+     },
+     {
+      "som": "festa",
+      "quando": "meia-volta",
+      "vol": 0.8
+     }
+    ]
+   },
+   {
+    "narracao": "Só que um ficou. Lembra do ovo da parte 1? Nasceu! E ele acha que a Jurema é a mãe dele.",
+    "plano": "filhote",
+    "nasceu": "Nasceu",
+    "coracoes": "mãe",
+    "destaque": [
+     "ovo",
+     "nasceu",
+     "mãe"
+    ],
+    "sons": [
+     {
+      "som": "racha",
+      "quando": "Nasceu",
+      "vol": 1
+     },
+     {
+      "som": "sino",
+      "quando": "mãe",
+      "vol": 0.5
+     }
+    ]
+   },
+   {
+    "narracao": "Fofo, né? Só que a mãe de verdade veio buscar.",
+    "plano": "mae",
+    "surge": "mãe",
+    "pausa_extra": 0.6,
+    "destaque": [
+     "mãe"
+    ],
+    "sons": [
+     {
+      "som": "pancada",
+      "quando": "mãe",
+      "vol": 1.2
+     },
+     {
+      "som": "explosao",
+      "quando": "verdade",
+      "vol": 0.5
+     },
+     {
+      "som": "rugido",
+      "quando": "buscar",
+      "vol": 1.0
+     }
+    ]
+   },
+   {
+    "narracao": "E agora? A Jurema devolve o filhote, ou fica com ele? Vocês decidem a parte 3!",
+    "plano": "mae",
+    "destaque": [
+     "devolve",
+     "fica",
+     "decidem"
+    ],
+    "baloes": [
+     {
+      "t": "DEVOLVE!",
+      "quando": "devolve"
+     },
+     {
+      "t": "FICA COM ELE!",
+      "quando": "fica"
+     }
+    ],
+    "faixa": "COMENTA: DEVOLVE OU FICA?",
+    "faixa_y": 250
+   }
+  ],
+  "thumb_plano": {
+   "plano": "poster",
+   "atua": "brava",
+   "fedor": 1,
+   "conta": null,
+   "cartao": null
+  },
+  "thumb_momento": 0.5,
+  "thumb_titulo": [
+   {
+    "t": "PARTE 2",
+    "vs": 1,
+    "y": 190
+   },
+   {
+    "t": "BOMBA DE",
+    "tam": 150,
+    "y": 320
+   },
+   {
+    "t": "OVO PODRE!",
+    "am": 1,
+    "tam": 170,
+    "y": 475
+   }
+  ]
+ },
+ "thumb_reaplicada": false
+}
