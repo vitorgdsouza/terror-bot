@@ -70,6 +70,11 @@ jobs:
       - name: Raio-X dos vídeos (impressões, cliques da thumb, retenção)
         if: github.event.inputs.acao == 'analise'
         run: python -m src.analise_ctr
+      - name: Comentários de um vídeo (sem nomes, do mais curtido ao menos)
+        if: github.event.inputs.acao == 'comentarios'
+        env:
+          IDS: ${{ github.event.inputs.texto }}
+        run: python -m src.comentarios "$IDS"
       - name: Status de um vídeo
         if: github.event.inputs.acao == 'status'
         run: python -m src.agendar_yt status "${{ github.event.inputs.texto }}"
@@ -119,7 +124,7 @@ jobs:
         run: python -m src.fila aviso
       - name: Qual é o próximo
         id: prox
-        if: github.event.inputs.acao != 'aviso' && github.event.inputs.acao != 'testar' && github.event.inputs.acao != 'thumbs' && github.event.inputs.acao != 'escopo' && github.event.inputs.acao != 'status' && github.event.inputs.acao != 'thumb_id' && github.event.inputs.acao != 'agendar_longo' && github.event.inputs.acao != 'analise' && github.event.inputs.acao != 'assistir' && github.event.inputs.acao != 'cancelar'
+        if: github.event.inputs.acao != 'aviso' && github.event.inputs.acao != 'testar' && github.event.inputs.acao != 'thumbs' && github.event.inputs.acao != 'escopo' && github.event.inputs.acao != 'status' && github.event.inputs.acao != 'thumb_id' && github.event.inputs.acao != 'agendar_longo' && github.event.inputs.acao != 'analise' && github.event.inputs.acao != 'assistir' && github.event.inputs.acao != 'cancelar' && github.event.inputs.acao != 'comentarios'
         env:
           TURNO: ${{ github.event.inputs.turno }}
           AGENDADO: ${{ github.event_name == 'schedule' && '1' || '0' }}
