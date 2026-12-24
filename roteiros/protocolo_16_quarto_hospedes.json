@@ -1,0 +1,209 @@
+{
+  "titulo": "Protocolo do Quarto de Hóspedes",
+  "tipo": "protocolo",
+  "formato": "protocolo",
+  "serie": "Protocolos de bicho",
+  "rotulo": "PROTOCOLO DO QUARTO DE HÓSPEDES",
+  "selo": "PROTOCOLO",
+  "sombra": "abismo",
+  "pergunta_thumb": "Você olhou pra cima?",
+  "clima": "alerta",
+  "ritmo": 1.15,
+  "final": true,
+  "trilha": "dark ambient drone hum heavy breathing low",
+  "trilha_volume": 0.6,
+  "titulo_youtube": "Se o seu gato recuar da porta do quarto de hóspedes... não arrume a cama 🐈 #shorts",
+  "titulo_thumb": "Se o seu gato|recuar do quarto",
+  "legenda_post": "Protocolo do Quarto de Hóspedes (história de ficção). As visitas foram embora de manhã, mas à noite a cama do quarto de hóspedes está desfeita de novo, e o seu gato recua da porta. Escute da porta e não entre. Se o colchão ranger quando você respirar, respire mais devagar: ele está aprendendo o seu ritmo. Se a visita chamar lá de dentro, diga que ela já foi embora. Não estique o lençol: cama arrumada é convite. E se o gato parar de olhar pra cama... não olhe pra cima. Você olhou? 👇 #analoghorror #protocolo #terror #gato #visitas",
+  "hashtags": [
+    "#analoghorror",
+    "#protocolo",
+    "#terror",
+    "#gato",
+    "#visitas"
+  ],
+  "resumo": "Protocolo para dom 27/12 18h47, pauta 24/12 opção 1, molde 'Se o seu gato... não...' com verbo novo (recuar), sem hora e sem Natal no título. Tema pós-festas: as visitas foram embora e ficou alguém a mais no quarto de hóspedes. Gancho diferente da isca do dia (lá: garagem, carro, fita; aqui: quarto, cama, respiração). 1º quadro ilustrado (quarto): o Abismo 'encarando', médio, à esquerda, junto da cama (rosto pálido legível no escuro), e o gato eriçado no chão à direita, longe dele: ameaça visível no 1º quadro. Regras: (1) escute da porta e não entre; se o colchão ranger quando você respirar, respire mais devagar: ele está aprendendo o seu ritmo (sensorial + estranha, até ~20 s); (2) se a visita chamar lá de dentro, diga que ela já foi embora (estranha); (3) não estique o lençol: cama arrumada é convite pra mais uma noite (a regra do título). Parte mais importante (contradiz o instinto): se o gato parar de olhar pra cama, não olhe pra cima; susto com esp_abismo_teto ('Ele saiu da cama. Está no teto.'). Fecho acusa e faz rever: 'Você olhou. Agora ele sabe qual é o seu quarto.' Gato nunca tocado nem ferido. Sons do cache (rangido de assoalho, sussurro e bipe já usados nos protocolos). 18 cenas, ~111 palavras, ritmo 1.15, alvo 47-52 s.",
+  "cenas": [
+    {
+      "narracao": "Se o seu gato recuar da porta do quarto de hóspedes...",
+      "ambiente": "nenhum",
+      "cenario": "quarto",
+      "personagem": null,
+      "gato": {
+        "acao": "assustado",
+        "posicao": "direita",
+        "tamanho": "medio"
+      },
+      "ameaca": {
+        "tipo": "abismo",
+        "acao": "encarando",
+        "posicao": "esquerda",
+        "tamanho": "medio"
+      },
+      "camera": "parada",
+      "efeito": "luz_piscando",
+      "thumb": true,
+      "som": {
+        "busca": [
+          "emergency alert beep",
+          "tv static white noise"
+        ],
+        "palavra": "Se"
+      }
+    },
+    {
+      "narracao": "...não arrume a cama.",
+      "ambiente": "nenhum",
+      "destaque": "não arrume a cama",
+      "som": {
+        "busca": [
+          "deep cinematic boom impact"
+        ],
+        "palavra": "cama"
+      }
+    },
+    {
+      "narracao": "As visitas foram embora hoje de manhã.",
+      "ambiente": "nenhum",
+      "icones": [
+        "casa",
+        "porta_aberta"
+      ]
+    },
+    {
+      "narracao": "Mas a cama está desfeita de novo.",
+      "ambiente": "nenhum",
+      "icones": [
+        "cama",
+        "alerta"
+      ],
+      "som": {
+        "busca": [
+          "old house creaking ambience"
+        ],
+        "palavra": "desfeita"
+      }
+    },
+    {
+      "narracao": "Primeiro: escute da porta. Não entre.",
+      "ambiente": "nenhum",
+      "icones": [
+        "porta",
+        "parar"
+      ]
+    },
+    {
+      "narracao": "Se o colchão ranger quando você respirar...",
+      "ambiente": "nenhum",
+      "icones": [
+        "som",
+        "cama"
+      ],
+      "som": {
+        "busca": [
+          "footsteps wooden floor slow"
+        ],
+        "palavra": "ranger"
+      }
+    },
+    {
+      "narracao": "...respire mais devagar.",
+      "ambiente": "nenhum",
+      "destaque": "respire mais devagar"
+    },
+    {
+      "narracao": "Ele está aprendendo o seu ritmo.",
+      "ambiente": "nenhum",
+      "icones": [
+        "pessoa:silencio",
+        "relogio"
+      ]
+    },
+    {
+      "narracao": "Segundo: se a visita chamar lá de dentro...",
+      "ambiente": "nenhum",
+      "icones": [
+        "som",
+        "porta"
+      ],
+      "som": {
+        "busca": [
+          "creepy whisper",
+          "whisper echo"
+        ],
+        "palavra": "chamar"
+      }
+    },
+    {
+      "narracao": "...diga que ela já foi embora.",
+      "ambiente": "nenhum",
+      "destaque": "ela já foi embora"
+    },
+    {
+      "narracao": "Terceiro: não estique o lençol.",
+      "ambiente": "nenhum",
+      "destaque": "não estique o lençol"
+    },
+    {
+      "narracao": "Cama arrumada é convite pra mais uma noite.",
+      "ambiente": "nenhum",
+      "icones": [
+        "cama",
+        "relogio"
+      ]
+    },
+    {
+      "narracao": "E a parte mais importante.",
+      "ambiente": "nenhum",
+      "destaque": "a parte mais importante"
+    },
+    {
+      "narracao": "Se o seu gato parar de olhar pra cama...",
+      "ambiente": "nenhum",
+      "icones": [
+        "gato:olhos_escuro",
+        "cama"
+      ]
+    },
+    {
+      "narracao": "...não olhe pra cima.",
+      "ambiente": "nenhum",
+      "destaque": "não olhe pra cima"
+    },
+    {
+      "narracao": "Ele saiu da cama. Está no teto.",
+      "ambiente": "nenhum",
+      "cenario": "esp_abismo_teto",
+      "personagem": null,
+      "camera": "zoom_in",
+      "efeito": "luz_piscando",
+      "pausa_extra": 0.4,
+      "som": {
+        "busca": [
+          "horror stinger hit"
+        ],
+        "palavra": "teto"
+      }
+    },
+    {
+      "narracao": "Você olhou.",
+      "ambiente": "nenhum",
+      "destaque": "você olhou"
+    },
+    {
+      "narracao": "Agora ele sabe qual é o seu quarto.",
+      "ambiente": "nenhum",
+      "icones": [
+        "porta",
+        "olho"
+      ],
+      "som": {
+        "busca": [
+          "emergency alert beep",
+          "tv static white noise"
+        ],
+        "palavra": "quarto"
+      }
+    }
+  ]
+}
