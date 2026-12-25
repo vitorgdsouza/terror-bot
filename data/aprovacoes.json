@@ -1,5 +1,5 @@
 {
- "proximo": 111,
+ "proximo": 112,
  "itens": [
   {
    "id": 1,
@@ -1760,6 +1760,22 @@
    "motivo": "",
    "criado": "2026-12-24 11:03",
    "decidido": "2026-12-24 11:04"
+  },
+  {
+   "id": 111,
+   "tipo": "roteiro",
+   "agente": "Roteirista",
+   "titulo": "Fita do Elevador 1994",
+   "arquivo": "roteiros/iscas/isca_35_elevador.json",
+   "run_id": "",
+   "resumo": "Isca CFTV seg 28/12 11h47: o elevador desceu vazio, o gato do porteiro recua (ileso), na CAM 07 alguém sai (esp_moradora); o 7º está desocupado. Título curto de impossibilidade, ~21 s, gancho diferente da história do dia.",
+   "titulo_youtube": "O elevador desceu vazio... a fita mostra alguém saindo no 7º 📼 #shorts",
+   "legenda": "Fita do CFTV de um prédio, 28 de dezembro de 1994 (história de ficção). Às 02:40 o elevador chegou vazio no térreo. No monitor da portaria, ninguém. Mas o gato do porteiro recuou da porta, eriçado, e não chegou perto (ele está bem). A porta fechou e o elevador subiu sozinho até o 7º. Na câmera do 7º, a porta abriu... e alguém saiu. O 7º andar está desocupado desde a reforma. Então quem saiu no 7º? 👇 #analoghorror #cftv #foundfootage #terror #gato",
+   "tipo_video": "isca",
+   "status": "pendente",
+   "motivo": "",
+   "criado": "2026-12-25 10:35",
+   "decidido": ""
   }
  ]
 }
