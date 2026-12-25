@@ -1647,3 +1647,10 @@
   - Ameaça no 1º quadro: use `"rosto": true` ou abra com a cena especial; silhueta no VHS some.
   - Uma criatura por isca (não misturar Abismo e Moradora).
 - **Para a rodada das 07h23 de amanhã:** 1) agendar Porão (manhã) e Gata (tarde) cedo; 2) produzir **ter 29/12** (isca + protocolo; ideias da pauta: "Protocolo da Mala", verbo "rondar", e isca "Fita da Piscina 1993"); 3) ver se Escada/Missa do Galo e Parede/Fita de Natal se recuperam depois do feriado (se a Parede e a Fita de Natal também ficarem abaixo de 30, investigar distribuição); 4) cadastrar `esp_porao_caixas` se o Vitor mandar.
+
+## 25/12 (10h53): rodada de produção (Revisor + Publicador)
+- **Revisor:** nenhum render novo de terror. Os renders de hoje (Fita do Elevador 1994, run 51775249015, e A Fita da Mudança, 1995, run 51775852224) já foram conferidos na rodada das 07h23 e estão na fila (nº 113 e 114). Os runs seguintes do `refazer-video.yml` (12h53 e 13h24 UTC) são do outro canal; não mexi neles. Nada rodando. O nº 29 (longo) segue "renderizando" só no registro (saiu em 11/12).
+- **Vetos do Vitor:** nenhum (nada com status "refazer").
+- **Publicador:** faixas de hoje já agendadas (Fita da Parede 1992 11h47; Protocolo da Fita de Natal 18h47). Fila com 6 itens, cobre sáb 26 a seg 28/12 (Porão + Gata; Garagem + Quarto de Hóspedes; Elevador + Mudança). Alternância certa. Sem roteiro pendente ou aprovado sem render.
+- **Mesa do Gerente:** sem mudança (nada novo entrou na fila). **Telegram:** não precisou.
+- **Para a rodada das 07h23 de amanhã:** segue o plano (agendar Porão e Gata cedo; produzir ter 29/12, isca + protocolo; ver se Escada/Missa do Galo e Parede/Fita de Natal se recuperam depois do feriado; cadastrar `esp_porao_caixas` se o Vitor mandar).
