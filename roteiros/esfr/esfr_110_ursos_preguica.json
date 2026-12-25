@@ -1,0 +1,308 @@
+{
+ "formato": "batalha3d",
+ "tipo": "batalha",
+ "serie": "Batalha Impossível",
+ "canal": "esfr",
+ "voz": "Puck",
+ "clima": "locutor",
+ "ritmo": 1.08,
+ "tomadas": 3,
+ "titulo": "E se 50 mil ursos cercassem uma preguiça?",
+ "titulo_youtube": "50 MIL URSOS vs 1 PREGUIÇA 🐻🦥 Quem vence? #shorts",
+ "thumb_arte": "ursos_preguica",
+ "thumb_texto": "50 MIL URSOS|VS 1 PREGUIÇA",
+ "legenda_post": "50 mil ursos. 1 preguiça de óculos de natação. 24 horas. 🐻🦥\n\nA Lola aceita reforço: 👍 curtida = 1 preguiça, 💬 comentário = 2, 🔔 inscrição = 10. O placar da parte 2 usa os números de verdade deste vídeo!\n\nQual é o plano? Manda nos comentários 👇 O mais curtido acontece na PARTE 2.\n\n🔬 É real:\n• Preguiça nada 3 vezes mais rápido do que anda no chão e pode prender a respiração por até 40 minutos debaixo d'água, porque desacelera o coração. (Scholastic SuperSTEM; Lonely Planet)\n• O urso-negro tem o olfato cerca de 7 vezes mais forte que o de um cão farejador (bloodhound) e corre a até 30 milhas por hora, uns 48 km/h. (Serviço Nacional de Parques dos EUA, Great Smoky Mountains e Yosemite)\n• O megatério, a preguiça gigante da América do Sul, pesava até 4 toneladas e tinha cerca de 6 metros. Sumiu há uns 11 mil anos. (Museu de História Natural de Londres; Hooper Museum, Universidade Carleton)\n\nAnimação original feita em 3D. Nenhum bicho se machuca nesta batalha. #urso #preguica #batalha #animacao #curiosidades #shorts #ese",
+ "ambiente": "lagoa",
+ "prazo_h": 24,
+ "inimigo": {
+  "bicho": "urso",
+  "na_tela": 12000
+ },
+ "heroi": {
+  "bicho": "preguica_oculos"
+ },
+ "textos": {
+  "bando": "PREGUIÇAS",
+  "aliado": "PREGUIÇA",
+  "aliados": "PREGUIÇAS"
+ },
+ "thumb_cena": 4,
+ "thumb_momento": 0.6,
+ "cenas": [
+  {
+   "narracao": "50 mil ursos contra uma preguiça!",
+   "plano": "enxame",
+   "sem_legenda": true,
+   "titulo": [
+    {
+     "t": "50 MIL",
+     "am": 1,
+     "tam": 210,
+     "quando": "50",
+     "y": 260
+    },
+    {
+     "t": "URSOS",
+     "tam": 170,
+     "quando": "ursos",
+     "y": 435
+    },
+    {
+     "t": "VS",
+     "vs": 1,
+     "quando": "contra",
+     "y": 570
+    },
+    {
+     "t": "1 PREGUIÇA",
+     "am": 1,
+     "tam": 140,
+     "quando": "uma",
+     "y": 705
+    }
+   ],
+   "sons": [
+    {
+     "som": "rugido",
+     "quando": 0.1,
+     "vol": 0.5
+    }
+   ]
+  },
+  {
+   "narracao": "Urso até o horizonte. E corre a 48 quilômetros por hora!",
+   "plano": "horizonte",
+   "destaque": [
+    "urso",
+    "48",
+    "hora"
+   ],
+   "sons": [
+    {
+     "som": "pancada",
+     "quando": "corre",
+     "vol": 0.4
+    }
+   ]
+  },
+  {
+   "narracao": "Faro? 7 vezes mais forte que o de um cão farejador.",
+   "plano": "boca",
+   "destaque": [
+    "faro",
+    "7",
+    "farejador"
+   ],
+   "sons": [
+    {
+     "som": "rugido",
+     "quando": "farejador",
+     "vol": 0.45
+    }
+   ]
+  },
+  {
+   "narracao": "Do outro lado, a Lola. Óculos de natação... e nenhuma pressa.",
+   "plano": "heroi_frente",
+   "atua": "mastiga",
+   "destaque": [
+    "lola",
+    "óculos",
+    "pressa"
+   ],
+   "ficha": {
+    "nome": "LOLA",
+    "info": "VELOCIDADE: QUASE ZERO",
+    "quando": "Lola"
+   }
+  },
+  {
+   "narracao": "Os ursos avançaram. A Lola... ainda mastiga a mesma folha.",
+   "plano": "cerco",
+   "atua": "mastiga",
+   "destaque": [
+    "avançaram",
+    "mesma",
+    "folha"
+   ],
+   "sons": [
+    {
+     "som": "rugido",
+     "quando": "avançaram",
+     "vol": 0.4
+    }
+   ]
+  },
+  {
+   "narracao": "Correr? Nem pensar. Mas nadando, ela é 3 vezes mais rápida!",
+   "plano": "heroi_lar",
+   "atua": "bate_asa",
+   "destaque": [
+    "correr",
+    "nadando",
+    "3"
+   ],
+   "fato": {
+    "t": "PREGUIÇA NADA 3X MAIS RÁPIDO",
+    "quando": "nadando"
+   },
+   "sons": [
+    {
+     "som": "bolhas",
+     "quando": "nadando",
+     "vol": 0.6
+    }
+   ]
+  },
+  {
+   "narracao": "E prende o ar até 40 minutos, deixando o coração devagar.",
+   "plano": "heroi_lado",
+   "atua": "dorme",
+   "destaque": [
+    "ar",
+    "40",
+    "devagar"
+   ],
+   "sons": [
+    {
+     "som": "bolhas",
+     "quando": "40",
+     "vol": 0.5
+    }
+   ]
+  },
+  {
+   "narracao": "Ataque em 24 horas. Sozinha, a Lola vira travesseiro de urso.",
+   "plano": "marcha",
+   "destaque": [
+    "24",
+    "travesseiro"
+   ],
+   "relogio": {
+    "sub": "PRO ATAQUE",
+    "quando": "24"
+   }
+  },
+  {
+   "narracao": "Curtida manda uma preguiça. Comentário, duas. Inscrição? Dez... que chegam semana que vem!",
+   "plano": "recruta",
+   "placar": true,
+   "destaque": [
+    "curtida",
+    "comentário",
+    "inscrição",
+    "semana"
+   ],
+   "regras": [
+    {
+     "t": "♥ CURTIDA",
+     "n": 1,
+     "quando": "Curtida"
+    },
+    {
+     "t": "✎ COMENTÁRIO",
+     "n": 2,
+     "quando": "Comentário"
+    },
+    {
+     "t": "+ INSCRIÇÃO",
+     "n": 10,
+     "quando": "Inscrição"
+    }
+   ]
+  },
+  {
+   "narracao": "Só que preguiça sem plano é só um ursinho de pelúcia.",
+   "plano": "cerco",
+   "atua": "susto",
+   "placar": true,
+   "destaque": [
+    "plano",
+    "pelúcia"
+   ],
+   "sons": [
+    {
+     "som": "rugido",
+     "quando": "pelúcia",
+     "vol": 0.5
+    }
+   ]
+  },
+  {
+   "narracao": "Qual é o plano? Mergulho de 40 minutos? Fantasia de musgo? Mel falso?",
+   "plano": "planos",
+   "placar": true,
+   "destaque": [
+    "mergulho",
+    "musgo",
+    "mel"
+   ],
+   "baloes": [
+    {
+     "t": "MERGULHO DE 40 MIN?",
+     "quando": "Mergulho"
+    },
+    {
+     "t": "FANTASIA DE MUSGO?",
+     "quando": "Fantasia"
+    },
+    {
+     "t": "MEL FALSO?",
+     "quando": "Mel"
+    }
+   ]
+  },
+  {
+   "narracao": "O plano mais curtido vira a parte 2.",
+   "plano": "frente_a_frente",
+   "placar": true,
+   "destaque": [
+    "curtido",
+    "parte"
+   ],
+   "cartao": {
+    "t": "O SEU PLANO AQUI",
+    "quando": 0,
+    "parte": "parte"
+   }
+  },
+  {
+   "narracao": "Mas a Lola chamou a bisavó: uma preguiça gigante de 4 toneladas, que existiu de verdade! Só que ainda tá acordando...",
+   "plano": "gigante",
+   "placar": true,
+   "faixa": "E AGORA? COMENTA!",
+   "gigante": "megaterio",
+   "gigante_escala": 5,
+   "surge": "bisavó",
+   "ruge": "acordando",
+   "pausa_extra": 1.0,
+   "destaque": [
+    "bisavó",
+    "gigante",
+    "4",
+    "acordando"
+   ],
+   "sons": [
+    {
+     "som": "bolhas",
+     "quando": "bisavó",
+     "vol": 0.8
+    },
+    {
+     "som": "pancada",
+     "quando": "gigante",
+     "vol": 0.7
+    },
+    {
+     "som": "rugido",
+     "quando": "acordando",
+     "vol": 0.6
+    }
+   ]
+  }
+ ],
+ "thumb_plano": {
+  "plano": "poster",
+  "atua": "brava"
+ }
+}

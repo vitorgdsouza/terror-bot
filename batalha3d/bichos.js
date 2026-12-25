@@ -46,6 +46,7 @@ const BICHOS={
   if(o.chapeu==='panela')m.cx(0,hy+.72*hc,hz+.1,.9*hc,.4*hc,.85*hc,'#8d97a8',10).cx(.8*hc,hy+.68*hc,hz+.1,.7*hc,.12,.16,'#3a3f4c',10);
   if(o.barba)m.cx(0,hy-.62*hc,hz+.62*hc,.2*hc,.42*hc,.18*hc,o.barba,5).cx(0,hy-.86*hc,hz+.64*hc,.12*hc,.2*hc,.12*hc,o.barba,5);
   if(o.cachecol){const[c1,c2]=o.cachecol;for(let i=0;i<4;i++)m.cx(0,hy-.5*hc+i*.001,hz-.36+i*.13,1.02*hc,.34*hc,.14,i%2?c2:c1);m.cx(.4*hc,hy-.95*hc,hz-.05,.2,.6*hc,.12,c1,0,[0,0,.15]).cx(.42*hc,hy-1.28*hc,hz-.05,.22,.16,.13,c2,0,[0,0,.15])}
+  if(o.oculos){const co=o.oculos;m.cx(0,hy+.36*hc,hz+.1,1.0*hc,.12*hc,.9*hc,co,5);for(const s of[-1,1]){const x=s*.27*hc,y=hy+.36*hc,z=hz+.46*hc,r=(o.olho||.25)*hc*.72;m.cx(x,y+r,z,r*2.2,.07*hc,.08,co,5).cx(x,y-r,z,r*2.2,.07*hc,.08,co,5).cx(x-r,y,z,.07*hc,r*2,.08,co,5).cx(x+r,y,z,.07*hc,r*2,.08,co,5)}}
   if(!lod)m.olhos(.27*hc,hy+.36*hc,hz+.42*hc,(o.olho||.25)*hc,c);else m.cx(-.26*hc,hy+.3*hc,hz+.52*hc,.26*hc,.26*hc,.1,'#fff',5,null,0).cx(.26*hc,hy+.3*hc,hz+.52*hc,.26*hc,.26*hc,.1,'#fff',5,null,0);
   m.alt=hy+.9*hc;m.passo=9;m.esp=cp*1.6;return m.fim()},
 
@@ -71,7 +72,7 @@ const ELENCO={
  trex:['trex',{}],raptor:['trex',{cor:'#3f8f5b',cor2:'#e9d24a'}],
  galinha:['ave',{}],pato:['ave',{cor:'#f5cf3a',cor2:'#e0b020',crista:'#f5cf3a'}],pinguim:['ave',{cor:'#2b3242',cor2:'#f3f3f0',crista:'#2b3242'}],corvo:['ave',{cor:'#25232f',cor2:'#3a3648',crista:'#25232f',pe:'#444'}],
  leao:['quadrupede',{juba:'#7a3f16'}],urso:['quadrupede',{cor:'#6b4630',cor2:'#4a2f20',larg:1.5,corpo:1.4,cab:1.2,olho:.2}],lobo:['quadrupede',{cor:'#7d8796',cor2:'#4a5160',barriga:'#d9dee6',focinho:.7,orelha:.4,larg:.85}],
- elefante:['quadrupede',{cor:'#8f97a6',cor2:'#767e8e',larg:2.4,comp:3.6,perna:1.6,corpo:2.2,cab:1.8,tromba:1,olho:.18}],touro:['quadrupede',{cor:'#3b2a28',cor2:'#221615',chifre:1,larg:1.4,corpo:1.35,foc:'#b58a78'}],bode:['quadrupede',{cor:'#ece7dc',cor2:'#8c7d6a',chifre:1,larg:.8,comp:1.7,cab:.85}],bode_cachecol:['quadrupede',{cor:'#e6dccb',cor2:'#7d6c58',chifre:1,larg:.8,comp:1.7,cab:.85,barba:'#cfc3ae',cachecol:['#2f9a52','#f5c83a']}],preguica:['quadrupede',{cor:'#a08664',cor2:'#6b553a',foc:'#d8c4a0',perna:.6,orelha:.05}],
+ elefante:['quadrupede',{cor:'#8f97a6',cor2:'#767e8e',larg:2.4,comp:3.6,perna:1.6,corpo:2.2,cab:1.8,tromba:1,olho:.18}],touro:['quadrupede',{cor:'#3b2a28',cor2:'#221615',chifre:1,larg:1.4,corpo:1.35,foc:'#b58a78'}],bode:['quadrupede',{cor:'#ece7dc',cor2:'#8c7d6a',chifre:1,larg:.8,comp:1.7,cab:.85}],bode_cachecol:['quadrupede',{cor:'#e6dccb',cor2:'#7d6c58',chifre:1,larg:.8,comp:1.7,cab:.85,barba:'#cfc3ae',cachecol:['#2f9a52','#f5c83a']}],preguica:['quadrupede',{cor:'#a08664',cor2:'#6b553a',foc:'#d8c4a0',perna:.6,orelha:.05}],preguica_oculos:['quadrupede',{cor:'#a08664',cor2:'#6b553a',foc:'#d8c4a0',perna:.6,orelha:.05,oculos:'#ff5fa2'}],megaterio:['quadrupede',{cor:'#7b6247',cor2:'#4f3d2a',foc:'#b99f7a',barriga:'#93795a',larg:1.5,corpo:1.5,cab:1.05,perna:.85,orelha:.05,olho:.2}],
  formiga:['formiga',{}],ovo:['ovo',{}],bolaneve:['bolaneve',{}],bloco:['bloco',{}],gelo:['gelo',{}],poca:['poca',{}],pinguim_africano:['ave',{cor:'#262a36',cor2:'#f5f4ef',crista:'#262a36',bico:'#2c2c34',pe:'#3a3438',mancha:'#ff8fa8',chapeu:'boia'}],bomba:['bomba',{}],ovopodre:['ovo',{cor:'#c2c65e',cor2:'#6d8a22'}]
 };
 const _mc={};

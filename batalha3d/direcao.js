@@ -128,6 +128,12 @@ function plano2(c,s,k,t,{hh,ih,ie,nb,h}){const cor2=q=>quando(c,q,0);switch(c.pl
  case'galo':{const q=c.surge!=null?quando(c,c.surge,c.dur*.5):-9,u=suave((s-q)/1.3),a=suave(k),T=s>q?Math.abs(Math.sin((s-q)*5.4))*.4*(1-u*.8):0,qc=c.canta!=null?quando(c,c.canta,c.dur*.8):1e9,g2=malha('galinha',GALO);
   const G={m:g2,lista:[[-3,mix(-44,0,u),-46,0,13,0,0,0]],pm:pose(g2,s>qc&&s<qc+1.4?'grita':'brava',t),vel:0};const b=bebe(t,1.7,-.6,Math.PI,{pula:u<.5,olha:-.5*u});b.lista[0][4]=.3;const m=mamae(t,12,-9,Math.PI-.25,{boca:.2,palp:.25,cab:[-.15*u,0,0]});m.lista[0][4]=2.3;
   return{cam:{e:[mix(.8,.2,a)+T,mix(3.2,2.6,a)+T,mix(11,10,a)],c:[mix(0,-.6,u),mix(3,11.5,u),-20],fov:mix(52,66,u),raio:85,sombra:[0,0,-22]},a:[h(Math.PI,'susto',{x:-1,cab:[-.35*u,0,0]}),b,m,G]}}
+ // parte nova (25/12): um gigante sobe de dentro da lagoa ATRÁS do herói (ex.: a bisavó megatério). "gigante": bicho do ELENCO,
+ // "surge": palavra em que começa a subir, "ruge": palavra em que abre a boca, "gigante_escala" (padrão 5), "gigante_z" (padrão 16)
+ case'gigante':{const q=c.surge!=null?quando(c,c.surge,c.dur*.3):-9,u=suave((s-q)/1.4),a=suave(k),T=s>q?Math.abs(Math.sin((s-q)*5))*.3*(1-u*.8):0,qr=c.ruge!=null?quando(c,c.ruge,c.dur*.7):1e9,G=malha(c.gigante||'megaterio'),ge=c.gigante_escala||5,gz=c.gigante_z??16;
+  const gig={m:G,lista:[[0,mix(-G.alt*ge*1.1,0,u),gz,Math.PI,ge,0,0,0]],pm:pose(G,'',t,{boca:s>qr?.4+.12*Math.sin(t*9):.06,palp:s>qr?.1:-.3,cab:[s>qr?-.25:.3-.3*u,Math.sin(t*1.3)*.07,0]}),vel:0};const al=aliados(t,nb);al.pm=pose(ALI,'susto',t);al.perto=22;
+  const gota={m:malha('bloco',{cor:'#7cc8ec'}),lista:u>0&&u<1?NUV.slice(0,60).map(([x,y,z,d],i)=>[(x-.5)*ge*3,Math.max(.3,u*ge*2.4*(.4+y)),gz+(z-.5)*ge*1.6,i+t,.25+d*.4,0,0,0]):[],pm:IDM,vel:0};
+  return{cam:{e:[mix(1.8,.9,a)*hh+T,mix(1.1,1.5,a)*hh+T,-mix(4.4,5.6,a)*hh],c:[0,mix(.7*hh,G.alt*ge*.55,u),mix(0,gz,u)],fov:mix(50,64,u),raio:mix(20,60,u),sombra:[0,0,gz*.6]},a:[h(Math.PI,'susto',{cab:[-.3*u,0,0]}),al,gig,gota]}}
  }throw'plano desconhecido: '+c.plano}
 const _filhote=()=>malha(R.inimigo.bicho,{...(R.inimigo.visual||{})});
 // ---------- textos na tela
