@@ -173,7 +173,7 @@ GUIA_CENAS = """Cada cena é um quadro de desenho animado montado com peças fix
   com a cara bizarra (cabeça tombando, sorriso rasgando). encarando = parado, imóvel, encarando com a cara bizarra
   (ótimo "longe" no alto da escada, com o personagem embaixo paralisado de medo). teto = pendurado de cabeça para baixo
   no teto, balançando devagar (use posicao esquerda/direita, com o personagem sem perceber: o público vê, ele não).
-- "objeto": null, uma pista ou uma lista com até 2: {"tipo": coleira | tigela | pelo | novelo | ratinho | pegadas |
+- "objeto": null, uma pista ou uma lista com até 2: {"tipo": coleira | tigela | pote_racao | pelo | novelo | ratinho | pegadas |
   arranhoes | marcas_mao | arma | caixa_arma | presente (caixa de Natal que "respira"; "texto" = etiqueta), "posicao": esquerda|centro|direita, "tamanho": medio | perto}. perto = close da pista no chão
   com a luz da lanterna (use sem personagem ou com o personagem "perto"). pegadas = trilha de patinhas de poeira indo
   para o fundo; arranhoes e marcas_mao (mãos compridas e escuras: o Abismo esteve ali) ficam na porta/janela/parede.
@@ -1610,7 +1610,8 @@ def marcar_revelacao(roteiro: dict) -> None:
     if roteiro.get("parte", 1) not in (1, None, "") and not roteiro.get("silhueta_sempre"):
         revela = 0                                     # nas partes seguintes o público já viu o rosto dele
     for i, c in enumerate(cenas):
-        c["_silhueta"] = i < revela
+        # "rosto": true na ameaça = gancho do 1º quadro: o rosto aparece já nessa cena (silhueta no VHS some)
+        c["_silhueta"] = i < revela and not (c.get("ameaca") or {}).get("rosto")
 
 
 def renderizar_cena(cena: dict, voz: dict, destino: Path, prot: str, pausa: float = 0.5) -> float:

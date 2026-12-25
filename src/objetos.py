@@ -6,6 +6,7 @@ Na cena: "objeto": {"tipo": ..., "posicao": "esquerda|centro|direita", "tamanho"
 Tipos:
   coleira     coleira vermelha do gato com guizo dourado e plaquinha
   tigela      tigela de ração virada, ração espalhada
+  pote_racao  pote de ração em pé e cheio (a isca deixada por alguém)
   pelo        tufo de pelo laranja no chão
   novelo      novelo de lã desenrolado, o fio indo para fora da cena
   ratinho     o ratinho de brinquedo do gato
@@ -21,10 +22,10 @@ import math
 from PIL import Image, ImageDraw, ImageFilter
 
 TRACO = (24, 22, 30, 255)
-TIPOS = ["coleira", "tigela", "pelo", "novelo", "ratinho", "pegadas", "arranhoes", "marcas_mao",
+TIPOS = ["coleira", "tigela", "pote_racao", "pelo", "novelo", "ratinho", "pegadas", "arranhoes", "marcas_mao",
          "foto", "bilhete", "jornal", "desenho"]
 ESCALA = {"coleira": 0.26, "ratinho": 0.8, "pelo": 0.8, "foto": 0.9, "bilhete": 0.8, "jornal": 1.0, "desenho": 1.0}
-NO_CHAO = {"coleira", "tigela", "pelo", "novelo", "ratinho"}
+NO_CHAO = {"coleira", "tigela", "pote_racao", "pelo", "novelo", "ratinho"}
 S = 2
 
 
@@ -75,6 +76,32 @@ def _tigela(u, t):
         x, y = cx + U * dx, cy + U * dy
         d.ellipse((x - U * 0.035, y - U * 0.025, x + U * 0.035, y + U * 0.025), fill=(150, 96, 52), outline=TRACO, width=max(1, o // 2))
     return _final(img), (cx / S, cy / S)
+
+
+def _pote_racao(u, t):
+    """Pote de ração em pé e cheio (de frente, um pouco de cima): lê como 'pote de ração' até no VHS."""
+    img, d = _tela(u * 1.5, u * 0.8)
+    o = max(2, int(u * S * 0.025))
+    U = u * S
+    cx, cy = img.width * 0.45, img.height * 0.55
+    rx, ry = U * 0.42, U * 0.12                       # boca do pote (elipse)
+    topo, base = cy - U * 0.12, cy + U * 0.2
+    corpo = [(cx - rx, topo), (cx + rx, topo), (cx + rx * 0.78, base), (cx - rx * 0.78, base)]
+    d.ellipse((cx - rx * 0.78, base - ry * 0.8, cx + rx * 0.78, base + ry * 0.8), fill=(52, 92, 170), outline=TRACO, width=o)
+    d.polygon(corpo, fill=(70, 120, 196))
+    d.line((corpo[0], corpo[3]), fill=TRACO, width=o)
+    d.line((corpo[1], corpo[2]), fill=TRACO, width=o)
+    d.ellipse((cx - rx, topo - ry, cx + rx, topo + ry), fill=(90, 140, 214), outline=TRACO, width=o)
+    # monte de ração por cima da borda
+    d.chord((cx - rx * 0.86, topo - ry * 2.0, cx + rx * 0.86, topo + ry * 0.8), 180, 360, fill=(150, 96, 52), outline=TRACO, width=o)
+    d.ellipse((cx - rx * 0.86, topo - ry * 0.75, cx + rx * 0.86, topo + ry * 0.75), fill=(150, 96, 52))
+    graos = [(-0.5, -0.1), (-0.25, -0.5), (0.0, -0.2), (0.25, -0.55), (0.5, -0.15), (-0.1, -0.75), (0.15, 0.1), (-0.4, 0.2), (0.4, 0.15)]
+    for dx, dy in graos:
+        x, y = cx + rx * dx, topo + ry * dy * 1.6
+        d.ellipse((x - U * 0.04, y - U * 0.028, x + U * 0.04, y + U * 0.028), fill=(176, 116, 64), outline=TRACO, width=max(1, o // 2))
+    # faixa clara no corpo (o pote é de plástico brilhante)
+    d.line((cx - rx * 0.55, topo + U * 0.06, cx - rx * 0.48, base - U * 0.05), fill=(150, 190, 240), width=o)
+    return _final(img), ((cx + rx * 0.5) / S, (topo - ry) / S)
 
 
 def _pelo(u, t):
@@ -133,7 +160,7 @@ def _ratinho(u, t):
     return _final(img), (cx / S, cy / S)
 
 
-DESENHOS = {"coleira": _coleira, "tigela": _tigela, "pelo": _pelo, "novelo": _novelo, "ratinho": _ratinho}
+DESENHOS = {"coleira": _coleira, "tigela": _tigela, "pote_racao": _pote_racao, "pelo": _pelo, "novelo": _novelo, "ratinho": _ratinho}
 
 
 def _pata(d, x, y, r, cor):
@@ -203,6 +230,8 @@ def desenhar(quadro: Image.Image, obj: dict, meta: dict, t: float, dur: float, n
             cx = cw * {"esquerda": 0.3, "direita": 0.72}.get(obj.get("posicao"), 0.5) if not obj.get("texto") else cx
             cy = ch * 0.62
             u *= float(obj.get("escala", 1.0))       # "escala": menor para dividir o quadro com o gato em close
+        elif obj.get("escala"):                        # close menor (ex.: o pote de ração sem tapar o cenário)
+            u *= float(obj["escala"])
         if meta.get("objeto_perto"):                   # lugar certo do cenário (ex.: na cama, perto do travesseiro)
             px, py = meta["objeto_perto"]
             hz = meta.get("horizonte", 0.45)
@@ -232,7 +261,7 @@ def desenhar(quadro: Image.Image, obj: dict, meta: dict, t: float, dur: float, n
     # brilho que chama a atenção para a pista (pisca devagar)
     pulso = 0.5 + 0.5 * math.sin(t * 2.4)
     r = int(u * (0.035 + 0.02 * pulso))
-    if tipo in ("coleira", "tigela") and r > 2:
+    if tipo in ("coleira", "tigela", "pote_racao") and r > 2:
         bx, by = ox + brilho[0], oy + brilho[1]
         g = Image.new("RGBA", (r * 4, r * 4), (0, 0, 0, 0))
         dg = ImageDraw.Draw(g)

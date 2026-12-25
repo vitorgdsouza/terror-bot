@@ -26,7 +26,7 @@
     "#terror",
     "#gato"
   ],
-  "resumo": "História VHS avulsa para seg 28/12 18h47 (pauta 25/12, 'A Fita da Mudança, 1995'), sem Natal e sem hora no título. Ajuste da pauta: o motor não tem caixa de transporte (nem objeto nem cenário), então a gata se esconde DEBAIXO DA CAMA (debaixo_cama, olhos verdes no escuro); a virada 'algo fecha a caixa por fora' virou 'o pote era isca': alguém sobe por um buraco atrás das caixas do porão, miando e imitando um gato, para atrair a gata. 1º quadro: debaixo_cama com os olhos da gata no escuro à direita e o Abismo 'encarando' de pé no quarto, atrás (ameaça e bicho no 1º quadro), carimbo DEZ 28 1995 - 21:40; 1ª frase é o conflito. Pote de ração (objeto tigela; a 2ª cena do corredor é close na porta escura do fundo, que o motor desenha virado com ração) no corredor, na porta do porão e na cozinha. Susto: tunel_abismo (última vez na isca do Embrulho, ~21/12), entrando pelo buraco que a família viu na parede (parede_dentro). Gata ilesa, nunca tocada, nunca sai de baixo da cama; fecho volta ao 1º quadro (loop). Pergunta A/B: 'Você ficava... ou devolvia as chaves?'. Gancho diferente da isca do dia (prédio/elevador). Cenários: debaixo_cama 3x (não seguidas), sala, corredor 3x (não seguidas na 3ª), porao 3x (2 seguidas), tv_estatica2 2x, parede_dentro, tunel_abismo 2x seguidas, cozinha. 16 cenas, 87 palavras, ritmo 1.15, alvo ~45 s. Sons só do cache (chiado e miado de gata, passos, pote de metal caindo, rangido, drone, stinger, estática).",
+  "resumo": "História VHS avulsa para seg 28/12 18h47 (pauta 25/12, 'A Fita da Mudança, 1995'), sem Natal e sem hora no título. Ajuste da pauta: o motor não tem caixa de transporte (nem objeto nem cenário), então a gata se esconde DEBAIXO DA CAMA (debaixo_cama, olhos verdes no escuro); a virada 'algo fecha a caixa por fora' virou 'o pote era isca': alguém sobe por um buraco atrás das caixas do porão, miando e imitando um gato, para atrair a gata. 1º quadro: debaixo_cama com os olhos da gata no escuro à direita e o Abismo 'encarando' de pé no quarto, atrás (ameaça e bicho no 1º quadro), carimbo DEZ 28 1995 - 21:40; 1ª frase é o conflito. Pote de ração (objeto tigela; a 2ª cena do corredor é close na porta escura do fundo, que o motor desenha virado com ração) no corredor, na porta do porão e na cozinha. Susto: tunel_abismo (última vez na isca do Embrulho, ~21/12), entrando pelo buraco que a família viu na parede (parede_dentro). Gata ilesa, nunca tocada, nunca sai de baixo da cama; fecho volta ao 1º quadro (loop). Pergunta A/B: 'Você ficava... ou devolvia as chaves?'. Gancho diferente da isca do dia (prédio/elevador). Cenários: debaixo_cama 3x (não seguidas), sala, corredor 3x (não seguidas na 3ª), porao 3x (2 seguidas), tv_estatica2 2x, parede_dentro, tunel_abismo 2x seguidas, cozinha. 16 cenas, 87 palavras, ritmo 1.15, alvo ~45 s. Sons só do cache (chiado e miado de gata, passos, pote de metal caindo, rangido, drone, stinger, estática). | REVISOR 25/12: o Abismo do 1º quadro era silhueta e sumia no VHS; agora 'rosto': true (novo campo do motor), médio à esquerda, rosto visível desde o 1º segundo com os olhos da gata à direita. O pote de ração (tigela virada) lia como um copo azul gigante e sumia na cozinha: agora objeto novo 'pote_racao' (em pé, cheio), escala 0.6, no corredor, porão, corredor 03:15 e cozinha; a tigela virada fica só no 'o pote se mexeu'. Duração 56 s dentro do alvo de história (55 a 70 s): ritmo mantido.",
   "cenas": [
     {
       "narracao": "A gata não saiu de baixo da cama.",
@@ -40,8 +40,9 @@
       "ameaca": {
         "tipo": "abismo",
         "acao": "encarando",
-        "posicao": "centro",
-        "tamanho": "longe"
+        "posicao": "esquerda",
+        "tamanho": "medio",
+        "rosto": true
       },
       "camera": "parada",
       "efeito": "luz_piscando",
@@ -81,9 +82,10 @@
       "cenario": "corredor",
       "personagem": null,
       "objeto": {
-        "tipo": "tigela",
+        "tipo": "pote_racao",
         "posicao": "centro",
-        "tamanho": "perto"
+        "tamanho": "perto",
+        "escala": 0.6
       },
       "camera": "zoom_in",
       "efeito": "luz_piscando",
@@ -132,9 +134,10 @@
       "cenario": "porao",
       "personagem": null,
       "objeto": {
-        "tipo": "tigela",
+        "tipo": "pote_racao",
         "posicao": "esquerda",
-        "tamanho": "medio"
+        "tamanho": "perto",
+        "escala": 0.6
       },
       "camera": "zoom_in",
       "efeito": "luz_piscando",
@@ -315,9 +318,10 @@
       "cenario": "corredor",
       "personagem": null,
       "objeto": {
-        "tipo": "tigela",
+        "tipo": "pote_racao",
         "posicao": "centro",
-        "tamanho": "perto"
+        "tamanho": "perto",
+        "escala": 0.6
       },
       "ameaca": {
         "tipo": "abismo",
@@ -379,9 +383,10 @@
       "cenario": "cozinha",
       "personagem": null,
       "objeto": {
-        "tipo": "tigela",
+        "tipo": "pote_racao",
         "posicao": "esquerda",
-        "tamanho": "medio"
+        "tamanho": "perto",
+        "escala": 0.6
       },
       "camera": "zoom_in",
       "efeito": "luz_piscando",
