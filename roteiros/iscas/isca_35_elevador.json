@@ -1,0 +1,238 @@
+{
+  "titulo": "Fita do Elevador 1994",
+  "tipo": "isca",
+  "estilo": "vhs",
+  "pixel": 6,
+  "data_fita": "DEZ 28 1994",
+  "hora_fita": [
+    2,
+    40,
+    0
+  ],
+  "protagonista": "adulto",
+  "clima": "suspense",
+  "ritmo": 1.75,
+  "selo": "CFTV 1994",
+  "pergunta_thumb": "Quem saiu no 7º?",
+  "trilha": "dark ambient drone hum",
+  "trilha_volume": 0.45,
+  "final": true,
+  "titulo_youtube": "O elevador desceu vazio... a fita mostra alguém saindo no 7º 📼 #shorts",
+  "legenda_post": "Fita do CFTV de um prédio, 28 de dezembro de 1994 (história de ficção). Às 02:40 o elevador chegou vazio no térreo. No monitor da portaria, ninguém. Mas o gato do porteiro recuou da porta, eriçado, e não chegou perto (ele está bem). A porta fechou e o elevador subiu sozinho até o 7º. Na câmera do 7º, a porta abriu... e alguém saiu. O 7º andar está desocupado desde a reforma. Então quem saiu no 7º? 👇 #analoghorror #cftv #foundfootage #terror #gato",
+  "hashtags": [
+    "#analoghorror",
+    "#cftv",
+    "#foundfootage",
+    "#terror",
+    "#gato"
+  ],
+  "resumo": "Isca CFTV para seg 28/12 11h47 (pauta 25/12, 'Fita do Elevador 1994'), avulsa, sem Natal e sem hora no título. Título curto de impossibilidade (desceu vazio / alguém sai no 7º). Gancho de prédio/elevador, diferente da história do dia (casa nova, cama, pote de ração). 1º quadro: CAM 01 dentro do elevador, o Abismo 'encarando' de tamanho médio à esquerda, recortado contra o espelho e a lâmpada, e o gato do porteiro eriçado no chão à direita; 1ª frase 'O elevador desceu vazio. O gato discordou.' (o monitor ao vivo mostrou vazio; a fita mostra o que o gato viu). Portaria: no monitor, ninguém. O gato recua da porta no hall (no chão, nunca tocado). A porta fecha e o elevador sobe sozinho até o 7 (o elevador vazio, tremendo). CAM 07: a porta abre e alguém sai: esp_moradora no susto (corredor de prédio; última vez no protocolo de 25/12). Virada: o 7º está desocupado desde a reforma (close numa porta do corredor). Gato ileso na portaria, longe do elevador. Pergunta 'Então quem saiu no sétimo?' e chamada para a história das 18h47. Ajuste da pauta: o gato não fica de costas (o motor só desenha o gato de lado/frente). Cenários: elevador_dentro 2x, portaria 2x, elevador_porta 1x, corredor_camera4 2x, esp_moradora 1x, tv_estatica2 1x; nunca mais de 2 seguidas. 9 cenas, 49 palavras, ritmo 1.75, alvo ~21 s. Sons só do cache (chiado de gata, zumbido elétrico, rangido de porta, drone, stinger, estática, passos lentos).",
+  "cenas": [
+    {
+      "narracao": "O elevador desceu vazio. O gato discordou.",
+      "cenario": "elevador_dentro",
+      "personagem": null,
+      "gato": {
+        "acao": "assustado",
+        "posicao": "direita",
+        "tamanho": "medio"
+      },
+      "ameaca": {
+        "tipo": "abismo",
+        "acao": "encarando",
+        "posicao": "esquerda",
+        "tamanho": "medio"
+      },
+      "camera": "parada",
+      "efeito": "luz_piscando",
+      "texto_tela": "CAM 01 | ELEVADOR | 02:40",
+      "thumb": true,
+      "som": {
+        "busca": [
+          "cat hiss angry"
+        ],
+        "palavra": "discordou"
+      },
+      "legenda_y": 0.6,
+      "ambiente": "electrical hum static ambience"
+    },
+    {
+      "narracao": "No monitor, ninguém.",
+      "cenario": "portaria",
+      "personagem": null,
+      "foco": [
+        0.2,
+        0.25,
+        1.7
+      ],
+      "camera": "zoom_in",
+      "efeito": "luz_piscando",
+      "texto_tela": "PORTARIA | 02:40",
+      "hora_fita": [
+        2,
+        40,
+        10
+      ],
+      "som": {
+        "busca": [
+          "electrical hum static ambience"
+        ],
+        "palavra": "ninguém"
+      },
+      "ambiente": "electrical hum static ambience"
+    },
+    {
+      "narracao": "Ele recuou da porta, eriçado.",
+      "cenario": "elevador_porta",
+      "personagem": null,
+      "gato": {
+        "acao": "assustado",
+        "posicao": "direita",
+        "tamanho": "medio"
+      },
+      "camera": "zoom_in",
+      "efeito": "luz_piscando",
+      "texto_tela": "CAM 02 | TÉRREO | 02:40",
+      "hora_fita": [
+        2,
+        40,
+        20
+      ],
+      "som": {
+        "busca": [
+          "cat hiss angry"
+        ],
+        "palavra": "recuou"
+      },
+      "legenda_y": 0.3,
+      "ambiente": "electrical hum static ambience"
+    },
+    {
+      "narracao": "Fechou. Subiu sozinho até o sete.",
+      "cenario": "elevador_dentro",
+      "personagem": null,
+      "camera": "zoom_in",
+      "efeito": "tremor",
+      "texto_tela": "ANDAR 7",
+      "hora_fita": [
+        2,
+        40,
+        40
+      ],
+      "som": {
+        "busca": [
+          "door creak open slow"
+        ],
+        "palavra": "Fechou"
+      },
+      "ambiente": "electrical hum static ambience"
+    },
+    {
+      "narracao": "Câmera do sétimo. A porta abriu.",
+      "cenario": "corredor_camera4",
+      "personagem": null,
+      "camera": "zoom_in",
+      "efeito": "luz_piscando",
+      "texto_tela": "CAM 07 | 7º ANDAR | 02:41",
+      "hora_fita": [
+        2,
+        41,
+        0
+      ],
+      "som": {
+        "busca": [
+          "door creak open slow"
+        ],
+        "palavra": "abriu"
+      },
+      "ambiente": "electrical hum static ambience"
+    },
+    {
+      "narracao": "E alguém saiu.",
+      "cenario": "esp_moradora",
+      "personagem": null,
+      "camera": "zoom_in",
+      "efeito": "tremor",
+      "pausa_extra": 0.4,
+      "plano_unico": true,
+      "texto_tela": "CAM 07 | 02:41",
+      "hora_fita": [
+        2,
+        41,
+        5
+      ],
+      "som": {
+        "busca": [
+          "horror stinger hit"
+        ],
+        "palavra": "saiu"
+      }
+    },
+    {
+      "narracao": "O sétimo está vazio desde a reforma.",
+      "cenario": "corredor_camera4",
+      "personagem": null,
+      "foco": [
+        0.15,
+        0.5,
+        1.8
+      ],
+      "camera": "zoom_in",
+      "efeito": "luz_piscando",
+      "texto_tela": "7º ANDAR | DESOCUPADO",
+      "hora_fita": [
+        2,
+        41,
+        30
+      ],
+      "som": {
+        "busca": [
+          "dark horror drone low rumble"
+        ],
+        "palavra": "vazio"
+      },
+      "ambiente": "electrical hum static ambience"
+    },
+    {
+      "narracao": "O gato está bem. Longe do elevador.",
+      "cenario": "portaria",
+      "personagem": null,
+      "gato": {
+        "acao": "escondido",
+        "posicao": "direita",
+        "tamanho": "medio"
+      },
+      "camera": "zoom_in",
+      "efeito": "luz_piscando",
+      "texto_tela": "PORTARIA | 02:43",
+      "hora_fita": [
+        2,
+        43,
+        0
+      ],
+      "som": {
+        "busca": [
+          "footsteps wooden floor slow"
+        ],
+        "palavra": "Longe"
+      },
+      "legenda_y": 0.3,
+      "ambiente": "electrical hum static ambience"
+    },
+    {
+      "narracao": "Então quem saiu no sétimo?",
+      "cenario": "tv_estatica2",
+      "personagem": null,
+      "camera": "zoom_in",
+      "efeito": "tv_chiando",
+      "corte_preto": true,
+      "texto_tela": "HOJE 18H47 | A FITA DA MUDANÇA",
+      "som": {
+        "busca": [
+          "tv static white noise"
+        ],
+        "palavra": "sétimo"
+      }
+    }
+  ]
+}

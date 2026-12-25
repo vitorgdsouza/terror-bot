@@ -1,0 +1,420 @@
+{
+  "titulo": "A Fita da Mudança, 1995",
+  "tipo": "historia",
+  "final": true,
+  "estilo": "vhs",
+  "pixel": 6,
+  "data_fita": "DEZ 28 1995",
+  "hora_fita": [
+    21,
+    40,
+    0
+  ],
+  "protagonista": "mulher",
+  "clima": "suspense",
+  "ritmo": 1.15,
+  "selo": "FITA 1995",
+  "pergunta_thumb": "Você ficava?",
+  "trilha": "dark ambient drone hum",
+  "trilha_volume": 0.45,
+  "titulo_youtube": "A gata não saía de baixo da cama na casa nova... a fita mostrou quem deixava a ração 🐈 #shorts",
+  "legenda_post": "A Fita da Mudança, 1995 (história de ficção). Primeira noite na casa nova: a gata chiou e se enfiou debaixo da cama. Meu pai filmou a casa toda. No corredor tinha um pote de ração que não era nosso. Outro na porta do porão. A casa estava vazia havia anos. Deixamos a filmadora gravando lá embaixo. Na fita, às três da manhã, o pote se mexeu. Atrás das caixas tinha um buraco, e alguém vinha por ele, miando, imitando um gato. O pote era isca. A gata nunca saiu de baixo da cama e está bem. Hoje o pote amanheceu com ração de novo. Você ficava ou devolvia as chaves? 👇 #analoghorror #vhs #foundfootage #terror #gato",
+  "hashtags": [
+    "#analoghorror",
+    "#vhs",
+    "#foundfootage",
+    "#terror",
+    "#gato"
+  ],
+  "resumo": "História VHS avulsa para seg 28/12 18h47 (pauta 25/12, 'A Fita da Mudança, 1995'), sem Natal e sem hora no título. Ajuste da pauta: o motor não tem caixa de transporte (nem objeto nem cenário), então a gata se esconde DEBAIXO DA CAMA (debaixo_cama, olhos verdes no escuro); a virada 'algo fecha a caixa por fora' virou 'o pote era isca': alguém sobe por um buraco atrás das caixas do porão, miando e imitando um gato, para atrair a gata. 1º quadro: debaixo_cama com os olhos da gata no escuro à direita e o Abismo 'encarando' de pé no quarto, atrás (ameaça e bicho no 1º quadro), carimbo DEZ 28 1995 - 21:40; 1ª frase é o conflito. Pote de ração (objeto tigela; a 2ª cena do corredor é close na porta escura do fundo, que o motor desenha virado com ração) no corredor, na porta do porão e na cozinha. Susto: tunel_abismo (última vez na isca do Embrulho, ~21/12), entrando pelo buraco que a família viu na parede (parede_dentro). Gata ilesa, nunca tocada, nunca sai de baixo da cama; fecho volta ao 1º quadro (loop). Pergunta A/B: 'Você ficava... ou devolvia as chaves?'. Gancho diferente da isca do dia (prédio/elevador). Cenários: debaixo_cama 3x (não seguidas), sala, corredor 3x (não seguidas na 3ª), porao 3x (2 seguidas), tv_estatica2 2x, parede_dentro, tunel_abismo 2x seguidas, cozinha. 16 cenas, 87 palavras, ritmo 1.15, alvo ~45 s. Sons só do cache (chiado e miado de gata, passos, pote de metal caindo, rangido, drone, stinger, estática).",
+  "cenas": [
+    {
+      "narracao": "A gata não saiu de baixo da cama.",
+      "cenario": "debaixo_cama",
+      "personagem": null,
+      "gato": {
+        "acao": "olhos_escuro",
+        "posicao": "direita",
+        "tamanho": "medio"
+      },
+      "ameaca": {
+        "tipo": "abismo",
+        "acao": "encarando",
+        "posicao": "centro",
+        "tamanho": "longe"
+      },
+      "camera": "parada",
+      "efeito": "luz_piscando",
+      "texto_tela": "DEZ 28 1995 - 21:40",
+      "thumb": true,
+      "som": {
+        "busca": [
+          "cat hiss angry"
+        ],
+        "palavra": "cama"
+      },
+      "legenda_y": 0.82,
+      "ambiente": "quiet house night ambience"
+    },
+    {
+      "narracao": "Casa nova. Meu pai filmou tudo.",
+      "cenario": "sala",
+      "personagem": null,
+      "camera": "pan_direita",
+      "efeito": "luz_piscando",
+      "texto_tela": "21:42",
+      "hora_fita": [
+        21,
+        42,
+        0
+      ],
+      "som": {
+        "busca": [
+          "footsteps wooden floor slow"
+        ],
+        "palavra": "filmou"
+      },
+      "ambiente": "quiet house night ambience"
+    },
+    {
+      "narracao": "No corredor, um pote de ração.",
+      "cenario": "corredor",
+      "personagem": null,
+      "objeto": {
+        "tipo": "tigela",
+        "posicao": "centro",
+        "tamanho": "perto"
+      },
+      "camera": "zoom_in",
+      "efeito": "luz_piscando",
+      "texto_tela": "21:43",
+      "hora_fita": [
+        21,
+        43,
+        0
+      ],
+      "som": {
+        "busca": [
+          "footsteps wooden floor slow"
+        ],
+        "palavra": "pote"
+      },
+      "legenda_y": 0.3,
+      "ambiente": "quiet house night ambience"
+    },
+    {
+      "narracao": "Não era nosso.",
+      "cenario": "corredor",
+      "personagem": null,
+      "foco": [
+        0.5,
+        0.38,
+        1.9
+      ],
+      "camera": "zoom_in",
+      "efeito": "luz_piscando",
+      "hora_fita": [
+        21,
+        43,
+        10
+      ],
+      "som": {
+        "busca": [
+          "dark horror drone low rumble"
+        ],
+        "palavra": "nosso"
+      },
+      "legenda_y": 0.3,
+      "ambiente": "quiet house night ambience"
+    },
+    {
+      "narracao": "Outro na porta do porão.",
+      "cenario": "porao",
+      "personagem": null,
+      "objeto": {
+        "tipo": "tigela",
+        "posicao": "esquerda",
+        "tamanho": "medio"
+      },
+      "camera": "zoom_in",
+      "efeito": "luz_piscando",
+      "texto_tela": "21:45",
+      "hora_fita": [
+        21,
+        45,
+        0
+      ],
+      "som": {
+        "busca": [
+          "door creak open slow"
+        ],
+        "palavra": "porão"
+      },
+      "legenda_y": 0.3,
+      "ambiente": "old house creaking ambience"
+    },
+    {
+      "narracao": "A casa estava vazia havia anos.",
+      "cenario": "porao",
+      "personagem": null,
+      "foco": [
+        0.75,
+        0.62,
+        1.7
+      ],
+      "camera": "zoom_in",
+      "efeito": "luz_piscando",
+      "hora_fita": [
+        21,
+        45,
+        20
+      ],
+      "som": {
+        "busca": [
+          "dark horror drone low rumble"
+        ],
+        "palavra": "vazia"
+      },
+      "ambiente": "old house creaking ambience"
+    },
+    {
+      "narracao": "Deixamos a filmadora gravando lá embaixo.",
+      "cenario": "tv_estatica2",
+      "personagem": null,
+      "camera": "zoom_in",
+      "efeito": "tv_chiando",
+      "texto_tela": "REC 23:00",
+      "hora_fita": [
+        23,
+        0,
+        0
+      ],
+      "som": {
+        "busca": [
+          "tv static white noise"
+        ],
+        "palavra": "gravando"
+      }
+    },
+    {
+      "narracao": "De manhã, rebobinei.",
+      "cenario": "debaixo_cama",
+      "personagem": null,
+      "gato": {
+        "acao": "olhos_escuro",
+        "posicao": "direita",
+        "tamanho": "medio"
+      },
+      "camera": "zoom_in",
+      "efeito": "luz_piscando",
+      "texto_tela": "<< REW",
+      "som": {
+        "busca": [
+          "tv static white noise"
+        ],
+        "palavra": "rebobinei"
+      },
+      "legenda_y": 0.82,
+      "ambiente": "quiet house night ambience"
+    },
+    {
+      "narracao": "Às três, o pote se mexeu.",
+      "cenario": "porao",
+      "personagem": null,
+      "objeto": {
+        "tipo": "tigela",
+        "posicao": "esquerda",
+        "tamanho": "medio"
+      },
+      "foco": [
+        0.3,
+        0.85,
+        2.0
+      ],
+      "chacoalha": true,
+      "camera": "zoom_in",
+      "efeito": "tremor",
+      "texto_tela": "DEZ 29 - 03:12",
+      "data_fita": "DEZ 29 1995",
+      "hora_fita": [
+        3,
+        12,
+        0
+      ],
+      "som": {
+        "busca": [
+          "metal bowl drop floor"
+        ],
+        "palavra": "mexeu"
+      },
+      "legenda_y": 0.3,
+      "ambiente": "old house creaking ambience"
+    },
+    {
+      "narracao": "Atrás das caixas, um buraco.",
+      "cenario": "parede_dentro",
+      "personagem": null,
+      "camera": "zoom_in",
+      "efeito": "luz_piscando",
+      "texto_tela": "03:12",
+      "hora_fita": [
+        3,
+        12,
+        20
+      ],
+      "som": {
+        "busca": [
+          "dark horror drone low rumble"
+        ],
+        "palavra": "buraco"
+      },
+      "ambiente": "old house creaking ambience"
+    },
+    {
+      "narracao": "E alguém vinha por ele.",
+      "cenario": "tunel_abismo",
+      "personagem": null,
+      "camera": "zoom_in",
+      "efeito": "tremor",
+      "pausa_extra": 0.4,
+      "plano_unico": true,
+      "texto_tela": "03:13",
+      "hora_fita": [
+        3,
+        13,
+        0
+      ],
+      "som": {
+        "busca": [
+          "horror stinger hit"
+        ],
+        "palavra": "alguém"
+      }
+    },
+    {
+      "narracao": "Miando. Imitando um gato.",
+      "cenario": "tunel_abismo",
+      "personagem": null,
+      "camera": "zoom_in",
+      "efeito": "luz_piscando",
+      "plano_unico": true,
+      "hora_fita": [
+        3,
+        13,
+        10
+      ],
+      "som": {
+        "busca": [
+          "cat meow"
+        ],
+        "palavra": "Miando"
+      }
+    },
+    {
+      "narracao": "O pote era isca. Pra ela.",
+      "cenario": "corredor",
+      "personagem": null,
+      "objeto": {
+        "tipo": "tigela",
+        "posicao": "centro",
+        "tamanho": "perto"
+      },
+      "ameaca": {
+        "tipo": "abismo",
+        "acao": "passando",
+        "posicao": "centro",
+        "tamanho": "longe"
+      },
+      "camera": "zoom_in",
+      "efeito": "luz_piscando",
+      "texto_tela": "03:15",
+      "hora_fita": [
+        3,
+        15,
+        0
+      ],
+      "som": {
+        "busca": [
+          "footsteps wooden floor slow"
+        ],
+        "palavra": "isca"
+      },
+      "legenda_y": 0.3,
+      "ambiente": "quiet house night ambience"
+    },
+    {
+      "narracao": "Ela nunca saiu dali. Está bem.",
+      "cenario": "debaixo_cama",
+      "personagem": null,
+      "gato": {
+        "acao": "olhos_escuro",
+        "posicao": "direita",
+        "tamanho": "medio"
+      },
+      "ameaca": {
+        "tipo": "abismo",
+        "acao": "encarando",
+        "posicao": "centro",
+        "tamanho": "longe"
+      },
+      "camera": "zoom_in",
+      "efeito": "luz_piscando",
+      "texto_tela": "03:16",
+      "hora_fita": [
+        3,
+        16,
+        0
+      ],
+      "som": {
+        "busca": [
+          "cat hiss angry"
+        ],
+        "palavra": "nunca"
+      },
+      "legenda_y": 0.82,
+      "ambiente": "quiet house night ambience"
+    },
+    {
+      "narracao": "Hoje o pote amanheceu com ração.",
+      "cenario": "cozinha",
+      "personagem": null,
+      "objeto": {
+        "tipo": "tigela",
+        "posicao": "esquerda",
+        "tamanho": "medio"
+      },
+      "camera": "zoom_in",
+      "efeito": "luz_piscando",
+      "texto_tela": "DEZ 30 1995 - 07:02",
+      "data_fita": "DEZ 30 1995",
+      "hora_fita": [
+        7,
+        2,
+        0
+      ],
+      "som": {
+        "busca": [
+          "metal bowl drop floor"
+        ],
+        "palavra": "ração"
+      },
+      "legenda_y": 0.3,
+      "ambiente": "kitchen night refrigerator hum"
+    },
+    {
+      "narracao": "Você ficava... ou devolvia as chaves?",
+      "cenario": "tv_estatica2",
+      "personagem": null,
+      "camera": "zoom_in",
+      "efeito": "tv_chiando",
+      "corte_preto": true,
+      "texto_tela": "FICAR OU DEVOLVER AS CHAVES?",
+      "som": {
+        "busca": [
+          "tv static white noise"
+        ],
+        "palavra": "chaves"
+      }
+    }
+  ]
+}
