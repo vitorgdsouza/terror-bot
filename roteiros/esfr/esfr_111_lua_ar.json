@@ -1,0 +1,406 @@
+{
+ "formato": "voce",
+ "paleta": "ciencia",
+ "parte": "E SE...",
+ "tipo": "conversa",
+ "serie": "Os astros conversam",
+ "clima": "curioso",
+ "voz": "Puck",
+ "estilo_dialogo": "conversa",
+ "legenda_topo": true,
+ "canal": "esfr",
+ "trilha": "propria",
+ "trilha_volume": 0.22,
+ "trilha_estilo": "laboratorio",
+ "tomadas": 2,
+ "gorro": false,
+ "ceu_tema": "padrao",
+ "falantes": {
+  "Terra": "Puck",
+  "Lua": "Leda"
+ },
+ "titulo": "E se a Lua contasse pra Terra que já teve ar?",
+ "titulo_youtube": "A LUA já teve AR? 😮🌕 #shorts",
+ "thumb_arte": "conversa_lua_ar",
+ "thumb_texto": "A LUA JÁ|TEVE AR?",
+ "legenda_post": "A Lua contou pra Terra que, há bilhões de anos, ela já teve ar… 😮🌕🌍\n\n🌋 Os vulcões da Lua soltaram gás mais rápido do que ele escapava para o espaço, e formaram uma atmosfera de verdade.\n⏳ Ela foi mais grossa por volta de 3,5 bilhões de anos atrás e durou uns 70 milhões de anos antes de se perder no espaço.\n🔴 Era mais grossa que a atmosfera de Marte hoje.\n⚫ As manchas escuras da Lua são planícies dessa lava antiga, os \"mares\" lunares.\n🧊 Parte da água desse ar pode ter ido parar como gelo nas crateras sempre na sombra, perto dos polos: o estudo diz que isso pode explicar parte (ou até toda) a água achada lá. Os cientistas ainda pesquisam a origem exata.\n\nQuem aí ama a Lua? Deixa um like pra ela! 🥹 E você: moraria numa Lua com gelo? 👇\n\nFontes: NASA, \"An Atmosphere Around the Moon\" (2017, estudo de Debra Needham e David Kring, Earth and Planetary Science Letters); ScienceDaily / Lunar and Planetary Institute (out/2017).\n#ciencia #espaco #lua #astronomia #curiosidades #shorts #ese",
+ "cenas": [
+  {
+   "fala": "Lua",
+   "narracao": "Terra, eu já tive ar. E você nunca percebeu!",
+   "quadro": "conversa",
+   "modo": "aberto",
+   "astros": [
+    [
+     "terra",
+     300,
+     1000,
+     150,
+     "choque",
+     [
+      0.6,
+      -0.4
+     ]
+    ],
+    [
+     "lua",
+     740,
+     740,
+     250,
+     "malicia",
+     [
+      -0.6,
+      0.4
+     ]
+    ],
+    [
+     "marte",
+     880,
+     1120,
+     70,
+     "choque",
+     [
+      -0.6,
+      -0.4
+     ]
+    ]
+   ],
+   "titulo": "A LUA JÁ TEVE AR?",
+   "pilula": "fica até o fim: ele ainda deixou um presente",
+   "cor": "vermelho",
+   "deriva": [
+    0,
+    0
+   ],
+   "fortes": [
+    "ar"
+   ],
+   "gorro": false,
+   "ceu_tema": "padrao",
+   "impacto": true,
+   "thumb": true,
+   "ar_lua": "cheio"
+  },
+  {
+   "fala": "Terra",
+   "narracao": "Ar?! Você? Mas você é toda pelada!",
+   "quadro": "conversa",
+   "expr": "choque",
+   "olhar": [
+    0.4,
+    -0.2
+   ],
+   "fortes": [
+    "pelada"
+   ],
+   "gorro": false,
+   "ceu_tema": "padrao"
+  },
+  {
+   "fala": "Lua",
+   "narracao": "Faz uns 3,5 bilhões de anos. Eu era cheia de vulcões!",
+   "quadro": "conversa",
+   "modo": "aberto",
+   "astros": [
+    [
+     "lua",
+     540,
+     800,
+     260,
+     "feliz",
+     [
+      0,
+      0.3
+     ]
+    ]
+   ],
+   "titulo": "3,5 BILHÕES DE ANOS",
+   "pilula": "quando o ar da Lua foi mais grosso",
+   "cor": "amarelo",
+   "deriva": [
+    0,
+    0
+   ],
+   "fortes": [
+    "vulcões"
+   ],
+   "gorro": false,
+   "ceu_tema": "padrao",
+   "vulcoes": true
+  },
+  {
+   "fala": "Lua",
+   "narracao": "A lava cuspia gás mais rápido do que ele fugia pro espaço.",
+   "quadro": "conversa",
+   "modo": "aberto",
+   "astros": [
+    [
+     "lua",
+     540,
+     800,
+     260,
+     "fala",
+     [
+      0,
+      0.3
+     ]
+    ]
+   ],
+   "titulo": "GÁS DOS VULCÕES",
+   "pilula": "escapava mais devagar do que saía",
+   "cor": "ciano",
+   "deriva": [
+    0,
+    0
+   ],
+   "fortes": [
+    "gás"
+   ],
+   "gorro": false,
+   "ceu_tema": "padrao",
+   "vulcoes": true,
+   "ar_lua": "nasce"
+  },
+  {
+   "fala": "Lua",
+   "narracao": "E esse ar era mais grosso que o de Marte hoje!",
+   "quadro": "conversa",
+   "modo": "aberto",
+   "astros": [
+    [
+     "lua",
+     700,
+     800,
+     250,
+     "malicia",
+     [
+      -0.6,
+      0.2
+     ]
+    ],
+    [
+     "marte",
+     260,
+     820,
+     90,
+     "choque",
+     [
+      0.6,
+      0
+     ]
+    ]
+   ],
+   "titulo": "MAIS QUE MARTE",
+   "pilula": "o ar antigo da Lua passava o de Marte hoje",
+   "cor": "vermelho",
+   "deriva": [
+    0,
+    0
+   ],
+   "fortes": [
+    "Marte"
+   ],
+   "gorro": false,
+   "ceu_tema": "padrao",
+   "ar_lua": "cheio"
+  },
+  {
+   "fala": "Terra",
+   "narracao": "Que orgulho! Quem aí ama a Lua? Deixa um like pra ela!",
+   "quadro": "conversa",
+   "expr": "feliz",
+   "olhar": [
+    0,
+    0.6
+   ],
+   "fortes": [
+    "like"
+   ],
+   "gorro": false,
+   "ceu_tema": "padrao"
+  },
+  {
+   "fala": "Lua",
+   "narracao": "Sabe aquelas manchas escuras em mim? É lava daquela época.",
+   "quadro": "conversa",
+   "modo": "aberto",
+   "astros": [
+    [
+     "lua",
+     540,
+     800,
+     280,
+     "fala",
+     [
+      0,
+      0.3
+     ]
+    ]
+   ],
+   "titulo": "MANCHAS ESCURAS",
+   "pilula": "planícies de lava antiga: os \"mares\" da Lua",
+   "cor": "amarelo",
+   "deriva": [
+    0,
+    0
+   ],
+   "fortes": [
+    "manchas"
+   ],
+   "gorro": false,
+   "ceu_tema": "padrao"
+  },
+  {
+   "fala": "Terra",
+   "narracao": "E cadê esse ar agora?",
+   "quadro": "conversa",
+   "expr": "choque",
+   "olhar": [
+    0.4,
+    -0.2
+   ],
+   "fortes": [
+    "agora"
+   ],
+   "gorro": false,
+   "ceu_tema": "padrao"
+  },
+  {
+   "fala": "Lua",
+   "narracao": "Durou uns 70 milhões de anos. Depois, foi embora pro espaço.",
+   "quadro": "conversa",
+   "modo": "aberto",
+   "astros": [
+    [
+     "lua",
+     540,
+     800,
+     260,
+     "triste",
+     [
+      0,
+      0.3
+     ]
+    ]
+   ],
+   "titulo": "70 MILHÕES DE ANOS",
+   "pilula": "e depois o ar se perdeu no espaço",
+   "cor": "vermelho",
+   "deriva": [
+    0,
+    0
+   ],
+   "fortes": [
+    "70"
+   ],
+   "gorro": false,
+   "ceu_tema": "padrao",
+   "ar_lua": "foge"
+  },
+  {
+   "fala": "Terra",
+   "narracao": "Que triste… sobrou nada?",
+   "quadro": "conversa",
+   "expr": "triste",
+   "olhar": [
+    0.4,
+    -0.2
+   ],
+   "fortes": [
+    "nada"
+   ],
+   "gorro": false,
+   "ceu_tema": "padrao"
+  },
+  {
+   "fala": "Lua",
+   "narracao": "Sobrou! Um pouco da água pode ter virado gelo nas crateras escuras dos meus polos.",
+   "quadro": "conversa",
+   "modo": "aberto",
+   "astros": [
+    [
+     "lua",
+     540,
+     800,
+     280,
+     "feliz",
+     [
+      0,
+      0.3
+     ]
+    ]
+   ],
+   "titulo": "GELO NOS POLOS",
+   "pilula": "pode ter vindo do ar antigo (NASA)",
+   "cor": "ciano",
+   "deriva": [
+    0,
+    0
+   ],
+   "fortes": [
+    "gelo"
+   ],
+   "gorro": false,
+   "ceu_tema": "padrao",
+   "gelo_polos": true
+  },
+  {
+   "fala": "Lua",
+   "narracao": "E esse gelo pode virar água pra quem vier morar aqui.",
+   "quadro": "conversa",
+   "modo": "aberto",
+   "astros": [
+    [
+     "lua",
+     720,
+     820,
+     240,
+     "malicia",
+     [
+      -0.6,
+      0.2
+     ]
+    ],
+    [
+     "terra",
+     250,
+     820,
+     110,
+     "choque",
+     [
+      0.6,
+      0
+     ]
+    ]
+   ],
+   "titulo": "ÁGUA PRA ASTRONAUTA",
+   "pilula": "o gelo dos polos ajudaria quem viver na Lua",
+   "cor": "amarelo",
+   "deriva": [
+    0,
+    0
+   ],
+   "fortes": [
+    "água"
+   ],
+   "gorro": false,
+   "ceu_tema": "padrao",
+   "gelo_polos": true
+  },
+  {
+   "fala": "Lua",
+   "narracao": "E você? Ia morar numa Lua com gelo?",
+   "quadro": "conversa",
+   "expr": "malicia",
+   "olhar": [
+    0,
+    0.5
+   ],
+   "fortes": [
+    "morar"
+   ],
+   "gorro": false,
+   "ceu_tema": "padrao"
+  }
+ ]
+}

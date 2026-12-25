@@ -408,6 +408,8 @@ def arte(r: dict, W: int = 1080, H: int = 1920) -> Image.Image:
         _conversa_sirius_thumb(img, W, H)
     elif tipo == "conversa_lua_costas":
         _conversa_lua_costas_thumb(img, W, H)
+    elif tipo == "conversa_lua_ar":
+        _conversa_lua_ar_thumb(img, W, H)
     elif tipo == "conversa_sol_engolir":
         _conversa_sol_engolir_thumb(img, W, H)
     elif tipo == "conversa_segunda_lua":
@@ -3138,6 +3140,19 @@ def _conversa_lua_costas_thumb(img, W, H):
     d.text((cx + R * 0.95, cy - R * 1.05), "?", font=f, fill=(255, 214, 60, 255), stroke_width=8, stroke_fill=(0, 0, 0, 255))
     _seta(d, int(W * 0.08), int(H * 0.50), int(cx - R * 0.95), int(cy + R * 0.1), larg=24)
     _numero_selo(d, W, H, "59%", "É O MÁXIMO QUE VOCÊ VÊ DELA", int(H * 0.73), int(H * 0.84))
+
+
+def _conversa_lua_ar_thumb(img, W, H):
+    """"Os astros conversam" (a Lua já teve ar?): a Lua enorme com malícia, envolta no halo dourado do ar antigo e
+    com os vulcões cuspindo gás, a Terra pequena em choque, a seta vermelha, UM número (70 MILHÕES) e o selo."""
+    R, cx, cy = int(W * 0.26), int(W * 0.58), int(H * 0.45)
+    _glow(img, cx, cy, R * 1.5, (255, 210, 140, 120))
+    _astro_gorro(img, "lua", cx, cy, R, "malicia", (-0.6, 0.4))
+    _efeito_video(img, {"astros": [["lua", cx, cy, R, None]], "vulcoes": True, "ar_lua": "cheio"}, t=1.2)
+    _astro_gorro(img, "terra", int(W * 0.16), int(H * 0.30), int(W * 0.085), "choque", (0.6, 0.4))
+    d = ImageDraw.Draw(img, "RGBA")
+    _seta(d, int(W * 0.08), int(H * 0.50), int(cx - R * 0.95), int(cy + R * 0.1), larg=24)
+    _numero_selo(d, W, H, "70 MILHÕES", "DE ANOS COM AR", int(H * 0.73), int(H * 0.84))
 
 
 def _conversa_sirius_thumb(img, W, H):

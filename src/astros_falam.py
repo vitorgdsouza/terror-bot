@@ -1164,6 +1164,42 @@ def _extras_aberto(img: Image.Image, cena: dict, t: float, dur: float) -> None:
             y = ay - aR * 0.9 - fase * aR * 1.1
             r = aR * (0.03 + 0.05 * fase)
             d.ellipse((x - r, y - r, x + r, y + r), outline=(255, 120, 60, int(200 * (1 - fase))), width=4)
+    if cena.get("vulcoes"):                                # vulcões cuspindo gás: pontos de lava no astro e nuvens cinza subindo pela borda
+        rnd = random.Random(21)
+        for k, (fx, fy) in enumerate([(-0.68, 0.38), (0.7, 0.36), (-0.34, 0.72), (0.3, 0.74), (-0.72, -0.32), (0.7, -0.36)]):
+            px, py = ax + fx * aR, ay + fy * aR                # longe do rosto (olhos e boca ficam no meio)
+            rr = aR * (0.05 + 0.03 * (k % 3)) * (1 + 0.15 * math.sin(t * 6 + k))
+            d.ellipse((px - rr * 1.6, py - rr * 1.6, px + rr * 1.6, py + rr * 1.6), fill=(255, 120, 40, 90))
+            d.ellipse((px - rr, py - rr, px + rr, py + rr), fill=(255, 190, 70, 230))
+        for k in range(26):
+            fase = (t * 0.45 + k / 26) % 1.0
+            ang = math.radians(-170 + (k * 47) % 160)
+            r0 = aR * (0.98 + fase * 0.55)
+            x, y = ax + math.cos(ang) * r0 + math.sin(t * 2 + k) * 8, ay + math.sin(ang) * r0
+            rg = aR * (0.05 + 0.09 * fase)
+            d.ellipse((x - rg, y - rg, x + rg, y + rg), fill=(205, 200, 195, int(200 * (1 - fase))))
+    ar = cena.get("ar_lua")                                # a atmosfera de antigamente: "nasce" (cresce), "cheio" ou "foge" (vai pro espaço)
+    if ar:
+        g = {"nasce": u, "cheio": 1.0, "foge": 1.0 - u}.get(ar, 1.0)
+        for k in range(7):
+            rr = aR * (1.03 + 0.06 * k) * (0.9 + 0.1 * g)
+            d.ellipse((ax - rr, ay - rr, ax + rr, ay + rr), outline=(255, 214, 150, int((120 - 15 * k) * g)), width=max(6, int(aR * 0.06)))
+        if ar == "foge":
+            rnd = random.Random(33)
+            for k in range(40):
+                ang = rnd.uniform(0, 2 * math.pi)
+                fase = (t * 0.6 + rnd.random()) % 1.0
+                r0 = aR * (1.1 + fase * 1.4)
+                x, y = ax + math.cos(ang) * r0, ay + math.sin(ang) * r0
+                rg = max(4, aR * 0.025)
+                d.ellipse((x - rg, y - rg, x + rg, y + rg), fill=(255, 220, 160, int(230 * (1 - fase))))
+    if cena.get("gelo_polos"):                             # gelo escondido nas crateras de sombra dos polos
+        for sy in (-1, 1):
+            for k in range(5):
+                px = ax + (k - 2) * aR * 0.1
+                py = ay + sy * aR * (0.86 - 0.03 * abs(k - 2))
+                rg = aR * 0.05 * (1 + 0.2 * math.sin(t * 4 + k))
+                d.ellipse((px - rg, py - rg, px + rg, py + rg), fill=(200, 240, 255, 240), outline=(90, 170, 255, 255), width=3)
     if cena.get("sonda"):                                  # a sonda descendo de paraquedas e esquentando até ficar em brasa
         g = min(1.0, t / max(0.5, dur * 0.7))
         sx, sy = ax + aR * 0.05, ay - aR * 2.2 + g * aR * 1.15
