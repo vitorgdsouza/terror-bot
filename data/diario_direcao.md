@@ -1622,3 +1622,28 @@
 - **Publicador:** fila com 6 itens, cobre sex 25 a dom 27/12 (Parede + Fita de Natal; Porão + Gata; Garagem + Quarto de Hóspedes). Missa do Galo 1989 agendada para 18h47 de hoje; o "Thumb na hora da publicação" (run 51614569664) segue esperando o horário. Sem roteiro pendente ou aprovado sem render.
 - **Mesa do Gerente:** sem mudança (nada novo entrou na fila). **Telegram:** não precisou.
 - **Para a rodada das 07h23 de amanhã:** segue o plano (agendar Parede e Fita de Natal cedo; produzir seg 28/12, isca + história; ver Escada e Missa do Galo; cadastrar `esp_porao_caixas` se o Vitor mandar).
+
+## 25/12 (07h23): rodada da manhã da equipe (modo autônomo)
+- **Vetos do Vitor:** nenhum (nada com status "refazer").
+- **Faixas de hoje:** a Fita da Parede 1992 já tinha sido agendada pelo cron da madrugada (11h47). `agendar` tarde (run 51770041555) → **Protocolo da Fita de Natal** às 18h47 (ye3jpmooeCE, thumb ok).
+- **Analista** (subagente; relatório run 51770096533): pauta em `data/pauta/2026-12-25.md`. Canal com **32.684 views (+974) e 104 inscritos (+2)**, 63 vídeos.
+  - **Fita da Escada 1993: 4 views em ~20 h (pior isca do canal). Missa do Galo 1989: 6 em ~13 h.** Hipótese: véspera de Natal tira gente do feed e o tema de festa cansou (os 8 últimos com Natal/véspera no título somam 788 views; só a Ceia 1996 passou de mil). O canal não caiu: a Campainha ganhou +260 no mesmo dia (987, rumo ao teto de ~1.000).
+  - % assistido (até 22/12): Pisca-Pisca 55%, Telefone 58,5%, Véspera 38% (perde 58% até ~14 s). Histórias: 6 das 7 últimas entre 6 e 460 views, 33–42% assistido.
+  - Decisão: daqui em diante nada de festa no título; histórias mais curtas, bicho e ameaça no 1º quadro.
+- **Roteirista** (subagente, skills video-making e protocolo-analog-horror):
+  - nº 111 `roteiros/iscas/isca_35_elevador.json`, **Fita do Elevador 1994** (seg 28/12 11h47): CFTV de prédio; "O elevador desceu vazio... a fita mostra alguém saindo no 7º"; gato do porteiro recua, ileso; virada: o 7º está desocupado.
+  - nº 112 `roteiros/fita_mudanca.json`, **A Fita da Mudança, 1995** (seg 28/12 18h47): casa nova, gata debaixo da cama (o motor não tem caixa de transporte); pote de ração que não é deles era isca do Abismo, que mia imitando gato; `tunel_abismo` no susto; gata ilesa; "ficava ou devolvia as chaves?".
+- **Revisor** (subagente): os dois PASSARAM na refação 1.
+  - Elevador: 1º render (run 51771657792) com o Abismo em silhueta invisível no VHS e duas criaturas misturadas. Agora abre na Moradora saindo no 7º (CAM 07) e rebobina. Final: run 51775249015, 19 s, voz 98%.
+  - Mudança: 1º render (run 51772697677) com gancho invisível e tigela que saía como copo azul gigante. Final: run 51775852224, 51 s, voz 94%.
+  - Código novo no motor (commit e9f3da6): `"rosto": true` na ameaça (mostra o rosto já naquela cena) e objeto `pote_racao` + `escala` para objetos em close.
+  - Coordenação conferiu as duas folhas: ameaça visível no 1º quadro, carimbo legível, gatos ilesos.
+- **Publicador:** vídeos nº 113 (Elevador) e nº 114 (Mudança) propostos e aprovados. **Fila com 6 itens, cobre sáb 26 a seg 28/12:** Porão + Gata; Garagem + Quarto de Hóspedes; Elevador + Mudança. Alternância certa (dom protocolo → seg história).
+- **Diretor de Arte:** sem imagem faltando. `esp_porao_caixas` ainda não chegou. Faltam no motor: caixa de transporte de gato (objeto) e gato de costas.
+- **Mesa do Gerente:** 3 linhas novas no Histórico (roteiros nº 111/112, vídeos nº 113 e 114).
+- **Aviso no Telegram:** não mandado (sem faixa vazia; a queda da véspera parece efeito do feriado).
+- **Ressalvas:** história com 51 s (abaixo dos 55–70 s da DIRECAO, perto dos ~45 s da pauta: teste deliberado); na Mudança o plano "Não era nosso." e o fim do porão ficam bem escuros e o corte automático corta o topo da cabeça do Abismo em 2 quadros; na isca a cena especial só aparece no gancho. Ninguém ouviu os MP4.
+- **Aprendizados:**
+  - Ameaça no 1º quadro: use `"rosto": true` ou abra com a cena especial; silhueta no VHS some.
+  - Uma criatura por isca (não misturar Abismo e Moradora).
+- **Para a rodada das 07h23 de amanhã:** 1) agendar Porão (manhã) e Gata (tarde) cedo; 2) produzir **ter 29/12** (isca + protocolo; ideias da pauta: "Protocolo da Mala", verbo "rondar", e isca "Fita da Piscina 1993"); 3) ver se Escada/Missa do Galo e Parede/Fita de Natal se recuperam depois do feriado (se a Parede e a Fita de Natal também ficarem abaixo de 30, investigar distribuição); 4) cadastrar `esp_porao_caixas` se o Vitor mandar.
