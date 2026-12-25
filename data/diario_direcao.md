@@ -1654,3 +1654,10 @@
 - **Publicador:** faixas de hoje já agendadas (Fita da Parede 1992 11h47; Protocolo da Fita de Natal 18h47). Fila com 6 itens, cobre sáb 26 a seg 28/12 (Porão + Gata; Garagem + Quarto de Hóspedes; Elevador + Mudança). Alternância certa. Sem roteiro pendente ou aprovado sem render.
 - **Mesa do Gerente:** sem mudança (nada novo entrou na fila). **Telegram:** não precisou.
 - **Para a rodada das 07h23 de amanhã:** segue o plano (agendar Porão e Gata cedo; produzir ter 29/12, isca + protocolo; ver se Escada/Missa do Galo e Parede/Fita de Natal se recuperam depois do feriado; cadastrar `esp_porao_caixas` se o Vitor mandar).
+
+## 25/12 (15h53): rodada de produção (Revisor + Publicador)
+- **Revisor:** nenhum render novo de terror desde as 10h53. Os últimos runs do `refazer-video.yml` (12h53 e 13h24 UTC) são do outro canal; não mexi neles. Nada rodando. O nº 29 (longo) segue "renderizando" só no registro (saiu em 11/12).
+- **Vetos do Vitor:** nenhum (nada com status "refazer").
+- **Publicador:** Fita da Parede 1992 saiu às 11h47; Protocolo da Fita de Natal agendado para 18h47 (o "Thumb na hora da publicação" está rodando e espera o horário). Fila com 6 itens, cobre sáb 26 a seg 28/12 (Porão + Gata; Garagem + Quarto de Hóspedes; Elevador + Mudança). Não há roteiro pendente ou aprovado sem render.
+- **Mesa do Gerente:** sem mudança (nada novo entrou na fila). **Telegram:** não precisou.
+- **Para a rodada das 07h23 de amanhã:** segue o plano (agendar Porão e Gata cedo; produzir ter 29/12, isca + protocolo; ver se Escada/Missa do Galo e Parede/Fita de Natal se recuperam depois do feriado; cadastrar `esp_porao_caixas` se o Vitor mandar).
