@@ -326,6 +326,24 @@ def cancelar(ids: str):
         print("CANCELADO", vid, r.status_code, json.dumps(r.json().get("status", r.json()))[:200])
 
 
+def reagendar(vid: str, quando: str):
+    """Muda a hora de um vídeo já agendado (continua PRIVADO até publishAt). Para agendamento na faixa errada."""
+    import requests
+    from .analise import _token
+    tok = _token()
+    st = {"privacyStatus": "private", "publishAt": quando, "selfDeclaredMadeForKids": False, "containsSyntheticMedia": True}
+    r = requests.put("https://www.googleapis.com/youtube/v3/videos", params={"part": "status"},
+                     headers={"Authorization": f"Bearer {tok}"}, json={"id": vid, "status": st}, timeout=60)
+    print("REAGENDADO", vid, r.status_code, json.dumps(r.json().get("status", r.json()))[:300])
+    if r.status_code >= 300:
+        sys.exit(1)
+    arq = AGENDADOS_DIR / f"{vid}.json"
+    if arq.exists():
+        d = json.loads(arq.read_text(encoding="utf-8"))
+        d["publicar_em"] = quando
+        arq.write_text(json.dumps(d, ensure_ascii=False, indent=1), encoding="utf-8")
+
+
 if __name__ == "__main__":
     if sys.argv[1:2] == ["escopo"]:
         escopo()
@@ -343,6 +361,8 @@ if __name__ == "__main__":
         print("THUMB", sys.argv[2], definir(sys.argv[2], img).get("_status"))
     elif sys.argv[1:2] == ["status"]:
         status(sys.argv[2])
+    elif sys.argv[1:2] == ["reagendar"]:             # reagendar <video_id> <publishAt ISO UTC>
+        reagendar(sys.argv[2], sys.argv[3])
     elif sys.argv[1:2] == ["cancelar"]:              # cancelar <id,id>: deixa privado e sem data (não apaga)
         cancelar(sys.argv[2])
     else:

@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
     inputs:
       acao:
-        description: "agendar (padrão: sobe direto no YouTube agendado para a faixa) | postar (Upload-Post) | aviso (manda o texto abaixo no Telegram) | telegram (manda o próximo da fila no Telegram para postar à mão, sem postar) | agendar_longo (vídeo longo do terror; texto = \"<run_id> <roteiro> <publishAt>\")"
+        description: "agendar (padrão: sobe direto no YouTube agendado para a faixa) | postar (Upload-Post) | aviso (manda o texto abaixo no Telegram) | telegram (manda o próximo da fila no Telegram para postar à mão, sem postar) | agendar_longo (vídeo longo do terror; texto = \"<run_id> <roteiro> <publishAt>\") | reagendar (muda a hora de um vídeo já agendado; texto = \"<video_id> <publishAt>\")"
         default: agendar
       turno:
         description: "postar: manha (isca) ou tarde (principal)"
@@ -68,9 +68,16 @@ jobs:
           fi
           find longo_baixado -type f | sort
           python -m src.agendar_yt longo longo_baixado "$2" "$3"
+      - name: Reagendar um vídeo já agendado (texto = "<video_id> <publishAt>")
+        if: github.event.inputs.acao == 'reagendar'
+        env:
+          TEXTO: ${{ github.event.inputs.texto }}
+        run: |
+          set -- $TEXTO
+          python -m src.agendar_yt reagendar "$1" "$2"
       - name: Qual é o próximo
         id: prox
-        if: github.event.inputs.acao != 'aviso' && github.event.inputs.acao != 'agendar_longo'
+        if: github.event.inputs.acao != 'aviso' && github.event.inputs.acao != 'agendar_longo' && github.event.inputs.acao != 'reagendar'
         env:
           TURNO: ${{ github.event.inputs.turno }}
           AGENDADO: ${{ github.event_name == 'schedule' && '1' || '0' }}
