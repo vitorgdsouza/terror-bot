@@ -1,0 +1,218 @@
+{
+  "titulo": "Protocolo do Banheiro",
+  "tipo": "protocolo",
+  "formato": "protocolo",
+  "serie": "Protocolos de bicho",
+  "rotulo": "PROTOCOLO DO BANHEIRO",
+  "selo": "PROTOCOLO",
+  "sombra": "abismo",
+  "pergunta_thumb": "Quantas gotas você contou?",
+  "clima": "alerta",
+  "ritmo": 1.15,
+  "final": true,
+  "trilha": "dark ambient drone hum heavy breathing low",
+  "trilha_volume": 0.6,
+  "titulo_youtube": "Se o seu gato rondar a porta do banheiro de madrugada... não puxe a cortina do box 🐈 #shorts",
+  "titulo_thumb": "Se o seu gato|rondar o banheiro",
+  "legenda_post": "Protocolo do Banheiro (história de ficção). De madrugada, o seu gato ronda a porta do banheiro e não entra. Não acenda a luz: no claro, ele vê você primeiro. Se o chuveiro estiver pingando, conte as gotas e não feche o registro. Se alguém pedir a toalha com a sua voz, não responda. Volte para a cama de costas para a porta. E se você já puxou a cortina e o box estava molhado e quente... alguém acabou de tomar banho, e a casa inteira dormia. O seu gato está bem. Quantas gotas você contou? 👇 #analoghorror #protocolo #terror #gato #banheiro",
+  "hashtags": [
+    "#analoghorror",
+    "#protocolo",
+    "#terror",
+    "#gato",
+    "#banheiro"
+  ],
+  "resumo": "Protocolo para ter 29/12 18h47 (pauta 26/12), molde 'Se o seu gato [verbo]... não [ação]' com verbo novo (rondar), sem hora, sem festa e sem campainha no título. Lugar e som novos no mês (banheiro, água pingando), gancho diferente da isca do dia (cozinha, fogo, fita de sítio). 1º quadro ilustrado (banheiro): o Abismo 'encarando' com \"rosto\": true junto da cortina do box, à direita, e o gato eriçado no chão à esquerda, perto da pia e longe dele; plano_unico para o corte automático não aproximar no Abismo e tirar o gato do quadro (conferido em quadro de prova local). Regras: (1) não acenda a luz: no claro, ele vê você primeiro; (2) se o chuveiro pingar, conte as gotas e não feche o registro (sensorial); (3) se alguém pedir a toalha com a sua voz, não responda (imitador, estranha); (4) volte para a cama de costas para a porta (estranha). Parte mais importante: se você já puxou a cortina e o box estiver molhado e quente, alguém acabou de tomar banho, e a casa dormia; as gotas não vinham do chuveiro: 'Vinham dele. Lá do teto.' (esp_abismo_teto no susto, como pede a pauta; a frase e a lógica das gotas são diferentes do 'Está no teto' do Quarto de Hóspedes de dom 27). Fecho: o gato está bem, na cama; pergunta 'Quantas gotas você contou?' (puxa rever a regra 2). Gato nunca tocado nem ferido. Sons do cache (bipe + estática, boom, água pingando do banheiro, arranhão na porta, stinger); sem 'creepy whisper'. 19 cenas, 113 palavras, ritmo 1.15, alvo 48-53 s.",
+  "cenas": [
+    {
+      "narracao": "Se o seu gato rondar a porta do banheiro de madrugada...",
+      "ambiente": "nenhum",
+      "cenario": "banheiro",
+      "personagem": null,
+      "gato": {
+        "acao": "assustado",
+        "posicao": "esquerda",
+        "tamanho": "medio"
+      },
+      "ameaca": {
+        "tipo": "abismo",
+        "acao": "encarando",
+        "posicao": "direita",
+        "tamanho": "longe",
+        "rosto": true
+      },
+      "camera": "zoom_in",
+      "efeito": "luz_piscando",
+      "thumb": true,
+      "som": {
+        "busca": [
+          "emergency alert beep",
+          "tv static white noise"
+        ],
+        "palavra": "Se"
+      },
+      "plano_unico": true
+    },
+    {
+      "narracao": "...não puxe a cortina do box.",
+      "ambiente": "nenhum",
+      "destaque": "não puxe a cortina",
+      "som": {
+        "busca": [
+          "deep cinematic boom impact"
+        ],
+        "palavra": "box"
+      }
+    },
+    {
+      "narracao": "Primeiro: não acenda a luz.",
+      "ambiente": "nenhum",
+      "icones": [
+        "porta",
+        "parar"
+      ]
+    },
+    {
+      "narracao": "No claro, ele vê você primeiro.",
+      "ambiente": "nenhum",
+      "icones": [
+        "olho",
+        "alerta"
+      ]
+    },
+    {
+      "narracao": "Segundo: se o chuveiro estiver pingando...",
+      "ambiente": "nenhum",
+      "icones": [
+        "torneira",
+        "som"
+      ],
+      "som": {
+        "busca": [
+          "bathroom dripping water ambience"
+        ],
+        "palavra": "pingando"
+      }
+    },
+    {
+      "narracao": "...conte as gotas.",
+      "ambiente": "nenhum",
+      "destaque": "conte as gotas"
+    },
+    {
+      "narracao": "E não feche o registro.",
+      "ambiente": "nenhum",
+      "icones": [
+        "torneira",
+        "parar"
+      ]
+    },
+    {
+      "narracao": "Terceiro: se alguém pedir a toalha...",
+      "ambiente": "nenhum",
+      "icones": [
+        "som",
+        "porta"
+      ]
+    },
+    {
+      "narracao": "...com a sua voz, não responda.",
+      "ambiente": "nenhum",
+      "destaque": "não responda",
+      "som": {
+        "busca": [
+          "scratching wood door"
+        ],
+        "palavra": "voz"
+      }
+    },
+    {
+      "narracao": "Por último: volte para a cama...",
+      "ambiente": "nenhum",
+      "icones": [
+        "cama",
+        "porta"
+      ]
+    },
+    {
+      "narracao": "...de costas para a porta.",
+      "ambiente": "nenhum",
+      "destaque": "de costas para a porta"
+    },
+    {
+      "narracao": "E a parte mais importante.",
+      "ambiente": "nenhum",
+      "destaque": "a parte mais importante"
+    },
+    {
+      "narracao": "Se você já puxou a cortina...",
+      "ambiente": "nenhum",
+      "icones": [
+        "porta_aberta",
+        "alerta"
+      ]
+    },
+    {
+      "narracao": "...e o box estiver molhado e quente...",
+      "ambiente": "nenhum",
+      "destaque": "molhado e quente",
+      "som": {
+        "busca": [
+          "bathroom dripping water ambience"
+        ],
+        "palavra": "quente"
+      }
+    },
+    {
+      "narracao": "alguém acabou de tomar banho. E a casa dormia.",
+      "ambiente": "nenhum",
+      "icones": [
+        "casa",
+        "cama"
+      ]
+    },
+    {
+      "narracao": "As gotas não vinham do chuveiro.",
+      "ambiente": "nenhum",
+      "icones": [
+        "torneira",
+        "olho"
+      ]
+    },
+    {
+      "narracao": "Vinham dele. Lá do teto.",
+      "ambiente": "nenhum",
+      "cenario": "esp_abismo_teto",
+      "personagem": null,
+      "camera": "zoom_in",
+      "efeito": "luz_piscando",
+      "pausa_extra": 0.4,
+      "som": {
+        "busca": [
+          "horror stinger hit"
+        ],
+        "palavra": "teto"
+      }
+    },
+    {
+      "narracao": "Seu gato está bem, na cama.",
+      "ambiente": "nenhum",
+      "icones": [
+        "gato:deitado",
+        "cama"
+      ]
+    },
+    {
+      "narracao": "Quantas gotas você contou?",
+      "ambiente": "nenhum",
+      "destaque": "quantas gotas?",
+      "som": {
+        "busca": [
+          "emergency alert beep",
+          "tv static white noise"
+        ],
+        "palavra": "contou"
+      }
+    }
+  ]
+}
