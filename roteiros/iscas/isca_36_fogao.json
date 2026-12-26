@@ -1,0 +1,233 @@
+{
+  "titulo": "Fita do Fogão 1993",
+  "tipo": "isca",
+  "estilo": "vhs",
+  "pixel": 6,
+  "data_fita": "JUL 14 1993",
+  "hora_fita": [
+    3,
+    2,
+    0
+  ],
+  "protagonista": "idosa",
+  "clima": "suspense",
+  "ritmo": 1.75,
+  "selo": "CFTV 1993",
+  "pergunta_thumb": "Quem acendeu?",
+  "trilha": "dark ambient drone hum",
+  "trilha_volume": 0.45,
+  "final": true,
+  "titulo_youtube": "O fogão foi apagado à tarde... a fita das 3h mostra ele aceso e alguém de costas 📼 #shorts",
+  "legenda_post": "Fita da câmera da cozinha de um sítio, 14 de julho de 1993 (história de ficção). Às 03:02, o fogão a lenha estava aceso e alguém estava de costas na frente dele. A gata entrou e recuou, eriçada (ela está bem). No quarto, a dona da casa dormia. E o fogo tinha sido apagado às seis da tarde. Um minuto depois, a câmera do terreiro pegou isso no telhado. Então... quem acendeu o fogão? 👇 #analoghorror #cftv #foundfootage #terror #gato",
+  "hashtags": [
+    "#analoghorror",
+    "#cftv",
+    "#foundfootage",
+    "#terror",
+    "#gato"
+  ],
+  "resumo": "Isca CFTV/VHS para ter 29/12 11h47 (pauta 26/12, 'Fita do Fogão 1993'), avulsa, sem festa e sem hora na frente do título. Título com a impossibilidade inteira (apagado à tarde / aceso às 3h / alguém de costas). Ajuste da pauta: o cenário cozinha_fogao é um fogão a LENHA (não tem botijão nem panela desenhada), então a virada virou 'o fogo foi apagado às seis' e o título não fala em panela. A 'Moradora de costas' do 1º quadro é a figura de costas no fogão (boneco 'idosa', pose costas, junto do fogão à esquerda), parecida com a dona da casa; a virada mostra que a dona dormia no quarto (é uma imitadora). Uma criatura só: a figura do fogão é a Pisadeira (folclore, cânone de Férias na Roça), que aparece no susto com esp_pisadeira no telhado ('Ela saiu da cozinha. Subiu no telhado.'). A Moradora do 13º não entra (é de prédio e não tem desenho para cozinha). Gata no chão, à direita, longe da figura; recua eriçada; ilesa no quarto no fim. Gancho diferente do protocolo do dia (lá: banheiro, água, cortina; aqui: cozinha, fogo, fita de sítio). Cenários: cozinha_fogao 2x seguidas, cozinha_fogao2 1x, quarto_roca 2x (não seguidas), cozinha_fogao3 1x, esp_pisadeira 1x, tv_estatica2 1x. 8 cenas, 42 palavras, ritmo 1.75, alvo ~20 s. Sons só do cache. Quadro de prova local (previa): figura 'longe' em pé na frente do fogão aceso, gata eriçada à direita no chão, longe dela; cenas 1 e 3 com plano_unico para o corte automático não aproximar e tirar a gata do quadro.",
+  "cenas": [
+    {
+      "narracao": "A casa toda dormia... menos alguém.",
+      "cenario": "cozinha_fogao",
+      "personagem": {
+        "pose": "costas",
+        "acao": "parado",
+        "posicao": "esquerda",
+        "tamanho": "longe"
+      },
+      "gato": {
+        "acao": "assustado",
+        "posicao": "direita",
+        "tamanho": "medio"
+      },
+      "camera": "zoom_in",
+      "efeito": "luz_piscando",
+      "texto_tela": "CAM 01 | COZINHA | 03:02",
+      "hora_fita": [
+        3,
+        2,
+        0
+      ],
+      "thumb": true,
+      "legenda_y": 0.3,
+      "som": {
+        "busca": [
+          "horror stinger hit"
+        ],
+        "palavra": "casa"
+      },
+      "plano_unico": true
+    },
+    {
+      "narracao": "O fogão a lenha, aceso.",
+      "cenario": "cozinha_fogao",
+      "personagem": null,
+      "foco": [
+        0.2,
+        0.53,
+        2.4
+      ],
+      "camera": "zoom_in",
+      "efeito": "luz_piscando",
+      "texto_tela": "CAM 01 | 03:02",
+      "hora_fita": [
+        3,
+        2,
+        20
+      ],
+      "som": {
+        "busca": [
+          "dark horror drone low rumble"
+        ],
+        "palavra": "aceso"
+      },
+      "ambiente": "kitchen night refrigerator hum"
+    },
+    {
+      "narracao": "A gata entrou e recuou, eriçada.",
+      "cenario": "cozinha_fogao2",
+      "personagem": {
+        "pose": "costas",
+        "acao": "parado",
+        "posicao": "esquerda",
+        "tamanho": "longe"
+      },
+      "gato": {
+        "acao": "assustado",
+        "posicao": "direita",
+        "tamanho": "medio"
+      },
+      "camera": "parada",
+      "efeito": "tremor",
+      "texto_tela": "CAM 01 | 03:03",
+      "hora_fita": [
+        3,
+        3,
+        0
+      ],
+      "legenda_y": 0.3,
+      "som": {
+        "busca": [
+          "cat hiss angry"
+        ],
+        "palavra": "recuou"
+      },
+      "ambiente": "kitchen night refrigerator hum",
+      "plano_unico": true
+    },
+    {
+      "narracao": "No quarto, a dona dormia.",
+      "cenario": "quarto_roca",
+      "personagem": null,
+      "foco": [
+        0.45,
+        0.7,
+        1.6
+      ],
+      "camera": "zoom_in",
+      "efeito": "luz_piscando",
+      "texto_tela": "CAM 02 | QUARTO | 03:03",
+      "hora_fita": [
+        3,
+        3,
+        10
+      ],
+      "som": {
+        "busca": [
+          "bedroom night ambience quiet"
+        ],
+        "palavra": "dormia"
+      },
+      "ambiente": "quiet house night ambience"
+    },
+    {
+      "narracao": "O fogo foi apagado às seis.",
+      "cenario": "cozinha_fogao3",
+      "personagem": null,
+      "foco": [
+        0.2,
+        0.53,
+        1.8
+      ],
+      "camera": "zoom_in",
+      "efeito": "luz_piscando",
+      "texto_tela": "FOGO APAGADO | 18:00",
+      "hora_fita": [
+        3,
+        3,
+        30
+      ],
+      "som": {
+        "busca": [
+          "deep cinematic boom impact"
+        ],
+        "palavra": "seis"
+      },
+      "ambiente": "kitchen night refrigerator hum"
+    },
+    {
+      "narracao": "Ela saiu da cozinha. Subiu no telhado.",
+      "cenario": "esp_pisadeira",
+      "personagem": null,
+      "camera": "zoom_in",
+      "efeito": "tremor",
+      "pausa_extra": 0.4,
+      "plano_unico": true,
+      "texto_tela": "CAM 03 | TERREIRO | 03:04",
+      "hora_fita": [
+        3,
+        4,
+        0
+      ],
+      "som": {
+        "busca": [
+          "horror stinger hit"
+        ],
+        "palavra": "telhado"
+      }
+    },
+    {
+      "narracao": "A gata está bem.",
+      "cenario": "quarto_roca",
+      "personagem": null,
+      "gato": {
+        "acao": "escondido",
+        "posicao": "direita",
+        "tamanho": "medio"
+      },
+      "camera": "zoom_in",
+      "efeito": "luz_piscando",
+      "texto_tela": "CAM 02 | QUARTO | 03:06",
+      "hora_fita": [
+        3,
+        6,
+        0
+      ],
+      "legenda_y": 0.3,
+      "som": {
+        "busca": [
+          "old house creaking ambience"
+        ],
+        "palavra": "bem"
+      },
+      "ambiente": "quiet house night ambience"
+    },
+    {
+      "narracao": "Então... quem acendeu o fogão?",
+      "cenario": "tv_estatica2",
+      "personagem": null,
+      "camera": "zoom_in",
+      "efeito": "tv_chiando",
+      "corte_preto": true,
+      "texto_tela": "HOJE 18H47 | PROTOCOLO DO BANHEIRO",
+      "som": {
+        "busca": [
+          "tv static white noise"
+        ],
+        "palavra": "fogão"
+      }
+    }
+  ]
+}
