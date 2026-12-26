@@ -12,4 +12,5 @@ Automação de Shorts de terror em português. O dono é o Vitor, o gerente. **D
 - **APROVAÇÃO (Vitor, 26/12): no E Se Fosse Real? NADA é publicado sem o ok dele, vídeo por vídeo** ("vou precisar passar por mim esses vídeos"). O item da fila só sai com `"aprovado": true`, e só a conversa com o Vitor põe isso, depois de ele dizer sim àquele vídeo. As rotinas NUNCA marcam. O terror segue autônomo ("pode postar sem eu ver").
 - **Você Escaparia? (terror):** `docs/DIRECAO.md`, `data/fila.json`, a equipe de agentes e a Mesa.
 - **E Se Fosse Real? (ciência):** `docs/ESFR.md`, `roteiros/esfr/`, `data/fila_esfr.json`, `data/esfr/`. Roteiros com `"canal": "esfr"`.
+- **Fora da Chamada (novela de palitos, em criação desde 26/12):** pasta `novela/`, leia `novela/LEIA.md`. Separada dos outros dois.
 - **Um não influencia o outro:** regras, números, filas, voz e identidade separados. Ao trabalhar em um, não mexa nos arquivos do outro.

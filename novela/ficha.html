@@ -1,0 +1,14 @@
+<!doctype html><meta charset=utf8><style>@font-face{font-family:T;src:local('Archivo Black'),local('ArchivoBlack-Regular')}body{margin:0}</style><canvas id=c></canvas><script src=motor.js></script><script>
+const c=document.getElementById('c');
+const POSE={
+ binho:{F:{hum:'medo',ox:.5},vx:.15,inc:.03,br:[-.5,1.1,.7,2.6],ml:'punho',mr:'aberta',pe:[-.2,-.05,.22,-.05],frente:cracha},
+ re:{F:{hum:'serio'},vx:-.1,br:[-.35,.5,.75,-1.9],mr:'aponta',obj:{l:{f:prancheta,tras:1}}},
+ pudim:{F:{hum:'feliz'},vx:.1,br:[-.6,-1.0,.5,1.3],ml:'aberta',mr:'aberta',obj:{r:{f:lanche}}},
+ gi:{F:{hum:'rindo'},vx:.2,inc:-.05,cab:-.08,br:[-.75,.95,.95,2.75],ml:'punho',mr:'punho',obj:{r:{f:celular}},pe:[-.08,-.02,.3,-.12]},
+ zero:{F:{hum:'desconfia',ox:-.5},vx:-.2,inc:.05,ml:'bolso',mr:'bolso',pe:[-.12,.02,.2,-.02],cab:.05},
+ teo:{F:{hum:'rindo'},vx:-.12,inc:-.07,cab:.1,br:[-1.5,-2.5,1.35,2.35],ml:'aberta',mr:'aberta',pe:[-.32,.12,.1,.02]},
+ lua:{F:{hum:'sono',oy:.2},vx:.05,br:[-.35,.95,.3,-.85],ml:'punho',mr:'punho',obj:{r:{f:(x,y)=>caderno(x-38,y-12)}},pe:[-.05,0,.05,0]}};
+function ficha(w,h,t){c.width=w;c.height=h;g=c.getContext('2d');const ids=Object.keys(ELENCO);g.fillStyle=gl(0,0,0,h,'#171b36','#2b2f57','#3a3a63');g.fillRect(0,0,w,h);
+ const L=[ids.slice(0,4),ids.slice(4)];L.forEach((ln,j)=>{const y=h*(j?.93:.455);ln.forEach((id,i)=>{const x=w*(i+.5+(4-ln.length)/2)/4*1.0;g.save();g.globalCompositeOperation='screen';oval(x,y-300,230,330,gr(x,y-300,320,'rgba(120,140,230,.35)','rgba(80,90,180,0)'),0);g.restore();boneco(id,{x,y,e:1.0,...POSE[id]},t);
+  g.font='900 46px "Archivo Black",Arial Black,Arial,sans-serif';g.textAlign='center';g.lineWidth=12;g.strokeStyle=LN;g.lineJoin='round';g.strokeText(ELENCO[id].nome,x,y+72);g.fillStyle=ELENCO[id].roupa==='#fafaf2'?'#8fe08a':ELENCO[id].roupa==='#5d5b68'?'#c9c6d4':ELENCO[id].roupa==='#4b3f86'?'#a99bf0':ELENCO[id].roupa;g.fillText(ELENCO[id].nome,x,y+72)})})}
+</script>
