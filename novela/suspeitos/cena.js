@@ -37,3 +37,14 @@ quadro=function(t){g.setTransform(1,0,0,1,0,0);g.globalAlpha=1;g.filter='none';g
 function tirasS(t,t0,p){const O=['re','gi','pudim','teo','lua','zero','binho'],h=H/7;g.fillStyle='#0a0c1c';g.fillRect(0,0,W,H);O.forEach((id,i)=>{const u=(t-t0-i*p)/.12;if(u<0)return;const k=salta(clamp(u)),x=(i%2?1:-1)*(1-k)*W,C=ELENCO[id],y0=i*h;g.save();g.beginPath();g.moveTo(x-20,y0+(i?16:0));g.lineTo(W+x+20,y0-(i?16:0));g.lineTo(W+x+20,y0+h-22);g.lineTo(x-20,y0+h+8);g.closePath();g.clip();g.fillStyle=gl(0,y0,W,y0+h,C.roupa2,C.roupa);g.fillRect(x-20,y0-30,W+60,h+60);
  no(W/2+x+(i%2?-1:1)*(t-t0)*22,y0+h*.5+({zero:-8,re:10,pudim:-40,teo:20}[id]||12),4.1,0,()=>cabeca(id,{hum:id==='pudim'||id==='lua'?'normal':id==='zero'?'serio':id==='binho'?'medo':'desconfia',ox:Math.sin(t*7+i*2)},0,0,0,t));g.restore();linha([[x-20,y0+(i?16:0)],[W+x+20,y0-(i?16:0)]],'#0a0c1c',16)});vig(.3)}
 thumb=function(){tirasS(9,0,.01);g.setTransform(1,0,0,1,0,0);no(W/2,H/2-30,1,-.03,()=>{rr(-600,-250,1200,480,0,'#0a0c1c',0);g.textAlign='center';for(const[tx,y,f,c]of[['QUEM É',-50,190,'#fff6d8'],['O INTRUSO?',150,134,'#ffd23e']]){g.font=`900 ${f}px "Archivo Black"`;g.fillStyle=c;g.fillText(tx,0,y)}});no(850,1790,1,-.05,()=>{rr(-190,-66,380,118,26,'#e8413b',9);g.font='900 46px "Archivo Black"';g.textAlign='center';g.fillStyle='#fff';g.fillText('7 SUSPEITOS',0,16)})};
+// thumb nova (Vitor, 26/12: a de tiras ficou parecida com a do ep. 1): os sete em pé, com plaquinha
+thumb=function(){const t=1.05;g.setTransform(1,0,0,1,0,0);g.filter='none';
+ g.fillStyle=gl(0,0,0,H,'#ffcf3a','#ffb21f','#f08a1c');g.fillRect(0,0,W,H);
+ for(let i=0;i<8;i++){const y=640+i*150;linha([[0,y],[W,y]],i%2?'rgba(120,50,0,.16)':'rgba(120,50,0,.32)',i%2?5:9)}
+ g.fillStyle='#8a3d12';g.fillRect(0,1760,W,160);g.fillStyle='rgba(255,255,255,.12)';g.fillRect(0,1760,W,10);
+ const placa=n=>h=>no(0,h+80,1,-.03+.02*(n%3),()=>{rr(-66,-50,132,100,10,'#1b2036',7);g.font='900 74px "Archivo Black"';g.textAlign='center';g.fillStyle='#fff';g.fillText(n,0,18)});
+ const seg={ml:'punho',mr:'punho',br:[-.42,1.02,.42,-1.02]};
+ const B=[['zero',175,1330,1.13,{hum:'sono',ox:.8},.4],['lua',400,1345,1.2,{hum:'normal',ab:1.15,ox:0},0],['re',680,1345,1.12,{hum:'desconfia',ox:-.9},-.4],['teo',915,1330,1.1,{hum:'medo',ox:-.8},-.4]];
+ const A=[['gi',225,1850,1.32,{hum:'desconfia',ox:.9},.4],['binho',540,1880,1.36,{hum:'susto',ox:0},0],['pudim',865,1850,1.38,{hum:'normal',ox:-.7},-.15]];let n=0;
+ for(const L of[B,A])for(const[id,x,y,e,F,vx]of L){n++;boneco(id,{x,y,e,vx,F,...seg,frente:placa(n)},t)}
+ no(W/2,0,1,0,()=>{g.textAlign='center';g.lineJoin='round';for(const[tx,y,f,c]of[['QUEM É',232,196,'#ffffff'],['O INTRUSO?',430,146,'#ff3b30']]){g.font=`900 ${f}px "Archivo Black"`;g.lineWidth=34;g.strokeStyle='#14172a';g.strokeText(tx,0,y);g.fillStyle=c;g.fillText(tx,0,y)}})};
