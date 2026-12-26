@@ -135,6 +135,18 @@ function robo(x,y,e,t,o={}){const an=o.anda?Math.sin(t*14):0,c='#c9d2de',c2='#8d
   else braco(70,-150,.9,1.5,40,22,c2,'#7d8797');
   if(o.coracao)for(let i=0;i<3;i++){const u=(t*.6+i/3)%1;no(60+i*30,-300-u*120,.6+u*.4,0,()=>forma(q=>{q.moveTo(0,16);q.bezierCurveTo(-34,-8,-18,-34,0,-16);q.bezierCurveTo(18,-34,34,-8,0,16)},VM,5),1-u)}})}
 // Papai Noel (24/12): o.barr = tamanho da barriga (1 normal), o.fuligem 0..1, o.expr como em voce()
+// Pinguim-de-adélia (gelo da Antártida, 26/12): pés em (x,y), olha para a direita (dir -1 vira). o.anda, o.pedra (pedrinha no bico),
+// o.expr 'feliz'|'malandro'|'susto', o.toalha (toalha rosa no ombro), o.choca (sentado no ninho, sem pés), o.asa (ângulo da asa)
+function pinguim(x,y,e,t,o={}){const an=o.anda?Math.sin(t*14):0,pr='#1f2230',br='#fbfbf8';no(x,y+(o.anda?-Math.abs(an)*5:0),[e*(o.dir||1),e],an*.07,()=>{
+  if(!o.semSombra)oval(0,2,74,10,'rgba(20,10,20,.25)',0);
+  if(!o.choca)for(const s of[-1,1])oval(s*24+an*s*8+10,-6,26,10,'#f29db0',5);
+  forma(q=>{q.moveTo(0,-250);q.bezierCurveTo(70,-252,92,-120,80,-50);q.bezierCurveTo(72,-4,-72,-4,-80,-50);q.bezierCurveTo(-92,-120,-70,-252,0,-250)},gradR(-20,-180,210,'#3c4256',pr),7);
+  forma(q=>{q.moveTo(16,-172);q.bezierCurveTo(74,-166,80,-70,62,-30);q.bezierCurveTo(36,-6,-14,-8,-24,-40);q.bezierCurveTo(-30,-110,-14,-168,16,-172)},br,0);
+  no(-50,-150,1,(o.asa??.12)+an*.22,()=>forma(q=>{q.moveTo(0,0);q.bezierCurveTo(-34,20,-38,94,-16,124);q.bezierCurveTo(4,84,12,30,0,0)},pr,6));
+  oval(40,-206,21,21,br,5);olho(42,-206,13,{pisca:piscar(t,1.3),ox:.55,oy:o.expr==='susto'?-.3:0,ab:o.expr==='malandro'?.55:o.expr==='susto'?1.2:1});
+  if(o.expr==='malandro')linha([[20,-228],[60,-220]],LN,7);
+  no(80,-194,1,o.pedra?.1:0,()=>{poli([[-10,-12],[34,-1],[-10,10]],'#2a2a33',5);if(o.pedra)oval(40,6,16,12,'#9aa0ab',5)});
+  if(o.toalha)forma(q=>{q.moveTo(-64,-196);q.bezierCurveTo(-24,-230,40,-226,64,-196);q.lineTo(46,-174);q.bezierCurveTo(14,-196,-30,-194,-54,-166);q.closePath()},'#ff8fc0',5)})}
 function noel(x,y,e,t,o={}){const A=POSES[o.pose||'parado'],B=POSES[o.de||o.pose||'parado'],k=suave(o.kp??1),an=A.map((v,i)=>mix(B[i],v,k)),f=o.fuligem||0,vm=mc('#e2333c','#5b2730',f),v2=mc('#b3202c','#3f1a22',f),br=mc('#ffffff','#a8a2a6',f),pele='#f3bd98',b=(o.barr??1),res=Math.sin(t*3)*3,and=o.anda?Math.sin(t*11):0,pul=o.pula?Math.abs(Math.sin(t*8))*20:0,ex=o.expr||'feliz';
  no(x,y-pul,[e*(o.dir||1)*(o.sx||1),e*(o.sy||1)],o.rot||0,()=>{if(!o.semSombra)oval(0,2+pul,96*b,12,'rgba(20,10,20,.28)',0);
   for(const s of[-1,1]){const q=and*26*s;linha([[s*32,-92],[s*33+q,-28]],LN,56);linha([[s*32,-92],[s*33+q,-28]],v2,44);rr(s*33+q-30,-48,60,18,8,br,5);rr(s*33+q-32,-32,70,34,14,'#3a2a30',6)}

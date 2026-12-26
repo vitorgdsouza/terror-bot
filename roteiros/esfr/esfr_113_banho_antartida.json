@@ -1,0 +1,345 @@
+{
+ "formato": "oficina",
+ "tipo": "oficina",
+ "serie": "E Se Você Construísse?",
+ "canal": "esfr",
+ "voz": "Puck",
+ "clima": "construtor",
+ "ritmo": 1.08,
+ "tomadas": 3,
+ "trilha_estilo": "oficina",
+ "cena_js": "banho_antartida",
+ "personagem": "polar",
+ "titulo": "E se você tomasse um banho quente na Antártida?",
+ "titulo_youtube": "E se você tomasse um BANHO QUENTE na ANTÁRTIDA? 🚿🐧 #shorts",
+ "thumb_arte": "banho_antartida",
+ "thumb_texto": "BANHO QUENTE NA|ANTÁRTIDA?",
+ "thumb_evento": "pinguim",
+ "thumb_mais": 1.6,
+ "thumb_cam": {
+  "x": 590,
+  "y": -380,
+  "z": 1.6
+ },
+ "legenda_post": "Na Antártida, um banho quente dá MUITO trabalho: neve que vira quase nada, cano que congela, pinguim ladrão e um poço que vira esgoto. 🚿🐧🧊\n\nE você: tomava banho de 2 MINUTOS ou NEM ENTRAVA? 👇\n\n🔬 É real:\n• Na Estação do Polo Sul, a água vem de um poço derretido dentro do gelo (o \"Rodwell\"): o calor que sobra dos geradores esquenta água, que desce e derrete o gelo lá embaixo. Em 2005, a água do poço ficava a 390 pés (uns 119 m) de profundidade. (Laboratório Lawrence Berkeley; brr.fyi, 2024; southpolestation.com)\n• Quando o poço fica grande demais, ele é aposentado e vira o depósito do esgoto da estação, e se cava um novo. (brr.fyi, 2024; Lawrence Berkeley Lab)\n• O pinguim-de-adélia rouba pedras do ninho dos vizinhos. Com as pedras, a neve e a água escorrem em volta e o ovo fica seco. (The Antarctic Sun, Programa Antártico dos EUA)\n• No verão, quem mora na Estação do Polo Sul tem direito a dois banhos de dois minutos por semana. (Guia do Programa Antártico dos EUA, citado por brr.fyi)\n\n⚠️ É uma animação! Gerador, combustível, eletricidade e escavação de verdade só com profissional.\n\n#antartida #polosul #pinguim #engenharia #curiosidades #animacao #shorts #ese",
+ "eventos": {
+  "ini": [
+   0,
+   0
+  ],
+  "titulo1": [
+   0,
+   "banho",
+   -0.1
+  ],
+  "titulo2": [
+   0,
+   "Antártida?",
+   -0.1
+  ],
+  "ar_q": [
+   1,
+   "ar:",
+   -0.2
+  ],
+  "fundinho": [
+   1,
+   "fundinho",
+   -0.2
+  ],
+  "semlenha": [
+   2,
+   "árvore",
+   -0.3
+  ],
+  "base": [
+   3,
+   "calor",
+   -0.3
+  ],
+  "poco": [
+   3,
+   "poço",
+   -0.3
+  ],
+  "calor": [
+   3,
+   "gelo.",
+   0.1
+  ],
+  "real": [
+   4,
+   "real:",
+   -0.3
+  ],
+  "bulbo": [
+   4,
+   "derrete",
+   -0.2
+  ],
+  "chuvc": [
+   5,
+   "chuveiro",
+   -0.3
+  ],
+  "congela": [
+   5,
+   "congela",
+   -0.2
+  ],
+  "isola": [
+   6,
+   "embrulha",
+   -0.2
+  ],
+  "quente": [
+   6,
+   "Banho",
+   -0.2
+  ],
+  "pinguim": [
+   7,
+   "pinguim",
+   -0.6
+  ],
+  "rouba": [
+   7,
+   "roubar",
+   -0.2
+  ],
+  "real2": [
+   8,
+   "real:",
+   -0.3
+  ],
+  "ninho": [
+   9,
+   "ninho",
+   -0.3
+  ],
+  "coco_q": [
+   10,
+   "suja",
+   -0.3
+  ],
+  "esgoto": [
+   11,
+   "esgoto.",
+   -0.3
+  ],
+  "novo": [
+   11,
+   "outro!",
+   -0.3
+  ],
+  "ciclo": [
+   12,
+   "ciclo:",
+   -0.3
+  ],
+  "c1": [
+   12,
+   "gerador",
+   -0.2
+  ],
+  "c2": [
+   12,
+   "gelo",
+   -0.2
+  ],
+  "c3": [
+   12,
+   "banho...",
+   -0.2
+  ],
+  "c4": [
+   12,
+   "volta",
+   -0.2
+  ],
+  "problema": [
+   13,
+   "problema:",
+   -0.3
+  ],
+  "regra": [
+   13,
+   "dois",
+   -0.2
+  ],
+  "fila": [
+   13,
+   "fila!",
+   -0.3
+  ],
+  "final": [
+   14,
+   0
+  ]
+ },
+ "camera": [
+  {
+   "x": -130,
+   "y": -260,
+   "z": 1.3
+  },
+  {
+   "ev": "fundinho",
+   "x": -190,
+   "y": -130,
+   "z": 2.0,
+   "d": 0.5
+  },
+  {
+   "ev": "semlenha",
+   "x": -80,
+   "y": -380,
+   "z": 0.95,
+   "d": 0.6
+  },
+  {
+   "ev": "base",
+   "x": 20,
+   "y": -230,
+   "z": 1.05,
+   "d": 0.6
+  },
+  {
+   "ev": "poco",
+   "x": -380,
+   "y": 180,
+   "z": 0.7,
+   "d": 0.8
+  },
+  {
+   "ev": "real",
+   "x": -650,
+   "y": 420,
+   "z": 0.9,
+   "d": 0.8
+  },
+  {
+   "ev": "chuvc",
+   "x": 420,
+   "y": -230,
+   "z": 1.05,
+   "d": 0.8
+  },
+  {
+   "ev": "quente",
+   "x": 600,
+   "y": -260,
+   "z": 1.35,
+   "d": 0.6
+  },
+  {
+   "ev": "pinguim",
+   "x": 760,
+   "y": -200,
+   "z": 1.05,
+   "d": 0.7
+  },
+  {
+   "ev": "real2",
+   "x": 850,
+   "y": -170,
+   "z": 1.3,
+   "d": 0.6
+  },
+  {
+   "ev": "ninho",
+   "x": 760,
+   "y": -220,
+   "z": 1.15,
+   "d": 0.6
+  },
+  {
+   "ev": "coco_q",
+   "x": -60,
+   "y": -200,
+   "z": 1.15,
+   "d": 0.7
+  },
+  {
+   "ev": "esgoto",
+   "x": -760,
+   "y": 360,
+   "z": 0.66,
+   "d": 0.9
+  },
+  {
+   "ev": "ciclo",
+   "x": -90,
+   "y": 200,
+   "z": 0.5,
+   "d": 0.9
+  },
+  {
+   "ev": "problema",
+   "x": 620,
+   "y": -250,
+   "z": 1.15,
+   "d": 0.8
+  },
+  {
+   "ev": "final",
+   "x": 560,
+   "y": -300,
+   "z": 0.98,
+   "d": 0.6
+  }
+ ],
+ "cenas": [
+  {
+   "narracao": "E se você quisesse um banho quente na Antártida? É só neve, fogo e um balde!"
+  },
+  {
+   "narracao": "Só que neve é quase toda ar: o balde cheio vira um fundinho de água."
+  },
+  {
+   "narracao": "E fogo com o quê? Na Antártida não tem uma árvore sequer."
+  },
+  {
+   "narracao": "Então você usa o calor que sobra do gerador de luz da base, e cava um poço até o gelo."
+  },
+  {
+   "narracao": "É real: no Polo Sul, a estação esquenta água com o calor dos geradores e derrete um poço gigante dentro do gelo.",
+   "pausa_extra": 0.3
+  },
+  {
+   "narracao": "Beleza, mas o chuveiro fica do lado de fora. E a água congela no meio do cano."
+  },
+  {
+   "narracao": "Então você embrulha o cano e passa ele colado no cano quente do gerador. Banho quente!"
+  },
+  {
+   "narracao": "Resolvido? Nada! Um pinguim começa a roubar as pedras que seguram o seu chuveiro."
+  },
+  {
+   "narracao": "É real: o pinguim-de-adélia rouba pedra do ninho do vizinho. Com pedra embaixo, o ovo fica sequinho.",
+   "pausa_extra": 0.3
+  },
+  {
+   "narracao": "Então você dá pra ele um ninho pronto. Agora ele é só o vizinho."
+  },
+  {
+   "narracao": "E a água suja do banho? E o cocô?"
+  },
+  {
+   "narracao": "No Polo Sul, quando o poço fica grande demais, ele vira o poço do esgoto. E se cava outro!",
+   "pausa_extra": 0.3
+  },
+  {
+   "narracao": "Fecha o ciclo: o gerador esquenta, o gelo vira água, a água vira banho... e o banho volta pro gelo.",
+   "pausa_extra": 0.3
+  },
+  {
+   "narracao": "Só tem um problema: lá, no verão, o banho é de dois minutos, duas vezes por semana. E o pinguim já tá na fila!",
+   "pausa_extra": 0.5
+  },
+  {
+   "narracao": "E você? Comenta: dois minutos, ou nem entrava?",
+   "pausa_extra": 0.5
+  }
+ ]
+}
