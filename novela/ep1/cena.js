@@ -61,7 +61,7 @@ function portaoPlano(t){const PX2=9000,u=t-BAT,k=salta(clamp((t-BAT+.22)/.22))*1
   if(ap<1){g.save();g.globalAlpha=(1-ap)*.93;rr(PX2+545,-820,330,900,60,'#0b0f24',0);g.restore();const pi=((t*1.4)%1)<.1?.1:1;oval(PX2+707,-622,15,12*pi,'#fff',0);oval(PX2+701,-622,6,7*pi,LN,0)}
   // Binho
   const assusta=t>b3-.02,q=t-b3,pulo=assusta?Math.max(0,Math.sin(clamp(q/.42)*Math.PI))*150:0;
-  if(t>BAT-.12){const esm=t<BAT+.3?1-.24*Math.exp(-u*9):1;no(PX2+(assusta?-10:10),70-pulo,[1/esm,esm],0,()=>boneco('binho',{x:0,y:0,chao:pulo>5?0:1,costas:!assusta,vx:assusta?.75:0,sw:assusta&&q<.5?-1.4:Math.sin(t*3)*.08,inc:assusta?-.16*Math.exp(-q*2):0,F:R('binho',t,{hum:q<.7?'grito':'susto',ox:1},q<.7),
+  if(t>BAT-.12){const esm=t<BAT+.3?1-.24*Math.exp(-Math.max(0,u)*9):1;no(PX2+(assusta?-10:10),70-pulo,[1/esm,esm],0,()=>boneco('binho',{x:0,y:0,chao:pulo>5?0:1,costas:!assusta,vx:assusta?.75:0,sw:assusta&&q<.5?-1.4:Math.sin(t*3)*.08,inc:assusta?-.16*Math.exp(-q*2):0,F:R('binho',t,{hum:q<.7?'grito':'susto',ox:1},q<.7),
    br:assusta?(q<.55?[-2.3,-2.8,2.3,2.8]:[-.6,.9+.1*Math.sin(t*14),.7,-1.0]):[-2.2+.05*Math.sin(t*20)*b,-2.7,2.2,2.7],pe:pulo>5?[-.6,.5,.6,-.5]:[-.16,-.02,.16,.02],ml:assusta?'aberta':'punho',mr:assusta?'aberta':'punho',frente:assusta?cracha:undefined},t))}
   poeira(t,cx,cy)});
  if(t>=BAT&&t<BAT+.1){g.fillStyle=`rgba(255,255,255,${.75*(1-(t-BAT)/.1)})`;g.fillRect(0,0,W,H)}vig(.62)}
