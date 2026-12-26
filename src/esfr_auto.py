@@ -12,7 +12,7 @@ FAIXAS = [(12, 17), (16, 17), (20, 17)]
 def main() -> None:
     agora = datetime.now(BR)
     f = json.load(open("data/fila_esfr.json", encoding="utf-8"))
-    if not f.get("itens"):
+    if not any(it.get("aprovado") is True for it in f.get("itens", [])):   # só sai o que o Vitor aprovou (26/12)
         return
     hoje = agora.date()
     do_dia = 0

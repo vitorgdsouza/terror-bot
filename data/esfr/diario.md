@@ -1068,3 +1068,4 @@
 
 ## Sáb 26/12 10h · Veto do Vitor: modelo da preguiça (esfr_110)
 - "Aquilo ali não é uma preguiça". Vídeo SEGURADO na fila (nao_antes 2099) enquanto a conversa refaz o bicho. As rotinas NÃO devem agendar nem refazer.
+- **26/12 10h05, Vitor:** "vou ter que precisar passar por mim esses vídeos, porque tá tendo muito erro". Fila inteira com aprovado=false (trava em src/fila.py e src/esfr_auto.py). Pinguim: "não é um pinguim, estude todos os designs de animais". Horta: "os braços não estão aparecendo, tá muito parado, preciso dele dinâmico". A conversa está refazendo os modelos 3D, leões vs pinguim, horta e ursos vs preguiça. **As rotinas não renderizam nada de batalha/oficina hoje** (touros vs pato foi cancelado: vai ser refeito com o pato novo).

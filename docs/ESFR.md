@@ -1,5 +1,10 @@
 # E Se Fosse Real?: direção do canal 2
 
+> **LEI DO VITOR (26/12/2026), acima de tudo neste arquivo:**
+> 1. **Nada sai sem o ok dele.** Item da fila nasce com `"aprovado": false`; só vira `true` na conversa, depois de ele ver no Telegram e dizer sim. Rotina nenhuma marca, agenda ou contorna.
+> 2. **Estude o bicho antes de modelar.** Olhe fotos de verdade (corpo inteiro, frente e lado), liste 5 traços que fazem reconhecer o animal só pela silhueta e só então modele. Trocar a cor de outro bicho NÃO serve (a "preguiça" era um urso; o "pinguim" era uma galinha preta). Teste: a folha de bichos sem legenda, dá para dizer o nome de cada um?
+> 3. **Construção tem que ser dinâmica.** Personagem inteiro na tela, com braços visíveis e FAZENDO a tarefa; algo novo acontece a cada 2 a 3 s; ninguém fica parado de braço para cima.
+
 > **MUDANÇA DE CONTEÚDO (Vitor, 22/12/2026): "O canal estagnou... vamos mudar o conteúdo para como os do vídeo anexado".**
 > O formato principal agora é a **Batalha Impossível** (3D em blocos, `"formato": "batalha3d"`): leia `docs/BATALHAS.md` antes de criar.
 > A segunda linha é **E Se Você Construísse?** (construção em corte, `"formato": "oficina"`): leia `docs/OFICINA.md`.

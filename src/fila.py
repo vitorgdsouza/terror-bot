@@ -52,10 +52,12 @@ def _do_turno(f: dict, turno: str) -> int | None:
         # "nao_antes" (UTC, "2026-12-11T15:00"): vídeo com data marcada; só sai a partir dela e, quando chega, fura a fila
         # agendando adiantado: vale o horário em que o vídeo VAI SAIR (PUBLICAR_EM), não a hora de agora
         agora = (os.environ.get("PUBLICAR_EM") or "")[:16] or time.strftime("%Y-%m-%dT%H:%M", time.gmtime())
-        datados = [i for i, it in enumerate(f["itens"]) if it.get("nao_antes") and it["nao_antes"] <= agora]
+        # TRAVA DO VITOR (26/12): "vou precisar passar por mim esses vídeos". Sem "aprovado": true, não sai por nenhum caminho.
+        ok = lambda it: CANAL != "esfr" or it.get("aprovado") is True
+        datados = [i for i, it in enumerate(f["itens"]) if ok(it) and it.get("nao_antes") and it["nao_antes"] <= agora]
         if datados:
             return datados[0]
-        livres = [i for i, it in enumerate(f["itens"]) if not it.get("nao_antes")]
+        livres = [i for i, it in enumerate(f["itens"]) if ok(it) and not it.get("nao_antes")]
         return livres[0] if livres else None
     quer_isca = turno == "manha"
     for i, it in enumerate(f["itens"]):
