@@ -1693,3 +1693,10 @@
 - **Garagem:** o aviso ao Vitor (mudar a data no Studio para dom 27/12 11h47) já saiu às 07h23; não repeti.
 - **Mesa do Gerente:** sem mudança (nada novo entrou na fila). **Telegram:** não precisou.
 - **Para a rodada das 07h23 de amanhã:** segue o plano (conferir se a Garagem foi para dom 11h47; agendar a tarde com `-f turno=tarde`; produzir qua 30/12, isca + história; cenas especiais de banheiro e cozinha se o tema voltar).
+
+## 26/12 (15h53): rodada de produção (Revisor + Publicador)
+- **Revisor:** nenhum render novo de terror desde as 10h53. Todos os runs recentes do `refazer-video.yml` são do outro canal (não mexi). Nada rodando. Todo item "renderizado" já tem vídeo na fila ou postado; o nº 29 (longo) segue "renderizando" só no registro (saiu em 11/12).
+- **Vetos do Vitor:** nenhum (nada com status "refazer").
+- **Publicador:** A gata não quis entrar foi agendada para hoje 18h47. Fila com 5 itens, cobre dom 27 a ter 29/12: Quarto de Hóspedes (dom, com a Garagem já no YouTube); Elevador + Mudança (seg); Fogão + Banheiro (ter). Sem roteiro pendente ou aprovado sem render.
+- **Mesa do Gerente:** sem mudança (nada novo entrou na fila). **Telegram:** não precisou.
+- **Para a rodada das 07h23 de amanhã:** conferir se a Garagem foi para dom 11h47; agendar a tarde com `-f turno=tarde`; produzir **qua 30/12** (isca + história); cenas especiais de banheiro e cozinha se o tema voltar.
