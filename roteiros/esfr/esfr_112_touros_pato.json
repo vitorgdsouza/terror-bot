@@ -1,0 +1,351 @@
+{
+ "formato": "batalha3d",
+ "tipo": "batalha",
+ "serie": "Batalha Impossível",
+ "canal": "esfr",
+ "voz": "Puck",
+ "clima": "locutor",
+ "ritmo": 1.08,
+ "tomadas": 3,
+ "titulo": "E se 30 mil touros cercassem um pato?",
+ "titulo_youtube": "30 MIL TOUROS vs 1 PATO de capa vermelha 🐂🦆 Quem vence? #shorts",
+ "thumb_arte": "touros_pato",
+ "thumb_texto": "30 MIL TOUROS|VS 1 PATO",
+ "legenda_post": "30 mil touros. 1 pato de capa vermelha. 24 horas. 🐂🦆\n\nO Bené aceita reforço: 👍 curtida = 1 pato, 💬 comentário = 2, 🔔 inscrição = 10. O placar da parte 2 usa os números de verdade deste vídeo!\n\nQual é o plano? Manda nos comentários 👇 O mais curtido acontece na PARTE 2. E o touro de capa: DEIXA ou NÃO DEIXA ele entrar no time?\n\n🔬 É real:\n• Touro não enxerga o vermelho: como quase todo mamífero, ele tem só 2 tipos de cone no olho (a gente tem 3), e a capa vermelha parece cinza-amarelada pra ele. O que provoca é a capa balançando. (Dr. Christopher Baird, West Texas A&M University; Live Science)\n• Pato dorme com um olho aberto: uma metade do cérebro dorme e a outra fica acordada. Num estudo com patos-reais dormindo em fila, os das pontas deixavam o olho de fora aberto em 86% do tempo. (Niels Rattenborg e colegas, 1999; Alaska Science Forum, Universidade do Alasca; Scientific American)\n\nAnimação original feita em 3D. Nenhum bicho se machuca nesta batalha. #touro #pato #batalha #animacao #curiosidades #shorts #ese",
+ "ambiente": "vulcao",
+ "prazo_h": 24,
+ "inimigo": {
+  "bicho": "touro",
+  "na_tela": 12000
+ },
+ "heroi": {
+  "bicho": "pato",
+  "visual": {
+   "chapeu": "capa"
+  }
+ },
+ "textos": {
+  "bando": "PATOS",
+  "aliado": "PATO",
+  "aliados": "PATOS"
+ },
+ "thumb_cena": 3,
+ "thumb_momento": 0.6,
+ "cenas": [
+  {
+   "narracao": "30 mil touros contra um pato!",
+   "plano": "enxame",
+   "sem_legenda": true,
+   "titulo": [
+    {
+     "t": "30 MIL",
+     "am": 1,
+     "tam": 210,
+     "quando": "30",
+     "y": 260
+    },
+    {
+     "t": "TOUROS",
+     "tam": 170,
+     "quando": "touros",
+     "y": 435
+    },
+    {
+     "t": "VS",
+     "vs": 1,
+     "quando": "contra",
+     "y": 570
+    },
+    {
+     "t": "1 PATO",
+     "am": 1,
+     "tam": 160,
+     "quando": "pato",
+     "y": 705
+    }
+   ],
+   "sons": [
+    {
+     "som": "mugido",
+     "quando": 0.1,
+     "vol": 0.6
+    }
+   ]
+  },
+  {
+   "narracao": "Touro até o horizonte. No pé de um vulcão.",
+   "plano": "horizonte",
+   "destaque": [
+    "touro",
+    "horizonte",
+    "vulcão"
+   ],
+   "sons": [
+    {
+     "som": "pancada",
+     "quando": "horizonte",
+     "vol": 0.5
+    }
+   ]
+  },
+  {
+   "narracao": "Bufando. E com dois chifres apontados pra cá.",
+   "plano": "boca",
+   "destaque": [
+    "bufando",
+    "chifres"
+   ],
+   "sons": [
+    {
+     "som": "mugido",
+     "quando": "bufando",
+     "vol": 0.55
+    }
+   ]
+  },
+  {
+   "narracao": "E do outro lado, o Bené. Um pato. De capa vermelha.",
+   "plano": "heroi_frente",
+   "atua": "brava",
+   "destaque": [
+    "bené",
+    "capa",
+    "vermelha"
+   ],
+   "ficha": {
+    "nome": "BENÉ",
+    "info": "ROUPA: CAPA VERMELHA · MEDO: NENHUM",
+    "quando": "Bené"
+   },
+   "sons": [
+    {
+     "som": "qua",
+     "quando": "pato",
+     "vol": 0.6
+    }
+   ]
+  },
+  {
+   "narracao": "Ele balança a capa na cara dos touros.",
+   "plano": "orbita",
+   "atua": "bate_asa",
+   "de": 1.9,
+   "ate": 0.9,
+   "destaque": [
+    "balança",
+    "cara"
+   ],
+   "sons": [
+    {
+     "som": "mugido",
+     "quando": "touros",
+     "vol": 0.6
+    },
+    {
+     "som": "pancada",
+     "quando": "cara",
+     "vol": 0.5
+    }
+   ]
+  },
+  {
+   "narracao": "Só que touro nem enxerga vermelho! O que irrita é a capa balançando.",
+   "plano": "heroi_lado",
+   "atua": "brava",
+   "destaque": [
+    "nem",
+    "vermelho",
+    "balançando"
+   ],
+   "fato": {
+    "t": "TOURO NÃO VÊ VERMELHO",
+    "quando": "vermelho"
+   }
+  },
+  {
+   "narracao": "Então o Bené parou. Paradinho.",
+   "plano": "cerco",
+   "atua": "",
+   "destaque": [
+    "parou",
+    "paradinho"
+   ],
+   "sons": [
+    {
+     "som": "vento",
+     "quando": "Paradinho",
+     "vol": 0.5
+    }
+   ]
+  },
+  {
+   "narracao": "E de noite, dorme de olho aberto: metade do cérebro vigia.",
+   "plano": "heroi_frente",
+   "atua": "brava",
+   "destaque": [
+    "olho",
+    "aberto",
+    "metade",
+    "vigia"
+   ],
+   "fato": {
+    "t": "PATO DORME DE OLHO ABERTO",
+    "quando": "olho"
+   }
+  },
+  {
+   "narracao": "Ataque em 24 horas. Sozinho, ele vira peteca de chifre.",
+   "plano": "marcha",
+   "destaque": [
+    "24",
+    "peteca"
+   ],
+   "relogio": {
+    "sub": "PRO ATAQUE",
+    "quando": "24"
+   },
+   "sons": [
+    {
+     "som": "pancada",
+     "quando": "peteca",
+     "vol": 0.6
+    }
+   ]
+  },
+  {
+   "narracao": "Curtida manda um pato. Comentário, dois. Inscrição, dez!",
+   "plano": "recruta",
+   "placar": true,
+   "destaque": [
+    "curtida",
+    "comentário",
+    "inscrição"
+   ],
+   "regras": [
+    {
+     "t": "♥ CURTIDA",
+     "n": 1,
+     "quando": "Curtida"
+    },
+    {
+     "t": "✎ COMENTÁRIO",
+     "n": 2,
+     "quando": "Comentário"
+    },
+    {
+     "t": "+ INSCRIÇÃO",
+     "n": 10,
+     "quando": "Inscrição"
+    }
+   ],
+   "sons": [
+    {
+     "som": "qua",
+     "quando": "dez",
+     "vol": 0.5
+    }
+   ]
+  },
+  {
+   "narracao": "Pato sem plano é só enfeite de jardim.",
+   "plano": "cerco",
+   "atua": "susto",
+   "placar": true,
+   "destaque": [
+    "plano",
+    "enfeite"
+   ],
+   "sons": [
+    {
+     "som": "mugido",
+     "quando": "jardim",
+     "vol": 0.6
+    }
+   ]
+  },
+  {
+   "narracao": "Qual é o plano? Fantasia de touro? Coral de quá-quá? Mil capas?",
+   "plano": "planos",
+   "placar": true,
+   "destaque": [
+    "fantasia",
+    "coral",
+    "mil"
+   ],
+   "baloes": [
+    {
+     "t": "FANTASIA DE TOURO?",
+     "quando": "Fantasia"
+    },
+    {
+     "t": "CORAL DE QUÁ-QUÁ?",
+     "quando": "Coral"
+    },
+    {
+     "t": "MIL CAPAS?",
+     "quando": "Mil"
+    }
+   ]
+  },
+  {
+   "narracao": "O plano mais curtido vira a parte 2.",
+   "plano": "frente_a_frente",
+   "placar": true,
+   "destaque": [
+    "curtido",
+    "parte"
+   ],
+   "cartao": {
+    "t": "O SEU PLANO AQUI",
+    "quando": 0,
+    "parte": "parte"
+   }
+  },
+  {
+   "narracao": "Aí, um touro saiu da fila. De capa! Quer entrar pro time do Bené. Deixa ou não deixa?",
+   "plano": "desertor",
+   "sai": "saiu",
+   "placar": true,
+   "pausa_extra": 0.6,
+   "destaque": [
+    "saiu",
+    "capa",
+    "time",
+    "deixa"
+   ],
+   "faixa": "COMENTA: DEIXA OU NÃO?",
+   "faixa_y": 250,
+   "baloes": [
+    {
+     "t": "DEIXA!",
+     "quando": "Deixa"
+    },
+    {
+     "t": "NÃO DEIXA!",
+     "quando": "não"
+    }
+   ],
+   "sons": [
+    {
+     "som": "pancada",
+     "quando": "saiu",
+     "vol": 0.6
+    },
+    {
+     "som": "sino",
+     "quando": "capa",
+     "vol": 0.5
+    },
+    {
+     "som": "mugido",
+     "quando": "time",
+     "vol": 0.5
+    }
+   ]
+  }
+ ],
+ "thumb_plano": {
+  "plano": "poster",
+  "atua": "brava"
+ }
+}

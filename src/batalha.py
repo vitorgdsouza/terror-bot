@@ -301,6 +301,26 @@ def _sfx(nome):
                 sg = sum(np.sin(k * ph) / k ** .8 for k in range(1, 9)) * (.7 + .3 * np.sin(2 * np.pi * 47 * x))
                 _poe(o, np.tanh(1.6 * sg) * np.sin(np.pi * np.clip(x / d, 0, 1)) ** .5, i * .55 + j * .22, .3)
         return o
+    if nome == "mugido":                                    # touro: "mmmuuuh" grave com bufada no fim (26/12)
+        d = 1.4
+        x = t(d)
+        f = 105 + 30 * np.sin(np.pi * np.clip(x / d, 0, 1) ** .7) - 18 * np.clip(x / d - .6, 0, 1)
+        ph = 2 * np.pi * np.cumsum(f) / SR
+        sg = sum(np.sin(k * ph) / k ** .9 for k in range(1, 12)) * (.75 + .25 * np.sin(2 * np.pi * 19 * x))
+        o = np.tanh(1.4 * sg) * np.sin(np.pi * np.clip(x / d, 0, 1)) ** .6 * .5
+        b = np.convolve(_ruido(.35, 52), np.ones(30) / 10, "same") * np.sin(np.pi * np.linspace(0, 1, int(.35 * SR))) ** 2
+        _poe(o, b, d - .4, .5)
+        return o
+    if nome == "qua":                                       # pato: "quá-quá" anasalado, 2 vezes
+        o = np.zeros(int(.6 * SR))
+        for i in range(2):
+            d = .16
+            x = t(d)
+            f = 560 * (1 - .25 * x / d)
+            ph = 2 * np.pi * np.cumsum(f) / SR
+            sg = sum(np.sin(k * ph) * (1.4 if 3 <= k <= 5 else 1) / k ** .6 for k in range(1, 14))
+            _poe(o, np.tanh(2.2 * sg) * np.sin(np.pi * np.clip(x / d, 0, 1)) ** .4, i * .24, .3)
+        return o
     if nome == "explosao":
         x = t(2.0)
         n = np.convolve(_ruido(2.0, 41), np.ones(60) / 8, "same")

@@ -18,7 +18,7 @@ const M={
 const mix=(a,b,k)=>a+(b-a)*k, mixv=(a,b,k)=>a.map((v,i)=>mix(v,b[i],k)), clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
 const suave=k=>{k=clamp(k);return k*k*(3-2*k)}, salta=k=>{k=clamp(k);const c=1.9;return 1+(c+1)*Math.pow(k-1,3)+c*Math.pow(k-1,2)};
 const rnd=s=>{let a=s*1103515245+12345|0;return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}};
-const cor=h=>{const n=parseInt(h.slice(1),16);return[(n>>16&255)/255,(n>>8&255)/255,(n&255)/255].map(v=>Math.pow(v,2.2))};
+const cor=h=>{if(h.length===4)h='#'+[...h.slice(1)].map(x=>x+x).join(''); /* 26/12: '#fff' virava azul */const n=parseInt(h.slice(1),16);return[(n>>16&255)/255,(n>>8&255)/255,(n&255)/255].map(v=>Math.pow(v,2.2))};
 
 // ---------- contexto
 const tela=document.createElement('canvas');tela.width=W;tela.height=H;

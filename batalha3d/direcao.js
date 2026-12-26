@@ -134,6 +134,12 @@ function plano2(c,s,k,t,{hh,ih,ie,nb,h}){const cor2=q=>quando(c,q,0);switch(c.pl
   const gig={m:G,lista:[[0,mix(-G.alt*ge*1.1,0,u),gz,Math.PI,ge,0,0,0]],pm:pose(G,'',t,{boca:s>qr?.4+.12*Math.sin(t*9):.06,palp:s>qr?.1:-.3,cab:[s>qr?-.25:.3-.3*u,Math.sin(t*1.3)*.07,0]}),vel:0};const al=aliados(t,nb);al.pm=pose(ALI,'susto',t);al.perto=22;
   const gota={m:malha('bloco',{cor:'#7cc8ec'}),lista:u>0&&u<1?NUV.slice(0,60).map(([x,y,z,d],i)=>[(x-.5)*ge*3,Math.max(.3,u*ge*2.4*(.4+y)),gz+(z-.5)*ge*1.6,i+t,.25+d*.4,0,0,0]):[],pm:IDM,vel:0};
   return{cam:{e:[mix(1.8,.9,a)*hh+T,mix(1.1,1.5,a)*hh+T,-mix(4.4,5.6,a)*hh],c:[0,mix(.7*hh,G.alt*ge*.55,u),mix(0,gz,u)],fov:mix(50,64,u),raio:mix(20,60,u),sombra:[0,0,gz*.6]},a:[h(Math.PI,'susto',{cab:[-.3*u,0,0]}),al,gig,gota]}}
+ case'desertor':{ // 26/12: UM inimigo sai da fila (com visual próprio, ex. capa) e para do lado do herói, virado para o exército
+  const q=c.sai!=null?quando(c,c.sai,c.dur*.15):c.dur*.15,dd=c.anda_dur||c.dur*.42,u=clamp((s-q)/dd),w=suave(u),vira=suave((s-q-dd)/.6),D=malha(R.inimigo.bicho,{...(R.inimigo.visual||{}),...(c.desertor_visual||{capa:1})});
+  const z0=-ie*2.2,x1=hh*(c.lado??2.6),px=mix(0,x1,suave(clamp(u*1.6-.5))),pz=mix(z0+ie*.2,-hh*.3,w),anda=u>0&&u<1?1:0,yaw=mix(Math.atan2(px-0,1)*0,Math.PI,vira);
+  const des={m:D,lista:[[px,0,pz,yaw,(R.inimigo.escala||1),0,anda,0]],pm:pose(D,'',t,{boca:.08,palp:-.2,cab:[.05,vira>.5?Math.sin(t*1.5)*.08:0,0]}),vel:anda?D.passo:0};
+  const ex=exercito(t,ie*2.2,0);ex.perto=ie*3;const ang=mix(.45,-2.0,suave(k)),r=hh*5.8,cx=hh*1.3;
+  return{cam:{e:[cx+Math.sin(ang)*r,hh*mix(1.5,1.05,suave(k)),Math.cos(ang)*r],c:[mix(0,cx,suave(k)),hh*.8,mix(-ie*.9,-hh*.1,suave(k))],fov:52,raio:mix(40,24,suave(k)),sombra:[cx,0,-ie*.5]},a:[h(Math.PI,s<q+dd?'brava':'susto'),des,ex]}}
  }throw'plano desconhecido: '+c.plano}
 const _filhote=()=>malha(R.inimigo.bicho,{...(R.inimigo.visual||{})});
 // ---------- textos na tela
