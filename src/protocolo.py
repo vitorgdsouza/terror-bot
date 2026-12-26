@@ -669,7 +669,7 @@ def sobrepor_alerta(img: Image.Image, cena: dict, t: float, n: int) -> Image.Ima
                 linha = (linha + " " + w).strip()
         linhas.append(linha)
         linhas = linhas[-2:]
-        y = int(H * 0.90)
+        y = int(H * float(cena.get("legenda_y", 0.90)))   # "legenda_y" sobe a faixa quando ela taparia o gato no chão
         d.rectangle((0, y - 24, W, y + 60 * len(linhas) + 10), fill=(12, 0, 1))
         for ln in linhas:
             x = (W - f.getlength(ln)) / 2

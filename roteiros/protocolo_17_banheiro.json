@@ -22,7 +22,7 @@
     "#gato",
     "#banheiro"
   ],
-  "resumo": "Protocolo para ter 29/12 18h47 (pauta 26/12), molde 'Se o seu gato [verbo]... não [ação]' com verbo novo (rondar), sem hora, sem festa e sem campainha no título. Lugar e som novos no mês (banheiro, água pingando), gancho diferente da isca do dia (cozinha, fogo, fita de sítio). 1º quadro ilustrado (banheiro): o Abismo 'encarando' com \"rosto\": true junto da cortina do box, à direita, e o gato eriçado no chão à esquerda, perto da pia e longe dele; plano_unico para o corte automático não aproximar no Abismo e tirar o gato do quadro (conferido em quadro de prova local). Regras: (1) não acenda a luz: no claro, ele vê você primeiro; (2) se o chuveiro pingar, conte as gotas e não feche o registro (sensorial); (3) se alguém pedir a toalha com a sua voz, não responda (imitador, estranha); (4) volte para a cama de costas para a porta (estranha). Parte mais importante: se você já puxou a cortina e o box estiver molhado e quente, alguém acabou de tomar banho, e a casa dormia; as gotas não vinham do chuveiro: 'Vinham dele. Lá do teto.' (esp_abismo_teto no susto, como pede a pauta; a frase e a lógica das gotas são diferentes do 'Está no teto' do Quarto de Hóspedes de dom 27). Fecho: o gato está bem, na cama; pergunta 'Quantas gotas você contou?' (puxa rever a regra 2). Gato nunca tocado nem ferido. Sons do cache (bipe + estática, boom, água pingando do banheiro, arranhão na porta, stinger); sem 'creepy whisper'. 19 cenas, 113 palavras, ritmo 1.15, alvo 48-53 s.",
+  "resumo": "Protocolo para ter 29/12 18h47 (pauta 26/12), molde 'Se o seu gato [verbo]... não [ação]' com verbo novo (rondar), sem hora, sem festa e sem campainha no título. Lugar e som novos no mês (banheiro, água pingando), gancho diferente da isca do dia (cozinha, fogo, fita de sítio). 1º quadro ilustrado (banheiro): o Abismo 'encarando' com \"rosto\": true junto da cortina do box, à direita, e o gato eriçado no chão à esquerda, perto da pia e longe dele; plano_unico para o corte automático não aproximar no Abismo e tirar o gato do quadro (conferido em quadro de prova local). Regras: (1) não acenda a luz: no claro, ele vê você primeiro; (2) se o chuveiro pingar, conte as gotas e não feche o registro (sensorial); (3) se alguém pedir a toalha com a sua voz, não responda (imitador, estranha); (4) volte para a cama de costas para a porta (estranha). Parte mais importante: se você já puxou a cortina e o box estiver molhado e quente, alguém acabou de tomar banho, e a casa dormia; as gotas não vinham do chuveiro: 'Vinham dele. Lá do teto.' (esp_abismo_teto no susto, como pede a pauta; a frase e a lógica das gotas são diferentes do 'Está no teto' do Quarto de Hóspedes de dom 27). Fecho: o gato está bem, na cama; pergunta 'Quantas gotas você contou?' (puxa rever a regra 2). Gato nunca tocado nem ferido. Sons do cache (bipe + estática, boom, água pingando do banheiro, arranhão na porta, stinger); sem 'creepy whisper'. 19 cenas, 113 palavras, ritmo 1.15, alvo 48-53 s. | Revisor 26/12: 1º quadro com legenda_y 0.08 (a faixa vermelha subia por cima do gato no chão e o gancho ficava sem o gato; src/protocolo.py agora respeita legenda_y nas cenas ilustradas do protocolo). Conferido em quadro de prova.",
   "cenas": [
     {
       "narracao": "Se o seu gato rondar a porta do banheiro de madrugada...",
@@ -51,7 +51,8 @@
         ],
         "palavra": "Se"
       },
-      "plano_unico": true
+      "plano_unico": true,
+      "legenda_y": 0.08
     },
     {
       "narracao": "...não puxe a cortina do box.",
