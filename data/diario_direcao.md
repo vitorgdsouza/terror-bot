@@ -1685,3 +1685,11 @@
 - **Mesa do Gerente:** 4 linhas novas no Histórico (o erro da Garagem, roteiros nº 115/116, vídeos nº 117 e 118).
 - **Ressalvas:** a voz da isca ficou em 90%, no limite. A abertura com cena especial lembra a do Elevador da véspera. O protocolo repete o molde e o susto do domingo. Ninguém ouviu os MP4 (o proxy bloqueia o download dos artefatos).
 - **Para a rodada das 07h23 de amanhã:** 1) conferir se a Garagem foi para dom 11h47 (se não, ela saiu hoje e dom fica sem isca: o cron das 11h31 pula, porque o registro a conta no dia 27); 2) agendar a tarde com `-f turno=tarde` (Quarto de Hóspedes); 3) produzir **qua 30/12** (isca + história); 4) pedir ao Diretor de Arte cenas especiais de banheiro e de cozinha se o tema voltar.
+
+## 26/12 (10h53): rodada de produção (Revisor + Publicador)
+- **Revisor:** nenhum render novo de terror. Os de hoje (Fita do Fogão 1993, run 51937971416, e Protocolo do Banheiro, run 51939159868) já foram conferidos às 07h23 e estão na fila (nº 117 e 118). Os runs seguintes do `refazer-video.yml` (12h56 e 13h04 UTC, cancelados) são do outro canal; não mexi neles. Nada rodando. O nº 29 (longo) segue "renderizando" só no registro (saiu em 11/12). Os itens 54, 71, 73 e 82 "renderizado" sem vídeo são renders antigos substituídos (o mesmo roteiro tem vídeo de outro run).
+- **Vetos do Vitor:** nenhum (nada com status "refazer").
+- **Publicador:** fila com 6 itens, cobre sáb 26 a ter 29/12: Gata (hoje 18h47); Quarto de Hóspedes (dom, com a Garagem já no YouTube); Elevador + Mudança (seg); Fogão + Banheiro (ter). Alternância certa. Sem roteiro pendente ou aprovado sem render.
+- **Garagem:** o aviso ao Vitor (mudar a data no Studio para dom 27/12 11h47) já saiu às 07h23; não repeti.
+- **Mesa do Gerente:** sem mudança (nada novo entrou na fila). **Telegram:** não precisou.
+- **Para a rodada das 07h23 de amanhã:** segue o plano (conferir se a Garagem foi para dom 11h47; agendar a tarde com `-f turno=tarde`; produzir qua 30/12, isca + história; cenas especiais de banheiro e cozinha se o tema voltar).
