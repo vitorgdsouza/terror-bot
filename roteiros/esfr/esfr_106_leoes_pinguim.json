@@ -241,15 +241,15 @@
    ],
    "baloes": [
     {
-     "t": "ESCORREGAR DE BARRIGA?",
+     "t": "DE BARRIGA?",
      "quando": "Escorregar"
     },
     {
-     "t": "FANTASIA DE ZEBRA?",
+     "t": "DE ZEBRA?",
      "quando": "Fantasia"
     },
     {
-     "t": "VENTILADOR GIGANTE?",
+     "t": "VENTILADOR?",
      "quando": "Ventilador"
     }
    ]

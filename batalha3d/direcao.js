@@ -141,6 +141,8 @@ function plano2(c,s,k,t,{hh,ih,ie,nb,h}){const cor2=q=>quando(c,q,0);switch(c.pl
   const des={m:D,lista:[[px,0,pz,yaw,(R.inimigo.escala||1),0,anda,0]],pm:pose(D,'',t,{boca:.08,palp:-.2,cab:[.05,vira>.5?Math.sin(t*1.5)*.08:0,0]}),vel:anda?D.passo:0};
   const ex=exercito(t,ie*2.2,0);ex.perto=ie*3;const ang=mix(.45,-2.0,suave(k)),r=hh*5.8,cx=hh*1.3;
   return{cam:{e:[cx+Math.sin(ang)*r,hh*mix(1.5,1.05,suave(k)),Math.cos(ang)*r],c:[mix(0,cx,suave(k)),hh*.8,mix(-ie*.9,-hh*.1,suave(k))],fov:52,raio:mix(40,24,suave(k)),sombra:[cx,0,-ie*.5]},a:[h(Math.PI,s<q+dd?'brava':'susto'),des,ex]}}
+ // VITRINE: teste de silhueta. Rode com ferramentas/vitrine.py e responda: dá para dizer o nome de cada bicho sem legenda?
+ case'vitrine':{const L=c.bichos||[],n=L.length,A=[],e=c.espaco||4.2;L.forEach((b,i)=>{const [nm,x={}]=Array.isArray(b)?b:[b];const m=malha(nm,x),q=(c.tam||2.4)/m.alt,X=(i-(n-1)/2)*-e;for(const[y,z]of[[Math.PI+.35,0],[Math.PI+1.45,-0]].slice(c.lado?1:0,c.lado?2:1))A.push({m,lista:[[X,0,z,y,q,0,0,0]],pm:pose(m,'',.4,{}),vel:0})});return{cam:{e:[0,2.4,-13],c:[0,.2,0],fov:c.fov||52,raio:26},a:A}}
  }throw'plano desconhecido: '+c.plano}
 const _filhote=()=>malha(R.inimigo.bicho,{...(R.inimigo.visual||{})});
 // ---------- textos na tela
