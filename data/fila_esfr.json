@@ -12,17 +12,6 @@
    "aprovado": false
   },
   {
-   "run_id": 51067859784,
-   "titulo": "E se uma rochinha contasse pra Terra que é a segunda lua dela?",
-   "titulo_youtube": "A TERRA tem uma SEGUNDA LUA? 🥹🌑 #shorts",
-   "legenda": "Uma rochinha contou pra Terra que anda do lado dela há muito tempo… e que pode ser um pedaço da Lua 🥹🌑🌍\n\n🔭 Kamo'oalewa foi descoberta em 2016 pelo telescópio Pan-STARRS, no Havaí (Live Science; Universidade do Arizona).\n🎡 Ela tem no máximo uns 58 metros, o tamanho de uma roda-gigante (Live Science).\n🔄 É uma quase-lua: gira em volta do Sol, mas fica perto da Terra e parece rodear a gente. Não é presa pela gravidade da Terra como a Lua (Planetary Society; National Geographic).\n📏 No ponto mais perto, fica a uns 14,4 milhões de km, quase 40 vezes a distância até a Lua (Live Science).\n🌕 Em 2021, a luz refletida por ela bateu com a das rochas da Lua trazidas pelas missões Apollo (Universidade do Arizona; Live Science).\n💥 Um estudo de 2024 sugere que ela saiu de uma batida que abriu a cratera Giordano Bruno, no lado oculto da Lua (BBC Science Focus).\n🚀 A missão chinesa Tianwen-2, lançada em 2025, vai visitar Kamo'oalewa e coletar amostras (Planetary Society).\n⏳ Ela deve ficar nessa órbita por mais uns 300 anos (Live Science; Universidade do Arizona; National Geographic).\n\nQuem aí quer conhecer a segunda lua? Deixa um like pra ela! 🥹 E você: sabia que a Terra tinha uma quase-lua? 👇\n\nFontes: Live Science (\"Ferris-wheel-size chunk of the moon is orbiting suspiciously close to Earth\"); University of Arizona News (\"Near-Earth Asteroid Might be a Lost Fragment of the Moon\", 2021); The Planetary Society (\"Earth's quasi-moons, minimoons, and ghost moons\"); National Geographic (\"Earth always has more moons than you think\"); BBC Science Focus (\"Origin of Earth's 'second moon' discovered\", 2024).\n#ciencia #espaco #lua #quaselua #kamooalewa #astronomia #curiosidades #shorts #ese",
-   "tipo": "historia",
-   "adicionado": "2026-12-22 10:33",
-   "roteiro": "roteiros/esfr/esfr_92_segunda_lua.json",
-   "aprovado": true,
-   "nao_antes": "2026-12-27T00:00"
-  },
-  {
    "run_id": "51788187063",
    "roteiro": "roteiros/esfr/esfr_110_ursos_preguica.json",
    "titulo": "E se 50 mil ursos cercassem uma preguiça?",
@@ -1104,6 +1093,18 @@
    "aprovado": true,
    "nao_antes": "2026-12-26T21:00",
    "postado_em": "2026-12-26 21:17"
+  },
+  {
+   "run_id": 51067859784,
+   "titulo": "E se uma rochinha contasse pra Terra que é a segunda lua dela?",
+   "titulo_youtube": "A TERRA tem uma SEGUNDA LUA? 🥹🌑 #shorts",
+   "legenda": "Uma rochinha contou pra Terra que anda do lado dela há muito tempo… e que pode ser um pedaço da Lua 🥹🌑🌍\n\n🔭 Kamo'oalewa foi descoberta em 2016 pelo telescópio Pan-STARRS, no Havaí (Live Science; Universidade do Arizona).\n🎡 Ela tem no máximo uns 58 metros, o tamanho de uma roda-gigante (Live Science).\n🔄 É uma quase-lua: gira em volta do Sol, mas fica perto da Terra e parece rodear a gente. Não é presa pela gravidade da Terra como a Lua (Planetary Society; National Geographic).\n📏 No ponto mais perto, fica a uns 14,4 milhões de km, quase 40 vezes a distância até a Lua (Live Science).\n🌕 Em 2021, a luz refletida por ela bateu com a das rochas da Lua trazidas pelas missões Apollo (Universidade do Arizona; Live Science).\n💥 Um estudo de 2024 sugere que ela saiu de uma batida que abriu a cratera Giordano Bruno, no lado oculto da Lua (BBC Science Focus).\n🚀 A missão chinesa Tianwen-2, lançada em 2025, vai visitar Kamo'oalewa e coletar amostras (Planetary Society).\n⏳ Ela deve ficar nessa órbita por mais uns 300 anos (Live Science; Universidade do Arizona; National Geographic).\n\nQuem aí quer conhecer a segunda lua? Deixa um like pra ela! 🥹 E você: sabia que a Terra tinha uma quase-lua? 👇\n\nFontes: Live Science (\"Ferris-wheel-size chunk of the moon is orbiting suspiciously close to Earth\"); University of Arizona News (\"Near-Earth Asteroid Might be a Lost Fragment of the Moon\", 2021); The Planetary Society (\"Earth's quasi-moons, minimoons, and ghost moons\"); National Geographic (\"Earth always has more moons than you think\"); BBC Science Focus (\"Origin of Earth's 'second moon' discovered\", 2024).\n#ciencia #espaco #lua #quaselua #kamooalewa #astronomia #curiosidades #shorts #ese",
+   "tipo": "historia",
+   "adicionado": "2026-12-22 10:33",
+   "roteiro": "roteiros/esfr/esfr_92_segunda_lua.json",
+   "aprovado": true,
+   "nao_antes": "2026-12-27T00:00",
+   "postado_em": "2026-12-27 00:17"
   }
  ],
  "reserva": [
