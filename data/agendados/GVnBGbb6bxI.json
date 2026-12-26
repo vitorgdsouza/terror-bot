@@ -1,0 +1,431 @@
+{
+ "id": "GVnBGbb6bxI",
+ "publicar_em": "2026-12-26T21:47:00Z",
+ "canal": "terror",
+ "roteiro": {
+  "titulo": "A gata não quis entrar",
+  "tipo": "historia",
+  "final": true,
+  "estilo": "vhs",
+  "pixel": 6,
+  "data_fita": "DEZ 26 1996",
+  "hora_fita": [
+   22,
+   10,
+   0
+  ],
+  "protagonista": "mulher",
+  "clima": "suspense",
+  "ritmo": 1.18,
+  "selo": "FITA 1996",
+  "pergunta_thumb": "Você entraria?",
+  "trilha": "dark ambient drone hum",
+  "trilha_volume": 0.45,
+  "titulo_youtube": "A gata não quis entrar quando voltamos de viagem... a fita da sala gravou quem ficou 📼 #shorts",
+  "legenda_post": "A gata não quis entrar (história de ficção). Fita caseira, 26 de dezembro de 1996. A gente voltou de dois dias de viagem e a gata travou na calçada, eriçada, sem tirar o olho da casa. Entramos mesmo assim. A filmadora tinha ficado ligada na sala. Rebobinamos: alguém dormiu no nosso sofá, ligou a TV toda noite, lavou um prato só e andou pelo corredor. Quando ouviu a nossa chave, correu pro fundo do corredor. Ele nunca saiu de casa. Eu saí sem desligar a fita. A gata pulou no meu colo e está bem. Ela sabia. Você entraria? 👇 #analoghorror #vhs #foundfootage #terror #gato",
+  "hashtags": [
+   "#analoghorror",
+   "#vhs",
+   "#foundfootage",
+   "#terror",
+   "#gato"
+  ],
+  "resumo": "História VHS avulsa (sem selo de série) para sáb 26/12 18h47; pauta 23/12 opção 1. 1º quadro: casa_fora em close (foco) com a gata eriçada na calçada e o Abismo já na janela acesa (na_janela) + carimbo em uma linha DEZ 26 1996 - 22:10; 1ª frase é o conflito: 'A gata não quis entrar em casa.' Promessa paga até ~10 s: a mãe (narradora, boneco mulher) entra mesmo assim; a filmadora da sala gravou os dois dias fora (REW). Na fita: alguém de pé na sala no escuro (Abismo encarando, longe), a TV ligando sozinha, um prato lavado na pia, alguém passando no fundo do corredor, a cama remexida. FF até hoje: ele ouviu a nossa chave e correu pro fundo do corredor. Susto: esp_pele_corredor (livre desde 19/12), 'Ele nunca saiu de casa.' + close no olho 'Estava ali. A três passos da TV.' A mãe sai correndo; lá fora a gata pula no colo dela, ilesa (nunca tocada, ficou fora o tempo todo). Fecho volta à casa com o vulto na janela (loop com o 1º quadro), 22:14, e 'A fita ainda está gravando. Você entraria?'. Ajustes da pauta: o banco não tem família na porta nem filha; a gata fica com a narradora. O vulto do 1º quadro está na janela acesa (a porta de casa_fora não tem vidro). Gato só desenha no chão do cenário: por isso 'travou na calçada' em vez de capacho. Lucas e farmácia fora. Cenários: casa_fora 3x (1, 2, 17), porta_entrada 3x (3, 11, 15), sala 2x, corredor 2x, esp_pele_corredor 2x seguidas, tv_estatica 1x, tv_estatica2 2x, pia_detalhe, quarto, rua 1x. Título abre no gato com verbo novo 'não querer entrar', sem Natal e sem hora. 18 cenas. Quadros de prova locais conferidos (sala com o Abismo de pé, não agachado). Sons: só buscas que já estão no cache (data/sons), para não cair em música/voz da busca nova (lição da isca do Porão no mesmo dia); ambiente da porta e da rua fixado no cache. Roteirista 23/12, refação 1: 1º render (run 51313995716) saiu com 52 s e voz 96%, abaixo da faixa de 55 a 70 s pedida para a história; ritmo 1.3 → 1.18 (alvo ~57 s), texto igual. Revisor 23/12, refação (render 51316086680, 56 s, voz 97%): reprovado porque a legenda tapava o rosto da mãe em 'Dois dias fora' e 'Saí sem desligar a fita' e a cara da gata no colo em 'Lá fora, a gata pulou no meu colo'; legendas subidas (legenda_y 0.2/0.2/0.16). Lógica: 'a três passos da TV' com a criatura no corredor virou 'a três passos da gente' (eles tinham acabado de entrar).",
+  "cenas": [
+   {
+    "narracao": "A gata não quis entrar em casa.",
+    "cenario": "casa_fora",
+    "personagem": null,
+    "gato": {
+     "acao": "assustado",
+     "posicao": "direita",
+     "tamanho": "medio"
+    },
+    "ameaca": {
+     "tipo": "abismo",
+     "acao": "na_janela",
+     "posicao": "esquerda",
+     "tamanho": "medio"
+    },
+    "camera": "parada",
+    "efeito": "luz_piscando",
+    "texto_tela": "DEZ 26 1996 - 22:10",
+    "thumb": true,
+    "som": {
+     "busca": [
+      "cat hiss angry"
+     ],
+     "palavra": "entrar"
+    },
+    "legenda_y": 0.55,
+    "foco": [
+     0.5,
+     0.66,
+     1.5
+    ]
+   },
+   {
+    "narracao": "Travou na calçada. O rabo eriçado.",
+    "cenario": "casa_fora",
+    "personagem": null,
+    "gato": {
+     "acao": "assustado",
+     "posicao": "direita",
+     "tamanho": "medio"
+    },
+    "camera": "zoom_in",
+    "efeito": "luz_piscando",
+    "som": {
+     "busca": [
+      "cat hiss angry"
+     ],
+     "palavra": "Travou"
+    },
+    "legenda_y": 0.3,
+    "foco": [
+     0.6,
+     0.74,
+     1.6
+    ]
+   },
+   {
+    "narracao": "Dois dias fora. A gente entrou mesmo assim.",
+    "cenario": "porta_entrada",
+    "personagem": {
+     "pose": "frente",
+     "acao": "parado",
+     "posicao": "centro",
+     "tamanho": "medio"
+    },
+    "camera": "zoom_in",
+    "texto_tela": "22:11",
+    "hora_fita": [
+     22,
+     11,
+     0
+    ],
+    "som": {
+     "busca": [
+      "door creak open slow"
+     ],
+     "palavra": "entrou"
+    },
+    "ambiente": "quiet house night ambience",
+    "legenda_y": 0.2
+   },
+   {
+    "narracao": "A filmadora da sala gravou tudo.",
+    "cenario": "tv_estatica",
+    "personagem": null,
+    "camera": "zoom_in",
+    "efeito": "tv_chiando",
+    "texto_tela": "<< REW",
+    "som": {
+     "busca": [
+      "tv static white noise"
+     ],
+     "palavra": "gravou"
+    }
+   },
+   {
+    "narracao": "Na primeira noite, alguém estava na sala.",
+    "cenario": "sala",
+    "personagem": null,
+    "ameaca": {
+     "tipo": "abismo",
+     "acao": "encarando",
+     "posicao": "esquerda",
+     "tamanho": "longe"
+    },
+    "camera": "zoom_in",
+    "efeito": "luz_piscando",
+    "texto_tela": "DEZ 24 - 23:50",
+    "data_fita": "DEZ 24 1996",
+    "hora_fita": [
+     23,
+     50,
+     0
+    ],
+    "som": {
+     "busca": [
+      "footsteps wooden floor slow"
+     ],
+     "palavra": "sala"
+    }
+   },
+   {
+    "narracao": "A TV ligava sozinha. Toda noite.",
+    "cenario": "sala",
+    "personagem": null,
+    "foco": [
+     0.72,
+     0.5,
+     2.2
+    ],
+    "camera": "zoom_in",
+    "efeito": "tv_chiando",
+    "texto_tela": "02:14",
+    "data_fita": "DEZ 25 1996",
+    "hora_fita": [
+     2,
+     14,
+     0
+    ],
+    "som": {
+     "busca": [
+      "tv static white noise"
+     ],
+     "palavra": "sozinha"
+    }
+   },
+   {
+    "narracao": "Lavou um prato. Só um.",
+    "cenario": "pia_detalhe",
+    "personagem": null,
+    "camera": "zoom_in",
+    "efeito": "luz_piscando",
+    "texto_tela": "07:03",
+    "hora_fita": [
+     7,
+     3,
+     0
+    ],
+    "som": {
+     "busca": [
+      "bathroom dripping water ambience"
+     ],
+     "palavra": "prato"
+    }
+   },
+   {
+    "narracao": "De noite, andava pelo corredor.",
+    "cenario": "corredor",
+    "personagem": null,
+    "ameaca": {
+     "tipo": "abismo",
+     "acao": "passando",
+     "posicao": "centro",
+     "tamanho": "longe"
+    },
+    "camera": "zoom_in",
+    "efeito": "luz_piscando",
+    "texto_tela": "03:33",
+    "hora_fita": [
+     3,
+     33,
+     0
+    ],
+    "som": {
+     "busca": [
+      "footsteps wooden floor slow"
+     ],
+     "palavra": "corredor"
+    }
+   },
+   {
+    "narracao": "E dormia na minha cama.",
+    "cenario": "quarto",
+    "personagem": null,
+    "foco": [
+     0.4,
+     0.68,
+     1.7
+    ],
+    "chacoalha": true,
+    "camera": "zoom_in",
+    "efeito": "luz_piscando",
+    "texto_tela": "04:10",
+    "hora_fita": [
+     4,
+     10,
+     0
+    ],
+    "som": {
+     "busca": [
+      "footsteps wooden floor slow"
+     ],
+     "palavra": "cama"
+    }
+   },
+   {
+    "narracao": "Adiantei a fita até hoje.",
+    "cenario": "tv_estatica2",
+    "personagem": null,
+    "camera": "zoom_in",
+    "efeito": "tv_chiando",
+    "texto_tela": ">> FF",
+    "som": {
+     "busca": [
+      "tv static white noise"
+     ],
+     "palavra": "Adiantei"
+    }
+   },
+   {
+    "narracao": "Ele ouviu a nossa chave na porta.",
+    "cenario": "porta_entrada",
+    "personagem": null,
+    "foco": [
+     0.35,
+     0.47,
+     2.6
+    ],
+    "chacoalha": true,
+    "camera": "zoom_in",
+    "efeito": "tremor",
+    "texto_tela": "DEZ 26 - 22:10",
+    "data_fita": "DEZ 26 1996",
+    "hora_fita": [
+     22,
+     10,
+     0
+    ],
+    "som": {
+     "busca": [
+      "door creak open slow"
+     ],
+     "palavra": "chave"
+    },
+    "ambiente": "quiet house night ambience"
+   },
+   {
+    "narracao": "E correu pro fundo do corredor.",
+    "cenario": "corredor",
+    "personagem": null,
+    "foco": [
+     0.5,
+     0.45,
+     2.4
+    ],
+    "camera": "zoom_in",
+    "efeito": "luz_piscando",
+    "som": {
+     "busca": [
+      "running footsteps wooden floor"
+     ],
+     "palavra": "correu"
+    }
+   },
+   {
+    "narracao": "Ele nunca saiu de casa.",
+    "cenario": "esp_pele_corredor",
+    "personagem": null,
+    "camera": "zoom_in",
+    "efeito": "tremor",
+    "pausa_extra": 0.4,
+    "plano_unico": true,
+    "som": {
+     "busca": [
+      "horror stinger hit"
+     ],
+     "palavra": "nunca"
+    }
+   },
+   {
+    "narracao": "Estava ali. A três passos da gente.",
+    "cenario": "esp_pele_corredor",
+    "personagem": null,
+    "foco": [
+     0.36,
+     0.17,
+     2.6
+    ],
+    "camera": "zoom_in",
+    "efeito": "luz_piscando",
+    "plano_unico": true,
+    "som": {
+     "busca": [
+      "dark horror drone low rumble"
+     ],
+     "palavra": "três"
+    }
+   },
+   {
+    "narracao": "Saí sem desligar a fita.",
+    "cenario": "porta_entrada",
+    "personagem": {
+     "pose": "medo",
+     "acao": "correndo",
+     "posicao": "centro",
+     "tamanho": "medio"
+    },
+    "camera": "zoom_in",
+    "efeito": "tremor",
+    "som": {
+     "busca": [
+      "running footsteps wooden floor"
+     ],
+     "palavra": "Saí"
+    },
+    "ambiente": "quiet house night ambience",
+    "legenda_y": 0.2
+   },
+   {
+    "narracao": "Lá fora, a gata pulou no meu colo.",
+    "cenario": "rua",
+    "personagem": {
+     "pose": "com_gato",
+     "acao": "tremendo",
+     "posicao": "centro",
+     "tamanho": "perto"
+    },
+    "camera": "zoom_in",
+    "som": {
+     "busca": [
+      "cat meow"
+     ],
+     "palavra": "colo"
+    },
+    "ambiente": "night crickets suburban ambience",
+    "legenda_y": 0.16
+   },
+   {
+    "narracao": "Ela está bem. Ela sabia.",
+    "cenario": "casa_fora",
+    "personagem": null,
+    "ameaca": {
+     "tipo": "abismo",
+     "acao": "na_janela",
+     "posicao": "esquerda",
+     "tamanho": "medio"
+    },
+    "camera": "zoom_in",
+    "efeito": "luz_piscando",
+    "texto_tela": "DEZ 26 1996 - 22:14",
+    "hora_fita": [
+     22,
+     14,
+     0
+    ],
+    "som": {
+     "busca": [
+      "dark horror drone low rumble"
+     ],
+     "palavra": "sabia"
+    },
+    "legenda_y": 0.8,
+    "foco": [
+     0.4,
+     0.53,
+     1.7
+    ]
+   },
+   {
+    "narracao": "A fita ainda está gravando. Você entraria?",
+    "cenario": "tv_estatica2",
+    "personagem": null,
+    "camera": "zoom_in",
+    "efeito": "tv_chiando",
+    "corte_preto": true,
+    "texto_tela": "REC | VOCÊ ENTRARIA?",
+    "som": {
+     "busca": [
+      "tv static white noise"
+     ],
+     "palavra": "entraria"
+    }
+   }
+  ]
+ },
+ "thumb_reaplicada": false
+}
