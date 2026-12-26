@@ -1065,3 +1065,6 @@
 - **Motor 2D dos astros (`src/astros_falam.py`):** efeitos `vulcoes` (lava longe do rosto e gás cinza subindo pela borda), `ar_lua` ("nasce", "cheio", "foge") e `gelo_polos`. Thumb `conversa_lua_ar` (70 MILHÕES) em `src/thumb_esfr.py`, olhada aqui.
 - **Fila: 7** (sáb 26: leões vs pinguim 12h17, horta na Lua 16h17, segunda Lua 20h17; dom 27: **ursos vs preguiça** 12h17, sorveteria 16h17 (data marcada), Netuno 20h17; depois **Lua ar**). **Seg 28/12 ainda sem batalha e sem construção:** a rodada de dom 27 precisa pôr a parte 2 dos lobos (ou batalha nova) e uma construção ANTES da Lua ar; se não, a Lua ar cai às 12h17 (a faixa não fica vazia).
 - **Próximas:** construção (mundos livres: gelo da Antártida com pinguim ladrão, ilha de lixo com gaivota, copa da árvore com preguiça (evitar: preguiça acabou de sair na batalha), vulcão extinto com cabra), com pergunta final de 2 opções; conversa seguinte: Apophis 2029 ou Betelgeuse em formato de conversa (os vídeos 13 e 14 eram do formato antigo "você", ângulo novo obrigatório).
+
+## Sáb 26/12 10h · Veto do Vitor: modelo da preguiça (esfr_110)
+- "Aquilo ali não é uma preguiça". Vídeo SEGURADO na fila (nao_antes 2099) enquanto a conversa refaz o bicho. As rotinas NÃO devem agendar nem refazer.
