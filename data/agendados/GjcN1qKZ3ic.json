@@ -1,0 +1,466 @@
+{
+ "id": "GjcN1qKZ3ic",
+ "publicar_em": "2026-12-26T21:17:00Z",
+ "canal": "esfr",
+ "roteiro": {
+  "formato": "oficina",
+  "tipo": "oficina",
+  "serie": "E Se Você Construísse?",
+  "canal": "esfr",
+  "voz": "Puck",
+  "clima": "construtor",
+  "ritmo": 1.08,
+  "tomadas": 3,
+  "trilha_estilo": "oficina",
+  "cena_js": "horta_lua",
+  "personagem": "astronauta",
+  "titulo": "E se você plantasse uma horta na Lua?",
+  "titulo_youtube": "E se você plantasse uma HORTA na LUA? 🥬🌕 #shorts",
+  "thumb_arte": "horta_lua",
+  "thumb_texto": "HORTA NA|LUA?",
+  "thumb_evento": "aspira",
+  "thumb_mais": 0.75,
+  "thumb_cam": {
+   "x": 70,
+   "y": -300,
+   "z": 1.2
+  },
+  "legenda_post": "Pó de rocha, zero ar, noite de duas semanas e um robô que odeia planta: a horta mais difícil do Sistema Solar. 🥬🌕🤖\n\nO que você plantava primeiro na Lua? 👇\n\n🔬 É real:\n• Em 2022, cientistas da Universidade da Flórida plantaram arabidopsis em solo lunar das missões Apollo 11, 12 e 17. Brotou! Mas cresceu mais devagar e mais fraca (NASA; Communications Biology, 2022).\n• Em 2018, a NASA confirmou gelo de água nas partes mais escuras e frias dos polos da Lua (NASA/JPL).\n• A gravidade da Lua é cerca de 1/6 da nossa, e em quase toda a Lua são umas duas semanas de dia e duas de noite (NASA).\n\n⚠️ É uma animação! #lua #horta #espaco #nasa #curiosidades #animacao #shorts #ese",
+  "eventos": {
+   "ini": [
+    0,
+    0
+   ],
+   "titulo2": [
+    0,
+    "horta",
+    -0.1
+   ],
+   "cava": [
+    0,
+    "Pá",
+    -0.1
+   ],
+   "po": [
+    1,
+    "pó",
+    -0.3
+   ],
+   "espirro": [
+    1,
+    "rocha",
+    0.45
+   ],
+   "brota": [
+    2,
+    0.0
+   ],
+   "seca": [
+    3,
+    "ar",
+    -0.2
+   ],
+   "estufa": [
+    4,
+    "infla",
+    -0.2
+   ],
+   "jipe": [
+    5,
+    "jipe",
+    -0.4
+   ],
+   "cratera": [
+    6,
+    "Desce",
+    0
+   ],
+   "gelo": [
+    7,
+    "fundo",
+    -0.2
+   ],
+   "volta": [
+    8,
+    "volta",
+    -0.2
+   ],
+   "rega": [
+    9,
+    "regou",
+    -0.4
+   ],
+   "noite": [
+    10,
+    "noite",
+    -0.3
+   ],
+   "led": [
+    11,
+    "LED",
+    -0.2
+   ],
+   "robo": [
+    12,
+    "chega",
+    -0.2
+   ],
+   "aspira": [
+    12,
+    "aspira",
+    -0.2
+   ],
+   "botao": [
+    13,
+    "pula",
+    -0.1
+   ],
+   "cospe": [
+    13,
+    "cospe",
+    -0.2
+   ],
+   "ama": [
+    14,
+    "ama",
+    -0.3
+   ],
+   "demais": [
+    14,
+    "demais",
+    -0.1
+   ],
+   "final": [
+    15,
+    0
+   ],
+   "broto": [
+    2,
+    "brotou",
+    -0.3
+   ]
+  },
+  "camera": [
+   {
+    "x": -480,
+    "y": -220,
+    "z": 1.25
+   },
+   {
+    "ev": "cava",
+    "x": -250,
+    "y": -170,
+    "z": 1.6,
+    "d": 0.4
+   },
+   {
+    "ev": "po",
+    "x": -330,
+    "y": -190,
+    "z": 1.8,
+    "d": 0.3
+   },
+   {
+    "ev": "brota",
+    "x": -20,
+    "y": -190,
+    "z": 1.25,
+    "d": 0.4
+   },
+   {
+    "ev": "seca",
+    "x": 0,
+    "y": -190,
+    "z": 1.35,
+    "d": 0.3
+   },
+   {
+    "ev": "estufa",
+    "x": -240,
+    "y": -230,
+    "z": 1.12,
+    "d": 0.4
+   },
+   {
+    "ev": "rega",
+    "x": -40,
+    "y": -210,
+    "z": 1.25,
+    "d": 0.5
+   },
+   {
+    "ev": "noite",
+    "x": -30,
+    "y": -190,
+    "z": 1.45,
+    "d": 0.4
+   },
+   {
+    "ev": "led",
+    "x": 0,
+    "y": -220,
+    "z": 1.2,
+    "d": 0.25
+   },
+   {
+    "ev": "robo",
+    "x": 170,
+    "y": -220,
+    "z": 1.2,
+    "d": 0.4
+   },
+   {
+    "ev": "aspira",
+    "x": 60,
+    "y": -200,
+    "z": 1.35,
+    "d": 0.3
+   },
+   {
+    "ev": "botao",
+    "x": 300,
+    "y": -260,
+    "z": 1.55,
+    "d": 0.3
+   },
+   {
+    "ev": "cospe",
+    "x": 60,
+    "y": -260,
+    "z": 1.05,
+    "d": 0.25
+   },
+   {
+    "ev": "ama",
+    "x": 170,
+    "y": -210,
+    "z": 1.4,
+    "d": 0.4
+   },
+   {
+    "ev": "demais",
+    "x": 20,
+    "y": -230,
+    "z": 1.15,
+    "d": 0.6
+   },
+   {
+    "ev": "final",
+    "x": 0,
+    "y": -240,
+    "z": 1.05,
+    "d": 0.6
+   }
+  ],
+  "tremores": [
+   "po",
+   "espirro",
+   "cratera",
+   "robo",
+   "aspira",
+   "cospe"
+  ],
+  "sons": [
+   {
+    "som": "pop",
+    "ev": "cava",
+    "vol": 0.6
+   },
+   {
+    "som": "tijolos",
+    "ev": "cava",
+    "vol": 0.6
+   },
+   {
+    "som": "pancada",
+    "ev": "po",
+    "vol": 0.6
+   },
+   {
+    "som": "vento",
+    "ev": "espirro",
+    "vol": 0.9
+   },
+   {
+    "som": "sino",
+    "ev": "brota",
+    "vol": 0.5
+   },
+   {
+    "som": "pop",
+    "ev": "broto",
+    "vol": 0.7
+   },
+   {
+    "som": "vento",
+    "ev": "seca",
+    "vol": 0.7
+   },
+   {
+    "som": "bolhas",
+    "ev": "estufa",
+    "vol": 0.8
+   },
+   {
+    "som": "pop",
+    "ev": "estufa",
+    "vol": 0.6
+   },
+   {
+    "som": "pancada",
+    "ev": "jipe",
+    "vol": 0.6
+   },
+   {
+    "som": "vento",
+    "ev": "jipe",
+    "vol": 0.6
+   },
+   {
+    "som": "vento",
+    "ev": "cratera",
+    "vol": 0.9
+   },
+   {
+    "som": "racha",
+    "ev": "gelo",
+    "vol": 0.8
+   },
+   {
+    "som": "sino",
+    "ev": "gelo",
+    "vol": 0.4
+   },
+   {
+    "som": "vento",
+    "ev": "volta",
+    "vol": 0.9
+   },
+   {
+    "som": "chuva",
+    "ev": "rega",
+    "vol": 0.6
+   },
+   {
+    "som": "pop",
+    "ev": "rega",
+    "vol": 0.7
+   },
+   {
+    "som": "vento",
+    "ev": "noite",
+    "vol": 0.6
+   },
+   {
+    "som": "festa",
+    "ev": "led",
+    "vol": 0.7
+   },
+   {
+    "som": "pancada",
+    "ev": "robo",
+    "vol": 0.8
+   },
+   {
+    "som": "vento",
+    "ev": "aspira",
+    "vol": 1
+   },
+   {
+    "som": "tique",
+    "ev": "botao",
+    "vol": 0.8
+   },
+   {
+    "som": "explosao",
+    "ev": "cospe",
+    "vol": 0.7
+   },
+   {
+    "som": "festa",
+    "ev": "cospe",
+    "vol": 0.6
+   },
+   {
+    "som": "sino",
+    "ev": "ama",
+    "vol": 0.5
+   },
+   {
+    "som": "bolhas",
+    "ev": "demais",
+    "vol": 0.8
+   },
+   {
+    "som": "pop",
+    "ev": "final",
+    "vol": 0.6
+   }
+  ],
+  "cenas": [
+   {
+    "narracao": "Dá pra plantar uma horta na Lua? Pá na mão, e bora cavar!"
+   },
+   {
+    "narracao": "Só que a terra de lá é pó de rocha. A-a-atchim!",
+    "pausa_extra": 0.3
+   },
+   {
+    "narracao": "Mas em 2022, cientistas plantaram em terra da Lua de verdade... e brotou!",
+    "pausa_extra": 0.5
+   },
+   {
+    "narracao": "Só que aqui fora não tem ar. Socorro, tá secando!",
+    "pausa_extra": 0.3
+   },
+   {
+    "narracao": "Então você infla uma estufa. Bomba, bomba, bomba!",
+    "pausa_extra": 0.5
+   },
+   {
+    "narracao": "E a água? Bora de jipe pro polo sul!"
+   },
+   {
+    "narracao": "Desce a cratera... segura!",
+    "pausa_extra": 0.5
+   },
+   {
+    "narracao": "Lá no fundo, onde o sol nunca bate, tem gelo de verdade!",
+    "pausa_extra": 0.6
+   },
+   {
+    "narracao": "E a volta é voando: na Lua, tudo pesa seis vezes menos.",
+    "pausa_extra": 0.6
+   },
+   {
+    "narracao": "Derreteu, regou, cresceu!",
+    "pausa_extra": 0.4
+   },
+   {
+    "narracao": "Só que a noite na Lua dura duas semanas...",
+    "pausa_extra": 0.3
+   },
+   {
+    "narracao": "Então você liga o LED. Balada da alface!",
+    "pausa_extra": 0.6
+   },
+   {
+    "narracao": "Aí chega o robô da faxina, acha que planta é sujeira... e aspira tudo!",
+    "pausa_extra": 0.6
+   },
+   {
+    "narracao": "Você pula nele e aperta o botão errado... e ele cospe salada pra todo lado!",
+    "pausa_extra": 0.8
+   },
+   {
+    "narracao": "Agora o robô ama a horta. Ama até demais: rega de cinco em cinco minutos!",
+    "pausa_extra": 0.9
+   },
+   {
+    "narracao": "E você, o que plantava na Lua? Comenta!",
+    "pausa_extra": 0.7
+   }
+  ]
+ },
+ "thumb_reaplicada": false
+}

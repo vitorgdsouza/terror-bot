@@ -12,17 +12,6 @@
    "aprovado": false
   },
   {
-   "run_id": "51960119330",
-   "roteiro": "roteiros/esfr/esfr_107_horta_lua.json",
-   "titulo": "E se você plantasse uma horta na Lua?",
-   "titulo_youtube": "E se você plantasse uma HORTA na LUA? 🥬🌕 #shorts",
-   "legenda": "Pó de rocha, zero ar, noite de duas semanas e um robô que odeia planta: a horta mais difícil do Sistema Solar. 🥬🌕🤖\n\nO que você plantava primeiro na Lua? 👇\n\n🔬 É real:\n• Em 2022, cientistas da Universidade da Flórida plantaram arabidopsis em solo lunar das missões Apollo 11, 12 e 17. Brotou! Mas cresceu mais devagar e mais fraca (NASA; Communications Biology, 2022).\n• Em 2018, a NASA confirmou gelo de água nas partes mais escuras e frias dos polos da Lua (NASA/JPL).\n• A gravidade da Lua é cerca de 1/6 da nossa, e em quase toda a Lua são umas duas semanas de dia e duas de noite (NASA).\n\n⚠️ É uma animação! #lua #horta #espaco #nasa #curiosidades #animacao #shorts #ese",
-   "tipo": "historia",
-   "adicionado": "2026-12-24 11:05",
-   "aprovado": true,
-   "nao_antes": "2026-12-26T21:00"
-  },
-  {
    "run_id": 51067859784,
    "titulo": "E se uma rochinha contasse pra Terra que é a segunda lua dela?",
    "titulo_youtube": "A TERRA tem uma SEGUNDA LUA? 🥹🌑 #shorts",
@@ -1103,6 +1092,18 @@
    "nao_antes": "2026-12-26T18:00",
    "aprovado": true,
    "postado_em": "2026-12-26 18:17"
+  },
+  {
+   "run_id": "51960119330",
+   "roteiro": "roteiros/esfr/esfr_107_horta_lua.json",
+   "titulo": "E se você plantasse uma horta na Lua?",
+   "titulo_youtube": "E se você plantasse uma HORTA na LUA? 🥬🌕 #shorts",
+   "legenda": "Pó de rocha, zero ar, noite de duas semanas e um robô que odeia planta: a horta mais difícil do Sistema Solar. 🥬🌕🤖\n\nO que você plantava primeiro na Lua? 👇\n\n🔬 É real:\n• Em 2022, cientistas da Universidade da Flórida plantaram arabidopsis em solo lunar das missões Apollo 11, 12 e 17. Brotou! Mas cresceu mais devagar e mais fraca (NASA; Communications Biology, 2022).\n• Em 2018, a NASA confirmou gelo de água nas partes mais escuras e frias dos polos da Lua (NASA/JPL).\n• A gravidade da Lua é cerca de 1/6 da nossa, e em quase toda a Lua são umas duas semanas de dia e duas de noite (NASA).\n\n⚠️ É uma animação! #lua #horta #espaco #nasa #curiosidades #animacao #shorts #ese",
+   "tipo": "historia",
+   "adicionado": "2026-12-24 11:05",
+   "aprovado": true,
+   "nao_antes": "2026-12-26T21:00",
+   "postado_em": "2026-12-26 21:17"
   }
  ],
  "reserva": [
