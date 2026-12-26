@@ -18,5 +18,6 @@ with sync_playwright() as p:
     else:
         D=pg.evaluate("typeof DUR2!='undefined'?DUR2:DUR");N=int(D*24);a=["-i",sys.argv[3],"-c:a","aac","-b:a","160k","-shortest"] if len(sys.argv)>3 else []
         ff=subprocess.Popen(["ffmpeg","-v","error","-y","-f","image2pipe","-framerate","24","-c:v","mjpeg","-i","-",*a,"-c:v","libx264","-crf","18","-preset","medium","-pix_fmt","yuv420p","-movflags","+faststart",sys.argv[2]],stdin=subprocess.PIPE)
-        for i in range(N):ff.stdin.write(f(i/24,.93))
+        A,B=map(int,os.environ.get("PARTE","0/1").split("/"))
+        for i in range(N*A//B,N*(A+1)//B):ff.stdin.write(f(i/24,.93))
         ff.stdin.close();ff.wait()

@@ -9,7 +9,9 @@ const am=(id,t)=>{const x=falando(t);return x&&x.q===id?vol(x,t):0};
 const luzCor=(c,a,m='multiply')=>{g.save();g.setTransform(1,0,0,1,0,0);g.globalCompositeOperation=m;g.globalAlpha=a;g.fillStyle=c;g.fillRect(0,0,W,H);g.restore()};
 const foco=(x,y,r,c,a=1)=>{g.save();g.globalCompositeOperation='screen';g.globalAlpha=a;oval(x,y,r,r,gr(x,y,r,c,'rgba(0,0,0,0)'),0);g.restore()};
 const treme=(t,a)=>[Math.sin(t*61)*a+Math.sin(t*37)*a*.6,Math.cos(t*53)*a];
-const desfoca=(px,f)=>{g.save();g.filter=`blur(${px}px)`;f();g.restore()};
+// desfoque de câmera: desenha a camada em 1/4 do tamanho, borra uma vez só e amplia
+const _dc=document.createElement('canvas');_dc.width=W/4;_dc.height=H/4;const _dg=_dc.getContext('2d');
+const desfoca=(px,f)=>{const m=g.getTransform(),g0=g,al=g.globalAlpha;_dg.setTransform(1,0,0,1,0,0);_dg.clearRect(0,0,W/4,H/4);_dg.setTransform(m.a/4,m.b/4,m.c/4,m.d/4,m.e/4,m.f/4);g=_dg;try{f()}finally{g=g0}g.save();g.setTransform(1,0,0,1,0,0);g.globalAlpha=al;g.filter=`blur(${px}px)`;g.imageSmoothingQuality='high';g.drawImage(_dc,0,0,W,H);g.restore()};
 // ---------- pessoas sentadas na sala
 const PES=[1.12,.06];
 function turma(t,o={}){const so=o.so,sem=o.sem||[];const quer=id=>!sem.includes(id)&&(!so||so.includes(id));
@@ -96,10 +98,10 @@ function decima(t,t0,t1,o={}){const u=clamp((t-t0)/(t1-t0)),z=mix(o.z0||.95,o.z1
 // ---------- aviso
 function avisoPlano(t){const t0=S('d1')-.12,u=(t-t0)/(E('d1')-t0),k=suave(clamp((u-.72)/.16)); // foco: papel -> rosto da Rê refletindo
  const z=mix(1.0,1.16,u);no(W/2,H/2,z,mix(.03,-.01,u),()=>{g.translate(-W/2,-H/2);g.fillStyle=gl(0,0,W,0,'#8a5a3a','#6b4229');g.fillRect(-200,-200,W+400,H+400);for(let i=0;i<9;i++)rr(-200+i*170,-200,5,H+400,0,'rgba(40,20,10,.22)',0);
-  no(0,0,1,0,()=>{if(k>0)g.filter=`blur(${k*9}px)`;aviso(500,820,2.35,6);g.filter='none'});
+  no(0,0,1,0,()=>{if(k>.02)desfoca(k*8,()=>aviso(500,820,2.35,6));else aviso(500,820,2.35,6)});
   const dy=suave(clamp((t-DE('d1',.55))/(Q.d1.d*.14))),en=salta(clamp((t-DE('d1',.12))/.25)),px=mix(1500,mix(850,640,dy),en),py=mix(765,1215,dy)+Math.sin(t*9)*4;
   if(en>0)no(px,py,3.1,Math.PI/2,()=>{linha([[0,-260],[0,-10]],LN,30);linha([[0,-260],[0,-14]],ELENCO.re.roupa,18);mao(0,0,0,'aponta',ELENCO.re)})});
- no(1010,mix(1750,1690,u)+500,2.6,0,()=>{if(k<1)g.filter=`blur(${(1-k)*10}px)`;boneco('re',{x:0,y:200,vx:-.75,F:R('re',t,{hum:'serio',ox:-.9}),chao:0,br:[-.3,-.1,.3,.1]},t)});vig(.5)}
+ no(1010,mix(1750,1690,u)+500,2.6,0,()=>{const f=()=>boneco('re',{x:0,y:200,vx:-.75,F:R('re',t,{hum:'serio',ox:-.9}),chao:0,br:[-.3,-.1,.3,.1]},t);k<.98?desfoca((1-k)*9,f):f()});vig(.5)}
 // ---------- Zero de perto
 function zeroPerto(t,t0,frase,o={}){const u=t-t0,cx=S13.zero+6,cy=-468,z=2.55+u*(o.v||.16);camera(cx,cy,z,mix(.03,-.03,clamp(u/2.4)),()=>{desfoca(5,()=>sala(cx,cy,z,t,{luz:o.luz??.55}));if(o.luz===0)luzCor('#2a3a78',.5);
   const ab=t>S(frase)-.1;(o.pe?boneco:sentado)('zero',...(o.pe?[{x:cx-6,y:160,chao:0,vx:mix(-.35,0,clamp(u*2)),ml:'bolso',mr:'bolso',F:R('zero',t,{hum:'serio',ab:.8,ox:0}),cab:.03},t]:[S13.zero,60,{vx:mix(-.4,0,suave(u*2)),ml:'bolso',mr:'bolso',cab:mix(.12,0,suave(u*2)),F:R('zero',t,{hum:ab?'serio':'sono',ab:ab?.85:.42,ox:0,oy:0})},t]));if(o.luz===0)foco(cx,-520,460,'rgba(90,235,170,.13)')});vig(.75)}
