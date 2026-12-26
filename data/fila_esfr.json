@@ -12,17 +12,6 @@
    "aprovado": false
   },
   {
-   "run_id": "51969411329",
-   "roteiro": "roteiros/esfr/esfr_106_leoes_pinguim.json",
-   "titulo": "E se 10 mil leões cercassem um pinguim?",
-   "titulo_youtube": "10 MIL LEÕES vs 1 PINGUIM de boia 🦁🐧 Quem vence? #shorts",
-   "legenda": "10 mil leões. 1 pinguim de boia. 24 horas. 🦁🐧\n\nO Zeca aceita reforço: 👍 curtida = 1 pinguim, 💬 comentário = 2, 🔔 inscrição = 10. O placar da parte 2 usa os números de verdade deste vídeo!\n\nQual é o plano? Manda nos comentários 👇 O mais curtido acontece na PARTE 2.\n\n🔬 É real:\n• O pinguim-africano vive no litoral do sul da África, da Namíbia até a África do Sul. A mancha rosa acima dos olhos ajuda a aguentar o calor: o corpo manda mais sangue para lá e o ar esfria. O nome em inglês, \"jackass penguin\", vem do canto, parecido com o zurro de um jumento. (SANBI, Instituto Nacional de Biodiversidade da África do Sul)\n• O rugido do leão pode ser ouvido a mais de 8 km na savana aberta (Smithsonian's National Zoo), e leão dorme até 20 horas por dia (WWF).\n\nAnimação original feita em 3D. Nenhum bicho se machuca nesta batalha. #leao #pinguim #batalha #animacao #curiosidades #shorts #ese",
-   "tipo": "historia",
-   "adicionado": "2026-12-24 11:05",
-   "nao_antes": "2026-12-26T18:00",
-   "aprovado": true
-  },
-  {
    "run_id": "51960119330",
    "roteiro": "roteiros/esfr/esfr_107_horta_lua.json",
    "titulo": "E se você plantasse uma horta na Lua?",
@@ -1102,6 +1091,18 @@
    "roteiro": "roteiros/esfr/esfr_91_sol_engolir.json",
    "nao_antes": "2026-12-25T23:00",
    "postado_em": "2026-12-25 23:17"
+  },
+  {
+   "run_id": "51969411329",
+   "roteiro": "roteiros/esfr/esfr_106_leoes_pinguim.json",
+   "titulo": "E se 10 mil leões cercassem um pinguim?",
+   "titulo_youtube": "10 MIL LEÕES vs 1 PINGUIM de boia 🦁🐧 Quem vence? #shorts",
+   "legenda": "10 mil leões. 1 pinguim de boia. 24 horas. 🦁🐧\n\nO Zeca aceita reforço: 👍 curtida = 1 pinguim, 💬 comentário = 2, 🔔 inscrição = 10. O placar da parte 2 usa os números de verdade deste vídeo!\n\nQual é o plano? Manda nos comentários 👇 O mais curtido acontece na PARTE 2.\n\n🔬 É real:\n• O pinguim-africano vive no litoral do sul da África, da Namíbia até a África do Sul. A mancha rosa acima dos olhos ajuda a aguentar o calor: o corpo manda mais sangue para lá e o ar esfria. O nome em inglês, \"jackass penguin\", vem do canto, parecido com o zurro de um jumento. (SANBI, Instituto Nacional de Biodiversidade da África do Sul)\n• O rugido do leão pode ser ouvido a mais de 8 km na savana aberta (Smithsonian's National Zoo), e leão dorme até 20 horas por dia (WWF).\n\nAnimação original feita em 3D. Nenhum bicho se machuca nesta batalha. #leao #pinguim #batalha #animacao #curiosidades #shorts #ese",
+   "tipo": "historia",
+   "adicionado": "2026-12-24 11:05",
+   "nao_antes": "2026-12-26T18:00",
+   "aprovado": true,
+   "postado_em": "2026-12-26 18:17"
   }
  ],
  "reserva": [

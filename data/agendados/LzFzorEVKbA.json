@@ -1,0 +1,315 @@
+{
+ "id": "LzFzorEVKbA",
+ "publicar_em": "2026-12-26T18:17:00Z",
+ "canal": "esfr",
+ "roteiro": {
+  "formato": "batalha3d",
+  "tipo": "batalha",
+  "serie": "Batalha Impossível",
+  "canal": "esfr",
+  "voz": "Puck",
+  "clima": "locutor",
+  "ritmo": 1.08,
+  "tomadas": 3,
+  "titulo": "E se 10 mil leões cercassem um pinguim?",
+  "titulo_youtube": "10 MIL LEÕES vs 1 PINGUIM de boia 🦁🐧 Quem vence? #shorts",
+  "thumb_arte": "leoes_pinguim",
+  "thumb_texto": "10 MIL LEÕES|VS 1 PINGUIM",
+  "legenda_post": "10 mil leões. 1 pinguim de boia. 24 horas. 🦁🐧\n\nO Zeca aceita reforço: 👍 curtida = 1 pinguim, 💬 comentário = 2, 🔔 inscrição = 10. O placar da parte 2 usa os números de verdade deste vídeo!\n\nQual é o plano? Manda nos comentários 👇 O mais curtido acontece na PARTE 2.\n\n🔬 É real:\n• O pinguim-africano vive no litoral do sul da África, da Namíbia até a África do Sul. A mancha rosa acima dos olhos ajuda a aguentar o calor: o corpo manda mais sangue para lá e o ar esfria. O nome em inglês, \"jackass penguin\", vem do canto, parecido com o zurro de um jumento. (SANBI, Instituto Nacional de Biodiversidade da África do Sul)\n• O rugido do leão pode ser ouvido a mais de 8 km na savana aberta (Smithsonian's National Zoo), e leão dorme até 20 horas por dia (WWF).\n\nAnimação original feita em 3D. Nenhum bicho se machuca nesta batalha. #leao #pinguim #batalha #animacao #curiosidades #shorts #ese",
+  "ambiente": "savana",
+  "prazo_h": 24,
+  "inimigo": {
+   "bicho": "leao",
+   "na_tela": 10000
+  },
+  "heroi": {
+   "bicho": "pinguim_africano"
+  },
+  "textos": {
+   "bando": "PINGUINS",
+   "aliado": "PINGUIM",
+   "aliados": "PINGUINS"
+  },
+  "thumb_cena": 5,
+  "thumb_momento": 0.7,
+  "cenas": [
+   {
+    "narracao": "10 mil leões contra um pinguim!",
+    "plano": "enxame",
+    "sem_legenda": true,
+    "titulo": [
+     {
+      "t": "10 MIL",
+      "am": 1,
+      "tam": 210,
+      "quando": "10",
+      "y": 260
+     },
+     {
+      "t": "LEÕES",
+      "tam": 170,
+      "quando": "leões",
+      "y": 435
+     },
+     {
+      "t": "VS",
+      "vs": 1,
+      "quando": "contra",
+      "y": 570
+     },
+     {
+      "t": "1 PINGUIM",
+      "am": 1,
+      "tam": 150,
+      "quando": "um",
+      "y": 705
+     }
+    ],
+    "sons": [
+     {
+      "som": "rugido",
+      "quando": 0.1,
+      "vol": 0.5
+     }
+    ]
+   },
+   {
+    "narracao": "Leão até o horizonte. E o rugido se ouve a 8 quilômetros!",
+    "plano": "horizonte",
+    "destaque": [
+     "leão",
+     "rugido",
+     "8"
+    ],
+    "sons": [
+     {
+      "som": "rugido",
+      "quando": "rugido",
+      "vol": 0.6
+     }
+    ]
+   },
+   {
+    "narracao": "Leão dorme até 20 horas por dia. E esses acordaram com fome.",
+    "plano": "boca",
+    "destaque": [
+     "20",
+     "acordaram",
+     "fome"
+    ],
+    "sons": [
+     {
+      "som": "rugido",
+      "quando": "fome",
+      "vol": 0.4
+     }
+    ]
+   },
+   {
+    "narracao": "Do outro lado, o Zeca. 3 quilos, uma boia e nenhum medo.",
+    "plano": "heroi_frente",
+    "atua": "mastiga",
+    "destaque": [
+     "zeca",
+     "boia",
+     "medo"
+    ],
+    "ficha": {
+     "nome": "ZECA",
+     "info": "3 KG · NUNCA VIU UM LEÃO",
+     "quando": "Zeca"
+    }
+   },
+   {
+    "narracao": "Perdido? Nada! Pinguim-africano mora na África, no litoral quente!",
+    "plano": "heroi_lar",
+    "atua": "bate_asa",
+    "destaque": [
+     "perdido",
+     "áfrica",
+     "quente"
+    ],
+    "fato": {
+     "t": "PINGUIM QUE MORA NA ÁFRICA",
+     "quando": "mora"
+    }
+   },
+   {
+    "narracao": "Pro calor, tem a mancha rosa: o sangue passa ali e esfria no vento.",
+    "plano": "poster",
+    "atua": "brava",
+    "destaque": [
+     "mancha",
+     "rosa",
+     "esfria"
+    ],
+    "leg_y": 1660
+   },
+   {
+    "narracao": "Um leão rugiu. O Zeca respondeu zurrando igual jumento!",
+    "plano": "orbita",
+    "atua": "grita",
+    "de": 2.3,
+    "ate": 1.5,
+    "destaque": [
+     "rugiu",
+     "zurrando",
+     "jumento"
+    ],
+    "treme": "jumento",
+    "sons": [
+     {
+      "som": "rugido",
+      "quando": "rugiu",
+      "vol": 0.5
+     },
+     {
+      "som": "zurro",
+      "quando": "zurrando",
+      "vol": 0.8
+     }
+    ]
+   },
+   {
+    "narracao": "Ataque em 24 horas. Sozinho, o Zeca vira sushi de savana.",
+    "plano": "marcha",
+    "destaque": [
+     "24",
+     "sushi"
+    ],
+    "relogio": {
+     "sub": "PRO ATAQUE",
+     "quando": "24"
+    }
+   },
+   {
+    "narracao": "Curtida manda um pinguim. Comentário, dois. Inscrição? Dez, de boia e tudo!",
+    "plano": "recruta",
+    "placar": true,
+    "destaque": [
+     "curtida",
+     "comentário",
+     "inscrição",
+     "dez"
+    ],
+    "regras": [
+     {
+      "t": "♥ CURTIDA",
+      "n": 1,
+      "quando": "Curtida"
+     },
+     {
+      "t": "✎ COMENTÁRIO",
+      "n": 2,
+      "quando": "Comentário"
+     },
+     {
+      "t": "+ INSCRIÇÃO",
+      "n": 10,
+      "quando": "Inscrição"
+     }
+    ],
+    "sons": [
+     {
+      "som": "zurro",
+      "quando": "boia",
+      "vol": 0.4
+     }
+    ]
+   },
+   {
+    "narracao": "Mas pinguim sem plano é só um bufê.",
+    "plano": "cerco",
+    "atua": "susto",
+    "placar": true,
+    "destaque": [
+     "plano",
+     "bufê"
+    ],
+    "sons": [
+     {
+      "som": "rugido",
+      "quando": "bufê",
+      "vol": 0.5
+     }
+    ]
+   },
+   {
+    "narracao": "Qual é o plano? Escorregar de barriga? Fantasia de zebra? Ventilador gigante?",
+    "plano": "planos",
+    "placar": true,
+    "destaque": [
+     "barriga",
+     "zebra",
+     "ventilador"
+    ],
+    "baloes": [
+     {
+      "t": "DE BARRIGA?",
+      "quando": "Escorregar"
+     },
+     {
+      "t": "DE ZEBRA?",
+      "quando": "Fantasia"
+     },
+     {
+      "t": "VENTILADOR?",
+      "quando": "Ventilador"
+     }
+    ]
+   },
+   {
+    "narracao": "O plano mais curtido acontece na parte 2.",
+    "plano": "frente_a_frente",
+    "placar": true,
+    "destaque": [
+     "curtido",
+     "parte"
+    ],
+    "cartao": {
+     "t": "O SEU PLANO AQUI",
+     "quando": 0,
+     "parte": "parte"
+    }
+   },
+   {
+    "narracao": "Mas o Zeca trouxe reforço: um bloco de gelo gigante. Só que, no sol da savana... já está derretendo!",
+    "plano": "surpresa",
+    "placar": true,
+    "faixa": "E AGORA? COMENTA!",
+    "objeto": "gelo",
+    "objeto_escala": 2.4,
+    "revela": "gelo",
+    "derrete": "derretendo",
+    "pausa_extra": 1.0,
+    "destaque": [
+     "gelo",
+     "gigante",
+     "derretendo"
+    ],
+    "sons": [
+     {
+      "som": "pop",
+      "quando": "gelo",
+      "vol": 1
+     },
+     {
+      "som": "racha",
+      "quando": "sol",
+      "vol": 0.7
+     },
+     {
+      "som": "zurro",
+      "quando": "derretendo",
+      "vol": 0.6
+     }
+    ]
+   }
+  ],
+  "thumb_plano": {
+   "plano": "poster",
+   "atua": "brava"
+  }
+ },
+ "thumb_reaplicada": false
+}
