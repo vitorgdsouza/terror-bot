@@ -1661,3 +1661,27 @@
 - **Publicador:** Fita da Parede 1992 saiu às 11h47; Protocolo da Fita de Natal agendado para 18h47 (o "Thumb na hora da publicação" está rodando e espera o horário). Fila com 6 itens, cobre sáb 26 a seg 28/12 (Porão + Gata; Garagem + Quarto de Hóspedes; Elevador + Mudança). Não há roteiro pendente ou aprovado sem render.
 - **Mesa do Gerente:** sem mudança (nada novo entrou na fila). **Telegram:** não precisou.
 - **Para a rodada das 07h23 de amanhã:** segue o plano (agendar Porão e Gata cedo; produzir ter 29/12, isca + protocolo; ver se Escada/Missa do Galo e Parede/Fita de Natal se recuperam depois do feriado; cadastrar `esp_porao_caixas` se o Vitor mandar).
+
+## 26/12 (07h23): rodada da manhã da equipe (modo autônomo)
+- **Vetos do Vitor:** nenhum (nada com status "refazer").
+- **Faixas de hoje e ERRO no agendamento:** a Fita do Porão 1990 já tinha sido agendada pelo cron da madrugada (11h47). A coordenação disparou `fila.yml acao=agendar` SEM `-f turno=tarde` (o padrão é manhã, e às 10h24 UTC o turno é manhã). Resultado: a **Fita da Garagem 1996** (de dom 27/12) foi agendada no YouTube para **hoje 11h47** (cBzuM6uRx7w, run 51934281784), junto com o Porão.
+  - Tentativa de correção: nova ação `fila.yml acao=reagendar` (texto = "<video_id> <publishAt>") e `src.agendar_yt reagendar` (commit d354f6c). **Falhou com 403 "insufficient authentication scopes"** (run 51934640582): o token do terror só tem escopo de upload e não altera vídeo. A ação fica no código para quando o token tiver o escopo `youtube`.
+  - Em `data/fila.json`, o `postado_em` da Garagem foi mudado para "2026-12-27 14:47" (com nota). Efeito: o cron das 18h31 de hoje agenda A gata não quis entrar, e o de dom 11h31 não sobe outra isca.
+  - **Vitor avisado (Telegram + notificação)** para mudar a data no Studio para dom 27/12 11h47. Se ninguém mexer: hoje saem 2 iscas juntas às 11h47 + a Gata às 18h47, e domingo fica sem isca.
+  - **Lição:** na rodada das 07h23, o agendamento da tarde é SEMPRE `gh workflow run fila.yml --ref main -f acao=agendar -f turno=tarde`.
+- **Analista** (subagente; relatório run 51934284105): pauta em `data/pauta/2026-12-26.md`. Canal com **32.863 views (+179) e 108 inscritos (+4)**.
+  - Protocolo da Fita de Natal: 1.012 em ~13 h (5 de 5 protocolos com gato entre 987 e 1.107). Parede 66 em ~20 h. Escada 11 e Missa do Galo 10 não se recuperaram. Parede e Fita de Natal acima de 30 → distribuição normal; o 24/12 foi véspera + tema gasto.
+  - Campainha (analytics): 55,8% assistido, 5 inscritos. Iscas desde 21/12 abaixo de 300 com boa retenção inicial: o feed testa pouco.
+- **Roteirista** (subagente, skills video-making e protocolo-analog-horror):
+  - nº 115 `roteiros/iscas/isca_36_fogao.json`, **Fita do Fogão 1993** (ter 29/12 11h47).
+  - nº 116 `roteiros/protocolo_17_banheiro.json`, **Protocolo do Banheiro** (ter 29/12 18h47): "Se o seu gato rondar a porta do banheiro de madrugada... não puxe a cortina do box" (verbo novo: rondar).
+  - O cenário `cozinha_fogao` é fogão a lenha (sem botijão): virada trocada para "o fogo foi apagado às seis".
+- **Revisor** (subagente):
+  - Fogão: 1º render (run 51935524089) com gancho fraco (boneco "idosa" de costas virou cúpula cinza) e narração "a dona dormia" com cama vazia. Agora abre no `esp_pisadeira` no telhado; "a cama da dona estava vazia". Refação 1 (run 51937346380) com voz em 85% nas 3 tomadas. Final: run 51937971416, 16 s, voz 90% (no limite).
+  - Banheiro: 1º render (run 51936210586) com a legenda tapando o gato no 1º quadro. `src/protocolo.py` aceita `legenda_y` nas cenas ilustradas. Final: run 51939159868, 51 s, voz 100%.
+  - Coordenação conferiu as duas folhas: ameaça no 1º quadro, carimbos legíveis, gato e gata ilesos.
+- **Publicador:** vídeos nº 117 (Fogão) e nº 118 (Banheiro) propostos e aprovados. **Fila com 6 itens:** Gata (hoje 18h47); Quarto de Hóspedes (dom, com a Garagem já no YouTube); Elevador + Mudança (seg); Fogão + Banheiro (ter). Cobre até ter 29/12. Alternância certa (seg história → ter protocolo).
+- **Diretor de Arte:** sem imagem faltando. Faltam no banco uma cena especial de banheiro e uma de cozinha (o `esp_abismo_teto`, de túnel, repete o susto do Quarto de Hóspedes de dom).
+- **Mesa do Gerente:** 4 linhas novas no Histórico (o erro da Garagem, roteiros nº 115/116, vídeos nº 117 e 118).
+- **Ressalvas:** a voz da isca ficou em 90%, no limite. A abertura com cena especial lembra a do Elevador da véspera. O protocolo repete o molde e o susto do domingo. Ninguém ouviu os MP4 (o proxy bloqueia o download dos artefatos).
+- **Para a rodada das 07h23 de amanhã:** 1) conferir se a Garagem foi para dom 11h47 (se não, ela saiu hoje e dom fica sem isca: o cron das 11h31 pula, porque o registro a conta no dia 27); 2) agendar a tarde com `-f turno=tarde` (Quarto de Hóspedes); 3) produzir **qua 30/12** (isca + história); 4) pedir ao Diretor de Arte cenas especiais de banheiro e de cozinha se o tema voltar.
