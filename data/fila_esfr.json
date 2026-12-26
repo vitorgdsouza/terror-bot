@@ -1080,7 +1080,7 @@
    "adicionado": "2026-12-24 11:05",
    "nao_antes": "2026-12-26T18:00",
    "aprovado": true,
-   "postado_em": "2026-12-26 17:41"
+   "postado_em": "2026-12-26 18:17"
   },
   {
    "run_id": "51960119330",
@@ -1092,7 +1092,7 @@
    "adicionado": "2026-12-24 11:05",
    "aprovado": true,
    "nao_antes": "2026-12-26T21:00",
-   "postado_em": "2026-12-26 20:41"
+   "postado_em": "2026-12-26 21:17"
   },
   {
    "run_id": 51067859784,
@@ -1104,7 +1104,7 @@
    "roteiro": "roteiros/esfr/esfr_92_segunda_lua.json",
    "aprovado": true,
    "nao_antes": "2026-12-27T00:00",
-   "postado_em": "2026-12-26 23:41"
+   "postado_em": "2026-12-27 00:17"
   }
  ],
  "reserva": [
