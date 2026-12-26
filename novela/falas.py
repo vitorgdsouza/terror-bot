@@ -67,7 +67,9 @@ def main():
         so = None
         if p in {f[0] for f in falas}:              # só uma fala
             so = [f for f in falas if f[0] == p]; p = so[0][1]
-        minhas = so or [f for f in falas if f[1] == p]
+        minhas = so or [f for f in falas if f[1] == p and f[0] not in T]   # só o que falta
+        if not minhas:
+            continue
         voz, dirc = VOZES[p]
         if not so and all(f[0] in T for f in minhas):
             continue                                 # já gravado
