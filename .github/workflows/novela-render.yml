@@ -1,0 +1,38 @@
+name: Novela - render
+
+on:
+  workflow_dispatch:
+    inputs:
+      episodio:
+        default: "ep1"
+
+run-name: Novela ${{ inputs.episodio }}
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-dejavu-core
+      - run: pip install -q -r requirements.txt
+      - name: Montar som e imagem
+        env:
+          EP: ${{ inputs.episodio }}
+        run: |
+          mkdir -p trabalho/video
+          python "novela/$EP/monta.py" /tmp/trilha.wav
+          bash novela/video.sh "filme_$EP.html" /tmp/trilha.wav "$PWD/trabalho/video/video_final.mp4"
+          cp "novela/$EP/roteiro.json" trabalho/roteiro.json
+          ffprobe -v error -show_entries stream=codec_type,width,height,duration,nb_frames -of csv=p=0 trabalho/video/video_final.mp4
+      - uses: actions/upload-artifact@v4
+        with:
+          name: video-refeito
+          path: |
+            trabalho/roteiro.json
+            trabalho/video/video_final.mp4
+          retention-days: 30

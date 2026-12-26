@@ -8,10 +8,11 @@ TJ = json.loads((V / "tempos.json").read_text()) if (V / "tempos.json").exists()
 # respiro antes de cada fala (s): é aqui que mora o ritmo da comédia e do susto
 PAUSA = dict(a1=.35, a2=.25, a3=.2, b1=2.95, b2=1.55, b3=.25, b4=.35, c1=1.0, c2=.15, c3=.15, c4=.25, c5=.1, c6=.45, c7=.35, d1=.35, d2=.75, d3=1.9, d4=.15, d5=.08, d6=.35, d7=.3, e1=1.15, e2=.55, f1=.75, f2=.45, f3=2.3, g1=1.35, g2=.4, g3=.85)
 FIM = 1.15
+RITMO = 1.06   # voz um tiquinho mais ágil, sem mudar o timbre
 
 
 def ler(arq):
-    a = np.frombuffer(subprocess.run(["ffmpeg", "-loglevel", "error", "-i", str(arq), "-f", "s16le", "-ac", "1", "-ar", str(SR), "-"], capture_output=True, check=True).stdout, np.int16).astype(np.float32) / 32768
+    a = np.frombuffer(subprocess.run(["ffmpeg", "-loglevel", "error", "-i", str(arq), "-af", f"atempo={RITMO}", "-f", "s16le", "-ac", "1", "-ar", str(SR), "-"], capture_output=True, check=True).stdout, np.int16).astype(np.float32) / 32768
     q = np.convolve(np.abs(a), np.ones(441) / 441, "same"); v = np.nonzero(q > .012)[0]
     i, f = max(0, v[0] - int(.03 * SR)), min(len(a), v[-1] + int(.09 * SR))
     a = a[i:f].copy(); n = int(.012 * SR); a[:n] *= np.linspace(0, 1, n); a[-n * 3:] *= np.linspace(1, 0, n * 3)
@@ -30,7 +31,7 @@ for id_, quem, txt, _ in F:
         a = None; corte = 0; d = len(txt.split()) / 2.7 + .25; e = [round(abs(np.sin(k * .9)) * .9, 2) for k in range(int(d * 24))]
     ws = txt.split(); pal = [p for p in TJ.get(id_, {}).get("palavras", [])]
     if len(pal) == len(ws):
-        W = [[w, round(max(0, min(d - .1, p["i"] - corte)), 2)] for w, p in zip(ws, pal)]
+        W = [[w, round(max(0, min(d - .1, p["i"] / RITMO - corte)), 2)] for w, p in zip(ws, pal)]
     else:
         n = np.cumsum([0] + [len(w) + 2 for w in ws]); W = [[w, round(d * n[i] / n[-1] * .95, 2)] for i, w in enumerate(ws)]
     L.append(dict(id=id_, q=quem, t=round(t, 3), d=round(d, 3), e=e, w=W)); voz.append((t, a)); t += d

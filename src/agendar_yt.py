@@ -140,7 +140,7 @@ def subir():
     status = {"privacyStatus": "private", "selfDeclaredMadeForKids": False, "containsSyntheticMedia": True}
     if quando:
         status["publishAt"] = quando
-    corpo = {"snippet": {"title": titulo, "description": desc, "categoryId": "28" if r.get("canal") == "esfr" else "24",
+    corpo = {"snippet": {"title": titulo, "description": desc, "categoryId": "28" if r.get("canal") == "esfr" and r.get("formato") != "novela" else "24",
                          "defaultLanguage": "pt-BR", "defaultAudioLanguage": "pt-BR"}, "status": status}
     tok = _token()
     ini = requests.post("https://www.googleapis.com/upload/youtube/v3/videos", timeout=60,
