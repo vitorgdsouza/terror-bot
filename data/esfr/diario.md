@@ -1085,3 +1085,4 @@
   - **Motor:** `batalha3d/motor.js` agora lê cor de 3 dígitos (`'#fff'` virava AZUL: era o "olho azul" dos bichos de longe em todas as batalhas); capa vermelha (`chapeu:"capa"` na ave, `capa` no quadrúpede); plano `desertor`; sons `mugido` e `qua` (`src/batalha.py`).
 - **Fila:** nada novo (sem render). Todos com `aprovado:false` pela trava do Vitor. **Seg 28/12 ainda sem batalha e sem construção prontas.**
 - **Testar depois:** pergunta final de 2 opções na construção (banho na Antártida); planeta sem o Sol.
+- **26/12 11h20:** bichos 3D refeitos por fotos; pinguim de novo em render (run 51959963913), depois horta v2 e ursos vs preguiça. Todos esperam o ok do Vitor (aprovado=false).

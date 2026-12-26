@@ -50,3 +50,9 @@ Nada!"), o final (nem sempre um ciclo) e o tamanho do título. Se der para troca
 - Ideias: casa na árvore gigante, ilha flutuante de garrafas, base na Lua, geladeira sem energia, casa dentro de um vulcão extinto,
   submarino caseiro, castelo de gelo no Brasil, trem movido a vento.
 - O Vitor NÃO quer sequência de casas: alterne o tipo de tarefa.
+
+
+## Dinâmica (lei do Vitor, 26/12: "tá muito parado, preciso dele dinâmico pra prender a atenção")
+- Modelo a seguir: `oficina/cenas/horta_lua.js` v2. O personagem faz a tarefa com as mãos (`bracos:[a1,a2,a3,a4]` animado, `mao` = ferramenta, `maoRot`), muda de lugar toda cena, e a câmera vai junto.
+- Um acontecimento a cada 2 a 3 s; frases curtas; perseguição, queda, voo, explosão de poeira. Proibido segurar a mesma pose por mais de 2 s.
+- Look com capacete-bolha precisa de `manga`, `luva` e `braco` (braço em outra cor e desenhado por cima do capacete), senão os braços somem.

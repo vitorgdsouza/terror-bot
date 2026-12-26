@@ -32,3 +32,11 @@ perde foge, dorme, vira amigo ou leva um susto. Bicho de estimação nunca é in
 - Teste sempre: `python -m src.batalha previa roteiros/esfr/x.json` (olhe a folha) e `python -m src.batalha thumb roteiros/esfr/x.json`
   (gera a thumb em `assets/batalha/thumbs/`, que vai no commit). Render: `refazer-video.yml`, como os outros.
 - Pauta: inimigo assustador em número absurdo contra 1 herói fofo e teimoso; ambiente diferente a cada vídeo.
+
+
+## Estudo do bicho antes do design (lei do Vitor, 26/12)
+1. Abra fotos reais no navegador (truque leve: `https://commons.wikimedia.org/wiki/Special:FilePath/<arquivo>.jpg?width=700`), de lado e de frente.
+2. Escreva os 5 traços que fazem reconhecer o animal pela silhueta (ex.: urso = corcova, orelha redonda, focinho curto claro, garras, sem rabo).
+3. Modele a ANATOMIA (`esp` no `quadrupede`, ou um construtor próprio como `pinguim`, `pato`, `preguica`). Só trocar a cor de outro bicho é proibido.
+4. `python3 ferramentas/vitrine.py saida.jpg <bicho> <bicho>...` mostra frente e lado. Sem legenda, dá para dizer o nome? Se não, volte ao passo 3.
+Já estudados em 26/12: pinguim-africano, pinguim, pato-real, preguiça, megatério, urso, leão, lobo, bode, touro, elefante. T-Rex, galinha e galo foram aprovados pelo Vitor (não mexer).
