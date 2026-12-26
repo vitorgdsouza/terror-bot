@@ -1,5 +1,6 @@
 // Elenco em blocos. Todo bicho olha para +z e pisa em y=0. Medidas em "metros" do cenário.
 // lod=true devolve a versão simples usada longe da câmera.
+const i2=(s,a,b)=>s>0?a:b;
 const BICHOS={
  trex(o={},lod){const m=new Malha(),c=o.cor||'#6a56a8',e=o.cor2||'#ff9a3d',b=o.barriga||'#e8dcc0',es='#463878';
   m.pivo(1,-.95,3.3,-.3).pivo(2,.95,3.3,-.3).pivo(5,0,4.6,1.5).pivo(6,0,4.75,2).pivo(7,0,3.5,-1.6).pivo(8,-.85,3.3,1.5).pivo(9,.85,3.3,1.5).pivo(11,0,6,2.5);
@@ -52,6 +53,28 @@ const BICHOS={
   if(!lod)m.olhos(.27*hc,hy+.36*hc,hz+.42*hc,(o.olho||.25)*hc,c);else m.cx(-.26*hc,hy+.3*hc,hz+.52*hc,.26*hc,.26*hc,.1,'#ffffff',5,null,0).cx(.26*hc,hy+.3*hc,hz+.52*hc,.26*hc,.26*hc,.1,'#ffffff',5,null,0).cx(-.26*hc,hy+.28*hc,hz+.575*hc,.12*hc,.14*hc,.04,'#15121c',5,null,0).cx(.26*hc,hy+.28*hc,hz+.575*hc,.12*hc,.14*hc,.04,'#15121c',5,null,0); // pupila no olho de longe (26/12)
   m.alt=hy+.9*hc;m.passo=9;m.esp=cp*1.6;return m.fim()},
 
+ // preguiça de verdade (26/12, veto do Vitor no modelo antigo, que era um urso): SENTADA, cabeça redonda sem orelha, rosto claro e chato,
+ // faixa escura descendo dos olhos, sorriso, braços compridos (pivôs 8 e 9) com 3 garras. o.gigante = megatério (focinho, garras e rabo maiores)
+ preguica(o={},lod){const m=new Malha(),c=o.cor||'#a48c6c',e=o.cor2||'#7d6749',f=o.rosto||'#ecdcb8',k0=o.mascara||'#4a3526',v=o.musgo||'#8f9a5c',gr='#efe4c8',G=o.gigante?1.25:1;
+  m.pivo(1,-.4,.35,.2).pivo(2,.4,.35,.2).pivo(5,0,1.62,.1).pivo(6,0,1.8,.6).pivo(7,0,.35,-.55).pivo(8,-.52,1.42,.08).pivo(9,.52,1.42,.08).pivo(10,0,2.5,.15).pivo(11,0,2.2,.6);
+  for(const[y,w,h,d]of[[.16,1.2,.32,1.0],[.48,1.38,.36,1.14],[.82,1.32,.36,1.08],[1.14,1.16,.32,.94],[1.42,.96,.3,.8]])m.cx(0,y,-.05,w,h,d,c).cx(0,y,-.05,w*.8,h,d*1.12,c);
+  m.cx(0,.62,.56,.74,.8,.06,f).cx(0,.62,.55,.92,.52,.06,f);
+  if(!lod){[[-.4,1.2,-.5],[.3,1.32,-.44],[0,.95,-.68],[-.3,.62,-.68],[.42,.72,-.62],[.05,.4,-.68]].forEach(([x,y,z],i)=>m.cx(x,y,z,.3,.34,.14,i%2?v:e,0,[.35]));for(const s of[-1,1])m.cx(s*.68,.62,-.1,.1,.5,.5,e).cx(s*.62,1.05,-.1,.1,.3,.44,i2(s,v,e))}
+  for(const[k,s]of[[1,-1],[2,1]]){m.cx(s*.46,.24,.42,.42,.42,.72,c,k).cx(s*.48,.24,.82,.36,.36,.2,e,k);for(const d of[-.12,0,.12])m.cx(s*.48+d,.14,1.02,.07,.1,.3*G,gr,k,[.25],0)}
+  for(const[k,s]of[[8,-1],[9,1]]){m.cx(s*.68,1.2,.12,.36,.62,.4,c,k,[-.2,0,s*.18]).cx(s*.79,.76,.26,.32,.64,.36,c,k,[-.24]).cx(s*.79,.4,.38,.34,.26,.38,e,k,[-.24]);if(!lod)m.cx(s*.93,.95,.18,.08,.5,.26,e,k,[-.2]);
+   for(const d of[-.12,0,.12])m.cx(s*.79+d,.2,.5,.08,.26*G,.1,gr,k,[-.35],0).cx(s*.79+d,.07,.62,.07,.09,.22*G,gr,k,[.15],0)}
+  for(const[y,w,h,d]of[[1.68,.8,.22,.72],[1.88,1.06,.26,.92],[2.12,1.16,.28,1.0],[2.36,1.06,.24,.92],[2.54,.8,.16,.7]])m.cx(0,y,.12,w,h,d,c,5).cx(0,y,.12,w*.8,h,d*1.08,c,5);
+  m.cx(0,2.1,.62,.98,.5,.1,f,5).cx(0,2.1,.64,.8,.7,.1,f,5).cx(0,2.44,.6,.62,.1,.12,e,5);
+  for(const s of[-1,1]){m.cx(s*.27,2.17,.68,.34,.26,.06,k0,5,[0,0,-s*.42]).cx(s*.43,2.05,.67,.24,.17,.06,k0,5,[0,0,-s*.6])}
+  if(o.gigante)m.cx(0,1.94,.8,.5,.36,.4,f,5).cx(0,2.04,1.02,.3,.18,.1,'#2a1c18',5,null,0);
+  else m.cx(0,1.98,.73,.36,.24,.14,'#f6ead0',5).cx(0,2.05,.82,.24,.15,.1,'#2a1c18',5,null,0);
+  const bz=o.gigante?1.01:.8,by=o.gigante?1.84:1.88;m.cx(0,by-.05,bz-.06,.4,.1,.12,'#f6ead0',6);m.cx(0,by,bz,.26,.035,.03,'#4a2a26',5,null,0);for(const s of[-1,1])m.cx(s*.17,by+.03,bz,.1,.035,.03,'#4a2a26',5,[0,0,s*.6],0);
+  if(!lod){for(const[x,y,z,r]of[[-.2,2.66,.1,-.3],[.05,2.7,.16,.1],[.26,2.64,.06,.35]])m.cx(x,y,z,.2,.18,.26,x>0.2?v:e,5,[0,0,-r]);m.olhos(.25,2.2,.62,.125,k0)}
+  else for(const s of[-1,1])m.cx(s*.25,2.18,.72,.13,.13,.04,'#ffffff',5,null,0).cx(s*.25,2.17,.745,.08,.09,.03,'#15121c',5,null,0);
+  m.cx(0,.3,-.68,.26,.24,o.gigante?.9:.24,e,7);
+  if(o.oculos){const co=o.oculos;m.cx(0,2.5,.12,1.13,.09,1.02,co,5);for(const s of[-1,1])m.cx(s*.22,2.52,.66,.38,.26,.1,co,5,[-.25]).cx(s*.22,2.525,.71,.27,.16,.06,'#8fe0ff',5,[-.25],0);m.cx(0,2.52,.68,.1,.08,.08,co,5)} // óculos de natação na TESTA: o rosto fica livre
+  m.alt=2.65;m.passo=5;m.esp=2.1;m.sono=1;return m.fim()},
+
  formiga(o={},lod){const m=new Malha(),c=o.cor||'#7a2a1e',e=o.cor2||'#4c1712';
   m.pivo(5,0,.55,.45).pivo(6,0,.45,.9).pivo(11,0,.8,.8);[[1,-1,.25],[2,1,.25],[3,-1,-.25],[4,1,-.25]].forEach(([k,s,z])=>{m.pivo(k,s*.2,.5,z);m.cx(s*.42,.5,z,.5,.09,.09,e,k,[0,0,s*.35]).cx(s*.68,.28,z,.09,.6,.09,e,k)});
   m.cx(-.42,.45,0,.5,.09,.09,e,0,[0,0,-.35]).cx(.42,.45,0,.5,.09,.09,e,0,[0,0,.35]).cx(-.68,.25,0,.09,.5,.09,e).cx(.68,.25,0,.09,.5,.09,e);
@@ -74,7 +97,7 @@ const ELENCO={
  trex:['trex',{}],raptor:['trex',{cor:'#3f8f5b',cor2:'#e9d24a'}],
  galinha:['ave',{}],pato:['ave',{cor:'#f5cf3a',cor2:'#e0b020',crista:'#f5cf3a'}],pinguim:['ave',{cor:'#2b3242',cor2:'#f3f3f0',crista:'#2b3242'}],corvo:['ave',{cor:'#25232f',cor2:'#3a3648',crista:'#25232f',pe:'#444'}],
  leao:['quadrupede',{juba:'#7a3f16'}],urso:['quadrupede',{cor:'#6b4630',cor2:'#4a2f20',larg:1.5,corpo:1.4,cab:1.2,olho:.2}],lobo:['quadrupede',{cor:'#7d8796',cor2:'#4a5160',barriga:'#d9dee6',focinho:.7,orelha:.4,larg:.85}],
- elefante:['quadrupede',{cor:'#8f97a6',cor2:'#767e8e',larg:2.4,comp:3.6,perna:1.6,corpo:2.2,cab:1.8,tromba:1,olho:.18}],touro:['quadrupede',{cor:'#3b2a28',cor2:'#221615',chifre:1,larg:1.4,corpo:1.35,foc:'#b58a78'}],bode:['quadrupede',{cor:'#ece7dc',cor2:'#8c7d6a',chifre:1,larg:.8,comp:1.7,cab:.85}],bode_cachecol:['quadrupede',{cor:'#e6dccb',cor2:'#7d6c58',chifre:1,larg:.8,comp:1.7,cab:.85,barba:'#cfc3ae',cachecol:['#2f9a52','#f5c83a']}],preguica:['quadrupede',{cor:'#a08664',cor2:'#6b553a',foc:'#d8c4a0',perna:.6,orelha:.05}],preguica_oculos:['quadrupede',{cor:'#a08664',cor2:'#6b553a',foc:'#d8c4a0',perna:.6,orelha:.05,oculos:'#ff5fa2'}],megaterio:['quadrupede',{cor:'#7b6247',cor2:'#4f3d2a',foc:'#b99f7a',barriga:'#93795a',larg:1.5,corpo:1.5,cab:1.05,perna:.85,orelha:.05,olho:.2}],
+ elefante:['quadrupede',{cor:'#8f97a6',cor2:'#767e8e',larg:2.4,comp:3.6,perna:1.6,corpo:2.2,cab:1.8,tromba:1,olho:.18}],touro:['quadrupede',{cor:'#3b2a28',cor2:'#221615',chifre:1,larg:1.4,corpo:1.35,foc:'#b58a78'}],bode:['quadrupede',{cor:'#ece7dc',cor2:'#8c7d6a',chifre:1,larg:.8,comp:1.7,cab:.85}],bode_cachecol:['quadrupede',{cor:'#e6dccb',cor2:'#7d6c58',chifre:1,larg:.8,comp:1.7,cab:.85,barba:'#cfc3ae',cachecol:['#2f9a52','#f5c83a']}],preguica:['preguica',{}],preguica_oculos:['preguica',{oculos:'#ff5fa2'}],megaterio:['preguica',{gigante:1,cor:'#80654a',cor2:'#573f2b',rosto:'#d3b98f',mascara:'#3a281c',musgo:'#6f7a44'}],
  formiga:['formiga',{}],ovo:['ovo',{}],bolaneve:['bolaneve',{}],bloco:['bloco',{}],gelo:['gelo',{}],poca:['poca',{}],pinguim_africano:['ave',{cor:'#262a36',cor2:'#f5f4ef',crista:'#262a36',bico:'#2c2c34',pe:'#3a3438',mancha:'#ff8fa8',chapeu:'boia'}],bomba:['bomba',{}],ovopodre:['ovo',{cor:'#c2c65e',cor2:'#6d8a22'}]
 };
 const _mc={};

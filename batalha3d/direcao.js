@@ -22,9 +22,10 @@ function pose(m,a,t,o={}){const rot={},des={},esc={};const pis=((t+.7)%3.1)<.13?
  if(a==='grita'){R0(6,[.55+.1*Math.sin(t*30),0,0]);R0(5,[-.28,Math.sin(t*20)*.03,0]);R0(8,[0,0,-.8-.4*Math.sin(t*26)]);R0(9,[0,0,.8+.4*Math.sin(t*26)])}
  if(a==='bate_asa'){R0(8,[0,0,-.7-.6*Math.sin(t*24)]);R0(9,[0,0,.7+.6*Math.sin(t*24)])}
  if(a==='esforco'){const k=.5+.5*Math.sin(t*26);des[0]=[0,-.16,0];esc[0]=[1.1+.03*k,.86-.03*k,1.06];palp=-.8;R0(5,[.15,0,Math.sin(t*40)*.03]);R0(8,[0,0,-.35]);R0(9,[0,0,.35])}
- if(a==='dorme'){des[0]=[0,-.42,0];palp=-1;R0(5,[.35+.05*Math.sin(t*2),0,.12]);des[1]=[0,0,.3];des[2]=[0,0,.3]}
+ if(a==='dorme'){des[0]=[0,-.42,0];palp=-1;R0(5,[.35+.05*Math.sin(t*2),0,.12]);des[1]=[0,0,.3];des[2]=[0,0,.3];if(m.sono){des[0]=[0,0,0];des[1]=des[2]=[0,0,0];R0(5,[.17+.04*Math.sin(t*2),0,.1])}}
  if(a==='danca'){des[0]=[Math.sin(t*9)*.12,Math.abs(Math.sin(t*9))*.12,0];R0(5,[0,Math.sin(t*9)*.4,Math.sin(t*9)*.15]);R0(8,[0,0,-.6-.5*Math.sin(t*18)]);R0(9,[0,0,.6+.5*Math.sin(t*18)])}
  if(a==='susto'){palp=.25;R0(5,[-.12,Math.sin(t*34)*.03,0]);esc[12]=[1,1,1]}
+ if(m.sono&&a!=='susto'&&a!=='grita'&&palp>-.16)palp=-.16; // preguiça: olho sempre meio fechado
  if(palp<0)esc[11]=[1,1-3.3*palp,1];else des[11]=[0,palp*.3,-.03];
  if(o.olhar)des[12]=[o.olhar[0]*.05,o.olhar[1]*.05,0];
  return matrizes(m,rot,des,esc)}
