@@ -1,5 +1,5 @@
 {
- "proximo": 118,
+ "proximo": 119,
  "itens": [
   {
    "id": 1,
@@ -1872,6 +1872,22 @@
    "motivo": "",
    "criado": "2026-12-26 11:14",
    "decidido": "2026-12-26 11:15"
+  },
+  {
+   "id": 118,
+   "tipo": "video",
+   "agente": "Publicador",
+   "titulo": "Protocolo do Banheiro",
+   "arquivo": "roteiros/protocolo_17_banheiro.json",
+   "run_id": "51939159868",
+   "resumo": "Revisor conferiu (1 refação): voz Enceladus Gemini, nota 100%, 51 s, 1º quadro com o Abismo junto da cortina e o gato eriçado visível (legenda subiu para o topo), pictogramas e textos legíveis, glitch só de efeito, susto esp_abismo_teto (ressalva: mesma cena especial do Quarto de Hóspedes de dom 27, é a assinatura dos protocolos), gato ileso na cama, sons do cache sem fala em inglês. Faixa ter 29/12 18h47.",
+   "titulo_youtube": "Se o seu gato rondar a porta do banheiro de madrugada... não puxe a cortina do box 🐈 #shorts",
+   "legenda": "Protocolo do Banheiro (história de ficção). De madrugada, o seu gato ronda a porta do banheiro e não entra. Não acenda a luz: no claro, ele vê você primeiro. Se o chuveiro estiver pingando, conte as gotas e não feche o registro. Se alguém pedir a toalha com a sua voz, não responda. Volte para a cama de costas para a porta. E se você já puxou a cortina e o box estava molhado e quente... alguém acabou de tomar banho, e a casa inteira dormia. O seu gato está bem. Quantas gotas você contou? 👇 #analoghorror #protocolo #terror #gato #banheiro",
+   "tipo_video": "protocolo",
+   "status": "pendente",
+   "motivo": "",
+   "criado": "2026-12-26 11:16",
+   "decidido": ""
   }
  ]
 }
