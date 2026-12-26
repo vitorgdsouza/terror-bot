@@ -54,7 +54,7 @@ function mundo(t,cam,atores){ // cam:{e,c,fov}; atores:[{m,lod,lista,pm,vel}]
 function naTela(cam,p){const v=cam.VP,w=v[3]*p[0]+v[7]*p[1]+v[11]*p[2]+v[15];return[(1+(v[0]*p[0]+v[4]*p[1]+v[8]*p[2]+v[12])/w)*W/2,(1-(v[1]*p[0]+v[5]*p[1]+v[9]*p[2]+v[13])/w)*H/2]}
 // ---------- planos de câmera. k = 0..1 dentro da cena, s = segundos
 const uma=(y,o={})=>[[o.x||0,o.y||0,o.z||0,y,(R.heroi.escala||1)*(o.e||1),0,0,0]];
-function exercito(t,dist,anda=1){const z0=-dist,v=INI.esp*.32*(R.inimigo.escala||1);return{m:INI,lod:INIL,mini:INIM,longeMini:INI.esp*10*(R.inimigo.escala||1),lista:horda.map(i=>[i[0],0,i[2]+z0,i[3],i[4],i[5],anda,i[7]]),pm:pose(INI,'',t,{boca:.18+.14*Math.sin(t*3),palp:-.35}),vel:INI.passo}}
+function exercito(t,dist,anda=1){const z0=-dist,v=INI.esp*.32*(R.inimigo.escala||1);return{m:INI,lod:INIL,mini:INIM,longeMini:INI.esp*16*(R.inimigo.escala||1),lista:horda.map(i=>[i[0],0,i[2]+z0,i[3],i[4],i[5],anda,i[7]]),pm:pose(INI,'',t,{boca:.18+.14*Math.sin(t*3),palp:-.35}),vel:INI.passo}}
 function aliados(t,n,s=1,entra=null){return{m:ALI,lod:ALIL,perto:22,lista:bando.slice(0,Math.floor(n)).map((i,q)=>{let y=0,e=i[4];if(entra){const k=salta((t-entra(q))/.45);e*=Math.max(.01,k);y=Math.max(0,1-k)*2.5}return[i[0],y+Math.abs(Math.sin(t*6+i[5]))*.05,i[2],i[3],e,i[5],0,i[7]]}),pm:pose(ALI,'',t+.4,{palp:-.2}),vel:9}}
 function plano(c,s,k,t){const hh=Math.max(HER.alt,HER.esp*.75)*(R.heroi.escala||1),ih=Math.max(INI.alt,INI.esp*.72)*(R.inimigo.escala||1),ie=INI.esp*(R.inimigo.escala||1),nb=c._bando0??0;const h=(y,a,o)=>({m:HER,lista:uma(y,o),pm:pose(HER,a||'',t,o),vel:0});
  switch(c.plano){

@@ -182,7 +182,13 @@ const _mc={};
 const MINI={
  trex:(m,o)=>{const c=o.cor||'#6a56a8',e=o.cor2||'#ff9a3d';m.cx(0,3.5,-.4,1.9,1.9,4.4,c).cx(0,4.52,-.4,1.95,.16,3.6,e).cx(0,5.3,2.7,1.6,1.7,2.8,c).cx(0,4.95,3.3,1.66,.22,1.8,'#fffdf2',0,null,0).cx(-.9,1.4,-.2,.8,2.8,1.1,'#463878').cx(.9,1.4,-.2,.8,2.8,1.1,'#463878').cx(0,3.7,-3.8,.9,.9,2.4,c)},
  ave:(m,o)=>{const c=o.cor||'#f6f1e6';m.cx(0,.75,0,.9,.9,1.1,c).cx(0,1.4,.42,.55,.9,.5,c).cx(0,1.42,.8,.26,.2,.3,'#ffb02e').cx(0,1.95,.4,.14,.25,.4,o.crista||'#e23b3b').cx(0,.2,0,.5,.4,.12,'#f0912c')},
- quadrupede:(m,o)=>{const c=o.cor||'#c98a3c',l=o.larg||1.1,cp=o.comp||2.2,ap=o.perna||1,ac=o.corpo||1.05,h=o.cab||1,hy=ap+ac*.75+.25,hz=cp/2+.2;m.cx(0,ap+ac/2,0,l,ac,cp,c).cx(0,ap/2,cp*.36,l*.9,ap,l*.34,c).cx(0,ap/2,-cp*.36,l*.9,ap,l*.34,c).cx(0,hy,hz+.15,h,h,h*1.2,c);if(o.juba)m.cx(0,hy,hz-.15,1.5*h,1.45*h,.6*h,o.juba)},
+ // 26/12 (Vitor: "não mostre só uma mancha amarela feia"): de longe TODO bicho continua com cara, olhos, patas e juba/orelhas
+ quadrupede:(m,o)=>{const E=o.esp||'',c=o.cor||'#c98a3c',e=o.cor2||'#8a5522',l=o.larg||1.1,cp=o.comp||2.2,ap=o.perna||1,ac=o.corpo||1.05,h=o.cab||1,hy=ap+ac*.75+(o.pescoco??.25),hz=cp/2+.2,F=hz+.1+.425*h,pl=o.pata||l*.3;
+  m.cx(0,ap+ac/2,0,l,ac,cp,c);for(const x of[-1,1])for(const z of[-1,1])m.cx(x*(l*.5-pl*.5),ap/2,z*cp*.36,pl*1.15,ap,pl*1.3,c);
+  if(E==='leao'){const j=o.juba||'#5a3319',k=o.juba2||'#c07a2c';m.cx(0,hy-.03*h,hz-.12,1.86*h,1.5*h,.62*h,j).cx(0,hy+.72*h,hz-.12,1.15*h,.42*h,.62*h,j).cx(0,hy-.72*h,hz-.14,1.1*h,.6*h,.6*h,j).cx(0,hy-.35*h,hz-.45,1.2*h,1.5*h,.55*h,j).cx(0,hy+.05*h,hz+.06,1.34*h,1.2*h,.6*h,k);for(const s of[-1,1])m.cx(s*.55*h,hy+.66*h,hz+.16,.26*h,.24*h,.16*h,c);m.cx(0,ap+ac*.3,-cp/2-.25,.12,ac*.8,.12,c).cx(0,ap-.12,-cp/2-.25,.26,.36,.24,'#3a2115')}
+  else for(const s of[-1,1])m.cx(s*.4*h,hy+.56*h,hz,.28*h,.3*h,.16*h,e);
+  m.cx(0,hy+.05,hz+.1,.92*h,.86*h,.85*h,c).cx(0,hy-.16*h,F+.17*h,.56*h,.36*h,.36*h,o.foc||o.barriga||e).cx(0,hy-.02*h,F+.36*h,.26*h,.17*h,.1,'#2a1a1c',0,null,0);
+  for(const s of[-1,1])m.cx(s*.24*h,hy+.27*h,F+.12*h,.27*h,.23*h,.05,'#ffffff',0,null,0).cx(s*.24*h,hy+.26*h,F+.12*h+.035,.14*h,.15*h,.03,'#15121c',0,null,0)},
  formiga:(m,o)=>{const c=o.cor||'#7a2a1e';m.cx(0,.55,0,.4,.34,.6,c).cx(0,.62,-.65,.62,.55,.8,c).cx(0,.62,.6,.58,.5,.5,c).cx(0,.3,0,1.3,.1,.6,'#4c1712')}};
 function malha(nome,extra={},lod=0){const k=nome+JSON.stringify(extra)+lod;if(!_mc[k]){const[f,o]=ELENCO[nome]||(()=>{throw'bicho desconhecido: '+nome})(),x={...o,...extra};
  if(lod===2&&MINI[f]){const m=new Malha();MINI[f](m,x);_mc[k]=m.fim()}
