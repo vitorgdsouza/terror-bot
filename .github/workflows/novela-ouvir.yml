@@ -1,0 +1,32 @@
+name: Novela - marcar tempos
+
+on:
+  workflow_dispatch:
+    inputs:
+      pasta:
+        default: "novela/vozes"
+
+permissions:
+  contents: write
+
+jobs:
+  ouvir:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - run: pip install -q -r requirements.txt
+      - env:
+          PASTA: ${{ inputs.pasta }}
+        run: python -m novela.ouvir "$PASTA"
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add novela
+          git commit -m "Novela: tempos das palavras" || exit 0
+          for i in 1 2 3; do git pull --rebase -q && git push -q && break; sleep 5; done
