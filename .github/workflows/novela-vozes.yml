@@ -6,6 +6,9 @@ on:
       ids:
         description: "Personagens (vazio = todos)"
         default: ""
+      episodio:
+        description: "Pasta do episódio (ex.: ep1) para gravar as falas; vazio = amostras"
+        default: ""
 
 permissions:
   contents: write
@@ -13,7 +16,7 @@ permissions:
 jobs:
   vozes:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -26,11 +29,13 @@ jobs:
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           IDS: ${{ inputs.ids }}
-        run: python -m novela.vozes $IDS
+          EP: ${{ inputs.episodio }}
+        run: |
+          if [ -n "$EP" ]; then python -m novela.falas "$EP" $IDS; else python -m novela.vozes $IDS; fi
       - name: Guardar no repositório
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add novela/vozes
+          git add novela
           git commit -m "Novela: vozes" || exit 0
           for i in 1 2 3; do git pull --rebase -q && git push -q && break; sleep 5; done
