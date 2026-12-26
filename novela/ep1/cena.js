@@ -1,5 +1,5 @@
 // Fora da Chamada · episódio 1 · planos. Tempos vêm de dados.js (vozes de verdade).
-const Q={};EP.forEach(x=>Q[x.id]=x);const S=i=>Q[i].t,E=i=>Q[i].t+Q[i].d,DE=(i,k)=>Q[i].t+Q[i].d*k;
+const Q={};EP.forEach(x=>Q[x.id]=x);const _z={t:0,d:0},S=i=>(Q[i]||_z).t,E=i=>S(i)+(Q[i]||_z).d,DE=(i,k)=>S(i)+(Q[i]||_z).d*k;
 const A3=E('a3'),TIT=A3+.95,B1=S('b1'),COR=B1-.8,BAT=E('b1')+.12,SALA=S('c1')-.8,APAGA=E('e2')+.02,BOR=E('f2')+.35,VOL=E('f3')+.3,CAD=VOL+.5,FINAL=E('g3')+.12;
 const vol=(id,t)=>{const i=Math.floor((t-id.t)*24),e=id.e;return i<0||i>=e.length?0:((e[i]||0)*2+(e[i-1]||0)+(e[i+1]||0))/4};
 const falando=t=>EP.find(x=>t>=x.t-.02&&t<x.t+x.d);
