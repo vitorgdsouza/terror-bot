@@ -1,5 +1,5 @@
 {
- "proximo": 116,
+ "proximo": 117,
  "itens": [
   {
    "id": 1,
@@ -1840,6 +1840,22 @@
    "motivo": "",
    "criado": "2026-12-26 10:34",
    "decidido": "2026-12-26 10:35"
+  },
+  {
+   "id": 116,
+   "tipo": "roteiro",
+   "agente": "Roteirista",
+   "titulo": "Protocolo do Banheiro",
+   "arquivo": "roteiros/protocolo_17_banheiro.json",
+   "run_id": "",
+   "resumo": "Protocolo ter 29/12 18h47: Se o seu gato rondar a porta do banheiro de madrugada... não puxe a cortina do box. Abismo com rosto e gato eriçado no 1º quadro; 4 regras (luz, contar as gotas, toalha com a sua voz, de costas pra porta); virada do box molhado e quente, susto esp_abismo_teto; gato ileso. Molde 5 de 5 (987 a 1.107), lugar e som novos. 113 palavras, ~50 s.",
+   "titulo_youtube": "Se o seu gato rondar a porta do banheiro de madrugada... não puxe a cortina do box 🐈 #shorts",
+   "legenda": "Protocolo do Banheiro (história de ficção). De madrugada, o seu gato ronda a porta do banheiro e não entra. Não acenda a luz: no claro, ele vê você primeiro. Se o chuveiro estiver pingando, conte as gotas e não feche o registro. Se alguém pedir a toalha com a sua voz, não responda. Volte para a cama de costas para a porta. E se você já puxou a cortina e o box estava molhado e quente... alguém acabou de tomar banho, e a casa inteira dormia. O seu gato está bem. Quantas gotas você contou? 👇 #analoghorror #protocolo #terror #gato #banheiro",
+   "tipo_video": "protocolo",
+   "status": "pendente",
+   "motivo": "",
+   "criado": "2026-12-26 10:38",
+   "decidido": ""
   }
  ]
 }
