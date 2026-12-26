@@ -81,6 +81,14 @@ jobs:
       - name: Cancelar agendamento (fica privado, não apaga)
         if: github.event.inputs.acao == 'cancelar'
         run: python -m src.agendar_yt cancelar "${{ github.event.inputs.texto }}"
+      - name: Mudar a hora de vídeos já agendados (texto = "id ISO,id ISO")
+        if: github.event.inputs.acao == 'reagendar'
+        env:
+          PARES: ${{ github.event.inputs.texto }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          IFS=',' read -ra L <<< "$PARES"
+          for p in "${L[@]}"; do set -- $p; python -m src.agendar_yt reagendar "$1" "$2"; gh workflow run thumb-na-hora.yml --ref main -f video_id="$1" -f quando="$2" -f canal=esfr; done
       - name: Testar a conexão com o canal
         if: github.event.inputs.acao == 'testar'
         run: |
@@ -124,7 +132,7 @@ jobs:
         run: python -m src.fila aviso
       - name: Qual é o próximo
         id: prox
-        if: github.event.inputs.acao != 'aviso' && github.event.inputs.acao != 'testar' && github.event.inputs.acao != 'thumbs' && github.event.inputs.acao != 'escopo' && github.event.inputs.acao != 'status' && github.event.inputs.acao != 'thumb_id' && github.event.inputs.acao != 'agendar_longo' && github.event.inputs.acao != 'analise' && github.event.inputs.acao != 'assistir' && github.event.inputs.acao != 'cancelar' && github.event.inputs.acao != 'comentarios'
+        if: github.event.inputs.acao != 'aviso' && github.event.inputs.acao != 'testar' && github.event.inputs.acao != 'thumbs' && github.event.inputs.acao != 'escopo' && github.event.inputs.acao != 'status' && github.event.inputs.acao != 'thumb_id' && github.event.inputs.acao != 'agendar_longo' && github.event.inputs.acao != 'analise' && github.event.inputs.acao != 'assistir' && github.event.inputs.acao != 'cancelar' && github.event.inputs.acao != 'comentarios' && github.event.inputs.acao != 'reagendar'
         env:
           TURNO: ${{ github.event.inputs.turno }}
           AGENDADO: ${{ github.event_name == 'schedule' && '1' || '0' }}
