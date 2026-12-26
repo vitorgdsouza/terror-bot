@@ -69,6 +69,8 @@ def main():
             so = [f for f in falas if f[0] == p]; p = so[0][1]
         minhas = so or [f for f in falas if f[1] == p]
         voz, dirc = VOZES[p]
+        if not so and all(f[0] in T for f in minhas):
+            continue                                 # já gravado
         falta = minhas
         if len(minhas) > 1:
             como = "; ".join(f"{n}ª fala: {f[3]}" for n, f in enumerate(minhas, 1))
@@ -90,7 +92,8 @@ def main():
                     cortar(w, ini, fim, out / f"{f[0]}.mp3")
                     T[f[0]] = dict(personagem=p, texto=f[2], ouvido=ouv, nota=round(q, 2), palavras=[dict(t=x["t"], i=round(x["i"] - ini, 3), f=round(x["f"] - ini, 3)) for x in pal[a:b + 1]])
             except RuntimeError as e:
-                print("FALHOU lote", p, str(e)[:300])
+                print("FALHOU lote", p, str(e)[-1500:])
+                break                                # cota do dia acabou: não insiste, guarda o que já tem
         for f in falta:
             melhor = None
             for v in range(2):
@@ -98,7 +101,7 @@ def main():
                 try:
                     sintetizar(f[2], w, voz=voz, estilo=f"{BASE}{dirc}. Nesta fala: {f[3]}. Diga somente a fala abaixo")
                 except RuntimeError as e:
-                    print("FALHOU", f[0], str(e)[:200]); continue
+                    print("FALHOU", f[0], str(e)[:200]); break
                 pal = _tempos_whisper(w); ouv = " ".join(x["t"] for x in pal); q = nota(f[2], ouv)
                 if not melhor or q > melhor[0]:
                     melhor = (q, w, pal, ouv)
