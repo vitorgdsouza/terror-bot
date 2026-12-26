@@ -1,0 +1,253 @@
+{
+ "c5": {
+  "personagem": "teo",
+  "texto": "Eu repeti!",
+  "ouvido": "Eu repeti!",
+  "nota": 1.0,
+  "palavras": [
+   {
+    "t": "Eu",
+    "i": 0.0,
+    "f": 0.44
+   },
+   {
+    "t": "repeti!",
+    "i": 0.44,
+    "f": 1.12
+   }
+  ]
+ },
+ "d4": {
+  "personagem": "teo",
+  "texto": "Eu conheço todo mundo aqui desde o pré!",
+  "ouvido": "Eu conheço todo mundo aqui desde o pré!",
+  "nota": 1.0,
+  "palavras": [
+   {
+    "t": "Eu",
+    "i": 0.1,
+    "f": 0.44
+   },
+   {
+    "t": "conheço",
+    "i": 0.44,
+    "f": 0.8
+   },
+   {
+    "t": "todo",
+    "i": 0.8,
+    "f": 0.98
+   },
+   {
+    "t": "mundo",
+    "i": 0.98,
+    "f": 1.2
+   },
+   {
+    "t": "aqui",
+    "i": 1.2,
+    "f": 1.46
+   },
+   {
+    "t": "desde",
+    "i": 1.46,
+    "f": 1.7
+   },
+   {
+    "t": "o",
+    "i": 1.7,
+    "f": 1.96
+   },
+   {
+    "t": "pré!",
+    "i": 1.96,
+    "f": 2.12
+   }
+  ]
+ },
+ "a2": {
+  "personagem": "re",
+  "texto": "Conta de novo.",
+  "ouvido": "Conta de novo.",
+  "nota": 1.0,
+  "palavras": [
+   {
+    "t": "Conta",
+    "i": 0.0,
+    "f": 0.48
+   },
+   {
+    "t": "de",
+    "i": 0.48,
+    "f": 0.6
+   },
+   {
+    "t": "novo.",
+    "i": 0.6,
+    "f": 0.82
+   }
+  ]
+ },
+ "c1": {
+  "personagem": "re",
+  "texto": "Atrasado. Cadê o crachá?",
+  "ouvido": "Atrasado? Cadê o Crasher?",
+  "nota": 0.87,
+  "palavras": [
+   {
+    "t": "Atrasado?",
+    "i": 0.0,
+    "f": 1.1
+   },
+   {
+    "t": "Cadê",
+    "i": 1.54,
+    "f": 1.92
+   },
+   {
+    "t": "o",
+    "i": 1.92,
+    "f": 1.94
+   },
+   {
+    "t": "Crasher?",
+    "i": 1.94,
+    "f": 2.4
+   }
+  ]
+ },
+ "d1": {
+  "personagem": "re",
+  "texto": "Impossível. Tá no aviso. Sala treze, recuperação: seis alunos.",
+  "ouvido": "Impossível! Tá no aviso! Sala 13, Recuperação 6 Alunos",
+  "nota": 0.87,
+  "palavras": [
+   {
+    "t": "Impossível!",
+    "i": 0.0,
+    "f": 1.3
+   },
+   {
+    "t": "Tá",
+    "i": 1.52,
+    "f": 1.78
+   },
+   {
+    "t": "no",
+    "i": 1.78,
+    "f": 1.92
+   },
+   {
+    "t": "aviso!",
+    "i": 1.92,
+    "f": 2.36
+   },
+   {
+    "t": "Sala",
+    "i": 2.7,
+    "f": 3.12
+   },
+   {
+    "t": "13,",
+    "i": 3.12,
+    "f": 3.56
+   },
+   {
+    "t": "Recuperação",
+    "i": 3.88,
+    "f": 4.62
+   },
+   {
+    "t": "6",
+    "i": 4.62,
+    "f": 5.2
+   },
+   {
+    "t": "Alunos",
+    "i": 5.2,
+    "f": 5.82
+   }
+  ]
+ },
+ "d6": {
+  "personagem": "re",
+  "texto": "Eu também. Todos vocês. Esse é o problema.",
+  "ouvido": "Eu também. Todos vocês. Esse é o problema.",
+  "nota": 1.0,
+  "palavras": [
+   {
+    "t": "Eu",
+    "i": 0.0,
+    "f": 0.46
+   },
+   {
+    "t": "também.",
+    "i": 0.46,
+    "f": 0.86
+   },
+   {
+    "t": "Todos",
+    "i": 1.78,
+    "f": 2.1
+   },
+   {
+    "t": "vocês.",
+    "i": 2.1,
+    "f": 2.7
+   },
+   {
+    "t": "Esse",
+    "i": 3.94,
+    "f": 4.38
+   },
+   {
+    "t": "é",
+    "i": 4.38,
+    "f": 4.66
+   },
+   {
+    "t": "o",
+    "i": 4.66,
+    "f": 4.76
+   },
+   {
+    "t": "problema.",
+    "i": 4.76,
+    "f": 5.1
+   }
+  ]
+ },
+ "g2": {
+  "personagem": "re",
+  "texto": "O aviso... mudou. Cinco alunos.",
+  "ouvido": "O aviso mudou. Cinco alunos.",
+  "nota": 1.0,
+  "palavras": [
+   {
+    "t": "O",
+    "i": 0.0,
+    "f": 0.52
+   },
+   {
+    "t": "aviso",
+    "i": 0.52,
+    "f": 1.3
+   },
+   {
+    "t": "mudou.",
+    "i": 1.3,
+    "f": 2.3
+   },
+   {
+    "t": "Cinco",
+    "i": 2.98,
+    "f": 3.86
+   },
+   {
+    "t": "alunos.",
+    "i": 3.86,
+    "f": 4.5
+   }
+  ]
+ }
+}
