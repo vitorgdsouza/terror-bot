@@ -1,6 +1,16 @@
 {
  "itens": [
   {
+   "run_id": "51991288921",
+   "roteiro": "novela/suspeitos/roteiro.json",
+   "titulo": "Fora da Chamada: os sete suspeitos",
+   "titulo_youtube": "QUEM É O INTRUSO? 🕵️ 7 suspeitos | Fora da Chamada #shorts",
+   "legenda": "Sete alunos, seis na lista. Um deles não existe. 🕵️\n\nEssas são as fichas dos suspeitos de FORA DA CHAMADA, a novela de bonecos palito. O episódio 1 já está no canal!\n\nEm quem você não confia? Conta a sua teoria 👇\n\nHistória, personagens e animação originais. Vozes criadas com inteligência artificial. #novela #animacao #misterio #bonecopalito #escola #shorts",
+   "nao_antes": "2026-12-27T19:00",
+   "aprovado": false,
+   "nota": "Vitor aprovou postar DEPOIS do episódio 1 (26/12 15h34). Só virar true quando o ep. 1 estiver no ar."
+  },
+  {
    "run_id": 51343376232,
    "roteiro": "roteiros/esfr/esfr_104_sorveteria_deserto.json",
    "titulo": "E se você abrisse uma sorveteria no meio do deserto?",
@@ -19,7 +29,8 @@
    "legenda": "50 mil ursos. 1 preguiça de óculos de natação. 24 horas. 🐻🦥\n\nA Lola aceita reforço: 👍 curtida = 1 preguiça, 💬 comentário = 2, 🔔 inscrição = 10. O placar da parte 2 usa os números de verdade deste vídeo!\n\nQual é o plano? Manda nos comentários 👇 O mais curtido acontece na PARTE 2.\n\n🔬 É real:\n• Preguiça nada 3 vezes mais rápido do que anda no chão e pode prender a respiração por até 40 minutos debaixo d'água, porque desacelera o coração. (Scholastic SuperSTEM; Lonely Planet)\n• O urso-negro tem o olfato cerca de 7 vezes mais forte que o de um cão farejador (bloodhound) e corre a até 30 milhas por hora, uns 48 km/h. (Serviço Nacional de Parques dos EUA, Great Smoky Mountains e Yosemite)\n• O megatério, a preguiça gigante da América do Sul, pesava até 4 toneladas e tinha cerca de 6 metros. Sumiu há uns 11 mil anos. (Museu de História Natural de Londres; Hooper Museum, Universidade Carleton)\n\nAnimação original feita em 3D. Nenhum bicho se machuca nesta batalha. #urso #preguica #batalha #animacao #curiosidades #shorts #ese",
    "tipo": "batalha",
    "adicionado": "2026-12-25 13:25",
-   "aprovado": false
+   "aprovado": true,
+   "nao_antes": "2026-12-27T23:00"
   },
   {
    "run_id": 51072523710,
