@@ -840,5 +840,99 @@
     "f": 8.48
    }
   ]
+ },
+ "a3": {
+  "personagem": "binho",
+  "texto": "A gente era sete!",
+  "ouvido": "A gente era 7.",
+  "nota": 0.78,
+  "palavras": [
+   {
+    "t": "A",
+    "i": 0.0,
+    "f": 0.44
+   },
+   {
+    "t": "gente",
+    "i": 0.44,
+    "f": 0.7
+   },
+   {
+    "t": "era",
+    "i": 0.7,
+    "f": 1.08
+   },
+   {
+    "t": "7.",
+    "i": 1.08,
+    "f": 1.8
+   }
+  ]
+ },
+ "c7": {
+  "personagem": "binho",
+  "texto": "Sentar onde? Tá faltando uma carteira.",
+  "ouvido": "Sem estar onde? Está faltando uma carteira.",
+  "nota": 0.91,
+  "palavras": [
+   {
+    "t": "Sem",
+    "i": 0.92,
+    "f": 1.76
+   },
+   {
+    "t": "estar",
+    "i": 1.76,
+    "f": 1.98
+   },
+   {
+    "t": "onde?",
+    "i": 1.98,
+    "f": 2.36
+   },
+   {
+    "t": "Está",
+    "i": 3.0,
+    "f": 3.04
+   },
+   {
+    "t": "faltando",
+    "i": 3.04,
+    "f": 3.48
+   },
+   {
+    "t": "uma",
+    "i": 3.48,
+    "f": 3.68
+   },
+   {
+    "t": "carteira.",
+    "i": 3.68,
+    "f": 4.24
+   }
+  ]
+ },
+ "g3": {
+  "personagem": "zero",
+  "texto": "Ainda sobra um.",
+  "ouvido": "Ainda sobra um.",
+  "nota": 1.0,
+  "palavras": [
+   {
+    "t": "Ainda",
+    "i": 0.0,
+    "f": 0.84
+   },
+   {
+    "t": "sobra",
+    "i": 0.84,
+    "f": 1.68
+   },
+   {
+    "t": "um.",
+    "i": 1.68,
+    "f": 2.06
+   }
+  ]
  }
 }
