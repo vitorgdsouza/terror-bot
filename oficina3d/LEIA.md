@@ -8,5 +8,5 @@ Vitor, 27/12: a sorveteria "se encaixa na mesma situação da fazenda", quer em 
 
 ## Plano pedido pelo Vitor em 27/12, 15h53 (para 28/12)
 12h17 leões vs pinguim PARTE 2 (ainda não existe: fazer) · 16h17 Fora da Chamada ep. 2 · 20h17 sorveteria 3D inteira. Touros vs pato: 29/12. Tudo precisa do ok dele, vídeo por vídeo.
-Visual aprovado por ele: `claude/biblioteca-visual-esfr.md` no Projeto. Exploradora oficial: capacete laranja `#EF6A48` com farol, cabelo `#3B2238` em trança, pele `#DDA077`, macacão `#1FA39B`, mochila `#E9A13B`, luvas `#F3E7D6`, botas `#5B3F78`. Olho, sobrancelha e boca separados; troca de expressão com bounce de 0,40 s. TROCAR a exploradora de chapéu de palha da prova por ela.
+Visual aprovado por ele: `claude/biblioteca-visual-esfr.md` no Projeto. Exploradora oficial: capacete laranja `#EF6A48` com farol, cabelo `#3B2238` em trança, pele `#DDA077`, macacão `#1FA39B`, mochila `#E9A13B`, luvas `#F3E7D6`, botas `#5B3F78`. Olho, sobrancelha e boca separados; troca de expressão com bounce de 0,40 s. FEITO em 27/12 (elenco.js, `cenas/_ficha.js` mostra as seis expressões).
 Render inteiro: dividir em 4 a 6 máquinas do GitHub em paralelo (medido: 1,1 a 1,9 s por quadro parado, 4 a 7 s com desfoque de movimento).

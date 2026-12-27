@@ -1,0 +1,2 @@
+const DUR=1;window.quadro=t=>{const i=Math.floor(t);put(G.pl,mul(TR(0,0,-20),SC(60,1,60)),'#f5f0e8',{semSombra:0});const E=['neutro','feliz','bravo','assustado','triste','desconfiado'];if(i===0){no([TR(-.75,0,0)],()=>exploradora(1,{ex:'neutro'}));no([TR(.75,0,0),RY(.7)],()=>exploradora(1,{ex:'neutro'}));pintar({cam:{e:[0,1.2,9.6],c:[0,1.05,0],fov:.42},noite:0,T:1})}
+ else{no([RY(i>6?.6:0)],()=>exploradora(1,{ex:E[(i-1)%6]}));pintar({cam:{e:[0,1.75,5],c:[0,1.62,0],fov:.36},noite:0,T:1})}};window.pronto=1;
