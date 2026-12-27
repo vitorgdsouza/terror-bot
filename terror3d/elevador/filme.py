@@ -101,10 +101,20 @@ def legenda(im, t):
         d.text((540, 1660 if id_ == 'n1' else 1390), tx, font=fn(z), fill="#ff4a3d" if any(w in FORTE for w in ws) else "#f6f1e2", stroke_width=11, stroke_fill="#0a0a0c", anchor="mm"); return
 
 
+CENAS = [("aviso", 0), ("terceiro_andar", A3 - .75), ("quinto_andar", F3 + .8), ("sexto_andar", F5 + .8), ("setimo_andar", F6 + 1.15), ("nono_andar", F7 + .28), ("corredor", COR), ("nao_olhe", VIRA), ("final", PRETO)]
+_M = []
+
+
+def motor():  # compila uma vez por execução
+    if not _M:
+        m = Path(tempfile.mkdtemp()); subprocess.run(["gcc", "-O3", "-march=native", "-ffast-math", "-fopenmp", "-Wno-unused-result", str(R / "cena.c"), "-lm", "-o", str(m / "cena")], check=True); subprocess.run([sys.executable, str(R / "aviso.py"), str(m / "av")], check=True); _M.append(m)
+    return _M[0]
+
+
 def quadros(ts):
-    tmp = Path(tempfile.mkdtemp()); subprocess.run(["gcc", "-O3", "-march=native", "-ffast-math", "-fopenmp", str(R / "cena.c"), "-lm", "-o", str(tmp / "cena")], check=True); subprocess.run([sys.executable, str(R / "aviso.py"), str(tmp / "av")], check=True)
+    m = motor(); tmp = Path(tempfile.mkdtemp())
     ps = [par(t) for t in ts]; ent = tmp / "in"; ent.write_text("\n".join(" ".join(f"{q[k]:.5f}" for k in K) for q in ps if not q["_preto"]) + "\n")
-    pr = subprocess.Popen([str(tmp / "cena"), str(W), str(H), str(tmp / "av")], stdin=open(ent), stdout=subprocess.PIPE)
+    pr = subprocess.Popen([str(m / "cena"), str(W), str(H), str(m / "av")], stdin=open(ent), stdout=subprocess.PIPE)
     for t, q in zip(ts, ps):
         im = Image.new("RGB", (1080, 1920), "#050506") if q["_preto"] else Image.frombytes("RGB", (W, H), pr.stdout.read(W * H * 3)).resize((1080, 1920), Image.NEAREST)
         legenda(im, t); yield im
@@ -150,8 +160,6 @@ if __name__ == "__main__":
         n = int(sys.argv[3]) if len(sys.argv) > 3 else 48; ts = [float(x) for x in sys.argv[4:]] or [D * (i + .5) / n for i in range(n)]; c = 12; S_ = Image.new("RGB", (c * 180, -(-len(ts) // c) * 320))
         for i, im in enumerate(quadros(ts)): S_.paste(im.resize((180, 320), Image.LANCZOS), (i % c * 180, i // c * 320))
         S_.save(sys.argv[2], quality=90)
-    else:
-        w = Path(tempfile.mkdtemp()) / "a.wav"; som(w); n = int(D * FPS)
-        ff = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", "1080x1920", "-r", str(FPS), "-i", "-", "-i", str(w), "-c:v", "libx264", "-preset", "veryfast", "-crf", "24", "-maxrate", "9M", "-bufsize", "18M", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", "-shortest", "-movflags", "+faststart", sys.argv[2]], stdin=subprocess.PIPE)
-        for im in quadros([i / FPS for i in range(n)]): ff.stdin.write(im.tobytes())
-        ff.stdin.close(); ff.wait()
+    else:  # video saida.mp4 [pasta das cenas]
+        sys.path.insert(0, str(R)); from cenas import render
+        render(globals(), sys.argv[2], sys.argv[3] if len(sys.argv) > 3 else Path(sys.argv[2]).with_suffix("").as_posix() + "_cenas")

@@ -25,7 +25,7 @@ jobs:
           EP: ${{ inputs.episodio }}
         run: |
           mkdir -p trabalho/video
-          python "terror3d/$EP/filme.py" video "$PWD/trabalho/video/video_final.mp4"
+          python "terror3d/$EP/filme.py" video "$PWD/trabalho/video/video_final.mp4" "$PWD/trabalho/cenas"
           cp "terror3d/$EP/roteiro.json" trabalho/roteiro.json
           ffprobe -v error -show_entries stream=codec_type,width,height,duration,nb_frames -of csv=p=0 trabalho/video/video_final.mp4
       - uses: actions/upload-artifact@v4
@@ -34,4 +34,9 @@ jobs:
           path: |
             trabalho/roteiro.json
             trabalho/video/video_final.mp4
+          retention-days: 30
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cenas-separadas
+          path: trabalho/cenas/*.mp4
           retention-days: 30
