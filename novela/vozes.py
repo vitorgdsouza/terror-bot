@@ -13,6 +13,7 @@ VOZES = {
  "zero": ("Algenib", "Personagem: Zero, 17 anos, repetente que ninguém encara. Voz masculina grave, rouca, baixa, arrastada, preguiçosa; frases curtíssimas com silêncios longos e ironia seca"),
  "teo": ("Sadachbia", "Personagem: Téo, 16 anos, palhaço da turma. Voz masculina elástica, vibrante, acelerada, imita vozes e ri das próprias piadas; na última frase a graça some e aparece medo de verdade"),
  "lua": ("Achernar", "Personagem: Lua, 16 anos, menina calada e misteriosa. Voz feminina muito suave, quase um sussurro, aérea, lenta, com pausas longas; doce e arrepiante ao mesmo tempo"),
+ "narrador": ("Enceladus", "NÃO é desenho animado: é o narrador de um curta de terror psicológico, em segunda pessoa. Voz masculina grave, próxima do microfone, contida, quase íntima; suspense e calma, nunca teatral"),   # canal Você Escaparia?
 }
 FALAS = {
  "binho": "Eu não tô com medo! Quer dizer... eu tô. Um pouco. Muito! Mas é um medo... organizado. Vocês ouviram isso? Fala que vocês ouviram isso!",
