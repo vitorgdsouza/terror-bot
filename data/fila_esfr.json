@@ -9,8 +9,9 @@
    "tipo": "historia",
    "adicionado": "2026-12-23 11:10",
    "nao_antes": "2026-12-28T15:00",
-   "aprovado": true,
-   "obs_v2": "27/12: versão nova pronta, run 52139041735, thumb sorveteria_deserto_v2.jpg, legenda no roteiro. Trocar SÓ com o ok do Vitor."
+   "aprovado": false,
+   "obs_v2": "27/12: versão nova pronta, run 52139041735, thumb sorveteria_deserto_v2.jpg, legenda no roteiro. Trocar SÓ com o ok do Vitor.",
+   "obs": "27/12 15h26, Vitor: a sorveteria tem que ser 3D no estilo da Fazenda. Segurada: nem a 2D antiga nem a v2 saem; espera a versão 3D (oficina3d/) e o ok dele."
   },
   {
    "run_id": 51072523710,
