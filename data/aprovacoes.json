@@ -1,5 +1,5 @@
 {
- "proximo": 123,
+ "proximo": 124,
  "itens": [
   {
    "id": 1,
@@ -1952,6 +1952,22 @@
    "motivo": "",
    "criado": "2026-12-27 11:37",
    "decidido": "2026-12-27 11:38"
+  },
+  {
+   "id": 123,
+   "tipo": "video",
+   "agente": "Publicador",
+   "titulo": "Fita da Farmácia 03:17 (Fita 04)",
+   "arquivo": "roteiros/iscas/isca_38_farmacia4.json",
+   "run_id": "52097197877",
+   "resumo": "Revisor: passou sem refação. 17 s, Enceladus 96%, cânone do Cliente das 3h17 certo, cachorro ileso. Ressalva: cena da campainha escura mas legível. Faixa: qua 30/12 11h47.",
+   "titulo_youtube": "O cachorro rosnava pra porta da farmácia... mas na câmera ela estava vazia 📼 #shorts",
+   "legenda": "Fita da Farmácia 03:17, Fita 04 (história de ficção). Noite fria de dezembro: a Bia deixava o cachorro que vive na calçada dormir lá dentro. Às 3h17, ele acordou rosnando para a porta de vidro. Na câmera, a porta estava vazia. Ele se pôs entre a porta e o balcão. A campainha tocou duas vezes. Ele só entra se ouvir boa noite. A Bia ia responder... e o cachorro latiu antes. Ele está bem e agora dorme virado pra porta. Você teria dito boa noite? 👇 #analoghorror #cftv #foundfootage #terror #cachorro",
+   "tipo_video": "isca",
+   "status": "pendente",
+   "motivo": "",
+   "criado": "2026-12-27 11:39",
+   "decidido": ""
   }
  ]
 }
