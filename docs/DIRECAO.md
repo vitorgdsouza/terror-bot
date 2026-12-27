@@ -67,6 +67,12 @@ Também não usa os números do canal 2 nas decisões do terror. O contrário ta
 - **Relatório:** `gh workflow run youtube.yml -f acao=relatorio` grava `data/analise/ultima.json`, com retenção, quem ficou e origem. Leia antes de decidir o dia. Os dados do YouTube atrasam 2 a 3 dias.
 
 ## 3. Gosto do Vitor (respeitar sempre)
+- **LEI DE 27/12 (Vitor: "alguns vídeos do Você Escaparia estão muito desleixados... PNGs desencaixadas com a imagem, os mesmos assuntos, os mesmos bonecos... dá pra fazer coisas criativas, umas animações próprias"). Vale mais que qualquer regra antiga deste documento:**
+  - **PROIBIDO colar figura plana sobre cenário pintado** (gato, cachorro, o menino de cabeça quadrada, a criatura de rosto redondo). Personagem só entra se for da mesma cena: mesma luz, sombra no chão, perspectiva e escala certas. Na dúvida, não mostre: sugira com som, sombra, luz ou porta.
+  - **PROIBIDO repetir o assunto "o gato/cachorro estranhou e a fita mostrou".** De 9 a 27/12 quase todos os títulos foram esse, e as fitas caíram de ~1.000 para menos de 50 views. No máximo 1 vídeo com bicho a cada 7. Nenhum tema, lugar ou formato de título se repete em 7 dias.
+  - **PROIBIDO vídeo parado:** imagem fixa com texto trocando não passa no Revisor.
+  - **O padrão novo são as animações próprias em 3D** (`terror3d/`, leia `terror3d/LEIA.md`): primeira pessoa, câmera que anda, cenário e criatura na mesma luz.
+  - O Revisor reprova sem dó o que quebrar esta lei. É melhor uma faixa vazia do que um vídeo desleixado.
 - **Voz:** Enceladus (Gemini). Estilos: suspense e calma para histórias, alerta para protocolos. A voz não pode "bugar" palavras. O sistema grava até 3 tomadas e corta no silêncio. Se a nota da tomada ficar abaixo de 90%, refaça.
 - **Animação:**
   - Personagens sempre perto do que fazem. Nada de "pegar no vento", objeto voando ou personagem sentado no ar.
