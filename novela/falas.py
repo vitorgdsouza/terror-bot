@@ -9,6 +9,14 @@ from .vozes import BASE, VOZES
 R = Path(__file__).resolve().parent
 
 
+NUM = {"1": "um", "2": "dois", "3": "tres", "4": "quatro", "5": "cinco", "6": "seis", "7": "sete", "13": "treze"}
+_n0 = _norm
+
+
+def _norm(t):  # o Whisper escreve "7" onde a fala diz "sete"
+    t = _n0(t); return " ".join(NUM.get(w, w) for w in t.split()) if " " in t else NUM.get(t, t)
+
+
 def nota(a, b):
     return difflib.SequenceMatcher(None, _norm(a), _norm(b)).ratio()
 
@@ -80,12 +88,17 @@ def main():
             w = tmp / f"{p}.wav"
             try:
                 sintetizar("\n\n".join(f[2] for f in minhas), w, voz=voz, estilo=ins)
+                cortar(w, 0, 999, out / f"bruto_{p}.mp3")
                 pal = _tempos_whisper(w); r = achar(pal, minhas); falta = []
                 print(p, "ouvi:", " ".join(x["t"] for x in pal))
                 for k, f in enumerate(minhas):
                     if not r[k]:
                         falta.append(f); continue
                     a, b = r[k]
+                    # palavra solta entre duas falas pertence à vizinha mais perto (o corte nunca come começo nem fim)
+                    ant = r[k - 1][1] if k and r[k - 1] else -1; dep = next((r[q][0] for q in range(k + 1, len(r)) if r[q]), len(pal))
+                    while b + 1 < dep and pal[b + 1]["i"] - pal[b]["f"] < .45: b += 1
+                    while a - 1 > ant and pal[a]["i"] - pal[a - 1]["f"] < .45: a -= 1
                     ini = silencio(w, pal[a - 1]["f"] - .05, pal[a]["i"] + .05) if a else 0
                     fim = silencio(w, pal[b]["f"] - .05, pal[b + 1]["i"] + .05) if b + 1 < len(pal) else 999
                     ouv = " ".join(x["t"] for x in pal[a:b + 1]); q = nota(f[2], ouv)

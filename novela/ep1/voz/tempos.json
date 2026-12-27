@@ -250,29 +250,6 @@
    }
   ]
  },
- "a3": {
-  "personagem": "binho",
-  "texto": "A gente era sete!",
-  "ouvido": "A gente era",
-  "nota": 0.82,
-  "palavras": [
-   {
-    "t": "A",
-    "i": 0.0,
-    "f": 0.18
-   },
-   {
-    "t": "gente",
-    "i": 0.18,
-    "f": 0.34
-   },
-   {
-    "t": "era",
-    "i": 0.34,
-    "f": 0.56
-   }
-  ]
- },
  "b1": {
   "personagem": "binho",
   "texto": "Não, não, não! Segura o portão!",
@@ -412,44 +389,6 @@
    }
   ]
  },
- "c7": {
-  "personagem": "binho",
-  "texto": "Sentar onde? Tá faltando uma carteira.",
-  "ouvido": "estar onde? Tá faltando uma carteira.",
-  "nota": 0.95,
-  "palavras": [
-   {
-    "t": "estar",
-    "i": -0.04,
-    "f": 0.12
-   },
-   {
-    "t": "onde?",
-    "i": 0.12,
-    "f": 0.46
-   },
-   {
-    "t": "Tá",
-    "i": 0.92,
-    "f": 1.08
-   },
-   {
-    "t": "faltando",
-    "i": 1.08,
-    "f": 1.48
-   },
-   {
-    "t": "uma",
-    "i": 1.48,
-    "f": 1.62
-   },
-   {
-    "t": "carteira.",
-    "i": 1.62,
-    "f": 2.12
-   }
-  ]
- },
  "d5": {
   "personagem": "binho",
   "texto": "Eu também!",
@@ -540,24 +479,6 @@
    }
   ]
  },
- "g3": {
-  "personagem": "zero",
-  "texto": "Ainda sobra um.",
-  "ouvido": "Ainda sobra",
-  "nota": 0.91,
-  "palavras": [
-   {
-    "t": "Ainda",
-    "i": 1.0,
-    "f": 1.52
-   },
-   {
-    "t": "sobra",
-    "i": 1.52,
-    "f": 1.92
-   }
-  ]
- },
  "d2": {
   "personagem": "zero",
   "texto": "Somos sete.",
@@ -573,59 +494,6 @@
     "t": "Sete",
     "i": 1.9,
     "f": 2.86
-   }
-  ]
- },
- "c3": {
-  "personagem": "gi",
-  "texto": "Geeente, presa na escola, dia um! Olha a cara dele!",
-  "ouvido": "Presa na escola dia um! Olha a cara dele!",
-  "nota": 0.9,
-  "palavras": [
-   {
-    "t": "Presa",
-    "i": -0.03,
-    "f": 0.51
-   },
-   {
-    "t": "na",
-    "i": 0.51,
-    "f": 0.61
-   },
-   {
-    "t": "escola",
-    "i": 0.61,
-    "f": 1.01
-   },
-   {
-    "t": "dia",
-    "i": 1.01,
-    "f": 1.37
-   },
-   {
-    "t": "um!",
-    "i": 1.37,
-    "f": 2.19
-   },
-   {
-    "t": "Olha",
-    "i": 3.59,
-    "f": 4.39
-   },
-   {
-    "t": "a",
-    "i": 4.39,
-    "f": 4.57
-   },
-   {
-    "t": "cara",
-    "i": 4.57,
-    "f": 4.93
-   },
-   {
-    "t": "dele!",
-    "i": 4.93,
-    "f": 5.61
    }
   ]
  },
