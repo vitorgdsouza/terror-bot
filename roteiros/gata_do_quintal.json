@@ -343,7 +343,8 @@
         "palavra": "correndo"
       },
       "ambiente": "quiet house night ambience",
-      "legenda_y": 0.3
+      "legenda_y": 0.3,
+      "plano_unico": true
     },
     {
       "narracao": "Tremendo... mas bem.",
