@@ -1,0 +1,18 @@
+name: Amostras de voz (narrador)
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  amostras:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -q edge-tts && python canal3/tools/amostras_voz.py canal3/previas/vozes
+      - run: |
+          git config user.name "terror-bot"; git config user.email "bot@users.noreply.github.com"
+          git add canal3/previas/vozes; git commit -qm "Amostras de voz do narrador" || exit 0
+          for i in 1 2 3 4 5; do git pull -q --rebase && git push -q && exit 0; sleep 5; done; exit 1
