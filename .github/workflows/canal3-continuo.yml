@@ -5,7 +5,7 @@ on:
     inputs:
       roteiro: {default: "canal3/roteiros/macaco_tiao.json"}
       telegram: {default: "sim"}
-permissions: {contents: read}
+permissions: {contents: write}
 concurrency: {group: canal3-continuo, cancel-in-progress: false}
 jobs:
   voz:
@@ -66,7 +66,9 @@ jobs:
           cp "$ROT" trabalho/roteiro.json
           ffprobe -v error -show_entries stream=codec_type,width,height,nb_frames,duration -of csv=p=0 trabalho/video/video_final.mp4
           ffmpeg -y -v error -i trabalho/video/video_final.mp4 -vf "fps=1,scale=200:-1,tile=8x6" -frames:v 1 trabalho/folha.jpg
-          ffmpeg -y -v error -i trabalho/video/video_final.mp4 -vf scale=360:-2 -crf 30 -b:a 64k trabalho/leve.mp4
+          ffmpeg -v info -i trabalho/video/video_final.mp4 -vn -af volumedetect -f null - 2>&1 | grep volume
+          N=$(basename "$ROT" .json); cp trabalho/folha.jpg "canal3/previas/$N.jpg"; git config user.name bot-terror; git config user.email bot-terror@users.noreply.github.com
+          git add canal3/previas; git diff --cached --quiet || git commit -qm "Prévia: $N"; for t in 1 2 3; do git pull -q --rebase --autostash && git push -q && break; sleep 6; done
       - uses: actions/upload-artifact@v4
         with:
           name: video-refeito

@@ -128,7 +128,7 @@ function palanque(t,S){const u=t-S[13],n=Math.min(400000,Math.floor(400000*su(u/
 const EST=[0,0,200,400,400,400,400,400,600,800,1000,1200,1200,1400,1400,1400,1400];
 const olho=(px,py,pz)=>[px,py,pz];
 function camCena(i,k,t,S){const d=(S[i+1]-S[i]),u=k*d;switch(i){
- case 0:return[[mix(1.8,-.6,k),mix(15,LIN(1.6),su(k)),mix(17,22,k)],[mix(.5,-.2,k),mix(12.4,LIN(1.9),su(k)),0],.56];
+ case 0:return[[mix(1.6,-.6,k),mix(10.6,LIN(2.0),su(k)),mix(17.5,22.5,k)],[mix(.35,-.1,k),mix(9.4,LIN(2.35),su(k)),0],.56];
  case 1:{const z=sa(u/.4),f=io((u-d+.42)/.42);return[mv([mix(-.6,-1.9,z)+sen(u*50)*.05*Math.exp(-u*5),LIN(3)+.5,mix(20,13.6,z)-u*.4],[-1.78,LIN(3)+.2,1.35],f),mv([-2.0,LIN(3)+.45,0],[-1.78,LIN(3)+.16,.5],f),mix(.5,.35,f)]}
  case 2:return[[mix(-9,5,k),mix(15,9.5,k),mix(28,19,k)],[mix(-6,2.0,k),mix(4.5,4.4,k),-14],.62];
  case 3:{const z=io(u/(d*.72));return[[mix(2.4,.5,z),mix(12,1.9,z),mix(22,-2.2-u*.2,z)],[0,mix(4.0,1.75,z),-8],.60]}
