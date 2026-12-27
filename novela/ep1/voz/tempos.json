@@ -249,5 +249,728 @@
     "f": 4.5
    }
   ]
+ },
+ "a3": {
+  "personagem": "binho",
+  "texto": "A gente era sete!",
+  "ouvido": "A gente era",
+  "nota": 0.82,
+  "palavras": [
+   {
+    "t": "A",
+    "i": 0.0,
+    "f": 0.18
+   },
+   {
+    "t": "gente",
+    "i": 0.18,
+    "f": 0.34
+   },
+   {
+    "t": "era",
+    "i": 0.34,
+    "f": 0.56
+   }
+  ]
+ },
+ "b1": {
+  "personagem": "binho",
+  "texto": "Não, não, não! Segura o portão!",
+  "ouvido": "Não, não, não. Segura o portão.",
+  "nota": 1.0,
+  "palavras": [
+   {
+    "t": "Não,",
+    "i": 0.17,
+    "f": 0.33
+   },
+   {
+    "t": "não,",
+    "i": 0.51,
+    "f": 0.51
+   },
+   {
+    "t": "não.",
+    "i": 0.51,
+    "f": 0.59
+   },
+   {
+    "t": "Segura",
+    "i": 0.71,
+    "f": 0.93
+   },
+   {
+    "t": "o",
+    "i": 0.93,
+    "f": 0.99
+   },
+   {
+    "t": "portão.",
+    "i": 0.99,
+    "f": 1.33
+   }
+  ]
+ },
+ "b3": {
+  "personagem": "binho",
+  "texto": "Aaah! Há quanto tempo cê tá aí?",
+  "ouvido": "Ah, há quanto tempo você tá aí?",
+  "nota": 0.91,
+  "palavras": [
+   {
+    "t": "Ah,",
+    "i": 0.03,
+    "f": 0.23
+   },
+   {
+    "t": "há",
+    "i": 0.91,
+    "f": 1.05
+   },
+   {
+    "t": "quanto",
+    "i": 1.05,
+    "f": 1.23
+   },
+   {
+    "t": "tempo",
+    "i": 1.23,
+    "f": 1.49
+   },
+   {
+    "t": "você",
+    "i": 1.49,
+    "f": 1.67
+   },
+   {
+    "t": "tá",
+    "i": 1.67,
+    "f": 1.81
+   },
+   {
+    "t": "aí?",
+    "i": 1.81,
+    "f": 2.09
+   }
+  ]
+ },
+ "c2": {
+  "personagem": "binho",
+  "texto": "O cachorro comeu! Quer dizer... eu não tenho cachorro. Rasgou!",
+  "ouvido": "O cachorro comeu. Quer dizer, eu não tenho cachorro. Rasgou.",
+  "nota": 1.0,
+  "palavras": [
+   {
+    "t": "O",
+    "i": 0.08,
+    "f": 0.16
+   },
+   {
+    "t": "cachorro",
+    "i": 0.16,
+    "f": 0.48
+   },
+   {
+    "t": "comeu.",
+    "i": 0.48,
+    "f": 0.9
+   },
+   {
+    "t": "Quer",
+    "i": 1.12,
+    "f": 1.18
+   },
+   {
+    "t": "dizer,",
+    "i": 1.18,
+    "f": 1.4
+   },
+   {
+    "t": "eu",
+    "i": 1.56,
+    "f": 1.72
+   },
+   {
+    "t": "não",
+    "i": 1.72,
+    "f": 1.86
+   },
+   {
+    "t": "tenho",
+    "i": 1.86,
+    "f": 2.02
+   },
+   {
+    "t": "cachorro.",
+    "i": 2.02,
+    "f": 2.4
+   },
+   {
+    "t": "Rasgou.",
+    "i": 2.74,
+    "f": 3.18
+   }
+  ]
+ },
+ "c7": {
+  "personagem": "binho",
+  "texto": "Sentar onde? Tá faltando uma carteira.",
+  "ouvido": "estar onde? Tá faltando uma carteira.",
+  "nota": 0.95,
+  "palavras": [
+   {
+    "t": "estar",
+    "i": -0.04,
+    "f": 0.12
+   },
+   {
+    "t": "onde?",
+    "i": 0.12,
+    "f": 0.46
+   },
+   {
+    "t": "Tá",
+    "i": 0.92,
+    "f": 1.08
+   },
+   {
+    "t": "faltando",
+    "i": 1.08,
+    "f": 1.48
+   },
+   {
+    "t": "uma",
+    "i": 1.48,
+    "f": 1.62
+   },
+   {
+    "t": "carteira.",
+    "i": 1.62,
+    "f": 2.12
+   }
+  ]
+ },
+ "d5": {
+  "personagem": "binho",
+  "texto": "Eu também!",
+  "ouvido": "Eu também.",
+  "nota": 1.0,
+  "palavras": [
+   {
+    "t": "Eu",
+    "i": 0.06,
+    "f": 0.14
+   },
+   {
+    "t": "também.",
+    "i": 0.14,
+    "f": 0.4
+   }
+  ]
+ },
+ "f3": {
+  "personagem": "binho",
+  "texto": "Lua?",
+  "ouvido": "Lua?",
+  "nota": 1.0,
+  "palavras": [
+   {
+    "t": "Lua?",
+    "i": 0.07,
+    "f": 0.45
+   }
+  ]
+ },
+ "b2": {
+  "personagem": "zero",
+  "texto": "Trancou.",
+  "ouvido": "Trancou.",
+  "nota": 1.0,
+  "palavras": [
+   {
+    "t": "Trancou.",
+    "i": 0.0,
+    "f": 0.74
+   }
+  ]
+ },
+ "b4": {
+  "personagem": "zero",
+  "texto": "Desde o ano passado.",
+  "ouvido": "Desde o ano passado.",
+  "nota": 1.0,
+  "palavras": [
+   {
+    "t": "Desde",
+    "i": 0.73,
+    "f": 1.39
+   },
+   {
+    "t": "o",
+    "i": 1.39,
+    "f": 1.63
+   },
+   {
+    "t": "ano",
+    "i": 1.63,
+    "f": 1.69
+   },
+   {
+    "t": "passado.",
+    "i": 1.69,
+    "f": 2.13
+   }
+  ]
+ },
+ "f2": {
+  "personagem": "zero",
+  "texto": "Foi mal.",
+  "ouvido": "Foi mal.",
+  "nota": 1.0,
+  "palavras": [
+   {
+    "t": "Foi",
+    "i": 0.86,
+    "f": 1.48
+   },
+   {
+    "t": "mal.",
+    "i": 1.48,
+    "f": 1.7
+   }
+  ]
+ },
+ "g3": {
+  "personagem": "zero",
+  "texto": "Ainda sobra um.",
+  "ouvido": "Ainda sobra",
+  "nota": 0.91,
+  "palavras": [
+   {
+    "t": "Ainda",
+    "i": 1.0,
+    "f": 1.52
+   },
+   {
+    "t": "sobra",
+    "i": 1.52,
+    "f": 1.92
+   }
+  ]
+ },
+ "d2": {
+  "personagem": "zero",
+  "texto": "Somos sete.",
+  "ouvido": "Somos Sete",
+  "nota": 1.0,
+  "palavras": [
+   {
+    "t": "Somos",
+    "i": 0.0,
+    "f": 1.26
+   },
+   {
+    "t": "Sete",
+    "i": 1.9,
+    "f": 2.86
+   }
+  ]
+ },
+ "c3": {
+  "personagem": "gi",
+  "texto": "Geeente, presa na escola, dia um! Olha a cara dele!",
+  "ouvido": "Presa na escola dia um! Olha a cara dele!",
+  "nota": 0.9,
+  "palavras": [
+   {
+    "t": "Presa",
+    "i": -0.03,
+    "f": 0.51
+   },
+   {
+    "t": "na",
+    "i": 0.51,
+    "f": 0.61
+   },
+   {
+    "t": "escola",
+    "i": 0.61,
+    "f": 1.01
+   },
+   {
+    "t": "dia",
+    "i": 1.01,
+    "f": 1.37
+   },
+   {
+    "t": "um!",
+    "i": 1.37,
+    "f": 2.19
+   },
+   {
+    "t": "Olha",
+    "i": 3.59,
+    "f": 4.39
+   },
+   {
+    "t": "a",
+    "i": 4.39,
+    "f": 4.57
+   },
+   {
+    "t": "cara",
+    "i": 4.57,
+    "f": 4.93
+   },
+   {
+    "t": "dele!",
+    "i": 4.93,
+    "f": 5.61
+   }
+  ]
+ },
+ "d3": {
+  "personagem": "gi",
+  "texto": "Tá. Quem é o penetra?",
+  "ouvido": "Tá, quem é o Penetra?",
+  "nota": 1.0,
+  "palavras": [
+   {
+    "t": "Tá,",
+    "i": 0.11,
+    "f": 0.77
+   },
+   {
+    "t": "quem",
+    "i": 1.09,
+    "f": 1.23
+   },
+   {
+    "t": "é",
+    "i": 1.23,
+    "f": 1.45
+   },
+   {
+    "t": "o",
+    "i": 1.45,
+    "f": 1.53
+   },
+   {
+    "t": "Penetra?",
+    "i": 1.53,
+    "f": 2.09
+   }
+  ]
+ },
+ "g1": {
+  "personagem": "gi",
+  "texto": "Cadê ela?",
+  "ouvido": "Cadê ela?",
+  "nota": 1.0,
+  "palavras": [
+   {
+    "t": "Cadê",
+    "i": 0.07,
+    "f": 0.59
+   },
+   {
+    "t": "ela?",
+    "i": 0.59,
+    "f": 0.83
+   }
+  ]
+ },
+ "c4": {
+  "personagem": "pudim",
+  "texto": "Senta e come, meu bem. Ninguém repete de ano de barriga cheia.",
+  "ouvido": "Senta e come meu bem. Ninguém repete de ano de barriga cheia.",
+  "nota": 1.0,
+  "palavras": [
+   {
+    "t": "Senta",
+    "i": 0.0,
+    "f": 0.96
+   },
+   {
+    "t": "e",
+    "i": 0.96,
+    "f": 1.14
+   },
+   {
+    "t": "come",
+    "i": 1.14,
+    "f": 1.74
+   },
+   {
+    "t": "meu",
+    "i": 1.74,
+    "f": 2.04
+   },
+   {
+    "t": "bem.",
+    "i": 2.04,
+    "f": 2.48
+   },
+   {
+    "t": "Ninguém",
+    "i": 3.0,
+    "f": 3.3
+   },
+   {
+    "t": "repete",
+    "i": 3.3,
+    "f": 3.86
+   },
+   {
+    "t": "de",
+    "i": 3.86,
+    "f": 4.1
+   },
+   {
+    "t": "ano",
+    "i": 4.1,
+    "f": 4.38
+   },
+   {
+    "t": "de",
+    "i": 4.38,
+    "f": 4.58
+   },
+   {
+    "t": "barriga",
+    "i": 4.58,
+    "f": 5.02
+   },
+   {
+    "t": "cheia.",
+    "i": 5.02,
+    "f": 5.7
+   }
+  ]
+ },
+ "c6": {
+  "personagem": "pudim",
+  "texto": "Então comeu pouco.",
+  "ouvido": "Então comeu pouco.",
+  "nota": 1.0,
+  "palavras": [
+   {
+    "t": "Então",
+    "i": 0.43,
+    "f": 1.25
+   },
+   {
+    "t": "comeu",
+    "i": 1.25,
+    "f": 1.75
+   },
+   {
+    "t": "pouco.",
+    "i": 1.75,
+    "f": 2.19
+   }
+  ]
+ },
+ "d7": {
+  "personagem": "pudim",
+  "texto": "Calma. Se sobrou gente... vai faltar coxinha. Isso sim é um problema.",
+  "ouvido": "Calma. Se sobrou gente, vai faltar coxinha. Isso sim é um problema.",
+  "nota": 1.0,
+  "palavras": [
+   {
+    "t": "Calma.",
+    "i": 0.62,
+    "f": 1.38
+   },
+   {
+    "t": "Se",
+    "i": 1.88,
+    "f": 2.02
+   },
+   {
+    "t": "sobrou",
+    "i": 2.02,
+    "f": 2.46
+   },
+   {
+    "t": "gente,",
+    "i": 2.46,
+    "f": 2.94
+   },
+   {
+    "t": "vai",
+    "i": 3.36,
+    "f": 3.48
+   },
+   {
+    "t": "faltar",
+    "i": 3.48,
+    "f": 3.86
+   },
+   {
+    "t": "coxinha.",
+    "i": 3.86,
+    "f": 4.5
+   },
+   {
+    "t": "Isso",
+    "i": 4.98,
+    "f": 5.22
+   },
+   {
+    "t": "sim",
+    "i": 5.22,
+    "f": 5.58
+   },
+   {
+    "t": "é",
+    "i": 5.58,
+    "f": 5.7
+   },
+   {
+    "t": "um",
+    "i": 5.7,
+    "f": 5.76
+   },
+   {
+    "t": "problema.",
+    "i": 5.76,
+    "f": 6.16
+   }
+  ]
+ },
+ "f1": {
+  "personagem": "pudim",
+  "texto": "Quem pegou na minha mão?",
+  "ouvido": "Quem pegou na minha mão?",
+  "nota": 1.0,
+  "palavras": [
+   {
+    "t": "Quem",
+    "i": 0.54,
+    "f": 0.86
+   },
+   {
+    "t": "pegou",
+    "i": 0.86,
+    "f": 1.28
+   },
+   {
+    "t": "na",
+    "i": 1.28,
+    "f": 1.44
+   },
+   {
+    "t": "minha",
+    "i": 1.44,
+    "f": 1.66
+   },
+   {
+    "t": "mão?",
+    "i": 1.66,
+    "f": 2.02
+   }
+  ]
+ },
+ "e1": {
+  "personagem": "lua",
+  "texto": "Eu sei... quem é.",
+  "ouvido": "Eu sei quem é.",
+  "nota": 1.0,
+  "palavras": [
+   {
+    "t": "Eu",
+    "i": 0.0,
+    "f": 0.54
+   },
+   {
+    "t": "sei",
+    "i": 0.54,
+    "f": 0.94
+   },
+   {
+    "t": "quem",
+    "i": 0.94,
+    "f": 1.64
+   },
+   {
+    "t": "é.",
+    "i": 1.64,
+    "f": 2.22
+   }
+  ]
+ },
+ "e2": {
+  "personagem": "lua",
+  "texto": "Eu desenho vocês todo dia. E tem um aqui... que o meu lápis...",
+  "ouvido": "Eu desenho vocês todo dia e tenho um aqui que o meu lápis.",
+  "nota": 0.95,
+  "palavras": [
+   {
+    "t": "Eu",
+    "i": 2.8,
+    "f": 3.34
+   },
+   {
+    "t": "desenho",
+    "i": 3.34,
+    "f": 3.94
+   },
+   {
+    "t": "vocês",
+    "i": 3.94,
+    "f": 4.32
+   },
+   {
+    "t": "todo",
+    "i": 4.32,
+    "f": 4.78
+   },
+   {
+    "t": "dia",
+    "i": 4.78,
+    "f": 5.4
+   },
+   {
+    "t": "e",
+    "i": 5.4,
+    "f": 6.1
+   },
+   {
+    "t": "tenho",
+    "i": 6.1,
+    "f": 6.42
+   },
+   {
+    "t": "um",
+    "i": 6.42,
+    "f": 6.62
+   },
+   {
+    "t": "aqui",
+    "i": 6.62,
+    "f": 7.04
+   },
+   {
+    "t": "que",
+    "i": 7.04,
+    "f": 7.7
+   },
+   {
+    "t": "o",
+    "i": 7.7,
+    "f": 7.8
+   },
+   {
+    "t": "meu",
+    "i": 7.8,
+    "f": 7.94
+   },
+   {
+    "t": "lápis.",
+    "i": 7.94,
+    "f": 8.48
+   }
+  ]
  }
 }
