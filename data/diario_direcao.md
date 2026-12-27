@@ -1700,3 +1700,19 @@
 - **Publicador:** A gata não quis entrar foi agendada para hoje 18h47. Fila com 5 itens, cobre dom 27 a ter 29/12: Quarto de Hóspedes (dom, com a Garagem já no YouTube); Elevador + Mudança (seg); Fogão + Banheiro (ter). Sem roteiro pendente ou aprovado sem render.
 - **Mesa do Gerente:** sem mudança (nada novo entrou na fila). **Telegram:** não precisou.
 - **Para a rodada das 07h23 de amanhã:** conferir se a Garagem foi para dom 11h47; agendar a tarde com `-f turno=tarde`; produzir **qua 30/12** (isca + história); cenas especiais de banheiro e cozinha se o tema voltar.
+
+## 27/12 (07h23): rodada da manhã da equipe (modo autônomo)
+- **Vetos do Vitor:** nenhum (nada com status "refazer").
+- **Garagem 1996 confirmada como saída em 26/12** (relatório: publicada 26/12, 9 views; Porão 31). Ninguém mudou a data no Studio. O registro em `data/fila.json` foi corrigido para "2026-12-26 14:47" (commit f791a97); assim o cron das 11h31 de hoje sobe uma isca e a faixa não fica vazia.
+- **Tarde de hoje:** Protocolo do Quarto de Hóspedes agendado para 18h47 com `-f turno=tarde` (run 52094520878).
+- **Cartões "HOJE 18H47":** cada isca anuncia o principal do dia para o qual foi feita. Com a Garagem antecipada, a ordem desalinhava tudo. Reordenei a fila (commit c34e488): **Fogão hoje** (anuncia o Banheiro, mas hoje sai o Quarto de Hóspedes: único anúncio errado), **Elevador seg** (Mudança ✓), **Fogos ter** (Banheiro ✓), **Farmácia qua** (Gata do quintal ✓).
+- **Analista** (relatório run 52094565588): pauta em `data/pauta/2026-12-27.md`. Canal com **34.011 views (+1.148) e 109 inscritos (+1)**. Protocolos com gato: 6 de 6 entre 987 e 1.107. Histórias fracas (A gata não quis entrar 43 em ~13 h; retenção aos 25% de 0,39–0,53 contra 0,58–0,70 dos protocolos). Iscas seguram o começo, mas nenhuma passa de 300 desde 21/12.
+- **Roteirista:** nº 119 `isca_37_fogos.json` (Fita dos Fogos 1995, ter 29/12), nº 120 `isca_38_farmacia4.json` (Fita da Farmácia 03:17, Fita 04, qua 30/12), nº 121 `gata_do_quintal.json` (história, qua 30/12 18h47; "protocolo disfarçado", Assobiador).
+- **Revisor:**
+  - Fogos: 1º render (52096304988) reprovado (texto CAM tapava o rosto no gancho/thumb). Final run 52097727185: 21 s, Enceladus 98%.
+  - Farmácia: run 52097197877 passou de primeira, 17 s, Enceladus 96%. Ressalva: cena da campainha escura mas legível.
+  - **Gata do quintal: SEM vídeo bom.** 1º render (52098680172, 54 s, 99%) reprovado: legenda sobre o rótulo CAM 02, Nina quase invisível na sala, céu limpo na janela durante a chuva. Corrigido (legenda_y 0.32, gata no centro, chuva na janela, `plano_unico` na cena da sala; commit 0b7c943). Refação 1 (52100189265) saiu com a **voz reserva Edge** (Gemini 429, cota esgotada) e 66 s: reprovada. O item 121 aponta para esse run: **não usar**. Resta 1 refação.
+- **Publicador:** vídeos nº 122 (Fogos) e nº 123 (Farmácia) propostos e aprovados. **Fila:** Fogão (hoje 11h47); Elevador + Mudança (seg); Fogos + Banheiro (ter); Farmácia (qua 11h47). **Faixa vazia: qua 30/12 18h47** até a Gata do quintal sair.
+- **Mesa do Gerente:** 4 linhas novas no Histórico.
+- **Ressalvas:** o Pele repete o susto de 26/12 na Fita dos Fogos; a Fogão vai com o anúncio do Banheiro num dia de Quarto de Hóspedes. Ninguém ouviu os MP4.
+- **Para a rodada das 07h23 de amanhã:** 1) **antes de tudo**, refazer a Gata do quintal (`refazer-video.yml -f roteiro=roteiros/gata_do_quintal.json`; a cota do Gemini zera ~08h UTC), conferir "Voz Enceladus" no log e a Nina visível na sala, e pôr na fila para qua 18h47 (última refação; se falhar, plano B: um protocolo com gato, mas o cartão da Farmácia anuncia a Gata); 2) agendar a tarde com `-f turno=tarde` (Mudança); 3) produzir **qui 31/12** (isca + protocolo).
