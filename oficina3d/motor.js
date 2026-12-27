@@ -1,6 +1,6 @@
 // Oficina 3D: visual "Fazenda" (claude/estilo.md, ref. 3): 3D macio, contorno marrom fino de largura fixa, cenário em corte, sem vinheta. WebGL2 puro.
 "use strict";
-const _q=new URLSearchParams(location.search),W=+_q.get('w')||1080,H=+_q.get('h')||1920,SS=+_q.get('ss')||1.5,RW=Math.round(W*SS),RH=Math.round(H*SS);
+const _q=new URLSearchParams(location.search),_o=window.OF3D||{},W=_o.w||+_q.get('w')||1080,H=_o.h||+_q.get('h')||1920,SS=_o.ss||+_q.get('ss')||1.5,RW=Math.round(W*SS),RH=Math.round(H*SS);
 const mix=(a,b,k)=>a+(b-a)*k,clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),suave=k=>{k=clamp(k);return k*k*(3-2*k)},salta=k=>{k=clamp(k);const c=1.9;return 1+(c+1)*(k-1)**3+c*(k-1)**2},mixv=(a,b,k)=>a.map((v,i)=>mix(v,b[i],k));
 const hx=h=>{const n=parseInt(h.slice(1),16);return[(n>>16&255)/255,(n>>8&255)/255,(n&255)/255]};
 const mul=(a,b)=>{const o=new Array(16);for(let c=0;c<4;c++)for(let r=0;r<4;r++)o[c*4+r]=a[r]*b[c*4]+a[4+r]*b[c*4+1]+a[8+r]*b[c*4+2]+a[12+r]*b[c*4+3];return o};
@@ -29,6 +29,7 @@ void main(){
  vec3 N=normalize(wn),V=normalize(olho-wp);if(dot(N,V)<0.)N=-N;vec3 b=cor;
  vec2 uv=abs(N.y)>.7?wp.xz:(abs(N.x)>.7?wp.zy:wp.xy);
  float pin=fb(uv*vec2(2.2,5.)+id*9.);b*=.93+.14*pin;
+ if(mat==6)b=texture(TX,vec2(lp.x*.5+.5,.5-lp.y*.5)).rgb;
  if(mat==1){float o1=sin(wp.z*2.2+sin(wp.x*.7)*1.6+fb(wp.xz*.4)*5.);b*=.965+.05*smoothstep(-.2,.9,o1);b=mix(b,b*vec3(1.05,.97,.88),fb(wp.xz*.25));}
  if(mat==2){float y=wp.y+sin(wp.x*.55)*.14+fb(wp.xy*.7)*.22;vec3 c1=vec3(.80,.56,.31),c2=vec3(.66,.385,.227),c3=vec3(.53,.29,.18),c4=vec3(.388,.216,.141);
   b=mix(c1,c2,smoothstep(-.42,-.55,y));b=mix(b,c3,smoothstep(-2.3,-2.5,y));b=mix(b,c4,smoothstep(-5.,-5.3,y));b*=.9+.2*pin;vec2 k=floor(wp.xy*1.5),fr=fract(wp.xy*1.5)-.5;float r=h2(k);if(r>.8){vec2 c=(vec2(h2(k+3.),h2(k+8.))-.5)*.4;float d=length((fr-c)*vec2(1.,1.5));float R=.10+.12*h2(k+5.);b=mix(b,mix(vec3(.72,.58,.43),b,.25)*(1.1-(fr.y<c.y?.25:0.)),smoothstep(R,R-.03,d));}}
@@ -41,7 +42,7 @@ void main(){
  if(brilho>0.)c+=brilho*pow(max(dot(N,normalize(sol+V)),0.),40.)*vec3(1.)*mix(.4,1.,l);
  if(mat==5)c=cor;
  float f=smoothstep(nev.x,nev.y,length(wp-olho));c=mix(c,neb,f*(mat==2?0.:.85));
- o=vec4(clamp(c,0.,1.),1.);gb=vec4(N*.5+.5,id);}`.replace('par4()','par.z').replace('uniform vec2 nev;','uniform vec2 nev;uniform vec4 par;');
+ o=vec4(clamp(c,0.,1.),1.);gb=vec4(N*.5+.5,id);}`.replace('par4()','par.z').replace('uniform vec2 nev;','uniform vec2 nev;uniform vec4 par;uniform sampler2D TX;');
 const VC=V0+`out vec2 u;void main(){vec2 p=vec2((gl_VertexID<<1)&2,gl_VertexID&2);u=p;gl_Position=vec4(p*2.-1.,0.,1.);}`;
 const FP=V0+`in vec2 u;out vec4 o;uniform sampler2D C,G,D;uniform vec2 px;uniform vec3 X,Y,Z,c1,c2,sold,lin,linN;uniform float tf,asp,noite,T,borda,hor;
 float L(vec2 p){float d=texture(D,p).r*2.-1.;return 2.*.5*160./(160.5-d*159.5);}
@@ -86,8 +87,8 @@ const junta=(a,b,l1,l2,dir)=>{let d=sub(b,a),l=Math.hypot(...d);const mx=(l1+l2)
 function pintar(A){ // A: cam{e,c,fov}, noite, furos, lamp, T
  const n=A.noite,sol=norm(mixv([-.45,.80,.62],[.42,.75,.6],n)),LV=mul(orto(17,1,90),olhar(som([A.cam.c[0],Math.max(-1,A.cam.c[1]*.3),-3],esc(sol,45)),[A.cam.c[0],Math.max(-1,A.cam.c[1]*.3),-3])),V=olhar(A.cam.e,A.cam.c),VP=mul(persp(A.cam.fov,W/H,.5,160),V);
  gl.useProgram(P1.p);const u=P1.u,U3=(k,v)=>gl.uniform3fv(u[k],v);gl.uniformMatrix4fv(u.LVP,false,LV);U3('sol',sol);U3('olho',A.cam.e);U3('luz',mixv([.70,.63,.50],[.24,.30,.50],n));U3('amb',mixv([.56,.54,.55],[.42,.48,.76],n));const c1=mixv(hx('#7fbdf0'),hx('#262c5b'),n),c2=mixv(hx('#d8edf5'),hx('#5a68b0'),n);U3('neb',mixv([.93,.88,.76],[.30,.35,.62],n));
- gl.uniform1f(u.T,A.T);gl.uniform1f(u.noite,n);gl.uniform2f(u.nev,48,150);gl.uniform4fv(u.lamp,A.lamp||[0,0,0,0]);const fu=A.furos||[];gl.uniform1i(u.nf,fu.length);if(fu.length)gl.uniform4fv(u.furo,new Float32Array(fu.flat()));gl.uniform1i(u.SM,0);
- gl.enable(gl.DEPTH_TEST);const des=(sb)=>{gl.uniform1i(u.sombra,sb?1:0);gl.uniformMatrix4fv(u.VP,false,sb?LV:VP);for(const d of L_){if(sb&&(d.ss||d.mat===2))continue;gl.uniformMatrix4fv(u.M,false,d.m);U3('cor',d.c);gl.uniform1f(u.id,d.id);gl.uniform1i(u.modo,d.modo);gl.uniform4fv(u.par,d.par);gl.uniform1i(u.mat,d.mat);gl.uniform1f(u.brilho,d.br);gl.uniform1f(u.corte,d.corte);gl.bindVertexArray(d.geo.vao);gl.drawArrays(gl.TRIANGLES,0,d.geo.n)}};
+ gl.uniform1f(u.T,A.T);gl.uniform1f(u.noite,n);gl.uniform2f(u.nev,48,150);gl.uniform4fv(u.lamp,A.lamp||[0,0,0,0]);const fu=A.furos||[];gl.uniform1i(u.nf,fu.length);if(fu.length)gl.uniform4fv(u.furo,new Float32Array(fu.flat()));gl.uniform1i(u.SM,0);gl.uniform1i(u.TX,3);
+ gl.enable(gl.DEPTH_TEST);const des=(sb)=>{gl.uniform1i(u.sombra,sb?1:0);gl.uniformMatrix4fv(u.VP,false,sb?LV:VP);for(const d of L_){if(sb&&(d.ss||d.mat===2))continue;gl.uniformMatrix4fv(u.M,false,d.m);U3('cor',d.c);gl.uniform1f(u.id,d.id);gl.uniform1i(u.modo,d.modo);gl.uniform4fv(u.par,d.par);gl.uniform1i(u.mat,d.mat);gl.uniform1f(u.brilho,d.br);gl.uniform1f(u.corte,d.corte);if(d.tx){gl.activeTexture(gl.TEXTURE3);gl.bindTexture(gl.TEXTURE_2D,d.tx);gl.activeTexture(gl.TEXTURE0)}gl.bindVertexArray(d.geo.vao);gl.drawArrays(gl.TRIANGLES,0,d.geo.n)}};
  gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,null);gl.bindFramebuffer(gl.FRAMEBUFFER,fS);gl.viewport(0,0,SMR,SMR);gl.clear(gl.DEPTH_BUFFER_BIT);des(true);
  gl.bindTexture(gl.TEXTURE_2D,tS);gl.bindFramebuffer(gl.FRAMEBUFFER,fC);gl.viewport(0,0,RW,RH);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);des(false);
  gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.viewport(0,0,RW,RH);gl.disable(gl.DEPTH_TEST);gl.useProgram(P2.p);const w=P2.u;[[tC,'C'],[tG,'G'],[tD,'D']].forEach(([t,k],i)=>{gl.activeTexture(gl.TEXTURE0+i);gl.bindTexture(gl.TEXTURE_2D,t);gl.uniform1i(w[k],i)});
@@ -96,3 +97,6 @@ function pintar(A){ // A: cam{e,c,fov}, noite, furos, lamp, T
  g.imageSmoothingQuality='high';g.drawImage(tela,0,0,W,H);L_=[]}
 // letreiro: letras entram uma a uma
 function letreiro(tx,y,tam,cor,q,sai=0){if(q<=0||sai>=1)return;g.save();g.scale(W/1080,W/1080);g.globalAlpha=1-sai;let z=tam;g.font=`${z}px AB`;while(g.measureText(tx).width>960){z-=2;g.font=`${z}px AB`}g.textBaseline='middle';g.lineJoin='round';let x=540-g.measureText(tx).width/2;[...tx].forEach((c,i)=>{const k=clamp(q*tx.length*1.15-i*.9),w=g.measureText(c).width;if(k>0){g.save();g.translate(x+w/2,y+(1-salta(k))*60);g.scale(salta(k),salta(k));g.textAlign='center';g.lineWidth=z*.2;g.strokeStyle='#2c1a12';g.strokeText(c,0,0);g.fillStyle=cor;g.fillText(c,0,0);g.restore()}x+=w});g.restore()}
+
+const _TX={};let _TXn=[];
+function texDe(k,w,h,des){if(!_TX[k]){const c=document.createElement('canvas');c.width=w;c.height=h;des(c.getContext('2d'));const t=gl.createTexture();gl.activeTexture(gl.TEXTURE3);gl.bindTexture(gl.TEXTURE_2D,t);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,c);gl.generateMipmap(gl.TEXTURE_2D);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);gl.activeTexture(gl.TEXTURE0);_TX[k]=t;_TXn.push(k);if(_TXn.length>60){const v=_TXn.shift();gl.deleteTexture(_TX[v]);delete _TX[v]}}return _TX[k]}

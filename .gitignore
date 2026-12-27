@@ -3,3 +3,6 @@ __pycache__/
 *.pyc
 .env
 trabalho/
+oficina3d/cenas/_tiao.js
+canal3/public/oficina/
+canal3/public/voz/
