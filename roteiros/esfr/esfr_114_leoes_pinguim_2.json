@@ -1,0 +1,358 @@
+{
+ "formato": "batalha3d",
+ "tipo": "batalha",
+ "serie": "Batalha Impossível",
+ "canal": "esfr",
+ "voz": "Puck",
+ "clima": "locutor",
+ "ritmo": 1.08,
+ "tomadas": 3,
+ "ambiente": "savana",
+ "prazo_h": 24,
+ "inimigo": {
+  "bicho": "leao",
+  "na_tela": 10000
+ },
+ "heroi": {
+  "bicho": "pinguim_africano"
+ },
+ "textos": {
+  "bando": "PINGUINS",
+  "aliado": "PINGUIM",
+  "aliados": "PINGUINS"
+ },
+ "titulo": "10 mil leões contra 1 pinguim: parte 2",
+ "titulo_youtube": "10 MIL LEÕES vs 1 PINGUIM: o SUPER ZECA 🐧🚀 PARTE 2 #shorts",
+ "thumb_arte": "leoes_pinguim_2",
+ "thumb_texto": "PARTE 2|SUPER ZECA",
+ "legenda_post": "PARTE 2! O plano mais curtido por vocês foi... um super pinguim gigante com bazuca no olho. 🐧🚀❄️\n\nPlacar de verdade da parte 1, em pouco mais de 24 horas: 209 curtidas + 66 comentários (valem 2) + 131 inscritos novos no canal (valem 10) = 1.651 pinguins!\n\nO 2º plano mais curtido também aconteceu: 200 mil onças! AMIGAS ou INIMIGAS? 👇 O voto de vocês decide a PARTE 3.\n\n🔬 É real:\n• O maior pinguim conhecido, o Kumimanu fordycei, viveu na Nova Zelândia há mais de 55 milhões de anos e pesava cerca de 150 kg. (Universidade de Cambridge; Museu de História Natural de Londres, 2023)\n• Leão dorme até 20 horas por dia. (WWF)\n• Onça-pintada não vive na África: é das Américas.\n\nAnimação original feita em 3D. Nenhum bicho se machuca nesta batalha. #leao #pinguim #onca #batalha #parte2 #animacao #shorts #ese",
+ "thumb_cena": 6,
+ "thumb_momento": 0.55,
+ "thumb_plano": {
+  "plano": "super"
+ },
+ "thumb_titulo": [
+  {
+   "t": "PARTE 2",
+   "vs": 1,
+   "y": 190
+  },
+  {
+   "t": "SUPER",
+   "tam": 170,
+   "y": 320
+  },
+  {
+   "t": "PINGUIM!",
+   "am": 1,
+   "tam": 190,
+   "y": 490
+  }
+ ],
+ "cenas": [
+  {
+   "narracao": "As 24 horas acabaram. E os 10 mil leões chegaram!",
+   "plano": "cerco",
+   "atua": "brava",
+   "sem_legenda": true,
+   "titulo": [
+    {
+     "t": "10 MIL LEÕES",
+     "am": 1,
+     "tam": 130,
+     "quando": 0,
+     "y": 230
+    },
+    {
+     "t": "VS",
+     "vs": 1,
+     "quando": 0.35,
+     "y": 345
+    },
+    {
+     "t": "1 PINGUIM",
+     "tam": 130,
+     "quando": 0.6,
+     "y": 460
+    },
+    {
+     "t": "PARTE 2",
+     "vs": 1,
+     "quando": "chegaram",
+     "y": 590
+    }
+   ],
+   "sons": [
+    {
+     "som": "rugido",
+     "quando": "leões",
+     "vol": 0.7
+    }
+   ]
+  },
+  {
+   "narracao": "Mas o Zeca não tá mais sozinho. 209 curtidas, 66 comentários, 131 inscritos novos!",
+   "plano": "chegada",
+   "destaque": [
+    "curtidas",
+    "comentários",
+    "inscritos"
+   ],
+   "regras": [
+    {
+     "t": "♥ 209 CURTIDAS",
+     "n": 209,
+     "quando": "209"
+    },
+    {
+     "t": "✎ 66 COMENTÁRIOS x2",
+     "n": 132,
+     "quando": "66"
+    },
+    {
+     "t": "+ 131 INSCRITOS x10",
+     "n": 1310,
+     "quando": "131"
+    }
+   ],
+   "sons": [
+    {
+     "som": "festa",
+     "quando": "131",
+     "vol": 0.6
+    }
+   ]
+  },
+  {
+   "narracao": "Isso dá 1651 pinguins! E é número de verdade.",
+   "plano": "exercitos",
+   "destaque": [
+    "verdade"
+   ],
+   "conta": {
+    "n": 1651,
+    "sub": "PINGUINS",
+    "quando": "1651"
+   },
+   "sons": [
+    {
+     "som": "festa",
+     "quando": "pinguins",
+     "vol": 0.6
+    }
+   ]
+  },
+  {
+   "narracao": "E o plano mais curtido por vocês foi... juntar todo mundo num super pinguim gigante, com bazuca no olho!",
+   "plano": "heroi_frente",
+   "atua": "brava",
+   "destaque": [
+    "super",
+    "gigante",
+    "bazuca"
+   ],
+   "cartao": {
+    "de": "UM DE VOCÊS",
+    "t": "SUPER PINGUIM, BAZUCA NO OLHO!",
+    "quando": "foi",
+    "parte": 99
+   },
+   "sons": [
+    {
+     "som": "sino",
+     "quando": "foi",
+     "vol": 0.5
+    }
+   ]
+  },
+  {
+   "narracao": "E olha: pinguim gigante já existiu mesmo! Na Nova Zelândia, com uns 150 quilos.",
+   "plano": "antigo",
+   "surge": "gigante",
+   "destaque": [
+    "existiu",
+    "150"
+   ],
+   "fato": {
+    "t": "PINGUIM DE UNS 150 KG",
+    "quando": "existiu"
+   },
+   "sons": [
+    {
+     "som": "pancada",
+     "quando": "gigante",
+     "vol": 0.7
+    }
+   ]
+  },
+  {
+   "narracao": "Então os 1651 se juntaram num só, e viraram o...",
+   "plano": "fusao",
+   "junta": "1651",
+   "vira": "viraram",
+   "pausa_extra": 0.5,
+   "destaque": [
+    "juntaram"
+   ],
+   "sons": [
+    {
+     "som": "vento",
+     "quando": "1651",
+     "vol": 0.6
+    },
+    {
+     "som": "explosao",
+     "quando": "viraram",
+     "vol": 0.9
+    }
+   ]
+  },
+  {
+   "narracao": "Super Zeca!",
+   "plano": "super",
+   "sem_legenda": true,
+   "pausa_extra": 1.0,
+   "titulo": [
+    {
+     "t": "SUPER",
+     "tam": 190,
+     "quando": "Super",
+     "y": 260
+    },
+    {
+     "t": "ZECA!",
+     "am": 1,
+     "tam": 230,
+     "quando": "Zeca",
+     "y": 450
+    }
+   ],
+   "sons": [
+    {
+     "som": "zurro",
+     "quando": "Zeca",
+     "vol": 0.9
+    }
+   ]
+  },
+  {
+   "narracao": "E a bazuca? Só atira bola de neve. Fogo!",
+   "plano": "canhao",
+   "lanca": "Fogo",
+   "pausa_extra": 3.0,
+   "destaque": [
+    "neve",
+    "fogo"
+   ],
+   "sons": [
+    {
+     "som": "assobio",
+     "quando": "Fogo",
+     "vol": 0.7
+    },
+    {
+     "som": "explosao",
+     "quando": "Fogo",
+     "vol": 0.7
+    },
+    {
+     "som": "festa",
+     "quando": 4.6,
+     "vol": 0.5
+    }
+   ]
+  },
+  {
+   "narracao": "Os leões nunca tinham visto neve. Amaram! E leão dorme até 20 horas por dia. No fresquinho, então...",
+   "plano": "neve_leoes",
+   "dorme": "fresquinho",
+   "pausa_extra": 0.9,
+   "destaque": [
+    "amaram",
+    "20",
+    "fresquinho"
+   ],
+   "sons": [
+    {
+     "som": "festa",
+     "quando": "Amaram",
+     "vol": 0.7
+    }
+   ]
+  },
+  {
+   "narracao": "Dez mil leões dormindo. O Zeca venceu!",
+   "plano": "neve_leoes",
+   "dorme": 0,
+   "titulo": [
+    {
+     "t": "VITÓRIA!",
+     "am": 1,
+     "tam": 200,
+     "quando": "venceu",
+     "y": 300
+    }
+   ],
+   "sons": [
+    {
+     "som": "festa",
+     "quando": "venceu",
+     "vol": 0.8
+    }
+   ]
+  },
+  {
+   "narracao": "Só que o segundo plano mais curtido também aconteceu. 200 mil onças!",
+   "plano": "oncas",
+   "surge": "onças",
+   "pausa_extra": 0.8,
+   "destaque": [
+    "segundo",
+    "200",
+    "onças"
+   ],
+   "sons": [
+    {
+     "som": "pancada",
+     "quando": "200",
+     "vol": 1.0
+    },
+    {
+     "som": "rugido",
+     "quando": "onças",
+     "vol": 0.9
+    }
+   ]
+  },
+  {
+   "narracao": "Onça nem mora na África! Elas vieram como amigas, ou como inimigas? Vocês decidem a parte 3!",
+   "plano": "oncas",
+   "surge": -2,
+   "perto": 1,
+   "destaque": [
+    "amigas",
+    "inimigas",
+    "decidem"
+   ],
+   "baloes": [
+    {
+     "t": "AMIGAS!",
+     "quando": "amigas"
+    },
+    {
+     "t": "INIMIGAS!",
+     "quando": "inimigas"
+    }
+   ],
+   "faixa": "AMIGAS OU INIMIGAS?",
+   "faixa_y": 250,
+   "sons": [
+    {
+     "som": "rosnado",
+     "quando": "inimigas",
+     "vol": 0.6
+    }
+   ]
+  }
+ ]
+}

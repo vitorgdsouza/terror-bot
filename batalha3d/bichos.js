@@ -41,7 +41,7 @@ const BICHOS={
   const pl=o.pata||l*.3,pa=o.patac||c;
   [[1,-1,1],[2,1,1],[3,-1,-1],[4,1,-1]].forEach(([k,s,f])=>{const x=s*(l*.5-pl*.5),z=f*cp*.36;m.pivo(k,x,ap+.1,z);
    m.cx(x,ap*.72+.1,z,pl*1.18,ap*.62,pl*(f<0?1.5:1.3),c,k).cx(x,ap*.3,z,pl,ap*.6,pl*1.05,pa,k).cx(x,.1,z+.07,pl*1.16,.2,pl*1.4,e,k);
-   if(!lod){if(E==='urso'||E==='leao'||E==='lobo')for(const d of[-.3,0,.3])m.cx(x+d*pl,.07,z+.07+pl*.76,pl*.16,.1,pl*(E==='urso'?.34:.16),E==='urso'?'#e9dcc4':'#3a2c24',k,null,0);
+   if(!lod){if(E==='urso'||E==='leao'||E==='onca'||E==='lobo')for(const d of[-.3,0,.3])m.cx(x+d*pl,.07,z+.07+pl*.76,pl*.16,.1,pl*(E==='urso'?.34:.16),E==='urso'?'#e9dcc4':'#3a2c24',k,null,0);
     if(E==='elefante')for(const d of[-.32,0,.32])m.cx(x+d*pl,.12,z+.08+pl*.7,pl*.24,.16,.06,'#d8d2c6',k,null,0);
     if(E==='touro'||E==='bode')m.cx(x,.08,z+.07+pl*.7,.05,.17,.06,'#0e0b0d',k,null,0)}});
   m.pivo(5,0,hy-.2,hz-.2).pivo(6,0,hy-.18*hc,hz+.3*hc).pivo(7,0,ap+ac*.8,-cp/2).pivo(10,0,hy+hc*.5,hz+.2).pivo(11,0,hy+.3*hc,hz+.3*hc);
@@ -64,12 +64,12 @@ const BICHOS={
    for(const s of[-1,1]){for(const[x,y,w,h]of[[.68,.16,.5,1.1],[1.0,.2,.42,1.24],[1.3,.28,.3,.9],[.9,-.5,.4,.3]])m.cx(s*x*hc,hy+y*hc,hz-.1-x*.1*hc,w*hc,h*hc,.12,x>1.2?e:c,5);m.cx(s*.98*hc,hy+.16*hc,hz-.08,.56*hc,.8*hc,.06,'#a08a88',5);
     m.cx(s*.34*hc,hy-.36*hc,hz+.6*hc,.14*hc,.36*hc,.15*hc,'#fff6e0',5,null,0).cx(s*.36*hc,hy-.56*hc,hz+.74*hc,.12*hc,.14*hc,.36*hc,'#fff6e0',5,null,0).cx(s*.36*hc,hy-.5*hc,hz+.94*hc,.09*hc,.14*hc,.16*hc,'#fff6e0',5,null,0)}}
   else{
-   const T={urso:[.52,.36,.4,-.14],leao:[.56,.38,.36,-.12],lobo:[.36,.28,.66,-.12],bode:[.42,.4,.5,-.16],touro:[.62,.46,.5,-.24]}[E]||[.55,.38,o.focinho||.5,-.1],[fw,fh,fl,fy]=T,f=fl*hc,mz=F+f/2-.02,my=hy+fy*hc,foc=o.foc||b;
+   const T={urso:[.52,.36,.4,-.14],leao:[.56,.38,.36,-.12],lobo:[.36,.28,.66,-.12],bode:[.42,.4,.5,-.16],touro:[.62,.46,.5,-.24],onca:[.54,.38,.32,-.14]}[E]||[.55,.38,o.focinho||.5,-.1],[fw,fh,fl,fy]=T,f=fl*hc,mz=F+f/2-.02,my=hy+fy*hc,foc=o.foc||b;
    m.cx(0,my,mz,fw*hc,fh*hc,f,foc,5);m.cx(0,my-fh*.5*hc,mz-.08*hc,fw*.72*hc,.16*hc,f*.7,'#6a2428',5);if(E!=='touro')m.cx(0,my+fh*.42*hc,mz-.06*hc,fw*.6*hc,fh*.4*hc,f*.9,c,5);
    m.cx(0,my-fh*.6*hc,mz-.05*hc,fw*.84*hc,.18*hc,f*.88,E==='leao'?'#f7f0e2':E==='lobo'?'#efeade':e,6);
    const ny=my+(E==='touro'?.02:fh*.36)*hc;if(E==='touro'){m.cx(0,ny,F+f,.56*hc,.3*hc,.08,o.nariz||'#4a4148',5,null,0);for(const s of[-1,1])m.cx(s*.15*hc,ny+.02*hc,F+f+.04,.12*hc,.1*hc,.04,'#120d10',5,null,0)}
    else{m.cx(0,ny,F+f-.01,(E==='urso'?.28:E==='lobo'?.24:E==='bode'?.16:.26)*hc,(E==='bode'?.08:.17)*hc,.1,E==='leao'?'#6b3a34':'#1d161c',5,null,0);if(!lod)m.cx(0,ny-.17*hc,F+f+.005,.03*hc,.16*hc,.03,'#2a1c1c',5,null,0)}
-   if(!lod&&(E==='leao'||E==='lobo'||!E))for(const s of[-1,1])m.cx(s*fw*.34*hc,my-fh*.56*hc,F+f*.86,.07*hc,.15*hc,.07*hc,'#fffdf2',5,null,0);
+   if(!lod&&(E==='leao'||E==='lobo'||E==='onca'||!E))for(const s of[-1,1])m.cx(s*fw*.34*hc,my-fh*.56*hc,F+f*.86,.07*hc,.15*hc,.07*hc,'#fffdf2',5,null,0);
    if(!lod&&E==='urso')for(const s of[-1,1])m.cx(s*fw*.3*hc,my-fh*.5*hc,F+f*.7,.06*hc,.12*hc,.06*hc,'#fffdf2',6,null,0);
    if(E==='urso')for(const s of[-1,1]){m.cx(s*.44*hc,hy+.55*hc,hz+.02,.34*hc,.26*hc,.16*hc,c,5).cx(s*.44*hc,hy+.58*hc,hz+.02,.24*hc,.34*hc,.15*hc,c,5);if(!lod)m.cx(s*.44*hc,hy+.55*hc,hz+.11,.17*hc,.17*hc,.03,'#8f6a49',5)}
    if(E==='lobo'){for(const s of[-1,1]){m.cx(s*.32*hc,hy+.58*hc,hz,.3*hc,.22*hc,.16*hc,c,5).cx(s*.33*hc,hy+.76*hc,hz,.2*hc,.2*hc,.14*hc,c,5).cx(s*.34*hc,hy+.92*hc,hz,.1*hc,.16*hc,.12*hc,e,5);if(!lod)m.cx(s*.32*hc,hy+.64*hc,hz+.09,.14*hc,.26*hc,.02,'#d8c3b0',5);m.cx(s*.44*hc,hy-.14*hc,hz+.22,.2*hc,.42*hc,.56*hc,'#efeade',5)}m.cx(0,hy+.36*hc,F-.02,.2*hc,.34*hc,.06,e,5)}
@@ -78,8 +78,13 @@ const BICHOS={
    if(E==='touro')m.cx(0,hy+.52*hc,hz+.06,.42*hc,.16*hc,.5*hc,e,5);
    if(!E)for(const s of[-1,1])m.cx(s*.34*hc,hy+.58*hc,hz,.26*hc,(o.orelha||.28)*hc,.14*hc,e,5);
   }
+  if(E==='onca'){const pt='#2a1a12',dn='#b9782a';for(const s of[-1,1]){m.cx(s*.42*hc,hy+.52*hc,hz+.02,.28*hc,.24*hc,.14*hc,c,5).cx(s*.42*hc,hy+.55*hc,hz-.03,.3*hc,.22*hc,.1*hc,pt,5);m.cx(s*.46*hc,hy-.22*hc,hz+.3*hc,.2*hc,.34*hc,.5*hc,'#f4ead6',5);
+    const X=s*(l*.5+.012);for(let i=0;i<5;i++)for(let j=0;j<3;j++){const z=(i-2)*cp*.2+(j%2)*cp*.09,y=ap+ac*(.26+j*.26);if(lod&&(i+j)%2)continue;m.cx(X,y,z,.03,ac*.2,cp*.135,pt).cx(X+s*.006,y,z,.03,ac*.115,cp*.08,dn);if(!lod)m.cx(X+s*.012,y,z,.03,ac*.04,cp*.026,pt)}
+    if(!lod)for(const[a,b,z]of[[.2,.42,.0],[.34,.36,-.1],[.12,.46,-.2],[.4,.1,.12]])m.cx(s*a*hc,hy+b*hc,F+z*hc-.03,.08*hc,.07*hc,.07,pt,5);if(!lod)for(const k of[1,2,3,4])for(const y of[.3,.55])if((k%2?-1:1)===s)m.cx(s*(l*.5-pl*.5)+s*pl*.6,ap*y+.1,(k<3?1:-1)*cp*.36,.04,.1,.14,pt,k)}
+   for(let i=0;i<5;i++)for(const s of[-1,1])m.cx(s*l*.2,ap+ac+.012,(i-2)*cp*.19+(s>0?.1:0),l*.2,.03,cp*.1,pt).cx(s*l*.2,ap+ac+.018,(i-2)*cp*.19+(s>0?.1:0),l*.11,.03,cp*.05,dn);
+   for(let i=0;i<5;i++)m.cx(0,ap+ac*.72-i*.2,-cp/2-.12-Math.sin(i*.7)*.28,.17,.22,.17,i%2?pt:c,7)}
   // rabo de cada um
-  if(E==='urso')m.cx(0,ap+ac*.72,-cp/2-.12,.26,.24,.22,c,7);
+  if(E==='onca');else if(E==='urso')m.cx(0,ap+ac*.72,-cp/2-.12,.26,.24,.22,c,7);
   else if(E==='lobo')m.cx(0,ap+ac*.62,-cp/2-.18,.24,.3,.4,c,7,[-.6]).cx(0,ap+ac*.3,-cp/2-.36,.32,.62,.34,c,7,[-.15]).cx(0,ap-.08,-cp/2-.4,.22,.3,.24,'#2b2a30',7);
   else if(E==='bode')m.cx(0,ap+ac*.95,-cp/2-.1,.2,.4,.16,c,7,[-.5]).cx(0,ap+ac*1.22,-cp/2-.22,.24,.24,.16,'#fff',7,[-.5]);
   else{m.cx(0,ap+ac*.72,-cp/2-.1,.13,.13,.34,c,7,[.7]).cx(0,ap+ac*.3,-cp/2-.25,.11,ac*.8,.11,c,7).cx(0,ap-.12,-cp/2-.25,.24,.34,.22,E==='leao'?'#3a2115':e,7)}
@@ -113,6 +118,7 @@ const BICHOS={
   else m.cx(0,1.7,.3,.4,.24,.05,B,5);
   const b2=AF?'#4a4a55':bk;m.cx(0,1.76,.48,.2,.17,.3,b2,5).cx(0,1.75,.62,.17,.15,.1,AF?'#d5d2cc':b2,5,null,0).cx(0,1.74,.72,.14,.13,.14,b2,5).cx(0,1.68,.79,.09,.11,.07,b2,5).cx(0,1.65,.46,.16,.06,.28,'#2b2b33',6);
   if(!lod)m.olhos(.185,1.88,.3,.105,AF?R:P);else for(const s of[-1,1])m.cx(s*.165,1.87,.36,.13,.13,.03,'#fff',5,null,0).cx(s*.16,1.86,.385,.07,.08,.03,'#0c0b10',5,null,0);
+  if(o.bazuca){const z0=.42;for(const[z,w,c]of[[.0,.30,'#e8872b'],[.24,.25,'#f3efe4'],[.48,.25,'#e8872b'],[.72,.33,'#c9d3dd']])m.cx(.2,1.9,z0+z,w,w,.24,c,5);m.cx(.2,1.9,z0+.845,.21,.21,.02,'#16202c',5,null,0).cx(.2,2.1,z0+.2,.1,.12,.2,'#4a5563',5);m.cx(0,2.0,-.02,.76,.09,.7,'#4a5563',5)} // canhão de neve no olho (parte 2, plano de um inscrito)
   if(boia)for(let i=0;i<12;i++){const a=i/12*6.283;m.cx(Math.sin(a)*.74,.62,Math.cos(a)*.66,.44,.28,.28,i%2?'#ffffff':'#f0304a',0,[0,a])}
   m.alt=2.15;m.passo=11;m.esp=1.7;return m.fim()},
 
@@ -173,7 +179,7 @@ const BICHOS={
 const ELENCO={
  trex:['trex',{}],raptor:['trex',{cor:'#3f8f5b',cor2:'#e9d24a'}],
  galinha:['ave',{}],pato:['pato',{}],pinguim:['pinguim',{africano:0,bico:'#f0912c'}],corvo:['ave',{cor:'#25232f',cor2:'#3a3648',crista:'#25232f',pe:'#444'}],
- leao:['quadrupede',{esp:'leao',cor:'#d9a45a',cor2:'#c48f48',barriga:'#ecd2a0',foc:'#f0d9ad',larg:1.05,comp:2.4,corpo:1.0,cab:1.05,pescoco:.3}],urso:['quadrupede',{esp:'urso',cor:'#7a4a2b',cor2:'#4a2c1a',patac:'#5f3820',foc:'#c79a6b',larg:1.55,comp:2.5,corpo:1.35,cab:1.2,perna:.85,pata:.5,pescoco:.1}],lobo:['quadrupede',{esp:'lobo',cor:'#8a8478',cor2:'#4b4844',barriga:'#d9d2c2',foc:'#efeade',patac:'#c9a672',larg:.78,comp:2.1,corpo:.85,perna:1.15,cab:.95,pata:.24,pescoco:.35}],
+ leao:['quadrupede',{esp:'leao',cor:'#d9a45a',cor2:'#c48f48',barriga:'#ecd2a0',foc:'#f0d9ad',larg:1.05,comp:2.4,corpo:1.0,cab:1.05,pescoco:.3}],onca:['quadrupede',{esp:'onca',cor:'#dd9a3a',cor2:'#c98a34',barriga:'#f4ead6',foc:'#f4ead6',larg:1.2,comp:2.2,perna:.85,corpo:1.0,cab:1.08,pescoco:.2,pata:.36}],urso:['quadrupede',{esp:'urso',cor:'#7a4a2b',cor2:'#4a2c1a',patac:'#5f3820',foc:'#c79a6b',larg:1.55,comp:2.5,corpo:1.35,cab:1.2,perna:.85,pata:.5,pescoco:.1}],lobo:['quadrupede',{esp:'lobo',cor:'#8a8478',cor2:'#4b4844',barriga:'#d9d2c2',foc:'#efeade',patac:'#c9a672',larg:.78,comp:2.1,corpo:.85,perna:1.15,cab:.95,pata:.24,pescoco:.35}],
  elefante:['quadrupede',{esp:'elefante',cor:'#8d8780',cor2:'#77716b',larg:2.4,comp:3.6,perna:1.6,corpo:2.2,cab:1.8,olho:.12,pata:.78}],touro:['quadrupede',{esp:'touro',cor:'#2c2528',cor2:'#161114',foc:'#3a3135',larg:1.45,comp:2.8,corpo:1.45,cab:1.1,perna:.95,pata:.36,pescoco:.0,palp:'#1b1518'}],bode:['quadrupede',{esp:'bode',cor:'#b5673a',cor2:'#2a2320',patac:'#f0e8da',foc:'#f4ede0',barriga:'#f4ede0',larg:.85,comp:1.8,cab:.9,pata:.2,pescoco:.5,barba:'#efe6d6'}],bode_cachecol:['quadrupede',{esp:'bode',cor:'#e6dccb',cor2:'#4a4038',foc:'#f7f1e6',larg:.85,comp:1.8,cab:.9,pata:.2,pescoco:.5,barba:'#cfc3ae',cachecol:['#2f9a52','#f5c83a']}],preguica:['preguica',{}],preguica_oculos:['preguica',{oculos:'#ff5fa2'}],megaterio:['preguica',{gigante:1,cor:'#80654a',cor2:'#573f2b',rosto:'#d3b98f',mascara:'#3a281c',musgo:'#6f7a44'}],
  formiga:['formiga',{}],ovo:['ovo',{}],bolaneve:['bolaneve',{}],bloco:['bloco',{}],gelo:['gelo',{}],poca:['poca',{}],pinguim_africano:['pinguim',{chapeu:'boia'}],bomba:['bomba',{}],ovopodre:['ovo',{cor:'#c2c65e',cor2:'#6d8a22'}]
 };
