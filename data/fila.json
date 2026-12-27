@@ -1,5 +1,14 @@
 {
- "itens": [],
+ "itens": [
+  {
+   "run_id": "52121430817",
+   "roteiro": "terror3d/elevador/roteiro.json",
+   "titulo": "O elevador: não olhe pra trás",
+   "titulo_youtube": "Se o elevador abrir no 7º... NÃO olhe pra trás 🛗 #shorts",
+   "legenda": "Esse prédio não tem 7º andar. Se a porta abrir lá, só existem duas regras: não saia... e não olhe pra trás. 🛗\n\nVocê teria olhado? 👇\n\nAnimação 3D original do Você Escaparia?. Voz criada com inteligência artificial. #terror #elevador #analoghorror #voceescaparia #animacao3d #shorts",
+   "tipo": "protocolo"
+  }
+ ],
  "postados": [
   {
    "run_id": "44233575763",
