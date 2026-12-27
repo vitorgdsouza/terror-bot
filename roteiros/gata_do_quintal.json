@@ -103,7 +103,7 @@
         "palavra": "Chamei"
       },
       "ambiente": "night window wind outside",
-      "legenda_y": 0.2
+      "legenda_y": 0.32
     },
     {
       "narracao": "Parada na chuva, olhando o mato.",
@@ -193,7 +193,7 @@
         "palavra": "Calada"
       },
       "ambiente": "night window wind outside",
-      "legenda_y": 0.2
+      "legenda_y": 0.32
     },
     {
       "narracao": "A Nina travou entre as duas vozes.",
@@ -324,7 +324,7 @@
         "palavra": "pote"
       },
       "ambiente": "night window wind outside",
-      "legenda_y": 0.2
+      "legenda_y": 0.32
     },
     {
       "narracao": "Ela entrou correndo. Encharcada.",
@@ -332,7 +332,7 @@
       "personagem": null,
       "gato": {
         "acao": "correndo",
-        "posicao": "esquerda",
+        "posicao": "centro",
         "tamanho": "medio"
       },
       "camera": "zoom_in",
@@ -369,7 +369,7 @@
       "cenario": "janela",
       "personagem": null,
       "camera": "zoom_in",
-      "efeito": "relampago",
+      "efeito": "chuva",
       "texto_tela": "02:16",
       "hora_fita": [
         2,
