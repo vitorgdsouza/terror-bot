@@ -72,6 +72,8 @@ Também não usa os números do canal 2 nas decisões do terror. O contrário ta
   - **PROIBIDO repetir o assunto "o gato/cachorro estranhou e a fita mostrou".** De 9 a 27/12 quase todos os títulos foram esse, e as fitas caíram de ~1.000 para menos de 50 views. No máximo 1 vídeo com bicho a cada 7. Nenhum tema, lugar ou formato de título se repete em 7 dias.
   - **PROIBIDO vídeo parado:** imagem fixa com texto trocando não passa no Revisor.
   - **O padrão novo são as animações próprias em 3D** (`terror3d/`, leia `terror3d/LEIA.md`): primeira pessoa, câmera que anda, cenário e criatura na mesma luz.
+  - **APROVADO pelo Vitor (27/12, sobre "O elevador"): "Gostei bastante... se você seguir nesse modelo aí, vai dar bom... mantém a qualidade".** O modelo do canal agora é este: 3D próprio, primeira pessoa, uma regra escrita que o final quebra, um único susto. Segue autônomo: ele não tem tempo de olhar vídeo por vídeo, então a conferência antes de publicar tem que ser mais dura, não mais leve.
+  - Próximos filmes, um de cada vez, cada um com lugar, criatura e regra próprios: 1) O olho mágico, 2) O banco de trás, 3) A babá eletrônica. Os seis vídeos em `guardados` (data/fila.json) não voltam para a fila.
   - O Revisor reprova sem dó o que quebrar esta lei. É melhor uma faixa vazia do que um vídeo desleixado.
 - **Voz:** Enceladus (Gemini). Estilos: suspense e calma para histórias, alerta para protocolos. A voz não pode "bugar" palavras. O sistema grava até 3 tomadas e corta no silêncio. Se a nota da tomada ficar abaixo de 90%, refaça.
 - **Animação:**
