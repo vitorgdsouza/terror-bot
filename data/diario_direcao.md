@@ -1716,3 +1716,13 @@
 - **Mesa do Gerente:** 4 linhas novas no Histórico.
 - **Ressalvas:** o Pele repete o susto de 26/12 na Fita dos Fogos; a Fogão vai com o anúncio do Banheiro num dia de Quarto de Hóspedes. Ninguém ouviu os MP4.
 - **Para a rodada das 07h23 de amanhã:** 1) **antes de tudo**, refazer a Gata do quintal (`refazer-video.yml -f roteiro=roteiros/gata_do_quintal.json`; a cota do Gemini zera ~08h UTC), conferir "Voz Enceladus" no log e a Nina visível na sala, e pôr na fila para qua 18h47 (última refação; se falhar, plano B: um protocolo com gato, mas o cartão da Farmácia anuncia a Gata); 2) agendar a tarde com `-f turno=tarde` (Mudança); 3) produzir **qui 31/12** (isca + protocolo).
+
+## 27/12 (10h53): rodada de produção (Revisor + Publicador)
+- **Contexto:** às 10h46 entrou a **LEI DE 27/12** do Vitor (DIRECAO.md, seção 3): proibido figura plana colada, proibido repetir "o bicho estranhou e a fita mostrou" (no máximo 1 vídeo com bicho a cada 7), proibido vídeo parado; o padrão novo é 3D (`terror3d/`). Os 6 itens da fila foram para `guardados`. **Fila de terror: vazia.**
+- **Revisor:** único item "renderizado" sem vídeo: nº 121, A gata do quintal (run 52100189265). **Reprovado** (decidir 121 refazer, run 52118739563): menino de cabeça quadrada e gata colados como figura plana; tema de gato repetido (os últimos 7 posts têm bicho); e esse run já tinha saído com a voz reserva Edge. Não re-renderizei: o defeito é o formato e o tema, não um ajuste; outro render no motor 2D quebraria a lei de novo.
+- **Renders:** nada rodando no `refazer-video.yml` para o terror (os runs recentes são do outro canal). O nº 29 (longo) segue "renderizando" só no registro.
+- **Publicador:** nada passou, nada entrou na fila. Nenhum roteiro "pendente" ou "aprovado" sem render.
+- **3D:** `terror3d/` tem o motor do Elevador (`cena.c`) e as falas, mas ainda não há `LEIA.md` nem workflow de render de vídeo; não mexi (está em construção na conversa com o Vitor).
+- **Mesa do Gerente:** sem mudança (nada novo entrou na fila).
+- **Telegram:** avisado o Vitor (fila vazia, 121 reprovado).
+- **Para a rodada das 07h23 de amanhã:** não produzir no motor 2D com figuras coladas; Roteirista refaz o nº 121 com tema novo, sem bicho, de preferência no 3D assim que houver render; ver se o Vitor quer faixa vazia até lá.
