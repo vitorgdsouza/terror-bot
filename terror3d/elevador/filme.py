@@ -44,7 +44,7 @@ def num(t):
 
 def par(t):
     r = lambda k, f: math.sin(t * f + k * 1.7) * .6 + math.sin(t * f * 2.3 + k) * .4
-    q = dict(t=t, cx=.012 * r(1, 1.7), cy=1.55 + .01 * r(2, 1.9), cz=-1.22, yaw=.016 * r(3, 1.3), pitch=.03 + .012 * r(4, 1.5), roll=.012 * r(5, 1.1), fov=1.32, porta=porta(t), luzCab=1 + .04 * r(6, 9), luzCor=1, tom=0, fz=11, fgira=3.1416, fpose=0, fvis=0, espelho=0, trasAqui=0, num=num(t), bola=-9, apaga=0, face=0, grao=.055, placaN=num(t))
+    q = dict(t=t, cx=.012 * r(1, 1.7), cy=1.55 + .01 * r(2, 1.9), cz=-1.22, yaw=.016 * r(3, 1.3), pitch=.03 + .012 * r(4, 1.5), roll=.012 * r(5, 1.1), fov=1.32, porta=porta(t), luzCab=1 + .04 * r(6, 9), luzCor=1, tom=0, fz=11, fgira=3.1416, fpose=0, fvis=0, espelho=0, trasAqui=0, num=num(t), bola=-9, apaga=0, face=0, grao=.045, placaN=num(t))
     sac = math.exp(-abs(t - (A3 - .45)) * 9) + math.exp(-abs(t - (A5 - .3)) * 9) + math.exp(-abs(t - (A6 - .45)) * 9) + math.exp(-abs(t - (S("n5") - .3)) * 6) * 2; q["cy"] += .02 * sac * math.sin(t * 60); q["pitch"] += .01 * sac * math.sin(t * 47)
     if t < A3 - .75:  # o aviso, bem de perto, e depois a câmera desliza até a porta
         u = su((t - E("n1") - .25) / .85); q.update(cx=mix(-.56, q["cx"], u), cz=mix(-.74 + .05 * t / 3, q["cz"], u), yaw=mix(-.40, q["yaw"], u), cy=mix(1.5, q["cy"], u), fov=mix(1.0, 1.32, u), pitch=mix(-.045, .1, u), luzCab=.35 if int(t * 13) in (9, 11, 12) else 1)
@@ -88,6 +88,7 @@ def legenda(im, t):
         return
     for id_, _, _, _ in F:
         x = X[id_]
+        if id_ == 'n7': continue   # aqui quem conta é a imagem; depois do aviso (n8) o narrador se cala de propósito
         if not (x["t"] - .02 <= t < x["t"] + x["d"] + .25): continue
         bl = []; b = []
         for k, (w, _) in enumerate(x["w"]):
@@ -134,14 +135,23 @@ def som(arq):
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "f32le", "-ar", str(SR), "-ac", "1", "-i", "-", "-af", "loudnorm=I=-15:TP=-1.5:LRA=11", "-ar", "44100", str(arq)], input=m.astype(np.float32).tobytes(), check=True)
 
 
+def thumb(arq):
+    global W, H
+    W, H = 1080, 1920; global par, legenda; q0 = par(1.); q0.update(porta=1, cz=2.0, cx=.16, cy=1.42, yaw=-3.02, pitch=.0, roll=-.03, fov=1.02, trasAqui=2, luzCab=1, luzCor=.35, num=7, placaN=7, grao=.03, _preto=False)
+    par = lambda t: q0; legenda = lambda im, t: None; im = next(quadros([1.])); d = ImageDraw.Draw(im)
+    for tx, y, z, c in (("NÃO OLHE", 1490, 176, "#fff8e6"), ("PRA TRÁS", 1665, 184, "#ff3a2e")): d.text((540, y), tx, font=fn(z), fill=c, stroke_width=18, stroke_fill="#0a0a0c", anchor="mm")
+    im.save(arq, quality=92)
+
+
 if __name__ == "__main__":
     print("duração", round(D, 2), {k: round(v, 2) for k, v in dict(A3=A3, F3=F3, A5=A5, F5=F5, A6=A6, F6=F6, A7=A7, F7=F7, A9=A9, COR=COR, OLHA=OLHA, VIRA=VIRA, APAG=APAG, CARA=CARA, PRETO=PRETO).items()})
-    if sys.argv[1] == "folha":
+    if sys.argv[1] == "thumb": thumb(sys.argv[2])
+    elif sys.argv[1] == "folha":
         n = int(sys.argv[3]) if len(sys.argv) > 3 else 48; ts = [float(x) for x in sys.argv[4:]] or [D * (i + .5) / n for i in range(n)]; c = 12; S_ = Image.new("RGB", (c * 180, -(-len(ts) // c) * 320))
         for i, im in enumerate(quadros(ts)): S_.paste(im.resize((180, 320), Image.LANCZOS), (i % c * 180, i // c * 320))
         S_.save(sys.argv[2], quality=90)
     else:
         w = Path(tempfile.mkdtemp()) / "a.wav"; som(w); n = int(D * FPS)
-        ff = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", "1080x1920", "-r", str(FPS), "-i", "-", "-i", str(w), "-c:v", "libx264", "-preset", "veryfast", "-crf", "19", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", "-shortest", "-movflags", "+faststart", sys.argv[2]], stdin=subprocess.PIPE)
+        ff = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", "1080x1920", "-r", str(FPS), "-i", "-", "-i", str(w), "-c:v", "libx264", "-preset", "veryfast", "-crf", "24", "-maxrate", "9M", "-bufsize", "18M", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", "-shortest", "-movflags", "+faststart", sys.argv[2]], stdin=subprocess.PIPE)
         for im in quadros([i / FPS for i in range(n)]): ff.stdin.write(im.tobytes())
         ff.stdin.close(); ff.wait()

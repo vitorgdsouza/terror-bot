@@ -1,37 +1,4 @@
 {
- "n1": {
-  "personagem": "narrador",
-  "texto": "Esse prédio não tem sétimo andar.",
-  "ouvido": "E esse prédio não tem",
-  "nota": 0.73,
-  "palavras": [
-   {
-    "t": "E",
-    "i": 0.0,
-    "f": 0.26
-   },
-   {
-    "t": "esse",
-    "i": 0.26,
-    "f": 0.36
-   },
-   {
-    "t": "prédio",
-    "i": 0.36,
-    "f": 0.68
-   },
-   {
-    "t": "não",
-    "i": 0.68,
-    "f": 0.84
-   },
-   {
-    "t": "tem",
-    "i": 0.84,
-    "f": 1.06
-   }
-  ]
- },
  "n2": {
   "personagem": "narrador",
   "texto": "Terceiro andar. Tudo normal.",
