@@ -1726,3 +1726,7 @@
 - **Mesa do Gerente:** sem mudança (nada novo entrou na fila).
 - **Telegram:** avisado o Vitor (fila vazia, 121 reprovado).
 - **Para a rodada das 07h23 de amanhã:** não produzir no motor 2D com figuras coladas; Roteirista refaz o nº 121 com tema novo, sem bicho, de preferência no 3D assim que houver render; ver se o Vitor quer faixa vazia até lá.
+
+## 27/12 (11h40): conferência do Publicador (manhã)
+- Cron das 11h31 sem item: a fila não tem isca (as 6 antigas estão em `guardados` pela lei de 27/12) e não há vídeo pendente em `aprovacoes.json`. **Faixa das 11h47 vazia.** Não mandei outro tipo no lugar.
+- Avisado o Vitor (push + Telegram, run 52124424464). Tarde: Quarto de Hóspedes já agendado para 18h47; o Elevador 3D (protocolo) fica na fila.
