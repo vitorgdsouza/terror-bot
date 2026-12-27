@@ -1,9 +1,9 @@
 """Render por cena, para qualquer filme do terror3d. No filme.py: CENAS = [("nome", início em s), ...] e
     from cenas import render; render(globals(), saida_mp4, pasta_das_cenas)
 Cada cena vira um arquivo próprio (com o som dela); o vídeo final é a junção, sem recomprimir a imagem.
-Roda uma cena por núcleo, e cada motor usa todos: ninguém fica parado, nem no fim da fila.
+Uma cena por vez, com TODOS os núcleos nela: medido em 27/12 (medir.py), rodar várias juntas não ganha nada e em 2 núcleos perde.
 Cena que não mudou não é refeita (a marca fica no .chave ao lado)."""
-import hashlib, inspect, multiprocessing as mp, os, subprocess, sys, tempfile, time
+import hashlib, inspect, os, subprocess, sys, tempfile, time
 from pathlib import Path
 
 VIDEO = "-c:v libx264 -preset veryfast -crf 24 -maxrate 9M -bufsize 18M -pix_fmt yuv420p".split()
@@ -39,11 +39,9 @@ def render(g, saida, pasta):
     fazer = [c for c in todas if not (c[4].exists() and marca(c).exists() and marca(c).read_text() == ch[c[0]])]
     print(f"{len(todas)} cenas, {total} quadros, {nuc} núcleos; a fazer: {len(fazer)}", flush=True)
     if fazer:
-        os.environ.update(OMP_NUM_THREADS=str(nuc), OMP_WAIT_POLICY="passive"); g["motor"]()   # compila uma vez só, antes de dividir
-        por = {c[0]: c for c in fazer}
-        with mp.get_context("fork").Pool(min(nuc, len(fazer))) as p:
-            for n, nome, q, s in p.imap_unordered(_cena, sorted(fazer, key=lambda c: c[2] - c[3]), chunksize=1):
-                marca(por[n]).write_text(ch[n]); print(f"  cena {n:02d} {nome}: {q} quadros em {s:.0f}s", flush=True)
+        os.environ.update(OMP_NUM_THREADS=str(nuc)); g["motor"]()   # compila uma vez só, antes de dividir
+        for c in fazer:
+            n, nome, q, s = _cena(c); marca(c).write_text(ch[n]); print(f"  cena {n:02d} {nome}: {q} quadros em {s:.0f}s", flush=True)
     with tempfile.TemporaryDirectory() as d:
         wav = Path(d) / "a.wav"; g["som"](wav); lista = Path(d) / "l.txt"; lista.write_text("".join(f"file '{c[4].resolve()}'\n" for c in todas))
         for c in todas: _ff("-i", c[4], "-ss", c[2] / fps, "-t", (c[3] - c[2]) / fps, "-i", wav, "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", pasta / c[4].name)
