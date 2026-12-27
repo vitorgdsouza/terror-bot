@@ -1730,3 +1730,12 @@
 ## 27/12 (11h40): conferência do Publicador (manhã)
 - Cron das 11h31 sem item: a fila não tem isca (as 6 antigas estão em `guardados` pela lei de 27/12) e não há vídeo pendente em `aprovacoes.json`. **Faixa das 11h47 vazia.** Não mandei outro tipo no lugar.
 - Avisado o Vitor (push + Telegram, run 52124424464). Tarde: Quarto de Hóspedes já agendado para 18h47; o Elevador 3D (protocolo) fica na fila.
+
+## 27/12 (15h53): rodada de produção (Revisor + Publicador)
+- **Revisor:** nenhum render novo de terror no `refazer-video.yml` desde as 10h53 (os 3 runs de hoje são do outro canal; não mexi). Nada rodando. Único "renderizado" sem vídeo continua sendo o nº 121 (Gata do quintal), já reprovado às 10h53 pela lei de 27/12 (o registro ainda mostra "renderizado"; a decisão saiu no run 52118739563). O nº 29 (longo) segue "renderizando" só no registro.
+- **3D:** os renders `terror3d-render.yml` de 15h05 e 15h17 (runs 52149691806 e 52151195079) são do Elevador, testes do render por cena feitos na conversa com o Vitor. A fila segue com o run 52121430817, o que ele aprovou; não troquei.
+- **Vetos do Vitor:** nenhum item "refazer".
+- **Publicador:** o cron das 14h18 pulou certo (a faixa principal de hoje já tem o Quarto de Hóspedes agendado para 18h47). **Fila com 1 item:** O elevador (protocolo 3D), seg 28/12 18h47. **Vazias:** seg 11h47, ter 29/12 (as duas) e qua 30/12 (as duas). Não há roteiro "pendente" ou "aprovado" sem render; nada para disparar. Não produzi no motor 2D (a lei proíbe) e não comecei filme 3D nesta rodada: o motor está sendo mexido agora na conversa com o Vitor.
+- **Mesa do Gerente:** sem mudança (nada novo entrou na fila). **Telegram:** não repeti; o Vitor já foi avisado às 10h53 e 11h40 da fila vazia.
+- **Ressalva:** hoje às 18h47 sai o Protocolo do Quarto de Hóspedes (2D, gato), agendado antes da lei. Ficou como estava.
+- **Para a rodada das 07h23 de amanhã:** fechar o buraco com o próximo filme 3D da lista (1. O olho mágico: lugar, criatura e regra novos, sem bicho), copiando `CENAS` e `motor()` do elevador; isca de seg 11h47 provavelmente fica vazia.
