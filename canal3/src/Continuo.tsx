@@ -12,6 +12,7 @@ const script = (src: string) => new Promise<void>((ok, erro) => {
 });
 const carregar = () => (carga ??= (async () => {
   const f = new FontFace("AB", `url(${staticFile("fontes/ArchivoBlack-Regular.ttf")})`); await f.load(); document.fonts.add(f);
+  const g = new FontFace("PO", `url(${staticFile("fontes/Poppins-Bold.ttf")})`); await g.load(); document.fonts.add(g);
   const c = document.createElement("canvas"); c.id = "saida"; c.style.display = "none"; document.body.appendChild(c);
   (window as any).OF3D = {w: 1080, h: 1920, ss: 1.4};
   await script(staticFile("oficina/motor.js")); await script(staticFile("oficina/cena.js"));
@@ -26,8 +27,8 @@ const Legenda: React.FC = () => {
   return (
     <div style={{position: "absolute", top: 1370, left: 60, right: 60, textAlign: "center", transform: `scale(${e})`, lineHeight: 1.12}}>
       {grupo.map((x) => (
-        <span key={x.n} style={{fontFamily: "AB", fontSize: 74, margin: "0 11px", display: "inline-block", color: x.forte || x.n === k ? "#F1C955" : "#ffffff",
-          WebkitTextStroke: "15px #2c1a12", paintOrder: "stroke fill"}}>{x.t}</span>
+        <span key={x.n} style={{fontFamily: "PO", fontSize: 84, margin: "0 11px", display: "inline-block", color: x.forte ? "#F8CC54" : "#ffffff",
+          WebkitTextStroke: "16px #241A19", paintOrder: "stroke fill"}}>{x.t}</span>
       ))}
     </div>
   );
