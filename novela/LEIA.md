@@ -12,3 +12,8 @@
 - "eu quero em animação mesmo, não quero 3D". O teste em 3D (`oficina3d/turma.js`) fica guardado e não é usado.
 - **Padrão de movimento aprovado:** a prévia 2D v2 (`previa/`), "Gostei muito dessa prévia!!!" (20h08, logo depois de recebê-la). Todo episódio carrega `vida.js` por último: mola nos braços, tronco e cabelo, expressão com bounce de 0,40 s, câmera com `camKs`, desfoque nos chicotes, linhas de impacto e piada física.
 - Ver: `python3 novela/previa/som.py trilha.wav` e `bash novela/video.sh filme_previa.html trilha.wav saida.mp4`. A mola depende do quadro anterior: para tirar um quadro solto, desenhe antes os 8 anteriores.
+
+## Episódio 2 "Chamada" (19h), feito em 27/12 à noite
+- `ep2/falas.json`, `ep2/cena.js`, `ep2/monta.py` (aproveita os sons do ep1). Ver: `python3 novela/ep2/monta.py trilha.wav` e `bash novela/video.sh filme_ep2.html trilha.wav saida.mp4`.
+- Falta gravar as vozes (`novela-vozes.yml`, episodio=ep2, depois das 5h) e o ok do Vitor. Depois das vozes, rodar o monta de novo e conferir com `folha_seq.py`.
+- Pista escondida (não comentar em legenda nem descrição): a água borra o traço de todos, menos o do Binho.
