@@ -43,7 +43,7 @@ const LOOKS={
  mergulhadora:{pele:'#e0a37a',pele2:'#c58458',roupa:'#2b6fb8',roupa2:'#1f5490',calca:'#1f5490',calca2:'#184373',cabelo:'#7a2f1c',pent:'rabo',chapeu:'oculos'},
  astronauta:{manga:'#ff8a34',manga2:'#e56c1a',luva:'#3f7be0',braco:60,pele:'#8a5636',pele2:'#6f4127',roupa:'#eef1f7',roupa2:'#cfd6e4',calca:'#eef1f7',calca2:'#cfd6e4',cabelo:'#241a1c',pent:'curto',chapeu:'bolha'},
  polar:{pele:'#d9a072',pele2:'#bd8255',roupa:'#b8423a',roupa2:'#8f2f2a',calca:'#5b4a6e',calca2:'#463857',cabelo:'#1f1a22',pent:'franja',chapeu:'pelo'},
- arqueologa:{pele:'#f0bd94',pele2:'#d79a6e',roupa:'#c9a662',roupa2:'#a98746',calca:'#7d6a45',calca2:'#625234',cabelo:'#c8652a',pent:'tranca',chapeu:'explorador'},
+ arqueologa:{pele:'#f0bd94',pele2:'#d79a6e',roupa:'#c9a662',roupa2:'#a98746',calca:'#7d6a45',calca2:'#625234',cabelo:'#c8652a',pent:'tranca',chapeu:'explorador'},sorveteira:{pele:'#f0bd94',pele2:'#d79a6e',roupa:'#c9a662',roupa2:'#a98746',calca:'#7d6a45',calca2:'#625234',cabelo:'#c8652a',pent:'tranca',chapeu:'explorador',manga:'#fff3d6',manga2:'#f0d9a8',luva:'#c98a5a',braco:54},
  mecanico:{pele:'#6f4630',pele2:'#573423',roupa:'#3a7d54',roupa2:'#2b6041',calca:'#2f3f5c',calca2:'#243148',cabelo:'#d9d4d0',pent:'curto',chapeu:'bone',barba:'#d9d4d0'},
  cliente1:{pele:'#8f5a3a',pele2:'#744529',roupa:'#e2556e',roupa2:'#b93d55',calca:'#2f3f5c',calca2:'#243148',cabelo:'#1f1a22',pent:'cachos'},
  cliente2:{pele:'#f0bd94',pele2:'#d79a6e',roupa:'#7a59c4',roupa2:'#5d409f',calca:'#3b6e57',calca2:'#2c5542',cabelo:'#d9a23a',pent:'curto',barba:'#d9a23a'},
