@@ -1,6 +1,6 @@
 // Fora da Chamada · episódio 1 · planos. Tempos vêm de dados.js (vozes de verdade).
 const Q={};EP.forEach(x=>Q[x.id]=x);const _z={t:0,d:0},S=i=>(Q[i]||_z).t,E=i=>S(i)+(Q[i]||_z).d,DE=(i,k)=>S(i)+(Q[i]||_z).d*k;
-const A3=E('a3'),TIT=A3+.95,B1=S('b1'),COR=B1-.8,BAT=E('b1')+.12,SALA=S('c1')-.8,APAGA=E('e2')+.02,BOR=E('f2')+.35,VOL=E('f3')+.3,CAD=VOL+.5,FINAL=E('g3')+.12;
+const A3=E('a3'),TIT=A3+.8,B1=S('b1'),COR=B1-.8,BAT=E('b1')+.12,SALA=S('c1')-.8,APAGA=E('e2')+.02,BOR=E('f2')+.35,VOL=E('f3')+.3,CAD=VOL+.5,FINAL=E('g3')+.12;
 const vol=(id,t)=>{const i=Math.floor((t-id.t)*24),e=id.e;return i<0||i>=e.length?0:((e[i]||0)*2+(e[i-1]||0)+(e[i+1]||0))/4};
 const falando=t=>EP.find(x=>!x.mudo&&t>=x.t-.02&&t<x.t+x.d);
 // rosto com boca da fala quando o personagem está falando
@@ -70,7 +70,7 @@ function portaoPlano(t){const PX2=9000,u=t-BAT,k=salta(clamp((t-BAT+.22)/.22))*1
 const chave=(t,ks)=>{if(t<=ks[0][0])return ks[0].slice(1);for(let i=1;i<ks.length;i++)if(t<ks[i][0]){const u=suave((t-ks[i-1][0])/(ks[i][0]-ks[i-1][0]));return ks[i].slice(1).map((v,j)=>mix(ks[i-1][j+1],v,u))}return ks[ks.length-1].slice(1)};
 function sequencia(t){const c=i=>S(i),fc=E('c7');
  const [bx]=chave(t,[[SALA,330],[c('c1')-.05,650],[c('c2')+Q.c2.d*.55,690],[c('c3')+.1,1150],[E('c3')-.25,1190],[c('c4')+.7,1600],[c('c6'),1610],[c('c7')-.1,1650],[fc,2080]]);
- const [cx,cy,z]=chave(t,[[SALA,300,-640,1.55],[SALA+.75,640,-500,1.3],[c('c1')+.35,840,-520,1.75],[c('c2')-.05,840,-520,1.8],[c('c2')+.3,760,-560,1.95],[E('c2')-.1,780,-560,2.1],[c('c3')+.25,1330,-510,1.6],[E('c3')-.15,1360,-520,1.72],[c('c4')+.25,1800,-480,1.55],[E('c4')-.05,1840,-500,1.95],[c('c5')+.1,2290,-520,1.7],[E('c5')+.12,2300,-530,1.8],[c('c6')-.12,1845,-520,2.25],[E('c6')+.2,1850,-525,2.4],[c('c7')+.25,1830,-560,1.45],[fc+.1,2060,-600,1.3]]);
+ const [cx,cy,z]=chave(t,[[SALA,300,-640,1.55],[SALA+.75,640,-500,1.3],[c('c1')+.35,840,-520,1.75],[c('c2')-.05,840,-520,1.8],[c('c2')+.3,760,-560,1.95],[E('c2')-.1,780,-560,2.1],[c('c3')+.25,1330,-510,1.6],[DE('c3',.56),1360,-520,1.72],[DE('c3',.62),1185,-440,2.35],[DE('c3',.93),1180,-440,2.6],[c('c4')+.25,1800,-480,1.55],[E('c4')-.05,1840,-500,1.95],[c('c5')+.1,2290,-520,1.7],[E('c5')+.12,2300,-530,1.8],[c('c6')-.12,1845,-520,2.25],[E('c6')+.2,1850,-525,2.4],[c('c7')+.25,1830,-560,1.45],[fc+.1,2060,-600,1.3]]);
  const vel=chave(t+.05,[[0,0]])&&((chaveX(t+.06)-chaveX(t-.06))/.12);function chaveX(q){return chave(q,[[SALA,330],[c('c1')-.05,650],[c('c2')+Q.c2.d*.55,690],[c('c3')+.1,1150],[E('c3')-.25,1190],[c('c4')+.7,1600],[c('c6'),1610],[c('c7')-.1,1650],[fc,2080]])[0]}
  const anda=clamp(Math.abs(vel)/260),ph=chaveX(t)/62,cr=corrida(ph,.55*anda+.02);
  camera(cx,cy,z,Math.sin(t*.9)*.006,()=>{sala(cx,cy,z,t,{luz:1});
@@ -87,7 +87,7 @@ function sequencia(t){const c=i=>S(i),fc=E('c7');
   const pr=t>c('c7'),esc_=t<c('c3');
   boneco('binho',{x:bx,y:200-Math.abs(Math.cos(ph))*10*anda-am('binho',t)*5,e:1.1,vx:t<c('c2')?.55:f2?.45*Math.sin(t*5):pr?.8*Math.sin((t-c('c7'))*3.2):t>c('c4')?.55:.5,inc:.06*anda+(f2?.04*Math.sin(t*9):0),...(anda>.08?{pe:cr.pe}:{}),
    br:esc_?[-.45,.95,.5,-1.25+.05*Math.sin(t*12)]:pr?[-.9,-1.9,.9,1.9]:anda>.1?cr.br:[-.4,-.1,.4,.1],ml:esc_?'punho':'aberta',mr:esc_?'punho':'aberta',sw:-.4*anda*Math.sign(vel||1)+Math.sin(ph*2)*.1*anda,
-   F:R('binho',t,{hum:f2?'medo':t<c('c2')?'susto':pr?'desconfia':t>c('c4')?'normal':'triste',ox:f2?Math.sin(t*6):pr?Math.sin((t-c('c7'))*3.2):.7}),frente:cracha},t);
+   F:R('binho',t,{hum:t>DE('c3',.6)&&t<E('c3')?'desconfia':f2?'medo':t<c('c2')?'susto':pr?'desconfia':t>c('c4')?'normal':'triste',ox:f2?Math.sin(t*6):pr?Math.sin((t-c('c7'))*3.2):.7}),frente:cracha},t);
   poeira(t,cx,cy)});
  // porta em primeiro plano abrindo
  const ab=clamp((t-SALA)/.4);if(ab<1){g.fillStyle='#120d14';g.fillRect(0,0,W*(1-suave(ab))*.62,H);g.fillRect(W-W*(1-suave(ab))*.62,0,W,H)}vig(.4)}

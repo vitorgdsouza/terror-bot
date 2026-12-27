@@ -6,7 +6,7 @@ P = Path(__file__).resolve().parent; SR = 44100
 F = json.loads((P / "falas.json").read_text()); V = P / "voz"
 TJ = json.loads((V / "tempos.json").read_text()) if (V / "tempos.json").exists() else {}
 # respiro antes de cada fala (s): é aqui que mora o ritmo da comédia e do susto
-PAUSA = dict(a1=.35, a2=.25, a3=.2, b1=2.95, b2=1.55, b3=.25, b4=.35, c1=1.0, c2=.15, c3=.15, c4=.25, c5=.1, c6=.45, c7=.35, d1=.35, d2=.75, d3=1.9, d4=.15, d5=.08, d6=.35, d7=.3, e1=1.15, e2=.55, f1=.75, f2=.45, f3=2.3, g1=1.35, g2=.4, g3=.85)
+PAUSA = dict(a1=.35, a2=.25, a3=.2, b1=3.95, b2=1.55, b3=.25, b4=.35, c1=1.0, c2=.15, c3=.15, c4=.25, c5=.1, c6=.45, c7=.35, d1=.35, d2=.75, d3=1.9, d4=.15, d5=.08, d6=.35, d7=.3, e1=1.15, e2=.55, f1=.75, f2=.45, f3=2.3, g1=1.35, g2=.4, g3=.85)
 FIM = 1.15
 rit = lambda i: 1.13 if i in ("c1", "c2", "c3", "c4", "d1", "d4", "d7") else 1.05   # conversa mais ágil, suspense no tempo dele
 
@@ -140,7 +140,7 @@ TEMA = [74, 77, 81, 80, 77, 74, 73, 69]
 def tema(a, b, p=.34, v=.09, o=0):
     k = 0
     while a + k * p < b - .1: poe(mu, caixinha(H(TEMA[k % 8] + o)), a + k * p, v * (1 if k % 4 else 1.25)); k += 1
-A3 = E("a3"); TIT = A3 + .95; B1 = S("b1")
+A3 = E("a3"); TIT = A3 + .8; B1 = S("b1")
 cama(0, A3 + .3, [38, 45, 50, 51], .07); poe(fx, coracao(), .05, .5); poe(fx, coracao(), 1.15, .5); poe(fx, coracao(), 2.3, .55); poe(fx, coracao(), 3.4, .6)
 poe(fx, sino(.95), A3 + .02, .33)
 if X["a1"]["mudo"]: [(poe(fx, pop(420 + 90 * i), S("a1") + i * .42, .5), poe(mu, caixinha(H([69, 73, 74][i])), S("a1") + i * .42, .2)) for i in range(3)]
