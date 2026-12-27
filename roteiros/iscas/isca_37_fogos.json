@@ -26,7 +26,7 @@
     "#terror",
     "#gato"
   ],
-  "resumo": "Isca VHS para ter 29/12 11h47 (pauta 27/12, 'Fita dos Fogos 1995', Plano B). Medo de fogos é o assunto de tutor da semana, sem Réveillon no título e sem hora na frente. Abre na imagem mais forte (esp_pele_corredor, CAM 02 02:09, 'Os estouros não vinham da rua.'), rebobina para a gata escondida (olhos no escuro DENTRO do vão da cama), a rua vazia, os estouros vindo do corredor (2 cenas, cada vez mais perto), a virada do Pele (imita o bicho e depois a sua voz: chamou a gata com a minha voz, e eu não estava em casa; a porta trancada prova), a gata que não sai e está bem, e a pergunta 'Então... quem estava estourando?' que volta ao 1º quadro. Uma criatura só (O Pele, cânone do Rufus: imita sons e a voz do dono). Diferente do Elevador (prédio/Moradora) e do Fogão (roça/Pisadeira) e do protocolo do dia (banheiro/Abismo). Cenários: esp_pele_corredor 1x, debaixo_cama 2x (não seguidas), rua 1x, corredor 2x seguidas, quarto 1x, porta_entrada 1x, tv_estatica2 1x. 9 cenas, ~50 palavras, ritmo 1.75, alvo ~21 s. Sons só do cache (estouros = deep_cinematic_boom_impact/thunder).",
+  "resumo": "Isca VHS para ter 29/12 11h47 (pauta 27/12, 'Fita dos Fogos 1995', Plano B). Medo de fogos é o assunto de tutor da semana, sem Réveillon no título e sem hora na frente. Abre na imagem mais forte (esp_pele_corredor, CAM 02 02:09, 'Os estouros não vinham da rua.'), rebobina para a gata escondida (olhos no escuro DENTRO do vão da cama), a rua vazia, os estouros vindo do corredor (2 cenas, cada vez mais perto), a virada do Pele (imita o bicho e depois a sua voz: chamou a gata com a minha voz, e eu não estava em casa; a porta trancada prova), a gata que não sai e está bem, e a pergunta 'Então... quem estava estourando?' que volta ao 1º quadro. Uma criatura só (O Pele, cânone do Rufus: imita sons e a voz do dono). Diferente do Elevador (prédio/Moradora) e do Fogão (roça/Pisadeira) e do protocolo do dia (banheiro/Abismo). Cenários: esp_pele_corredor 1x, debaixo_cama 2x (não seguidas), rua 1x, corredor 2x seguidas, quarto 1x, porta_entrada 1x, tv_estatica2 1x. 9 cenas, ~50 palavras, ritmo 1.75, alvo ~21 s. Sons só do cache (estouros = deep_cinematic_boom_impact/thunder). REVISOR 27/12 (render 52096304988, 20 s, voz 100%, Enceladus Gemini): reprovado porque o texto_tela 'CAM 02 | CORREDOR | 02:09' do 1º quadro tapava o olho humano e a cabeça do Rufus (o susto e o gancho, também na thumb). Cena 1 sem texto_tela (o carimbo 02:09 embaixo segura a hora; CAM 02 | CORREDOR aparece nas cenas 4 e 5). Quadro de prova local conferido.",
   "cenas": [
     {
       "narracao": "Os estouros não vinham da rua.",
@@ -36,7 +36,6 @@
       "efeito": "tremor",
       "pausa_extra": 0.3,
       "plano_unico": true,
-      "texto_tela": "CAM 02 | CORREDOR | 02:09",
       "hora_fita": [
         2,
         9,
