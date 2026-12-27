@@ -11,7 +11,7 @@
    "nao_antes": "2026-12-28T23:00",
    "aprovado": false,
    "obs_v2": "27/12: versão nova pronta, run 52139041735, thumb sorveteria_deserto_v2.jpg, legenda no roteiro. Trocar SÓ com o ok do Vitor.",
-   "obs": "27/12 15h26, Vitor: a sorveteria tem que ser 3D no estilo da Fazenda. Segurada: nem a 2D antiga nem a v2 saem; espera a versão 3D (oficina3d/) e o ok dele."
+   "obs": "27/12 15h26, Vitor: a sorveteria tem que ser 3D no estilo da Fazenda. Segurada: nem a 2D antiga nem a v2 saem; espera a versão 3D (oficina3d/) e o ok dele. Versão 3D inteira: roteiros/esfr/esfr_115_sorveteria_3d.json (thumb sorveteria_3d), render disparado em 27/12."
   },
   {
    "run_id": 51072523710,
