@@ -7,3 +7,8 @@
 - Uma voz fixa por personagem, em `novela/vozes.py` (voz do Gemini + direção de atuação). Só mudar se o Vitor pedir.
 - Binho Fenrir, Rê Kore, Pudim Umbriel (ALÍVIO CÔMICO, lei do Vitor), Gi Zephyr, Zero Algenib, Téo Sadachbia, Lua Achernar.
 - Gerar: workflow `novela-vozes.yml` (ids opcionais). Vídeo com boca sincronizada: `python3 novela/monta_vozes.py trilha.wav` e `FILME=filme_vozes.html python3 novela/render.py video saida.mp4 trilha.wav`.
+
+## Decisão do Vitor, 27/12 às 20h: novela em 2D
+- "eu quero em animação mesmo, não quero 3D". O teste em 3D (`oficina3d/turma.js`) fica guardado e não é usado.
+- **Padrão de movimento aprovado:** a prévia 2D v2 (`previa/`), "Gostei muito dessa prévia!!!" (20h08, logo depois de recebê-la). Todo episódio carrega `vida.js` por último: mola nos braços, tronco e cabelo, expressão com bounce de 0,40 s, câmera com `camKs`, desfoque nos chicotes, linhas de impacto e piada física.
+- Ver: `python3 novela/previa/som.py trilha.wav` e `bash novela/video.sh filme_previa.html trilha.wav saida.mp4`. A mola depende do quadro anterior: para tirar um quadro solto, desenhe antes os 8 anteriores.
