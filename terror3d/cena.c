@@ -17,8 +17,8 @@ static float ns(float x,float y){int i=floorf(x),j=floorf(y);float a=x-i,b=y-j;a
 static float fbm(float x,float y){return .55f*ns(x,y)+.28f*ns(x*2.1f,y*2.1f)+.17f*ns(x*4.3f,y*4.3f);}
 // parâmetros do quadro
 typedef struct{float t,cx,cy,cz,yaw,pitch,roll,fov, porta, luzCab, luzCor, tom, fz, fgira, fpose, fvis, espelho, trasAqui, num, bola, apaga, face, grao, placaN;}P;
-static P q; 
-enum{M_PISO=1,M_PAR,M_TETO,M_CAB,M_CPISO,M_PORTA,M_AVISO,M_VISOR,M_LAMP,M_PCOR,M_PELE,M_ROUPA,M_CALCA,M_BOLA,M_PLACA,M_MACA,M_CLUZ,M_CABELO,M_BOTAO,M_OLHO};
+static P q; static __thread int REFLEXO=0;
+enum{M_PISO=1,M_PAR,M_TETO,M_CAB,M_CPISO,M_PORTA,M_AVISO,M_VISOR,M_LAMP,M_PCOR,M_PELE,M_ROUPA,M_CALCA,M_BOLA,M_PLACA,M_MACA,M_CLUZ,M_CABELO,M_BOTAO,M_OLHO,M_OCO};
 static inline float box(V p,V b){V d=v(fabsf(p.x)-b.x,fabsf(p.y)-b.y,fabsf(p.z)-b.z);float o=len(v(mx(d.x,0),mx(d.y,0),mx(d.z,0)));return o+mn(mx(d.x,mx(d.y,d.z)),0);}
 static inline float cap(V p,V a,V b,float r0,float r1){V pa=sub(p,a),ba=sub(b,a);float h=cl(dot(pa,ba)/dot(ba,ba),0,1);return len(sub(pa,mul(ba,h)))-lerp(r0,r1,h);}
 static inline float smin(float a,float b,float k){float h=cl(.5f+.5f*(b-a)/k,0,1);return lerp(b,a,h)-k*h*(1-h);}
@@ -41,6 +41,7 @@ static float bicho(V p,float pose,float t,int*m){
  float cab=(len(v(c.x/.115f,c.y/.17f,c.z/.135f))-1)*.115f;
  cab=mx(cab,-(len(sub(c,v(.045f,.025f,-.125f)))-.036f));cab=mx(cab,-(len(sub(c,v(-.045f,.025f,-.125f)))-.036f)); // órbitas
  V b=sub(c,v(0,-.095f,-.115f));cab=mx(cab,-((len(v(b.x/.042f,b.y/.062f,b.z/.05f))-1)*.042f)); // boca aberta
+ {float oc=mn(mn(len(sub(c,v(.045f,.025f,-.125f))),len(sub(c,v(-.045f,.025f,-.125f))))-.0385f,(len(v(b.x/.042f,b.y/.062f,b.z/.05f))-1.06f)*.042f);if(cab<d+.02f&&oc<0)*m=M_OCO;}
  d=smin(d,cab,.035f);
  for(int s=-1;s<=1;s+=2){float o=len(sub(c,v(s*.045f,.025f,-.098f)))-.0085f;if(o<d){d=o;*m=M_OLHO;}}
  return d;}
@@ -65,15 +66,15 @@ static float mapa(V p,int*m){float d=1e9,e;int mm;*m=0;
    e=box(sub(p,v(0,2.24f,-.11f)),v(.20f,.09f,.02f));if(e<d){d=e;*m=M_VISOR;}
    e=box(sub(p,v(.82f,1.18f,-.11f)),v(.09f,.34f,.012f));if(e<d){d=e;*m=M_BOTAO;}
    e=box(sub(p,v(-.82f,1.50f,-.108f)),v(.155f,.215f,.006f));if(e<d){d=e;*m=M_AVISO;}}
-  if(q.trasAqui>.01f){e=bicho(ry(sub(p,v(.28f,-.02f,-1.42f)),3.14159f),.9f,q.t,&mm);if(e<d){d=e;*m=mm;}}
+  if(q.trasAqui>.01f&&(REFLEXO||q.trasAqui>1.5f)){e=bicho(ry(sub(p,v(.28f,-.02f,-1.42f)),3.14159f),.9f,q.t,&mm);if(e<d){d=e;*m=mm;}}
  }
  { float s=q.porta*.60f;for(int k=-1;k<=1;k+=2){e=box(sub(p,v(k*(.312f+s),1.04f,.0f)),v(.31f,1.05f,.028f));if(e<d){d=e;*m=M_PORTA;}} }
  if(p.z>-.15f&&q.porta>.002f){float c;
   c=mn(.98f-p.x,p.x+.98f);int cm=M_PAR;float pz=p.z-1.9f;float zi=roundf(pz/2.9f);zi=cl(zi,0,3);float lz=pz-zi*2.9f; // portas dos apartamentos, recuadas
   float vao=mx(mx(fabsf(lz)-.44f,p.y-2.06f),.90f-fabsf(p.x));float fundo=1.10f-fabsf(p.x);if(vao<c+.0f&&vao<.14f){float cc=mn(mx(c,-vao),fundo);if(vao<0){c=fundo;cm=M_PCOR;}else c=mn(c,mx(.02f,vao*.9f));if(c>cc)c=cc;}
-  if(p.z<.14f)c=mx(c,.05f);
+  
   if(p.z>.13f){if(c<d){d=c;*m=cm;}e=p.y;if(e<d){d=e;*m=M_PISO;}e=2.45f-p.y;if(e<d){d=e;*m=M_TETO;}
-   e=p.z-.15f;e=mx(.02f,e);if(!(fabsf(p.x)<.62f&&p.y<2.08f)&&e<d){d=e;*m=M_PAR;}
+   e=mx(fabsf(p.z-.135f)-.015f,-mx(fabsf(p.x)-.62f,p.y-2.08f));if(e<d){d=e;*m=M_PAR;}
    if(q.espelho<.5f){e=CORR-p.z;if(e<d){d=e;*m=M_PAR;}}
    float lzz=p.z-1.8f-roundf(cl((p.z-1.8f)/3.f,0,3))*3.f;e=box(v(p.x,p.y-2.43f,lzz),v(.24f,.03f,.24f));if(e<d){d=e;*m=M_LAMP;}
    e=box(sub(p,v(-.965f,1.62f,.98f)),v(.012f,.17f,.17f));if(e<d){d=e;*m=M_PLACA;}
@@ -92,7 +93,7 @@ static float marcha(V o,V d,float mxd,int*m){float t=.02f;for(int i=0;i<150;i++)
 static float sombra(V p,V l){V d=sub(l,p);float L=len(d);d=mul(d,1/L);float r=1,t=.05f;for(int i=0;i<44&&t<L-.12f;i++){int k;float h=mapa(add(p,mul(d,t)),&k);if(k==M_LAMP||k==M_CLUZ){t+=.05f;continue;}if(h<.003f)return 0;r=mn(r,9*h/t);t+=cl(h,.03f,.4f);}return r;}
 // textura do aviso (320x440) e dígitos
 static unsigned char av[320*440];static float amostra(float u,float w){int x=cl(u*320,0,319),y=cl(w*440,0,439);return av[y*320+x]/255.f;}
-static int SEG[10]={0x3f,0x06,0x5b,0x4f,0x66,0x6d,0x7d,0x07,0x7f,0x6f};
+static int SEG[10]={0x3f,0x06,0x5b,0x4f,0x66,0x6d,0x7d,0x27,0x7f,0x6f};
 static float dig(float x,float y,int n,float g){ // x,y em -1..1 (y para cima)
  float r=0;int s=SEG[n];float w=g;
 #define HS(Y,b) if(s&b)r=mx(r,(fabsf(y-(Y))<w&&fabsf(x)<.52f)?1:0)
@@ -105,13 +106,14 @@ static V cor(V p,V n,int m,V*emi,float*esp){*emi=v(0,0,0);*esp=0;float u,w;switc
  case M_TETO:{float s=.7f+.4f*fbm(p.x*2,p.z*2);return v(.42f*s,.41f*s,.36f*s);}
  case M_CAB:{float s=.8f+.3f*fbm(p.x*1.2f+p.z*1.2f,p.y*9);float r=(fabsf(fmodf(p.x+p.z+20,.51f)-.25f)<.006f)?.45f:1;*esp=.5f;if(p.y<.97f)s*=.75f;return v(.30f*s*r,.25f*s*r,.19f*s*r);}
  case M_CPISO:{float s=.7f+.5f*ns(p.x*40,p.z*40);return v(.20f*s,.05f*s,.05f*s);}
- case M_PORTA:{float s=.85f+.2f*fbm(p.x*30,p.y*.8f);*esp=1;return v(.36f*s,.37f*s,.39f*s);}
+ case M_PORTA:{float s=.85f+.2f*fbm(p.x*30,p.y*.8f);*esp=.5f;return v(.27f*s,.275f*s,.29f*s);}
  case M_PCOR:{float s=.8f+.3f*fbm(p.z*2,p.y*7);float a=fabsf(p.y-1.45f)<.35f||fabsf(p.y-.55f)<.35f?1:.72f;*esp=.25f;return v(.22f*s*a,.115f*s*a,.07f*s*a);}
  case M_AVISO:{u=(p.x+.82f+.155f)/.31f;w=1-(p.y-1.5f+.215f)/.43f;float k=amostra(u,w);return v(.86f*k,.82f*k,.70f*k);}
- case M_VISOR:{ if(p.z>.3f&&p.y<2){*emi=v(.5f,.62f,.8f);return v(0,0,0);} float X=p.x/.2f,Y=(p.y-2.24f)/.09f;if(p.z>1)X=-X;float n2=q.num;int N=(int)(n2+.5f);float pis=N==7?(h3((int)(q.t*17),3,5)>.25f?1:.25f):1;float k=N<0?0:dig(X*2.2f,Y*1.35f,N%10,.15f);*emi=v(2.6f*k*pis,.28f*k*pis,.12f*k*pis);return v(.02f,.02f,.02f);}
+ case M_VISOR:{ if(p.z>.3f&&p.y<2){*emi=v(.5f,.62f,.8f);return v(0,0,0);} float X=p.x/.2f,Y=(p.y-2.24f)/.09f;if(p.z>1)X=-X;float n2=q.num;int N=(int)(n2+.5f);float pis=N==7?(h3((int)(q.t*17),3,5)>.25f?1:.25f):1;float k=N<0?0:dig(X*2.2f,Y*1.35f,N%10,.15f);*emi=v(1.5f*k*pis,.05f*k*pis,.03f*k*pis);return v(.02f,.02f,.02f);}
  case M_LAMP:*emi=v(0,0,0);return v(.9f,.9f,.8f);
  case M_CLUZ:{float l=p.z>1?1:q.luzCab;*emi=v(2.0f*l,1.95f*l,1.65f*l);return v(.5f,.5f,.5f);}
- case M_PELE:{float s=.8f+.35f*fbm(p.x*9,p.y*9+p.z*9);if(q.espelho>.5f&&p.z>5&&p.z<7.5f&&p.y<1.8f&&fabsf(p.x+q.cx)<.2f)return v(.55f*s,.36f*s,.27f*s);*esp=.18f;return v(.40f*s,.385f*s,.36f*s);}
+ case M_PELE:{float s=.8f+.35f*fbm(p.x*9,p.y*9+p.z*9);if(q.espelho>.5f&&p.z>5&&p.z<7.5f&&p.y<1.8f&&fabsf(p.x+q.cx)<.2f)return v(.55f*s,.36f*s,.27f*s);{float ve=ss(.46f,.5f,fbm(p.x*14+3,p.y*11+p.z*9))*(1-ss(.5f,.54f,fbm(p.x*14+3,p.y*11+p.z*9)));float su=ss(.45f,.75f,fbm(p.x*5+11,p.y*4));*esp=.3f;s*=1-.45f*su;return v(.36f*s*(1-.42f*ve),.335f*s*(1-.42f*ve),.30f*s*(1-.36f*ve));}}
+ case M_OCO:return v(.012f,.008f,.008f);
  case M_OLHO:*emi=v(1.3f,1.25f,1.05f);return v(.2f,.2f,.2f);
  case M_ROUPA:return v(.30f,.06f,.05f);case M_CALCA:return v(.05f,.07f,.13f);case M_CABELO:return v(.05f,.03f,.02f);
  case M_BOLA:{float a=ss(-.01f,.01f,sinf(p.y*30+p.x*4));*esp=.5f;return v(.62f,.05f+.4f*a,.04f+.3f*a);}
@@ -128,15 +130,15 @@ static V luz(V p,V n,V vd,V al,float esp,int rapida){V r=v(0,0,0);
  if(q.face>0){ADD(v(.15f,1.5f,q.cz-.1f),v(.85f,.95f,1),1.6f*q.face,0)}
  return r;}
 static V cena(V o,V d,int refl,unsigned sx,unsigned sy);
-static V cena(V o,V d,int refl,unsigned sx,unsigned sy){int m;float t=marcha(o,d,16.5f,&m);if(!m)return v(0,0,0);V p=add(o,mul(d,t));V n=normal(p);V e;float es;V a=cor(p,n,m,&e,&es);
+static V cena(V o,V d,int refl,unsigned sx,unsigned sy){int m;float t=marcha(o,d,16.5f,&m);if(!m)return v(0,0,0);V p=add(o,mul(d,t));V n=normal(p);if(m==M_PELE){float b=.35f;V g=v(fbm(p.y*34,p.z*34)-.5f,fbm(p.x*34,p.z*34+5)-.5f,fbm(p.x*34,p.y*34+9)-.5f);n=nor(add(n,mul(g,b)));}V e;float es;V a=cor(p,n,m,&e,&es);
  if(m==M_LAMP){int i=(int)(cl(roundf((p.z-1.8f)/3),0,3));float on=q.luzCor;if(q.apaga>0&&i>=4-(int)q.apaga)on=0;on*=(h3((int)(q.t*14),i,9)<q.tom?.12f:1);if(q.espelho>.5f&&p.z>6)on=0;e=v(2.2f*on,2.05f*on,1.6f*on);}
  int k;float ao=cl(mapa(add(p,mul(n,.14f)),&k)/.14f,0,1);ao=.35f+.65f*ao;
  V c=luz(p,n,d,a,es,refl);float amb=.012f+.03f*(p.z<.05f?q.luzCab:q.luzCor*(1-.24f*q.apaga));c=add(c,mul(a,amb));c=add(mul(c,ao),e);
  if(!refl&&(m==M_PORTA&&p.z<.0f&&n.z<-.5f)){ // aço da porta: reflexo fosco, você e quem estiver atrás
-  V s=v(0,0,0);for(int i=0;i<3;i++){float j1=h3(sx,sy,(int)(q.t*24)*3+i)-.5f,j2=h3(sy,sx,(int)(q.t*24)*3+i+77)-.5f;V r=sub(d,mul(n,2*dot(d,n)));r=nor(add(r,v(j1*.075f,j2*.12f,0)));V o2=add(p,mul(n,.03f));int mm;V corpo=v(q.cx,0,q.cz);
+  V s=v(0,0,0);for(int i=0;i<3;i++){float j1=h3(sx,sy,(int)(q.t*24)*3+i)-.5f,j2=h3(sy,sx,(int)(q.t*24)*3+i+77)-.5f;V r=sub(d,mul(n,2*dot(d,n)));r=nor(add(r,v(j1*.075f,j2*.12f,0)));V o2=add(p,mul(n,.03f));int mm;V corpo=v(q.cx,0,q.cz);REFLEXO=1;
     float bt=1e9;V cc=cena(o2,r,1,sx,sy);{float tt=.05f;for(int g=0;g<40;g++){V pp=sub(add(o2,mul(r,tt)),corpo);float D=pessoa(pp,q.t,&mm);if(D<.004f){bt=tt;break;}tt+=D;if(tt>3)break;}}
-    if(bt<1e8){V pp=add(o2,mul(r,bt));V al=mm==M_PELE?v(.5f,.33f,.25f):mm==M_ROUPA?v(.34f,.07f,.06f):mm==M_VISOR?v(.4f,.4f,.45f):v(.06f,.06f,.09f);float l=q.luzCab*(.25f+.75f*ss(.3f,1.9f,pp.y));cc=mul(al,l*1.1f);}s=add(s,mul(cc,.333f));}
-  c=add(mul(c,.42f),mul(s,.72f));}
+    if(bt<1e8){V pp=add(o2,mul(r,bt));V al=mm==M_PELE?v(.5f,.33f,.25f):mm==M_ROUPA?v(.34f,.07f,.06f):mm==M_VISOR?v(.4f,.4f,.45f):v(.06f,.06f,.09f);float l=q.luzCab*(.25f+.75f*ss(.3f,1.9f,pp.y));cc=mul(al,l*1.1f);}s=add(s,mul(cc,.333f));REFLEXO=0;}
+  c=add(mul(c,.42f),mul(s,.5f));}
  else if(!refl&&m==M_PISO){V r=sub(d,mul(n,2*dot(d,n)));r=nor(add(r,v((h3(sx,sy,7)-.5f)*.05f,0,(h3(sy,sx,8)-.5f)*.05f)));V s=cena(add(p,mul(n,.02f)),r,1,sx,sy);float fr=.06f+.5f*powf(1-mx(-dot(d,n),0),4);c=add(c,mul(s,fr));}
  float f=expf(-mx(t-1.5f,0)*(.055f+.03f*(1-q.luzCor)));return mul(c,f);}
 int main(int c,char**a){int W=atoi(a[1]),H=atoi(a[2]);FILE*f=fopen(a[3],"rb");if(f){fread(av,1,sizeof av,f);fclose(f);}unsigned char*b=malloc(W*H*3);float x[24];
