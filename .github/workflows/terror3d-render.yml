@@ -5,6 +5,9 @@ on:
     inputs:
       episodio:
         default: "elevador"
+      medir:
+        description: "sim = só mede a velocidade"
+        default: "não"
 
 run-name: Terror 3D ${{ inputs.episodio }}
 
@@ -20,7 +23,13 @@ jobs:
           cache: pip
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-dejavu-core
       - run: pip install -q -r requirements.txt
+      - name: Medir
+        if: inputs.medir == 'sim'
+        env:
+          EP: ${{ inputs.episodio }}
+        run: python terror3d/medir.py "$EP"
       - name: Montar som e imagem
+        if: inputs.medir != 'sim'
         env:
           EP: ${{ inputs.episodio }}
         run: |
@@ -29,6 +38,7 @@ jobs:
           cp "terror3d/$EP/roteiro.json" trabalho/roteiro.json
           ffprobe -v error -show_entries stream=codec_type,width,height,duration,nb_frames -of csv=p=0 trabalho/video/video_final.mp4
       - uses: actions/upload-artifact@v4
+        if: inputs.medir != 'sim'
         with:
           name: video-refeito
           path: |
@@ -36,6 +46,7 @@ jobs:
             trabalho/video/video_final.mp4
           retention-days: 30
       - uses: actions/upload-artifact@v4
+        if: inputs.medir != 'sim'
         with:
           name: cenas-separadas
           path: trabalho/cenas/*.mp4
