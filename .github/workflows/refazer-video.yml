@@ -25,7 +25,7 @@ concurrency:                 # um render por vez: em paralelo estoura a cota da 
 jobs:
   refazer:
     runs-on: ubuntu-latest
-    timeout-minutes: 150
+    timeout-minutes: 300
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
