@@ -40,3 +40,8 @@ perde foge, dorme, vira amigo ou leva um susto. Bicho de estimação nunca é in
 3. Modele a ANATOMIA (`esp` no `quadrupede`, ou um construtor próprio como `pinguim`, `pato`, `preguica`). Só trocar a cor de outro bicho é proibido.
 4. `python3 ferramentas/vitrine.py saida.jpg <bicho> <bicho>...` mostra frente e lado. Sem legenda, dá para dizer o nome? Se não, volte ao passo 3.
 Já estudados em 26/12: pinguim-africano, pinguim, pato-real, preguiça, megatério, urso, leão, lobo, bode, touro, elefante. T-Rex, galinha e galo foram aprovados pelo Vitor (não mexer).
+
+## Continuações primeiro (Vitor, 27/12, 15h54)
+"A gente tem que separar bem para sair as continuações" e "dar foco nas que estão saindo melhor". Batalha NOVA só entra quando não atropela uma continuação devida; quem tem mais views passa na frente.
+Devidas em 27/12 (views da parte 1): leões vs pinguim 4.348 (parte 2 em 28/12, 12h17) · T-Rex, parte 4 (parte 1: 3.935; parte 3: 1.117) · lobos vs bode 1.179 · ursos vs preguiça (sai em 27/12, 20h17: medir em 24 h).
+Touros vs pato é parte 1 nova: proposta ao Vitor de esperar as continuações (ele tinha dito 29/12).
