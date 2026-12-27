@@ -178,4 +178,4 @@ function quadro(t){g.setTransform(1,0,0,1,0,0);g.globalAlpha=1;g.filter='none';g
 // ---------- thumb: os sete olhares e a pergunta
 function thumb(){g.setTransform(1,0,0,1,0,0);g.fillStyle='#0a0c1c';g.fillRect(0,0,W,H);g.save();g.translate(0,500);g.scale(1,(H-500)/H);tiras(S('d3')-.36);g.restore();g.setTransform(1,0,0,1,0,0);g.fillStyle='#0a0c1c';g.fillRect(0,0,W,505);
  no(W/2,0,1,0,()=>{g.textAlign='center';g.lineJoin='round';for(const[tx,y,f,c]of[['UM DELES',225,168,'#fff6d8'],['NÃO EXISTE',415,138,'#ffd23e']]){g.font=`900 ${f}px "Archivo Black"`;g.lineWidth=20;g.strokeStyle='#000';g.strokeText(tx,0,y);g.fillStyle=c;g.fillText(tx,0,y)}});
- no(925,1800,1,-.06,()=>{rr(-125,-62,250,110,26,'#e8413b',9);g.font='900 74px "Archivo Black"';g.textAlign='center';g.fillStyle='#fff';g.fillText('EP. 1',0,20)})}
+ no(845,512,1,-.04,()=>{rr(-205,-62,410,112,26,'#e8413b',9);g.font='900 52px "Archivo Black"';g.textAlign='center';g.fillStyle='#fff';g.fillText('7 SUSPEITOS',0,13)})}

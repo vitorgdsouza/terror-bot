@@ -48,3 +48,5 @@ thumb=function(){const t=1.05;g.setTransform(1,0,0,1,0,0);g.filter='none';
  const A=[['gi',225,1850,1.32,{hum:'desconfia',ox:.9},.4],['binho',540,1880,1.36,{hum:'susto',ox:0},0],['pudim',865,1850,1.38,{hum:'normal',ox:-.7},-.15]];let n=0;
  for(const L of[B,A])for(const[id,x,y,e,F,vx]of L){n++;boneco(id,{x,y,e,vx,F,...seg,frente:placa(n)},t)}
  no(W/2,0,1,0,()=>{g.textAlign='center';g.lineJoin='round';for(const[tx,y,f,c]of[['QUEM É',232,196,'#ffffff'],['O INTRUSO?',430,146,'#ff3b30']]){g.font=`900 ${f}px "Archivo Black"`;g.lineWidth=34;g.strokeStyle='#14172a';g.strokeText(tx,0,y);g.fillStyle=c;g.fillText(tx,0,y)}})};
+// 27/12 (Vitor): thumbs invertidas. A fila é a do ep. 1 (ganha o selo); as tiras são a do vídeo dos suspeitos
+const _fila=thumb;thumb=function(){_fila();no(900,1650,1,-.06,()=>{rr(-135,-64,270,116,26,'#2456d6',9);g.font='900 78px "Archivo Black"';g.textAlign='center';g.fillStyle='#fff';g.fillText('EP. 1',0,22)})};
