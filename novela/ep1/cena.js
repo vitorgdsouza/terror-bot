@@ -2,7 +2,7 @@
 const Q={};EP.forEach(x=>Q[x.id]=x);const _z={t:0,d:0},S=i=>(Q[i]||_z).t,E=i=>S(i)+(Q[i]||_z).d,DE=(i,k)=>S(i)+(Q[i]||_z).d*k;
 const A3=E('a3'),TIT=A3+.95,B1=S('b1'),COR=B1-.8,BAT=E('b1')+.12,SALA=S('c1')-.8,APAGA=E('e2')+.02,BOR=E('f2')+.35,VOL=E('f3')+.3,CAD=VOL+.5,FINAL=E('g3')+.12;
 const vol=(id,t)=>{const i=Math.floor((t-id.t)*24),e=id.e;return i<0||i>=e.length?0:((e[i]||0)*2+(e[i-1]||0)+(e[i+1]||0))/4};
-const falando=t=>EP.find(x=>t>=x.t-.02&&t<x.t+x.d);
+const falando=t=>EP.find(x=>!x.mudo&&t>=x.t-.02&&t<x.t+x.d);
 // rosto com boca da fala quando o personagem está falando
 const R=(id,t,F={},grita)=>{const x=falando(t);if(!x||x.q!==id)return F;const a=vol(x,t);return a>.06?(grita&&a>.62?{...F,boca:'grito'}:{...F,boca:'fala',fala:a}):F};
 const am=(id,t)=>{const x=falando(t);return x&&x.q===id?vol(x,t):0};
@@ -28,7 +28,8 @@ function borraoPlano(t,q,u,o={}){const cx=S13.lua-30,z=mix(o.z0||1.4,o.z1||1.6,s
  camera(cx,cy,z,mix(-.012,.012,u),()=>{sala(cx,cy,z,t,{luz:0,aviso:6});borrao(S13.lua,-10,1.12);
   luzCor('#33468c',.45);foco(S13.lua,-430,720,'rgba(90,235,170,.34)',.7+.3*Math.sin(t*5));foco(S13.lua-10,-560,420,'rgba(180,255,220,.25)');
   const F=[['zero',-335,1.0,130],['re',-215,1.0,140],['gi',245,1.0,130],['teo',-285,1.12,330],['pudim',290,1.14,340],['binho',5,1.22,620]];
-  for(const[id,dx,e,fy]of F){const vira=o.vira?.[id]||0,a=am(id,t);boneco(id,{x:cx+dx,y:fy-a*4,e,costas:!vira,vx:vira||0,F:vira?R(id,t,{hum:'medo',ox:-.5}):{},br:id==='gi'?[-.3,-1.5,.3,1.5]:[-.28,-.1,.28,.1],inc:Math.sin(t*1.4+dx)*.012,...(o.P?.[id]||{})},t)}});
+  for(const[id,dx,e,fy]of F){const vira=o.vira?.[id]||0,a=am(id,t);boneco(id,{x:cx+dx,y:fy-a*4,e,costas:!vira,vx:vira||0,F:vira?R(id,t,{hum:'medo',ox:-.5}):{},br:id==='gi'?[-.3,-1.5,.3,1.5]:[-.28,-.1,.28,.1],inc:Math.sin(t*1.4+dx)*.012,...(o.P?.[id]||{})},t)}
+  if(o.conta)[['re',4,-215,-470],['gi',5,245,-470],['binho',6,5,-235]].forEach(([id,n,dx,y],i)=>{const q=t-S('a1')-i*.42;if(q>0)no(cx+dx,y,1+.7*Math.exp(-q*14)*Math.cos(q*26),-.05+i*.05,()=>{oval(0,0,62,62,'#fff6d8',9);g.font='900 82px "Archivo Black"';g.textAlign='center';g.fillStyle='#e8413b';g.fillText(n,0,30)})})});
  luzCor('#0a1236',.12);vig(.55)}
 // ---------- olhos no escuro
 const OLHOS={re:[235,600],gi:[830,470],pudim:[330,950],teo:[850,900],zero:[700,1170],lua:[560,725],binho:[260,1240]};
@@ -148,12 +149,12 @@ function muda(t){const t0=S('g2')-.28,k=clamp((t-DE('g2',.30))/(Q.g2.d*.34)),fim
  no(mix(1900,850,r),2330,2.7,0,()=>{boneco('re',{x:0,y:200,vx:-.6,F:R('re',t,{hum:'medo',ox:-.8}),chao:0,br:[-.4,-2.6,.3,.1]},t)});vig(.7)}
 // ---------- legenda: 2 a 3 palavras por vez, na cor de quem fala
 const CORL={binho:'#ffd23e',re:'#8fc0ff',pudim:'#ffab5c',gi:'#ff8ab4',zero:'#e4e2ec',teo:'#9be98a',lua:'#c9b8ff'};
-function legenda(t){const x=EP.find(x=>t>=x.t-.02&&t<x.t+x.d+.12);if(!x)return;const w=x.w,B=[];let b=[];w.forEach((p,i)=>{b.push(i);const n=b.reduce((s,j)=>s+w[j][0].length+1,0);if(b.length>=3||n>=15||/[.!?:,]$/.test(p[0])){B.push(b);b=[]}});if(b.length)B.push(b);
+function legenda(t){const x=EP.find(x=>!x.mudo&&t>=x.t-.02&&t<x.t+x.d+.12);if(!x)return;const w=x.w,B=[];let b=[];w.forEach((p,i)=>{b.push(i);const n=b.reduce((s,j)=>s+w[j][0].length+1,0);if(b.length>=3||n>=15||/[.!?:,]$/.test(p[0])){B.push(b);b=[]}});if(b.length)B.push(b);
  const s=t-x.t;let k=0;B.forEach((q,i)=>{if(s>=w[q[0]][1]-.04)k=i});const q=B[k],tx=q.map(i=>w[i][0]).join(' ').replace(/\.\.\.$/,'...').toUpperCase().replace(/[.]$/,m=>/\.\.\.$/.test(q.map(i=>w[i][0]).join(' '))?m:''),a=s-w[q[0]][1],e=1+.16*Math.exp(-Math.max(0,a)*16);
  no(W/2,1500,e,0,()=>{let f=92;g.font=`900 ${f}px "Archivo Black"`;const L=g.measureText(tx).width;if(L>940){f*=940/L;g.font=`900 ${f}px "Archivo Black"`}g.textAlign='center';g.lineJoin='round';g.lineWidth=24;g.strokeStyle='#0a0c1c';g.strokeText(tx,0,0);g.fillStyle=CORL[x.q];g.fillText(tx,0,0)})}
 // ---------- montagem
 function quadro(t){g.setTransform(1,0,0,1,0,0);g.globalAlpha=1;g.filter='none';g.fillStyle='#05060f';g.fillRect(0,0,W,H);
- if(t<S('a2')-.06)borraoPlano(t,0,t/9);
+ if(t<S('a2')-.06)borraoPlano(t,0,t/9,{conta:Q.a1.mudo&&t>=S('a1')});
  else if(t<S('a3')-.06){const u=t-S('a2');const cx=S13.lua,cy=-600,z=2.7+u*.2;camera(cx,cy,z,.05,()=>{desfoca(5,()=>sala(cx,cy,z,t,{luz:0}));luzCor('#2a3a78',.55);foco(cx,-600,460,'rgba(90,235,170,.34)');boneco('re',{x:cx,y:40,chao:0,vx:.15,F:R('re',t,{hum:'medo',ab:1.0,sob:-6,ox:.2})},t)});vig(.75)}
  else if(t<TIT){const u=t-S('a3'),cx=S13.lua,k=suave(clamp((t-A3+.05)/.9)),z=mix(2.0+u*.1,3.6,k),cy=mix(-560,-520,k);if(t<A3+.02)camera(cx,cy,z,-.06,()=>{desfoca(4,()=>sala(cx,cy,z,t,{luz:0}));luzCor('#2a3a78',.55);foco(cx,-600,560,'rgba(90,235,170,.34)');boneco('zero',{x:cx-190,y:130,chao:0,vx:.3,F:{hum:'serio',ox:.6},ml:'bolso',mr:'bolso'},t);boneco('pudim',{x:cx+210,y:150,chao:0,vx:-.4,F:{hum:'medo',ox:-.6}},t);boneco('binho',{x:cx+10,y:70,e:1.1,chao:0,vx:.1,F:R('binho',t,{hum:'susto'},1),br:[-.9,-2.3,.9,2.3],ml:'aberta',mr:'aberta',frente:cracha},t)});
    else{const tr=treme(t,6);camera(cx+tr[0],-560+tr[1],mix(1.3,4.6,k*k),k*.12,()=>{sala(cx,-560,1.3,t,{luz:0});borrao(S13.lua,-10,1.12);luzCor('#33468c',.5);foco(S13.lua,-430,720,'rgba(90,235,170,.4)')});luzCor('#ff3040',.22*Math.abs(Math.sin(t*22)))}vig(.75)}

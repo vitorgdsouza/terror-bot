@@ -876,13 +876,8 @@
   "nota": 0.91,
   "palavras": [
    {
-    "t": "Sem",
+    "t": "Sentar",
     "i": 0.92,
-    "f": 1.76
-   },
-   {
-    "t": "estar",
-    "i": 1.76,
     "f": 1.98
    },
    {
@@ -932,6 +927,69 @@
     "t": "um.",
     "i": 1.68,
     "f": 2.06
+   }
+  ]
+ },
+ "c3": {
+  "personagem": "gi",
+  "texto": "Oi, geeente! Presa na escola, dia um! Olha a cara dele!",
+  "ouvido": "Presa na escola dia um! Olha a cara dele!",
+  "nota": 0.9,
+  "palavras": [
+   {
+    "t": "Oi,",
+    "i": 0.35,
+    "f": 0.6
+   },
+   {
+    "t": "geeente!",
+    "i": 0.67,
+    "f": 1.4
+   },
+   {
+    "t": "Presa",
+    "i": 1.45,
+    "f": 1.99
+   },
+   {
+    "t": "na",
+    "i": 1.99,
+    "f": 2.09
+   },
+   {
+    "t": "escola",
+    "i": 2.09,
+    "f": 2.49
+   },
+   {
+    "t": "dia",
+    "i": 2.49,
+    "f": 2.85
+   },
+   {
+    "t": "um!",
+    "i": 2.85,
+    "f": 3.67
+   },
+   {
+    "t": "Olha",
+    "i": 5.07,
+    "f": 5.87
+   },
+   {
+    "t": "a",
+    "i": 5.87,
+    "f": 6.05
+   },
+   {
+    "t": "cara",
+    "i": 6.05,
+    "f": 6.41
+   },
+   {
+    "t": "dele!",
+    "i": 6.41,
+    "f": 7.09
    }
   ]
  }

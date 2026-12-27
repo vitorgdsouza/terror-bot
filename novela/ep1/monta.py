@@ -8,15 +8,35 @@ TJ = json.loads((V / "tempos.json").read_text()) if (V / "tempos.json").exists()
 # respiro antes de cada fala (s): é aqui que mora o ritmo da comédia e do susto
 PAUSA = dict(a1=.35, a2=.25, a3=.2, b1=2.95, b2=1.55, b3=.25, b4=.35, c1=1.0, c2=.15, c3=.15, c4=.25, c5=.1, c6=.45, c7=.35, d1=.35, d2=.75, d3=1.9, d4=.15, d5=.08, d6=.35, d7=.3, e1=1.15, e2=.55, f1=.75, f2=.45, f3=2.3, g1=1.35, g2=.4, g3=.85)
 FIM = 1.15
-RITMO = 1.06   # voz um tiquinho mais ágil, sem mudar o timbre
+rit = lambda i: 1.13 if i in ("c1", "c2", "c3", "c4", "d1", "d4", "d7") else 1.05   # conversa mais ágil, suspense no tempo dele
+
+
+ENXUGA = {"c2", "c3", "c4", "c7", "d1", "d7"}   # conversa rápida: pausa longa vira pausa de respiração (as falas de suspense ficam como estão)
+
+
+def enxuga(a, maximo=.42, fica=.24):
+    q = np.convolve(np.abs(a), np.ones(882) / 882, "same") < .012; ped = []; cortes = []; k = u = 0
+    while k < len(a):
+        if q[k]:
+            j = k
+            while j < len(a) and q[j]: j += 1
+            if j - k > maximo * SR:
+                c0 = k + int(fica / 2 * SR); c1 = j - int(fica / 2 * SR); ped.append(a[u:c0]); cortes.append((c0 / SR, (c1 - c0) / SR)); u = c1
+            k = j
+        else: k += 1
+    return np.concatenate(ped + [a[u:]]), cortes
 
 
 def ler(arq):
-    a = np.frombuffer(subprocess.run(["ffmpeg", "-loglevel", "error", "-i", str(arq), "-af", f"atempo={RITMO}", "-f", "s16le", "-ac", "1", "-ar", str(SR), "-"], capture_output=True, check=True).stdout, np.int16).astype(np.float32) / 32768
-    q = np.convolve(np.abs(a), np.ones(441) / 441, "same"); v = np.nonzero(q > .012)[0]
+    a = np.frombuffer(subprocess.run(["ffmpeg", "-loglevel", "error", "-i", str(arq), "-af", f"atempo={rit(Path(arq).stem)}", "-f", "s16le", "-ac", "1", "-ar", str(SR), "-"], capture_output=True, check=True).stdout, np.int16).astype(np.float32) / 32768
+    q = np.convolve(np.abs(a), np.ones(441) / 441, "same"); niv = np.percentile(q[q > q.max() * .06], 80); v = np.nonzero(q > niv * .09)[0]
     i, f = max(0, v[0] - int(.03 * SR)), min(len(a), v[-1] + int(.09 * SR))
-    a = a[i:f].copy(); n = int(.012 * SR); a[:n] *= np.linspace(0, 1, n); a[-n * 3:] *= np.linspace(1, 0, n * 3)
-    w = a[np.abs(a) > .02]; return a * (.13 / (np.sqrt((w ** 2).mean()) + 1e-6)), i / SR
+    a = a[i:f].copy()
+    a, cortes = enxuga(a) if Path(arq).stem in ENXUGA else (a, [])
+    n = int(.012 * SR); a[:n] *= np.linspace(0, 1, n); a[-n * 3:] *= np.linspace(1, 0, n * 3)
+    m = len(a) // 1102; fr = np.sqrt((a[:m * 1102].reshape(m, 1102) ** 2).mean(1)); alvo = .115 if Path(arq).stem in ("e1", "e2") else .15
+    a = a * min(14, alvo / (np.percentile(fr[fr > fr.max() * .12], 75) + 1e-6)); a = np.tanh(a * 1.1) / 1.1
+    return a, i / SR, cortes
 
 
 t = 0; L = []; voz = []
@@ -24,17 +44,17 @@ for id_, quem, txt, _ in F:
     t += PAUSA[id_]
     arq = V / f"{id_}.mp3"
     if arq.exists():
-        a, corte = ler(arq); d = len(a) / SR
+        a, corte, cts = ler(arq); d = len(a) / SR
         ac = {}.get(id_, 1)
         e = [round(float(min(1, np.sqrt((a[int(k / 24 * SR):int((k + 1) / 24 * SR)] ** 2).mean()) / .17)) ** .75, 2) for k in range(int(d * 24))]
     else:
-        a = None; corte = 0; d = len(txt.split()) / 2.7 + .25; e = [round(abs(np.sin(k * .9)) * .9, 2) for k in range(int(d * 24))]
+        a = None; corte = 0; cts = []; d = len(txt.split()) / 2.7 + .25; e = [round(abs(np.sin(k * .9)) * .9, 2) for k in range(int(d * 24))]
     ws = txt.split(); pal = [p for p in TJ.get(id_, {}).get("palavras", [])]
     if len(pal) == len(ws):
-        W = [[w, round(max(0, min(d - .1, p["i"] / RITMO - corte)), 2)] for w, p in zip(ws, pal)]
+        W = [[w, round(max(0, min(d - .1, (lambda z: z - sum(min(g, max(0, z - q)) for q, g in cts))(p["i"] / rit(id_) - corte))), 2)] for w, p in zip(ws, pal)]
     else:
         n = np.cumsum([0] + [len(w) + 2 for w in ws]); W = [[w, round(d * n[i] / n[-1] * .95, 2)] for i, w in enumerate(ws)]
-    L.append(dict(id=id_, q=quem, t=round(t, 3), d=round(d, 3), e=e, w=W)); voz.append((t, a)); t += d
+    L.append(dict(id=id_, mudo=a is None, q=quem, t=round(t, 3), d=round(d, 3), e=e, w=W)); voz.append((t, a)); t += d
 D = t + FIM; X = {x["id"]: x for x in L}
 S = lambda i: X[i]["t"]; E = lambda i: X[i]["t"] + X[i]["d"]
 (P / "dados.js").write_text("const EP=" + json.dumps(L, ensure_ascii=False, separators=(",", ":")) + f",DUR2={D:.3f};\n")
@@ -123,6 +143,7 @@ def tema(a, b, p=.34, v=.09, o=0):
 A3 = E("a3"); TIT = A3 + .95; B1 = S("b1")
 cama(0, A3 + .3, [38, 45, 50, 51], .07); poe(fx, coracao(), .05, .5); poe(fx, coracao(), 1.15, .5); poe(fx, coracao(), 2.3, .55); poe(fx, coracao(), 3.4, .6)
 poe(fx, sino(.95), A3 + .02, .33)
+if X["a1"]["mudo"]: [(poe(fx, pop(420 + 90 * i), S("a1") + i * .42, .5), poe(mu, caixinha(H([69, 73, 74][i])), S("a1") + i * .42, .2)) for i in range(3)]
 for i in range(6): poe(fx, giz(), TIT + .12 + i * .1, .28)
 poe(fx, vush(.3), TIT + .82, .25); poe(fx, batida(), TIT + 1.05, .7); poe(fx, grave(), TIT + 1.05, .4)
 # corrida e portão
