@@ -1,0 +1,213 @@
+{
+  "titulo": "Fita da Farmácia 03:17 (Fita 04)",
+  "tipo": "isca",
+  "estilo": "vhs",
+  "pixel": 6,
+  "data_fita": "DEZ 30 2003",
+  "hora_fita": [
+    3,
+    16,
+    30
+  ],
+  "protagonista": "mulher",
+  "clima": "suspense",
+  "ritmo": 1.75,
+  "selo": "FITA 04",
+  "pergunta_thumb": "Você diria boa noite?",
+  "trilha": "dark ambient drone hum",
+  "trilha_volume": 0.45,
+  "final": true,
+  "titulo_youtube": "O cachorro rosnava pra porta da farmácia... mas na câmera ela estava vazia 📼 #shorts",
+  "legenda_post": "Fita da Farmácia 03:17, Fita 04 (história de ficção). Noite fria de dezembro: a Bia deixava o cachorro que vive na calçada dormir lá dentro. Às 3h17, ele acordou rosnando para a porta de vidro. Na câmera, a porta estava vazia. Ele se pôs entre a porta e o balcão. A campainha tocou duas vezes. Ele só entra se ouvir boa noite. A Bia ia responder... e o cachorro latiu antes. Ele está bem e agora dorme virado pra porta. Você teria dito boa noite? 👇 #analoghorror #cftv #foundfootage #terror #cachorro",
+  "hashtags": [
+    "#analoghorror",
+    "#cftv",
+    "#foundfootage",
+    "#terror",
+    "#cachorro"
+  ],
+  "resumo": "Isca CFTV/VHS para qua 30/12 11h47: volta da série Turno da Madrugada (Fitas da Farmácia, as iscas que mais renderam: 1.104), parada desde a Fita 00. Bicho novo (cachorro, não gato) e lugar que não aparece nas iscas desde novembro; nada de prédio, roça, porão ou garagem. Criatura: o Cliente das 3h17, com o cânone dele: não aparece na câmera, a campainha toca duas vezes, só entra se alguém disser 'boa noite'. Abre no esp_cliente_porta (ameaça no 1º quadro, 'O cachorro rosnava pra ele.'), rebobina para a câmera que mostra a porta vazia, o cachorro entre a porta e o balcão (no chão, perto, nunca tocado), a campainha 2x, a regra (mini-protocolo), a virada: a Bia ia responder e o cachorro latiu antes. Fecho: ele está bem e dorme virado pra porta; pergunta 'Você teria dito boa noite?'. Cenários: esp_cliente_porta 1x, farmacia_cftv2 1x, farmacia_cftv 1x (cachorro no chão do salão, entre a porta e o balcão), farmacia_balcao_escuro 1x, farmacia_balcao2 2x seguidas, farmacia_fora2 1x, tv_estatica2 1x. 8 cenas, ~47 palavras, ritmo 1.75, alvo ~21 s. Sons só do cache (campainha = small_bell_jingle).",
+  "cenas": [
+    {
+      "narracao": "O cachorro rosnava pra ele.",
+      "cenario": "esp_cliente_porta",
+      "personagem": null,
+      "camera": "zoom_in",
+      "efeito": "tremor",
+      "pausa_extra": 0.3,
+      "plano_unico": true,
+      "texto_tela": "PORTA DE VIDRO | 03:17",
+      "hora_fita": [
+        3,
+        17,
+        0
+      ],
+      "som": {
+        "busca": [
+          "horror stinger hit"
+        ],
+        "palavra": "rosnava"
+      },
+      "thumb": true
+    },
+    {
+      "narracao": "Na câmera, a porta estava vazia.",
+      "cenario": "farmacia_cftv2",
+      "personagem": null,
+      "camera": "zoom_in",
+      "efeito": "luz_piscando",
+      "texto_tela": "<< REW | CAM 01 | 03:16",
+      "hora_fita": [
+        3,
+        16,
+        30
+      ],
+      "som": {
+        "busca": [
+          "electrical hum static ambience"
+        ],
+        "palavra": "vazia"
+      },
+      "ambiente": "fluorescent light flicker buzz"
+    },
+    {
+      "narracao": "Ele parou entre a porta e o balcão.",
+      "cenario": "farmacia_cftv",
+      "personagem": null,
+      "cachorro": {
+        "acao": "parado",
+        "posicao": "centro",
+        "tamanho": "longe"
+      },
+      "camera": "parada",
+      "efeito": "tremor",
+      "texto_tela": "CAM 02 | SALÃO | 03:16",
+      "hora_fita": [
+        3,
+        16,
+        50
+      ],
+      "som": {
+        "busca": [
+          "dark horror drone low rumble"
+        ],
+        "palavra": "parou"
+      },
+      "ambiente": "fluorescent light flicker buzz",
+      "legenda_y": 0.3,
+      "plano_unico": true
+    },
+    {
+      "narracao": "A campainha tocou duas vezes.",
+      "cenario": "farmacia_balcao_escuro",
+      "personagem": null,
+      "foco": [
+        0.35,
+        0.42,
+        1.8
+      ],
+      "camera": "zoom_in",
+      "efeito": "luz_piscando",
+      "texto_tela": "CAM 02 | CAIXA | 03:17",
+      "hora_fita": [
+        3,
+        17,
+        10
+      ],
+      "som": {
+        "busca": [
+          "small bell jingle"
+        ],
+        "palavra": "campainha"
+      },
+      "ambiente": "fluorescent light flicker buzz"
+    },
+    {
+      "narracao": "Ele só entra se ouvir boa noite.",
+      "cenario": "farmacia_balcao2",
+      "personagem": null,
+      "foco": [
+        0.32,
+        0.62,
+        2.0
+      ],
+      "camera": "zoom_in",
+      "efeito": "luz_piscando",
+      "texto_tela": "REGRA | NÃO DIGA BOA NOITE",
+      "hora_fita": [
+        3,
+        17,
+        20
+      ],
+      "som": {
+        "busca": [
+          "deep cinematic boom impact"
+        ],
+        "palavra": "noite"
+      },
+      "ambiente": "fluorescent light flicker buzz"
+    },
+    {
+      "narracao": "A Bia ia responder. O cachorro latiu antes.",
+      "cenario": "farmacia_balcao2",
+      "personagem": null,
+      "cachorro": {
+        "acao": "parado",
+        "posicao": "direita",
+        "tamanho": "medio"
+      },
+      "camera": "parada",
+      "efeito": "tremor",
+      "texto_tela": "CAM 02 | CAIXA | 03:17",
+      "hora_fita": [
+        3,
+        17,
+        30
+      ],
+      "som": {
+        "busca": [
+          "horror stinger hit"
+        ],
+        "palavra": "latiu"
+      },
+      "ambiente": "fluorescent light flicker buzz",
+      "legenda_y": 0.3,
+      "plano_unico": true
+    },
+    {
+      "narracao": "Três e dezoito. Ninguém na porta.",
+      "cenario": "farmacia_fora2",
+      "personagem": null,
+      "camera": "zoom_in",
+      "efeito": "luz_piscando",
+      "texto_tela": "CAM 03 | FACHADA | 03:18",
+      "hora_fita": [
+        3,
+        18,
+        0
+      ],
+      "som": {
+        "busca": [
+          "night window wind outside"
+        ],
+        "palavra": "porta"
+      },
+      "ambiente": "night window wind outside"
+    },
+    {
+      "narracao": "Ele está bem. Você teria dito boa noite?",
+      "cenario": "tv_estatica2",
+      "personagem": null,
+      "camera": "zoom_in",
+      "efeito": "tv_chiando",
+      "corte_preto": true,
+      "texto_tela": "HOJE 18H47 | A GATA DO QUINTAL",
+      "som": {
+        "busca": [
+          "tv static white noise"
+        ],
+        "palavra": "noite"
+      }
+    }
+  ]
+}

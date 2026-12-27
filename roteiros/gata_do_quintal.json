@@ -1,0 +1,403 @@
+{
+  "titulo": "A gata do quintal",
+  "tipo": "historia",
+  "final": true,
+  "estilo": "vhs",
+  "pixel": 6,
+  "data_fita": "DEZ 29 1997",
+  "hora_fita": [
+    2,
+    10,
+    0
+  ],
+  "protagonista": "mulher",
+  "clima": "suspense",
+  "ritmo": 1.18,
+  "selo": "CFTV 1997",
+  "pergunta_thumb": "Você chamaria de novo?",
+  "trilha": "dark ambient drone hum",
+  "trilha_volume": 0.45,
+  "titulo_youtube": "A gata não voltou do quintal na chuva... e uma voz igual à minha chamava ela do mato 🐈 #shorts",
+  "legenda_post": "A gata do quintal (história de ficção). Câmera do quintal, 29 de dezembro de 1997, noite de chuva. A Nina não voltou. Chamei da porta e ela não veio: estava parada, olhando o mato. Aí, do mato, alguém chamou ela. Com a minha voz, do meu jeito. Eu estava na porta, calada. No monitor, a voz parecia longe, mas vinha de trás da primeira árvore, esperando ela responder. Não respondi. Só balancei o pote de ração. Ela entrou correndo, encharcada, e está bem. Aí a voz do mato chamou o meu nome. Você abriria a porta pra chamar de novo? 👇 #analoghorror #vhs #foundfootage #terror #gato",
+  "hashtags": [
+    "#analoghorror",
+    "#vhs",
+    "#foundfootage",
+    "#terror",
+    "#gato"
+  ],
+  "resumo": "História VHS/CFTV avulsa para qua 30/12 18h47 (pauta 27/12, 'A gata do quintal'), escrita como protocolo disfarçado: a coisa impossível no título e no 1º quadro (esp_assobiador, 'Do mato, a minha voz chamava a Nina.'), uma pista nova a cada ~10 s e nenhuma frase de clima. Escada: a gata não volta e não vem quando chamo (0-10 s) -> do mato, alguém chama ela com a minha voz, e eu estava calada na porta (10-20 s) -> a gata travada entre as duas vozes; no monitor da câmera do quintal, a voz parece longe (20-30 s) -> susto: estava atrás da primeira árvore, esperando ela responder (esp_assobiador, cânone de Férias na Roça: se você responder, ele vem; parece mais longe quanto mais perto está) (30-38 s) -> não respondo, só balanço o pote de ração (pose agachado, pote no chão junto dela) -> a gata entra correndo, encharcada e bem, no colo (sala) -> virada: a voz chama o MEU nome (janela, chuva) -> 'Você abriria a porta pra chamar de novo?'. Motor das duas histórias acima de 400 views (a gata entre a pessoa e uma coisa impossível). Gata ilesa, nunca tocada. Cenários: esp_assobiador 3x (1, 11, 12), quintal_canil 3x (2, 4, 8), porta_entrada 3x (3, 7, 13), mato_trilha 3x (5, 6, 10), tv_estatica 1x, sala 2x seguidas, janela 1x, tv_estatica2 1x; nunca mais de 2 seguidas. 18 cenas, ~105 palavras, ritmo 1.18, alvo ~54 s. Sons só do cache.",
+  "cenas": [
+    {
+      "narracao": "Do mato, a minha voz chamava a Nina.",
+      "cenario": "esp_assobiador",
+      "personagem": null,
+      "foco": [
+        0.6,
+        0.4,
+        1.4
+      ],
+      "camera": "zoom_in",
+      "efeito": "tremor",
+      "pausa_extra": 0.3,
+      "plano_unico": true,
+      "texto_tela": "DEZ 29 1997 - 02:14",
+      "hora_fita": [
+        2,
+        14,
+        0
+      ],
+      "som": {
+        "busca": [
+          "horror stinger hit"
+        ],
+        "palavra": "voz"
+      },
+      "thumb": true
+    },
+    {
+      "narracao": "A Nina não voltou do quintal.",
+      "cenario": "quintal_canil",
+      "personagem": null,
+      "gato": {
+        "acao": "sentado",
+        "posicao": "direita",
+        "tamanho": "longe"
+      },
+      "camera": "zoom_in",
+      "efeito": "chuva",
+      "texto_tela": "<< REW | CAM 01 | QUINTAL | 02:10",
+      "hora_fita": [
+        2,
+        10,
+        0
+      ],
+      "som": {
+        "busca": [
+          "thunder strike close"
+        ],
+        "palavra": "voltou"
+      },
+      "ambiente": "night window wind outside"
+    },
+    {
+      "narracao": "Chamei da porta. Ela não veio.",
+      "cenario": "porta_entrada",
+      "personagem": {
+        "pose": "chamando",
+        "acao": "parado",
+        "posicao": "centro",
+        "tamanho": "medio"
+      },
+      "camera": "zoom_in",
+      "texto_tela": "CAM 02 | ENTRADA | 02:11",
+      "hora_fita": [
+        2,
+        11,
+        0
+      ],
+      "som": {
+        "busca": [
+          "door creak open slow"
+        ],
+        "palavra": "Chamei"
+      },
+      "ambiente": "night window wind outside",
+      "legenda_y": 0.2
+    },
+    {
+      "narracao": "Parada na chuva, olhando o mato.",
+      "cenario": "quintal_canil",
+      "personagem": null,
+      "gato": {
+        "acao": "parado",
+        "posicao": "direita",
+        "tamanho": "medio"
+      },
+      "camera": "zoom_in",
+      "efeito": "chuva",
+      "texto_tela": "CAM 01 | QUINTAL | 02:12",
+      "hora_fita": [
+        2,
+        12,
+        0
+      ],
+      "som": {
+        "busca": [
+          "dark horror drone low rumble"
+        ],
+        "palavra": "mato"
+      },
+      "ambiente": "night window wind outside",
+      "legenda_y": 0.3
+    },
+    {
+      "narracao": "Aí, do mato, alguém chamou: Nina!",
+      "cenario": "mato_trilha",
+      "personagem": null,
+      "camera": "zoom_in",
+      "efeito": "chuva",
+      "texto_tela": "CAM 01 | FUNDO | 02:13",
+      "hora_fita": [
+        2,
+        13,
+        0
+      ],
+      "som": {
+        "busca": [
+          "horror stinger hit"
+        ],
+        "palavra": "Nina"
+      },
+      "ambiente": "night window wind outside"
+    },
+    {
+      "narracao": "Era a minha voz. O meu jeito.",
+      "cenario": "mato_trilha",
+      "personagem": null,
+      "foco": [
+        0.5,
+        0.37,
+        2.2
+      ],
+      "camera": "zoom_in",
+      "efeito": "chuva",
+      "som": {
+        "busca": [
+          "dark horror drone low rumble"
+        ],
+        "palavra": "minha"
+      },
+      "ambiente": "night window wind outside"
+    },
+    {
+      "narracao": "Mas eu estava na porta. Calada.",
+      "cenario": "porta_entrada",
+      "personagem": {
+        "pose": "silencio",
+        "acao": "tremendo",
+        "posicao": "centro",
+        "tamanho": "medio"
+      },
+      "camera": "zoom_in",
+      "texto_tela": "CAM 02 | ENTRADA | 02:13",
+      "hora_fita": [
+        2,
+        13,
+        20
+      ],
+      "som": {
+        "busca": [
+          "deep cinematic boom impact"
+        ],
+        "palavra": "Calada"
+      },
+      "ambiente": "night window wind outside",
+      "legenda_y": 0.2
+    },
+    {
+      "narracao": "A Nina travou entre as duas vozes.",
+      "cenario": "quintal_canil",
+      "personagem": null,
+      "gato": {
+        "acao": "assustado",
+        "posicao": "centro",
+        "tamanho": "medio"
+      },
+      "camera": "parada",
+      "efeito": "chuva",
+      "texto_tela": "CAM 01 | QUINTAL | 02:13",
+      "hora_fita": [
+        2,
+        13,
+        40
+      ],
+      "som": {
+        "busca": [
+          "cat hiss angry"
+        ],
+        "palavra": "travou"
+      },
+      "ambiente": "night window wind outside",
+      "legenda_y": 0.3,
+      "plano_unico": true
+    },
+    {
+      "narracao": "No monitor, a câmera do quintal.",
+      "cenario": "tv_estatica",
+      "personagem": null,
+      "camera": "zoom_in",
+      "efeito": "tv_chiando",
+      "texto_tela": "CAM 01 | AO VIVO",
+      "som": {
+        "busca": [
+          "tv static white noise"
+        ],
+        "palavra": "monitor"
+      }
+    },
+    {
+      "narracao": "A voz parecia vir de longe...",
+      "cenario": "mato_trilha",
+      "personagem": null,
+      "foco": [
+        0.5,
+        0.4,
+        1.6
+      ],
+      "camera": "zoom_in",
+      "efeito": "chuva",
+      "texto_tela": "CAM 01 | FUNDO | 02:14",
+      "hora_fita": [
+        2,
+        14,
+        0
+      ],
+      "som": {
+        "busca": [
+          "dark horror drone low rumble"
+        ],
+        "palavra": "longe"
+      },
+      "ambiente": "night window wind outside"
+    },
+    {
+      "narracao": "Mas estava atrás da primeira árvore.",
+      "cenario": "esp_assobiador",
+      "personagem": null,
+      "camera": "zoom_in",
+      "efeito": "tremor",
+      "pausa_extra": 0.4,
+      "plano_unico": true,
+      "texto_tela": "CAM 01 | FUNDO | 02:14",
+      "som": {
+        "busca": [
+          "horror stinger hit"
+        ],
+        "palavra": "árvore"
+      }
+    },
+    {
+      "narracao": "Esperando ela responder.",
+      "cenario": "esp_assobiador",
+      "personagem": null,
+      "foco": [
+        0.63,
+        0.38,
+        2.2
+      ],
+      "camera": "zoom_in",
+      "efeito": "chuva",
+      "plano_unico": true,
+      "som": {
+        "busca": [
+          "dark horror drone low rumble"
+        ],
+        "palavra": "responder"
+      }
+    },
+    {
+      "narracao": "Calada, só balancei o pote de ração.",
+      "cenario": "porta_entrada",
+      "personagem": {
+        "pose": "agachado",
+        "acao": "parado",
+        "posicao": "centro",
+        "tamanho": "medio"
+      },
+      "objeto": {
+        "tipo": "pote_racao",
+        "posicao": "direita",
+        "tamanho": "medio"
+      },
+      "camera": "zoom_in",
+      "texto_tela": "CAM 02 | ENTRADA | 02:15",
+      "hora_fita": [
+        2,
+        15,
+        0
+      ],
+      "som": {
+        "busca": [
+          "metal bowl drop floor"
+        ],
+        "palavra": "pote"
+      },
+      "ambiente": "night window wind outside",
+      "legenda_y": 0.2
+    },
+    {
+      "narracao": "Ela entrou correndo. Encharcada.",
+      "cenario": "sala",
+      "personagem": null,
+      "gato": {
+        "acao": "correndo",
+        "posicao": "esquerda",
+        "tamanho": "medio"
+      },
+      "camera": "zoom_in",
+      "som": {
+        "busca": [
+          "running footsteps wooden floor"
+        ],
+        "palavra": "correndo"
+      },
+      "ambiente": "quiet house night ambience",
+      "legenda_y": 0.3
+    },
+    {
+      "narracao": "Tremendo... mas bem.",
+      "cenario": "sala",
+      "personagem": {
+        "pose": "com_gato",
+        "acao": "tremendo",
+        "posicao": "centro",
+        "tamanho": "perto"
+      },
+      "camera": "zoom_in",
+      "som": {
+        "busca": [
+          "cat meow"
+        ],
+        "palavra": "bem"
+      },
+      "ambiente": "quiet house night ambience",
+      "legenda_y": 0.16
+    },
+    {
+      "narracao": "Aí, do mato, chamou o meu nome.",
+      "cenario": "janela",
+      "personagem": null,
+      "camera": "zoom_in",
+      "efeito": "relampago",
+      "texto_tela": "02:16",
+      "hora_fita": [
+        2,
+        16,
+        0
+      ],
+      "som": {
+        "busca": [
+          "thunder strike close"
+        ],
+        "palavra": "nome"
+      },
+      "ambiente": "night window wind outside"
+    },
+    {
+      "narracao": "Você abriria a porta pra chamar de novo?",
+      "cenario": "tv_estatica2",
+      "personagem": null,
+      "camera": "zoom_in",
+      "efeito": "tv_chiando",
+      "corte_preto": true,
+      "texto_tela": "REC | VOCÊ CHAMARIA?",
+      "som": {
+        "busca": [
+          "tv static white noise"
+        ],
+        "palavra": "novo"
+      }
+    }
+  ]
+}

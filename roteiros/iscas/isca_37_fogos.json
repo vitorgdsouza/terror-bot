@@ -1,0 +1,237 @@
+{
+  "titulo": "Fita dos Fogos 1995",
+  "tipo": "isca",
+  "estilo": "vhs",
+  "pixel": 6,
+  "data_fita": "DEZ 30 1995",
+  "hora_fita": [
+    2,
+    4,
+    0
+  ],
+  "protagonista": "mulher",
+  "clima": "suspense",
+  "ritmo": 1.75,
+  "selo": "FITA 1995",
+  "pergunta_thumb": "Quem estourava?",
+  "trilha": "dark ambient drone hum",
+  "trilha_volume": 0.45,
+  "final": true,
+  "titulo_youtube": "A gata fugiu dos fogos... mas a fita mostra que os estouros vinham de dentro de casa 📼 #shorts",
+  "legenda_post": "Fita caseira, 30 de dezembro de 1995 (história de ficção). Às 02:04, a gata se escondeu embaixo da cama por causa dos estouros. Mas a câmera da rua mostra tudo vazio: ninguém soltou fogos. Cada estouro vinha do corredor, cada vez mais perto do quarto. Às 02:09 parou, e alguém chamou a gata com a minha voz. Eu não estava em casa. Ela não saiu de baixo da cama e está bem. Então... quem estava estourando? 👇 #analoghorror #vhs #foundfootage #terror #gato",
+  "hashtags": [
+    "#analoghorror",
+    "#vhs",
+    "#foundfootage",
+    "#terror",
+    "#gato"
+  ],
+  "resumo": "Isca VHS para ter 29/12 11h47 (pauta 27/12, 'Fita dos Fogos 1995', Plano B). Medo de fogos é o assunto de tutor da semana, sem Réveillon no título e sem hora na frente. Abre na imagem mais forte (esp_pele_corredor, CAM 02 02:09, 'Os estouros não vinham da rua.'), rebobina para a gata escondida (olhos no escuro DENTRO do vão da cama), a rua vazia, os estouros vindo do corredor (2 cenas, cada vez mais perto), a virada do Pele (imita o bicho e depois a sua voz: chamou a gata com a minha voz, e eu não estava em casa; a porta trancada prova), a gata que não sai e está bem, e a pergunta 'Então... quem estava estourando?' que volta ao 1º quadro. Uma criatura só (O Pele, cânone do Rufus: imita sons e a voz do dono). Diferente do Elevador (prédio/Moradora) e do Fogão (roça/Pisadeira) e do protocolo do dia (banheiro/Abismo). Cenários: esp_pele_corredor 1x, debaixo_cama 2x (não seguidas), rua 1x, corredor 2x seguidas, quarto 1x, porta_entrada 1x, tv_estatica2 1x. 9 cenas, ~50 palavras, ritmo 1.75, alvo ~21 s. Sons só do cache (estouros = deep_cinematic_boom_impact/thunder).",
+  "cenas": [
+    {
+      "narracao": "Os estouros não vinham da rua.",
+      "cenario": "esp_pele_corredor",
+      "personagem": null,
+      "camera": "zoom_in",
+      "efeito": "tremor",
+      "pausa_extra": 0.3,
+      "plano_unico": true,
+      "texto_tela": "CAM 02 | CORREDOR | 02:09",
+      "hora_fita": [
+        2,
+        9,
+        0
+      ],
+      "som": {
+        "busca": [
+          "deep cinematic boom impact"
+        ],
+        "palavra": "estouros"
+      },
+      "thumb": true
+    },
+    {
+      "narracao": "A gata se escondeu dos fogos.",
+      "cenario": "debaixo_cama",
+      "personagem": null,
+      "gato": {
+        "acao": "olhos_escuro",
+        "posicao": "centro",
+        "tamanho": "medio"
+      },
+      "camera": "zoom_in",
+      "efeito": "luz_piscando",
+      "texto_tela": "<< REW | QUARTO | 02:04",
+      "hora_fita": [
+        2,
+        4,
+        0
+      ],
+      "som": {
+        "busca": [
+          "thunder strike close"
+        ],
+        "palavra": "fogos"
+      },
+      "ambiente": "bedroom night ambience quiet",
+      "plano_unico": true
+    },
+    {
+      "narracao": "Mas a rua estava vazia.",
+      "cenario": "rua",
+      "personagem": null,
+      "camera": "zoom_in",
+      "efeito": "luz_piscando",
+      "texto_tela": "CAM 01 | RUA | 02:05",
+      "hora_fita": [
+        2,
+        5,
+        0
+      ],
+      "som": {
+        "busca": [
+          "dark horror drone low rumble"
+        ],
+        "palavra": "vazia"
+      },
+      "ambiente": "night crickets suburban ambience"
+    },
+    {
+      "narracao": "Cada estouro vinha do corredor.",
+      "cenario": "corredor",
+      "personagem": null,
+      "foco": [
+        0.5,
+        0.45,
+        2.2
+      ],
+      "camera": "zoom_in",
+      "efeito": "tremor",
+      "texto_tela": "CAM 02 | CORREDOR | 02:06",
+      "hora_fita": [
+        2,
+        6,
+        0
+      ],
+      "som": {
+        "busca": [
+          "deep cinematic boom impact"
+        ],
+        "palavra": "corredor"
+      },
+      "ambiente": "empty house hallway ambience creaking"
+    },
+    {
+      "narracao": "Cada vez mais perto do quarto.",
+      "cenario": "corredor",
+      "personagem": null,
+      "foco": [
+        0.5,
+        0.62,
+        1.5
+      ],
+      "chacoalha": true,
+      "camera": "zoom_in",
+      "efeito": "tremor",
+      "texto_tela": "CAM 02 | CORREDOR | 02:08",
+      "hora_fita": [
+        2,
+        8,
+        0
+      ],
+      "som": {
+        "busca": [
+          "deep cinematic boom impact"
+        ],
+        "palavra": "perto"
+      },
+      "ambiente": "empty house hallway ambience creaking"
+    },
+    {
+      "narracao": "Aí parou. E alguém chamou a gata.",
+      "cenario": "quarto",
+      "personagem": null,
+      "camera": "zoom_in",
+      "efeito": "luz_piscando",
+      "texto_tela": "QUARTO | 02:09",
+      "hora_fita": [
+        2,
+        9,
+        20
+      ],
+      "som": {
+        "busca": [
+          "door creak open slow"
+        ],
+        "palavra": "chamou"
+      },
+      "ambiente": "bedroom night ambience quiet"
+    },
+    {
+      "narracao": "Com a minha voz. Eu estava fora.",
+      "cenario": "porta_entrada",
+      "personagem": null,
+      "foco": [
+        0.3,
+        0.45,
+        2.0
+      ],
+      "camera": "zoom_in",
+      "efeito": "luz_piscando",
+      "texto_tela": "PORTA TRANCADA | 02:09",
+      "hora_fita": [
+        2,
+        9,
+        40
+      ],
+      "som": {
+        "busca": [
+          "horror stinger hit"
+        ],
+        "palavra": "voz"
+      },
+      "ambiente": "quiet house night ambience"
+    },
+    {
+      "narracao": "Ela não saiu. Ela está bem.",
+      "cenario": "debaixo_cama",
+      "personagem": null,
+      "gato": {
+        "acao": "olhos_escuro",
+        "posicao": "centro",
+        "tamanho": "medio"
+      },
+      "camera": "zoom_in",
+      "efeito": "luz_piscando",
+      "texto_tela": "QUARTO | 02:12",
+      "hora_fita": [
+        2,
+        12,
+        0
+      ],
+      "som": {
+        "busca": [
+          "old house creaking ambience"
+        ],
+        "palavra": "bem"
+      },
+      "ambiente": "bedroom night ambience quiet",
+      "plano_unico": true
+    },
+    {
+      "narracao": "Então... quem estava estourando?",
+      "cenario": "tv_estatica2",
+      "personagem": null,
+      "camera": "zoom_in",
+      "efeito": "tv_chiando",
+      "corte_preto": true,
+      "texto_tela": "HOJE 18H47 | PROTOCOLO DO BANHEIRO",
+      "som": {
+        "busca": [
+          "tv static white noise"
+        ],
+        "palavra": "estourando"
+      }
+    }
+  ]
+}
