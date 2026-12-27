@@ -1,0 +1,263 @@
+{
+ "n1": {
+  "personagem": "narrador",
+  "texto": "Esse prédio não tem sétimo andar.",
+  "ouvido": "E esse prédio não tem",
+  "nota": 0.73,
+  "palavras": [
+   {
+    "t": "E",
+    "i": 0.0,
+    "f": 0.26
+   },
+   {
+    "t": "esse",
+    "i": 0.26,
+    "f": 0.36
+   },
+   {
+    "t": "prédio",
+    "i": 0.36,
+    "f": 0.68
+   },
+   {
+    "t": "não",
+    "i": 0.68,
+    "f": 0.84
+   },
+   {
+    "t": "tem",
+    "i": 0.84,
+    "f": 1.06
+   }
+  ]
+ },
+ "n2": {
+  "personagem": "narrador",
+  "texto": "Terceiro andar. Tudo normal.",
+  "ouvido": "Terceiro andar. Tudo normal.",
+  "nota": 1.0,
+  "palavras": [
+   {
+    "t": "Terceiro",
+    "i": 0.0,
+    "f": 0.74
+   },
+   {
+    "t": "andar.",
+    "i": 0.74,
+    "f": 1.04
+   },
+   {
+    "t": "Tudo",
+    "i": 2.26,
+    "f": 2.82
+   },
+   {
+    "t": "normal.",
+    "i": 2.82,
+    "f": 3.14
+   }
+  ]
+ },
+ "n3": {
+  "personagem": "narrador",
+  "texto": "Quinto. Tem alguém no fim do corredor.",
+  "ouvido": "Quinto. Tem alguém no fim do corredor.",
+  "nota": 1.0,
+  "palavras": [
+   {
+    "t": "Quinto.",
+    "i": 0.0,
+    "f": 0.68
+   },
+   {
+    "t": "Tem",
+    "i": 2.24,
+    "f": 2.84
+   },
+   {
+    "t": "alguém",
+    "i": 2.84,
+    "f": 3.14
+   },
+   {
+    "t": "no",
+    "i": 3.14,
+    "f": 3.34
+   },
+   {
+    "t": "fim",
+    "i": 3.34,
+    "f": 3.6
+   },
+   {
+    "t": "do",
+    "i": 3.6,
+    "f": 3.76
+   },
+   {
+    "t": "corredor.",
+    "i": 3.76,
+    "f": 4.28
+   }
+  ]
+ },
+ "n4": {
+  "personagem": "narrador",
+  "texto": "Sexto. Ele chegou mais perto.",
+  "ouvido": "Sexto. Ele chegou mais perto.",
+  "nota": 1.0,
+  "palavras": [
+   {
+    "t": "Sexto.",
+    "i": 0.82,
+    "f": 1.54
+   },
+   {
+    "t": "Ele",
+    "i": 1.9,
+    "f": 2.26
+   },
+   {
+    "t": "chegou",
+    "i": 2.26,
+    "f": 2.54
+   },
+   {
+    "t": "mais",
+    "i": 2.54,
+    "f": 2.86
+   },
+   {
+    "t": "perto.",
+    "i": 2.86,
+    "f": 3.26
+   }
+  ]
+ },
+ "n5": {
+  "personagem": "narrador",
+  "texto": "E aí, a porta abriu no sete.",
+  "ouvido": "E aí, a porta abriu no 7.",
+  "nota": 0.86,
+  "palavras": [
+   {
+    "t": "E",
+    "i": 0.0,
+    "f": 0.52
+   },
+   {
+    "t": "aí,",
+    "i": 0.52,
+    "f": 0.88
+   },
+   {
+    "t": "a",
+    "i": 1.5,
+    "f": 1.86
+   },
+   {
+    "t": "porta",
+    "i": 1.86,
+    "f": 2.26
+   },
+   {
+    "t": "abriu",
+    "i": 2.26,
+    "f": 2.86
+   },
+   {
+    "t": "no",
+    "i": 2.86,
+    "f": 2.96
+   },
+   {
+    "t": "7.",
+    "i": 2.96,
+    "f": 3.32
+   }
+  ]
+ },
+ "n6": {
+  "personagem": "narrador",
+  "texto": "É o mesmo elevador. E é você lá dentro.",
+  "ouvido": "É o mesmo elevador. E é você lá dentro.",
+  "nota": 1.0,
+  "palavras": [
+   {
+    "t": "É",
+    "i": 0.0,
+    "f": 0.4
+   },
+   {
+    "t": "o",
+    "i": 0.4,
+    "f": 0.52
+   },
+   {
+    "t": "mesmo",
+    "i": 0.52,
+    "f": 0.82
+   },
+   {
+    "t": "elevador.",
+    "i": 0.82,
+    "f": 1.56
+   },
+   {
+    "t": "E",
+    "i": 2.12,
+    "f": 2.58
+   },
+   {
+    "t": "é",
+    "i": 2.58,
+    "f": 2.7
+   },
+   {
+    "t": "você",
+    "i": 2.7,
+    "f": 2.96
+   },
+   {
+    "t": "lá",
+    "i": 2.96,
+    "f": 3.18
+   },
+   {
+    "t": "dentro.",
+    "i": 3.18,
+    "f": 3.54
+   }
+  ]
+ },
+ "n8": {
+  "personagem": "narrador",
+  "texto": "Não olhe pra trás.",
+  "ouvido": "Não olhe para trás.",
+  "nota": 0.97,
+  "palavras": [
+   {
+    "t": "Não",
+    "i": 0.0,
+    "f": 0.6
+   },
+   {
+    "t": "olhe",
+    "i": 0.6,
+    "f": 1.16
+   },
+   {
+    "t": "para",
+    "i": 1.16,
+    "f": 1.32
+   },
+   {
+    "t": "trás.",
+    "i": 1.32,
+    "f": 1.68
+   }
+  ]
+ }
+}
