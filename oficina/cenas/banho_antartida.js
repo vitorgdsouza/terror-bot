@@ -72,12 +72,45 @@ function bichos(t){
   else if(!ha('problema')){x=mix(NX-40,NX,suave(de('ninho')/.6));anda=de('ninho')<.6;dir=-1;ex='feliz';choca=de('ninho')>.6}
   else{x=mix(NX,CX+200,suave(de('problema')/.9));anda=de('problema')<.9;dir=-1;ex='feliz';toalha=1}
   pinguim(x,choca?-14:0,.78,t,{dir,anda,pedra,expr:ex,choca,toalha,asa:ha('fila')?-.9+Math.sin(t*9)*.2:.12})}
- const T=trilha([['ini',-60,-1],['semlenha',-90,1],['base',-60,1],['poco',-430,-1],['real',-20,1],['congela',380,1],['quente',CX,1],['pinguim',CX-260,1],['coco_q',-120,-1],['esgoto',-380,-1],['ciclo',-160,1],['problema',CX-260,1]]);
+ const T=trilha([['ini',-60,-1],['semlenha',-90,1],['base',-60,1],['poco',-430,-1],['real',-20,1],['congela',380,1],['quente',CX,1],['pinguim',CX-260,1],['coco_q',-120,-1],['esgoto',PXN+190,-1],['ciclo',-160,1],['problema',CX-260,1]]);
  const P=pose([['ini','festa','feliz',{dir:-1}],['ar_q','pensa','tonto',{dir:-1}],['fundinho','sustos','susto',{dir:-1}],['semlenha','cintura','tonto'],['base','aponta','feliz'],['poco','aponta','feliz',{dir:-1}],['real','festa','grita'],['congela','sustos','susto'],['isola','aponta','feliz'],['quente','festa','feliz'],['pinguim','sustos','susto'],['real2','pensa','tonto'],['ninho','aponta','feliz'],['coco_q','cruza','nojo'],['esgoto','aponta','feliz',{dir:-1}],['ciclo','festa','feliz'],['problema','cintura','tonto'],['fila','sustos','susto'],['final','festa','feliz']]);
- voce(T.x,0,.82,t,{dir:T.dir,anda:T.anda,...P,dir:P.dir||T.dir})}
+ const O=acao(t,T);voce(O.x??T.x,O.y||0,.82,t,{dir:T.dir,anda:T.anda,...P,dir:P.dir||T.dir,...O})}
+// ---------- o que as mãos fazem em cada trecho (27/12, regra do Vitor: braços visíveis, fazendo a tarefa; nada parado de braço para cima)
+const pa_=()=>{linha([[-6,-70],[4,64]],LN,16);linha([[-6,-70],[4,64]],'#c98a4a',8);poli([[-16,60],[24,56],[22,104],[4,122],[-16,106]],'#c3ccd8',5)};
+const pica_=()=>{linha([[0,-92],[0,56]],LN,16);linha([[0,-92],[0,56]],'#c98a4a',8);linha(curva([-62,-70],[-30,-104],[30,-104],[62,-70],10),LN,24);linha(curva([-62,-70],[-30,-104],[30,-104],[62,-70],10),'#c3ccd8',13)};
+const fita_=()=>{oval(0,0,26,26,'#f2c84a',5);oval(0,0,10,10,'#fff3c4',4)};
+const pedra_=()=>oval(0,6,24,16,'#9aa0ab',5);
+const toalha_=()=>{rr(-46,-14,92,40,10,'#ff8fb1',5);for(let i=0;i<3;i++)linha([[-36+i*30,-10],[-36+i*30,22]],'#ffd0de',5)};
+function fase(L){let u=null;for(const n of L)if(ha(n))u=n;return u}
+function neveVoando(x0,x1,t,f){for(let i=0;i<7;i++){const u=(t*f+i/7)%1;oval(mix(x0,x1,u),-120-Math.sin(u*3.1)*140+u*60,9+i%3*4,9+i%3*4,'#ffffff',4)}}
+function acao(t,T){const c=f=>Math.sin(t*f);
+ switch(fase(['ini','ar_q','fundinho','semlenha','base','poco','real','congela','isola','quente','pinguim','real2','ninho','coco_q','esgoto','ciclo','problema','fila','final'])){
+  case 'ini':{const s=c(7);neveVoando(-80,-200,t,1.6);return{x:-40,expr:'feliz',bracos:[1.1+s*.6,.3+s*.5,.9+s*.6,.2+s*.6],rot:s*.08,mao:pa_,maoRot:-.4+s*.6}}
+  case 'ar_q':return{expr:'tonto',bracos:[1.9,1.2,.9+c(5)*.25,-1.75+c(5)*.3]};
+  case 'fundinho':return{expr:'susto',bracos:[.5+c(9)*.15,.2,.4-c(9)*.15,.1],rot:c(9)*.05};
+  case 'semlenha':{const w=Math.sin(t*2.6);return{x:-90+w*90,anda:1,dir:Math.cos(t*2.6)>0?1:-1,expr:'tonto',bracos:[2.2,-1.1,.6+c(11)*.3,.2+c(11)*.3]}}
+  case 'base':{const s=c(9);return{expr:'feliz',bracos:[1.9,1.2,.2+s*.5,-.1+s*.4],rot:s*.04}}
+  case 'poco':case 'real':{const q=(t*2.2)%1,s=q<.6?-1+q/.6*.4:mix(-.6,1,(q-.6)/.4),a=(1-s)/2;
+   if(q<.3)for(let i=0;i<6;i++){const u=q/.3;oval(PX+110+Math.cos(-2.4+i*.4)*u*120,-20-Math.sin(-2.4+i*.4)*-u*90-u*80,8,8,'#d8f5ff',4)}
+   return{x:PX+190,dir:-1,expr:q<.3?'grita':'bravo',bracos:[mix(.4,-1.6,a),mix(.2,-1.2,a),mix(.35,-1.3,a),mix(.1,-.9,a)],rot:s*.12,mao:pica_,maoRot:mix(1.1,-.5,a)}}
+  case 'congela':return{expr:'susto',bracos:[1.75+c(40)*.08,.35,1.4-c(40)*.08,2.75],rot:c(46)*.04};
+  case 'isola':{const a=t*7;return{x:CX-250,expr:'feliz',bracos:[.9+Math.cos(a)*.35,.2+Math.sin(a)*.5,.8+Math.sin(a)*.35,.1+Math.cos(a)*.5],mao:fita_,rot:c(7)*.03}}
+  case 'quente':{const s=c(12);return{expr:'feliz',bracos:[1.0+s*.4,-.2-s*.5,.9-s*.4,-.3+s*.5],rot:s*.05}}
+  case 'pinguim':return{expr:'susto',bracos:[.8+c(14)*.25,.0,.7-c(14)*.25,-.1],rot:c(14)*.05};
+  case 'real2':return{expr:'tonto',bracos:[1.9,1.2,.95+c(6)*.2,-1.75+c(6)*.25]};
+  case 'ninho':{const q=(de('ninho')/1.6)%1,ida=q<.5,u=suave(ida?q*2:(q-.5)*2),x=ida?mix(CX-260,NX-170,u):mix(NX-170,CX-260,u);return{x,anda:1,dir:ida?1:-1,expr:'feliz',bracos:[.6,.1,.5,.0],mao:ida?pedra_:null}}
+  case 'coco_q':return{expr:'nojo',bracos:[2.2,-1.1+c(20)*.15,.6+c(9)*.4,.1+c(9)*.4]};
+  case 'esgoto':{const q=(t*2.2)%1,s=q<.6?-1+q/.6*.4:mix(-.6,1,(q-.6)/.4),a=(1-s)/2;if(de('esgoto')<.7)return{expr:'feliz',bracos:[.6,.1,.5,0],mao:pica_,maoRot:.9};return{x:PXN+190,dir:-1,expr:'bravo',bracos:[mix(.4,-1.6,a),mix(.2,-1.2,a),mix(.35,-1.3,a),mix(.1,-.9,a)],rot:s*.12,mao:pica_,maoRot:mix(1.1,-.5,a)}}
+  case 'ciclo':{const s=c(2.2);return{expr:'feliz',bracos:[1.9,1.4,-.35+s*.6,-.2+s*.6]}}
+  case 'problema':{const s=c(10);return{expr:'tonto',bracos:[-.6+s*.3,-1.4,-.5-s*.3,-1.3],mao:toalha_,maoRot:s*.4}}
+  case 'fila':return{expr:'susto',bracos:[1.9,1.4,-.35+c(9)*.4,-.2],rot:c(9)*.04};
+  case 'final':{const s=c(4)>0;return{expr:'feliz',bracos:s?[1.9,1.4,-.35,-.2]:[-.35,-.2,1.24,1.74]}}
+ }return{}}
+// cano do esgoto: a água suja do banho desce do chuveiro até o poço velho (aparece no "E o cocô?")
+function ralo(t){const kk=k('coco_q',1.6);if(kk<=0)return;const D=[[CX,-30],[CX,60],[PX+40,60],[PX+40,BY-150]];cano(D,kk,26,'#a0824e','#d8c09a');if(kk>=1)fluxo(D,t,5,.22,(a,b,q,i)=>{if(i%2){oval(a,b,9,7,'#6d5530',0);return}no(a,b-4,1,0,()=>{oval(0,6,20,12,'#7a5a2e',4);oval(0,-6,14,9,'#7a5a2e',4);oval(0,-15,7,6,'#7a5a2e',4);oval(-5,2,3,3,'#fff',0);oval(5,2,3,3,'#fff',0)})})}
 function desenharMundo(cam,t){
  ceuPolar(cam,t);entrar(cam);serras(cam);chao(t);
- poco(t);canos(t);base(t);ninho(t);chuveiro(t);balde(t);
+ poco(t);ralo(t);canos(t);base(t);ninho(t);chuveiro(t);balde(t);
  bichos(t);
  if(entre('ciclo','problema'))ciclo(t)}
 // ---------- tela
