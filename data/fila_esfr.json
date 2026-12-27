@@ -1,6 +1,16 @@
 {
  "itens": [
   {
+   "run_id": "52083391839",
+   "roteiro": "novela/ep1/roteiro.json",
+   "titulo": "Fora da Chamada, episódio 1",
+   "titulo_youtube": "UM DELES NÃO EXISTE 😨✏️ Fora da Chamada | EP. 1 #shorts",
+   "legenda": "Recuperação, sala 13. A lista diz seis alunos. Eles são sete, e todos juram que sempre estudaram juntos. ✏️\n\nEpisódio 1 de FORA DA CHAMADA, a novela de bonecos palito. Uma noite, uma escola trancada e alguém que não devia estar ali.\n\nTem pista escondida neste episódio. Quem você acha que é o sétimo? 👇\n\nHistória, personagens e animação originais. Vozes criadas com inteligência artificial. #novela #animacao #misterio #bonecopalito #escola #shorts",
+   "nao_antes": "2026-12-27T15:00",
+   "aprovado": true,
+   "nota": "Vitor pediu para postar em 27/12 às 12h17 (26/12, por voz). Veto dele até lá vale."
+  },
+  {
    "run_id": "51991288921",
    "roteiro": "novela/suspeitos/roteiro.json",
    "titulo": "Fora da Chamada: os sete suspeitos",
