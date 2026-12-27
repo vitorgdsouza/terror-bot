@@ -60,6 +60,8 @@ class Palco:
         pasta, extra = PASTA, ""
         if r.get("formato") == "oficina":                    # "E Se Você Construísse?": motor 2D em corte (oficina/)
             pasta, extra = RAIZ / "oficina", "&cena=" + r["cena_js"]
+        if r.get("formato") == "oficina3d":                  # construção em 3D no estilo Fazenda (oficina3d/, desde 27/12)
+            pasta, extra = RAIZ / "oficina3d", f"&roteiro=1&ss={r.get('nitidez', 1.3) if tam[0] >= 700 else 2}&cena=" + r["cena_js"]
         from playwright.sync_api import sync_playwright
         self.pw = sync_playwright().start()
         try:
@@ -360,7 +362,7 @@ def _achar(c, p, padrao=0.0):
 
 def _efeitos(x: dict, total: float) -> np.ndarray:
     out = np.zeros(int(total * SR) + SR)
-    if x.get("formato") == "oficina":                        # sons presos aos eventos da animação
+    if x.get("formato") in ("oficina", "oficina3d"):                        # sons presos aos eventos da animação
         for q in x.get("sons", []):
             n, onde, *mais = x["eventos"][q["ev"]]
             c = x["cenas"][n]
@@ -441,8 +443,8 @@ def montar(roteiro: dict, vozes: list, cfg: dict, pasta: Path) -> Path:
 def _render_thumb(r: dict) -> bytes:
     x = preparar(r)
     x["_thumb"] = True
-    if r.get("formato") == "oficina":
-        x["_cam"] = r["thumb_cam"]
+    if r.get("formato") in ("oficina", "oficina3d"):
+        x["_cam"] = r.get("thumb_cam")
         n, onde, *mais = r["eventos"][r["thumb_evento"]]
         c = x["cenas"][n]
         palco = Palco(x)
@@ -492,7 +494,7 @@ def main():
 
         from PIL import Image
         x = preparar(r)
-        palco = Palco(x)
+        palco = Palco({**x, "_leve": True}, (324, 576) if r.get("formato") == "oficina3d" else (1080, 1920))
         q = [Image.open(BytesIO(palco.quadro(c["inicio"] + c["dur"] * k))).resize((270, 480)) for c in x["cenas"] for k in (.12, .55, .95)]
         palco.fechar()
         col = 9
