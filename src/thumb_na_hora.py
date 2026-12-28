@@ -25,7 +25,7 @@ def _redespachar(vid: str, quando: str, canal: str) -> None:
 def _roteiro_pelo_titulo(vid: str):
     """Reserva: sem registro, acha o roteiro pelo título do vídeo no YouTube."""
     tit = ((_get(f"{DATA}/videos", _token(), part="snippet", id=vid).get("items") or [{}])[0].get("snippet") or {}).get("title", "")
-    for f in glob.glob(str(RAIZ / "roteiros" / "**" / "*.json"), recursive=True):
+    for f in sorted(glob.glob(str(RAIZ / "roteiros" / "**" / "*.json"), recursive=True), reverse=True):   # o mais novo primeiro
         try:
             r = json.loads(open(f, encoding="utf-8").read())
         except Exception:

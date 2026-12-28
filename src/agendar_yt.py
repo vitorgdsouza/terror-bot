@@ -114,13 +114,19 @@ def subir_longo(run_dir: str, roteiro: str, quando: str):
 
 def _versao_do_repo(r: dict) -> dict:
     """O roteiro que vem no artefato do render é de quando o vídeo foi feito; o do repositório pode ter thumb nova."""
-    for f in (RAIZ / "roteiros").rglob("*.json"):
+    iguais = []
+    for f in sorted((RAIZ / "roteiros").rglob("*.json")):
         try:
             x = json.loads(f.read_text(encoding="utf-8"))
         except Exception:
             continue
         if isinstance(x, dict) and x.get("titulo") == r.get("titulo") and x.get("canal", "") == r.get("canal", ""):
-            return x
+            iguais.append(x)
+    # 28/12: a sorveteria 3D foi ao ar com a thumb da versão 2D, porque as duas têm o mesmo título. Vale a mesma arte e formato.
+    for chaves in (("thumb_arte", "formato"), ("formato",)):
+        certos = [x for x in iguais if all(x.get(k) == r.get(k) for k in chaves)]
+        if certos:
+            return certos[-1]
     return r
 
 
