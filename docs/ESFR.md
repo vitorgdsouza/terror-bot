@@ -222,3 +222,8 @@ Personagens novos entram aos poucos.
 O 1º segundo mostra o vídeo inteiro de relance, para a pessoa não deslizar: um plano aberto com TODOS os personagens do vídeo em volta do protagonista (ou, nos vídeos de "você", o momento mais forte do vídeo), com impacto/clarão e título grande, e uma fala-promessa curta que diz o que vai acontecer e por que ficar até o fim ("Hoje, Plutão vai a julgamento. E quem dá o veredito é você!"). Só depois o vídeo começa do jeito normal. Nunca abrir com apresentação parada ("Eu sou a Terra dos..."): foi o que derrubou a Incursão (62,7% continuaram). Os personagens ficam abaixo da área da legenda de topo (y > 520 em 1080x1920) e acima do título (y < 1280).
 
 - **Gorro de Natal / tema do céu:** `"gorro": true` e `"ceu_tema"` precisam estar EM CADA CENA (no render o `q_conversa` recebe a paleta, não o roteiro). Em 18/12 o amigo secreto saiu sem gorro por isso.
+
+## Identidade do canal (no ar desde 28/12/2026, aprovada e trocada pelo Vitor)
+- Foto: `assets/identidade/v4/foto_v4.png`. Banner: `assets/identidade/v4/banner_v4.jpg`. Substituem o logo e o banner v3.
+- Gosto do Vitor: uma cena única, cada personagem numa pose própria, todos no mesmo traço de desenho (sombra em 2 tons, contorno grosso). Colagem de recortes com título foi recusada ("simples demais").
+- Refazer: `recortes_toon.py pasta` e depois `arte.py pasta`, na mesma pasta. O que importa fica na faixa central de 1546x423 (corte do celular).
