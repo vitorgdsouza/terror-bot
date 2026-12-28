@@ -17,3 +17,4 @@
 - `ep2/falas.json`, `ep2/cena.js`, `ep2/monta.py` (aproveita os sons do ep1). Ver: `python3 novela/ep2/monta.py trilha.wav` e `bash novela/video.sh filme_ep2.html trilha.wav saida.mp4`.
 - Vozes gravadas em 28/12 cedo (a contagem f3 ficou muda, de propósito: só os números na tela). Render final: run 52258213976. Falta o ok do Vitor.
 - Pista escondida (não comentar em legenda nem descrição): a água borra o traço de todos, menos o do Binho.
+- **28/12, 7h, Vitor sobre a 1ª versão do ep2: "Cadê aquele dinamismo que gostei na prévia?"** Lição: mola e câmera não bastam. Em TODA fala o corpo inteiro faz uma ação física (pular na mesa, cair, malabarismo, derrapar, empurrar), algo voa pela tela e o fundo reage (raios, linhas, papéis). Ninguém fala sentado mais de 1 s, a não ser que o parado seja a piada (Zero).
