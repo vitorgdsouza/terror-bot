@@ -1,0 +1,329 @@
+{
+ "id": "0xbls5J2rQU",
+ "publicar_em": "2026-12-28T23:17:00Z",
+ "canal": "esfr",
+ "roteiro": {
+  "formato": "oficina3d",
+  "cena_js": "sorveteria_curta",
+  "tipo": "oficina",
+  "serie": "E Se Você Construísse?",
+  "canal": "esfr",
+  "voz": "Puck",
+  "clima": "construtor",
+  "ritmo": 1.12,
+  "tomadas": 3,
+  "trilha_estilo": "oficina",
+  "titulo": "E se você abrisse uma sorveteria no meio do deserto?",
+  "titulo_youtube": "E se você abrisse uma SORVETERIA no DESERTO? 🍦🐪 #shorts",
+  "thumb_arte": "sorveteria_3d",
+  "thumb_texto": "SORVETERIA NO|DESERTO?",
+  "thumb_evento": "derrete",
+  "thumb_mais": 0.75,
+  "legenda_post": "Sem geladeira, sem tomada e com um sol de rachar: a sorveteria do deserto que faz gelo de madrugada e guarda numa cúpula de barro. 🍦🐪 E a cliente mais fiel trouxe a família inteira.\n\nQual sabor você servia pra elas? 👇\n\n🔬 É real:\n• Os yakhchals, cúpulas de barro do antigo Irã, guardam gelo desde pelo menos 400 a.C. O gelo se formava de madrugada em piscinas rasas na sombra de muros altos, soltando calor para o céu limpo; as paredes têm pelo menos 2 m na base e o gelo durava até o fim do verão (Wikipedia: Yakhchāl; Archaeology Now).\n• O gelo era guardado num poço fundo, em camadas com palha (Archaeology Now).\n\n⚠️ É uma animação! Escavar poço é perigoso: desabamentos podem matar. Obra de verdade só com profissional.\n\n#curiosidades #ciencia #deserto #sorvete #camelo #engenharia #animacao #shorts #ese",
+  "eventos": {
+   "ini": [
+    0,
+    0
+   ],
+   "barraca": [
+    0,
+    "meio",
+    0
+   ],
+   "derrete": [
+    1,
+    "sorvete",
+    -0.1
+   ],
+   "tomada": [
+    2,
+    "noite",
+    -0.35
+   ],
+   "noite": [
+    2,
+    "noite",
+    -0.35
+   ],
+   "piscina": [
+    2,
+    "cava",
+    -0.3
+   ],
+   "muro": [
+    2,
+    "enche",
+    -0.25
+   ],
+   "enche": [
+    2,
+    "enche",
+    -0.25
+   ],
+   "solta": [
+    3,
+    "solta",
+    -0.3
+   ],
+   "congela": [
+    3,
+    "vira",
+    -0.25
+   ],
+   "real": [
+    3,
+    "gelo",
+    0
+   ],
+   "dia": [
+    4,
+    "sol",
+    -0.25
+   ],
+   "cupula": [
+    5,
+    "yakhchal",
+    -0.4
+   ],
+   "parede": [
+    5,
+    "geladeira",
+    -0.1
+   ],
+   "poco": [
+    5,
+    "geladeira",
+    -0.1
+   ],
+   "palha": [
+    5,
+    "forrado",
+    -0.2
+   ],
+   "dura": [
+    5,
+    "dura",
+    -0.3
+   ],
+   "irao": [
+    6,
+    "real",
+    -0.4
+   ],
+   "agua_q": [
+    7,
+    "camela",
+    -0.45
+   ],
+   "qanat": [
+    7,
+    "camela",
+    -0.45
+   ],
+   "sozinha": [
+    7,
+    "camela",
+    -0.45
+   ],
+   "camelo": [
+    7,
+    "camela",
+    -0.45
+   ],
+   "camelo_chega": [
+    7,
+    "camela",
+    -0.45
+   ],
+   "bebe": [
+    7,
+    "camela",
+    -0.45
+   ],
+   "paga": [
+    7,
+    "camela",
+    -0.45
+   ],
+   "dubai": [
+    7,
+    "camela",
+    -0.45
+   ],
+   "ciclo": [
+    7,
+    "camela",
+    -0.45
+   ],
+   "c1": [
+    7,
+    "camela",
+    -0.45
+   ],
+   "c2": [
+    7,
+    "camela",
+    -0.45
+   ],
+   "c3": [
+    7,
+    "camela",
+    -0.45
+   ],
+   "c4": [
+    7,
+    "camela",
+    -0.45
+   ],
+   "problema": [
+    7,
+    "camela",
+    -0.45
+   ],
+   "familia": [
+    7,
+    "trouxe",
+    -0.2
+   ]
+  },
+  "sons": [
+   {
+    "som": "vento",
+    "ev": "ini",
+    "vol": 0.4
+   },
+   {
+    "som": "pop",
+    "ev": "barraca",
+    "vol": 0.6
+   },
+   {
+    "som": "bolhas",
+    "ev": "derrete",
+    "vol": 0.4
+   },
+   {
+    "som": "vento",
+    "ev": "noite",
+    "vol": 0.6
+   },
+   {
+    "som": "tijolos",
+    "ev": "piscina",
+    "vol": 0.5
+   },
+   {
+    "som": "chuva",
+    "ev": "enche",
+    "vol": 0.6
+   },
+   {
+    "som": "racha",
+    "ev": "congela",
+    "vol": 0.9
+   },
+   {
+    "som": "vento",
+    "ev": "dia",
+    "vol": 0.5
+   },
+   {
+    "som": "tijolos",
+    "ev": "cupula",
+    "vol": 0.8
+   },
+   {
+    "som": "pop",
+    "ev": "poco",
+    "vol": 0.6
+   },
+   {
+    "som": "vento",
+    "ev": "dura",
+    "vol": 0.5
+   },
+   {
+    "som": "risada",
+    "ev": "problema",
+    "vol": 0.6
+   },
+   {
+    "som": "pancada",
+    "ev": "familia",
+    "vol": 0.7
+   },
+   {
+    "som": "vento",
+    "ev": "familia",
+    "vol": 0.6
+   },
+   {
+    "som": "sino",
+    "ev": "irao",
+    "vol": 0.4
+   },
+   {
+    "som": "tijolos",
+    "ev": "palha",
+    "vol": 0.5
+   }
+  ],
+  "cenas": [
+   {
+    "narracao": "E se você abrisse uma sorveteria no meio do deserto?"
+   },
+   {
+    "narracao": "Só que o sorvete derrete na sua mão!"
+   },
+   {
+    "narracao": "Então, de noite, você cava uma piscina rasa e enche de água."
+   },
+   {
+    "narracao": "A água solta calor pro céu limpo... e vira gelo!",
+    "pausa_extra": 0.25
+   },
+   {
+    "narracao": "O sol nasceu? Corre com esse gelo!"
+   },
+   {
+    "narracao": "Guarda no yakhchal: uma geladeira de barro. Forrado de palha, o gelo dura até o fim do verão!"
+   },
+   {
+    "narracao": "É real: no Irã, faziam assim há mais de 2 mil anos."
+   },
+   {
+    "narracao": "Só que uma camela provou o sorvete... e trouxe a família inteira!",
+    "pausa_extra": 1.6
+   }
+  ],
+  "fortes": [
+   "sorveteria",
+   "deserto",
+   "derrete",
+   "noite",
+   "gelo",
+   "corre",
+   "yakhchal",
+   "palha",
+   "verão",
+   "real",
+   "anos",
+   "camela",
+   "família"
+  ],
+  "thumb_cam": {
+   "e": [
+    -1.0,
+    1.9,
+    11.6
+   ],
+   "c": [
+    -1.3,
+    2.45,
+    0.4
+   ],
+   "fov": 0.56
+  }
+ },
+ "thumb_reaplicada": false
+}
