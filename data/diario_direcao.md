@@ -1755,3 +1755,10 @@
 - **Mesa do Gerente:** 2 linhas novas no Histórico. **Telegram:** aviso das faixas vazias.
 - **Ninguém ouviu o MP4 do GitHub** (o proxy bloqueia o artefato); o Revisor conferiu o render local, que sai do mesmo código e da mesma voz.
 - **Para a rodada das 07h23 de amanhã:** 1) fazer **O banco de trás** (3º da lista) para qua 30/12 18h47, com clímax de OUTRO tipo (nada de "luz apaga e a cara aparece colada"), lugar e regra próprios; copiar `CENAS`, `motor()`, `aperta()` e o esquema de cortes do olho; 2) decidir com dados se vale um modelo de isca 3D curto (12 a 20 s), um lugar por isca.
+
+## 28/12 (10h53): rodada de produção (Revisor + Publicador)
+- **Revisor:** nenhum render novo de terror desde a rodada das 07h23. `terror3d-render.yml`: o último é o run 52278456242 (O olho mágico), já revisado e na fila como nº 124. `refazer-video.yml`: só runs do outro canal (não mexi). Os itens "renderizado" do registro já têm vídeo na fila ou postado, menos o nº 121 (Gata do quintal), reprovado em 27/12 (run 52118739563). O nº 29 (longo) segue "renderizando" só no registro (saiu em 11/12).
+- **Vetos do Vitor:** nenhum (nada com status "refazer").
+- **Publicador:** nada novo passou, nada entrou na fila. **Fila:** Elevador (hoje 18h47), Olho mágico (ter 29/12 18h47). **Vazias:** 11h47 de seg, ter e qua; qua 30/12 18h47. Nenhum roteiro "pendente" ou "aprovado" sem render, então não disparei nada. Não produzi no motor 2D (a lei de 27/12 proíbe).
+- **Mesa do Gerente:** sem mudança. **Telegram:** não repeti; o Vitor foi avisado das faixas vazias na rodada das 07h23.
+- **Para a rodada das 07h23 de amanhã:** seguem os pontos da manhã: O banco de trás para qua 30/12 18h47 (clímax de outro tipo) e decidir o modelo de isca 3D curta.
