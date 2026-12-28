@@ -15,5 +15,5 @@
 
 ## Episódio 2 "Chamada" (19h), feito em 27/12 à noite
 - `ep2/falas.json`, `ep2/cena.js`, `ep2/monta.py` (aproveita os sons do ep1). Ver: `python3 novela/ep2/monta.py trilha.wav` e `bash novela/video.sh filme_ep2.html trilha.wav saida.mp4`.
-- Falta gravar as vozes (`novela-vozes.yml`, episodio=ep2, depois das 5h) e o ok do Vitor. Depois das vozes, rodar o monta de novo e conferir com `folha_seq.py`.
+- Vozes gravadas em 28/12 cedo (a contagem f3 ficou muda, de propósito: só os números na tela). Render final: run 52258213976. Falta o ok do Vitor.
 - Pista escondida (não comentar em legenda nem descrição): a água borra o traço de todos, menos o do Binho.
