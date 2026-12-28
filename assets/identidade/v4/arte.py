@@ -72,12 +72,12 @@ function banner(){W=2560;H=1440;
  // Jurema cantando no pulo
  g.beginPath();g.ellipse(700,1030,80,14,0,0,7);g.fillStyle='rgba(10,60,50,.35)';g.fill();per('jurema_canta',598,520,390,{b:az});nota(478,560,.8,-.2,'#ffe14a',1);nota(712,470,.7,.2,'#ff5f97',0);nota(560,470,.75,-.1,'#63e6ff',1);
  // Zeca joga a boia
- for(const[x,y,a,b]of[[830,1072,130,18],[1330,1180,330,34],[1880,1056,120,16]]){g.beginPath();g.ellipse(x,y,a,b,0,0,7);g.fillStyle='rgba(8,60,48,.45)';g.fill()}per('zeca_joga',822,690,390,{b:az});per('boia',838,514,150,{b:az,r:-.25});
+ for(const[x,y,a,b]of[[830,1072,130,18],[1330,1150,330,34],[1880,1056,120,16]]){g.beginPath();g.ellipse(x,y,a,b,0,0,7);g.fillStyle='rgba(8,60,48,.45)';g.fill()}per('zeca_joga',822,690,390,{b:az});per('boia',838,514,150,{b:az,r:-.25});
  
  // exploradora no lombo do T-Rex
- per('trex_deita',1300,806,420,{b:az});cv('M1080 1290C1130 1190 1240 1176 1350 1182C1470 1168 1590 1160 1660 1290Z','#1f9156');for(const[x,y,e]of[[1150,1196,1.2],[1215,1186,1],[1290,1190,1.3],[1375,1188,1.1],[1450,1180,1.3],[1530,1176,1.1],[1590,1190,1.2]])capim(x,y,e);per('heroina_senta',1226,566,450,{b:'#fffbe0',bb:34});
+ per('heroina_senta',1232,578,450,{b:'#fffbe0',bb:34});per('trex_deita',1296,750,430,{b:az});g.save();g.beginPath();g.rect(1000,948,345,130);g.clip();g.beginPath();g.ellipse(1215,968,135,26,.03,0,7);g.fillStyle='rgba(30,12,80,.55)';g.fill();g.restore();cv('M1080 1260C1130 1160 1240 1146 1350 1152C1470 1138 1590 1130 1660 1260Z','#1f9156');for(const[x,y,e]of[[1150,1166,1.2],[1215,1156,1],[1290,1160,1.3],[1375,1158,1.1],[1450,1150,1.3],[1530,1146,1.1],[1590,1160,1.2]])capim(x,y,e);per('heroina_senta',1232,578,450);
  // Tião no galho
- per('tiao_galho',1500,508,285,{b:az,r:-.05});
+ per('tiao_galho',1500,508,258,{b:az,r:-.05});
  // Binho no balanço
  g.save();g.translate(-48,0);for(const[l,c]of[[17,LN],[8,'#f0d49a']])cv('M1972 548L1958 668L1960 876M2098 545L2106 660L2082 866',null,l,c);per('binho_balanco',2100,585,370,{b:az});pt([[1942,870],[2098,858],[2101,878],[1945,891]],'#d99a55',8);g.restore();
  // Zero lendo na raiz
