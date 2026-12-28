@@ -1,5 +1,5 @@
 {
- "proximo": 124,
+ "proximo": 125,
  "itens": [
   {
    "id": 1,
@@ -1968,6 +1968,22 @@
    "motivo": "",
    "criado": "2026-12-27 11:39",
    "decidido": "2026-12-27 11:40"
+  },
+  {
+   "id": 124,
+   "tipo": "video",
+   "agente": "Publicador",
+   "titulo": "O olho mágico: ele não vê você",
+   "arquivo": "terror3d/olho/roteiro.json",
+   "run_id": "52278456242",
+   "resumo": "Revisor (subagente, olhos de fora): PASSOU na refação 1. 35 s, filme 3D próprio (2º da lista do Vitor). Voz Enceladus/Gemini, notas 0,97–1,0. Nenhum plano parado acima de 1,5 s; preto de 1,4 s de propósito. Regra escrita no bilhete ('ele não vê você') quebrada no final; um único susto (o olho colado na lente), sem sangue, sem figura colada, sem bicho. Ressalvas: o rosto lê mais como 'olho enorme' que como pele realista; a porta do fim abrindo mal se nota no celular; esqueleto do clímax parecido com o do elevador; 35 s é curto para história. Faixa: ter 29/12 18h47.",
+   "titulo_youtube": "Bateram 3 vezes às 3h... você olharia pelo olho mágico? 👁️ #shorts",
+   "legenda": "Bateram 3 vezes às 3 da manhã. O bilhete do antigo morador diz: olhe pelo olho mágico, nunca abra... ele não vê você. 👁️\n\nVocê teria olhado de novo? 👇\n\nAnimação 3D original do Você Escaparia?. Voz criada com inteligência artificial. #terror #olhomagico #analoghorror #voceescaparia #animacao3d #shorts",
+   "tipo_video": "historia",
+   "status": "pendente",
+   "motivo": "",
+   "criado": "2026-12-28 10:49",
+   "decidido": ""
   }
  ]
 }
