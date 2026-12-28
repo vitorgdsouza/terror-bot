@@ -1,14 +1,6 @@
 {
  "itens": [
   {
-   "run_id": "52121430817",
-   "roteiro": "terror3d/elevador/roteiro.json",
-   "titulo": "O elevador: não olhe pra trás",
-   "titulo_youtube": "Se o elevador abrir no 7º... NÃO olhe pra trás 🛗 #shorts",
-   "legenda": "Esse prédio não tem 7º andar. Se a porta abrir lá, só existem duas regras: não saia... e não olhe pra trás. 🛗\n\nVocê teria olhado? 👇\n\nAnimação 3D original do Você Escaparia?. Voz criada com inteligência artificial. #terror #elevador #analoghorror #voceescaparia #animacao3d #shorts",
-   "tipo": "protocolo"
-  },
-  {
    "run_id": "52278456242",
    "titulo": "O olho mágico: ele não vê você",
    "titulo_youtube": "Bateram 3 vezes às 3h... você olharia pelo olho mágico? 👁️ #shorts",
@@ -596,6 +588,15 @@
    "adicionado": "2026-12-24 11:04",
    "aprovacao": 110,
    "postado_em": "2026-12-27 10:25"
+  },
+  {
+   "run_id": "52121430817",
+   "roteiro": "terror3d/elevador/roteiro.json",
+   "titulo": "O elevador: não olhe pra trás",
+   "titulo_youtube": "Se o elevador abrir no 7º... NÃO olhe pra trás 🛗 #shorts",
+   "legenda": "Esse prédio não tem 7º andar. Se a porta abrir lá, só existem duas regras: não saia... e não olhe pra trás. 🛗\n\nVocê teria olhado? 👇\n\nAnimação 3D original do Você Escaparia?. Voz criada com inteligência artificial. #terror #elevador #analoghorror #voceescaparia #animacao3d #shorts",
+   "tipo": "protocolo",
+   "postado_em": "2026-12-28 21:48"
   }
  ],
  "guardados": [
