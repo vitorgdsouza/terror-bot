@@ -1766,3 +1766,10 @@
 ## 28/12 (11h40): conferência do Publicador (manhã)
 - O cron das 11h31 ainda não tinha rodado. Na fila não há isca (só Elevador, hoje 18h47, e Olho mágico, ter 18h47) nem isca pendente em `aprovacoes.json`: **a faixa das 11h47 ficou vazia**. Não mandei outro tipo no lugar.
 - Avisei o Vitor (push e Telegram, run 52317656860).
+
+## 28/12 (15h53): rodada de produção (Revisor + Publicador)
+- **Revisor:** nenhum render novo de terror desde as 10h53. `terror3d-render.yml`: o último continua sendo o run 52278456242 (O olho mágico, nº 124, já na fila). `refazer-video.yml`: só os 2 runs do ESFR (banho na Antártida 3D), do outro canal; não mexi. Nada "renderizando" de verdade (o nº 29, longo, segue assim só no registro).
+- **Vetos do Vitor:** nenhum item "refazer".
+- **Publicador:** nada novo passou, nada entrou na fila. **Fila:** Elevador (hoje 18h47, o cron das 18h31 agenda) e Olho mágico (ter 29/12 18h47). **Vazias:** 11h47 de ter 29 e qua 30; qua 30/12 18h47. Nenhum roteiro "pendente" ou "aprovado" sem render, nada para disparar. Não produzi no motor 2D (lei de 27/12).
+- **Mesa do Gerente:** sem mudança. **Telegram:** não repeti; o Vitor já foi avisado das faixas vazias às 07h23 e às 11h40.
+- **Para a rodada das 07h23 de amanhã:** O banco de trás para qua 30/12 18h47 (clímax de outro tipo, lugar e regra próprios) e decidir o modelo de isca 3D curta (12 a 20 s) para voltar a cobrir as 11h47.
