@@ -10,7 +10,7 @@ const ORDEM=[0,8,1,7,2,6,3,5,4];                       // a ordem em que o pingu
 const NEVE='#f3f7fb',GELO='#cfe5f3',MET='#8a95a4';
 const prof=()=>!ha('cava')?0:ha('gerador')?WF:WF*io(clamp(de('cava')/(dur('cava','gerador')*.92)));
 const lago=()=>ha('gerador')?suave(k('gerador',2.4,.9)):0;
-const viagens=()=>ha('pinguim')?Math.max(0,Math.floor((de('pinguim')-1.0)/1.25)):0;
+const viagens=()=>ha('pinguim')?Math.max(0,Math.floor((de('pinguim')-.6)/.9)):0;
 const levadas=()=>ha('ninho')?9:Math.min(9,viagens());
 const salto=(a,b,u,h)=>[mix(a[0],b[0],u),mix(a[1],b[1],u)+S(clamp(u)*3.1416)*h];
 const po=(x,y,z,q,R=.6,n=6,c='#ffffff')=>{if(q<=0||q>=1)return;for(let i=0;i<n;i++){const a=i/n*6.283,r=R*(1-(1-q)**2)*(.6+.4*(i*7%5)/5),s=.17*(1-q);esf(x+Math.cos(a)*r,y+.1+q*.3*(i%3),z+Math.sin(a)*r*.5,s,s,s,c,{id:'po',semSombra:1})}};
@@ -51,12 +51,12 @@ function banheira(t){const w=ha('pinguim')&&!ha('ninho')?S(t*9)*.025*Math.min(1,
  if(ha('congela')&&!ha('banho')){const g=salta(k('congela',.6));for(let i=0;i<7;i++){const x=hx0+(i-3)*.045,L=(.35+.45*((i*5)%3)/2)*g;cap([x,2.55,hz],[x,2.55-L,hz],.035,.008,'#d6f1fb',{br:.8,id:'gelo'})}for(let i=0;i<6;i++){const y=1.0+i*.22;esf(hx0+(i%3-1)*.08,y,hz+.05,.06,.07,.06,'#d6f1fb',{br:.8,id:'gelo'})}}
  if(ha('banho')){vapor(TX,.95,TZ,t,8,.7);if(!ha('ninho'))for(let i=0;i<16;i++){const q=(t*2.1+i/16)%1;esf(hx0+(i%5-2)*.05*(1+q),2.5-q*1.6,hz+(i%3-1)*.06,.03,.05,.03,'#a8e0f6',{br:.5,id:'agua'})}}}
 // o pinguim-de-adélia: chega, leva as pedras uma a uma, e no fim faz ninho na banheira
-function ladrao(t){if(!ha('pinguim'))return;const d=de('pinguim'),Z=TZ+.75,PX=5.6;
+function ladrao(t){if(!ha('pinguim'))return;const d=de('pinguim'),Z=TZ+.75,PX=5.0;
  // monte de pedras dele
  const nv=ha('ninho')?0:levadas();for(let i=0;i<nv;i++)esf(PX+.25+(i%3)*.17-.17,.08+Math.floor(i/3)*.12,Z-.2+(i%2)*.1,.13,.09,.12,i%2?'#8d97a3':'#a3acb7',{id:'ped'+i%2});
  if(ha('ninho')){const u=clamp(de('ninho')/.55),p=salto([PX-.6,0],[TX,.62],u,1.2);return no([TR(p[0],p[1],u<1?mix(Z,TZ,u):TZ),RY(u<1?-1.3:0)],()=>{pinguim(t,{asa:u<1?1:0,pisca:u>=1&&(t%1.6<.5)?1:0,cabY:u>=1?S(t*2)*.25:0});if(u>=1)esf(0,.34,.34,.10,.13,.09,'#fbf7ee',{id:'ovo'})})}
- if(d<1.0){const x=mix(8.5,4.0,suave(d));return no([TR(x,0,Z),RY(-1.45)],()=>pinguim(t,{anda:1,vel:16}))}
- const c=((d-1.0)%1.25)/1.25,ida=c<.5,u=ida?c*2:(c-.5)*2,x=ida?mix(PX-.4,3.75,suave(u)):mix(3.75,PX-.4,suave(u));
+ if(d<.6){const x=mix(5.9,3.8,suave(d/.6));return no([TR(x,0,Z),RY(-1.45)],()=>pinguim(t,{anda:1,vel:16}))}
+ const c=((d-.6)%.9)/.9,ida=c<.5,u=ida?c*2:(c-.5)*2,x=ida?mix(PX-.4,3.75,suave(u)):mix(3.75,PX-.4,suave(u));
  no([TR(x,0,Z),RY(ida?-1.45:1.45)],()=>pinguim(t,{anda:1,vel:16,asa:.35,bico:ida?null:()=>esf(0,0,.04,.09,.07,.08,'#a3acb7')}))}
 const pulo=t=>({me:[-.52,.86+S(t*14)*.1,.12],md:[.52,.86-S(t*14)*.1,.12],pe:[-.18,.14,.05],pd:[.18,.14,-.02],boca:.9,ex:'feliz',quad:.66});
 const E=(ev,ex,an)=>({ex,exAntes:an,dt:de(ev)});
@@ -84,7 +84,7 @@ function heroina(t){const D=dur,X=(x,y,z,ry,o,mais=[])=>no([TR(x,y,z),RY(ry),...
  tubo([TX-1.45,.62,TZ+.85],[TX-1.45,1.42,TZ+.85],.33,.36,'#f08aa8',{id:'toa'});return X(TX-1.45+S(t*46)*.02,0,TZ+.85,.35,tremer(t,E('ninho','triste','assustado'),{boca:.3}))}
 // câmera: [evento, atraso, olho, alvo, abertura]
 const CAM=[['ini',0,[1.5,2.2,11.8],[1.7,1.45,0],.54],['liga',.15,[3.4,2.1,7.4],[3.0,1.65,.3],.50],['congela',0,[3.3,2.3,7.0],[3.0,1.75,.4],.50],['balde',0,[-2.0,2.2,8.4],[-2.2,1.0,0],.50],['fundinho',0,[-2.6,1.9,6.6],[-3.0,1.3,.5],.48],
- ['cava',0,[-.4,.0,9.4],[-.5,-1.9,0],.50],['gerador',.25,[-2.4,-.2,15.6],[-2.2,-1.7,0],.58],['real',0,[-.3,-2.8,11.6],[-.4,-4.2,0],.52],['banho',.1,[2.2,2.2,7.8],[2.6,1.35,.2],.50],['pinguim',0,[3.8,1.6,9.8],[3.5,.95,0],.54],['ninho',.15,[1.5,1.8,8.8],[1.9,1.05,.3],.50]];
+ ['cava',0,[-.4,.0,9.4],[-.5,-1.9,0],.50],['gerador',.25,[-2.4,-.2,15.6],[-2.2,-1.7,0],.58],['real',0,[-.3,-2.8,11.6],[-.4,-4.2,0],.52],['banho',.1,[2.2,2.2,7.8],[2.6,1.35,.2],.50],['pinguim',0,[3.7,1.7,9.4],[3.6,.95,0],.58],['ninho',.15,[1.5,1.8,8.8],[1.9,1.05,.3],.50]];
 function camera(t){const Q=CAM.map(c=>evento(c[0])+c[1]);let i=0;for(let j=0;j<CAM.length;j++)if(TT>=Q[j]-.2)i=j;const A=n=>{const c=CAM[n],dv=clamp(TT-Q[n]+.2,0,4)*.15,s=n%2?1:-1;return[som(c[2],[s*dv,dv*.22,-dv*1.4]),[...c[3]]]};
  let[e,c]=A(i),q=i?io((TT-Q[i]+.2)/.52):1,f=CAM[i][4];if(q<1){const[a,b]=A(i-1);e=mixv(a,e,q);c=mixv(b,c,q);f=mix(CAM[i-1][4],f,q)}
  for(const n of['congela','cava','ninho']){const x=de(n);if(x>0&&x<1.2){const m=Math.exp(-x*3.2)*.09;e[1]+=S(t*61)*m;c[1]+=S(t*53)*m}}
