@@ -8,29 +8,28 @@ from playwright.sync_api import sync_playwright
 R = Path(__file__).resolve().parents[3]; D = Path(sys.argv[1]); D.mkdir(parents=True, exist_ok=True); SO = sys.argv[2:]
 ARGS = ["--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist", "--allow-file-access-from-files"]
 N = 1800; LN = np.array([27, 16, 38], np.float32)
+TI = "for(const o of _tiaoL(1,%s))L_.push({geo:GE[o.tipo],m:o.m,c:hx(o.c),id:idc(o.id||o.c),modo:o.tipo==='cil'?1:o.tipo==='cx'?2:0,par:o.par||[1,0,1,0],mat:o.luz?5:0,br:o.br,corte:1e3,ss:o.ss})"
 OF = {
  "heroina": ("no([RY(.10),RZ(-.10),RX(.10)],()=>exploradora(1,{ex:'feliz',tor:.16,quad:.95,me:[-.58,.72,.10],md:[.46,.34,.62],pe:[-.34,.52,.42],pd:[.42,.42,-.5],mao:()=>no([TR(.03,.10,.06),RX(.18),RZ(-.10)],()=>casquinha(1.15,.0)),boca:1,cab:[-.10,.10,.10]}))", [.25, .95, 2.75], [.06, 1.42, 0], 1.02),
- "tiao": ("for(const o of _tiaoL(1,{ex:'sorriso',faixa:1,sob:.6,me:[-.62,.95,.2],md:[.62,.75,.35],pe:[-.42,.30,.35],pd:[.42,.30,.35],quad:.5,cab:[-.08,.12,.08]}))L_.push({geo:GE[o.tipo],m:o.m,c:hx(o.c),id:idc(o.id||o.c),modo:o.tipo==='cil'?1:o.tipo==='cx'?2:0,par:o.par||[1,0,1,0],mat:o.luz?5:0,br:o.br,corte:1e3,ss:o.ss})", [0, .9, 4.4], [0, .9, 0], .56),
- "camela": ("no([RY(.62)],()=>camela(1.3,{anda:1,mastiga:1}))", [0, 1.3, 7.5], [.1, 1.85, 0], .62),
+ "heroina_senta": ("no([RY(.62)],()=>exploradora(1,{ex:'feliz',tor:-.14,lado:.04,quad:.30,me:[-.50,-.06,-.36],md:[.40,.42,.52],pe:[-.24,.16,.74],pd:[.16,.34,.60],mao:()=>no([TR(.02,.10,.05),RX(.12),RZ(-.22)],()=>casquinha(1.2,.0)),boca:1,cab:[.02,-.42,-.16],ox:.5}))", [.1, 1.0, 3.6], [.12, .82, 0], .76),
+ "tiao_galho": (TI % "{ex:'malicia',faixa:1,sob:.3,umaSob:1,me:[-.40,1.02,-.12],md:[.50,.42,.42],pe:[-.36,.34,.56],pd:[.34,.06,.56],quad:.5,tor:-.22,lado:.22,cab:[.10,.15,-.22]}", [0, .8, 4.6], [0, .72, 0], .56),
+ "camela": ("no([RY(.75)],()=>camela(1.3,{mastiga:1,cabY:-.35}))", [0, 1.7, 7.5], [.1, 1.85, 0], .62),
 }
+PI = 3.14159
+# bicho: (nome, visual, giro, câmera e, c, fov, rot, des, esc, giro do corpo inteiro [rx,rz,y do centro], peças extras)
+LID = lambda k: {11: [1, k, 1]}
 BA = {
- "zeca": ("pinguim", dict(chapeu="boia"), "bate_asa", .30, [.3, .7, 4.6], [0, 1.25, 0], 40, dict(boca=.5)),
- "jurema": ("galinha", dict(chapeu="panela"), "grita", .55, [0, .8, 4.6], [.1, 1.25, 0], 38, {}),
- "preguica": ("preguica", {}, "parado", .35, [0, 1.0, 5.6], [0, 1.3, 0], 38, {}),
- "leao": ("leao", {}, "grita", .55, [0, 1.0, 6.2], [.2, 1.45, .3], 40, {}),
- "urso": ("urso", {}, "grita", .55, [0, 1.0, 6.6], [.2, 1.5, .3], 40, {}),
- "touro": ("touro", {}, "brava", .6, [0, 1.0, 6.6], [.2, 1.5, .3], 40, {}),
- "trex": ("trex", {}, "grita", .55, [0, 1.6, 13], [.3, 3.9, 1.0], 42, {}),
+ "jurema_canta": ("galinha", dict(chapeu="panela"), .95, [0, .9, 4.9], [0, 1.25, 0], 44, {5: [-.32, -.1, .06], 6: [.70, 0, 0], 8: [0, 0, -1.45], 9: [0, 0, 1.35], 1: [.9, 0, -.35], 2: [-.6, 0, .35], 12: [0, 0, 0]}, {}, {}, [0, .20, 1], ""),
+ "zeca_joga": ("pinguim", dict(), .42, [0, 1.0, 5.0], [0, 1.35, 0], 44, {5: [-.06, .05, .10], 6: [.5, 0, 0], 8: [0, 0, -2.45], 9: [0, 0, 2.3], 1: [0, 0, -.25], 2: [-.7, 0, .25]}, {}, {}, [-.08, .08, 1], ""),
+ "boia": ("ovo", {}, .3, [0, 2.2, 3.6], [0, .4, 0], 34, {}, {}, {}, [.5, .35, 0], "ANEL"),
+ "leao_deita": ("leao", {}, .62, [0, 1.6, 6.2], [.2, .75, .2], 38, {1: [-1.45, .35, 0], 2: [-1.45, -.35, 0], 3: [-1.35, .5, 0], 4: [-1.35, -.5, 0], 5: [-.05, -.35, .16], 6: [.12, 0, 0]}, {0: [0, -.82, 0], 1: [0, -.80, .1], 2: [0, -.80, .1], 3: [-.2, -.80, 0], 4: [.2, -.80, 0]}, {}, [0, 0, 0], "OCULOS"),
+ "preguica_pendura": ("preguica", {}, .25, [0, 1.6, 6.2], [0, 1.3, 0], 42, {8: [2.9, 0, -.25], 9: [2.7, 0, .35], 5: [-.1, .1, .12], 1: [-1.2, 0, 0], 2: [-1.2, 0, 0]}, {}, {}, [0, PI, 1.35], ""),
+ "trex_deita": ("trex", {}, .95, [0, 2.6, 14], [.0, 2.0, .6], 44, {5: [.10, -.25, .06], 6: [.10, 0, 0], 1: [-1.35, .3, 0], 2: [-1.35, -.3, 0], 7: [.1, .3, 0], 12: [0, 0, 0]}, {0: [0, -2.15, 0], 1: [-.35, -1.9, .2], 2: [.35, -1.9, .2], 12: [0, .16, 0]}, {}, [0, 0, 0], ""),
 }
-corre = "{pe:[%s],br:[%s]}"
 N2 = {
- "binho": "boneco('binho',{x:0,y:0,chao:0,vx:-.45,inc:-.16,pe:[-1.15,-.35,.75,1.75],br:[-2.2,-2.75,1.9,2.6],ml:'aberta',mr:'aberta',F:{hum:'grito',ox:-.3},cab:-.06,frente:cracha},1)",
- "pudim": "boneco('pudim',{x:0,y:0,chao:0,vx:-.35,inc:-.08,pe:[-.7,-.1,.55,1.2],br:[-.9,-2.5,.8,2.3],ml:'punho',mr:'punho',obj:{l:coxinha,r:coxinha},F:{hum:'rindo'}},1)",
- "zero": "boneco('zero',{x:0,y:0,chao:0,vx:-.4,ml:'bolso',mr:'bolso',F:{hum:'serio',ox:-.7}},1)",
- "re": "boneco('re',{x:0,y:0,chao:0,vx:-.5,inc:-.08,br:[-1.5,-1.62,.75,-1.2],ml:'aponta',mr:'punho',F:{hum:'bravo',ox:-.8}},1)",
- "gi": "boneco('gi',{x:0,y:0,chao:0,vx:-.3,br:[-.5,.6,.95,2.5],ml:'punho',mr:'punho',obj:{r:celular},F:{hum:'feliz',ox:.3},cab:.08},1)",
- "teo": "boneco('teo',{x:0,y:0,chao:0,vx:-.3,br:[-2.3,-2.8,.6,-1.0],ml:'aberta',mr:'punho',F:{hum:'rindo'},cab:-.1},1)",
- "lua": "boneco('lua',{x:0,y:0,chao:0,vx:-.35,br:[-.3,.5,.45,-1.3],ml:'punho',mr:'punho',obj:{r:caderno},F:{hum:'medo',ox:-.5}},1)",
+ "zero_senta": "boneco('zero',{x:0,y:0,chao:0,vx:.28,inc:-.10,pe:[1.62,.10,2.0,.30],br:[.35,1.45,.55,1.75],ml:'punho',mr:'punho',obj:{r:caderno},F:{hum:'serio',ox:.7,oy:.5},cab:.10},1)",
+ "binho_balanco": "boneco('binho',{x:0,y:0,chao:0,vx:.25,inc:-.12,pe:[1.25,.75,1.42,1.05],br:[-2.45,-3.05,2.30,2.95],ml:'punho',mr:'punho',F:{hum:'rindo'},cab:-.10,frente:cracha},1)",
+ "pudim_senta": "boneco('pudim',{x:0,y:0,chao:0,vx:-.1,pe:[-1.45,-1.35,1.45,1.35],br:[-.55,1.3,.8,2.5],ml:'punho',mr:'punho',obj:{r:coxinha},F:{hum:'rindo'}},1)",
 }
 img = lambda u: Image.open(io.BytesIO(base64.b64decode(u.split(",")[1]))).convert("RGB")
 arr = lambda i: np.asarray(i).astype(np.float32)
@@ -72,9 +71,13 @@ with sync_playwright() as pw:
         if any(not SO or k in SO for k in BA):
             g.goto(f"file://{R}/batalha3d/index.html?w={N}&h={N}"); g.wait_for_timeout(500); assert not er, er
             g.evaluate("()=>{R={heroi:{bicho:'x'}};CEN=montarCenario('fazenda')}")
-            for k, (n, v, a, ry, e, c, f, o) in BA.items():
+            for k, (n, v, ry, e, c, f, rot, des, esc, G, extra) in BA.items():
                 if SO and k not in SO: continue
-                par.setdefault(k, {})[modo] = arr(img(g.evaluate("([n,v,a,ry,e,c,f,o])=>{const m=malha(n,v);HER=m;mundo(1.02,{e,c,fov:f,nev:[900,1900],raio:9,sol:[-.55,.75,.75]},[{m,lista:[[0,0,0,ry,1,0,0,0]],pm:pose(m,a,1.02,o),vel:0}]);const k=document.createElement('canvas');k.width=W;k.height=H;k.getContext('2d').drawImage(tela,0,0);return k.toDataURL('image/png')}", [n, v, a, ry, e, c, f, o])))
+                par.setdefault(k, {})[modo] = arr(img(g.evaluate("""([n,v,ry,e,c,f,rot,des,esc,G,ex])=>{const fim=Malha.prototype.fim;Malha.prototype.fim=function(){
+ if(ex==='ANEL'){this.v=[];for(let i=0;i<16;i++){const a=i/16*6.283;this.cx(Math.sin(a)*.8,.4,Math.cos(a)*.8,.33,(i>>1)%2?.30:.34,(i>>1)%2?.32:.36,(i>>1)%2?'#ffffff':'#f0304a',0,[0,a])}}
+ if(ex==='OCULOS'){const y=this.piv[11][1]-.16,z=this.piv[11][2]+.26;for(const s of[-1,1])this.cx(s*.27,y-.04,z,.46,.32,.08,'#17131f',5,null,0).cx(s*.27-.08,y+.03,z+.05,.12,.10,.02,'#8fe3ff',5,null,0).cx(s*.52,y+.04,z-.25,.06,.08,.5,'#ff3f7f',5,null,0);this.cx(0,y+.10,z,1.06,.10,.1,'#ff3f7f',5,null,0)}
+ return fim.call(this)};for(const q in _mc)delete _mc[q];const m=malha(n,v);Malha.prototype.fim=fim;HER=m;const pm=matrizes(m,rot,des,esc),g0=M.mul(M.tr(0,G[2],0),M.mul(M.rx(G[0]),M.mul(M.rz(G[1]),M.tr(0,-G[2],0))));for(let i=0;i<16;i++)pm.set(M.mul(g0,Array.from(pm.slice(i*16,i*16+16))),i*16);
+ mundo(1.02,{e,c,fov:f,nev:[900,1900],raio:9,sol:[-.55,.75,.75]},[{m,lista:[[0,0,0,ry,1,0,0,0]],pm,vel:0}]);const k=document.createElement('canvas');k.width=W;k.height=H;k.getContext('2d').drawImage(tela,0,0);return k.toDataURL('image/png')}""", [n, v, ry, e, c, f] + [{str(a): b for a, b in q.items()} for q in (rot, des, esc)] + [G, extra])))
         g.close()
     for k, q in par.items():
         rgb, a = alfa(q["p"], q["b"])
