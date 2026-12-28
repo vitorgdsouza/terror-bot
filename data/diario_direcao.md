@@ -1762,3 +1762,7 @@
 - **Publicador:** nada novo passou, nada entrou na fila. **Fila:** Elevador (hoje 18h47), Olho mágico (ter 29/12 18h47). **Vazias:** 11h47 de seg, ter e qua; qua 30/12 18h47. Nenhum roteiro "pendente" ou "aprovado" sem render, então não disparei nada. Não produzi no motor 2D (a lei de 27/12 proíbe).
 - **Mesa do Gerente:** sem mudança. **Telegram:** não repeti; o Vitor foi avisado das faixas vazias na rodada das 07h23.
 - **Para a rodada das 07h23 de amanhã:** seguem os pontos da manhã: O banco de trás para qua 30/12 18h47 (clímax de outro tipo) e decidir o modelo de isca 3D curta.
+
+## 28/12 (11h40): conferência do Publicador (manhã)
+- O cron das 11h31 ainda não tinha rodado. Na fila não há isca (só Elevador, hoje 18h47, e Olho mágico, ter 18h47) nem isca pendente em `aprovacoes.json`: **a faixa das 11h47 ficou vazia**. Não mandei outro tipo no lugar.
+- Avisei o Vitor (push e Telegram, run 52317656860).
