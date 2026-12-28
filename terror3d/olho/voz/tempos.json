@@ -1,0 +1,306 @@
+{
+ "n1": {
+  "personagem": "narrador",
+  "texto": "Bateram três vezes. São três da manhã.",
+  "ouvido": "Baterão três vezes, são três da manhã.",
+  "nota": 0.97,
+  "palavras": [
+   {
+    "t": "Baterão",
+    "i": 0.0,
+    "f": 0.8
+   },
+   {
+    "t": "três",
+    "i": 0.8,
+    "f": 1.18
+   },
+   {
+    "t": "vezes,",
+    "i": 1.18,
+    "f": 1.74
+   },
+   {
+    "t": "são",
+    "i": 2.6,
+    "f": 3.16
+   },
+   {
+    "t": "três",
+    "i": 3.16,
+    "f": 3.56
+   },
+   {
+    "t": "da",
+    "i": 3.56,
+    "f": 3.78
+   },
+   {
+    "t": "manhã.",
+    "i": 3.78,
+    "f": 4.12
+   }
+  ]
+ },
+ "n2": {
+  "personagem": "narrador",
+  "texto": "Na porta, o bilhete do antigo morador.",
+  "ouvido": "Na porta, o bilhete do antigo morador.",
+  "nota": 1.0,
+  "palavras": [
+   {
+    "t": "Na",
+    "i": 0.55,
+    "f": 0.93
+   },
+   {
+    "t": "porta,",
+    "i": 0.93,
+    "f": 1.37
+   },
+   {
+    "t": "o",
+    "i": 2.05,
+    "f": 2.25
+   },
+   {
+    "t": "bilhete",
+    "i": 2.25,
+    "f": 2.71
+   },
+   {
+    "t": "do",
+    "i": 2.71,
+    "f": 2.95
+   },
+   {
+    "t": "antigo",
+    "i": 2.95,
+    "f": 3.35
+   },
+   {
+    "t": "morador.",
+    "i": 3.35,
+    "f": 3.81
+   }
+  ]
+ },
+ "n3": {
+  "personagem": "narrador",
+  "texto": "Você olha pelo olho mágico.",
+  "ouvido": "Você olha pelo olho mágico,",
+  "nota": 1.0,
+  "palavras": [
+   {
+    "t": "Você",
+    "i": 0.41,
+    "f": 0.99
+   },
+   {
+    "t": "olha",
+    "i": 0.99,
+    "f": 1.29
+   },
+   {
+    "t": "pelo",
+    "i": 1.29,
+    "f": 1.55
+   },
+   {
+    "t": "olho",
+    "i": 1.55,
+    "f": 1.79
+   },
+   {
+    "t": "mágico,",
+    "i": 1.79,
+    "f": 2.29
+   }
+  ]
+ },
+ "n4": {
+  "personagem": "narrador",
+  "texto": "Ninguém.",
+  "ouvido": "ninguém,",
+  "nota": 1.0,
+  "palavras": [
+   {
+    "t": "ninguém,",
+    "i": 0.46,
+    "f": 0.82
+   }
+  ]
+ },
+ "n5": {
+  "personagem": "narrador",
+  "texto": "Mais três batidas. E o corredor continua vazio.",
+  "ouvido": "mais três batidas, e o corredor continua vazio.",
+  "nota": 1.0,
+  "palavras": [
+   {
+    "t": "mais",
+    "i": 0.43,
+    "f": 0.91
+   },
+   {
+    "t": "três",
+    "i": 0.91,
+    "f": 1.25
+   },
+   {
+    "t": "batidas,",
+    "i": 1.25,
+    "f": 1.85
+   },
+   {
+    "t": "e",
+    "i": 2.77,
+    "f": 3.01
+   },
+   {
+    "t": "o",
+    "i": 3.01,
+    "f": 3.13
+   },
+   {
+    "t": "corredor",
+    "i": 3.13,
+    "f": 3.53
+   },
+   {
+    "t": "continua",
+    "i": 3.53,
+    "f": 4.09
+   },
+   {
+    "t": "vazio.",
+    "i": 4.09,
+    "f": 4.65
+   }
+  ]
+ },
+ "n6": {
+  "personagem": "narrador",
+  "texto": "As luzes apagam. Uma por uma.",
+  "ouvido": "As luzes apagam, uma por uma.",
+  "nota": 1.0,
+  "palavras": [
+   {
+    "t": "As",
+    "i": 0.61,
+    "f": 0.81
+   },
+   {
+    "t": "luzes",
+    "i": 0.81,
+    "f": 1.25
+   },
+   {
+    "t": "apagam,",
+    "i": 1.25,
+    "f": 1.81
+   },
+   {
+    "t": "uma",
+    "i": 2.41,
+    "f": 2.69
+   },
+   {
+    "t": "por",
+    "i": 2.69,
+    "f": 3.01
+   },
+   {
+    "t": "uma.",
+    "i": 3.01,
+    "f": 3.27
+   }
+  ]
+ },
+ "n7": {
+  "personagem": "narrador",
+  "texto": "Até o olho mágico ficar preto.",
+  "ouvido": "Até o olho mágico fica preto.",
+  "nota": 0.98,
+  "palavras": [
+   {
+    "t": "Até",
+    "i": 0.37,
+    "f": 0.89
+   },
+   {
+    "t": "o",
+    "i": 0.89,
+    "f": 1.11
+   },
+   {
+    "t": "olho",
+    "i": 1.11,
+    "f": 1.29
+   },
+   {
+    "t": "mágico",
+    "i": 1.29,
+    "f": 1.81
+   },
+   {
+    "t": "fica",
+    "i": 1.81,
+    "f": 2.09
+   },
+   {
+    "t": "preto.",
+    "i": 2.09,
+    "f": 2.69
+   }
+  ]
+ },
+ "n8": {
+  "personagem": "narrador",
+  "texto": "O bilhete diz que ele não vê você.",
+  "ouvido": "O bilhete diz que ele não vê você.",
+  "nota": 1.0,
+  "palavras": [
+   {
+    "t": "O",
+    "i": 0.25,
+    "f": 0.89
+   },
+   {
+    "t": "bilhete",
+    "i": 0.89,
+    "f": 1.39
+   },
+   {
+    "t": "diz",
+    "i": 1.39,
+    "f": 1.73
+   },
+   {
+    "t": "que",
+    "i": 1.73,
+    "f": 2.01
+   },
+   {
+    "t": "ele",
+    "i": 2.01,
+    "f": 2.17
+   },
+   {
+    "t": "não",
+    "i": 2.17,
+    "f": 2.37
+   },
+   {
+    "t": "vê",
+    "i": 2.37,
+    "f": 2.61
+   },
+   {
+    "t": "você.",
+    "i": 2.61,
+    "f": 2.97
+   }
+  ]
+ }
+}
