@@ -1,0 +1,867 @@
+{
+ "a1": {
+  "personagem": "teo",
+  "texto": "Some um por hora. Faltam três minutos!",
+  "ouvido": "Some um por hora. Faltam três minutos.",
+  "nota": 1.0,
+  "palavras": [
+   {
+    "t": "Some",
+    "i": 0.0,
+    "f": 0.58
+   },
+   {
+    "t": "um",
+    "i": 0.58,
+    "f": 0.82
+   },
+   {
+    "t": "por",
+    "i": 0.82,
+    "f": 1.02
+   },
+   {
+    "t": "hora.",
+    "i": 1.02,
+    "f": 1.26
+   },
+   {
+    "t": "Faltam",
+    "i": 1.74,
+    "f": 2.24
+   },
+   {
+    "t": "três",
+    "i": 2.24,
+    "f": 2.5
+   },
+   {
+    "t": "minutos.",
+    "i": 2.5,
+    "f": 2.92
+   }
+  ]
+ },
+ "b4": {
+  "personagem": "teo",
+  "texto": "Aqui eu pisquei. E aqui... eu pisquei também.",
+  "ouvido": "Aqui eu pisquei. E aqui eu pisquei também.",
+  "nota": 1.0,
+  "palavras": [
+   {
+    "t": "Aqui",
+    "i": 0.68,
+    "f": 1.44
+   },
+   {
+    "t": "eu",
+    "i": 1.44,
+    "f": 1.6
+   },
+   {
+    "t": "pisquei.",
+    "i": 1.6,
+    "f": 2.1
+   },
+   {
+    "t": "E",
+    "i": 2.62,
+    "f": 2.7
+   },
+   {
+    "t": "aqui",
+    "i": 2.7,
+    "f": 2.98
+   },
+   {
+    "t": "eu",
+    "i": 2.98,
+    "f": 3.4
+   },
+   {
+    "t": "pisquei",
+    "i": 3.4,
+    "f": 3.88
+   },
+   {
+    "t": "também.",
+    "i": 3.88,
+    "f": 4.08
+   }
+  ]
+ },
+ "f2": {
+  "personagem": "teo",
+  "texto": "Dezenove horas. Conta. Conta logo!",
+  "ouvido": "19 horas. Conta. Conta logo.",
+  "nota": 0.79,
+  "palavras": [
+   {
+    "t": "19",
+    "i": 1.07,
+    "f": 1.43
+   },
+   {
+    "t": "horas.",
+    "i": 1.43,
+    "f": 1.79
+   },
+   {
+    "t": "Conta.",
+    "i": 2.35,
+    "f": 2.71
+   },
+   {
+    "t": "Conta",
+    "i": 3.09,
+    "f": 3.41
+   },
+   {
+    "t": "logo.",
+    "i": 3.41,
+    "f": 3.63
+   }
+  ]
+ },
+ "a2": {
+  "personagem": "binho",
+  "texto": "Quem fez essa conta?",
+  "ouvido": "Quem fez essa conta?",
+  "nota": 1.0,
+  "palavras": [
+   {
+    "t": "Quem",
+    "i": 0.0,
+    "f": 0.4
+   },
+   {
+    "t": "fez",
+    "i": 0.4,
+    "f": 0.7
+   },
+   {
+    "t": "essa",
+    "i": 0.7,
+    "f": 0.88
+   },
+   {
+    "t": "conta?",
+    "i": 0.88,
+    "f": 1.32
+   }
+  ]
+ },
+ "c2": {
+  "personagem": "binho",
+  "texto": "Tá aqui! Quer dizer... metade. A outra metade o cachorro...",
+  "ouvido": "Tá aqui. Quer dizer, metade. A outra metade, o cachorro...",
+  "nota": 1.0,
+  "palavras": [
+   {
+    "t": "Tá",
+    "i": 0.74,
+    "f": 1.28
+   },
+   {
+    "t": "aqui.",
+    "i": 1.28,
+    "f": 1.58
+   },
+   {
+    "t": "Quer",
+    "i": 2.12,
+    "f": 2.4
+   },
+   {
+    "t": "dizer,",
+    "i": 2.4,
+    "f": 2.76
+   },
+   {
+    "t": "metade.",
+    "i": 3.38,
+    "f": 4.04
+   },
+   {
+    "t": "A",
+    "i": 4.44,
+    "f": 4.66
+   },
+   {
+    "t": "outra",
+    "i": 4.66,
+    "f": 4.86
+   },
+   {
+    "t": "metade,",
+    "i": 4.86,
+    "f": 5.4
+   },
+   {
+    "t": "o",
+    "i": 5.5,
+    "f": 5.56
+   },
+   {
+    "t": "cachorro...",
+    "i": 5.56,
+    "f": 6.36
+   }
+  ]
+ },
+ "e3": {
+  "personagem": "binho",
+  "texto": "Aqui, aqui! Debaixo da mesa! Vem!",
+  "ouvido": "Aqui, aqui, debaixo da mesa, vem?",
+  "nota": 1.0,
+  "palavras": [
+   {
+    "t": "Aqui,",
+    "i": 0.85,
+    "f": 1.45
+   },
+   {
+    "t": "aqui,",
+    "i": 1.61,
+    "f": 1.79
+   },
+   {
+    "t": "debaixo",
+    "i": 2.03,
+    "f": 2.27
+   },
+   {
+    "t": "da",
+    "i": 2.27,
+    "f": 2.41
+   },
+   {
+    "t": "mesa,",
+    "i": 2.41,
+    "f": 2.63
+   },
+   {
+    "t": "vem?",
+    "i": 2.71,
+    "f": 2.87
+   }
+  ]
+ },
+ "f4": {
+  "personagem": "binho",
+  "texto": "Cadê o Zero?",
+  "ouvido": "Cadê o zero?",
+  "nota": 1.0,
+  "palavras": [
+   {
+    "t": "Cadê",
+    "i": 0.85,
+    "f": 1.45
+   },
+   {
+    "t": "o",
+    "i": 1.45,
+    "f": 1.53
+   },
+   {
+    "t": "zero?",
+    "i": 1.53,
+    "f": 1.81
+   }
+  ]
+ },
+ "g1": {
+  "personagem": "binho",
+  "texto": "Onde você tava?",
+  "ouvido": "Onde você tava?",
+  "nota": 1.0,
+  "palavras": [
+   {
+    "t": "Onde",
+    "i": 0.96,
+    "f": 1.38
+   },
+   {
+    "t": "você",
+    "i": 1.38,
+    "f": 1.6
+   },
+   {
+    "t": "tava?",
+    "i": 1.6,
+    "f": 1.96
+   }
+  ]
+ },
+ "a3": {
+  "personagem": "re",
+  "texto": "Eu.",
+  "ouvido": "Eu.",
+  "nota": 1.0,
+  "palavras": [
+   {
+    "t": "Eu.",
+    "i": 0.0,
+    "f": 0.48
+   }
+  ]
+ },
+ "b1": {
+  "personagem": "re",
+  "texto": "Crachá na mesa. Agora. Quem não tiver... é o sétimo.",
+  "ouvido": "Cachar na mesa. Agora, quem não tiver é o sétimo.",
+  "nota": 0.97,
+  "palavras": [
+   {
+    "t": "Cachar",
+    "i": 0.0,
+    "f": 0.78
+   },
+   {
+    "t": "na",
+    "i": 0.78,
+    "f": 1.14
+   },
+   {
+    "t": "mesa.",
+    "i": 1.14,
+    "f": 1.52
+   },
+   {
+    "t": "Agora,",
+    "i": 1.92,
+    "f": 2.52
+   },
+   {
+    "t": "quem",
+    "i": 3.14,
+    "f": 3.38
+   },
+   {
+    "t": "não",
+    "i": 3.38,
+    "f": 3.58
+   },
+   {
+    "t": "tiver",
+    "i": 3.58,
+    "f": 3.98
+   },
+   {
+    "t": "é",
+    "i": 3.98,
+    "f": 5.18
+   },
+   {
+    "t": "o",
+    "i": 5.18,
+    "f": 5.28
+   },
+   {
+    "t": "sétimo.",
+    "i": 5.28,
+    "f": 5.88
+   }
+  ]
+ },
+ "b6": {
+  "personagem": "re",
+  "texto": "Quando?",
+  "ouvido": "Quando?",
+  "nota": 1.0,
+  "palavras": [
+   {
+    "t": "Quando?",
+    "i": 0.0,
+    "f": 0.42
+   }
+  ]
+ },
+ "c1": {
+  "personagem": "re",
+  "texto": "Binho. Cadê o seu?",
+  "ouvido": "Binho. Cadê o seu?",
+  "nota": 1.0,
+  "palavras": [
+   {
+    "t": "Binho.",
+    "i": 0.0,
+    "f": 0.7
+   },
+   {
+    "t": "Cadê",
+    "i": 1.3,
+    "f": 2.06
+   },
+   {
+    "t": "o",
+    "i": 2.06,
+    "f": 2.12
+   },
+   {
+    "t": "seu?",
+    "i": 2.12,
+    "f": 2.3
+   }
+  ]
+ },
+ "c4": {
+  "personagem": "re",
+  "texto": "Cadê o seu nome, Binho?",
+  "ouvido": "Cadê o seu nome, Mino?",
+  "nota": 0.91,
+  "palavras": [
+   {
+    "t": "Cadê",
+    "i": 0.58,
+    "f": 0.9
+   },
+   {
+    "t": "o",
+    "i": 0.9,
+    "f": 0.96
+   },
+   {
+    "t": "seu",
+    "i": 0.96,
+    "f": 1.12
+   },
+   {
+    "t": "nome,",
+    "i": 1.12,
+    "f": 1.5
+   },
+   {
+    "t": "Mino?",
+    "i": 1.58,
+    "f": 1.96
+   }
+  ]
+ },
+ "e2": {
+  "personagem": "re",
+  "texto": "É a água! Ela apaga a gente!",
+  "ouvido": "É a água! Ela apaga a gente!",
+  "nota": 1.0,
+  "palavras": [
+   {
+    "t": "É",
+    "i": 0.0,
+    "f": 0.44
+   },
+   {
+    "t": "a",
+    "i": 0.44,
+    "f": 0.56
+   },
+   {
+    "t": "água!",
+    "i": 0.56,
+    "f": 0.88
+   },
+   {
+    "t": "Ela",
+    "i": 1.42,
+    "f": 1.64
+   },
+   {
+    "t": "apaga",
+    "i": 1.64,
+    "f": 2.02
+   },
+   {
+    "t": "a",
+    "i": 2.02,
+    "f": 2.14
+   },
+   {
+    "t": "gente!",
+    "i": 2.14,
+    "f": 2.32
+   }
+  ]
+ },
+ "b2": {
+  "personagem": "gi",
+  "texto": "Ai, não! A minha foto tá horrível!",
+  "ouvido": "Ai não! A minha foto tá horrível!",
+  "nota": 1.0,
+  "palavras": [
+   {
+    "t": "Ai",
+    "i": 0.0,
+    "f": 0.52
+   },
+   {
+    "t": "não!",
+    "i": 0.52,
+    "f": 0.96
+   },
+   {
+    "t": "A",
+    "i": 1.66,
+    "f": 1.82
+   },
+   {
+    "t": "minha",
+    "i": 1.82,
+    "f": 2.0
+   },
+   {
+    "t": "foto",
+    "i": 2.0,
+    "f": 2.44
+   },
+   {
+    "t": "tá",
+    "i": 2.44,
+    "f": 2.7
+   },
+   {
+    "t": "horrível!",
+    "i": 2.7,
+    "f": 3.54
+   }
+  ]
+ },
+ "c3": {
+  "personagem": "gi",
+  "texto": "Você nem tem cachorro!",
+  "ouvido": "Você nem tem cachorro!",
+  "nota": 1.0,
+  "palavras": [
+   {
+    "t": "Você",
+    "i": 0.23,
+    "f": 0.69
+   },
+   {
+    "t": "nem",
+    "i": 0.69,
+    "f": 0.95
+   },
+   {
+    "t": "tem",
+    "i": 0.95,
+    "f": 1.25
+   },
+   {
+    "t": "cachorro!",
+    "i": 1.25,
+    "f": 1.85
+   }
+  ]
+ },
+ "e1": {
+  "personagem": "gi",
+  "texto": "Meu rosto! Tá escorrendo!",
+  "ouvido": "Meu rosto tá escorrendo!",
+  "nota": 1.0,
+  "palavras": [
+   {
+    "t": "Meu",
+    "i": 0.24,
+    "f": 0.58
+   },
+   {
+    "t": "rosto",
+    "i": 0.58,
+    "f": 1.12
+   },
+   {
+    "t": "tá",
+    "i": 1.12,
+    "f": 1.8
+   },
+   {
+    "t": "escorrendo!",
+    "i": 1.8,
+    "f": 2.54
+   }
+  ]
+ },
+ "g3": {
+  "personagem": "gi",
+  "texto": "Esse caderno... é da Lua.",
+  "ouvido": "Esse caderno é da Lua.",
+  "nota": 1.0,
+  "palavras": [
+   {
+    "t": "Esse",
+    "i": 0.26,
+    "f": 0.7
+   },
+   {
+    "t": "caderno",
+    "i": 0.7,
+    "f": 1.6
+   },
+   {
+    "t": "é",
+    "i": 1.6,
+    "f": 2.48
+   },
+   {
+    "t": "da",
+    "i": 2.48,
+    "f": 2.68
+   },
+   {
+    "t": "Lua.",
+    "i": 2.68,
+    "f": 3.1
+   }
+  ]
+ },
+ "b3": {
+  "personagem": "pudim",
+  "texto": "O meu tem maionese. Mas sou eu, ó. Dá pra ver pela bochecha.",
+  "ouvido": "O meu tem maionese, mas só eu, ó. Dá pra ver pela bochecha.",
+  "nota": 0.99,
+  "palavras": [
+   {
+    "t": "O",
+    "i": 0.0,
+    "f": 0.38
+   },
+   {
+    "t": "meu",
+    "i": 0.38,
+    "f": 0.76
+   },
+   {
+    "t": "tem",
+    "i": 0.76,
+    "f": 1.18
+   },
+   {
+    "t": "maionese,",
+    "i": 1.18,
+    "f": 2.02
+   },
+   {
+    "t": "mas",
+    "i": 2.28,
+    "f": 2.88
+   },
+   {
+    "t": "só",
+    "i": 2.88,
+    "f": 3.1
+   },
+   {
+    "t": "eu,",
+    "i": 3.1,
+    "f": 3.42
+   },
+   {
+    "t": "ó.",
+    "i": 3.5,
+    "f": 3.58
+   },
+   {
+    "t": "Dá",
+    "i": 4.0,
+    "f": 4.1
+   },
+   {
+    "t": "pra",
+    "i": 4.1,
+    "f": 4.22
+   },
+   {
+    "t": "ver",
+    "i": 4.22,
+    "f": 4.44
+   },
+   {
+    "t": "pela",
+    "i": 4.44,
+    "f": 4.64
+   },
+   {
+    "t": "bochecha.",
+    "i": 4.64,
+    "f": 5.2
+   }
+  ]
+ },
+ "d1": {
+  "personagem": "pudim",
+  "texto": "Gente... desculpa. Eu só fui esquentar a coxinha. No projetor.",
+  "ouvido": "Gente, desculpa. Eu só fui esquentar a coxinha no projetor.",
+  "nota": 1.0,
+  "palavras": [
+   {
+    "t": "Gente,",
+    "i": 1.36,
+    "f": 2.18
+   },
+   {
+    "t": "desculpa.",
+    "i": 2.18,
+    "f": 3.0
+   },
+   {
+    "t": "Eu",
+    "i": 3.6,
+    "f": 3.7
+   },
+   {
+    "t": "só",
+    "i": 3.7,
+    "f": 3.9
+   },
+   {
+    "t": "fui",
+    "i": 3.9,
+    "f": 4.14
+   },
+   {
+    "t": "esquentar",
+    "i": 4.14,
+    "f": 4.62
+   },
+   {
+    "t": "a",
+    "i": 4.62,
+    "f": 4.74
+   },
+   {
+    "t": "coxinha",
+    "i": 4.74,
+    "f": 5.26
+   },
+   {
+    "t": "no",
+    "i": 5.26,
+    "f": 5.94
+   },
+   {
+    "t": "projetor.",
+    "i": 5.94,
+    "f": 6.62
+   }
+  ]
+ },
+ "f1": {
+  "personagem": "pudim",
+  "texto": "Salvei a coxinha. Vocês também... que bom.",
+  "ouvido": "Salvei a coxinha. Vocês também. Que bom.",
+  "nota": 1.0,
+  "palavras": [
+   {
+    "t": "Salvei",
+    "i": 0.8,
+    "f": 1.62
+   },
+   {
+    "t": "a",
+    "i": 1.62,
+    "f": 1.76
+   },
+   {
+    "t": "coxinha.",
+    "i": 1.76,
+    "f": 2.36
+   },
+   {
+    "t": "Vocês",
+    "i": 2.76,
+    "f": 3.02
+   },
+   {
+    "t": "também.",
+    "i": 3.02,
+    "f": 3.44
+   },
+   {
+    "t": "Que",
+    "i": 3.98,
+    "f": 4.08
+   },
+   {
+    "t": "bom.",
+    "i": 4.08,
+    "f": 4.32
+   }
+  ]
+ },
+ "b5": {
+  "personagem": "zero",
+  "texto": "Perdi.",
+  "ouvido": "Perdi.",
+  "nota": 1.0,
+  "palavras": [
+   {
+    "t": "Perdi.",
+    "i": 0.0,
+    "f": 0.78
+   }
+  ]
+ },
+ "b7": {
+  "personagem": "zero",
+  "texto": "Ano passado.",
+  "ouvido": "Ano passado.",
+  "nota": 1.0,
+  "palavras": [
+   {
+    "t": "Ano",
+    "i": 0.32,
+    "f": 1.26
+   },
+   {
+    "t": "passado.",
+    "i": 1.26,
+    "f": 1.74
+   }
+  ]
+ },
+ "g2": {
+  "personagem": "zero",
+  "texto": "Longe da água.",
+  "ouvido": "Longe da água.",
+  "nota": 1.0,
+  "palavras": [
+   {
+    "t": "Longe",
+    "i": 0.25,
+    "f": 1.07
+   },
+   {
+    "t": "da",
+    "i": 1.07,
+    "f": 1.33
+   },
+   {
+    "t": "água.",
+    "i": 1.33,
+    "f": 1.71
+   }
+  ]
+ },
+ "g4": {
+  "personagem": "zero",
+  "texto": "Falta uma folha.",
+  "ouvido": "Falta uma folha.",
+  "nota": 1.0,
+  "palavras": [
+   {
+    "t": "Falta",
+    "i": 0.38,
+    "f": 1.4
+   },
+   {
+    "t": "uma",
+    "i": 1.4,
+    "f": 1.64
+   },
+   {
+    "t": "folha.",
+    "i": 1.64,
+    "f": 2.2
+   }
+  ]
+ }
+}
