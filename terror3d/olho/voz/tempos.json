@@ -181,39 +181,79 @@
  },
  "n6": {
   "personagem": "narrador",
-  "texto": "As luzes apagam. Uma por uma.",
-  "ouvido": "As luzes apagam, uma por uma.",
-  "nota": 1.0,
+  "texto": "O sensor também não vê ninguém. E apaga as luzes, de lá pra cá.",
+  "ouvido": "O sensor também não vê ninguém e apaga as luzes de lá para cá.",
+  "nota": 0.99,
   "palavras": [
    {
-    "t": "As",
-    "i": 0.61,
-    "f": 0.81
+    "t": "O",
+    "i": 1.3,
+    "f": 1.98
+   },
+   {
+    "t": "sensor",
+    "i": 1.98,
+    "f": 2.4
+   },
+   {
+    "t": "também",
+    "i": 2.4,
+    "f": 2.88
+   },
+   {
+    "t": "não",
+    "i": 2.88,
+    "f": 3.12
+   },
+   {
+    "t": "vê",
+    "i": 3.12,
+    "f": 3.4
+   },
+   {
+    "t": "ninguém",
+    "i": 3.4,
+    "f": 3.86
+   },
+   {
+    "t": "e",
+    "i": 3.86,
+    "f": 6.68
+   },
+   {
+    "t": "apaga",
+    "i": 6.68,
+    "f": 7.06
+   },
+   {
+    "t": "as",
+    "i": 7.06,
+    "f": 7.3
    },
    {
     "t": "luzes",
-    "i": 0.81,
-    "f": 1.25
+    "i": 7.3,
+    "f": 9.06
    },
    {
-    "t": "apagam,",
-    "i": 1.25,
-    "f": 1.81
+    "t": "de",
+    "i": 9.06,
+    "f": 9.32
    },
    {
-    "t": "uma",
-    "i": 2.41,
-    "f": 2.69
+    "t": "lá",
+    "i": 9.32,
+    "f": 9.56
    },
    {
-    "t": "por",
-    "i": 2.69,
-    "f": 3.01
+    "t": "para",
+    "i": 9.56,
+    "f": 9.76
    },
    {
-    "t": "uma.",
-    "i": 3.01,
-    "f": 3.27
+    "t": "cá.",
+    "i": 9.76,
+    "f": 10.0
    }
   ]
  },
