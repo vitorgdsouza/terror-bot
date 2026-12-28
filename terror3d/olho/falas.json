@@ -1,10 +1,10 @@
 [
-["n1","narrador","Bateram três vezes. São três da manhã.","baixo e tenso, como quem acabou de acordar"],
-["n2","narrador","Na porta, o bilhete do antigo morador.","neutro, baixo"],
-["n3","narrador","Você olha pelo olho mágico.","devagar, contido"],
-["n4","narrador","Ninguém.","seco, quase aliviado"],
-["n5","narrador","Mais três batidas. E o corredor continua vazio.","estranhando, mais devagar"],
-["n6","narrador","As luzes apagam. Uma por uma.","tenso, quase sussurrando"],
-["n7","narrador","Até o olho mágico ficar preto.","grave, pausado"],
-["n8","narrador","O bilhete diz que ele não vê você.","sussurro gelado, bem perto do microfone"]
+["n1", "narrador", "Bateram três vezes. São três da manhã.", "baixo e tenso, como quem acabou de acordar"],
+["n2", "narrador", "Na porta, o bilhete do antigo morador.", "neutro, baixo"],
+["n3", "narrador", "Você olha pelo olho mágico.", "devagar, contido"],
+["n4", "narrador", "Ninguém.", "seco, quase aliviado"],
+["n5", "narrador", "Mais três batidas. E o corredor continua vazio.", "estranhando, mais devagar"],
+["n6", "narrador", "O sensor também não vê ninguém. E apaga as luzes, de lá pra cá.", "tenso, quase sussurrando, devagar"],
+["n7", "narrador", "Até o olho mágico ficar preto.", "grave, pausado"],
+["n8", "narrador", "O bilhete diz que ele não vê você.", "sussurro gelado, bem perto do microfone"]
 ]
