@@ -1,18 +1,6 @@
 {
  "itens": [
   {
-   "run_id": "52327690309",
-   "roteiro": "novela/ep2/roteiro.json",
-   "titulo": "Fora da Chamada, episódio 2",
-   "titulo_youtube": "QUEM NÃO TEM CRACHÁ É O SÉTIMO 😨✏️ Fora da Chamada | EP. 2 #shorts",
-   "legenda": "Some um por hora. E faltam três minutos. ✏️\n\nEpisódio 2 de FORA DA CHAMADA, a novela de bonecos palito. A Rê quer ver todos os crachás. Um deles está rasgado, um sumiu... e a água mostrou uma coisa que ninguém reparou.\n\nVocê reparou? 👇\n\nHistória, personagens e animação originais. Vozes criadas com inteligência artificial. #novela #animacao #misterio #bonecopalito #escola #shorts",
-   "tipo": "novela",
-   "adicionado": "2026-12-28 05:50",
-   "nao_antes": "2026-12-28T18:00",
-   "aprovado": true,
-   "obs": "28/12 13h17, Vitor respondeu 'Boa' à pergunta 'Posso postar hoje às 16h17?' (v3 equilibrada)."
-  },
-  {
    "run_id": 51072523710,
    "titulo": "E se Netuno contasse pra Terra que lá dentro chove diamante?",
    "titulo_youtube": "Em NETUNO chove DIAMANTE? 💎🔵 #shorts",
@@ -1190,6 +1178,19 @@
    "aprovado": true,
    "obs": "27/12 22h25, Vitor: 'Sorveteria esta aprovada! Gostei da dinâmica e da animação.' Slot 28/12 20h17.",
    "postado_em": "2026-12-28 23:17"
+  },
+  {
+   "run_id": "52327690309",
+   "roteiro": "novela/ep2/roteiro.json",
+   "titulo": "Fora da Chamada, episódio 2",
+   "titulo_youtube": "QUEM NÃO TEM CRACHÁ É O SÉTIMO 😨✏️ Fora da Chamada | EP. 2 #shorts",
+   "legenda": "Some um por hora. E faltam três minutos. ✏️\n\nEpisódio 2 de FORA DA CHAMADA, a novela de bonecos palito. A Rê quer ver todos os crachás. Um deles está rasgado, um sumiu... e a água mostrou uma coisa que ninguém reparou.\n\nVocê reparou? 👇\n\nHistória, personagens e animação originais. Vozes criadas com inteligência artificial. #novela #animacao #misterio #bonecopalito #escola #shorts",
+   "tipo": "novela",
+   "adicionado": "2026-12-28 05:50",
+   "nao_antes": "2026-12-28T18:00",
+   "aprovado": true,
+   "obs": "28/12 13h17, Vitor respondeu 'Boa' à pergunta 'Posso postar hoje às 16h17?' (v3 equilibrada).",
+   "postado_em": "2026-12-28 19:17"
   }
  ],
  "reserva": [
