@@ -17,7 +17,7 @@ def _chave(g, a, b):
     fps = g["FPS"]; h = hashlib.sha256()
     for q in (g["par"](i / fps) for i in range(a, b)): h.update((" ".join(f"{q[k]:.5f}" for k in g["K"]) + str(q["_preto"])).encode())
     falas = [(k, x) for k, x in g["X"].items() if x["t"] < b / fps + .1 and x["t"] + x["d"] + .3 > a / fps]
-    for s in (repr(falas), inspect.getsource(g["legenda"]), inspect.getsource(g["quadros"]), repr((a, b, g["W"], g["H"], g.get("FORTE") and sorted(g["FORTE"]), VIDEO)), (g["R"] / "cena.c").read_text(), (g["R"] / "aviso.py").read_text()): h.update(s.encode())
+    for s in (repr(falas), inspect.getsource(g["legenda"]), inspect.getsource(g["quadros"]), repr((a, b, g["W"], g["H"], g.get("FORTE") and sorted(g["FORTE"]), VIDEO)), *[Path(x).read_text() for x in g.get("FONTES", [g["R"] / "cena.c", g["R"] / "aviso.py"])]): h.update(s.encode())
     return h.hexdigest()
 
 
