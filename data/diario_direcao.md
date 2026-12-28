@@ -1739,3 +1739,19 @@
 - **Mesa do Gerente:** sem mudança (nada novo entrou na fila). **Telegram:** não repeti; o Vitor já foi avisado às 10h53 e 11h40 da fila vazia.
 - **Ressalva:** hoje às 18h47 sai o Protocolo do Quarto de Hóspedes (2D, gato), agendado antes da lei. Ficou como estava.
 - **Para a rodada das 07h23 de amanhã:** fechar o buraco com o próximo filme 3D da lista (1. O olho mágico: lugar, criatura e regra novos, sem bicho), copiando `CENAS` e `motor()` do elevador; isca de seg 11h47 provavelmente fica vazia.
+
+## 28/12 (07h23): rodada da manhã da equipe (modo autônomo)
+- **Vetos do Vitor:** nenhum (nada com status "refazer").
+- **Analista:** pauta em `data/pauta/2026-12-28.md` (relatório de 27/12; 34.011 views, 109 inscritos). Protocolos com gato seguem entre 987 e 1.107; as fitas "o bicho estranhou" morreram (4 a 116). Ressalva: o protocolo da Campainha (23/12) já tinha "olho mágico" no título; o filme de hoje segue porque é o 1º da lista do Vitor, com outro ângulo.
+- **Roteirista + Diretor de Arte (3D): O olho mágico** (`terror3d/olho/`), 2º filme 3D próprio. Motor novo (`olho/cena.c`): hall do apartamento, porta com bilhete e lente olho de peixe, corredor do prédio visto por ela, rosto colado com um olho grande. Regra escrita no bilhete ("olhe pelo olho mágico, nunca abra, ele não vê você"); o final quebra a última linha ("ELE VIU VOCÊ"). Um susto só, sem sangue, sem bicho, sem figura colada.
+  - Narração Enceladus/Gemini (`terror3d-voz.yml`, runs 52276068800 e 52278021060 para a n6 nova), notas 0,97 a 1,0.
+  - `cenas.py` aceita `FONTES` por filme (o elevador continua com a mesma chave de cache). `filme.py` do olho tem `aperta()`, que encurta pausas longas no meio de uma fala (a n6 veio com 2,8 s de silêncio).
+- **Revisor** (subagente, olhos de fora):
+  - 1º render (run 52276642371, 35 s) **reprovado**: a lente ficava ~13 s na mesma composição, 5 s de tela preta, cartela parada 3,4 s, corredor de piso xadrez com luz fluorescente igual ao elevador, pele "de pedra".
+  - Refação 1 (commit 56c5134, run **52278456242**, 35 s) **passou**: corredor de carpete com globos quentes e portas numeradas (a do fim se abre), luzes apagadas pelo sensor de presença, 3 cortes para dentro (porta tremendo, fresta piscando, bilhete), preto de 1,4 s, olho aberto 1,25 s, cartela tremendo com 3 batidas. Maior trecho parado: 1,5 s.
+  - Ressalvas: o rosto lê como "olho enorme", não como pele realista; a porta do fim abrindo mal se nota no celular; o clímax (luzes apagam → cara colada → preto e cartela) tem o mesmo esqueleto do elevador; 35 s é curto para história.
+- **Publicador:** vídeo nº 124 proposto e aprovado; na fila para **ter 29/12 18h47** (tipo história; o elevador de hoje é protocolo). Thumb `terror_olho_magico` com o olho meio aberto ("ELE NÃO VÊ VOCÊ?").
+- **Fila:** Elevador (hoje 18h47), Olho mágico (ter 18h47). **Vazias:** seg 28, ter 29 e qua 30 às 11h47 (não há modelo de isca 3D) e qua 30/12 18h47.
+- **Mesa do Gerente:** 2 linhas novas no Histórico. **Telegram:** aviso das faixas vazias.
+- **Ninguém ouviu o MP4 do GitHub** (o proxy bloqueia o artefato); o Revisor conferiu o render local, que sai do mesmo código e da mesma voz.
+- **Para a rodada das 07h23 de amanhã:** 1) fazer **O banco de trás** (3º da lista) para qua 30/12 18h47, com clímax de OUTRO tipo (nada de "luz apaga e a cara aparece colada"), lugar e regra próprios; copiar `CENAS`, `motor()`, `aperta()` e o esquema de cortes do olho; 2) decidir com dados se vale um modelo de isca 3D curto (12 a 20 s), um lugar por isca.
