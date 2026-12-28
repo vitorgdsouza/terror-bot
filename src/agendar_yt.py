@@ -309,8 +309,10 @@ def reaplicar():
 
 def status(vid: str):
     from .analise import _token, _get, DATA
-    d = _get(f"{DATA}/videos", _token(), part="status,statistics,snippet", id=vid)
+    d = _get(f"{DATA}/videos", _token(), part="status,statistics,snippet,contentDetails,fileDetails", id=vid)
     for v in d.get("items", []):
+        a = ((v.get("fileDetails") or {}).get("videoStreams") or [{}])[0]
+        print("FORMATO", v.get("id"), a.get("widthPixels"), "x", a.get("heightPixels"), "| rotação", a.get("rotation"), "| proporção", a.get("aspectRatio"), "| duração", (v.get("contentDetails") or {}).get("duration"), "| Short:", bool(a.get("heightPixels", 0) >= a.get("widthPixels", 1)))
         print("STATUS", v.get("id"), v.get("snippet", {}).get("title", "")[:50], json.dumps(v["status"]), json.dumps(v.get("statistics")))
 
 
