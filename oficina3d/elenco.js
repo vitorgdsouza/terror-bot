@@ -40,3 +40,16 @@ function camela(t,o={}){const an=o.anda||0,f=(o.fase||0)+t*(o.vel||9),pu=Math.ab
  no([TR(...cb),RY(o.cabY||0),RX(mix(.10,.9,ab)+Math.sin(t*3)*.04)],()=>{const m=(o.mastiga||0)*Math.sin(t*12);esf(0,.04,.02,.23,.24,.28,c.c);esf(0,-.05,.34,.17,.16,.26,c.cl);esf(m*.045,-.16-Math.abs(m)*.03,.34,.13,.07,.20,c.c);for(const s of[-1,1]){esf(s*.06,.01,.585,.025,.02,.02,'#5a3018');cap([s*.2,.2,-.12],[s*.34,.33,-.16],.055,.03,c.c);esf(s*.165,.12,.17,.09,.10,.085,'#fffdf6',{br:.2});esf(s*.185,.105,.225,.05,.06,.04,'#2a1712');esf(s*.17,.165,.175,.102,.07,.098,c.c2,{r:RZ(s*.1)});for(let i=0;i<3;i++)cap([s*(.20+i*.025),.13,.24-i*.05],[s*(.25+i*.04),.17,.30-i*.05],.012,.007,'#2a1712')}
   esf(0,.28,-.04,.12,.09,.13,c.c2);if(o.laco){for(const s of[-1,1])esf(s*.12,.36,-.02,.10,.075,.05,'#e5476f');esf(0,.35,0,.045,.045,.045,'#b82c50')}
   if(o.boca)no([TR(.1,-.12,.62),RZ(-1.2)],o.boca)})})}
+// PINGUIM-DE-ADÉLIA (estudo de 28/12: Australian Museum, BirdLife Australia). Os 5 traços da silhueta:
+// 1) cabeça e queixo pretos, nuca em pontinha (sem crista); 2) anel BRANCO em volta do olho ("cara de quem encara");
+// 3) bico curto, preto, meio coberto de pena, base vermelho-escura; 4) pés rosados; 5) costas pretas, frente branca, corpo atarracado e rabo comprido.
+// ~70 cm na vida real: aqui 0,95 de altura (a exploradora tem ~2). o = {anda 0..1, fase, vel, asa 0..1, cabY, olha [x,y], pisca, bico()}
+const PG={p:'#1f2230',p2:'#2c3040',b:'#f7f8fa',pe:'#f0a3a0',bico:'#1b1216',base:'#9e3a2c'};
+function pinguim(t,o={}){const an=o.anda||0,f=(o.fase||0)+t*(o.vel||11),gin=Math.sin(f)*.13*an,pu=Math.abs(Math.sin(f))*.05*an,c=PG;
+ for(const s of[-1,1]){const lv=Math.max(0,Math.sin(f+(s>0?0:Math.PI)))*.08*an;esf(s*.11,.03+lv,.08,.085,.035,.13,c.pe,{id:'pgpe'});for(const d of[-1,0,1])cap([s*.11+d*.035,.03+lv,.12],[s*.11+d*.055,.025+lv,.21],.02,.016,c.pe,{id:'pgpe'})}
+ no([TR(0,pu,0),RZ(gin)],()=>{
+  esf(0,.45,-.02,.30,.42,.27,c.p,{id:'pgp'});esf(0,.42,.05,.265,.37,.235,c.b,{id:'pgb'});cap([0,.16,-.20],[0,.06,-.40],.075,.03,c.p,{id:'pgp'});
+  for(const s of[-1,1]){const a=(o.asa||0)*(.5+.5*Math.sin(t*22+s))*.9+.12;no([TR(s*.27,.62,0),RZ(s*a)],()=>{cobra(bez([0,0,0],[s*.05,-.12,.02],[s*.07,-.26,.03],[s*.05,-.40,.02],5),k=>.065-.035*k,c.p,{id:'pgp'});cobra(bez([-s*.012,-.02,.02],[s*.035,-.13,.04],[s*.055,-.26,.045],[s*.04,-.37,.035],4),k=>.03-.016*k,c.b,{id:'pgb'})})}
+  no([TR(0,.90,.0),RY(o.cabY||0),RX(o.cabX||0)],()=>{esf(0,.02,.02,.185,.175,.18,c.p,{id:'pgp'});esf(0,.12,-.08,.10,.08,.10,c.p,{id:'pgp'});
+   const[ox,oy]=o.olha||[0,0],pk=o.pisca||(t%3.1<.1?1:0);for(const s of[-1,1]){esf(s*.085,.05,.17,.05,.05,.035,'#ffffff',{mat:5,id:'pgo'});if(!pk)esf(s*.088+ox*.01,.05+oy*.01,.20,.024,.028,.012,'#11131a',{id:'pgi'});else cap([s*.085-.03,.05,.20],[s*.085+.03,.05,.20],.008,.008,'#11131a')}
+   esf(0,-.02,.20,.028,.022,.02,c.base,{id:'pgbs'});cap([0,-.01,.20],[0,-.03,.32],.038,.014,c.bico,{id:'pgbc'});if(o.bico)no([TR(0,-.04,.33)],o.bico)})})}
