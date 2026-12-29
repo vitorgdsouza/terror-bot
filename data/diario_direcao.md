@@ -1773,3 +1773,19 @@
 - **Publicador:** nada novo passou, nada entrou na fila. **Fila:** Elevador (hoje 18h47, o cron das 18h31 agenda) e Olho mágico (ter 29/12 18h47). **Vazias:** 11h47 de ter 29 e qua 30; qua 30/12 18h47. Nenhum roteiro "pendente" ou "aprovado" sem render, nada para disparar. Não produzi no motor 2D (lei de 27/12).
 - **Mesa do Gerente:** sem mudança. **Telegram:** não repeti; o Vitor já foi avisado das faixas vazias às 07h23 e às 11h40.
 - **Para a rodada das 07h23 de amanhã:** O banco de trás para qua 30/12 18h47 (clímax de outro tipo, lugar e regra próprios) e decidir o modelo de isca 3D curta (12 a 20 s) para voltar a cobrir as 11h47.
+
+## 29/12 (07h23): rodada da manhã da equipe (modo autônomo)
+- **Vetos do Vitor:** nenhum (nada com status "refazer").
+- **Analista:** pauta em `data/pauta/2026-12-29.md` (relatório de 28/12): **34.843 views (+832) e 110 inscritos (+1)**. O Protocolo do Quarto de Hóspedes (27/12) já tem 789 views; as histórias 2D "o bicho estranhou" seguem mortas (A gata não quis entrar 70, Garagem 17, Porão 36). O elevador 3D ainda sem número.
+- **Roteirista + Diretor de Arte (3D): O banco de trás** (`terror3d/banco/`), 3º filme 3D próprio, cânone da Corrida Noturna (docs/PERSONAGENS.md). Motor novo (`banco/cena.c`): interior de carro com vidros (atravessa e embaça), retrovisor que reflete, para-sol que gira, cintos que se esticam sozinhos, avenida com postes de luz laranja passando e sombras entrando pelas janelas. Texturas próprias (`texturas.py`): aviso, painel dos cintos, tela do app.
+  - Regra no para-sol: "se o cinto de trás fizer clique: não olhe no retrovisor, não pare o carro, ele desce sozinho". O app finaliza, você para (quebra a regra), a porta de trás abre e fecha, a luz do cinto apaga... e ele desce para o banco do seu lado. Clímax sem rosto (diferente do elevador e do olho): o cinto do passageiro se estica sozinho sobre o nada e o bafo cobre a tela. Cartela "ELE SENTOU DO SEU LADO".
+  - Narração Enceladus/Gemini (`terror3d-voz.yml`, run 52501982472): notas 0,89–1,0 (o 0,89 do n3 é só o Whisper escrevendo "click"). O n7 veio com ~24 s de ruído no fim do arquivo: `filme.py` agora corta o áudio 0,45 s depois da última palavra.
+- **Revisor** (subagente, olhos de fora), 2 refações:
+  - Rodada 1 **reprovada**: reveal ilegível, bafo virando tela bege chapada, sem silêncio antes do susto, mostradores do painel parecendo a cabeça do Mickey (risco de marca), pino do suporte tapando "PASSAGEIRO", a parada do carro fora de quadro, planos longos. Tudo corrigido (commit e65b626).
+  - Rodada 2 **reprovada** só pelo reveal (o cinto de perfil). Câmera nova: você se inclina e olha o banco de cima; o cinto sai do pino em dois trancos e fica esticado no ar. **Passou** (commit do reveal; render final run **52507482411**, 37,7 s, 905 quadros, 43 min no GitHub).
+  - Ressalvas: o cinto parece faixa rígida, o banco afundando quase não aparece, o retrovisor mostra pouco do banco vazio. Ninguém viu o MP4 do GitHub (o proxy bloqueia o artefato); conferido pelo render local do mesmo código.
+- **Publicador:** vídeo nº 125 proposto e aprovado; na fila para **qua 30/12 18h47** (protocolo; o olho de hoje é história). Thumb `terror_banco_de_tras` ("QUEM SENTOU DO SEU LADO?").
+- **Fila:** Olho mágico (hoje 18h47), Banco de trás (qua 18h47). **Vazias:** 11h47 de ter, qua e qui; qui 31/12 18h47.
+- **Mesa do Gerente:** 2 linhas no Histórico. **Telegram:** aviso das faixas vazias.
+- **Lição técnica:** este motor é pesado (vidro + 4 postes com sombra): 43 min de render contra 3 min do olho. Para o próximo, sombra só do poste mais perto e no máximo 2 passagens de vidro.
+- **Para a rodada das 07h23 de amanhã:** 1) **A babá eletrônica** (4º da lista) para qui 31/12 18h47 (história), com clímax de outro tipo de novo e um motor mais leve; 2) iscas 11h47: decidir o modelo de isca 3D curta (15 s, um plano forte + pergunta), porque as manhãs estão vazias desde 27/12.
