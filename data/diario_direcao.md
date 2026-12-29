@@ -1789,3 +1789,10 @@
 - **Mesa do Gerente:** 2 linhas no Histórico. **Telegram:** aviso das faixas vazias.
 - **Lição técnica:** este motor é pesado (vidro + 4 postes com sombra): 43 min de render contra 3 min do olho. Para o próximo, sombra só do poste mais perto e no máximo 2 passagens de vidro.
 - **Para a rodada das 07h23 de amanhã:** 1) **A babá eletrônica** (4º da lista) para qui 31/12 18h47 (história), com clímax de outro tipo de novo e um motor mais leve; 2) iscas 11h47: decidir o modelo de isca 3D curta (15 s, um plano forte + pergunta), porque as manhãs estão vazias desde 27/12.
+
+## 29/12 (10h53): rodada de produção (Revisor + Publicador)
+- **Revisor:** nenhum render novo de terror desde as 07h23. `terror3d-render.yml`: o último é o run 52507482411 (O banco de trás, nº 125, já na fila). `refazer-video.yml`: só o run 52525872560 do outro canal (ESFR, escorpiões), em andamento; não mexi. Os "renderizado" do registro já têm vídeo na fila ou postado, menos o nº 121 (Gata do quintal), reprovado em 27/12. O nº 29 (longo) segue "renderizando" só no registro.
+- **Vetos do Vitor:** nenhum (nada com status "refazer").
+- **Publicador:** nada novo passou, nada entrou na fila. **Fila:** Olho mágico (hoje 18h47) e Banco de trás (qua 30/12 18h47). **Vazias:** 11h47 de ter, qua e qui; qui 31/12 18h47. Nenhum roteiro "pendente" ou "aprovado" sem render, então não disparei nada. Não produzi no motor 2D (lei de 27/12).
+- **Mesa do Gerente:** sem mudança. **Telegram:** não repeti; o Vitor foi avisado das faixas vazias às 07h23.
+- **Para a rodada das 07h23 de amanhã:** seguem os pontos da manhã: A babá eletrônica (qui 31/12 18h47, motor mais leve, clímax de outro tipo) e o modelo de isca 3D curta para as 11h47.
