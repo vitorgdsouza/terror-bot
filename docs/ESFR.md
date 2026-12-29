@@ -54,6 +54,10 @@
 - **Antes de pôr na fila, gere a thumb e olhe com Read.** Se ela não seguir este padrão, não entra na fila.
 - **Isso vale também para vídeo antigo que volta para a fila** (28/11: o Vênus voltou sem `thumb_arte` e saiu com o planeta sozinho; o Vitor reclamou). Molde que funciona (o asteroide raspando, 2,6 mil views): objeto gigante em perigo, você com medo, seta vermelha, UM número grande e um selo vermelho com o fato mais chocante.
 
+### Thumb do longo "desligar a gravidade" (28/12, 21h30): 2 opções esperando a escolha do Vitor
+- `assets/identidade/v4/longo/`: corredor (garoto de cabeça para baixo, exploradora tentando alcançar a mão dele) e quadra (visto de cima, a escola olhando). Refazer: `recortes_toon.py pasta` e `thumb_longo.py pasta saida`.
+- O garoto do fone em `garoto.js` é PROVISÓRIO: trocar rosto e cabelo pelo desenho aprovado do elenco antes de publicar.
+
 ## Plataformas (Vitor, 28/11)
 - **Só YouTube, tudo por agendamento na API.** O Vitor largou o TikTok e **não posta nada à mão**. Nunca mande vídeo no Telegram para ele postar; se o agendamento falhar, o item fica na fila, registra no diário e avisa.
 
