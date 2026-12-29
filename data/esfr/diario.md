@@ -1125,3 +1125,6 @@
 - **Fila (esperando o ok do Vitor, todos `aprovado:false`):** Netuno diamante (planeta), Lua ar (planeta), touros vs pato (batalha), **banho na Antártida 3D** (construção). Aprovado: Tião (29/12 12h17). 4 esperando: 1 de cada formato cobre ter 29 e qua 30 se ele aprovar.
 - **Testar depois:** construção 3D curta (~30 s) contra as 2D de 70 a 90 s em % assistida (sorveteria 3D sai hoje 20h17); thumb da construção 3D com personagem grande e reagindo.
 - **Pendente:** comentários (403) travam as partes 2; ursos vs preguiça completa 24 h hoje 20h17.
+
+## Ter 29/12/2026
+- **12h17 (rodada das 12h03):** agendado "E se 30 mil touros cercassem um pato?" (aprovado pelo Vitor em 29/12 09h), run 52548003656: Subiu bXW6FPrJ_2M, agendado para 15:17Z, thumb ok. Seguem aprovados na fila: banho na Antártida 3D e Tião.
