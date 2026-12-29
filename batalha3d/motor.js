@@ -55,6 +55,7 @@ void main(){ if(sombra){o=vec4(1);return;}
  if(all(greaterThan(s,vec3(0.)))&&all(lessThan(s,vec3(1.)))){l=0.;for(int x=-1;x<=1;x++)for(int y=-1;y<=1;y++)l+=texture(SM,vec3(s.xy+vec2(x,y)/smRes,s.z-.0012));l/=9.;}
  vec3 c=b*(luz*d*l+amb*(.62+.38*N.y)+b*.05);
  if(vc.a<.05){vec3 V=normalize(olho-wp);c+=pow(max(dot(N,normalize(sol+V)),0.),60.)*.8*l;}
+ if(vc.a>1.5)c=b*(.95+.35*max(dot(N,normalize(olho-wp)),0.)); // brilho próprio (escorpião na luz ultravioleta)
  float f=clamp((length(wp-olho)-nev.x)/(nev.y-nev.x),0.,1.);c=mix(c,ceuB,f*f*(3.-2.*f));
  c=c*(1.+c*.12)/(1.+c*.35)*1.22;o=vec4(pow(clamp(c,0.,1.),vec3(1./2.2)),1.);}`;
 const VC=COMUM+`

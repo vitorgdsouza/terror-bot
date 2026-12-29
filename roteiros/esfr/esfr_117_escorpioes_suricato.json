@@ -1,0 +1,354 @@
+{
+ "formato": "batalha3d",
+ "tipo": "batalha",
+ "serie": "Batalha Impossível",
+ "canal": "esfr",
+ "voz": "Puck",
+ "clima": "locutor",
+ "ritmo": 1.08,
+ "tomadas": 3,
+ "titulo": "E se 1 milhão de escorpiões cercassem um suricato?",
+ "titulo_youtube": "1 MILHÃO de ESCORPIÕES vs 1 SURICATO 🦂 Quem vence? #shorts",
+ "thumb_arte": "escorpioes_suricato",
+ "thumb_texto": "1 MILHÃO DE ESCORPIÕES|VS 1 SURICATO",
+ "legenda_post": "1 milhão de escorpiões. 1 suricato de binóculo. 24 horas. 🦂🔦\n\nO Juca aceita reforço: 👍 curtida = 1 suricato, 💬 comentário = 2, 🔔 inscrição = 10. O placar da parte 2 usa os números de verdade deste vídeo!\n\nQual é o plano? Manda nos comentários 👇 O mais curtido acontece na PARTE 2. E o escorpiãozinho branco: ADOTA ou DEVOLVE?\n\n🔬 É real:\n• Escorpião brilha no escuro com luz ultravioleta: a casca dele transforma o UV em luz azul-esverdeada. É assim que cientistas acham escorpiões de noite. (National Geographic; Live Science; Australian Museum)\n• Suricato faz plantão de vigia: um deles fica em pé nas patas de trás, olhando em volta, e dá o alarme quando vê perigo. (Universidade de Cambridge; SANBI, Instituto Nacional de Biodiversidade da África do Sul)\n• As manchas pretas em volta dos olhos do suricato diminuem o brilho do sol. (SANBI)\n• Filhote de escorpião nasce branquinho, mole, sobe nas costas da mãe e ainda não consegue ferroar. (Zoológico de San Diego)\n\nAnimação original feita em 3D. Nenhum bicho se machuca nesta batalha. #escorpiao #suricato #batalha #deserto #animacao #curiosidades #shorts #ese",
+ "ambiente": "deserto",
+ "prazo_h": 24,
+ "inimigo": {
+  "bicho": "escorpiao",
+  "na_tela": 12000,
+  "brilho_uv": true
+ },
+ "heroi": {
+  "bicho": "suricato",
+  "visual": {
+   "chapeu": "binoculo"
+  }
+ },
+ "textos": {
+  "bando": "SURICATOS",
+  "aliado": "SURICATO",
+  "aliados": "SURICATOS"
+ },
+ "thumb_cena": 3,
+ "thumb_momento": 0.45,
+ "cenas": [
+  {
+   "narracao": "Um milhão de escorpiões contra um suricato!",
+   "plano": "enxame",
+   "sem_legenda": true,
+   "titulo": [
+    {
+     "t": "1 MILHÃO",
+     "am": 1,
+     "tam": 190,
+     "quando": "milhão",
+     "y": 260
+    },
+    {
+     "t": "ESCORPIÕES",
+     "tam": 150,
+     "quando": "escorpiões",
+     "y": 430
+    },
+    {
+     "t": "VS",
+     "vs": 1,
+     "quando": "contra",
+     "y": 565
+    },
+    {
+     "t": "1 SURICATO",
+     "am": 1,
+     "tam": 140,
+     "quando": "suricato",
+     "y": 700
+    }
+   ],
+   "sons": [
+    {
+     "som": "vento",
+     "quando": 0.1,
+     "vol": 0.6
+    }
+   ]
+  },
+  {
+   "narracao": "Escorpião até o horizonte. No meio do deserto.",
+   "plano": "horizonte",
+   "destaque": [
+    "horizonte",
+    "deserto"
+   ],
+   "sons": [
+    {
+     "som": "pancada",
+     "quando": "horizonte",
+     "vol": 0.5
+    }
+   ]
+  },
+  {
+   "narracao": "Oito patas, duas pinças e um ferrão.",
+   "plano": "boca",
+   "destaque": [
+    "oito",
+    "pinças",
+    "ferrão"
+   ],
+   "sons": [
+    {
+     "som": "racha",
+     "quando": "pinças",
+     "vol": 0.5
+    },
+    {
+     "som": "pancada",
+     "quando": "ferrão",
+     "vol": 0.55
+    }
+   ]
+  },
+  {
+   "narracao": "E do outro lado, o Juca. Um suricato de binóculo.",
+   "plano": "heroi_frente",
+   "atua": "brava",
+   "destaque": [
+    "juca",
+    "binóculo"
+   ],
+   "ficha": {
+    "nome": "JUCA",
+    "info": "PROFISSÃO: VIGIA · MEDO: NENHUM",
+    "quando": "Juca"
+   },
+   "sons": [
+    {
+     "som": "pop",
+     "quando": "binóculo",
+     "vol": 0.6
+    }
+   ]
+  },
+  {
+   "narracao": "Fica em pé nas patas de trás, de vigia.",
+   "plano": "heroi_lado",
+   "atua": "brava",
+   "destaque": [
+    "pé",
+    "vigia"
+   ],
+   "fato": {
+    "t": "SURICATO FAZ PLANTÃO DE VIGIA",
+    "quando": "pé"
+   }
+  },
+  {
+   "narracao": "E a mancha preta no olho? Corta o sol.",
+   "plano": "orbita",
+   "atua": "brava",
+   "de": 2.5,
+   "ate": 3.6,
+   "destaque": [
+    "mancha",
+    "sol"
+   ],
+   "fato": {
+    "t": "MANCHA NO OLHO CORTA O SOL",
+    "quando": "Corta"
+   }
+  },
+  {
+   "narracao": "Só que escorpião sai de noite. Aí o Juca liga a luz ultravioleta.",
+   "plano": "cerco",
+   "atua": "susto",
+   "noite": "noite",
+   "destaque": [
+    "noite",
+    "ultravioleta"
+   ],
+   "sons": [
+    {
+     "som": "vento",
+     "quando": "noite",
+     "vol": 0.5
+    },
+    {
+     "som": "pop",
+     "quando": "liga",
+     "vol": 0.6
+    }
+   ]
+  },
+  {
+   "narracao": "E o exército inteiro brilha! Azul-esverdeado.",
+   "plano": "horizonte",
+   "noite": 0,
+   "destaque": [
+    "brilha"
+   ],
+   "fato": {
+    "t": "ESCORPIÃO BRILHA NA LUZ UV",
+    "quando": "brilha"
+   },
+   "sons": [
+    {
+     "som": "sino",
+     "quando": "brilha",
+     "vol": 0.6
+    }
+   ]
+  },
+  {
+   "narracao": "Ataque em 24 horas. Sozinho, ele vira enfeite de pinça.",
+   "plano": "marcha",
+   "destaque": [
+    "24",
+    "enfeite"
+   ],
+   "relogio": {
+    "sub": "PRO ATAQUE",
+    "quando": "24"
+   },
+   "sons": [
+    {
+     "som": "pancada",
+     "quando": "enfeite",
+     "vol": 0.6
+    }
+   ]
+  },
+  {
+   "narracao": "Curtida manda um suricato. Comentário, dois. Inscrição, dez!",
+   "plano": "recruta",
+   "placar": true,
+   "destaque": [
+    "curtida",
+    "comentário",
+    "inscrição"
+   ],
+   "regras": [
+    {
+     "t": "♥ CURTIDA",
+     "n": 1,
+     "quando": "Curtida"
+    },
+    {
+     "t": "✎ COMENTÁRIO",
+     "n": 2,
+     "quando": "Comentário"
+    },
+    {
+     "t": "+ INSCRIÇÃO",
+     "n": 10,
+     "quando": "Inscrição"
+    }
+   ],
+   "sons": [
+    {
+     "som": "pop",
+     "quando": "dez",
+     "vol": 0.5
+    }
+   ]
+  },
+  {
+   "narracao": "Suricato sem plano é poste peludo.",
+   "plano": "cerco",
+   "atua": "susto",
+   "placar": true,
+   "destaque": [
+    "plano",
+    "poste"
+   ],
+   "sons": [
+    {
+     "som": "racha",
+     "quando": "peludo",
+     "vol": 0.5
+    }
+   ]
+  },
+  {
+   "narracao": "Qual é o plano? Túnel? Balada de luz UV? Pijama de escorpião?",
+   "plano": "planos",
+   "placar": true,
+   "destaque": [
+    "túnel",
+    "balada",
+    "pijama"
+   ],
+   "baloes": [
+    {
+     "t": "TÚNEL ATÉ A CHINA?",
+     "quando": "Túnel"
+    },
+    {
+     "t": "BALADA DE LUZ UV?",
+     "quando": "Balada"
+    },
+    {
+     "t": "PIJAMA DE ESCORPIÃO?",
+     "quando": "Pijama"
+    }
+   ]
+  },
+  {
+   "narracao": "O plano mais curtido vira a parte 2.",
+   "plano": "frente_a_frente",
+   "placar": true,
+   "destaque": [
+    "curtido",
+    "parte"
+   ],
+   "cartao": {
+    "t": "O SEU PLANO AQUI",
+    "quando": 0,
+    "parte": "parte"
+   }
+  },
+  {
+   "narracao": "Aí o Juca sentiu cócegas. Um escorpiãozinho branco! Filhote nasce branco e nem ferroa. E acha que o Juca é a mãe! Adota ou devolve?",
+   "plano": "surpresa",
+   "objeto": "escorpiao_bebe",
+   "objeto_escala": 0.55,
+   "revela": "escorpiãozinho",
+   "placar": true,
+   "pausa_extra": 0.6,
+   "destaque": [
+    "cócegas",
+    "branco",
+    "mãe",
+    "adota"
+   ],
+   "faixa": "COMENTA: ADOTA OU DEVOLVE?",
+   "faixa_y": 250,
+   "baloes": [
+    {
+     "t": "ADOTA!",
+     "quando": "Adota"
+    },
+    {
+     "t": "DEVOLVE!",
+     "quando": "devolve"
+    }
+   ],
+   "sons": [
+    {
+     "som": "pop",
+     "quando": "escorpiãozinho",
+     "vol": 0.6
+    },
+    {
+     "som": "sino",
+     "quando": "mãe",
+     "vol": 0.5
+    }
+   ]
+  }
+ ],
+ "thumb_plano": {
+  "plano": "poster",
+  "atua": "brava"
+ }
+}

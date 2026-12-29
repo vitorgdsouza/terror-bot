@@ -1,10 +1,10 @@
 // Direção: transforma o roteiro (com os tempos das palavras) em câmera, atuação, legendas e placares.
-let R,CEN,INI,INIL,INIM,HER,ALI,ALIL,horda=[],bando=[],FONTE_OK=false;
+let NOITE=0,INIG=null,INILG=null,INIMG=null,R,CEN,INI,INIL,INIM,HER,ALI,ALIL,horda=[],bando=[],FONTE_OK=false;
 const esc=t=>t.toUpperCase();
 async function iniciar(rot){R=rot;const f=new FontFace('Bloco',`url(${rot.fonte})`);await f.load();document.fonts.add(f);
  CEN=montarCenario(R.ambiente||'fazenda');
  const iv=R.inimigo.visual||{},hv=R.heroi.visual||{},av={...hv};delete av.chapeu;
- INI=malha(R.inimigo.bicho,iv,'multidao');INIL=malha(R.inimigo.bicho,iv,1);INIM=malha(R.inimigo.bicho,iv,2);HER=malha(R.heroi.bicho,hv);ALI=malha(R.heroi.bicho,av,'multidao');ALIL=malha(R.heroi.bicho,av,true);
+ INI=malha(R.inimigo.bicho,iv,'multidao');INIL=malha(R.inimigo.bicho,iv,1);INIM=malha(R.inimigo.bicho,iv,2);HER=malha(R.heroi.bicho,hv);if(R.inimigo.brilho_uv){const g={...iv,uv:1};INIG=malha(R.inimigo.bicho,g,'multidao');INILG=malha(R.inimigo.bicho,g,1);INIMG=malha(R.inimigo.bicho,g,2)}ALI=malha(R.heroi.bicho,av,'multidao');ALIL=malha(R.heroi.bicho,av,true);
  const e=INI.esp*(R.inimigo.escala||1),r=rnd(3),n=R.inimigo.na_tela||9000,larg=Math.ceil(Math.sqrt(n));
  for(let j=0;j<n/larg;j++)for(let i=0;i<larg;i++)horda.push([(i-larg/2+.5+(j%2)*.5)*e+(r()-.5)*e*.35,0,-(j*e*1.05)+(r()-.5)*e*.3,(r()-.5)*.3,(R.inimigo.escala||1)*(.9+r()*.22),r()*6.28,1,(r()-.5)*.22]);
  const b=ALI.esp*(R.heroi.escala||1);for(let k=0;k<1000;k++){const fila=Math.floor((Math.sqrt(8*k+1)-1)/2),q=k-fila*(fila+1)/2;bando.push([(q-fila/2)*b*1.05+(r()-.5)*b*.3,0,b*1.1+fila*b*.95+(r()-.5)*b*.25,Math.PI+(r()-.5)*.35,(R.heroi.escala||1)*(.82+r()*.2),r()*6.28,0,(r()-.5)*.14])}
@@ -42,19 +42,19 @@ function mundo(t,cam,atores){ // cam:{e,c,fov}; atores:[{m,lod,lista,pm,vel}]
  const lotes=[];for(const a of atores){if(!a.lod){lotes.push(a);continue}const p=[],q=[],mi=[];const lim2=a.perto||28;for(const i of a.lista){const x=i[0]-e[0],y=-e[1],z=i[2]-e[2],pr=x*f[0]+y*f[1]+z*f[2],D=Math.hypot(x,y,z);if(D>(cam.longe||700))continue;
    if(D>14){const w=VP[3]*i[0]+VP[7]*2+VP[11]*i[2]+VP[15],sx=(VP[0]*i[0]+VP[4]*2+VP[8]*i[2]+VP[12])/w,sy=(VP[1]*i[0]+VP[5]*2+VP[9]*i[2]+VP[13])/w,mg=1+9/D*3;if(w<0||Math.abs(sx)>mg||Math.abs(sy)>mg)continue}
    (D<lim2?p:a.mini&&D>a.longeMini?mi:q).push(i)}lotes.push({...a,lista:p},{...a,m:a.lod,lista:q,longe:1});if(mi.length)lotes.push({...a,m:a.mini,lista:mi.map(i=>[...i.slice(0,6),0,i[7]]),pm:IDM,longe:2})}
- gl.useProgram(P1.p);const u=P1.u;gl.uniform1f(u.T,t);gl.uniformMatrix4fv(u.VP,false,VP);gl.uniformMatrix4fv(u.LVP,false,L);gl.uniform3fv(u.sol,sol);gl.uniform3fv(u.olho,e);const cb=cor(th.ceuB).map(x=>x*1.12);gl.uniform3fv(u.ceuB,cb);
- const lz=cor(th.luz||'#fff3dc');gl.uniform3fv(u.luz,lz.map(x=>x*1.55));gl.uniform3fv(u.amb,cor('#b8d0ee').map(x=>x*.86));gl.uniform2f(u.nev,cam.nev?.[0]??110,cam.nev?.[1]??1900);gl.uniform1f(u.smRes,SMR);
+ gl.useProgram(P1.p);const u=P1.u;gl.uniform1f(u.T,t);gl.uniformMatrix4fv(u.VP,false,VP);gl.uniformMatrix4fv(u.LVP,false,L);gl.uniform3fv(u.sol,sol);gl.uniform3fv(u.olho,e);const NT=[1-.88*NOITE,1-.86*NOITE,1-.66*NOITE],cb=cor(th.ceuB).map((x,i)=>x*1.12*NT[i]*(1-.1*NOITE));gl.uniform3fv(u.ceuB,cb);
+ const lz=cor(th.luz||'#fff3dc');gl.uniform3fv(u.luz,lz.map((x,i)=>x*1.55*(1-.8*NOITE)));gl.uniform3fv(u.amb,cor('#b8d0ee').map((x,i)=>x*.86*[1-.55*NOITE,1-.6*NOITE,1-.2*NOITE][i]));gl.uniform2f(u.nev,cam.nev?.[0]??110,cam.nev?.[1]??1900);gl.uniform1f(u.smRes,SMR);
  gl.enable(gl.DEPTH_TEST);gl.bindFramebuffer(gl.FRAMEBUFFER,smF);gl.viewport(0,0,SMR,SMR);gl.clear(gl.DEPTH_BUFFER_BIT);gl.uniform1i(u.sombra,1);gl.enable(gl.POLYGON_OFFSET_FILL);gl.polygonOffset(2,4);
  gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,null);gl.uniform1i(u.SM,1);
  for(const a of lotes)if(a.longe!==2||raio>=60)lote(P1,a.m,raio>=60&&a.longe?a.lista.slice(0,6000):a.lista,a.pm,a.vel);lote(P1,CEN.m,[[0,0,0,0,1,0,0,0]],IDM,0);
  gl.disable(gl.POLYGON_OFFSET_FILL);gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.viewport(0,0,W,H);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.uniform1i(u.sombra,0);gl.bindTexture(gl.TEXTURE_2D,smT);
  for(const a of lotes)lote(P1,a.m,a.lista,a.pm,a.vel);lote(P1,CEN.m,[[0,0,0,0,1,0,0,0]],IDM,0);
- gl.useProgram(P2.p);gl.depthFunc(gl.LEQUAL);gl.uniform3fv(P2.u.a,cor(th.ceu));gl.uniform3fv(P2.u.b,cb);gl.uniform3fv(P2.u.sol,sol);gl.uniform3f(P2.u.X,V[0],V[4],V[8]);gl.uniform3f(P2.u.Y,V[1],V[5],V[9]);gl.uniform3f(P2.u.Z,V[2],V[6],V[10]);gl.uniform1f(P2.u.asp,W/H);gl.uniform1f(P2.u.tf,Math.tan(cam.fov*Math.PI/360));gl.drawArrays(gl.TRIANGLES,0,3);
+ gl.useProgram(P2.p);gl.depthFunc(gl.LEQUAL);gl.uniform3fv(P2.u.a,cor(th.ceu).map((x,i)=>x*NT[i]));gl.uniform3fv(P2.u.b,cb);gl.uniform3fv(P2.u.sol,sol);gl.uniform3f(P2.u.X,V[0],V[4],V[8]);gl.uniform3f(P2.u.Y,V[1],V[5],V[9]);gl.uniform3f(P2.u.Z,V[2],V[6],V[10]);gl.uniform1f(P2.u.asp,W/H);gl.uniform1f(P2.u.tf,Math.tan(cam.fov*Math.PI/360));gl.drawArrays(gl.TRIANGLES,0,3);
  cam.VP=VP}
 function naTela(cam,p){const v=cam.VP,w=v[3]*p[0]+v[7]*p[1]+v[11]*p[2]+v[15];return[(1+(v[0]*p[0]+v[4]*p[1]+v[8]*p[2]+v[12])/w)*W/2,(1-(v[1]*p[0]+v[5]*p[1]+v[9]*p[2]+v[13])/w)*H/2]}
 // ---------- planos de câmera. k = 0..1 dentro da cena, s = segundos
 const uma=(y,o={})=>[[o.x||0,o.y||0,o.z||0,y,(R.heroi.escala||1)*(o.e||1),0,0,0]];
-function exercito(t,dist,anda=1){const z0=-dist,v=INI.esp*.32*(R.inimigo.escala||1);return{m:INI,lod:INIL,mini:INIM,longeMini:INI.esp*16*(R.inimigo.escala||1),lista:horda.map(i=>[i[0],0,i[2]+z0,i[3],i[4],i[5],anda,i[7]]),pm:pose(INI,'',t,{boca:.18+.14*Math.sin(t*3),palp:-.35}),vel:INI.passo}}
+function exercito(t,dist,anda=1){const z0=-dist,v=INI.esp*.32*(R.inimigo.escala||1);const uv=NOITE>.5&&INIG;return{m:uv?INIG:INI,lod:uv?INILG:INIL,mini:uv?INIMG:INIM,longeMini:INI.esp*16*(R.inimigo.escala||1),lista:horda.map(i=>[i[0],0,i[2]+z0,i[3],i[4],i[5],anda,i[7]]),pm:pose(INI,'',t,{boca:.18+.14*Math.sin(t*3),palp:-.35}),vel:INI.passo}}
 function aliados(t,n,s=1,entra=null){return{m:ALI,lod:ALIL,perto:22,lista:bando.slice(0,Math.floor(n)).map((i,q)=>{let y=0,e=i[4];if(entra){const k=salta((t-entra(q))/.45);e*=Math.max(.01,k);y=Math.max(0,1-k)*2.5}return[i[0],y+Math.abs(Math.sin(t*6+i[5]))*.05,i[2],i[3],e,i[5],0,i[7]]}),pm:pose(ALI,'',t+.4,{palp:-.2}),vel:9}}
 function plano(c,s,k,t){const hh=Math.max(HER.alt,HER.esp*.75)*(R.heroi.escala||1),ih=Math.max(INI.alt,INI.esp*.72)*(R.inimigo.escala||1),ie=INI.esp*(R.inimigo.escala||1),nb=c._bando0??0;const h=(y,a,o)=>({m:HER,lista:uma(y,o),pm:pose(HER,a||'',t,o),vel:0});
  switch(c.plano){
@@ -187,7 +187,9 @@ function sobre(c,s,t,cam){const T=R.textos||{};
 // ---------- quadro final
 function preparar(){let nb=R.bando_inicial||0,i=0;R._t0rel=(R.cenas.find(c=>c.relogio)||{inicio:0}).inicio;for(const c of R.cenas){c._bando0=nb;if(c.regras){c._marcos=c.regras.map((q,j)=>({i:quando(c,q.quando,j),n:q.n}));nb+=c._marcos.reduce((a,x)=>a+x.n,0)}
   const G=[];let A=null;const dt=new Set((c.destaque||[]).map(lim));for(const p of c.palavras||[]){const v=esc(p.t.replace(/[.,:;…"]+$/,'').replace(/^["…]+/,''));if(!v)continue;const q={v,i:p.i,f:p.f,d:dt.has(lim(p.t))||/\d/.test(p.t)};const tam=A?A.p.reduce((a,x)=>a+x.v.length+1,0)+v.length:0;if(!A||A.fim||A.p.length>=3||tam>17){A={i:p.i,p:[]};G.push(A)}A.p.push(q);A.f=p.f;if(/[.,:;!?…]["]?$/.test(p.t))A.fim=1}c._grupos=G}}
-function desenhar(t,soCena=false){const c=R.cenas.find(x=>t<x.inicio+x.dur)||R.cenas.at(-1),s=t-c.inicio,k=clamp(s/c.dur),q=plano(c,s,k,t);
+function desenhar(t,soCena=false){const c=R.cenas.find(x=>t<x.inicio+x.dur)||R.cenas.at(-1),s=t-c.inicio,k=clamp(s/c.dur);
+ NOITE=0;if(c.noite!=null){const at=quando(c,c.noite,0);NOITE=s<at?0:at<=0?1:clamp((s-at)/.35)} // "noite": a cena escurece (luz ultravioleta) e o exército com brilho_uv acende
+ const q=plano(c,s,k,t);
  if(c.treme){const at=quando(c,c.treme,0),f=Math.max(0,1-(s-at)/.6)*(s>=at?1:0);q.cam.e[0]+=Math.sin(t*70)*.12*f;q.cam.e[1]+=Math.cos(t*61)*.12*f}
  mundo(t,q.cam,q.a);g.setTransform(1,0,0,1,0,0);g.globalAlpha=1;g.drawImage(tela,0,0);if(!soCena){sobre(c,s,t,q.cam);if(!R._thumb)legenda(c,s)}}
 window.abrir=async r=>{const n=await iniciar(r);preparar();return n};

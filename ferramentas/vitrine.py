@@ -14,7 +14,7 @@ for g in grupos:
     for lado in (0, 1):
         r = {"formato": "batalha3d", "canal": "esfr", "ambiente": "fazenda", "titulo": "x", "prazo_h": 24,
              "inimigo": {"bicho": "lobo", "na_tela": 10}, "heroi": {"bicho": "galinha"}, "textos": {},
-             "cenas": [{"narracao": "teste de bicho", "plano": "vitrine", "sem_legenda": True, "bichos": g, "lado": lado, "espaco": 3.9, "fov": 46}]}
+             "cenas": [{"narracao": "teste de bicho", "plano": "vitrine", "sem_legenda": True, "bichos": g, "lado": lado, "espaco": float(__import__("os").environ.get("ESP","3.9")), "fov": float(__import__("os").environ.get("FOV","46"))}]}
         p = Palco(preparar(r), (1600, 900))
         fotos.append(Image.open(BytesIO(p.quadro(.4))).convert("RGB"))
         try: p.nav.close(); p.pw.stop()

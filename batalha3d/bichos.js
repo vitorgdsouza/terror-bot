@@ -158,6 +158,41 @@ const BICHOS={
   if(o.oculos){const co=o.oculos;m.cx(0,2.5,.12,1.13,.09,1.02,co,5);for(const s of[-1,1])m.cx(s*.22,2.52,.66,.38,.26,.1,co,5,[-.25]).cx(s*.22,2.525,.71,.27,.16,.06,'#8fe0ff',5,[-.25],0);m.cx(0,2.52,.68,.1,.08,.08,co,5)} // óculos de natação na TESTA: o rosto fica livre
   m.alt=2.65;m.passo=5;m.esp=2.1;m.sono=1;return m.fim()},
 
+ // ESCORPIÃO (29/12, estudo: Australian Museum; San Diego Zoo): 1) duas pinças grandes na ponta de braços compridos, na frente;
+ // 2) cauda comprida em gomos, erguida e curvada por cima das costas, com o ferrão em gancho na ponta; 3) OITO patas finas, mais claras;
+ // 4) corpo baixo e achatado, em placas, sem cintura; 5) casca dura marrom a dourada. o.uv = brilho azul-verde da luz ultravioleta; o.bebe = filhote branco
+ escorpiao(o={},lod){const m=new Malha(),U=o.uv,B=o.bebe,A=U?2:1,c=U?'#2fe6c8':B?'#f4f0e6':o.cor||'#8f5d2c',e=U?'#17b9a4':B?'#dcd5c6':o.cor2||'#5f3b1b',p=U?'#8affea':B?'#fbf8f1':o.pata||'#c99a5e',fe=U?'#d9fff6':B?'#cfc6b4':'#3a2312';
+  m.pivo(1,-.42,.42,.3).pivo(2,.42,.42,.3).pivo(3,-.42,.42,-.3).pivo(4,.42,.42,-.3).pivo(5,0,.44,.62).pivo(6,0,.4,1.05).pivo(7,0,.46,-.72).pivo(8,-.38,.44,.95).pivo(9,.38,.44,.95);
+  const seg=(a,b,n,w,co,k)=>{for(let i=0;i<=n;i++){const u=i/n;m.cx(a[0]+(b[0]-a[0])*u,a[1]+(b[1]-a[1])*u,a[2]+(b[2]-a[2])*u,w,w,w,co,k,null,A)}};
+  for(let i=0;i<7;i++){const z=.5-i*.19,w=1.02-Math.abs(i-2)*.07;m.cx(0,.42,z,w,.32,.18,c,0,null,A).cx(0,.42,z,w*.86,.36,.2,c,0,null,A);if(!lod)m.cx(0,.6,z-.095,w*.84,.03,.03,e,0,null,A)}
+  for(const s of[-1,1])for(const[z,k]of[[.45,s<0?1:2],[.16,s<0?1:2],[-.14,s<0?3:4],[-.42,s<0?3:4]]){const fz=z+(z>0?.2:-.2),kz=z+(z>0?.08:-.08);seg([s*.46,.44,z],[s*.88,.74,kz],lod?3:5,.12,p,k);seg([s*.9,.73,kz],[s*1.2,.05,fz],lod?3:6,.11,p,k)}
+  m.cx(0,.45,.8,.84,.32,.42,c,5,null,A).cx(0,.43,1.02,.62,.26,.16,c,5,null,A);if(!lod)m.cx(0,.62,.78,.5,.03,.3,e,5,null,A);
+  for(const s of[-1,1])m.cx(s*.09,.38,1.12,.12,.12,.14,e,6,null,A);
+  for(const[k,s]of[[8,-1],[9,1]]){seg([s*.42,.44,1.0],[s*.8,.53,1.28],lod?3:5,.19,c,k);seg([s*.8,.53,1.3],[s*.72,.54,1.6],lod?2:4,.19,c,k);
+   m.cx(s*.72,.55,1.82,.5,.36,.56,c,k,null,A).cx(s*.72,.55,1.82,.42,.42,.5,c,k,null,A).cx(s*.88,.55,2.26,.16,.2,.5,e,k,[0,-s*.1,0],A).cx(s*.58,.55,2.22,.14,.17,.42,e,k,[0,s*.32,0],A).cx(s*.9,.55,2.5,.1,.14,.12,fe,k,null,A)}
+  const T=[[0,.54,-.86,.3],[0,.8,-1.12,.28],[0,1.15,-1.27,.27],[0,1.52,-1.21,.25],[0,1.84,-1.0,.24],[0,2.02,-.7,.23]];T.forEach(([x,y,z,w],i)=>{m.cx(x,y,z,w,w*.95,w*1.15,i%2?e:c,7,null,A);const n=T[i+1];if(n)m.cx(x,(y+n[1])/2,(z+n[2])/2,w*.86,w*.86,w*.95,c,7,null,A)});m.cx(0,.46,-.72,.36,.3,.3,c,7,null,A);
+  m.cx(0,1.99,-.42,.27,.25,.3,U?c:B?'#efe9dc':'#6a3f1c',7,null,A).cx(0,1.83,-.24,.08,.24,.08,fe,7,[.75,0,0],A);
+  if(!lod)m.olhos(.15,.7,.86,.11,c);else for(const s of[-1,1])m.cx(s*.15,.7,.95,.16,.16,.04,'#ffffff',5,null,0).cx(s*.15,.7,.975,.08,.09,.03,'#15121c',5,null,0);
+  m.alt=2.15;m.passo=14;m.esp=3.6;return m.fim()},
+
+ // SURICATO (29/12, estudo: SANBI; Museu da Austrália Ocidental; Universidade de Cambridge): 1) EM PÉ nas patas de trás, de sentinela;
+ // 2) anéis pretos em volta dos olhos; 3) orelhinhas pequenas e escuras, rente à cabeça; 4) rabo fino com ponta escura, apoiado no chão;
+ // 5) corpo esguio cor de areia, focinho fino com nariz preto, listras escuras nas costas e as patinhas da frente penduradas no peito
+ suricato(o={},lod){const m=new Malha(),c=o.cor||'#d2b07c',e=o.cor2||'#9c7a50',b=o.barriga||'#eedcb4',K='#2b201a';
+  m.pivo(1,-.2,.3,.05).pivo(2,.2,.3,.05).pivo(5,0,1.6,.06).pivo(6,0,1.7,.42).pivo(7,0,.32,-.26).pivo(8,-.25,1.38,.15).pivo(9,.25,1.38,.15).pivo(10,0,2.12,.08);
+  for(const[k,s]of[[1,-1],[2,1]]){m.cx(s*.2,.06,.16,.2,.12,.42,e,k);if(!lod)for(const d of[-.06,.06])m.cx(s*.2+d,.05,.39,.04,.06,.07,K,k,null,0)}
+  for(const s of[-1,1])m.cx(s*.21,.32,-.02,.3,.46,.5,c);
+  for(const[y,w,d]of[[.42,.64,.56],[.64,.6,.52],[.86,.55,.48],[1.08,.49,.43],[1.29,.42,.38],[1.47,.35,.32]]){m.cx(0,y,0,w,.24,d,c).cx(0,y,0,w*.8,.24,d*1.1,c).cx(0,y,d*.5+.02,w*.68,.24,.05,b);if(!lod&&y<1.2)m.cx(0,y+.04,-d*.55,w*.72,.07,.04,e)}
+  for(const[k,s]of[[8,-1],[9,1]]){m.cx(s*.26,1.22,.22,.12,.3,.13,c,k,[-.45,0,0]).cx(s*.23,1.07,.35,.11,.1,.22,c,k).cx(s*.22,.99,.46,.11,.13,.1,e,k);if(!lod)for(const d of[-.03,.03])m.cx(s*.22+d,.92,.48,.03,.06,.03,K,k,null,0)}
+  m.cx(0,.26,-.42,.14,.13,.24,c,7).cx(0,.15,-.62,.12,.11,.24,c,7).cx(0,.09,-.84,.11,.1,.24,c,7).cx(0,.07,-1.04,.1,.09,.2,e,7).cx(0,.07,-1.2,.09,.09,.14,K,7);
+  m.cx(0,1.6,.06,.3,.22,.28,c,5);
+  m.cx(0,1.86,.08,.5,.38,.44,c,5).cx(0,1.86,.08,.42,.46,.38,c,5).cx(0,2.06,.04,.34,.06,.32,e,5);
+  m.cx(0,1.77,.36,.3,.24,.2,b,5).cx(0,1.74,.5,.2,.17,.12,b,5).cx(0,1.76,.585,.11,.09,.05,K,5,null,0).cx(0,1.66,.42,.18,.06,.2,'#d6be90',6);
+  for(const s of[-1,1]){m.cx(s*.13,1.9,.29,.25,.21,.05,K,5,[0,0,-s*.4]);m.cx(s*.26,1.94,.02,.08,.12,.11,K,5)}
+  if(!lod)m.olhos(.13,1.9,.33,.085,c);else for(const s of[-1,1])m.cx(s*.13,1.9,.33,.1,.1,.03,'#fff',5,null,0).cx(s*.13,1.9,.35,.05,.06,.03,'#0c0b10',5,null,0);
+  if(o.chapeu==='binoculo'){const G='#2f3a4a',F='#d84a3a';for(const s of[-1,1]){m.cx(s*.1,.8,.4,.14,.14,.24,G).cx(s*.1,.8,.525,.1,.1,.02,'#8fd8ff',0,null,0).cx(s*.17,1.18,.3,.03,.66,.03,F,0,[-.3,0,s*.12])}m.cx(0,.8,.38,.08,.07,.1,G).cx(0,1.53,.12,.36,.04,.06,F)}
+  m.alt=2.12;m.passo=11;m.esp=1.6;return m.fim()},
+
  formiga(o={},lod){const m=new Malha(),c=o.cor||'#7a2a1e',e=o.cor2||'#4c1712';
   m.pivo(5,0,.55,.45).pivo(6,0,.45,.9).pivo(11,0,.8,.8);[[1,-1,.25],[2,1,.25],[3,-1,-.25],[4,1,-.25]].forEach(([k,s,z])=>{m.pivo(k,s*.2,.5,z);m.cx(s*.42,.5,z,.5,.09,.09,e,k,[0,0,s*.35]).cx(s*.68,.28,z,.09,.6,.09,e,k)});
   m.cx(-.42,.45,0,.5,.09,.09,e,0,[0,0,-.35]).cx(.42,.45,0,.5,.09,.09,e,0,[0,0,.35]).cx(-.68,.25,0,.09,.5,.09,e).cx(.68,.25,0,.09,.5,.09,e);
@@ -181,7 +216,7 @@ const ELENCO={
  galinha:['ave',{}],pato:['pato',{}],pinguim:['pinguim',{africano:0,bico:'#f0912c'}],corvo:['ave',{cor:'#25232f',cor2:'#3a3648',crista:'#25232f',pe:'#444'}],
  leao:['quadrupede',{esp:'leao',cor:'#d9a45a',cor2:'#c48f48',barriga:'#ecd2a0',foc:'#f0d9ad',larg:1.05,comp:2.4,corpo:1.0,cab:1.05,pescoco:.3}],onca:['quadrupede',{esp:'onca',cor:'#dd9a3a',cor2:'#c98a34',barriga:'#f4ead6',foc:'#f4ead6',larg:1.2,comp:2.2,perna:.85,corpo:1.0,cab:1.08,pescoco:.2,pata:.36}],urso:['quadrupede',{esp:'urso',cor:'#7a4a2b',cor2:'#4a2c1a',patac:'#5f3820',foc:'#c79a6b',larg:1.55,comp:2.5,corpo:1.35,cab:1.2,perna:.85,pata:.5,pescoco:.1}],lobo:['quadrupede',{esp:'lobo',cor:'#8a8478',cor2:'#4b4844',barriga:'#d9d2c2',foc:'#efeade',patac:'#c9a672',larg:.78,comp:2.1,corpo:.85,perna:1.15,cab:.95,pata:.24,pescoco:.35}],
  elefante:['quadrupede',{esp:'elefante',cor:'#8d8780',cor2:'#77716b',larg:2.4,comp:3.6,perna:1.6,corpo:2.2,cab:1.8,olho:.12,pata:.78}],touro:['quadrupede',{esp:'touro',cor:'#2c2528',cor2:'#161114',foc:'#3a3135',larg:1.45,comp:2.8,corpo:1.45,cab:1.1,perna:.95,pata:.36,pescoco:.0,palp:'#1b1518'}],bode:['quadrupede',{esp:'bode',cor:'#b5673a',cor2:'#2a2320',patac:'#f0e8da',foc:'#f4ede0',barriga:'#f4ede0',larg:.85,comp:1.8,cab:.9,pata:.2,pescoco:.5,barba:'#efe6d6'}],bode_cachecol:['quadrupede',{esp:'bode',cor:'#e6dccb',cor2:'#4a4038',foc:'#f7f1e6',larg:.85,comp:1.8,cab:.9,pata:.2,pescoco:.5,barba:'#cfc3ae',cachecol:['#2f9a52','#f5c83a']}],preguica:['preguica',{}],preguica_oculos:['preguica',{oculos:'#ff5fa2'}],megaterio:['preguica',{gigante:1,cor:'#80654a',cor2:'#573f2b',rosto:'#d3b98f',mascara:'#3a281c',musgo:'#6f7a44'}],
- formiga:['formiga',{}],ovo:['ovo',{}],bolaneve:['bolaneve',{}],bloco:['bloco',{}],gelo:['gelo',{}],poca:['poca',{}],pinguim_africano:['pinguim',{chapeu:'boia'}],bomba:['bomba',{}],ovopodre:['ovo',{cor:'#c2c65e',cor2:'#6d8a22'}]
+ formiga:['formiga',{}],escorpiao:['escorpiao',{}],escorpiao_uv:['escorpiao',{uv:1}],escorpiao_bebe:['escorpiao',{bebe:1}],suricato:['suricato',{}],suricato_binoculo:['suricato',{chapeu:'binoculo'}],ovo:['ovo',{}],bolaneve:['bolaneve',{}],bloco:['bloco',{}],gelo:['gelo',{}],poca:['poca',{}],pinguim_africano:['pinguim',{chapeu:'boia'}],bomba:['bomba',{}],ovopodre:['ovo',{cor:'#c2c65e',cor2:'#6d8a22'}]
 };
 const _mc={};
 // nível: 0 = completo · 1 = simples (longe) · 2 = miniatura (muito longe) · 'multidao' = completo com olhos leves
