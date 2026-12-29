@@ -76,6 +76,7 @@ SUSTO = VIRA + 3.3                             # o bafo na sua cara
 PRETO = SUSTO + .6
 CARTA = [PRETO + .35 + k * .32 for k in range(3)]
 D = PRETO + FIM
+import os; YR, PR, FR, CXR, CZR = (float(x) for x in os.environ.get("REVEAL", "1.75 -.62 1.25 .15 .14").split())
 V_MAX = 11.5; VIA_PARA = 37.2   # o carro para com um poste do lado do passageiro
 
 
@@ -140,7 +141,7 @@ def par(t):
     elif t < VIRA:    # alívio: de volta para a rua parada
         u = su((t - APAGA - 1.0) / (VIRA - APAGA - 1.0)); q.update(yaw=mix(0, ESP[0] * .55, u) + .02 * r(3, .7), pitch=mix(-.06, ESP[1] * .6, u) + .01 * r(4, .9), fov=mix(1.08, .78, u))   # a vontade de olhar no retrovisor
     else:             # você vira para o banco do passageiro
-        u = su((t - VIRA) / 1.25); q.update(yaw=mix(ESP[0] * .55, 2.0, u) + .015 * r(3, 1.1), pitch=mix(ESP[1] * .6, -.52, u) + .008 * r(4, 1.4), fov=mix(.78, 1.15, u), cx=-.37 + .10 * u, cz=-.12 + .16 * u, cy=1.13 + .02 * u)
+        u = su((t - VIRA) / 1.25); q.update(yaw=mix(ESP[0] * .55, YR, u) + .015 * r(3, 1.1), pitch=mix(ESP[1] * .6, PR, u) + .008 * r(4, 1.4), fov=mix(.78, FR, u), cx=-.37 + CXR * u, cz=-.12 + CZR * u)
         q["cintoF"] = .55 * su((t - VIRA - .35) / .35) + .45 * su((t - VIRA - 1.15) / .3);   # o cinto puxa em dois trancos q["afundaF"] = .6 * su((t - VIRA - .1) / .3) + .4 * su((t - VIRA - 1.2) / .5)
         b = t - VIRA - 1.6; q["vapor"] = cl(b / .4) * (.55 + .45 * math.sin(b * 3.9 - 1.2)) if b > 0 else 0
         if t >= SUSTO:

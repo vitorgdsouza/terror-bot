@@ -53,13 +53,13 @@ static float cabeca(V p,float x0,float z0){return rbox(sub(p,v(x0,1.33f,z0-.43f)
 static float fita(V p,V a,V b,V nf){V pa=sub(p,a),ba=sub(b,a);float h=cl(dot(pa,ba)/dot(ba,ba),0,1);V c=sub(pa,mul(ba,h));V t=nor(ba);V n=nor(sub(nf,mul(t,dot(nf,t))));float cn=dot(c,n);float cw=len(sub(c,mul(n,cn)));float x=fabsf(cn)-.004f,y=cw-.021f;return len(v(mx(x,0),mx(y,0),0))+mn(mx(x,y),0)-.002f;}
 static float cinto(V p,V A,V B,V solto,float k,float corpo,float*fiv){
  V E=v(lerp(solto.x,B.x,k),lerp(solto.y,B.y,k),lerp(solto.z,B.z,k));
- V C=mul(add(A,E),.5f);C.z+=corpo*.42f*k;C.y+=corpo*.06f*k;C.x+=corpo*.02f*k; // contorna um tronco que não está lá
+ V C=mul(add(A,E),.5f);C.z+=corpo*.26f*k;C.y+=corpo*.08f*k;C.x+=corpo*.02f*k; // contorna um tronco que não está lá
  float d=1e9;V a=A;for(int i=1;i<=7;i++){float u=i/7.f;V b=add(add(mul(A,(1-u)*(1-u)),mul(C,2*u*(1-u))),mul(E,u*u));d=mn(d,fita(p,a,b,v(-.3f,.2f,1)));a=b;}
  *fiv=mn(rbox(sub(p,E),v(.025f,.035f,.012f),.006f),rbox(sub(p,v(B.x,B.y-.06f,B.z)),v(.022f,.06f,.02f),.008f));
  return d;}
 static float cintos(V p,float*fiv){float d,f1,f2;
  d=cinto(p,v(.71f,1.22f,-.40f),v(.13f,.62f,-.10f),v(.72f,.62f,-.40f),q.cintoF,q.afundaF,&f1);
- {V A=v(.13f,.62f,-.10f),B=v(.70f,.56f,-.08f);V C=mul(add(A,B),.5f);C.y+=.16f*q.afundaF*ss(.5f,1,q.cintoF);C.z+=.04f*q.afundaF;float c2=1e9;V a=A;for(int i=1;i<=5;i++){float u=i/5.f;V b=add(add(mul(A,(1-u)*(1-u)),mul(C,2*u*(1-u))),mul(B,u*u));c2=mn(c2,fita(p,a,b,v(0,1,.3f)));a=b;}if(q.cintoF>.5f)d=mn(d,c2);}
+ {V A=v(.13f,.62f,-.10f),B=v(.70f,.56f,-.08f);V C=mul(add(A,B),.5f);C.y+=.24f*q.afundaF*ss(.5f,1,q.cintoF);C.z+=.04f*q.afundaF;float c2=1e9;V a=A;for(int i=1;i<=5;i++){float u=i/5.f;V b=add(add(mul(A,(1-u)*(1-u)),mul(C,2*u*(1-u))),mul(B,u*u));c2=mn(c2,fita(p,a,b,v(0,1,.3f)));a=b;}if(q.cintoF>.5f)d=mn(d,c2);}
  d=mn(d,cinto(p,v(-.73f,1.20f,-1.27f),v(-.08f,.64f,-.95f),v(-.74f,.64f,-1.27f),q.cintoT,q.afundaT,&f2));
  *fiv=mn(f1,f2);return d;}
 static float viseira(V p,int*nota){ // gira em torno do eixo x, no alto do para-brisa
@@ -117,7 +117,7 @@ static V cor(V p,V n,int m,V*emi,float*esp){*emi=v(0,0,0);*esp=0;float zz=p.z+q.
  case M_TETO:{float s=.8f+.2f*fbm(p.x*20,p.z*20);return v(.36f*s,.34f*s,.31f*s);}
  case M_PISO:return v(.04f,.04f,.04f);
  case M_PAINEL:{float s=.85f+.15f*fbm(p.x*60,p.z*60);float dial=0;{float dx=p.x+.37f,dy=p.y-.86f;for(int k=-1;k<=1;k+=2){float ex=dx-k*.085f;float r=sqrtf(ex*ex+dy*dy);float an=atan2f(ex,-dy);if(p.z<.66f&&r<.048f&&r>.042f&&fabsf(an)>.8f)dial=1;float pa=k<0?2.2f:1.4f;V pd=v(sinf(pa),-cosf(pa),0);float al=ex*pd.x+dy*pd.y,pe=fabsf(ex*pd.y-dy*pd.x);if(p.z<.66f&&al>0&&al<.038f&&pe<.0025f)dial=1;}}*emi=v(.30f*dial,.16f*dial,.04f*dial);*esp=.15f;return v(.06f*s,.06f*s,.065f*s);}
- case M_BANCO:{float s=.8f+.2f*fbm(p.x*30+p.y*10,p.z*30+p.y*10);float cos_=(fabsf(fmodf(p.x+10,.11f)-.055f)<.004f)?.7f:1;return v(.20f*s*cos_,.19f*s*cos_,.20f*s*cos_);}
+ case M_BANCO:{float s=.8f+.2f*fbm(p.x*30+p.y*10,p.z*30+p.y*10);if(q.afundaF>0&&p.x>0&&p.z>-.6f){float g=expf(-((p.x-.37f)*(p.x-.37f)+(p.z+.17f)*(p.z+.17f))/.03f)*(p.y<.62f);float g2=expf(-((p.x-.37f)*(p.x-.37f)+(p.y-.88f)*(p.y-.88f))/.04f)*(p.y>.62f);s*=1-.55f*q.afundaF*(g+g2);}float cos_=(fabsf(fmodf(p.x+10,.11f)-.055f)<.004f)?.7f:1;return v(.20f*s*cos_,.19f*s*cos_,.20f*s*cos_);}
  case M_CINTO:{float s=.8f+.3f*ns(p.y*200,p.x*200+p.z*200);*esp=.2f;return v(.15f*s,.15f*s,.16f*s);}
  case M_FIVELA:*esp=1.4f;return v(.4f,.4f,.42f);
  case M_VOLANTE:*esp=.3f;return v(.05f,.05f,.05f);
