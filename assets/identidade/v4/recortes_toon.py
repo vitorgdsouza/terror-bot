@@ -28,6 +28,7 @@ OF = {
  "tiao_galho": (TI % "{ex:'malicia',faixa:1,sob:.3,umaSob:1,me:[-.40,1.02,-.12],md:[.50,.42,.42],pe:[-.36,.34,.56],pd:[.34,.06,.56],quad:.5,tor:-.22,lado:.22,cab:[.10,.15,-.22]}", [0, .8, 4.6], [0, .72, 0], .56),
  "camela": ("no([RY(.75)],()=>camela(1.3,{mastiga:1,cabY:-.35}))", [0, 1.7, 7.5], [.1, 1.85, 0], .62),
 }
+exec((Path(__file__).with_name("rodo") / "poses.py").read_text())  # elenco do longo "Rodo"
 PI = 3.14159
 # bicho: (nome, visual, giro, câmera e, c, fov, rot, des, esc, giro do corpo inteiro [rx,rz,y do centro], peças extras)
 LID = lambda k: {11: [1, k, 1]}
@@ -82,7 +83,7 @@ with sync_playwright() as pw:
             rota.fulfill(body=n, content_type="text/javascript")
         for f in ("motor", "direcao", "_tiao"): g.route(f"**/{f}.js*", troca)
         if modo in "pb" and any(not SO or k in SO for k in OF):
-            g.goto(f"file://{R}/oficina3d/index.html?cena=_tiao&w={N}&h={N}&ss=2"); g.wait_for_timeout(500); [g.add_script_tag(path=str(Path(__file__).with_name(x))) for x in ("garoto.js", "elenco_longo.js")]; assert not er, er
+            g.goto(f"file://{R}/oficina3d/index.html?cena=_tiao&w={N}&h={N}&ss=2"); g.wait_for_timeout(500); [g.add_script_tag(path=str(Path(__file__).parent / x)) for x in ("garoto.js", "elenco_longo.js", "rodo/elenco_rodo.js")]; assert not er, er
             for k, (cod, e, c, f) in OF.items():
                 if SO and k not in SO: continue
                 par.setdefault(k, {})[modo] = arr(img(g.evaluate("([cod,e,c,f])=>{g.clearRect(0,0,W,H);(0,eval)(cod);pintar({cam:{e,c,fov:f},noite:0,T:1});return saida.toDataURL('image/png')}", [cod, e, c, f])))
