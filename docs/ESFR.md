@@ -54,7 +54,7 @@
 - **Antes de pôr na fila, gere a thumb e olhe com Read.** Se ela não seguir este padrão, não entra na fila.
 - **Isso vale também para vídeo antigo que volta para a fila** (28/11: o Vênus voltou sem `thumb_arte` e saiu com o planeta sozinho; o Vitor reclamou). Molde que funciona (o asteroide raspando, 2,6 mil views): objeto gigante em perigo, você com medo, seta vermelha, UM número grande e um selo vermelho com o fato mais chocante.
 
-### Thumb do longo "desligar a gravidade" (28/12, 21h30): 2 opções esperando a escolha do Vitor
+### Thumb do longo "desligar a gravidade": o Vitor escolheu o CORREDOR (28/12, 21h18, "A primeira é boaa"); a quadra fica de reserva
 - `assets/identidade/v4/longo/`: corredor (garoto de cabeça para baixo, exploradora tentando alcançar a mão dele) e quadra (visto de cima, a escola olhando). Refazer: `recortes_toon.py pasta` e `thumb_longo.py pasta saida`.
 - **O garoto do fone (protagonista) é NEGRO** (Vitor, 28/12 às 21h15, corrigindo a primeira versão). Em `garoto.js` a pele já está certa; o penteado (crespo em twists) ainda é provisório até chegar o desenho aprovado do elenco. Nunca chutar a aparência de personagem que já existe: pedir a ficha.
 
