@@ -1800,3 +1800,10 @@
 ## 29/12 (11h40): conferência do agendamento (Publicador, manhã)
 - Sem isca na fila e nenhuma isca pendente em `data/aprovacoes.json`: a 11h47 de hoje ficou vazia. Não mandei outro tipo no lugar.
 - Avisei o Vitor por notificação; não repeti o Telegram (o aviso das faixas vazias já saiu às 08h55).
+
+## 29/12 (15h53): rodada de produção (Revisor + Publicador)
+- **Revisor:** nenhum render novo de terror desde as 07h23. `terror3d-render.yml`: o último continua sendo o run 52507482411 (O banco de trás, nº 125, já na fila). `refazer-video.yml`: só runs do outro canal (ESFR 117 e 118); não mexi. Os "renderizado" do registro já têm vídeo na fila ou postado, menos o nº 121 (Gata do quintal), reprovado em 27/12. O nº 29 (longo) segue "renderizando" só no registro.
+- **Vetos do Vitor:** nenhum (nada com status "refazer").
+- **Publicador:** nada novo passou, nada entrou na fila. O Olho mágico já saiu da fila (agendado para hoje 18h47). **Fila:** só Banco de trás (qua 30/12 18h47). **Vazias nos próximos 3 dias:** 11h47 de qua, qui e sex; 18h47 de qui 31/12 e sex 01/01. Nenhum roteiro "pendente" ou "aprovado" sem render, então não disparei nada. Não produzi no motor 2D (lei de 27/12).
+- **Mesa do Gerente:** sem mudança. **Telegram:** não repeti; o Vitor já foi avisado das faixas vazias hoje.
+- **Para a rodada das 07h23 de amanhã:** A babá eletrônica (qui 31/12 18h47, motor mais leve, clímax de outro tipo), o principal de sex 01/01 e o modelo de isca 3D curta para as 11h47.
