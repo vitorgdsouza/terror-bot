@@ -1796,3 +1796,7 @@
 - **Publicador:** nada novo passou, nada entrou na fila. **Fila:** Olho mágico (hoje 18h47) e Banco de trás (qua 30/12 18h47). **Vazias:** 11h47 de ter, qua e qui; qui 31/12 18h47. Nenhum roteiro "pendente" ou "aprovado" sem render, então não disparei nada. Não produzi no motor 2D (lei de 27/12).
 - **Mesa do Gerente:** sem mudança. **Telegram:** não repeti; o Vitor foi avisado das faixas vazias às 07h23.
 - **Para a rodada das 07h23 de amanhã:** seguem os pontos da manhã: A babá eletrônica (qui 31/12 18h47, motor mais leve, clímax de outro tipo) e o modelo de isca 3D curta para as 11h47.
+
+## 29/12 (11h40): conferência do agendamento (Publicador, manhã)
+- Sem isca na fila e nenhuma isca pendente em `data/aprovacoes.json`: a 11h47 de hoje ficou vazia. Não mandei outro tipo no lugar.
+- Avisei o Vitor por notificação; não repeti o Telegram (o aviso das faixas vazias já saiu às 08h55).
