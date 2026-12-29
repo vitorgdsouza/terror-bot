@@ -1,5 +1,5 @@
 {
- "proximo": 125,
+ "proximo": 126,
  "itens": [
   {
    "id": 1,
@@ -1984,6 +1984,22 @@
    "motivo": "",
    "criado": "2026-12-28 10:49",
    "decidido": "2026-12-28 10:50"
+  },
+  {
+   "id": 125,
+   "tipo": "video",
+   "agente": "Publicador",
+   "titulo": "O banco de trás: ele desce sozinho",
+   "arquivo": "terror3d/banco/roteiro.json",
+   "run_id": "52507482411",
+   "resumo": "Revisor (subagente, olhos de fora): PASSOU na refação 2. 37,7 s, filme 3D próprio (3º da lista do Vitor). Voz Enceladus/Gemini, notas 0,89–1,0 (o 0,89 é só a grafia 'click'). Carro de aplicativo às 4h, cânone da Corrida Noturna: o cinto de trás faz clique sozinho, aviso no para-sol ('não olhe no retrovisor, não pare o carro, ele desce sozinho'); o final quebra a última linha: ele desce do banco de trás para o banco do seu lado. Clímax sem rosto: o cinto se estica sozinho sobre o banco vazio e o bafo cobre a tela. Sem sangue, sem bicho, sem figura colada. Ressalvas: o cinto parece uma faixa rígida, o banco afundando quase não aparece e o retrovisor mostra pouco. Faixa: qua 30/12 18h47.",
+   "titulo_youtube": "O app disse que o passageiro embarcou... mas ninguém entrou no carro 🚗 #shorts",
+   "legenda": "4 da manhã. O app diz que o passageiro embarcou... mas ninguém entrou no carro. Aí o cinto de trás fez clique. O aviso no para-sol: não olhe no retrovisor, não pare o carro, ele desce sozinho. 🚗\n\nVocê teria parado o carro? 👇\n\nAnimação 3D original do Você Escaparia?. Voz criada com inteligência artificial. #terror #motoristadeaplicativo #analoghorror #voceescaparia #animacao3d #shorts",
+   "tipo_video": "protocolo",
+   "status": "pendente",
+   "motivo": "",
+   "criado": "2026-12-29 11:53",
+   "decidido": ""
   }
  ]
 }
