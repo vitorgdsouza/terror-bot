@@ -1,0 +1,26 @@
+name: Ouvir (tempo de cada palavra)
+# Reconhece a fala de um vídeo que está no histórico do git (em pedaços parte_*) e mostra no log palavra por palavra. Não grava nada.
+on:
+  workflow_dispatch:
+    inputs:
+      commit: { description: "commit com os pedaços parte_*", required: true }
+permissions:
+  contents: read
+jobs:
+  ouvir:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env: { COMMIT: "${{ github.event.inputs.commit }}" }
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: "${{ github.event.inputs.commit }}" }
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg && pip install -q "faster-whisper>=1.0"
+      - run: |
+          cat parte_* > v.mp4 && ffmpeg -v error -y -i v.mp4 -vn -ac 1 -ar 16000 a.wav
+          python - <<'P'
+          from faster_whisper import WhisperModel
+          m = WhisperModel("medium", device="cpu", compute_type="int8")
+          segs, _ = m.transcribe("a.wav", language="pt", word_timestamps=True, vad_filter=True, vad_parameters=dict(min_silence_duration_ms=300), condition_on_previous_text=False)
+          for s in segs:
+              print("PAL|" + " ".join(f"{w.word.strip()}@{w.start:.2f}-{w.end:.2f}" for w in s.words), flush=True)
+          P
