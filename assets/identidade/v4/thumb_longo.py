@@ -95,8 +95,22 @@ CENA.briga=()=>{
  maca(1000,640,.85);
 };
 CENA.briga_fim=()=>{grito('GRAVIDADE',1425,146,134,['#ffffff','#fff27a','#ffc21a'],'#1553e8',-.035);grito('ZERO',1128,318,158,['#ffffff','#ffffff','#ffd0d0'],'#e8152e',-.035);seta('M880 262C872 198 838 172 798 192',790,197,2.62,'#ffe13a')};
+// foco: 2 personagens e 1 relógio. Ele não percebeu que acabou o tempo; quem olha a thumb percebeu
+CENA.foco=()=>{
+ // fundo desfocado: só cor, luz e a cesta como pista de altura
+ const k=document.createElement('canvas');k.width=W;k.height=H;const G=g;g=k.getContext('2d');
+ g.fillStyle=lg(0,0,0,H,'#0b3fd0','#1b86ff','#6fd0ff');g.fillRect(0,0,W,H);nuv(220,820,1.5);nuv(1120,250,1.0);nuv(1700,560,1.5);pt([[-20,930],[W+20,880],[W+20,H+20],[-20,H+20]],'#ff8a2e');
+ g=G;g.save();g.filter='blur(16px)';g.drawImage(k,-30,-30,W+60,H+60);g.restore();
+ raios(620,380,40,420,2000,'rgba(255,255,255,.16)',4,.024);
+ g.fillStyle=rg(600,380,760,'rgba(190,245,255,.95)','rgba(120,215,255,.45)','rgba(120,215,255,0)');g.fillRect(0,0,W,H);g.fillStyle=rg(900,470,1300,'rgba(5,15,80,0)','rgba(5,15,80,0)','rgba(5,12,70,.72)');g.fillRect(0,0,W,H);
+ per('valentao_espera',1475,368,1130,{b:'#ffffff',bb:30});
+ for(const[y,rx,al]of[[720,430,.9],[764,330,.6],[802,230,.35]]){g.beginPath();g.ellipse(560,y,rx,24,0,0,7);g.lineWidth=13;g.strokeStyle=`rgba(255,255,255,${al})`;g.stroke()}
+ per('garoto_deita',585,34,670,{b:'#ffffff',bb:40});
+};
+CENA.foco_fim=()=>{const x=812,y=292;for(const[r,a]of[[178,.9],[222,.5],[266,.25]]){g.beginPath();g.arc(x,y,r,-1.25,.35);g.lineWidth=17;g.strokeStyle=`rgba(255,40,60,${a})`;g.lineCap='round';g.stroke()}relogio(x,y,.80,-.16,'01');
+ grito('GRAVIDADE',1470,150,122,['#ffffff','#fff27a','#ffc21a'],'#1238b8',-.03);grito('ZERO',1480,322,180,['#ffffff','#ffffff','#ffd0d0'],'#e8152e',-.03)};
 window.thumb=async(nome,im)=>{await document.fonts.load('40px AB');for(const k in im)if(!I[k]){const i=new Image;i.src=im[k];await i.decode();I[k]=i}const k=document.createElement('canvas');W=k.width=1920;H=k.height=1080;g=k.getContext('2d');g.imageSmoothingQuality='high';CENA[nome]();FIM[nome]();return k.toDataURL('image/png')};
-const FIM={briga:()=>CENA.briga_fim(),corredor(){relogio(196,186,1.02,-.14,'03');},quadra(){relogio(345,300,1.35,-.12,'03')}};
+const FIM={foco:()=>CENA.foco_fim(),briga:()=>CENA.briga_fim(),corredor(){relogio(196,186,1.02,-.14,'03');},quadra(){relogio(345,300,1.35,-.12,'03')}};
 """
 im = {p.stem: "data:image/png;base64," + base64.b64encode(p.read_bytes()).decode() for p in D.glob("*.png")}
 f = base64.b64encode((R / "assets/fontes/ArchivoBlack-Regular.ttf").read_bytes()).decode()
