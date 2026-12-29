@@ -1,0 +1,386 @@
+{
+ "n1": {
+  "personagem": "narrador",
+  "texto": "Quatro da manhã. O aplicativo diz que o passageiro embarcou.",
+  "ouvido": "4 da manhã, o aplicativo diz que o passageiro embarcou,",
+  "nota": 0.92,
+  "palavras": [
+   {
+    "t": "4",
+    "i": 0.0,
+    "f": 0.58
+   },
+   {
+    "t": "da",
+    "i": 0.58,
+    "f": 0.82
+   },
+   {
+    "t": "manhã,",
+    "i": 0.82,
+    "f": 1.16
+   },
+   {
+    "t": "o",
+    "i": 1.72,
+    "f": 2.42
+   },
+   {
+    "t": "aplicativo",
+    "i": 2.42,
+    "f": 2.94
+   },
+   {
+    "t": "diz",
+    "i": 2.94,
+    "f": 3.22
+   },
+   {
+    "t": "que",
+    "i": 3.22,
+    "f": 3.38
+   },
+   {
+    "t": "o",
+    "i": 3.38,
+    "f": 3.46
+   },
+   {
+    "t": "passageiro",
+    "i": 3.46,
+    "f": 3.88
+   },
+   {
+    "t": "embarcou,",
+    "i": 3.88,
+    "f": 4.4
+   }
+  ]
+ },
+ "n2": {
+  "personagem": "narrador",
+  "texto": "Mas ninguém entrou no carro.",
+  "ouvido": "mas ninguém entrou no carro.",
+  "nota": 1.0,
+  "palavras": [
+   {
+    "t": "mas",
+    "i": 1.24,
+    "f": 1.96
+   },
+   {
+    "t": "ninguém",
+    "i": 1.96,
+    "f": 2.3
+   },
+   {
+    "t": "entrou",
+    "i": 2.3,
+    "f": 2.66
+   },
+   {
+    "t": "no",
+    "i": 2.66,
+    "f": 2.78
+   },
+   {
+    "t": "carro.",
+    "i": 2.78,
+    "f": 3.12
+   }
+  ]
+ },
+ "n3": {
+  "personagem": "narrador",
+  "texto": "Aí, o cinto de trás fez clique.",
+  "ouvido": "Aí o cinto de trás fez click.",
+  "nota": 0.89,
+  "palavras": [
+   {
+    "t": "Aí",
+    "i": 1.75,
+    "f": 2.47
+   },
+   {
+    "t": "o",
+    "i": 2.47,
+    "f": 2.65
+   },
+   {
+    "t": "cinto",
+    "i": 2.65,
+    "f": 2.87
+   },
+   {
+    "t": "de",
+    "i": 2.87,
+    "f": 3.05
+   },
+   {
+    "t": "trás",
+    "i": 3.05,
+    "f": 3.29
+   },
+   {
+    "t": "fez",
+    "i": 3.29,
+    "f": 3.59
+   },
+   {
+    "t": "click.",
+    "i": 3.59,
+    "f": 4.03
+   }
+  ]
+ },
+ "n4": {
+  "personagem": "narrador",
+  "texto": "No para-sol, o aviso do antigo dono.",
+  "ouvido": "No parasol, o aviso do antigo dono.",
+  "nota": 1.0,
+  "palavras": [
+   {
+    "t": "No",
+    "i": 1.67,
+    "f": 2.39
+   },
+   {
+    "t": "parasol,",
+    "i": 2.39,
+    "f": 2.97
+   },
+   {
+    "t": "o",
+    "i": 3.33,
+    "f": 3.37
+   },
+   {
+    "t": "aviso",
+    "i": 3.37,
+    "f": 3.67
+   },
+   {
+    "t": "do",
+    "i": 3.67,
+    "f": 3.83
+   },
+   {
+    "t": "antigo",
+    "i": 3.83,
+    "f": 4.15
+   },
+   {
+    "t": "dono.",
+    "i": 4.15,
+    "f": 4.57
+   }
+  ]
+ },
+ "n5": {
+  "personagem": "narrador",
+  "texto": "Você não olha. Você só dirige.",
+  "ouvido": "Você não olha, você só dirige.",
+  "nota": 1.0,
+  "palavras": [
+   {
+    "t": "Você",
+    "i": 1.62,
+    "f": 2.34
+   },
+   {
+    "t": "não",
+    "i": 2.34,
+    "f": 2.56
+   },
+   {
+    "t": "olha,",
+    "i": 2.56,
+    "f": 2.82
+   },
+   {
+    "t": "você",
+    "i": 3.84,
+    "f": 4.28
+   },
+   {
+    "t": "só",
+    "i": 4.28,
+    "f": 4.54
+   },
+   {
+    "t": "dirige.",
+    "i": 4.54,
+    "f": 4.96
+   }
+  ]
+ },
+ "n6": {
+  "personagem": "narrador",
+  "texto": "Até o celular avisar: corrida finalizada. E você para o carro.",
+  "ouvido": "Até o celular avisar. Corrida finalizada. E você para o carro.",
+  "nota": 1.0,
+  "palavras": [
+   {
+    "t": "Até",
+    "i": 1.9,
+    "f": 2.6
+   },
+   {
+    "t": "o",
+    "i": 2.6,
+    "f": 2.78
+   },
+   {
+    "t": "celular",
+    "i": 2.78,
+    "f": 3.1
+   },
+   {
+    "t": "avisar.",
+    "i": 3.1,
+    "f": 3.68
+   },
+   {
+    "t": "Corrida",
+    "i": 5.2,
+    "f": 5.9
+   },
+   {
+    "t": "finalizada.",
+    "i": 5.9,
+    "f": 6.6
+   },
+   {
+    "t": "E",
+    "i": 7.98,
+    "f": 8.58
+   },
+   {
+    "t": "você",
+    "i": 8.58,
+    "f": 8.74
+   },
+   {
+    "t": "para",
+    "i": 8.74,
+    "f": 9.02
+   },
+   {
+    "t": "o",
+    "i": 9.02,
+    "f": 9.18
+   },
+   {
+    "t": "carro.",
+    "i": 9.18,
+    "f": 9.42
+   }
+  ]
+ },
+ "n7": {
+  "personagem": "narrador",
+  "texto": "A porta de trás abre e fecha. A luz do cinto apaga.",
+  "ouvido": "A porta de trás abre e fecha. A luz do cinto apaga.",
+  "nota": 1.0,
+  "palavras": [
+   {
+    "t": "A",
+    "i": 1.95,
+    "f": 2.65
+   },
+   {
+    "t": "porta",
+    "i": 2.65,
+    "f": 2.89
+   },
+   {
+    "t": "de",
+    "i": 2.89,
+    "f": 3.11
+   },
+   {
+    "t": "trás",
+    "i": 3.11,
+    "f": 3.33
+   },
+   {
+    "t": "abre",
+    "i": 3.33,
+    "f": 3.81
+   },
+   {
+    "t": "e",
+    "i": 3.81,
+    "f": 3.95
+   },
+   {
+    "t": "fecha.",
+    "i": 3.95,
+    "f": 4.39
+   },
+   {
+    "t": "A",
+    "i": 5.85,
+    "f": 6.07
+   },
+   {
+    "t": "luz",
+    "i": 6.07,
+    "f": 6.25
+   },
+   {
+    "t": "do",
+    "i": 6.25,
+    "f": 6.47
+   },
+   {
+    "t": "cinto",
+    "i": 6.47,
+    "f": 6.73
+   },
+   {
+    "t": "apaga.",
+    "i": 6.73,
+    "f": 7.11
+   }
+  ]
+ },
+ "n8": {
+  "personagem": "narrador",
+  "texto": "Ele desceu. Do banco de trás.",
+  "ouvido": "Ele desceu do banco de trás.",
+  "nota": 1.0,
+  "palavras": [
+   {
+    "t": "Ele",
+    "i": 0.0,
+    "f": 0.58
+   },
+   {
+    "t": "desceu",
+    "i": 0.58,
+    "f": 1.38
+   },
+   {
+    "t": "do",
+    "i": 1.38,
+    "f": 2.32
+   },
+   {
+    "t": "banco",
+    "i": 2.32,
+    "f": 2.68
+   },
+   {
+    "t": "de",
+    "i": 2.68,
+    "f": 2.94
+   },
+   {
+    "t": "trás.",
+    "i": 2.94,
+    "f": 3.26
+   }
+  ]
+ }
+}
