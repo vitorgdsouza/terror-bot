@@ -56,7 +56,7 @@
 
 ### Thumb do longo "desligar a gravidade" (28/12, 21h30): 2 opções esperando a escolha do Vitor
 - `assets/identidade/v4/longo/`: corredor (garoto de cabeça para baixo, exploradora tentando alcançar a mão dele) e quadra (visto de cima, a escola olhando). Refazer: `recortes_toon.py pasta` e `thumb_longo.py pasta saida`.
-- O garoto do fone em `garoto.js` é PROVISÓRIO: trocar rosto e cabelo pelo desenho aprovado do elenco antes de publicar.
+- **O garoto do fone (protagonista) é NEGRO** (Vitor, 28/12 às 21h15, corrigindo a primeira versão). Em `garoto.js` a pele já está certa; o penteado (crespo em twists) ainda é provisório até chegar o desenho aprovado do elenco. Nunca chutar a aparência de personagem que já existe: pedir a ficha.
 
 ## Plataformas (Vitor, 28/11)
 - **Só YouTube, tudo por agendamento na API.** O Vitor largou o TikTok e **não posta nada à mão**. Nunca mande vídeo no Telegram para ele postar; se o agendamento falhar, o item fica na fila, registra no diário e avisa.

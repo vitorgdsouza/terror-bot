@@ -32,7 +32,7 @@ CENA.corredor=()=>{const vx=1110,vy=470; // ponto de fuga
  raios(vx,vy,56,330,1700,'rgba(255,255,255,.30)',5,.011);g.fillStyle=rg(vx,vy,1200,'rgba(255,250,210,.35)','rgba(255,240,200,0)','rgba(40,10,90,.42)');g.fillRect(0,0,W,H);
  // coisas dele voando
  mochila(1640,300,1.55,.5);livro(1560,700,1.25,-.5,'#4a7bff','#9bb4ff');livro(500,170,1.0,.35,'#38c172','#9bdcb5');lapis(1790,560,1.1,-.7,'#ffd21f');lapis(700,150,.9,.6,'#ff7ab0');maca(1330,120,1.05);folha(1800,860,1.5,.5);folha(110,560,1.2,-.4);folha(660,360,.9,.7);folha(1480,960,1.1,-.6);
- per('garoto_ponta',1085,-232,1190,{b:'#fffbe0',bb:60,r:2.94});
+ per('garoto_ponta',1085,-215,1240,{b:'#fffbe0',bb:60,r:2.94});
  per('expl_puxa',528,378,1120,{b:'#fffbe0',bb:34});
 };
 CENA.quadra=()=>{ // vista de cima: ele lá no alto, a escola inteira olhando
