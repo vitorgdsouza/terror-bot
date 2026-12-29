@@ -24,7 +24,7 @@ CENA.corredor=()=>{const vx=1110,vy=470; // ponto de fuga
  // piso xadrez
  for(let i=0;i<ks.length-1;i++)for(let j=0;j<8;j++)if((i+j)%2){const a=j/8*W,b=(j+1)/8*W;pt([q(a,H,ks[i]),q(b,H,ks[i]),q(b,H,ks[i+1]),q(a,H,ks[i+1])],'rgba(200,90,40,.28)')}
  // armários dos dois lados
- for(const[X,c1,c2]of[[0,'#2fb6d9','#1f97c4'],[W,'#2a9fd6','#1b7fb8']])for(let i=0;i<ks.length-1;i++){const a=ks[i],b=ks[i+1],y0=H*.14,y1=H*.90;for(let h=0;h<2;h++){const ya=y0+(y1-y0)*h/2,yb=y0+(y1-y0)*(h+1)/2;pt([q(X,ya,a),q(X,ya,b),q(X,yb,b),q(X,yb,a)],(i+h)%2?c1:c2,Math.max(3,10*a));for(let s=0;s<3;s++){const m=a+(b-a)*.28,n=a+(b-a)*.72,y=ya+(yb-ya)*(.16+s*.07);pt([q(X,y,m),q(X,y,n)],null,Math.max(2,8*a))}const m=a+(b-a)*.82,p=q(X,ya+(yb-ya)*.55,m);bola(p[0],p[1],11*a,LN);bola(p[0],p[1],7*a,'#ffe9a8')}}
+ for(const[X,c1,c2]of[[0,'#4fc29f','#38a585'],[W,'#45b492','#2f9676']])for(let i=0;i<ks.length-1;i++){const a=ks[i],b=ks[i+1],y0=H*.14,y1=H*.90;for(let h=0;h<2;h++){const ya=y0+(y1-y0)*h/2,yb=y0+(y1-y0)*(h+1)/2;pt([q(X,ya,a),q(X,ya,b),q(X,yb,b),q(X,yb,a)],(i+h)%2?c1:c2,Math.max(3,10*a));for(let s=0;s<3;s++){const m=a+(b-a)*.28,n=a+(b-a)*.72,y=ya+(yb-ya)*(.16+s*.07);pt([q(X,y,m),q(X,y,n)],null,Math.max(2,8*a))}const m=a+(b-a)*.82,p=q(X,ya+(yb-ya)*.55,m);bola(p[0],p[1],11*a,LN);bola(p[0],p[1],7*a,'#ffc93c')}}
  // lâmpadas
  for(let i=0;i<ks.length-1;i+=2){pt([q(W*.38,0,ks[i]*.97),q(W*.62,0,ks[i]*.97),q(W*.62,0,ks[i+1]),q(W*.38,0,ks[i+1])],'#fffbe0',Math.max(3,9*ks[i]))}
  // porta clara ao fundo
@@ -33,7 +33,7 @@ CENA.corredor=()=>{const vx=1110,vy=470; // ponto de fuga
  // coisas dele voando
  mochila(1640,300,1.55,.5);livro(1560,700,1.25,-.5,'#4a7bff','#9bb4ff');livro(500,170,1.0,.35,'#38c172','#9bdcb5');lapis(1790,560,1.1,-.7,'#ffd21f');lapis(700,150,.9,.6,'#ff7ab0');maca(1330,120,1.05);folha(1800,860,1.5,.5);folha(110,560,1.2,-.4);folha(660,360,.9,.7);folha(1480,960,1.1,-.6);
  per('garoto_ponta',1085,-215,1240,{b:'#fffbe0',bb:60,r:2.94});
- per('expl_puxa',528,378,1120,{b:'#fffbe0',bb:34});
+ per('expl_puxa',492,408,1120,{b:'#fffbe0',bb:34});
 };
 CENA.quadra=()=>{ // vista de cima: ele lá no alto, a escola inteira olhando
  const cx=960,cy=600;g.fillStyle=rg(cx,cy,1150,'#ffe9a8','#ffd27a','#e8a04a','#8a4a4a');g.fillRect(0,0,W,H);for(let i=-3;i<16;i++)pt([[i*150,0],[i*150+6,0],[cx+(i*150-cx)*.72+4,H],[cx+(i*150-cx)*.72,H]],'rgba(120,50,20,.35)');

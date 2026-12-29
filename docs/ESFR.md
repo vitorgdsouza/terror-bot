@@ -56,7 +56,8 @@
 
 ### Thumb do longo "desligar a gravidade": o Vitor escolheu o CORREDOR (28/12, 21h18, "A primeira é boaa"); a quadra fica de reserva
 - `assets/identidade/v4/longo/`: corredor (garoto de cabeça para baixo, exploradora tentando alcançar a mão dele) e quadra (visto de cima, a escola olhando). Refazer: `recortes_toon.py pasta` e `thumb_longo.py pasta saida`.
-- **O garoto do fone (protagonista) é NEGRO, com fone VERDE e moletom laranja** (Vitor, 28/12 às 21h15, corrigindo a primeira versão). Em `garoto.js` a pele já está certa; o penteado (crespo em twists) ainda é provisório até chegar o desenho aprovado do elenco. Nunca chutar a aparência de personagem que já existe: pedir a ficha.
+- **Ficha aprovada do elenco do longo:** `assets/identidade/v4/longo/ficha_elenco_aprovada.png` (mandada pelo Vitor em 28/12, 21h22). Olhar SEMPRE antes de desenhar alguém do longo. Garoto do fone: negro, black power redondo, fone turquesa por cima do cabelo, moletom laranja com raio, bermuda azul, meia e tênis brancos (`garoto.js`). Exploradora do longo: sem capacete, tiara coral com luzinha amarela (`exploradoraLongo`). Escola: armários verdes com maçaneta amarela.
+- Nunca chutar a aparência de personagem que já existe: pedir a ficha.
 
 ## Plataformas (Vitor, 28/11)
 - **Só YouTube, tudo por agendamento na API.** O Vitor largou o TikTok e **não posta nada à mão**. Nunca mande vídeo no Telegram para ele postar; se o agendamento falhar, o item fica na fila, registra no diário e avisa.
