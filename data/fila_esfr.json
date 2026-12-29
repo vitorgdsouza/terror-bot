@@ -30,18 +30,6 @@
    "adicionado": "2026-12-28 15:10",
    "aprovado": true,
    "obs": "Construção em 3D (estilo da sorveteria aprovada). Substitui a versão 2D do banho (esfr_113), que foi para a reserva. Espera o ok do Vitor. 29/12 09h, Vitor: 'Quero aprovar o touro e o banho na Antártida'."
-  },
-  {
-   "run_id": "52180168175",
-   "roteiro": "canal3/roteiros/macaco_tiao.json",
-   "titulo": "O chimpanzé que ficou em 3º na eleição do Rio",
-   "titulo_youtube": "Um CHIMPANZÉ ficou em 3º LUGAR na ELEIÇÃO 🐵🗳️ #shorts",
-   "legenda": "Um chimpanzé ficou em TERCEIRO na eleição pra prefeito do Rio. E o nome dele nem estava na cédula. 🐵🗳️\n\nVocê votaria no Tião? SIM ou NÃO? 👇\n\n🔬 É real:\n• Em 1988, o chimpanzé Tião, do zoológico do Rio, ficou em 3º entre 12 candidatos a prefeito, com pouco mais de 400 mil votos. (Guinness World Records)\n• A candidatura foi uma sátira de humoristas da época. Ele não era candidato registrado, e os votos escritos à mão foram anulados.\n• O número de votos é uma estimativa divulgada na época.\n• O prefeito atingido na inauguração da jaula foi o do começo dos anos 80, antes da eleição. (Diário do Rio)\n\nAnimação original em 3D, com personagens nossos. #historia #curiosidades #brasil #rio #animacao #shorts #ese",
-   "tipo": "historia",
-   "adicionado": "2026-12-27 20:15",
-   "nao_antes": "2026-12-29T15:00",
-   "aprovado": true,
-   "obs": "27/12 20h06, Vitor: 'O do tiao eu gostei, está aprovado'."
   }
  ],
  "postados": [
@@ -1192,6 +1180,19 @@
    "nao_antes": "2026-12-29T15:00",
    "obs": "27/12 15h54, Vitor: 'deixa esse do touro pro próximo dia' (29/12). Falta o ok dele ao vídeo. 29/12 09h, Vitor: 'Quero aprovar o touro e o banho na Antártida'.",
    "postado_em": "2026-12-29 15:17"
+  },
+  {
+   "run_id": "52180168175",
+   "roteiro": "canal3/roteiros/macaco_tiao.json",
+   "titulo": "O chimpanzé que ficou em 3º na eleição do Rio",
+   "titulo_youtube": "Um CHIMPANZÉ ficou em 3º LUGAR na ELEIÇÃO 🐵🗳️ #shorts",
+   "legenda": "Um chimpanzé ficou em TERCEIRO na eleição pra prefeito do Rio. E o nome dele nem estava na cédula. 🐵🗳️\n\nVocê votaria no Tião? SIM ou NÃO? 👇\n\n🔬 É real:\n• Em 1988, o chimpanzé Tião, do zoológico do Rio, ficou em 3º entre 12 candidatos a prefeito, com pouco mais de 400 mil votos. (Guinness World Records)\n• A candidatura foi uma sátira de humoristas da época. Ele não era candidato registrado, e os votos escritos à mão foram anulados.\n• O número de votos é uma estimativa divulgada na época.\n• O prefeito atingido na inauguração da jaula foi o do começo dos anos 80, antes da eleição. (Diário do Rio)\n\nAnimação original em 3D, com personagens nossos. #historia #curiosidades #brasil #rio #animacao #shorts #ese",
+   "tipo": "historia",
+   "adicionado": "2026-12-27 20:15",
+   "nao_antes": "2026-12-29T15:00",
+   "aprovado": true,
+   "obs": "27/12 20h06, Vitor: 'O do tiao eu gostei, está aprovado'.",
+   "postado_em": "2026-12-29 19:17"
   }
  ],
  "reserva": [
