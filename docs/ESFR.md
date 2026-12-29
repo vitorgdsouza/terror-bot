@@ -47,6 +47,8 @@
 - **Uma ideia por vídeo.** Hipóteses múltiplas viram uma série, com um vídeo para cada uma.
 
 ## Padrão de thumb (Vitor, 26/11: "fora dos padrões")
+- **LEI NOVA (Vitor, 28/12 às 21h05, "Quero sim"): toda thumb nova do canal sai no traço da identidade nova** (contorno grosso, sombra em 2 tons, o mesmo da foto e do banner). Como fazer: poses em `assets/identidade/v4/recortes_toon.py`, cena em `assets/identidade/v4/thumbs_toon.py`, sai em `assets/batalha/thumbs/<thumb_arte>.jpg`. Modelos no ar: `sorveteria_3d` e `macaco_tiao`. Fórmula: um personagem grande com emoção forte, um segundo elemento engraçado, fundo com raios, título em 2 linhas (branco e amarelo) entre y 215 e 520, porque a grade corta 150 px em cima e embaixo.
+- **Vídeo LONGO: a thumb é a peça mais caprichada do canal** (Vitor: "vamos depositar todos nossos limites para fazer algo incrivelmente"). 16:9, arte única no nível do banner, com 2 ou 3 opções para o Vitor escolher antes de publicar.
 - **Todo roteiro precisa de `thumb_arte` própria** em `src/thumb_esfr.py`, com o desenho do assunto: Terra realista, céu estrelado e o objeto em perigo. As artes que existem são buraco, terra_parada, lua_some, asteroide, fossa, supernova, pulo, fermi, megatsunami, bussola e sinal. Se o assunto pedir, crie uma nova. Nunca use só o quadro do vídeo.
 - **`thumb_texto`** começa com "E SE..." ou é a pergunta do gancho, em 2 linhas (branco e depois amarelo).
 - **Antes de pôr na fila, gere a thumb e olhe com Read.** Se ela não seguir este padrão, não entra na fila.
