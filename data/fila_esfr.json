@@ -21,17 +21,6 @@
    "aprovado": false
   },
   {
-   "run_id": "52309632376",
-   "roteiro": "roteiros/esfr/esfr_116_banho_antartida_3d.json",
-   "titulo": "E se você tomasse um banho quente na Antártida?",
-   "titulo_youtube": "E se você tomasse um BANHO QUENTE na ANTÁRTIDA? 🚿🐧 #shorts",
-   "legenda": "Banho quente na Antártida dá trabalho: a água congela no caminho, um balde de neve vira um fundinho de água, e quem manda na banheira é um pinguim. 🚿🐧🧊\n\nE você: encarava os 2 minutos ou NEM ENTRAVA? 👇\n\n🔬 É real:\n• Na Estação do Polo Sul, a água vem de um poço derretido dentro do gelo (o \"Rodwell\"): o calor que sobra dos geradores esquenta água, que é bombeada lá para baixo e derrete o gelo, formando uma bolsa de água. (Laboratório Lawrence Berkeley, \"Water at the South Pole\"; brr.fyi)\n• No verão, quem mora na Estação do Polo Sul tem direito a dois banhos de dois minutos por semana. (Guia do Programa Antártico dos EUA, citado por brr.fyi, \"Showering at the South Pole\")\n• O pinguim-de-adélia faz o ninho com pedrinhas e vive na costa da Antártida, onde a terra fica livre de gelo. (Australian Museum; BirdLife Australia)\n\n⚠️ É uma animação! Gerador, combustível, eletricidade e escavação de verdade só com profissional.\n\n#antartida #polosul #pinguim #banho #engenharia #curiosidades #animacao #shorts #ese",
-   "tipo": "historia",
-   "adicionado": "2026-12-28 15:10",
-   "aprovado": true,
-   "obs": "Construção em 3D (estilo da sorveteria aprovada). Substitui a versão 2D do banho (esfr_113), que foi para a reserva. Espera o ok do Vitor. 29/12 09h, Vitor: 'Quero aprovar o touro e o banho na Antártida'."
-  },
-  {
    "run_id": "52541513658",
    "roteiro": "roteiros/esfr/esfr_118_barco_garrafa_3d.json",
    "titulo": "E se você atravessasse o mar num barco de garrafa PET?",
@@ -1204,6 +1193,18 @@
    "aprovado": true,
    "obs": "27/12 20h06, Vitor: 'O do tiao eu gostei, está aprovado'.",
    "postado_em": "2026-12-29 19:17"
+  },
+  {
+   "run_id": "52309632376",
+   "roteiro": "roteiros/esfr/esfr_116_banho_antartida_3d.json",
+   "titulo": "E se você tomasse um banho quente na Antártida?",
+   "titulo_youtube": "E se você tomasse um BANHO QUENTE na ANTÁRTIDA? 🚿🐧 #shorts",
+   "legenda": "Banho quente na Antártida dá trabalho: a água congela no caminho, um balde de neve vira um fundinho de água, e quem manda na banheira é um pinguim. 🚿🐧🧊\n\nE você: encarava os 2 minutos ou NEM ENTRAVA? 👇\n\n🔬 É real:\n• Na Estação do Polo Sul, a água vem de um poço derretido dentro do gelo (o \"Rodwell\"): o calor que sobra dos geradores esquenta água, que é bombeada lá para baixo e derrete o gelo, formando uma bolsa de água. (Laboratório Lawrence Berkeley, \"Water at the South Pole\"; brr.fyi)\n• No verão, quem mora na Estação do Polo Sul tem direito a dois banhos de dois minutos por semana. (Guia do Programa Antártico dos EUA, citado por brr.fyi, \"Showering at the South Pole\")\n• O pinguim-de-adélia faz o ninho com pedrinhas e vive na costa da Antártida, onde a terra fica livre de gelo. (Australian Museum; BirdLife Australia)\n\n⚠️ É uma animação! Gerador, combustível, eletricidade e escavação de verdade só com profissional.\n\n#antartida #polosul #pinguim #banho #engenharia #curiosidades #animacao #shorts #ese",
+   "tipo": "historia",
+   "adicionado": "2026-12-28 15:10",
+   "aprovado": true,
+   "obs": "Construção em 3D (estilo da sorveteria aprovada). Substitui a versão 2D do banho (esfr_113), que foi para a reserva. Espera o ok do Vitor. 29/12 09h, Vitor: 'Quero aprovar o touro e o banho na Antártida'.",
+   "postado_em": "2026-12-29 23:17"
   }
  ],
  "reserva": [

@@ -1,0 +1,216 @@
+{
+ "id": "Tvx_AF6Vgk4",
+ "publicar_em": "2026-12-29T23:17:00Z",
+ "canal": "esfr",
+ "roteiro": {
+  "formato": "oficina3d",
+  "cena_js": "banho_antartida3d",
+  "tipo": "oficina",
+  "serie": "E Se Você Construísse?",
+  "canal": "esfr",
+  "voz": "Puck",
+  "clima": "construtor",
+  "ritmo": 1.12,
+  "tomadas": 3,
+  "trilha_estilo": "oficina",
+  "titulo": "E se você tomasse um banho quente na Antártida?",
+  "titulo_youtube": "E se você tomasse um BANHO QUENTE na ANTÁRTIDA? 🚿🐧 #shorts",
+  "thumb_arte": "banho_antartida_3d",
+  "thumb_texto": "BANHO QUENTE NA|ANTÁRTIDA?",
+  "thumb_evento": "congela",
+  "thumb_mais": 0.9,
+  "legenda_post": "Banho quente na Antártida dá trabalho: a água congela no caminho, um balde de neve vira um fundinho de água, e quem manda na banheira é um pinguim. 🚿🐧🧊\n\nE você: encarava os 2 minutos ou NEM ENTRAVA? 👇\n\n🔬 É real:\n• Na Estação do Polo Sul, a água vem de um poço derretido dentro do gelo (o \"Rodwell\"): o calor que sobra dos geradores esquenta água, que é bombeada lá para baixo e derrete o gelo, formando uma bolsa de água. (Laboratório Lawrence Berkeley, \"Water at the South Pole\"; brr.fyi)\n• No verão, quem mora na Estação do Polo Sul tem direito a dois banhos de dois minutos por semana. (Guia do Programa Antártico dos EUA, citado por brr.fyi, \"Showering at the South Pole\")\n• O pinguim-de-adélia faz o ninho com pedrinhas e vive na costa da Antártida, onde a terra fica livre de gelo. (Australian Museum; BirdLife Australia)\n\n⚠️ É uma animação! Gerador, combustível, eletricidade e escavação de verdade só com profissional.\n\n#antartida #polosul #pinguim #banho #engenharia #curiosidades #animacao #shorts #ese",
+  "eventos": {
+   "ini": [
+    0,
+    0
+   ],
+   "liga": [
+    0,
+    "quente",
+    0
+   ],
+   "congela": [
+    1,
+    "congela",
+    -0.2
+   ],
+   "balde": [
+    2,
+    "balde",
+    -0.3
+   ],
+   "fundinho": [
+    3,
+    "fundinho",
+    -0.3
+   ],
+   "cava": [
+    4,
+    "cava",
+    -0.2
+   ],
+   "gerador": [
+    5,
+    "calor",
+    -0.25
+   ],
+   "real": [
+    6,
+    "real",
+    -0.3
+   ],
+   "bomba": [
+    6,
+    "derretido",
+    0
+   ],
+   "banho": [
+    7,
+    "banho",
+    -0.3
+   ],
+   "pinguim": [
+    8,
+    "pinguim",
+    -0.3
+   ],
+   "ninho": [
+    9,
+    "ninho",
+    -0.3
+   ]
+  },
+  "sons": [
+   {
+    "som": "vento",
+    "ev": "ini",
+    "vol": 0.5
+   },
+   {
+    "som": "chuva",
+    "ev": "liga",
+    "vol": 0.45
+   },
+   {
+    "som": "racha",
+    "ev": "congela",
+    "vol": 0.9
+   },
+   {
+    "som": "tijolos",
+    "ev": "balde",
+    "vol": 0.4
+   },
+   {
+    "som": "pop",
+    "ev": "fundinho",
+    "vol": 0.6
+   },
+   {
+    "som": "tijolos",
+    "ev": "cava",
+    "vol": 0.7
+   },
+   {
+    "som": "bolhas",
+    "ev": "gerador",
+    "vol": 0.5
+   },
+   {
+    "som": "sino",
+    "ev": "real",
+    "vol": 0.4
+   },
+   {
+    "som": "chuva",
+    "ev": "banho",
+    "vol": 0.5
+   },
+   {
+    "som": "tique",
+    "ev": "banho",
+    "vol": 0.4
+   },
+   {
+    "som": "pancada",
+    "ev": "pinguim",
+    "vol": 0.5
+   },
+   {
+    "som": "risada",
+    "ev": "ninho",
+    "vol": 0.6
+   }
+  ],
+  "cenas": [
+   {
+    "narracao": "E se você tomasse um banho quente na Antártida?"
+   },
+   {
+    "narracao": "Só que a água congela no meio do caminho!"
+   },
+   {
+    "narracao": "Então você enche um balde de neve..."
+   },
+   {
+    "narracao": "e sobra só um fundinho de água!"
+   },
+   {
+    "narracao": "Então você cava um poço no gelo..."
+   },
+   {
+    "narracao": "e manda o calor do gerador lá pra baixo."
+   },
+   {
+    "narracao": "É real: no Polo Sul, a base tira a água de um poço assim, derretido no gelo."
+   },
+   {
+    "narracao": "Banho quente! Mas lá, no verão, é só 2 minutos, 2 vezes por semana."
+   },
+   {
+    "narracao": "Só que um pinguim começa a roubar as pedras da sua banheira..."
+   },
+   {
+    "narracao": "e faz ninho na sua banheira quentinha!",
+    "pausa_extra": 1.6
+   }
+  ],
+  "fortes": [
+   "banho",
+   "quente",
+   "antártida",
+   "congela",
+   "balde",
+   "fundinho",
+   "cava",
+   "gelo",
+   "gerador",
+   "real",
+   "polo",
+   "sul",
+   "poço",
+   "2",
+   "minutos",
+   "semana",
+   "pinguim",
+   "pedras",
+   "ninho",
+   "quentinha"
+  ],
+  "thumb_cam": {
+   "e": [
+    3.7,
+    2.1,
+    8.6
+   ],
+   "c": [
+    3.0,
+    1.55,
+    0.4
+   ],
+   "fov": 0.5
+  }
+ },
+ "thumb_reaplicada": false
+}
