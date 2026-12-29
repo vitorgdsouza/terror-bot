@@ -30,6 +30,17 @@
    "adicionado": "2026-12-28 15:10",
    "aprovado": true,
    "obs": "Construção em 3D (estilo da sorveteria aprovada). Substitui a versão 2D do banho (esfr_113), que foi para a reserva. Espera o ok do Vitor. 29/12 09h, Vitor: 'Quero aprovar o touro e o banho na Antártida'."
+  },
+  {
+   "run_id": "52541513658",
+   "roteiro": "roteiros/esfr/esfr_118_barco_garrafa_3d.json",
+   "titulo": "E se você atravessasse o mar num barco de garrafa PET?",
+   "titulo_youtube": "E se você fizesse um BARCO de GARRAFA PET? 🍾⛵ #shorts",
+   "legenda": "Barco de garrafa PET: as garrafas fogem, a jangada afunda, e no fim quem manda no barco é uma gaivota. 🍾⛵🐦\n\nE você: remo novo ou virava BABÁ DE GAIVOTA? 👇\n\n🔬 É real:\n• Em 2010, o Plastiki, um catamarã que boiava com 12.500 garrafas PET, saiu de São Francisco e chegou a Sydney, na Austrália, depois de 128 dias no Oceano Pacífico. (National Geographic; NBC News)\n• Uma garrafa de 2 litros fechada empurra para cima uns 2 kg (o peso da água que ela tira do lugar: é o princípio de Arquimedes). 60 garrafas seguram uns 120 kg.\n• A gaivota-prateada tem bico amarelo com uma mancha vermelha perto da ponta. O filhote bica essa mancha para pedir comida, e bica até qualquer coisa comprida e amarela com mancha vermelha. (Niko Tinbergen, Prêmio Nobel de 1973; Audubon; The Wildlife Trusts)\n\n⚠️ É uma animação! Não entre no mar num barco caseiro: barco de verdade precisa de projeto, colete salva-vidas e alguém que saiba navegar.\n\n#garrafapet #barco #gaivota #reciclagem #engenharia #curiosidades #animacao #shorts #ese",
+   "tipo": "oficina",
+   "adicionado": "2026-12-29 13:40",
+   "aprovado": false,
+   "obs": "Construção 3D nova (praia e mar em corte, gaivota e filhotes). Espera o ok do Vitor. Sugestão de faixa: qua 30/12 16h17."
   }
  ],
  "postados": [
