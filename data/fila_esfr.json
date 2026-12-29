@@ -21,18 +21,6 @@
    "aprovado": false
   },
   {
-   "run_id": "52111717096",
-   "roteiro": "roteiros/esfr/esfr_112_touros_pato.json",
-   "titulo": "E se 30 mil touros cercassem um pato?",
-   "titulo_youtube": "30 MIL TOUROS vs 1 PATO de capa vermelha 🐂🦆 Quem vence? #shorts",
-   "legenda": "30 mil touros. 1 pato de capa vermelha. 24 horas. 🐂🦆\n\nO Bené aceita reforço: 👍 curtida = 1 pato, 💬 comentário = 2, 🔔 inscrição = 10. O placar da parte 2 usa os números de verdade deste vídeo!\n\nQual é o plano? Manda nos comentários 👇 O mais curtido acontece na PARTE 2. E o touro de capa: DEIXA ou NÃO DEIXA ele entrar no time?\n\n🔬 É real:\n• Touro não enxerga o vermelho: como quase todo mamífero, ele tem só 2 tipos de cone no olho (a gente tem 3), e a capa vermelha parece cinza-amarelada pra ele. O que provoca é a capa balançando. (Dr. Christopher Baird, West Texas A&M University; Live Science)\n• Pato dorme com um olho aberto: uma metade do cérebro dorme e a outra fica acordada. Num estudo com patos-reais dormindo em fila, os das pontas deixavam o olho de fora aberto em 86% do tempo. (Niels Rattenborg e colegas, 1999; Alaska Science Forum, Universidade do Alasca; Scientific American)\n\nAnimação original feita em 3D. Nenhum bicho se machuca nesta batalha. #touro #pato #batalha #animacao #curiosidades #shorts #ese",
-   "tipo": "historia",
-   "adicionado": "2026-12-27 10:45",
-   "aprovado": true,
-   "nao_antes": "2026-12-29T15:00",
-   "obs": "27/12 15h54, Vitor: 'deixa esse do touro pro próximo dia' (29/12). Falta o ok dele ao vídeo. 29/12 09h, Vitor: 'Quero aprovar o touro e o banho na Antártida'."
-  },
-  {
    "run_id": "52309632376",
    "roteiro": "roteiros/esfr/esfr_116_banho_antartida_3d.json",
    "titulo": "E se você tomasse um banho quente na Antártida?",
@@ -1191,6 +1179,19 @@
    "aprovado": true,
    "obs": "28/12 13h17, Vitor respondeu 'Boa' à pergunta 'Posso postar hoje às 16h17?' (v3 equilibrada).",
    "postado_em": "2026-12-28 19:17"
+  },
+  {
+   "run_id": "52111717096",
+   "roteiro": "roteiros/esfr/esfr_112_touros_pato.json",
+   "titulo": "E se 30 mil touros cercassem um pato?",
+   "titulo_youtube": "30 MIL TOUROS vs 1 PATO de capa vermelha 🐂🦆 Quem vence? #shorts",
+   "legenda": "30 mil touros. 1 pato de capa vermelha. 24 horas. 🐂🦆\n\nO Bené aceita reforço: 👍 curtida = 1 pato, 💬 comentário = 2, 🔔 inscrição = 10. O placar da parte 2 usa os números de verdade deste vídeo!\n\nQual é o plano? Manda nos comentários 👇 O mais curtido acontece na PARTE 2. E o touro de capa: DEIXA ou NÃO DEIXA ele entrar no time?\n\n🔬 É real:\n• Touro não enxerga o vermelho: como quase todo mamífero, ele tem só 2 tipos de cone no olho (a gente tem 3), e a capa vermelha parece cinza-amarelada pra ele. O que provoca é a capa balançando. (Dr. Christopher Baird, West Texas A&M University; Live Science)\n• Pato dorme com um olho aberto: uma metade do cérebro dorme e a outra fica acordada. Num estudo com patos-reais dormindo em fila, os das pontas deixavam o olho de fora aberto em 86% do tempo. (Niels Rattenborg e colegas, 1999; Alaska Science Forum, Universidade do Alasca; Scientific American)\n\nAnimação original feita em 3D. Nenhum bicho se machuca nesta batalha. #touro #pato #batalha #animacao #curiosidades #shorts #ese",
+   "tipo": "historia",
+   "adicionado": "2026-12-27 10:45",
+   "aprovado": true,
+   "nao_antes": "2026-12-29T15:00",
+   "obs": "27/12 15h54, Vitor: 'deixa esse do touro pro próximo dia' (29/12). Falta o ok dele ao vídeo. 29/12 09h, Vitor: 'Quero aprovar o touro e o banho na Antártida'.",
+   "postado_em": "2026-12-29 15:17"
   }
  ],
  "reserva": [
