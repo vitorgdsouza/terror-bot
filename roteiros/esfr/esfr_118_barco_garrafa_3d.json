@@ -1,0 +1,217 @@
+{
+ "formato": "oficina3d",
+ "cena_js": "barco_garrafa",
+ "tipo": "oficina",
+ "serie": "E Se Você Construísse?",
+ "canal": "esfr",
+ "voz": "Puck",
+ "clima": "construtor",
+ "ritmo": 1.12,
+ "tomadas": 3,
+ "trilha_estilo": "oficina",
+ "titulo": "E se você atravessasse o mar num barco de garrafa PET?",
+ "titulo_youtube": "E se você fizesse um BARCO de GARRAFA PET? 🍾⛵ #shorts",
+ "thumb_arte": "barco_garrafa_3d",
+ "thumb_texto": "BARCO DE|GARRAFA PET?",
+ "thumb_evento": "seis",
+ "thumb_mais": 2.2,
+ "legenda_post": "Barco de garrafa PET: as garrafas fogem, a jangada afunda, e no fim quem manda no barco é uma gaivota. 🍾⛵🐦\n\nE você: remo novo ou virava BABÁ DE GAIVOTA? 👇\n\n🔬 É real:\n• Em 2010, o Plastiki, um catamarã que boiava com 12.500 garrafas PET, saiu de São Francisco e chegou a Sydney, na Austrália, depois de 128 dias no Oceano Pacífico. (National Geographic; NBC News)\n• Uma garrafa de 2 litros fechada empurra para cima uns 2 kg (o peso da água que ela tira do lugar: é o princípio de Arquimedes). 60 garrafas seguram uns 120 kg.\n• A gaivota-prateada tem bico amarelo com uma mancha vermelha perto da ponta. O filhote bica essa mancha para pedir comida, e bica até qualquer coisa comprida e amarela com mancha vermelha. (Niko Tinbergen, Prêmio Nobel de 1973; Audubon; The Wildlife Trusts)\n\n⚠️ É uma animação! Não entre no mar num barco caseiro: barco de verdade precisa de projeto, colete salva-vidas e alguém que saiba navegar.\n\n#garrafapet #barco #gaivota #reciclagem #engenharia #curiosidades #animacao #shorts #ese",
+ "eventos": {
+  "ini": [
+   0,
+   0
+  ],
+  "espalha": [
+   1,
+   "boiando",
+   -0.2
+  ],
+  "rede": [
+   2,
+   "rede",
+   -0.3
+  ],
+  "afunda": [
+   3,
+   "pula",
+   -0.1
+  ],
+  "seis": [
+   4,
+   "60",
+   -0.2
+  ],
+  "real": [
+   5,
+   "real",
+   -0.3
+  ],
+  "parado": [
+   6,
+   "anda",
+   -0.2
+  ],
+  "vela": [
+   6,
+   "vela",
+   -0.3
+  ],
+  "gaivota": [
+   7,
+   "gaivota",
+   -0.3
+  ],
+  "rouba": [
+   7,
+   "sanduíche",
+   -0.4
+  ],
+  "remo": [
+   8,
+   "remo",
+   -0.3
+  ],
+  "filhotes": [
+   8,
+   "filhote",
+   -0.2
+  ],
+  "baba": [
+   9,
+   "babá",
+   -0.3
+  ]
+ },
+ "sons": [
+  {
+   "som": "vento",
+   "ev": "ini",
+   "vol": 0.5
+  },
+  {
+   "som": "bolhas",
+   "ev": "espalha",
+   "vol": 0.5
+  },
+  {
+   "som": "pop",
+   "ev": "rede",
+   "vol": 0.5
+  },
+  {
+   "som": "pancada",
+   "ev": "afunda",
+   "vol": 0.6
+  },
+  {
+   "som": "bolhas",
+   "ev": "afunda",
+   "vol": 0.5
+  },
+  {
+   "som": "tijolos",
+   "ev": "seis",
+   "vol": 0.5
+  },
+  {
+   "som": "sino",
+   "ev": "real",
+   "vol": 0.4
+  },
+  {
+   "som": "vento",
+   "ev": "vela",
+   "vol": 0.5
+  },
+  {
+   "som": "pop",
+   "ev": "gaivota",
+   "vol": 0.5
+  },
+  {
+   "som": "pancada",
+   "ev": "rouba",
+   "vol": 0.5
+  },
+  {
+   "som": "tique",
+   "ev": "filhotes",
+   "vol": 0.5
+  },
+  {
+   "som": "risada",
+   "ev": "baba",
+   "vol": 0.6
+  }
+ ],
+ "cenas": [
+  {
+   "narracao": "E se você atravessasse o mar num barco de garrafa PET?"
+  },
+  {
+   "narracao": "Só que as garrafas saem boiando, cada uma pra um lado!"
+  },
+  {
+   "narracao": "Então você amarra tudo numa rede..."
+  },
+  {
+   "narracao": "pula em cima, e afunda!"
+  },
+  {
+   "narracao": "Cada garrafa de 2 litros segura só uns 2 quilos. Então você põe 60!"
+  },
+  {
+   "narracao": "É real: em 2010, um barco de 12.500 garrafas cruzou o Pacífico em 128 dias."
+  },
+  {
+   "narracao": "Só que ele não anda. Então você faz uma vela de lona."
+  },
+  {
+   "narracao": "Aí pousa uma gaivota... e leva o seu sanduíche!"
+  },
+  {
+   "narracao": "E o remo amarelo de ponta vermelha? Filhote de gaivota bica a mancha vermelha do bico da mãe pra pedir comida."
+  },
+  {
+   "narracao": "Remo novo... ou virou babá de gaivota?",
+   "pausa_extra": 1.6
+  }
+ ],
+ "fortes": [
+  "barco",
+  "garrafa",
+  "pet",
+  "boiando",
+  "rede",
+  "afunda",
+  "2",
+  "litros",
+  "quilos",
+  "60",
+  "real",
+  "2010",
+  "12.500",
+  "pacífico",
+  "128",
+  "vela",
+  "gaivota",
+  "sanduíche",
+  "remo",
+  "vermelha",
+  "filhote",
+  "babá"
+ ],
+ "thumb_cam": {
+  "e": [
+   0.9,
+   1.7,
+   9.2
+  ],
+  "c": [
+   0.6,
+   0.9,
+   0.8
+  ],
+  "fov": 0.56
+ }
+}
