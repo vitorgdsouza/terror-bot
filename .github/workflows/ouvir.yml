@@ -18,9 +18,11 @@ jobs:
       - run: |
           cat parte_* > v.mp4 && ffmpeg -v error -y -i v.mp4 -vn -ac 1 -ar 16000 a.wav
           python - <<'P'
+          import wave, numpy as np
           from faster_whisper import WhisperModel
+          w0 = wave.open("a.wav"); som = np.frombuffer(w0.readframes(w0.getnframes()), np.int16).astype(np.float32) / 32768
           m = WhisperModel("medium", device="cpu", compute_type="int8")
-          segs, _ = m.transcribe("a.wav", language="pt", word_timestamps=True, vad_filter=True, vad_parameters=dict(min_silence_duration_ms=300), condition_on_previous_text=False)
+          segs, _ = m.transcribe(som, language="pt", word_timestamps=True, vad_filter=True, vad_parameters=dict(min_silence_duration_ms=300), condition_on_previous_text=False)
           for s in segs:
               print("PAL|" + " ".join(f"{w.word.strip()}@{w.start:.2f}-{w.end:.2f}" for w in s.words), flush=True)
           P
