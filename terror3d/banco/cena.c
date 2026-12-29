@@ -43,9 +43,9 @@ static float vidro(V p){float e=1e9;
  return e;}
 static float banco(V p,float x0,float z0,float afunda,float lx){ // assento + encosto + apoio de cabeça (lx: largura)
  V c=sub(p,v(x0,.50f,z0));float d=rbox(c,v(lx,.075f,.25f),.05f);
- if(afunda>0){float g=expf(-((c.x)*(c.x)+(c.z+.02f)*(c.z+.02f))/.025f);d+=afunda*.075f*g*ss(-.02f,.07f,c.y);}
+ if(afunda>0){float g=expf(-((c.x)*(c.x)+(c.z+.02f)*(c.z+.02f))/.025f);d+=afunda*.15f*g*ss(-.02f,.07f,c.y);}
  V e=sub(p,v(x0,.90f,z0-.30f));float ca=cosf(.16f),sa=sinf(.16f);e=v(e.x,e.y*ca-e.z*sa,e.y*sa+e.z*ca);float b=rbox(e,v(lx,.34f,.07f),.05f);
- if(afunda>0){float g=expf(-((e.x)*(e.x)+(e.y+.02f)*(e.y+.02f))/.035f);b+=afunda*.05f*g*ss(-.06f,.07f,-e.z);}
+ if(afunda>0){float g=expf(-((e.x)*(e.x)+(e.y+.02f)*(e.y+.02f))/.035f);b+=afunda*.10f*g*ss(-.06f,.07f,-e.z);}
  d=mn(d,b);
  return d;}
 static float cabeca(V p,float x0,float z0){return rbox(sub(p,v(x0,1.33f,z0-.43f)),v(.12f,.09f,.055f),.045f);}
@@ -53,13 +53,13 @@ static float cabeca(V p,float x0,float z0){return rbox(sub(p,v(x0,1.33f,z0-.43f)
 static float fita(V p,V a,V b,V nf){V pa=sub(p,a),ba=sub(b,a);float h=cl(dot(pa,ba)/dot(ba,ba),0,1);V c=sub(pa,mul(ba,h));V t=nor(ba);V n=nor(sub(nf,mul(t,dot(nf,t))));float cn=dot(c,n);float cw=len(sub(c,mul(n,cn)));float x=fabsf(cn)-.004f,y=cw-.021f;return len(v(mx(x,0),mx(y,0),0))+mn(mx(x,y),0)-.002f;}
 static float cinto(V p,V A,V B,V solto,float k,float corpo,float*fiv){
  V E=v(lerp(solto.x,B.x,k),lerp(solto.y,B.y,k),lerp(solto.z,B.z,k));
- V C=mul(add(A,E),.5f);C.z+=corpo*.19f*k;C.y+=corpo*.02f;
+ V C=mul(add(A,E),.5f);C.z+=corpo*.42f*k;C.y+=corpo*.06f*k;C.x+=corpo*.02f*k; // contorna um tronco que não está lá
  float d=1e9;V a=A;for(int i=1;i<=7;i++){float u=i/7.f;V b=add(add(mul(A,(1-u)*(1-u)),mul(C,2*u*(1-u))),mul(E,u*u));d=mn(d,fita(p,a,b,v(-.3f,.2f,1)));a=b;}
  *fiv=mn(rbox(sub(p,E),v(.025f,.035f,.012f),.006f),rbox(sub(p,v(B.x,B.y-.06f,B.z)),v(.022f,.06f,.02f),.008f));
  return d;}
 static float cintos(V p,float*fiv){float d,f1,f2;
  d=cinto(p,v(.71f,1.22f,-.40f),v(.13f,.62f,-.10f),v(.72f,.62f,-.40f),q.cintoF,q.afundaF,&f1);
- {V A=v(.13f,.62f,-.10f),B=v(.70f,.56f,-.08f);V C=mul(add(A,B),.5f);C.y+=.13f*q.afundaF*q.cintoF;C.z+=.04f*q.afundaF;float c2=1e9;V a=A;for(int i=1;i<=5;i++){float u=i/5.f;V b=add(add(mul(A,(1-u)*(1-u)),mul(C,2*u*(1-u))),mul(B,u*u));c2=mn(c2,fita(p,a,b,v(0,1,.3f)));a=b;}if(q.cintoF>.98f)d=mn(d,c2);}
+ {V A=v(.13f,.62f,-.10f),B=v(.70f,.56f,-.08f);V C=mul(add(A,B),.5f);C.y+=.16f*q.afundaF*ss(.5f,1,q.cintoF);C.z+=.04f*q.afundaF;float c2=1e9;V a=A;for(int i=1;i<=5;i++){float u=i/5.f;V b=add(add(mul(A,(1-u)*(1-u)),mul(C,2*u*(1-u))),mul(B,u*u));c2=mn(c2,fita(p,a,b,v(0,1,.3f)));a=b;}if(q.cintoF>.5f)d=mn(d,c2);}
  d=mn(d,cinto(p,v(-.73f,1.20f,-1.27f),v(-.08f,.64f,-.95f),v(-.74f,.64f,-1.27f),q.cintoT,q.afundaT,&f2));
  *fiv=mn(f1,f2);return d;}
 static float viseira(V p,int*nota){ // gira em torno do eixo x, no alto do para-brisa
@@ -74,7 +74,7 @@ static float mapa(V p,int*m){float d=casca(p),e;*m=M_LATARIA;
   {V c=sub(p,v(0,.78f,.88f));e=rbox(c,v(.80f,.18f,.24f),.04f);e=mn(e,rbox(sub(p,v(-.37f,.94f,.70f)),v(.22f,.04f,.08f),.03f));e=mn(e,rbox(sub(p,v(0,.62f,.40f)),v(.12f,.10f,.30f),.03f));if(e<d){d=e;*m=M_PAINEL;}}
   // volante
   {V W=v(-.37f,.87f,.47f),n=nor(v(0,.42f,-.91f));V c=sub(p,W);float h=dot(c,n);float r=len(sub(c,mul(n,h)));e=sqrtf((r-.17f)*(r-.17f)+h*h)-.018f;
-   e=mn(e,len(sub(p,W))-.055f);for(int k=0;k<3;k++){float an=-1.5708f+k*2.0944f;V dir=add(mul(v(1,0,0),cosf(an)),mul(nor(crs(n,v(1,0,0))),sinf(an)));if(k==0)continue;e=mn(e,cap(p,W,add(W,mul(dir,.16f)),.016f));}
+   e=mn(e,len(sub(p,W))-.035f);for(int k=0;k<3;k++){float an=-1.5708f+k*2.0944f;V dir=add(mul(v(1,0,0),cosf(an)),mul(nor(crs(n,v(1,0,0))),sinf(an)));if(k==0)continue;e=mn(e,cap(p,W,add(W,mul(dir,.16f)),.016f));}
    e=mn(e,cap(p,W,v(-.37f,.83f,.66f),.03f));if(e<d){d=e;*m=M_VOLANTE;}}
   // bancos
   e=banco(p,-.37f,-.15f,0,.22f);if(e<d){d=e;*m=M_BANCO;} e=banco(p,.37f,-.15f,q.afundaF,.22f);if(e<d){d=e;*m=M_BANCO;}
@@ -90,7 +90,7 @@ static float mapa(V p,int*m){float d=casca(p),e;*m=M_LATARIA;
   e=rbox(sub(p,v(.37f,1.387f,.25f)),v(.165f,.009f,.088f),.006f);if(e<d){d=e;*m=M_VISEIRA;} // a do passageiro, sempre levantada
   // celular no suporte e o painel dos cintos
   {V c=sub(p,v(-.19f,1.035f,.655f));float a=.35f;V l=v(c.x,c.y*cosf(a)-c.z*sinf(a),c.y*sinf(a)+c.z*cosf(a));e=rbox(l,v(.040f,.076f,.005f),.004f);if(e<d){d=e;*m=(l.z<-.0035f&&fabsf(l.x)<.035f&&fabsf(l.y)<.07f)?M_TELA:M_CEL;}
-   e=cap(p,v(-.19f,1.00f,.67f),v(-.19f,.965f,.70f),.01f);if(e<d){d=e;*m=M_PLAST;}}
+   e=cap(p,v(-.19f,.955f,.675f),v(-.19f,.93f,.705f),.01f);if(e<d){d=e;*m=M_PLAST;}}
   {V c=sub(p,v(.10f,.855f,.626f));float a=.12f;V l=v(c.x,c.y*cosf(a)-c.z*sinf(a),c.y*sinf(a)+c.z*cosf(a));e=box(l,v(.085f,.055f,.004f));if(e<d){d=e;*m=M_DISPLAY;}}
  }else{ // a rua
   float zz=p.z+q.via;
@@ -116,7 +116,7 @@ static V cor(V p,V n,int m,V*emi,float*esp){*emi=v(0,0,0);*esp=0;float zz=p.z+q.
  case M_LATARIA:return v(.05f,.05f,.055f);
  case M_TETO:{float s=.8f+.2f*fbm(p.x*20,p.z*20);return v(.36f*s,.34f*s,.31f*s);}
  case M_PISO:return v(.04f,.04f,.04f);
- case M_PAINEL:{float s=.85f+.15f*fbm(p.x*60,p.z*60);float dial=0;{float dx=p.x+.37f,dy=p.y-.86f;for(int k=-1;k<=1;k+=2){float r=sqrtf((dx-k*.07f)*(dx-k*.07f)+dy*dy);if(p.z<.66f&&r<.055f&&r>.045f)dial=1;}}*emi=v(.05f*dial,.25f*dial,.35f*dial);*esp=.15f;return v(.06f*s,.06f*s,.065f*s);}
+ case M_PAINEL:{float s=.85f+.15f*fbm(p.x*60,p.z*60);float dial=0;{float dx=p.x+.37f,dy=p.y-.86f;for(int k=-1;k<=1;k+=2){float ex=dx-k*.085f;float r=sqrtf(ex*ex+dy*dy);float an=atan2f(ex,-dy);if(p.z<.66f&&r<.048f&&r>.042f&&fabsf(an)>.8f)dial=1;float pa=k<0?2.2f:1.4f;V pd=v(sinf(pa),-cosf(pa),0);float al=ex*pd.x+dy*pd.y,pe=fabsf(ex*pd.y-dy*pd.x);if(p.z<.66f&&al>0&&al<.038f&&pe<.0025f)dial=1;}}*emi=v(.30f*dial,.16f*dial,.04f*dial);*esp=.15f;return v(.06f*s,.06f*s,.065f*s);}
  case M_BANCO:{float s=.8f+.2f*fbm(p.x*30+p.y*10,p.z*30+p.y*10);float cos_=(fabsf(fmodf(p.x+10,.11f)-.055f)<.004f)?.7f:1;return v(.20f*s*cos_,.19f*s*cos_,.20f*s*cos_);}
  case M_CINTO:{float s=.8f+.3f*ns(p.y*200,p.x*200+p.z*200);*esp=.2f;return v(.15f*s,.15f*s,.16f*s);}
  case M_FIVELA:*esp=1.4f;return v(.4f,.4f,.42f);
@@ -139,7 +139,7 @@ static V luz(V p,V n,V vd,V al,float esp,int sombras){V r=v(0,0,0);
  if(dentro){ADD(v(-.19f,1.02f,.60f),v(.6f,.72f,1),.020f*q.telaLuz,0)
   if(q.luzTras>.5f||q.luzFrente>.5f){ADD(v(.10f,.86f,.60f),v(1,.1f,.06f),.010f,0)}
   ADD(v(-.37f,.86f,.62f),v(.2f,.6f,.9f),.006f,0)
-  ADD(v(-.1f,1.30f,-1.15f),v(.5f,.58f,.8f),.10f*q.poste+.02f,0) // a vigia de trás
+  ADD(v(-.1f,1.30f,-1.15f),v(.5f,.58f,.8f),.26f*q.poste+.04f,0) // a vigia de trás
   ADD(v(.15f,1.36f,-.55f),v(.45f,.55f,.8f),.22f*q.poste+.04f,0) // brilho da cidade entrando pelos vidros
   if(q.luzTeto>0){ADD(v(0,1.37f,-.35f),v(1,.85f,.62f),.75f*q.luzTeto,1)}}
  return r;}
@@ -166,6 +166,6 @@ int main(int c,char**a){int W=atoi(a[1]),H=atoi(a[2]);FILE*f=fopen(a[3],"rb");if
   float cr=cosf(q.roll),sr=sinf(q.roll);V R2=add(mul(R,cr),mul(U,sr)),U2=sub(mul(U,cr),mul(R,sr));V o=v(q.cx,q.cy,q.cz);float k=tanf(q.fov*.5f);
   #pragma omp parallel for schedule(dynamic,4)
   for(int j=0;j<H;j++)for(int i=0;i<W;i++){float u=(2*(i+.5f)-W)/H*k,w=(H-2*(j+.5f))/H*k;V d=nor(add(F,add(mul(R2,u),mul(U2,w))));V s=cena(o,d,i,j);float vg=1-.55f*powf((u*u+w*w)/(k*k*1.3f),1.2f);
-   if(q.bafo>0){float uu=(i+.5f)/W-.5f,ww=(j+.5f)/H-.55f;float r=sqrtf(uu*uu*2.2f+ww*ww);float fz=cl(q.bafo*(1.25f-r*1.1f)+.25f*(fbm(i*.04f,j*.04f)-.5f),0,1);V fog=v(.20f,.17f,.14f);s=add(mul(s,1-.9f*fz),mul(fog,fz*(.6f+.4f*q.poste)));}
+   if(q.bafo>0){float uu=(i+.5f)/W-.5f,ww=(j+.5f)/H-.55f;float r=sqrtf(uu*uu*2.2f+ww*ww);float nz=fbm(i*.035f+q.t*3,j*.035f)*.6f+fbm(i*.11f,j*.11f-q.t*2)*.4f;float fz=cl(q.bafo*(1.15f-r*1.2f)*(.55f+.9f*nz)-.1f,0,.88f);V fog=v(.20f,.17f,.14f);s=add(mul(s,1-.85f*fz),mul(fog,fz*(.6f+.4f*q.poste)));}
    float g=(h3(i,j,(int)(q.t*24))-.5f)*q.grao;float*pp=&s.x;for(int z=0;z<3;z++){float y=pp[z]*vg*1.6f;y=y*(2.51f*y+.03f)/(y*(2.43f*y+.59f)+.14f);y=powf(cl(y,0,1),.4545f)+g;b[(j*W+i)*3+z]=(unsigned char)(cl(y,0,1)*255);}}
   fwrite(b,1,W*H*3,stdout);fflush(stdout);}}

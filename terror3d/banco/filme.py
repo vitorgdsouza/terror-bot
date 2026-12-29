@@ -8,7 +8,7 @@ from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 P = Path(__file__).resolve().parent; R = P.parent; SR = 44100; FPS = 24; W, H = 360, 640
 F = json.loads((P / "falas.json").read_text()); V = P / "voz"; TJ = json.loads((V / "tempos.json").read_text()) if (V / "tempos.json").exists() else {}
-PAUSA = dict(n1=.75, n2=.55, n3=1.25, n4=.75, n5=2.1, n6=1.0, n7=.9, n8=1.1); RIT = 1.03; FIM = 2.0
+PAUSA = dict(n1=.3, n2=.55, n3=1.25, n4=.75, n5=2.1, n6=1.0, n7=.9, n8=1.1); RIT = 1.03; FIM = 2.0
 FONTES = [P / "cena.c", P / "texturas.py"]
 
 
@@ -68,11 +68,12 @@ CORTE1 = (S("n5") + X["n5"]["d"] * .5, S("n5") + X["n5"]["d"] * .5 + 1.1)   # o 
 CORTE2 = (E("n5") + .55, E("n5") + 1.55)       # a luz vermelha continua acesa
 FINAL = S("n6") + X["n6"]["d"] * .25           # o celular: corrida finalizada
 PARA = S("n6") + X["n6"]["d"] * .62            # você para o carro
-ABRE = S("n7") + .15; FECHA = S("n7") + X["n7"]["d"] * .45; APAGA = S("n7") + X["n7"]["d"] * .82
+pal = lambda k, w: S(k) + next(x for z, x in X[k]["w"] if z.lower().startswith(w))
+ABRE = S("n7") + .15; FECHA = pal("n7", "fecha"); APAGA = pal("n7", "apaga") + .05
 CLIQ2 = E("n8") + 1.0                          # o cinto do banco do passageiro faz clique
 VIRA = CLIQ2 + .25                             # você vira a cabeça
 SUSTO = VIRA + 3.3                             # o bafo na sua cara
-PRETO = SUSTO + .95
+PRETO = SUSTO + .6
 CARTA = [PRETO + .35 + k * .32 for k in range(3)]
 D = PRETO + FIM
 V_MAX = 11.5; VIA_PARA = 37.2   # o carro para com um poste do lado do passageiro
@@ -112,10 +113,12 @@ def par(t):
     elif t < OLHA_ESP:
         u = su((t - RECUA) / .7); q.update(yaw=mix(CEL[0], FRENTE[0], u) + .018 * r(3, 1.1), pitch=mix(CEL[1], FRENTE[1], u), fov=mix(.42, 1.12, u))
     elif t < CLIQUE:   # o retrovisor: o banco de trás vazio
-        u = su((t - OLHA_ESP) / .55); q.update(yaw=mix(FRENTE[0], ESP[0], u) + .01 * r(3, 1.1), pitch=mix(FRENTE[1], ESP[1], u), fov=mix(1.12, .68, u))
-    elif t < VISEIRA:  # clique: corta para o painel dos cintos, a luz de trás acende
-        u = su((t - CLIQUE) / (VISEIRA - CLIQUE)); q.update(yaw=DISP[0] + .008 * r(3, 1.1), pitch=DISP[1] + .006 * r(4, 1.4), fov=mix(.36, .30, u))
+        u = su((t - OLHA_ESP) / .55); q.update(yaw=mix(FRENTE[0], ESP[0], u) + .01 * r(3, 1.1), pitch=mix(FRENTE[1], ESP[1], u), fov=mix(1.12, .36, u))
+    elif t < CLIQUE + 1.6:  # clique: corta para o painel dos cintos, a luz de trás acende
+        u = su((t - CLIQUE) / 1.6); q.update(yaw=DISP[0] + .008 * r(3, 1.1), pitch=DISP[1] + .006 * r(4, 1.4), fov=mix(.36, .30, u))
         if t - CLIQUE < .18: q["yaw"] += .01 * math.sin((t - CLIQUE) * 90)
+    elif t < VISEIRA:  # de volta para a rua, olhos fixos na frente
+        u = su((t - CLIQUE - 1.6) / (VISEIRA - CLIQUE - 1.6)); q.update(yaw=.02 * r(3, .8), pitch=mix(-.10, .12, u) + .01 * r(4, 1.2), fov=mix(1.0, 1.08, u))
     elif t < LE[1]:    # o para-sol desce: o aviso
         u = su((t - VISEIRA) / (LE[1] - VISEIRA)); q.update(yaw=VIS[0] + .006 * r(3, 1.1), pitch=mix(.24, VIS[1], su((t - VISEIRA) / .6)) + .006 * r(4, 1.4), fov=mix(1.1, .92, u), cz=mix(-.12, -.06, u))
     elif CORTE1[0] <= t < CORTE1[1]:   # o terço balançando, de perto
@@ -124,20 +127,24 @@ def par(t):
         u = su((t - CORTE2[0]) / 1.0); q.update(yaw=DISP[0] + .006 * r(3, 1.1), pitch=DISP[1], fov=mix(.40, .32, u))
     elif t < FINAL:   # estrada: olhos na frente, o retrovisor no canto de cima
         u = su((t - LE[1]) / .8); q.update(yaw=mix(VIS[0], FRENTE[0], u) + .02 * r(3, .8), pitch=mix(VIS[1], -.17, u) + .01 * r(4, 1.2), fov=mix(.92, .98, u), cz=mix(-.06, -.10, u))
+    elif PARA - 1.2 <= t < PARA + .8:   # você para o carro: o poste chega do lado
+        u = su((t - PARA + 1.2) / 2.0); q.update(yaw=.25 * u + .015 * r(3, 1.1), pitch=-.05 + .01 * r(4, 1.2), fov=1.05); q["pitch"] += .012 * math.exp(-max(0, t - PARA) * 6) * (t > PARA)
     elif t < ABRE:    # o celular: corrida finalizada; você para
         u = su((t - FINAL) / .5); w_ = su((t - FINAL - .5) / (ABRE - FINAL - .5)); q.update(yaw=mix(FRENTE[0], CEL[0], u) + .006 * r(3, 1.1), pitch=mix(-.17, CEL[1], u), fov=mix(.98, .45, u) - .10 * w_)
     elif t < APAGA - .35:   # a porta de trás abre e fecha (a luz do teto acende): olhos na frente
         u = su((t - ABRE) / .8); q.update(yaw=mix(CEL[0], FRENTE[0] - .04, u) + .015 * r(3, 1.1), pitch=mix(CEL[1], -.08, u), fov=mix(.45, 1.0, u))
     elif t < APAGA + 1.0:   # a luz de trás apaga
         u = su((t - APAGA + .35) / 1.35); q.update(yaw=DISP[0] + .006 * r(3, 1.1), pitch=DISP[1], fov=mix(.44, .36, u))
+    elif APAGA + 2.2 <= t < APAGA + 3.2:   # o terço parado (o carro parou)
+        u = su((t - APAGA - 2.2) / 1.0); tz = mira(.005, 1.24, .40); q.update(yaw=tz[0], pitch=tz[1] + .02 * u, fov=mix(.32, .27, u))
     elif t < VIRA:    # alívio: de volta para a rua parada
         u = su((t - APAGA - 1.0) / (VIRA - APAGA - 1.0)); q.update(yaw=mix(0, ESP[0] * .55, u) + .02 * r(3, .7), pitch=mix(-.06, ESP[1] * .6, u) + .01 * r(4, .9), fov=mix(1.08, .78, u))   # a vontade de olhar no retrovisor
     else:             # você vira para o banco do passageiro
-        u = su((t - VIRA) / 1.25); q.update(yaw=mix(ESP[0] * .55, 1.72, u) + .015 * r(3, 1.1), pitch=mix(ESP[1] * .6, -.40, u) + .008 * r(4, 1.4), fov=mix(.78, 1.22, u), cx=-.37 + .04 * u, cz=-.12 - .02 * u)
-        q["cintoF"] = su((t - VIRA - .35) / 1.5); q["afundaF"] = su((t - VIRA - .1) / .9)
+        u = su((t - VIRA) / 1.25); q.update(yaw=mix(ESP[0] * .55, 2.0, u) + .015 * r(3, 1.1), pitch=mix(ESP[1] * .6, -.52, u) + .008 * r(4, 1.4), fov=mix(.78, 1.15, u), cx=-.37 + .10 * u, cz=-.12 + .16 * u, cy=1.13 + .02 * u)
+        q["cintoF"] = .55 * su((t - VIRA - .35) / .35) + .45 * su((t - VIRA - 1.15) / .3);   # o cinto puxa em dois trancos q["afundaF"] = .6 * su((t - VIRA - .1) / .3) + .4 * su((t - VIRA - 1.2) / .5)
         b = t - VIRA - 1.6; q["vapor"] = cl(b / .4) * (.55 + .45 * math.sin(b * 3.9 - 1.2)) if b > 0 else 0
         if t >= SUSTO:
-            s = t - SUSTO; q.update(bafo=su(s / .22) * 1.4, vapor=1); q["yaw"] += .05 * math.sin(s * 47) * math.exp(-s * 3); q["roll"] += .04 * math.sin(s * 39) * math.exp(-s * 3); q["fov"] -= .1 * su(s / .3)
+            s = t - SUSTO; q.update(bafo=su(s / .18) * (.8 + .15 * math.sin(s * 14)), vapor=1); q["yaw"] += .05 * math.sin(s * 47) * math.exp(-s * 3); q["roll"] += .04 * math.sin(s * 39) * math.exp(-s * 3); q["fov"] -= .1 * su(s / .3)
     q["_preto"] = t >= PRETO
     return q
 
@@ -172,8 +179,8 @@ def legenda(im, t):
         d.text((540, 1600), tx, font=fn(z), fill="#ff4a3d" if any(w.lower() in FORTE for w in ws) else "#f6f1e2", stroke_width=11, stroke_fill="#0a0a0c", anchor="mm"); return
 
 
-CENAS = [("celular", 0), ("rua", RECUA), ("retrovisor", OLHA_ESP), ("clique", CLIQUE), ("aviso", VISEIRA), ("dirige", LE[1]), ("terco", CORTE1[0]), ("estrada", CORTE1[1]), ("luz", CORTE2[0]), ("estrada2", CORTE2[1]), ("finalizada", FINAL), ("porta", ABRE),
-         ("apaga", APAGA - .35), ("alivio", APAGA + 1.0), ("vira", VIRA), ("bafo", SUSTO), ("final", PRETO)]
+CENAS = [("celular", 0), ("rua", RECUA), ("retrovisor", OLHA_ESP), ("clique", CLIQUE), ("olhos", CLIQUE + 1.6), ("aviso", VISEIRA), ("dirige", LE[1]), ("terco", CORTE1[0]), ("estrada", CORTE1[1]), ("luz", CORTE2[0]), ("estrada2", CORTE2[1]),
+         ("finalizada", FINAL), ("para", PARA - 1.2), ("celular2", PARA + .8), ("porta", ABRE), ("apaga", APAGA - .35), ("alivio", APAGA + 1.0), ("terco2", APAGA + 2.2), ("alivio2", APAGA + 3.2), ("vira", VIRA), ("bafo", SUSTO), ("final", PRETO)]
 _M = []
 
 
@@ -217,7 +224,10 @@ def som(arq):
     poe(fx, clique(), CLIQ2, 1.1); poe(fx, e("pisada"), CLIQ2 - .55, .35)   # o banco do passageiro range: alguém sentou
     poe(fx, e("ranger", 1.2), VIRA + .1, .08); poe(fx, e("sopro", SUSTO - VIRA), VIRA, .10)
     poe(fx, e("respira", SUSTO - VIRA - 1.5), VIRA + 1.5, .34); poe(fx, e("agudo", SUSTO - VIRA - .8), VIRA + .8, .10)
+    pa_ = np.ones(N); i0, i1 = int((SUSTO - .75) * SR), int(SUSTO * SR); pa_[i0:i1] = .15; pa_ = np.convolve(pa_, np.ones(1323) / 1323, "same"); fx *= pa_; mu *= pa_   # silêncio antes do susto
+    poe(fx, e("respira", .75), SUSTO - .75, .42)
     poe(fx, e("grito", PRETO - SUSTO + .1), SUSTO, .95); poe(fx, e("baque", 40), SUSTO, 1.); poe(fx, e("ofega", .8), SUSTO, .5)
+    poe(mu, e("drone", FIM + .2, 36), PRETO, .05); poe(fx, e("estalo"), PARA, .35); poe(fx, e("corredica", .35), PARA + .25, .25)   # rabo do drone na cartela; freio de mão
     poe(fx, e("pulso"), PRETO + .5, .5); [poe(fx, clique(), c, .8) for c in CARTA]
     env = np.zeros(N)
     for tt, a in voz:
