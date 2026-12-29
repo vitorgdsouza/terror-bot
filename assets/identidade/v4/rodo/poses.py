@@ -19,3 +19,9 @@ OF.update({
  "d_rodo": ("no([RY(-.08)],()=>P_R('rodo_dia',{quad:1.0,sob:'triste',boca:'linha',olho:.80,md:[.34,.40,.38],hd:[.8,-1,0],fd:1,maoD:()=>no([TR(0,.02,.05)],caneca),me:[-.46,-.02,.12],fe:1,cab:[.08,.12,.05],pe:[-.19,.09,.06],pd:[.22,.09,-.02]}))", *_F),
  "d_risco": ("no([RY(.06)],()=>P_R('risco_dia',{quad:.96,sob:'alta',boca:'riso',me:[-.36,.62,.36],md:[.36,.56,.40],he:[-.8,-1,0],hd:[.8,-1,0],fe:1,fd:1,maoE:manopla,maoD:manopla,cab:[-.04,-.06,-.08],pe:[-.24,.09,.14],pd:[.26,.09,-.12]}))", *_F),
 })
+# Muralha guarda-costas e Gancho (o antigo parceiro do Rodo)
+OF.update({
+ "r_muralha": ("no([RY(-.08)],()=>P_R('muralha',{quad:1.06,sob:'brava',boca:'serio',olho:.78,lagrima:0,me:[-.72,.10,.30],md:[.72,.10,.30],cab:[.10,.06,.0],pe:[-.36,.11,.08],pd:[.36,.11,-.02]}))", *_F),
+ "r_gancho": ("no([RY(.14)],()=>P_R('gancho',{quad:1.05,sob:'torta',boca:'torto',olho:.62,me:[-.46,.02,.10],fe:1,md:[.10,.34,.40],hd:[1,-.5,0],fd:1,cab:[.10,-.18,.05],pe:[-.17,.09,.08],pd:[.19,.09,-.04]}))", *_F),
+ "d_gancho": ("no([RY(-.12)],()=>P_R('gancho_dia',{quad:1.03,sob:'alta',boca:'riso',olho:.74,me:[-.29,.04,.12],he:[-1,.1,-.3],fe:1,md:[.42,.62,.34],hd:[.8,-1,0],cab:[-.04,.12,-.06],pe:[-.19,.09,.08],pd:[.21,.09,-.04]}))", *_F),
+})
