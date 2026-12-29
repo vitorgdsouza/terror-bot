@@ -94,7 +94,7 @@ CENA.briga=()=>{
  relogio(652,268,.40,-.42,'10');
  maca(1000,640,.85);
 };
-CENA.briga_fim=()=>{grito('GRAVIDADE',1425,152,134,['#ffffff','#fff27a','#ffc21a'],'#1553e8',-.035);chave(1128,268,.98,-.05,false);seta('M925 262C905 188 850 158 792 188',786,192,2.62,'#ffe13a')};
+CENA.briga_fim=()=>{grito('GRAVIDADE',1425,146,134,['#ffffff','#fff27a','#ffc21a'],'#1553e8',-.035);grito('ZERO',1128,318,158,['#ffffff','#ffffff','#ffd0d0'],'#e8152e',-.035);seta('M880 262C872 198 838 172 798 192',790,197,2.62,'#ffe13a')};
 window.thumb=async(nome,im)=>{await document.fonts.load('40px AB');for(const k in im)if(!I[k]){const i=new Image;i.src=im[k];await i.decode();I[k]=i}const k=document.createElement('canvas');W=k.width=1920;H=k.height=1080;g=k.getContext('2d');g.imageSmoothingQuality='high';CENA[nome]();FIM[nome]();return k.toDataURL('image/png')};
 const FIM={briga:()=>CENA.briga_fim(),corredor(){relogio(196,186,1.02,-.14,'03');},quadra(){relogio(345,300,1.35,-.12,'03')}};
 """
