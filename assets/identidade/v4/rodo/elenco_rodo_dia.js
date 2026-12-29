@@ -42,3 +42,26 @@ Object.assign(PFR,{
  gancho_dia:{pele:'#d9a883',pele2:'#b67f5c',cab:'#1d1a2a',sobr:'#1d1a2a',sg:.027,iris:'#8a2f3a',queixo:.205,roupa:'#8f1f3a',calca:'#7a1a32',mol:'#8f1f3a',mol2:'#fff4df',manga:2,tenis:'#ffffff',sola:'#8f1f3a',omb:.355,bra:.33,
   tronco(o,g,T){for(const s of[-1,1]){cobra(bez([s*.24,T+.0,.13],[s*.19,T-.12,.23],[s*.10,T-.17,.262],[s*.0,T-.19,.265],8),.017,'#fff4df',{id:'fxb'});cap([s*.07,T+.09,.12],[s*.045,T-.0,.245],.040,.034,'#fff4df',{id:'gla'})}cap([0,T-.05,.262],[0,.02,.200],.010,.010,'#fff4df',{id:'zip'});cobra(bez([-.10,T+.08,.12],[-.10,T-.14,.29],[.06,T-.14,.29],[.10,T+.08,.12],12),.010,'#ffc93d',{id:'crd'});esf(-.01,T-.115,.290,.040,.030,.026,'#c9cede',{br:.6,id:'apt'});cap([-.01,T-.105,.295],[.045,T-.100,.285],.014,.014,'#c9cede',{br:.6,id:'apt'})}}});
 PFR.gancho_dia.cabelo=PFR.gancho.cabelo;
+// 29/12 19h54 (Vitor): "ele tem que ser amedrontador". Cabeça pequena enterrada no trapézio, olho miúdo no escuro, máscara, cicatriz, punho enfaixado.
+{const cara=(cor)=>function(o){const p=cor;
+  esf(0,.02,0,.285,.285,.275,p);esf(0,-.14,.030,.262,.175,.225,p);for(const s of[-1,1]){esf(s*.285,-.01,-.02,.042,.065,.040,p,{id:'or'})}
+  esf(0,.10,-.055,.292,.225,.250,'#4b3a3c',{id:'rsp'});
+  // testa pesada em cima dos olhos + olho pequeno
+  for(const s of[-1,1]){esf(s*.112,.012,.236,.078,.056,.040,'#2a1420',{mat:5,id:'orb'});esf(s*.112,.004,.262,.050,.030,.024,'#fff3d6',{mat:5,id:'olb'});esf(s*.108+(o.ox||0)*.02,.004,.284,.013,.014,.008,'#c4122c',{mat:5,id:'ir'});cap([s*.028,.030,.296],[s*.205,.108,.226],.040,.030,'#1f1418',{id:'sb'})}
+  esf(0,-.052,.284,.046,.032,.034,'#a8643c',{id:'nz'});cap([-.030,.020,.292],[.030,-.012,.300],.010,.010,'#a8643c',{id:'nz'});
+  cobra(bez([.075,.250,.205],[.115,.13,.275],[.150,.0,.255],[.185,-.10,.215],9),.012,'#e8a688',{id:'cic'});cap([.098,.135,.285],[.150,.150,.268],.006,.006,'#f0b99c',{id:'cic'})};
+ const mascara=()=>{esf(0,-.165,.070,.262,.140,.222,'#17141f',{id:'msk'});for(let i=0;i<5;i++)cap([-.10+i*.05,-.125,.286-Math.abs(i-2)*.012],[-.10+i*.05,-.205,.276-Math.abs(i-2)*.012],.010,.010,'#8b8fa3',{br:.5,id:'grd'});for(const s of[-1,1]){cobra(bez([s*.215,-.10,.18],[s*.30,-.03,.06],[s*.30,.02,-.06],[s*.24,.04,-.18],7),.020,'#17141f',{id:'msk'});esf(s*.205,-.125,.205,.022,.022,.016,'#8b8fa3',{br:.5,id:'rbt'})}};
+ const corpo={g:1.92,omb:.70,grb:2.10,gp:1.58,tor:.86,bra:.46,ec:.96,cy:.10,pt:1.05,queixo:.262,pele:'#c98256',pele2:'#a8643c',cab:'#1f1418'};
+ // trapézio que sobe até a orelha
+ const trap=(c,T)=>{for(const s of[-1,1])cap([s*.16,T+.10,-.10],[s*.56,T-.03,-.02],.17,.17,c,{id:'trp'})};
+ PFR.muralha={...PFR.muralha,...corpo,roupa:'#1a1722',mol:null,manga:0,calca:'#1a1722',cos:'#7d1426',tenis:'#1a1722',sola:'#7d1426',luva:'#1a1722',luva2:'#7d1426',bl:.12,rl:.225,faixa:0,cabelo:null,cabeca(o){cara('#c98256')(o);mascara()},
+  tronco(o,g,T){trap('#c98256',T);for(const s of[-1,1])cobra(bez([s*.36,T+.06,-.04],[s*.40,T-.02,.30],[s*.26,T-.26,.44],[s*.0,T-.40,.44],10),.040,'#3a3446',{id:'cor'});
+   for(let i=0;i<9;i++){const a=(i-4)/4;esf(a*.40,T+.0-.26*(1-a*a),.36+.10*(1-a*a),.060,.044,.036,i%2?'#9a9eb2':'#6d7185',{br:.6,id:'elo'+i%2})}esf(0,T-.345,.475,.080,.080,.030,'#d9a520',{br:.5,id:'med'});for(const x of[-.036,0,.036])cap([x,T-.365,.502],[x*1.3,T-.318,.502],.011,.006,'#1a1722',{id:'cro'});cap([-.040,T-.372,.502],[.040,T-.372,.502],.010,.010,'#1a1722',{id:'cro'})},
+  braco(s,a,j,r){for(let i=0;i<5;i++){const p=mxR(j.m,j.b,.40+i*.13),f=norm(sub(j.b,j.m));tubo(p,som(p,esc(f,.045)),r*(.99-i*.022),r*(.98-i*.022),i%2?'#d8cdb8':'#c0b39a',{id:'atd'+i%2})}for(let i=0;i<3;i++){const p=mxR(a,j.m,.42+i*.17),f=norm(sub(j.m,a));tubo(p,som(p,esc(f,.028)),r*(1.075-i*.02),r*(1.07-i*.02),'#5a2c20',{id:'tat'})}}};
+ PFR.muralha_dia={...PFR.muralha,short:0,roupa:'#1f1c29',calca:'#15131c',mol:'#1f1c29',mol2:'#1f1c29',manga:2,cos:null,tenis:'#0c0a12',sola:'#3a3446',braco:null,luva:null,cy:.17,
+  cabeca(o){cara('#c98256')(o);for(const s of[-1,1]){bx(s*.118,.010,.285,.200,.098,.050,'#0c0a12',{q:.022,r:RY(s*.28),br:.8,id:'ocl'});cap([s*.20,.022,.255],[s*.285,.02,.0],.014,.014,'#0c0a12',{id:'ocl'})}cap([-.03,.025,.310],[.03,.025,.310],.013,.013,'#0c0a12',{id:'ocl'});cobra(bez([-.085,-.190,.250],[-.03,-.168,.268],[.03,-.168,.268],[.085,-.190,.250],6),.014,'#3a1512',{id:'bc'});
+   cobra(bez([.300,-.02,.0],[.335,-.12,.02],[.300,-.18,.04],[.330,-.27,-.02],9),.010,'#d9dee8',{id:'esc'});esf(.302,-.012,.012,.026,.030,.022,'#d9dee8',{id:'esc'})},
+  tronco(o,g,T){trap('#1f1c29',T);no([SC(1,1,.25)],()=>{cobra([[0,T-.150,1.92],[0,T-.26,1.88],[0,T-.47,1.74]],k=>.125-.100*k,'#eceaf2',{id:'cms'});cobra([[0,T-.13,2.06],[0,T-.26,2.02],[0,T-.42,1.92]],k=>.036+.018*k,'#7d1426',{id:'grv'});esf(0,T-.095,2.08,.050,.036,.12,'#5e0d1c',{id:'grn'});
+    for(const s of[-1,1])cobra([[s*.20,T+.02,1.86],[s*.165,T-.20,2.00],[s*.02,T-.52,1.80]],k=>.062-.030*k,'#373146',{id:'lap'+s})});cap([0,T-.52,.425],[0,-.02,.365],.007,.007,'#0c0a12',{id:'lnh'});for(const y of[.24,.12])esf(.045,y,.385-(.24-y)*.1,.022,.022,.014,'#8b8fa3',{br:.5,id:'bto'});
+   // o único sinal do segredo: uma pétala no bolso
+   cap([.265,T-.30,.425],[.375,T-.30,.385],.012,.012,'#322d41',{id:'bls'});esf(.315,T-.268,.420,.026,.040,.014,'#ffffff',{r:RZ(-.3),id:'pet'});esf(.345,T-.272,.410,.022,.032,.012,'#ffd9e6',{r:RZ(-.7),id:'pet2'})}}}

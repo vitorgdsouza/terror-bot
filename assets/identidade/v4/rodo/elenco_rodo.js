@@ -1,8 +1,8 @@
 // ELENCO DO VÍDEO LONGO "RODO" (boxe clandestino no campus). Todos ADULTOS: cabeça menor, pernas longas, ombro largo, queixo marcado.
 // Um corpo-base (adulto) e uma ficha por personagem. Pose: me/md = mãos (no corpo), pe/pd = pés (no chão), cab = [x,y,z].
 const RLN='#1d0f26',mxR=(a,b,k)=>mixv(a,b,k);
-function luvaB(p,dir,r,c,c2,s){const d=norm(dir),up=Math.abs(d[1])>.85?[0,0,1]:[0,1,0],l=norm(cruz(d,up)),u=norm(cruz(l,d));
- cap(som(p,esc(d,-r*.95)),som(p,esc(d,-r*.45)),r*.66,r*.70,c2,{id:'punhoL'});cap(som(p,esc(u,r*.18)),som(som(p,esc(d,r*.42)),esc(u,-r*.10)),r*.98,r*.88,c,{br:.55});cap(som(som(p,esc(l,-s*r*.70)),esc(d,-r*.15)),som(som(p,esc(l,-s*r*.55)),som(esc(d,r*.62),esc(u,r*.42))),r*.36,r*.32,c,{id:'polegar',br:.5})}
+function luvaB(p,dir,r,c,c2,s,bl=.55){const d=norm(dir),up=Math.abs(d[1])>.85?[0,0,1]:[0,1,0],l=norm(cruz(d,up)),u=norm(cruz(l,d));
+ cap(som(p,esc(d,-r*.95)),som(p,esc(d,-r*.45)),r*.66,r*.70,c2,{id:'punhoL'});cap(som(p,esc(u,r*.18)),som(som(p,esc(d,r*.42)),esc(u,-r*.10)),r*.98,r*.88,c,{br:bl});cap(som(som(p,esc(l,-s*r*.70)),esc(d,-r*.15)),som(som(p,esc(l,-s*r*.55)),som(esc(d,r*.62),esc(u,r*.42))),r*.36,r*.32,c,{id:'polegar',br:bl*.9})}
 function maoA(p,d,s,c,ab){const g=GP.pele;GP.pele=c;maoG(p,d,s,ab??1);GP.pele=g}
 const BCR={
  linha(){cobra(bez([-.075,-.150,.262],[-.02,-.158,.285],[.03,-.158,.285],[.08,-.150,.262],6),.012,'#4a1c1a',{id:'bc'})},
@@ -30,7 +30,7 @@ function adulto(c,o={}){const q=o.quad??1.02,g=c.g??1,L=c.omb??.335,T=c.tor??.60
    esf(...a,r*1.32,r*1.28,r*1.25,mg>0?c.mol||pr:c.pele);cap(a,j.m,r*1.12,r*.95,mg>0?c.mol||pr:c.pele);if(mg===1)tubo(mxR(a,j.m,.45),mxR(a,j.m,.80),r*1.18,r*1.30,c.mol||pr,{id:'mg'});
    if(mg===1){cap(mxR(a,j.m,.75),j.m,r*.98,r*.92,c.pele)}cap(j.m,mxR(j.m,j.b,.88),r*.94,r*.80,mg===2?c.mol||pr:c.pele);if(mg===2)tubo(mxR(j.m,j.b,.70),mxR(j.m,j.b,.86),r*1.0,r*.98,c.mol2||pr,{id:'ph'});
    if(c.faixa)tubo(mxR(j.m,j.b,.50),mxR(j.m,j.b,.95),r*.92,r*.86,'#fff4df',{id:'fx'});
-   const lu=s<0?(o.le??c.luva):(o.ld??c.luva);if(lu)luvaB(som(j.b,esc(d,.05)),d,(c.rl??.165)*(s===(o.grande||0)?(o.escL||1.35):1),c.luva,c.luva2,s);else if(s<0?o.fe:o.fd)punhoG(som(j.b,esc(d,.03)),d,.105*Math.sqrt(g),c.pele,s);else maoA(j.b,d,s,c.pele,o.ab);
+   const lu=s<0?(o.le??c.luva):(o.ld??c.luva);if(lu)luvaB(som(j.b,esc(d,.05)),d,(c.rl??.165)*(s===(o.grande||0)?(o.escL||1.35):1),c.luva,c.luva2,s,c.bl);else if(s<0?o.fe:o.fd)punhoG(som(j.b,esc(d,.03)),d,.105*Math.sqrt(g),c.pele,s);else maoA(j.b,d,s,c.pele,o.ab);
    const hk=s<0?o.maoE:o.maoD;if(hk)no([TR(...som(j.b,esc(d,.09)))],()=>hk(d));if(c.braco)c.braco(s,a,j,r)}});
  for(const[s,al,h]of[[-1,o.pe||[-.17,.09,0],o.je],[1,o.pd||[.17,.09,0],o.jd]]){const a=[(o.x||0)+s*.125*g*Math.cos(o.gira||0),q-.06,(o.z||0)-s*.125*g*Math.sin(o.gira||0)],j=junta(a,al,.46,.46,h||[s*.15,.1,1]),gp=c.gp??Math.sqrt(g),d=norm(sub(j.b,j.m));
   if(c.short){cap(a,j.m,.128*gp,.095*gp,c.pele);tubo(a,mxR(a,j.m,.74),.150*gp,.205*gp,c.calca,{id:'sht'});tubo(mxR(a,j.m,.66),mxR(a,j.m,.745),.198*gp,.207*gp,c.cos||c.calca,{id:'bsh'});cap(j.m,j.b,.092*gp,.075*gp,c.pele);tubo(mxR(j.m,j.b,.38),j.b,.100*gp,.092*gp,c.tenis,{id:'cano'});tubo(mxR(j.m,j.b,.36),mxR(j.m,j.b,.44),.105*gp,.105*gp,c.sola,{id:'cn2'})}
