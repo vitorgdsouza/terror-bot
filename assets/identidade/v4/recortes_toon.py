@@ -83,7 +83,7 @@ with sync_playwright() as pw:
             rota.fulfill(body=n, content_type="text/javascript")
         for f in ("motor", "direcao", "_tiao"): g.route(f"**/{f}.js*", troca)
         if modo in "pb" and any(not SO or k in SO for k in OF):
-            g.goto(f"file://{R}/oficina3d/index.html?cena=_tiao&w={N}&h={N}&ss=2"); g.wait_for_timeout(500); [g.add_script_tag(path=str(Path(__file__).parent / x)) for x in ("garoto.js", "elenco_longo.js", "rodo/elenco_rodo.js")]; assert not er, er
+            g.goto(f"file://{R}/oficina3d/index.html?cena=_tiao&w={N}&h={N}&ss=2"); g.wait_for_timeout(500); [g.add_script_tag(path=str(Path(__file__).parent / x)) for x in ("garoto.js", "elenco_longo.js", "rodo/elenco_rodo.js", "rodo/elenco_rodo_dia.js")]; assert not er, er
             for k, (cod, e, c, f) in OF.items():
                 if SO and k not in SO: continue
                 par.setdefault(k, {})[modo] = arr(img(g.evaluate("([cod,e,c,f])=>{g.clearRect(0,0,W,H);(0,eval)(cod);pintar({cam:{e,c,fov:f},noite:0,T:1});return saida.toDataURL('image/png')}", [cod, e, c, f])))

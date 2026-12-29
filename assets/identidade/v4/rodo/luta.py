@@ -73,7 +73,7 @@ with sync_playwright() as pw:
         g = b.new_page(); er = []; g.on("pageerror", lambda e: er.append(str(e)))
         for f in ("motor", "direcao", "_tiao"): g.route(f"**/{f}.js*", esc["troca"])
         g.goto(f"file://{R}/oficina3d/index.html?cena=_tiao&w={W}&h={H}&ss=1.6"); g.wait_for_timeout(500)
-        for x in ("garoto.js", "elenco_longo.js", "rodo/elenco_rodo.js"): g.add_script_tag(path=str(V4 / x))
+        for x in ("garoto.js", "elenco_longo.js", "rodo/elenco_rodo.js", "rodo/elenco_rodo_dia.js"): g.add_script_tag(path=str(V4 / x))
         g.evaluate("()=>document.fonts.load('100px AB','RISCO')"); g.add_script_tag(content=CENA); assert not er, er; G[modo] = g
     tot = g.evaluate("TOTAL"); print("total", tot, "quadros", round(tot * FPS))
     for n in range(ini, min(fim, round(tot * FPS)), passo):

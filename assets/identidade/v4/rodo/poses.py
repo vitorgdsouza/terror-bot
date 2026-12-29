@@ -9,3 +9,13 @@ OF.update({
  "r_balde": ("no([RY(.05)],()=>P_R('balde',{quad:1.0,ox:-.4,me:[-.50,.98,.10],md:[.52,.50,.34],hd:[.6,-1,0],fd:1,maoD:()=>no([TR(0,.06,.04),RY(.9)],megafone),cab:[-.05,-.10,.08],lado:.04,pe:[-.20,.09,.06],pd:[.22,.09,-.02]}))", *_F),
  "r_muralha": ("no([RY(-.10)],()=>P_R('muralha',{quad:1.06,sob:'triste',boca:'choro',me:[-.74,.02,.24],md:[.74,.02,.24],cab:[.06,.10,.06],pe:[-.32,.11,.06],pd:[.32,.11,-.02]}))", *_F),
 })
+# dia a dia
+OF.update({
+ "d_voce": ("no([RY(-.14)],()=>P_R('voce_dia',{quad:1.0,sob:'torta',boca:'linha',olho:.86,me:[-.44,.0,.14],fe:1,md:[.30,.18,.34],hd:[1,-.4,-.2],fd:1,maoD:()=>no([TR(-.06,.03,.05),RY(-.10),RZ(.16)],caderno),cab:[.05,.12,.05],pe:[-.20,.09,.10],pd:[.21,.09,-.06]}))", *_F),
+ "d_rei": ("no([RY(.16)],()=>P_R('rei_dia',{quad:1.05,semToalha:1,sob:'calma',boca:'torto',olho:.56,me:[-.28,.03,.12],he:[-1,.1,-.3],fe:1,md:[.40,.50,.34],hd:[.7,-1,0],fd:1,maoD:()=>no([TR(0,.03,.03)],cafe),cab:[-.10,-.12,.05],pe:[-.18,.09,.08],pd:[.24,.09,-.04]}))", *_F),
+ "d_muralha": ("no([RY(-.06)],()=>P_R('muralha_dia',{quad:1.06,sob:'triste',boca:'riso',lagrima:0,me:[-.15,.26,.56],md:[.15,.26,.56],he:[-1,-.4,0],hd:[1,-.4,0],fe:1,fd:1,maoD:()=>no([TR(-.12,.10,.06),SC(1.25,1.25,1.25)],vasinho),cab:[.10,.0,.08],pe:[-.30,.11,.06],pd:[.30,.11,-.02]}))", *_F),
+ "d_gongo": ("no([RY(-.10)],()=>P_R('gongo_dia',{quad:.95,sob:'alta',boca:'riso',me:[-.25,.04,.12],he:[-1,.1,-.3],fe:1,md:[.42,.92,.14],hd:[1,-.4,0],cab:[-.05,.08,.12],lado:.05,pe:[-.20,.09,.04],pd:[.16,.09,.12]}))", *_F),
+ "d_balde": ("no([RY(.10)],()=>P_R('balde_dia',{quad:.98,sob:'triste',boca:'linha',ox:.8,me:[-.06,.22,.34],md:[.10,.32,.34],he:[-1,-.6,0],hd:[1,-.6,0],fe:1,fd:1,maoE:()=>no([TR(.05,.05,-.06),RZ(-.06)],livro),cab:[.12,.16,-.06],pe:[-.13,.09,.06],pd:[.14,.09,.02]}))", *_F),
+ "d_rodo": ("no([RY(-.08)],()=>P_R('rodo_dia',{quad:1.0,sob:'triste',boca:'linha',olho:.80,md:[.34,.40,.38],hd:[.8,-1,0],fd:1,maoD:()=>no([TR(0,.02,.05)],caneca),me:[-.46,-.02,.12],fe:1,cab:[.08,.12,.05],pe:[-.19,.09,.06],pd:[.22,.09,-.02]}))", *_F),
+ "d_risco": ("no([RY(.06)],()=>P_R('risco_dia',{quad:.96,sob:'alta',boca:'riso',me:[-.36,.62,.36],md:[.36,.56,.40],he:[-.8,-1,0],hd:[.8,-1,0],fe:1,fd:1,maoE:manopla,maoD:manopla,cab:[-.04,-.06,-.08],pe:[-.24,.09,.14],pd:[.26,.09,-.12]}))", *_F),
+})
