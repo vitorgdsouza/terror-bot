@@ -139,8 +139,9 @@ static V luz(V p,V n,V vd,V al,float esp,int sombras){V r=v(0,0,0);
  if(dentro){ADD(v(-.19f,1.02f,.60f),v(.6f,.72f,1),.020f*q.telaLuz,0)
   if(q.luzTras>.5f||q.luzFrente>.5f){ADD(v(.10f,.86f,.60f),v(1,.1f,.06f),.010f,0)}
   ADD(v(-.37f,.86f,.62f),v(.2f,.6f,.9f),.006f,0)
+  ADD(v(-.1f,1.30f,-1.15f),v(.5f,.58f,.8f),.10f*q.poste+.02f,0) // a vigia de trás
   ADD(v(.15f,1.36f,-.55f),v(.45f,.55f,.8f),.22f*q.poste+.04f,0) // brilho da cidade entrando pelos vidros
-  if(q.luzTeto>0){ADD(v(0,1.37f,-.35f),v(1,.85f,.62f),.30f*q.luzTeto,1)}}
+  if(q.luzTeto>0){ADD(v(0,1.37f,-.35f),v(1,.85f,.62f),.75f*q.luzTeto,1)}}
  return r;}
 static float vapor(V p){ // o bafo no vidro do passageiro, de quem está sentado ali
  if(q.vapor<=0||p.x<.7f)return 0;
@@ -151,7 +152,7 @@ static V cena(V o,V d,unsigned sx,unsigned sy){V acc=v(0,0,0),thr=v(1,1,1);
   V p=add(o,mul(d,t));V n=normal(p);
   if(m==M_VIDRO){float fz=vapor(p);float suj=.06f+.05f*fbm(p.y*8+p.x*8,p.z*8);V e;float es;(void)e;(void)es;
    V lc=luz(p,n,d,v(1,1,1),0,0);V cv=add(mul(lc,.06f),mul(v(.55f,.5f,.44f),fz*(.05f+.10f*q.poste+.3f*q.luzTeto)));acc=add(acc,v(thr.x*cv.x,thr.y*cv.y,thr.z*cv.z));float k=(1-suj)*(1-.85f*fz);thr=mul(thr,k);thr.z*=.97f;o=add(p,mul(d,.01f));continue;}
-  if(m==M_ESPELHO){V r=sub(d,mul(n,2*dot(d,n)));thr=mul(thr,.78f);o=add(p,mul(n,.004f));d=r;continue;}
+  if(m==M_ESPELHO){V r=sub(d,mul(n,2*dot(d,n)));thr=mul(thr,1.15f);o=add(p,mul(n,.004f));d=r;continue;}
   V e;float es;V a=cor(p,n,m,&e,&es);int k;float ao=cl(mapa(add(p,mul(n,.05f)),&k)/.05f,0,1);ao=.35f+.65f*ao;
   V c=luz(p,n,d,a,es,1);c=add(c,mul(a,.004f));c=add(mul(c,ao),e);
   if(m==M_ASFALTO){V r=sub(d,mul(n,2*dot(d,n)));int mm;float tt=marcha(add(p,mul(n,.02f)),r,60,&mm);if(mm==M_LAMPADA){V e2;float s2;cor(add(p,mul(r,tt)),v(0,-1,0),mm,&e2,&s2);c=add(c,mul(e2,.06f+.25f*powf(1-mx(-dot(d,n),0),5)));}}
@@ -159,7 +160,7 @@ static V cena(V o,V d,unsigned sx,unsigned sy){V acc=v(0,0,0),thr=v(1,1,1);
  return acc;}
 int main(int c,char**a){int W=atoi(a[1]),H=atoi(a[2]);FILE*f=fopen(a[3],"rb");if(f){for(int i=0;i<NTX;i++)if(fread(tx[i],1,320*440,f)){}fclose(f);}unsigned char*b=malloc(W*H*3);float x[NP];
  WSN=nor(v(0,.62f,.46f));
- {V eye=v(-.37f,1.13f,-.12f),alvo=v(-.22f,.95f,-1.0f);V in=nor(sub(M0,eye)),out=nor(sub(alvo,M0));MN=nor(sub(out,in));MR=nor(crs(v(0,1,0),MN));MU=crs(MN,MR);}
+ {V eye=v(-.37f,1.13f,-.12f),alvo=v(-.25f,1.12f,-1.45f);V in=nor(sub(M0,eye)),out=nor(sub(alvo,M0));MN=nor(sub(out,in));MR=nor(crs(v(0,1,0),MN));MU=crs(MN,MR);}
  for(;;){for(int i=0;i<NP;i++)if(scanf("%f",x+i)!=1)return 0;memcpy(&q,x,sizeof q);
   V F=v(sinf(q.yaw)*cosf(q.pitch),sinf(q.pitch),cosf(q.yaw)*cosf(q.pitch)),R=nor(v(cosf(q.yaw),0,-sinf(q.yaw))),U=crs(R,F);if(U.y<0)U=mul(U,-1);
   float cr=cosf(q.roll),sr=sinf(q.roll);V R2=add(mul(R,cr),mul(U,sr)),U2=sub(mul(U,cr),mul(R,sr));V o=v(q.cx,q.cy,q.cz);float k=tanf(q.fov*.5f);

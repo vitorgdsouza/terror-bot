@@ -22,7 +22,7 @@ def aviso():  # papel colado no para-sol, letra de quem escreveu com pressa (0,2
     return im
 
 
-def painel():  # o carro visto de cima com os 5 bancos; 0 fundo, 255 contorno/texto, 100 motorista, 140 frente direita, 180 trás esquerda, 220 trás direita
+def painel():  # o carro visto de cima com os 5 bancos; 0 fundo, 255 contorno/texto, 100 motorista, 140 frente direita, 220 trás esquerda (atrás de você), 180 trás direita
     im = Image.new("L", (440, 280), 0); d = ImageDraw.Draw(im)
     d.text((220, 30), "CINTOS", font=f(30), fill=255, anchor="mm")
     d.rounded_rectangle([130, 62, 310, 266], 40, outline=255, width=5)   # a carroceria (frente para cima)
