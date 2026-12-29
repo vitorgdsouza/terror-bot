@@ -1,6 +1,6 @@
 """Personagens dos 3 estilos com o MESMO acabamento de desenho: sombra em 2 tons, brilho duro e traço grosso.
 python3 recortes_toon.py pasta [nomes...]"""
-import base64, io, sys
+import base64, io, os, sys
 from pathlib import Path
 import numpy as np
 from PIL import Image, ImageFilter
@@ -16,6 +16,9 @@ OF = {
  "camela_gula": ("no([RY(-.62)],()=>camela(1.3,{mastiga:.6,cabY:-.05}))", [-.6, 2.7, 6.2], [-.75, 2.35, 0], .50),
  "heroina_frio": ("no([RY(.16),RZ(.03)],()=>{EXPR.frio=['aberto','triste',EXPR.esforco[2]];exploradora(1,{ex:'frio',tor:.04,quad:.80,me:[.20,.50,.36],md:[-.18,.40,.40],boca:1,cab:[.0,.10,.06],ox:.8,oy:-.2})})", [.1, 1.5, 3.0], [.05, 1.42, 0], .82),
  "pinguim_pedra": ("no([RY(-.95)],()=>pinguim(1,{asa:0,cabY:.30,cabX:-.06,olha:[1,.4],bico:()=>esf(0,-.03,.05,.10,.085,.10,'#8b8f9a',{id:'pdr'})}))", [0, .62, 2.6], [0, .56, 0], .62),
+ "garoto_deita": ("no([TR(0,1.0,0),RZ(1.22),TR(0,-1.0,0)],()=>garoto(1,{ex:'folgado',meio:1,quad:.62,voa:.25,me:[-.40,.98,.24],md:[.36,.16,.30],pulso:0,pe:[-.02,.06,.10],pd:[.20,.20,.34],cab:[.02,.10,-.92],ox:.9,oy:-.7}))", [.1, 1.0, 3.7], [.0, 1.0, 0], .84),
+ "valentao_soco": ("no([RY(-.42),RZ(.05)],()=>valentao(1,{ex:'berro',verm:1,quad:1.02,tor:.02,lado:.10,gira:.12,me:[-.78,1.40,.50],grande:-1,md:[.98,.42,-.05],pe:[-.34,.22,.46],pd:[.36,.30,-.40],cab:[-.22,-.10,.08],ox:-.8,oy:.7}))", [-.1, 1.05, 4.3], [-.05, 1.50, 0], 1.06),
+ "cacula_festa": ("no([RY(.30)],()=>cacula(1,{quad:.52,me:[-.56,.66,.30],md:[.56,.68,.30],pe:[-.20,.20,.16],pd:[.20,.30,-.02],cab:[-.18,.12,.10],lado:.05}))", [0, .9, 3.4], [0, .98, 0], .66),
  "garoto_ficha": ("no([RY(.0)],()=>garoto(1,{ex:'feliz',voa:0,me:[-.40,.02,.10],md:[.40,.02,.10]}))", [0, 1.2, 4.4], [0, 1.0, 0], .60),
  "garoto_ponta": ("no([RY(.12),RZ(.06)],()=>garoto(1,{ex:'pavor',quad:.62,me:[-.44,.70,.60],md:[.72,.92,.05],pe:[-.42,.30,.30],pd:[.46,.36,-.20],cab:[.02,-.06,.10],ox:.2,oy:.9,lado:.05}))", [.05, 1.13, 2.85], [.02, 1.10, 0], 1.10),
  "garoto_topo": ("no([RY(.05),RX(-.10)],()=>garoto(1,{ex:'pavor',quad:.62,me:[-.60,.95,.42],md:[.60,.62,.62],pe:[-.40,.10,.10],pd:[.36,.26,.30],cab:[-.30,.05,-.06],oy:-.1,voa:.8,pulso:1}))", [.10, 3.05, 1.75], [0, 1.18, .10], 1.22),
@@ -57,6 +60,8 @@ def acaba(rgb, a, nome, borda=9):
     im = im.crop(im.getchannel("A").point(lambda v: 255 if v > 12 else 0).getbbox()); im.save(D / f"{nome}.png"); print(nome, im.size)
 def alfa(p, b): a = np.clip(1 - (b - p).max(2) / 255, 0, 1); return np.clip(np.where(a[..., None] > .003, p / np.maximum(a[..., None], .003), 0), 0, 255), a
 TOON_OF = "float kk=smoothstep(.10,.16,d)*smoothstep(.35,.5,l);vec3 c=b*mix(vec3(.72,.58,.74),vec3(1.12,1.08,1.02),kk);c+=b*.0*lamp.w;"
+if os.environ.get("BRILHO"):  # acabamento das thumbs do longo: degradê, reflexo e luz de contorno (mais "pintado")
+    TOON_OF = "float kk=smoothstep(.02,.30,d)*smoothstep(.35,.5,l);vec3 c=b*mix(vec3(.66,.50,.74),vec3(1.10,1.07,1.0),kk)*mix(.90,1.10,smoothstep(-.6,.9,N.y));c+=b*.0*lamp.w;"
 MODO = {"p": None, "b": None, "n": "o=vec4(N*.5+.5,1.);", "d": "float q=length(wp-olho)*8.;o=vec4(fract(q),floor(q)/255.,0.,1.);", "a": "o=vec4(pow(clamp(vc.rgb,0.,1.),vec3(1./2.2)),1.);"}
 with sync_playwright() as pw:
     b = pw.chromium.launch(args=ARGS); par = {}
@@ -66,7 +71,7 @@ with sync_playwright() as pw:
             n = Path(rota.request.url.split("?")[0].replace("file://", "")).read_text()
             i = n.find("float df=smoothstep(-.7,.8,d);")
             if i > 0: j = n.index("float rim=", i); n = n[:i] + TOON_OF + n[j:]
-            n = n.replace("if(mat==0)c+=mix(vec3(.16,.13,.10),vec3(.10,.14,.26),noite)*rim;", "c+=b*.35*smoothstep(.30,.36,rim)*kk;").replace("b*=.93+.14*pin;", "").replace("1.25*RW/1080", "2.3*RW/1080")
+            n = n.replace("if(mat==0)c+=mix(vec3(.16,.13,.10),vec3(.10,.14,.26),noite)*rim;", "" + ("c+=(b*.5+vec3(.16,.13,.08))*smoothstep(.34,.46,rim)*kk+vec3(.10,.16,.34)*smoothstep(.36,.5,rim)*(1.-kk);" if os.environ.get("BRILHO") else "c+=b*.35*smoothstep(.30,.36,rim)*kk;")).replace("b*=.93+.14*pin;", "").replace("1.25*RW/1080", "2.3*RW/1080")
             n = n.replace("brilho*pow(max(dot(N,normalize(sol+V)),0.),40.)*vec3(1.)*mix(.4,1.,l)", "1.4*brilho*smoothstep(.55,.65,pow(max(dot(N,normalize(sol+V)),0.),40.))*vec3(1.)")
             n = n.replace("if(dz>=1.){float k=", f"if(dz>=1.)c=vec3({bg}.);else if(dz>2.){{float k=").replace("vec3 c=mix(b,a,k);float s=max(dot(d,sol),0.);", f"o=vec4({bg}.,{bg}.,{bg}.,1.);return;vec3 c=mix(b,a,k);float s=max(dot(d,sol),0.);").replace("lote(P1,CEN.m,[[0,0,0,0,1,0,0,0]],IDM,0)", "0")
             n = n.replace("mixv([-.45,.80,.62],", "mixv([-.42,.42,1.0],")
@@ -76,7 +81,7 @@ with sync_playwright() as pw:
             rota.fulfill(body=n, content_type="text/javascript")
         for f in ("motor", "direcao", "_tiao"): g.route(f"**/{f}.js*", troca)
         if modo in "pb" and any(not SO or k in SO for k in OF):
-            g.goto(f"file://{R}/oficina3d/index.html?cena=_tiao&w={N}&h={N}&ss=2"); g.wait_for_timeout(500); g.add_script_tag(path=str(Path(__file__).with_name("garoto.js"))); assert not er, er
+            g.goto(f"file://{R}/oficina3d/index.html?cena=_tiao&w={N}&h={N}&ss=2"); g.wait_for_timeout(500); [g.add_script_tag(path=str(Path(__file__).with_name(x))) for x in ("garoto.js", "elenco_longo.js")]; assert not er, er
             for k, (cod, e, c, f) in OF.items():
                 if SO and k not in SO: continue
                 par.setdefault(k, {})[modo] = arr(img(g.evaluate("([cod,e,c,f])=>{g.clearRect(0,0,W,H);(0,eval)(cod);pintar({cam:{e,c,fov:f},noite:0,T:1});return saida.toDataURL('image/png')}", [cod, e, c, f])))
