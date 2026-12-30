@@ -1154,3 +1154,6 @@
 ## Qua 30/12/2026
 - **12h17 (rodada das 12h03):** faixa vazia, nenhum item aprovado; aviso mandado ao Vitor.
 - **~12h34 (conversa):** o Vitor aprovou o **barco de garrafa PET** (esfr_118), "Barco de garrafa pet Ok". Marcado `aprovado:true`; sai na faixa das 16h17 (construção) pela rodada das 16h03.
+- **12h36 (conversa):** o Vitor pediu "agenda agora e posta agora". Run 52782330836: Subiu 4AJCXxAIneY, agendado 15:55Z, thumb ok (o job ficou esperando para reaplicar a thumb e terminou como failure no fim).
+- **12h56: VETO do Vitor:** "Não poste o garrafa pet, ele está todo bugado". O vídeo já estava público (3 views às 12h59). O `cancelar` (run 52785979891) deu **403 insufficient scopes**: o token do ESFR não pode alterar vídeo. Pedi ao Vitor que deixe privado no Studio à mão. Barco devolvido à fila com `aprovado:false` e `veto`; precisa ser refeito.
+- **Conversa:** o Vitor aprovou **hipopótamos vs tatu-bola** (esfr_119) para as 16h17. Marcado `aprovado:true`.

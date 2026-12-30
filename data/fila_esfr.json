@@ -39,8 +39,20 @@
    "legenda": "20 mil hipopótamos. 1 tatu-bola de lenço vermelho. 24 horas. 🦛🌵\n\nO Tonico aceita reforço: 👍 curtida = 1 tatu, 💬 comentário = 2, 🔔 inscrição = 10. O placar da parte 2 usa os números de verdade deste vídeo!\n\nQual é o plano? Manda nos comentários 👇 O mais curtido acontece na PARTE 2. E o irmão que fugiu rolando: COVARDE ou ESPERTO?\n\n🔬 É real:\n• Hipopótamo não sabe nadar e nem boia: ele anda (e até galopa) pelo fundo do rio. (Zoológico de San Diego; National Geographic)\n• Quando o hipopótamo \"boceja\" de boca escancarada, é ameaça, não sono. Na briga, a boca abre até 150 graus. (Zoológico de San Diego)\n• Um hipopótamo macho pode passar de 4 toneladas. (Zoológico de San Diego; National Geographic)\n• O tatu-bola é a única espécie de tatu que só existe no Brasil, vive principalmente na Caatinga e consegue fechar o casco inteiro numa bola. Está ameaçado de extinção. (ICMBio; Animal Diversity Web)\n\nAnimação original feita em 3D. Nenhum bicho se machuca nesta batalha. Bicho silvestre não se pega nem se cria em casa. #hipopotamo #tatubola #caatinga #batalha #animacao #curiosidades #shorts #ese",
    "tipo": "batalha",
    "adicionado": "2026-12-30 11:20",
-   "aprovado": false,
+   "aprovado": true,
    "obs": "Batalha nova (bichos novos estudados em 30/12: hipopótamo e tatu-bola; ambiente novo: caatinga). 47,6 s, Whisper 94%, sem quadro preto. Espera o ok do Vitor."
+  },
+  {
+   "run_id": "52541513658",
+   "roteiro": "roteiros/esfr/esfr_118_barco_garrafa_3d.json",
+   "titulo": "E se você atravessasse o mar num barco de garrafa PET?",
+   "titulo_youtube": "E se você fizesse um BARCO de GARRAFA PET? 🍾⛵ #shorts",
+   "legenda": "Barco de garrafa PET: as garrafas fogem, a jangada afunda, e no fim quem manda no barco é uma gaivota. 🍾⛵🐦\n\nE você: remo novo ou virava BABÁ DE GAIVOTA? 👇\n\n🔬 É real:\n• Em 2010, o Plastiki, um catamarã que boiava com 12.500 garrafas PET, saiu de São Francisco e chegou a Sydney, na Austrália, depois de 128 dias no Oceano Pacífico. (National Geographic; NBC News)\n• Uma garrafa de 2 litros fechada empurra para cima uns 2 kg (o peso da água que ela tira do lugar: é o princípio de Arquimedes). 60 garrafas seguram uns 120 kg.\n• A gaivota-prateada tem bico amarelo com uma mancha vermelha perto da ponta. O filhote bica essa mancha para pedir comida, e bica até qualquer coisa comprida e amarela com mancha vermelha. (Niko Tinbergen, Prêmio Nobel de 1973; Audubon; The Wildlife Trusts)\n\n⚠️ É uma animação! Não entre no mar num barco caseiro: barco de verdade precisa de projeto, colete salva-vidas e alguém que saiba navegar.\n\n#garrafapet #barco #gaivota #reciclagem #engenharia #curiosidades #animacao #shorts #ese",
+   "tipo": "oficina",
+   "adicionado": "2026-12-29 13:40",
+   "aprovado": false,
+   "obs": "Construção 3D nova (praia e mar em corte, gaivota e filhotes). Espera o ok do Vitor. Sugestão de faixa: qua 30/12 16h17.",
+   "veto": "Vitor 30/12 ~13h: 'não poste o garrafa pet, ele está todo bugado'. Subiu como 4AJCXxAIneY e ficou público às 12h55; tirar do ar à mão (token sem permissão). Refazer antes de voltar."
   }
  ],
  "postados": [
@@ -1216,18 +1228,6 @@
    "aprovado": true,
    "obs": "Construção em 3D (estilo da sorveteria aprovada). Substitui a versão 2D do banho (esfr_113), que foi para a reserva. Espera o ok do Vitor. 29/12 09h, Vitor: 'Quero aprovar o touro e o banho na Antártida'.",
    "postado_em": "2026-12-29 23:17"
-  },
-  {
-   "run_id": "52541513658",
-   "roteiro": "roteiros/esfr/esfr_118_barco_garrafa_3d.json",
-   "titulo": "E se você atravessasse o mar num barco de garrafa PET?",
-   "titulo_youtube": "E se você fizesse um BARCO de GARRAFA PET? 🍾⛵ #shorts",
-   "legenda": "Barco de garrafa PET: as garrafas fogem, a jangada afunda, e no fim quem manda no barco é uma gaivota. 🍾⛵🐦\n\nE você: remo novo ou virava BABÁ DE GAIVOTA? 👇\n\n🔬 É real:\n• Em 2010, o Plastiki, um catamarã que boiava com 12.500 garrafas PET, saiu de São Francisco e chegou a Sydney, na Austrália, depois de 128 dias no Oceano Pacífico. (National Geographic; NBC News)\n• Uma garrafa de 2 litros fechada empurra para cima uns 2 kg (o peso da água que ela tira do lugar: é o princípio de Arquimedes). 60 garrafas seguram uns 120 kg.\n• A gaivota-prateada tem bico amarelo com uma mancha vermelha perto da ponta. O filhote bica essa mancha para pedir comida, e bica até qualquer coisa comprida e amarela com mancha vermelha. (Niko Tinbergen, Prêmio Nobel de 1973; Audubon; The Wildlife Trusts)\n\n⚠️ É uma animação! Não entre no mar num barco caseiro: barco de verdade precisa de projeto, colete salva-vidas e alguém que saiba navegar.\n\n#garrafapet #barco #gaivota #reciclagem #engenharia #curiosidades #animacao #shorts #ese",
-   "tipo": "oficina",
-   "adicionado": "2026-12-29 13:40",
-   "aprovado": true,
-   "obs": "Construção 3D nova (praia e mar em corte, gaivota e filhotes). Espera o ok do Vitor. Sugestão de faixa: qua 30/12 16h17.",
-   "postado_em": "2026-12-30 15:55"
   }
  ],
  "reserva": [
