@@ -1846,4 +1846,4 @@
 
 ## 30/12 (11h40): conferência da faixa das 11h47 (Publicador)
 - O cron das 11h31 ainda não tinha rodado, e a fila não tem isca (só o Banco de trás, hoje 18h47, e a Babá, qui 18h47). Nenhuma isca pendente em `aprovacoes.json`. Não mandei outro tipo no lugar.
-- Avisei o Vitor pelo push e pelo Telegram (run 52772360498): a faixa das 11h47 de hoje ficou vazia.
+- Avisei o Vitor pelo push que a faixa das 11h47 de hoje ficou vazia. O aviso no Telegram (run 52772360498) falhou: a conexão com o Telegram caiu (connection reset). Não repeti.
