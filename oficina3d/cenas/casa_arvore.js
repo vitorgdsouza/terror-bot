@@ -123,7 +123,8 @@ const CAM=[['ini',0,[-2.4,.9,7.5],[-1.4,3.2,-.6],.6],['real',.1,[3,13,64],[1,13.
  ['meio',0,[6.2,1.9,7.6],[3.8,1.0,.4],.58,'c'],['bico',0,[6.0,1.7,4.4],[4.4,1.35,.5],.46,'b'],['final',.1,[1.7,19.7,7.6],[1.6,18.9,.9],.56]];
 function camera(t){const Q=CAM.map(c=>evento(c[0])+c[1]);let i=0;for(let j=0;j<CAM.length;j++)if(TT>=Q[j]-.2)i=j;
  const A=n=>{const c=CAM[n],dv=clamp(TT-Q[n]+.2,0,4)*.15,s=n%2?1:-1,ay=c[5]==='c'?yCad()-BAIXO:c[5]==='b'?yBal()-.6:0;return[som(c[2],[s*dv,dv*.22+ay,-dv*1.2]),som(c[3],[0,ay,0])]};
- let[e,c]=A(i),q=i?io((TT-Q[i]+.2)/.52):1,f=CAM[i][4];if(q<1){const[a,b]=A(i-1);e=mixv(a,e,q);c=mixv(b,c,q);f=mix(CAM[i-1][4],f,q)}
+ let[e,c]=A(i),q=i?io((TT-Q[i]+.2)/.52):1,f=CAM[i][4];if(q<1&&i){const[a,b]=A(i-1);if(Math.hypot(...sub(c,b))>6)q=1;} // salto grande (de cima da árvore para o chão): corte seco, sem rastro borrado
+ if(q<1){const[a,b]=A(i-1);e=mixv(a,e,q);c=mixv(b,c,q);f=mix(CAM[i-1][4],f,q)}
  for(const n of['amanha','meio']){const x=de(n);if(x>0&&x<1.2){const m=Math.exp(-x*3.2)*.08;e[1]+=S(t*61)*m;c[1]+=S(t*53)*m}}
  return{e,c,fov:f}}
 function mundo(t){chao(t);arvore(t);casa(t);elevador(t);chuva(t);aves(t);heroina(t);const cam=R3&&R3._cam&&R3._thumb?R3._cam:camera(t);return{cam,noite:entre('chuva','rega')?.25:0,neb:[.84,.93,.96],furos:[],lamp:[0,0,0,0]}}
