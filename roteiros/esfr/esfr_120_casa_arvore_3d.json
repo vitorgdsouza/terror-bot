@@ -1,0 +1,263 @@
+{
+ "formato": "oficina3d",
+ "tipo": "oficina",
+ "serie": "E Se Você Construísse?",
+ "canal": "esfr",
+ "voz": "Puck",
+ "clima": "construtor",
+ "ritmo": 1.12,
+ "tomadas": 3,
+ "trilha_estilo": "oficina",
+ "cena_js": "casa_arvore",
+ "titulo": "E se você morasse no alto da árvore mais alta do Brasil?",
+ "titulo_youtube": "E se você morasse na ÁRVORE MAIS ALTA do BRASIL? 🌳🦜 #shorts",
+ "thumb_arte": "casa_arvore_3d",
+ "thumb_texto": "CASA NA ÁRVORE|DE 88 METROS?",
+ "thumb_evento": "desce",
+ "thumb_mais": 1.2,
+ "legenda_post": "Casa no alto da árvore mais alta do Brasil: elevador que sobe com peso de água, caixa de chuva, horta lá embaixo... e um tucano que não paga passagem. 🌳🪣🦜\n\nE você: cobra a PASSAGEM do tucano ou contrata ele de CONTRAPESO? 👇\n\n🔬 É real:\n• A árvore mais alta já encontrada na Amazônia é um angelim-vermelho de 88,5 metros, na Reserva do Rio Iratapuru, entre o Pará e o Amapá. Cientistas chegaram até ela em 2022. (AFP/Phys.org; Canaltech)\n• Existe trem que sobe morro só com o peso da água: o carro de cima enche um tanque, fica mais pesado, desce e puxa o de baixo para cima. O da Inglaterra (Lynton e Lynmouth) funciona assim desde 1890. (Cliff Railway Lynton; Wikipédia: water balance railway)\n• O tucano-toco pesa de 500 a 860 gramas, e o bicão dele é leve: oco, um favo de queratina com varetas finas de osso. (Biblioteca do Zoológico de San Diego; National Geographic; SeaWorld)\n\n⚠️ É uma animação! Casa e elevador no alto de árvore precisam de projeto, freio, equipamento de segurança e profissional. Não tente fazer.\n\n#casanaarvore #amazonia #tucano #engenharia #curiosidades #animacao #shorts #ese",
+ "eventos": {
+  "ini": [
+   0,
+   0
+  ],
+  "real": [
+   1,
+   "real",
+   -0.3
+  ],
+  "escada": [
+   2,
+   "subir",
+   -0.2
+  ],
+  "amanha": [
+   2,
+   "amanhã",
+   -0.2
+  ],
+  "polia": [
+   3,
+   "polia",
+   -0.2
+  ],
+  "cadeira": [
+   3,
+   "cadeira",
+   -0.2
+  ],
+  "balde": [
+   3,
+   "balde",
+   -0.2
+  ],
+  "enche": [
+   4,
+   "Enche",
+   -0.1
+  ],
+  "ench2": [
+   4,
+   "pesado",
+   -0.2
+  ],
+  "desce": [
+   4,
+   "desce...",
+   -0.1
+  ],
+  "trem": [
+   5,
+   "trem",
+   -0.3
+  ],
+  "chuva": [
+   6,
+   "chuva",
+   -0.2
+  ],
+  "caixa": [
+   6,
+   "caixa",
+   -0.6
+  ],
+  "rega": [
+   7,
+   "rega",
+   -0.2
+  ],
+  "vdesce": [
+   7,
+   "desce,",
+   -0.1
+  ],
+  "ciclo": [
+   7,
+   "Ciclo",
+   -0.3
+  ],
+  "tucano": [
+   8,
+   "tucano",
+   -0.4
+  ],
+  "meio": [
+   8,
+   "vai",
+   -0.2
+  ],
+  "bico": [
+   9,
+   "bicão",
+   -0.3
+  ],
+  "final": [
+   10,
+   "passagem",
+   -0.3
+  ]
+ },
+ "sons": [
+  {
+   "som": "vento",
+   "ev": "ini",
+   "vol": 0.5
+  },
+  {
+   "som": "sino",
+   "ev": "real",
+   "vol": 0.4
+  },
+  {
+   "som": "pancada",
+   "ev": "amanha",
+   "vol": 0.5
+  },
+  {
+   "som": "pop",
+   "ev": "polia",
+   "vol": 0.5
+  },
+  {
+   "som": "pop",
+   "ev": "cadeira",
+   "vol": 0.5
+  },
+  {
+   "som": "pop",
+   "ev": "balde",
+   "vol": 0.5
+  },
+  {
+   "som": "bolhas",
+   "ev": "enche",
+   "vol": 0.5
+  },
+  {
+   "som": "vento",
+   "ev": "desce",
+   "vol": 0.5
+  },
+  {
+   "som": "sino",
+   "ev": "trem",
+   "vol": 0.4
+  },
+  {
+   "som": "bolhas",
+   "ev": "chuva",
+   "vol": 0.5
+  },
+  {
+   "som": "bolhas",
+   "ev": "rega",
+   "vol": 0.4
+  },
+  {
+   "som": "tique",
+   "ev": "ciclo",
+   "vol": 0.5
+  },
+  {
+   "som": "pop",
+   "ev": "tucano",
+   "vol": 0.5
+  },
+  {
+   "som": "pancada",
+   "ev": "meio",
+   "vol": 0.5
+  },
+  {
+   "som": "risada",
+   "ev": "final",
+   "vol": 0.6
+  }
+ ],
+ "cenas": [
+  {
+   "narracao": "E se você morasse no alto da árvore mais alta do Brasil?"
+  },
+  {
+   "narracao": "É real: um angelim-vermelho de 88 metros e meio, na Amazônia!"
+  },
+  {
+   "narracao": "Só que subir tudo isso de escada... você chega amanhã."
+  },
+  {
+   "narracao": "Então você faz um elevador: polia, cadeira de um lado, balde do outro."
+  },
+  {
+   "narracao": "Enche o balde de água. Ele fica mais pesado que você, desce... e você sobe!"
+  },
+  {
+   "narracao": "É real: tem trem que sobe morro só com o peso da água, desde 1890."
+  },
+  {
+   "narracao": "Mas de onde vem a água? Da chuva! A calha do telhado enche a caixa."
+  },
+  {
+   "narracao": "Lá embaixo, o balde rega a horta. Você desce, ele sobe vazio. Ciclo fechado!"
+  },
+  {
+   "narracao": "Até que pousa um tucano no balde. Meio quilo a mais... e lá vai você!"
+  },
+  {
+   "narracao": "E esse bicão? É oco: um favo leve de queratina."
+  },
+  {
+   "narracao": "Cobra passagem do tucano... ou contrata ele de contrapeso?"
+  }
+ ],
+ "fortes": [
+  "árvore",
+  "alta",
+  "brasil",
+  "real",
+  "angelim-vermelho",
+  "metros",
+  "amazônia",
+  "amanhã",
+  "elevador",
+  "polia",
+  "cadeira",
+  "balde",
+  "pesado",
+  "sobe!",
+  "trem",
+  "1890",
+  "chuva!",
+  "calha",
+  "caixa.",
+  "horta.",
+  "ciclo",
+  "tucano",
+  "quilo",
+  "bicão?",
+  "oco",
+  "queratina.",
+  "passagem",
+  "contrapeso?",
+  "88"
+ ]
+}
