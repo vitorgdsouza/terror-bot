@@ -1157,3 +1157,4 @@
 - **12h36 (conversa):** o Vitor pediu "agenda agora e posta agora". Run 52782330836: Subiu 4AJCXxAIneY, agendado 15:55Z, thumb ok (o job ficou esperando para reaplicar a thumb e terminou como failure no fim).
 - **12h56: VETO do Vitor:** "Não poste o garrafa pet, ele está todo bugado". O vídeo já estava público (3 views às 12h59). O `cancelar` (run 52785979891) deu **403 insufficient scopes**: o token do ESFR não pode alterar vídeo. Pedi ao Vitor que deixe privado no Studio à mão. Barco devolvido à fila com `aprovado:false` e `veto`; precisa ser refeito.
 - **Conversa:** o Vitor aprovou **hipopótamos vs tatu-bola** (esfr_119) para as 16h17. Marcado `aprovado:true`.
+- **13h02:** hipopótamos agendado (run 52786859937): Subiu utFCJTsMV5k, sai 19:17Z (16h17), thumb ok; thumb-na-hora (run 52787115828) reaplica na hora.
