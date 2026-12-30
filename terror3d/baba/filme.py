@@ -142,7 +142,7 @@ def par(t):
     # câmeras de cada plano
     c = shot(t)
     if c == "liga":       # gancho: o receptor na mão, a telinha acende
-        u = su(t / C_BERCO); q.update(pitch=-.5 + .01 * r(4, 1.4), yaw=YAW_PORTA + .02 + .012 * r(3, 1.1), fov=mix(.95, .82, u), rx=.0, ry=-.005, rz=.24, rinc=-.08)
+        u = su(t / C_BERCO); q.update(pitch=-.5 + .01 * r(4, 1.4), yaw=YAW_PORTA + .02 + .012 * r(3, 1.1), fov=mix(.95, .82, u), rx=.0, ry=.018, rz=.24, rinc=-.08)
     elif c in ("berco", "vazio", "mobile", "gira", "canta", "ouve", "para", "pan", "pan2", "fora", "fora2"):
         q.update(modo=1, mao=0)
         if c == "berco": u = su((t - C_BERCO) / (C_QUARTO - C_BERCO)); q.update(bFov=mix(1.05, .85, u), bPitch=BERCO[1] + .03 * u)
@@ -165,11 +165,11 @@ def par(t):
     elif c == "leds":     # os LEDs, de perto: acendem sem som
         u = su((t - C_LEDS) / (CANTO0 - C_LEDS)); q.update(pitch=-.45, fov=mix(.62, .55, u), rx=-.004, ry=.024, rz=.17, rinc=-.12, yaw=YAW_PORTA + .004 * r(3, 1.1))
     elif c == "escuta":   # você, no escuro, escutando; a porta fechada lá atrás
-        u = su((t - C_ESCUTA) / (C_BOTAO - C_ESCUTA)); q.update(fov=mix(1.0, .92, u), pitch=-.15 + .01 * r(4, 1.4), rx=.02, ry=-.075, rz=.3, rinc=-.4)
+        u = su((t - C_ESCUTA) / (C_BOTAO - C_ESCUTA)); q.update(fov=mix(1.0, .92, u), pitch=-.15 + .01 * r(4, 1.4), rx=.01, ry=-.02, rz=.3, rinc=-.4)
     elif c == "botao":    # o polegar aperta FALAR
-        u = su((t - C_BOTAO) / (C_PARA - C_BOTAO)); q.update(pitch=-.45 + .006 * r(4, 1.4), fov=mix(.82, .7, u), rx=.004, ry=-.005, rz=.2, rinc=-.1, yaw=YAW_PORTA + .006 * r(3, 1.1))
+        u = su((t - C_BOTAO) / (C_PARA - C_BOTAO)); q.update(pitch=-.45 + .006 * r(4, 1.4), fov=mix(.82, .7, u), rx=.004, ry=.022, rz=.2, rinc=-.1, yaw=YAW_PORTA + .006 * r(3, 1.1))
     elif c == "silencio": # o receptor quieto (só a telinha)
-        u = su((t - C_SILENCIO) / (C_PAN - C_SILENCIO)); q.update(pitch=-.46, fov=mix(.8, .74, u), rx=.0, ry=0, rz=.22, rinc=-.08)
+        u = su((t - C_SILENCIO) / (C_PAN - C_SILENCIO)); q.update(pitch=-.46, fov=mix(.8, .74, u), rx=.0, ry=.02, rz=.22, rinc=-.08)
     elif c == "panmao":   # a telinha na mão mostra a imagem girando
         q.update(pitch=-.46 + .006 * r(4, 1.4), fov=.66, rx=.0, ry=.012, rz=.2, rinc=-.08, yaw=YAW_PORTA + .006 * r(3, 1.1))
     elif c == "porta":    # a sua porta, por dentro (o luar faz a cruz da janela nela)

@@ -2,43 +2,48 @@
  "n1": {
   "personagem": "narrador",
   "texto": "Três e dezessete. A babá eletrônica ligou sozinha.",
-  "ouvido": "13 .17. A baba eletrônica ligou sozinha.",
-  "nota": 0.75,
+  "ouvido": "3 e 17. A baba eletrônica ligou sozinha.",
+  "nota": 0.78,
   "palavras": [
    {
-    "t": "13",
+    "t": "3",
     "i": 0.0,
-    "f": 0.82
+    "f": 0.52
    },
    {
-    "t": ".17.",
-    "i": 0.82,
-    "f": 1.8
+    "t": "e",
+    "i": 0.52,
+    "f": 0.84
+   },
+   {
+    "t": "17.",
+    "i": 0.84,
+    "f": 1.38
    },
    {
     "t": "A",
-    "i": 2.76,
-    "f": 2.92
+    "i": 6.64,
+    "f": 7.14
    },
    {
     "t": "baba",
-    "i": 2.92,
-    "f": 3.1
+    "i": 7.14,
+    "f": 7.32
    },
    {
     "t": "eletrônica",
-    "i": 3.1,
-    "f": 3.96
+    "i": 7.32,
+    "f": 8.14
    },
    {
     "t": "ligou",
-    "i": 3.96,
-    "f": 4.32
+    "i": 8.14,
+    "f": 8.5
    },
    {
     "t": "sozinha.",
-    "i": 4.32,
-    "f": 5.02
+    "i": 8.5,
+    "f": 9.18
    }
   ]
  },
