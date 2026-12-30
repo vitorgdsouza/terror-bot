@@ -1847,3 +1847,10 @@
 ## 30/12 (11h40): conferência da faixa das 11h47 (Publicador)
 - O cron das 11h31 ainda não tinha rodado, e a fila não tem isca (só o Banco de trás, hoje 18h47, e a Babá, qui 18h47). Nenhuma isca pendente em `aprovacoes.json`. Não mandei outro tipo no lugar.
 - Avisei o Vitor pelo push que a faixa das 11h47 de hoje ficou vazia. O aviso no Telegram (run 52772360498) falhou: a conexão com o Telegram caiu (connection reset). Não repeti.
+
+## 30/12 (15h53): rodada de produção (Revisor + Publicador)
+- **Revisor:** nenhum render novo de terror desde a rodada das 07h23. `terror3d-render.yml`: o último continua sendo o run 52737592861 (A babá eletrônica, nº 126, já na fila). `refazer-video.yml`: só runs do outro canal (ESFR 119 e 120, o 52798442352 em andamento); não mexi. Os "renderizado" do registro já têm vídeo na fila ou postado, menos o nº 121 (Gata do quintal), reprovado em 27/12. O nº 29 (longo) segue "renderizando" só no registro.
+- **Vetos do Vitor:** nenhum (nada com status "refazer").
+- **Publicador:** nada novo passou, nada entrou na fila. O Banco de trás já saiu da fila (agendado às 18h20 UTC para hoje 18h47). **Fila:** só a Babá eletrônica (qui 31/12 18h47). **Vazias nos próximos 3 dias:** 11h47 de qui, sex e sáb; 18h47 de sex 01/01 e sáb 02/01. Nenhum roteiro "pendente" ou "aprovado" sem render, então não disparei nada. Não produzi no motor 2D (lei de 27/12).
+- **Mesa do Gerente:** sem mudança. **Telegram:** não repeti; o Vitor já foi avisado das faixas vazias hoje.
+- **Para a rodada das 07h23 de amanhã:** fechar o buraco antes de tudo: o 5º filme 3D (protocolo) para sex 01/01 18h47, um 6º para sáb 02/01 18h47 e o modelo de isca 3D curta para as 11h47.
