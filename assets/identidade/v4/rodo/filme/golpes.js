@@ -1,0 +1,52 @@
+// GOLPES do filme (quadro largo, 12 q/s). Punho gigante perto da câmera, corpo inteiro no golpe, um impacto por plano.
+const VL=mk(VG,{me:[-.15,.62,.44],md:[.17,.56,.32]});
+const luta=(id,N,cam,g,L='n',tipo='una')=>{PC[id]={L:1,n:N,cam,luz:L,tipo,g:i=>g(tipo==='loop'?i/N:i/(N-1||1))}};
+const cm=(e0,e1,c0,c1,f)=>k=>[lp(e0,e1,k),lp(c0,c1,k),f];
+const V_ESQ=mk(VL,{quad:.62,tor:.38,lado:.34,gira:.25,cab:[-.30,0,-.20],oy:.8,me:[-.18,.60,.36],md:[.20,.56,.28],pe:[-.22,.09,.36],pd:[.26,.11,-.36]});
+const V_ARMA=mk(VL,{quad:.62,tor:.30,lado:-.22,gira:-.75,cab:[-.25,.65,0],oy:.7,boca:'dentes',olho:1,me:[-.14,.62,.40],md:[.42,.02,-.02],hd:[.4,-.4,-1],pe:[-.22,.09,.36],pd:[.26,.15,-.36]});
+const V_UP=mk(VL,{quad:1.10,tor:-.12,lado:.06,gira:.22,cab:[-.26,-.10,0],oy:.8,boca:'grito',olho:1,me:[-.26,.44,.16],md:[.06,.98,.52],hd:[.6,-1,0],pe:[-.18,.09,.30],pd:[.18,.24,-.26],cd:.08});
+const V_JAB=mk(VL,{gira:-.35,tor:.20,me:[.04,.78,.92],md:[.22,.56,.26],cab:[.02,.30,0],boca:'dentes',olho:1}),V_CRU=mk(VL,{gira:.55,tor:.22,md:[-.02,.80,.92],me:[-.24,.56,.26],cab:[.02,-.40,0],boca:'dentes',olho:1});
+const V_HIT=mk(VL,{quad:.96,tor:-.40,gira:.2,cab:[-.55,.25,.2],me:[-.62,.50,.20],md:[.66,.60,.10],boca:'dentes',sob:'triste',olho:.35,oy:0,pe:[-.18,.09,.34],pd:[.20,.09,-.20]});
+const V_VOA=mk(V_HIT,{tor:-.15,me:[-.70,.80,.30],md:[.72,.86,.24],pe:[-.22,.52,.52],pd:[.24,.30,.44]});
+const MB=mk(MG,{quad:1.06,me:[-.34,.60,.60],md:[.40,.54,.48],he:[-1,-.6,.1],hd:[1,-.6,0],pe:[-.36,.12,.36],pd:[.38,.12,-.34]});
+const M_ARMA=mk(MB,{gira:.75,tor:.05,md:[1.02,.74,-.42],hd:[.6,.2,-1],cab:[.10,-.60,0]}),M_GANCHO=mk(MB,{gira:-.75,tor:.34,md:[.10,.70,1.10],hd:[1,.1,0],me:[-.50,.40,.20],cab:[.14,.60,0]});
+const M_DESCE=mk(MB,{gira:-.55,tor:.62,quad:.98,md:[.06,.10,1.12],hd:[1,.5,.2],cab:[-.1,.4,0]}),M_ALTO=mk(MB,{gira:.4,tor:-.12,md:[.62,1.30,-.10],hd:[1,0,-.4],cab:[.05,-.3,0]});
+const M_HIT=mk(MB,{quad:1.14,tor:-.36,gira:.15,cab:[-.55,.2,.12],me:[-1.0,.62,.20],md:[1.02,.70,.10],pe:[-.34,.12,.36],pd:[.36,.12,-.24]});
+const RG={quad:1.18,tor:.04,gira:-.10,me:[-.24,.66,.52],md:[.27,.56,.40],he:[-.8,-1,.1],hd:[.7,-1,0],pe:[-.24,.09,.34],pd:[.26,.11,-.36],cab:[.04,0,0],semToalha:1};
+const R_JAB0=mk(RG,{gira:.40,me:[-.36,.66,.12]}),R_JAB=mk(RG,{gira:-.62,tor:.22,me:[.12,.98,1.25],md:[.30,.62,.30],cab:[.10,.45,0]});
+const R_ESQ=mk(RG,{quad:1.10,lado:-.30,tor:-.10,cab:[.02,.1,.22]}),R_HIT=mk(RG,{quad:1.24,tor:-.42,gira:.2,cab:[-.62,.18,.20],me:[-.86,.80,.34],md:[.90,.90,.22],pe:[-.24,.09,.36],pd:[.26,.09,-.26]});
+const R_VOA=mk(R_HIT,{tor:-.10,cab:[-.42,.1,.2],me:[-.92,1.14,.40],md:[.94,1.20,.32],pe:[-.30,.78,.66],pd:[.32,.44,.56]});
+const L2=[[.1,1.15,7.2],[.04,1.30,0],.60];
+// ---- Muralha
+luta('L_m_solta',8,cm([.1,1.7,2.9],[.05,1.7,2.6],[0,1.75,0],[0,1.75,0],.80),k=>P('muralha',seq(k,[[0,MB],[.40,M_ARMA],[.70,mk(M_GANCHO,{escL:1.7,grande:1}),si],[1,mk(M_GANCHO,{escL:1.7,grande:1,md:[-.30,.66,1.0]})]]),0));
+luta('L_m_erra1',10,L2,k=>{P('voce',seq(k,[[0,VL],[.30,VL],[.50,V_ESQ,so],[1,V_ESQ]]),1.25,-.95);P('muralha',seq(k,[[0,MB],[.30,M_ARMA],[.55,M_GANCHO,si],[.75,mk(M_GANCHO,{gira:-1.1,md:[-.30,.60,1.0]})],[1,MB]]),-1.25,1.05)});
+luta('L_m_erra2',10,L2,k=>{P('voce',seq(k,[[0,VL],[.25,VL],[.48,mk(V_ESQ,{lado:-.42,quad:.72,cab:[-.2,0,.2]}),so],[1,mk(V_ESQ,{lado:-.36,quad:.74})]]),1.25,-.95-.35*sv((k-.25)/.3));P('muralha',seq(k,[[0,MB],[.30,M_ALTO],[.52,M_DESCE,si],[.8,M_DESCE],[1,MB]]),-1.25,1.05-.25*sv(k*2))});
+luta('L_m_parede',9,cm([.8,1.3,5.6],[.5,1.3,5.0],[0,1.45,0],[0,1.40,0],.62),k=>P('muralha',seq(k,[[0,M_ALTO],[.28,mk(M_ALTO,{tor:-.2})],[.50,mk(MB,{gira:-.6,tor:.30,md:[.12,.82,1.05],hd:[1,.1,0],cab:[0,.5,0]}),si],[1,mk(MB,{gira:-.6,tor:.32,md:[.12,.80,1.03],hd:[1,.1,0],cab:[0,.5,0]})]]),.5));
+luta('L_v_jab',6,cm([.15,1.85,1.75],[.12,1.85,1.60],[0,1.66,0],[0,1.66,0],1.05),k=>P('voce',mistura(VL,mk(V_JAB,{me:[.10,.72,1.05],escL:1.5,grande:-1}),so(k/.55)-(k>.75?.25:0)),0));
+luta('L_v_cru',6,cm([-.15,1.85,1.75],[-.12,1.85,1.60],[0,1.66,0],[0,1.66,0],1.05),k=>P('voce',mistura(VL,mk(V_CRU,{md:[-.10,.72,1.05],escL:1.5,grande:1}),so(k/.55)-(k>.75?.25:0)),0));
+luta('L_v_cru_v',6,cm([-.15,1.85,1.75],[-.12,1.85,1.60],[0,1.66,0],[0,1.66,0],1.05),k=>P('voce',mistura(VL,mk(V_CRU,{md:[-.10,.72,1.05],escL:1.7,grande:1,boca:'grito',tor:.3}),so(k/.55)),0),'v');
+luta('L_v_jab_v',6,cm([.15,1.85,1.75],[.12,1.85,1.60],[0,1.66,0],[0,1.66,0],1.05),k=>P('voce',mistura(VL,mk(V_JAB,{me:[.10,.72,1.05],escL:1.7,grande:-1,boca:'grito',tor:.3}),so(k/.55)),0),'v');
+luta('L_m_jab',7,cm([-.2,1.7,4.4],[-.1,1.7,4.6],[0,1.75,0],[.05,1.78,0],.62),k=>{P('muralha',mistura(MB,mk(M_HIT,{tor:-.16,cab:[-.40,.3,.1],me:MB.me,md:MB.md}),so(k/.35)*(1-.4*k)),-1.0,.55);P('voce',mistura(V_JAB,VL,sv((k-.4)/.6)),1.25,-1.15)});
+luta('L_v_abaixa',8,cm([.5,1.0,4.6],[.4,.8,3.9],[0,1.0,0],[0,.85,0],.70),k=>P('voce',seq(k,[[0,VL],[.35,V_ESQ,so],[.60,V_ESQ],[1,V_ARMA]]),.75));
+luta('L_v_varre',8,cm([.55,.62,2.9],[.25,.55,2.5],[.05,.45,0],[0,.55,0],.80),k=>P('voce',seq(k,[[0,mk(V_ARMA,{gira:-1.0,quad:.58})],[.35,mk(V_ARMA,{gira:-1.1,quad:.56,pd:[.62,.10,.10]})],[1,mk(V_ARMA,{gira:.20,quad:.72,pd:[.05,.10,.62],md:[.36,.10,.20]}),so]]),.35));
+luta('L_v_sobe',7,cm([.10,1.98,1.46],[.08,1.98,1.30],[.02,1.66,0],[.02,1.72,0],1.16),k=>{const q=si(k/.8);P('voce',mk(V_UP,{tor:.10,quad:lp(.74,.98,q),gira:lp(-.6,.55,q),lado:0,cab:[-.05,lp(.4,-.4,q),0],me:[-.30,.42,.10],md:lp([.42,.30,.10],[.22,.80,1.10],q),grande:1,escL:lp(1.1,2.0,q),oy:.6}),-.05,0,-.35)});
+luta('L_m_imp',2,[[.45,1.10,6.0],[.12,1.55,0],.66],k=>{P('voce',V_UP,1.15,-.80);P('muralha',M_HIT,-1.1,.62)});
+luta('L_m_sobe',9,cm([.45,1.10,6.0],[.45,1.10,6.6],[.12,1.55,0],[.2,1.55,0],.66),k=>{P('voce',mk(V_UP,{md:[.06,.98+.16*so(k),.52-.10*k]}),1.15,-.80);const q=so(k);P('muralha',mistura(M_HIT,mk(M_HIT,{tor:-.25,me:[-1.05,.90,.3],md:[1.08,1.0,.2],pe:[-.36,.40,.5],pd:[.38,.24,.4]}),q),-1.1,.62+q*.9,0,[TR(0,q*.22,0),RX(-.22*q)])});
+luta('L_m_senta',10,cm([-.4,.95,7.6],[-.2,.95,7.0],[.3,1.15,0],[.3,1.05,0],.56),k=>{const y=k<.35?lp(.55,0,si(k/.35)):.06*Math.abs(Math.sin(k*14))*(1-k);P('muralha',mk(M_HIT,{quad:.42,tor:-.18,cab:[lp(-.3,.42,sv((k-.3)/.5)),.05,.1],me:[-.98,-.08,.2],md:[1.0,-.06,.2],pe:[-.50,.12,1.12],pd:[.52,.12,1.02],je:[-.3,1,.1],jd:[.3,1,.1]}),-.45,1.35,-.4,[TR(0,y,0)]);P('voce',mistura(V_UP,mk(VL,{quad:.98,me:[-.42,.06,.20],md:[.42,.06,.20]}),so(k)),.55,-1.0,.4)});
+// ---- o Rei
+luta('L_r_estuda',10,cm([.1,1.15,7.4],[.6,1.15,6.6],[.02,1.38,0],[.04,1.42,0],.58),k=>{P('voce',mk(VL,{lado:.06*Math.sin(k*9),quad:.92+.02*Math.cos(k*12)}),1.25,-.95+.10*k);P('rei',mk(RG,{lado:.03*Math.sin(k*5)}),-1.25,1.0-.10*k)});
+luta('L_r_ganha',9,cm([.2,1.2,5.8],[.3,1.2,5.6],[.04,1.45,0],[.1,1.50,0],.62),k=>{P('voce',seq(k,[[0,VL],[.22,V_JAB,so],[.42,VL],[.62,V_CRU,so],[1,V_CRU]]),1.25,-.80);P('rei',seq(k,[[0,RG],[.20,RG],[.30,mk(RG,{cab:[-.35,.2,.1],tor:-.12}),so],[.58,RG],[.68,mk(R_HIT,{tor:-.22,me:RG.me,md:RG.md}),so],[1,mk(R_HIT,{tor:-.14,me:RG.me,md:RG.md})]]),-1.25,.78+.25*k)});
+luta('L_r_desvia',12,cm([.1,1.2,6.2],[-.2,1.2,5.9],[.02,1.42,0],[.02,1.42,0],.62),k=>{const c=k*3;const p=c<1?V_JAB:c<2?V_CRU:V_JAB,q=c%1;P('voce',mistura(mk(VL,{boca:'grito',md:[.40,.30,.1]}),mk(p,{boca:'grito',tor:.34}),Math.sin(q*3.14)),1.25,-.85+.12*k);P('rei',mistura(RG,mk(R_ESQ,{lado:(c<1||c>=2?-1:1)*.32}),Math.sin(Math.min(1,q*1.2)*3.14)),-1.25,.92+.10*k)},'v');
+luta('L_r_coroada',9,cm([.1,1.10,6.9],[.4,1.10,6.5],[.04,1.36,0],[.04,1.36,0],.60),k=>{const t=k;P('voce',seq(t,[[0,mk(V_CRU,{md:[.3,.5,.6]})],[.45,mk(VL,{me:[-.44,.1,.2],md:[.44,.2,.3]})],[.52,V_HIT,so],[1,mk(V_HIT,{tor:-.55,quad:.86})]]),1.25,-.78-.45*so((t-.5)/.5));P('rei',seq(t,[[0,RG],[.20,R_JAB0],[.48,R_JAB,si],[.8,R_JAB],[1,RG]]),-1.25,.80-.22*sv(t*2.4))});
+luta('L_r_pov',7,cm([0,1.85,2.8],[0,1.85,2.5],[0,2.0,0],[0,2.0,0],.88),k=>P('rei',mistura(R_JAB0,mk(R_JAB,{me:[.0,.72,1.25],escL:1.7,grande:-1}),si(k/.7)),0));
+luta('L_v_cai',11,cm([-.6,.95,6.6],[-.4,.90,5.8],[0,1.1,0],[0,.75,0],.58),k=>{const h=k<.42?lp(.34,0,si(k/.42)):.10*Math.abs(Math.sin((k-.42)*12))*(1-k);P('voce',seq(k,[[0,V_VOA],[.40,mk(V_VOA,{quad:.6,tor:-.8}),si],[.5,mk(DEIT)],[1,mk(DEIT,{olho:.2})]]),.95,0,0,[TR(0,h,0)])});
+luta('L_r_jab',7,cm([-.2,1.6,4.6],[-.1,1.6,4.8],[0,1.80,0],[.05,1.82,0],.64),k=>{P('rei',mistura(RG,mk(R_HIT,{tor:-.16,cab:[-.40,.3,.1],me:RG.me,md:RG.md}),so(k/.35)*(1-.4*k)),-1.0,.50);P('voce',mistura(V_JAB,VL,sv((k-.4)/.6)),1.25,-1.0)});
+luta('L_r_imp',2,[[.45,1.05,4.75],[.12,1.78,0],.76],k=>{P('voce',V_UP,1.15,-.52);P('rei',R_HIT,-1.2,.46)});
+luta('L_r_sobe',9,cm([.45,1.05,4.75],[.45,1.05,5.5],[.12,1.78,0],[.12,1.82,0],.76),k=>{const q=so(k);P('voce',mk(V_UP,{md:[.06,.98+.16*q,.52-.10*q]}),1.15,-.52);P('rei_sc',mistura(R_HIT,R_VOA,q),-1.2,.46+q*.5,0,[TR(0,q*.36,0),RX(-.35*q)]);no([TR(.62+q*.55,2.55+q*.62-k*k*.3,.15),RZ(-q*2.4),RX(q*1.1)],coroaObj)});
+luta('L_r_voa',9,[[0,1.35,5.2],[0,1.62,0],.66],k=>P('rei_sc',mk(R_VOA,{me:[-.92,1.14,.40+.1*Math.sin(k*10)],cab:[-.45,.1,.2+.06*Math.sin(k*9)]}),-1.25,.35-.5*k,0,[TR(0,.62,0),RX(-.95-.25*k)]));
+luta('L_r_cai',13,cm([-.5,.72,5.7],[-.3,.72,5.4],[.22,1.24,0],[.22,1.15,0],.76),k=>{const t=k*1.4,y=t<.22?lp(.75,0,si(t/.22)):.10*Math.abs(Math.sin((t-.22)*9))*Math.max(0,1-(t-.22)*3);P('voce',mistura(V_UP,mk(VL,{quad:.98,me:[-.42,.06,.20],md:[.42,.06,.20],boca:'serio'}),so(t/.55)),.35,-.62,.5);P('rei_sc',mk(R_HIT,{quad:.30,tor:-.50,lado:.10,cab:[.62,.15,.25],me:[-.80,.02,-.10],md:[.82,.04,-.05],pe:[-.40,.10,1.16],pd:[.42,.12,1.12],je:[0,1,.1],jd:[0,1,.1]}),-.8,1.2,-.6,[TR(0,y,0)])});
+luta('L_r_ouve',8,cm([.3,1.6,4.2],[.2,1.65,3.7],[.05,1.85,0],[.05,1.92,0],.58),k=>{P('voce',mk(VL,{cab:[-.10,.0,0]}),1.05,-.62,.1);P('rei',mk(RG,{tor:.26+.04*k,cab:[.18,.1,.12]}),-1.0,.48,-.1)});
+// ---- o golpe da família: pai (água) e tio (spray)
+const FG=(o)=>({A:mk(VL,o,{quad:.94,boca:'serio'}),B:mk(V_ESQ,o,{boca:'serio'}),C:mk(V_ARMA,o,{boca:'serio'}),D:mk(V_UP,o,{boca:'dentes'})});
+const golpeF=(id,n,o,L)=>{const f=FG(o);luta(id,16,cm([-.3,1.05,6.0],[.3,.95,5.2],[0,1.25,0],[.05,1.40,0],.64),k=>P(n,seq(k,[[0,f.A],[.18,f.A],[.34,f.B,so],[.50,f.C],[.62,mk(f.C,{gira:-.2,quad:.66,pd:[.40,.10,.40]})],[.76,f.D,so],[1,mk(f.D,{md:[.06,1.10,.44]})]]),.95),L)};
+golpeF('L_pai_golpe','rodo',{fe:1,fd:1,sob:'brava'},'n');golpeF('L_tio_golpe','risco_dia',{fe:1,fd:1,sob:'calma'},'q');
