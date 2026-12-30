@@ -5,10 +5,10 @@ import numpy as np
 from PIL import Image, ImageFilter
 from playwright.sync_api import sync_playwright
 V4 = Path(__file__).resolve().parents[2]; R = V4.parents[2]; sys.path.insert(0, str(V4 / "rodo")); from noir import luz
-O = Path(sys.argv[1]); O.mkdir(parents=True, exist_ok=True); L = sys.argv[2]; W, H = {"L": (1440, 810), "B": (1300, 900), "Q": (900, 900)}[L]; pi, pn = map(int, sys.argv[3].split("/")); so = sys.argv[4:]
+O = Path(sys.argv[1]); O.mkdir(parents=True, exist_ok=True); L = sys.argv[2]; W, H = {"L": (1440, 810), "B": (1300, 900), "Q": (900, 900), "T": (1920, 1080)}[L]; pi, pn = map(int, sys.argv[3].split("/")); so = sys.argv[4:]
 src = (V4 / "recortes_toon.py").read_text(); ARGS = eval(src[src.index("ARGS = ") + 7:src.index("\nN = 1800")])
 i = src.index("        def troca(rota):"); TROCA = textwrap.dedent(src[i:src.index("\n        for f in (", i)]); i = src.index('TOON_OF = "float kk'); TOON = eval(src[i + 10:src.index("\n", i)])
-LUZ = {"n": {}, "v": dict(quente=(1, .25, .15), fria=(1.0, .22, .20)), "q": dict(quente=(1, .55, .2), fria=(1.0, .62, .30)), "c": dict(lado=1, fria=(.35, .60, .8)), "s": dict(fria=(.9, .75, .5)), "a": dict(lado=1, quente=(1, .6, .25), fria=(1.0, .74, .45), forca=1.12)}
+LUZ = {"n": {}, "h": dict(lado=1), "v": dict(quente=(1, .25, .15), fria=(1.0, .22, .20)), "q": dict(quente=(1, .55, .2), fria=(1.0, .62, .30)), "c": dict(lado=1, fria=(.35, .60, .8)), "s": dict(fria=(.9, .75, .5)), "a": dict(lado=1, quente=(1, .6, .25), fria=(1.0, .74, .45), forca=1.12)}
 def tom(o, a, k):  # cor de cada mundo: v ódio, q laje do tio, c luz do celular, s foto velha, a amanhecer
     l = o.mean(2, keepdims=True)
     if k == "v": return np.clip(l * np.array([1.25, .50, .42]) * .75 + o * np.array([.55, .22, .20]), 0, 1)
@@ -25,10 +25,10 @@ with sync_playwright() as pw:
         exec(TROCA.replace("rota.fulfill(", "n = n if modo != 'n' else n.replace('e*.88);\\n o=vec4(c,1.);}', 'e*.88);\\n o=vec4(g0.xyz,1.);}')\n    rota.fulfill("), esc); g = b.new_page(); er = []; g.on("pageerror", lambda e: er.append(str(e)))
         for f in ("motor", "direcao", "_tiao"): g.route(f"**/{f}.js*", esc["troca"])
         g.goto(f"file://{R}/oficina3d/index.html?cena=_tiao&w={W}&h={H}&ss=1.4"); g.wait_for_timeout(500)
-        for x in ("garoto.js", "elenco_longo.js", "rodo/elenco_rodo.js", "rodo/elenco_rodo_dia.js", "rodo/filme/pecas.js", "rodo/filme/golpes.js"):
+        for x in ("garoto.js", "elenco_longo.js", "rodo/elenco_rodo.js", "rodo/elenco_rodo_dia.js", "rodo/filme/pecas.js", "rodo/filme/golpes.js", "rodo/filme/thumb.js"):
             if (V4 / x).exists(): g.add_script_tag(path=str(V4 / x))
         assert not er, er; g.evaluate("()=>{globalThis.quadro=(id,i)=>{const p=PC[id];g.clearRect(0,0,W,H);p.g(i);const[e,c,f]=typeof p.cam==='function'?p.cam(i/(p.n-1||1)):p.cam;pintar({cam:{e,c,fov:f},noite:0,T:1});return saida.toDataURL('image/png')}}"); G[modo] = g
-    I = G["p"].evaluate("()=>Object.fromEntries(Object.entries(PC).map(([k,p])=>[k,{n:p.n,luz:p.luz||'n',tipo:p.tipo,L:p.L?'L':((typeof p.cam==='function'?p.cam(0):p.cam)[2]===.42||(typeof p.cam==='function'?p.cam(0):p.cam)[2]===.27)?'B':'Q',cam:typeof p.cam==='function'?p.cam(0):p.cam}]))")
+    I = G["p"].evaluate("()=>Object.fromEntries(Object.entries(PC).map(([k,p])=>[k,{n:p.n,luz:p.luz||'n',tipo:p.tipo,L:p.T?'T':p.L?'L':((typeof p.cam==='function'?p.cam(0):p.cam)[2]===.42||(typeof p.cam==='function'?p.cam(0):p.cam)[2]===.27)?'B':'Q',cam:typeof p.cam==='function'?p.cam(0):p.cam}]))")
     nomes = [k for k in I if I[k]["L"] == L and (not so or k in so)][pi::pn]; print(len(nomes), "peças", sum(I[k]["n"] for k in nomes), "quadros", flush=True); t0 = time.time(); feito = 0
     for k in nomes:
         m = I[k]; js = O / f"{k}.json"
