@@ -1,0 +1,384 @@
+{
+ "n1": {
+  "personagem": "narrador",
+  "texto": "Três e dezessete. A babá eletrônica ligou sozinha.",
+  "ouvido": "3 e 17. A baba eletrônica ligou sozinha.",
+  "nota": 0.78,
+  "palavras": [
+   {
+    "t": "3",
+    "i": 0.0,
+    "f": 0.52
+   },
+   {
+    "t": "e",
+    "i": 0.52,
+    "f": 0.84
+   },
+   {
+    "t": "17.",
+    "i": 0.84,
+    "f": 1.38
+   },
+   {
+    "t": "A",
+    "i": 6.64,
+    "f": 7.14
+   },
+   {
+    "t": "baba",
+    "i": 7.14,
+    "f": 7.32
+   },
+   {
+    "t": "eletrônica",
+    "i": 7.32,
+    "f": 8.14
+   },
+   {
+    "t": "ligou",
+    "i": 8.14,
+    "f": 8.5
+   },
+   {
+    "t": "sozinha.",
+    "i": 8.5,
+    "f": 9.18
+   }
+  ]
+ },
+ "n2": {
+  "personagem": "narrador",
+  "texto": "Só que nessa casa não tem criança nenhuma.",
+  "ouvido": "Só que nessa casa não tem criança nenhuma.",
+  "nota": 1.0,
+  "palavras": [
+   {
+    "t": "Só",
+    "i": 2.05,
+    "f": 2.55
+   },
+   {
+    "t": "que",
+    "i": 2.55,
+    "f": 2.69
+   },
+   {
+    "t": "nessa",
+    "i": 2.69,
+    "f": 2.93
+   },
+   {
+    "t": "casa",
+    "i": 2.93,
+    "f": 3.35
+   },
+   {
+    "t": "não",
+    "i": 3.35,
+    "f": 3.65
+   },
+   {
+    "t": "tem",
+    "i": 3.65,
+    "f": 3.83
+   },
+   {
+    "t": "criança",
+    "i": 3.83,
+    "f": 4.35
+   },
+   {
+    "t": "nenhuma.",
+    "i": 4.35,
+    "f": 4.91
+   }
+  ]
+ },
+ "n3": {
+  "personagem": "narrador",
+  "texto": "Atrás do aparelho, um aviso do antigo dono.",
+  "ouvido": "Atrás do aparelho, um aviso do antigo dono.",
+  "nota": 1.0,
+  "palavras": [
+   {
+    "t": "Atrás",
+    "i": 2.25,
+    "f": 3.03
+   },
+   {
+    "t": "do",
+    "i": 3.03,
+    "f": 3.23
+   },
+   {
+    "t": "aparelho,",
+    "i": 3.23,
+    "f": 3.85
+   },
+   {
+    "t": "um",
+    "i": 4.21,
+    "f": 4.37
+   },
+   {
+    "t": "aviso",
+    "i": 4.37,
+    "f": 4.85
+   },
+   {
+    "t": "do",
+    "i": 4.85,
+    "f": 5.05
+   },
+   {
+    "t": "antigo",
+    "i": 5.05,
+    "f": 5.51
+   },
+   {
+    "t": "dono.",
+    "i": 5.51,
+    "f": 6.01
+   }
+  ]
+ },
+ "n4": {
+  "personagem": "narrador",
+  "texto": "No quarto vazio, o móbile começa a girar.",
+  "ouvido": "No quarto vazio, o móbile começa a girar.",
+  "nota": 1.0,
+  "palavras": [
+   {
+    "t": "No",
+    "i": 2.02,
+    "f": 2.82
+   },
+   {
+    "t": "quarto",
+    "i": 2.82,
+    "f": 3.22
+   },
+   {
+    "t": "vazio,",
+    "i": 3.22,
+    "f": 3.86
+   },
+   {
+    "t": "o",
+    "i": 4.4,
+    "f": 4.5
+   },
+   {
+    "t": "móbile",
+    "i": 4.5,
+    "f": 4.96
+   },
+   {
+    "t": "começa",
+    "i": 4.96,
+    "f": 5.4
+   },
+   {
+    "t": "a",
+    "i": 5.4,
+    "f": 5.68
+   },
+   {
+    "t": "girar.",
+    "i": 5.68,
+    "f": 6.52
+   }
+  ]
+ },
+ "n5": {
+  "personagem": "narrador",
+  "texto": "E alguém canta. Bem baixinho.",
+  "ouvido": "E alguém canta. Bem baixinho.",
+  "nota": 1.0,
+  "palavras": [
+   {
+    "t": "E",
+    "i": 2.18,
+    "f": 2.78
+   },
+   {
+    "t": "alguém",
+    "i": 2.78,
+    "f": 3.1
+   },
+   {
+    "t": "canta.",
+    "i": 3.1,
+    "f": 3.68
+   },
+   {
+    "t": "Bem",
+    "i": 5.9,
+    "f": 6.6
+   },
+   {
+    "t": "baixinho.",
+    "i": 6.6,
+    "f": 7.22
+   }
+  ]
+ },
+ "n6": {
+  "personagem": "narrador",
+  "texto": "Você aperta o botão. E sussurra: quem tá aí?",
+  "ouvido": "Você aperta o botão. E sussurra. Quem tá aí?",
+  "nota": 1.0,
+  "palavras": [
+   {
+    "t": "Você",
+    "i": 2.55,
+    "f": 3.15
+   },
+   {
+    "t": "aperta",
+    "i": 3.15,
+    "f": 3.65
+   },
+   {
+    "t": "o",
+    "i": 3.65,
+    "f": 3.75
+   },
+   {
+    "t": "botão.",
+    "i": 3.75,
+    "f": 4.19
+   },
+   {
+    "t": "E",
+    "i": 5.45,
+    "f": 6.05
+   },
+   {
+    "t": "sussurra.",
+    "i": 6.05,
+    "f": 6.63
+   },
+   {
+    "t": "Quem",
+    "i": 7.97,
+    "f": 8.67
+   },
+   {
+    "t": "tá",
+    "i": 8.67,
+    "f": 8.85
+   },
+   {
+    "t": "aí?",
+    "i": 8.85,
+    "f": 9.05
+   }
+  ]
+ },
+ "n7": {
+  "personagem": "narrador",
+  "texto": "A cantoria para.",
+  "ouvido": "A cantoria para.",
+  "nota": 1.0,
+  "palavras": [
+   {
+    "t": "A",
+    "i": 2.23,
+    "f": 2.57
+   },
+   {
+    "t": "cantoria",
+    "i": 2.57,
+    "f": 2.95
+   },
+   {
+    "t": "para.",
+    "i": 2.95,
+    "f": 3.45
+   }
+  ]
+ },
+ "n8": {
+  "personagem": "narrador",
+  "texto": "E a câmera vira. Sozinha.",
+  "ouvido": "E a câmera vira. Sozinha.",
+  "nota": 1.0,
+  "palavras": [
+   {
+    "t": "E",
+    "i": 2.5,
+    "f": 2.92
+   },
+   {
+    "t": "a",
+    "i": 2.92,
+    "f": 3.02
+   },
+   {
+    "t": "câmera",
+    "i": 3.02,
+    "f": 3.38
+   },
+   {
+    "t": "vira.",
+    "i": 3.38,
+    "f": 4.7
+   },
+   {
+    "t": "Sozinha.",
+    "i": 8.68,
+    "f": 9.52
+   }
+  ]
+ },
+ "n9": {
+  "personagem": "narrador",
+  "texto": "Para a porta do seu quarto. Por fora.",
+  "ouvido": "Para a porta do seu quarto. Por fora.",
+  "nota": 1.0,
+  "palavras": [
+   {
+    "t": "Para",
+    "i": 1.94,
+    "f": 2.78
+   },
+   {
+    "t": "a",
+    "i": 2.78,
+    "f": 2.94
+   },
+   {
+    "t": "porta",
+    "i": 2.94,
+    "f": 3.16
+   },
+   {
+    "t": "do",
+    "i": 3.16,
+    "f": 3.38
+   },
+   {
+    "t": "seu",
+    "i": 3.38,
+    "f": 3.54
+   },
+   {
+    "t": "quarto.",
+    "i": 3.54,
+    "f": 3.96
+   },
+   {
+    "t": "Por",
+    "i": 7.98,
+    "f": 8.82
+   },
+   {
+    "t": "fora.",
+    "i": 8.82,
+    "f": 9.18
+   }
+  ]
+ }
+}
