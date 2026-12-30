@@ -1807,3 +1807,32 @@
 - **Publicador:** nada novo passou, nada entrou na fila. O Olho mágico já saiu da fila (agendado para hoje 18h47). **Fila:** só Banco de trás (qua 30/12 18h47). **Vazias nos próximos 3 dias:** 11h47 de qua, qui e sex; 18h47 de qui 31/12 e sex 01/01. Nenhum roteiro "pendente" ou "aprovado" sem render, então não disparei nada. Não produzi no motor 2D (lei de 27/12).
 - **Mesa do Gerente:** sem mudança. **Telegram:** não repeti; o Vitor já foi avisado das faixas vazias hoje.
 - **Para a rodada das 07h23 de amanhã:** A babá eletrônica (qui 31/12 18h47, motor mais leve, clímax de outro tipo), o principal de sex 01/01 e o modelo de isca 3D curta para as 11h47.
+
+## 30/12 (07h23): rodada da manhã da equipe (modo autônomo)
+- **Vetos do Vitor:** nenhum (nada com status "refazer").
+- **Analista:** a pauta está em `data/pauta/2026-12-30.md` (relatório de 30/12).
+  - Canal: **35.875 views (+1.032) e 118 inscritos (+8)**, o melhor salto de inscritos da semana.
+  - O elevador e o olho ainda saem sem número por vídeo no relatório.
+  - Quarto de Hóspedes: 711 views. As histórias 2D "o bicho estranhou" seguem mortas.
+- **Roteirista + Diretor de Arte (3D): A babá eletrônica** (`terror3d/baba/`), 4º filme 3D próprio e último da lista do Vitor.
+  - **História:** a babá eletrônica veio com a casa, e na casa não tem criança (nenhuma criança aparece). Às 3h17 a tela acende sozinha, o móbile gira, os LEDs acendem sem som e alguém cantarola (notas sorteadas, sem melodia conhecida).
+  - **Regra** na fita crepe atrás do receptor: "SE OUVIR CANTAR: NÃO RESPONDA. NÃO VÁ ATÉ O QUARTO. ELE NÃO SAI DE LÁ." Você aperta FALAR e sussurra "quem tá aí?", e a cantoria para.
+  - **Clímax de outro tipo, sem rosto:** a câmera vira sozinha ("◀◀ MOTOR") e mostra a SUA porta por fora, e a maçaneta desce. Corte para o real: a maçaneta desce e a porta abre. No escuro aparece só o LED vermelho da câmera do quarto da frente. Cartela "ELE SAIU DO QUARTO".
+  - **Motor leve:** luar e luz de tomada, sem sombra por passos. A telinha mostra a câmera ao vivo, feita no mesmo motor. O render levou **4 min** (o banco levou 43).
+  - **Voz Enceladus:** run 52730974533, e o n2 a n9 saíram com nota 1,0. O n1 foi regravado no run 52731696541, mas a regravação caiu em 429 de cota.
+- **Revisor** (subagente, olhos de fora):
+  - **1º render (run 52734657351) reprovado:** o "babá" do n1 soava "papá". A medição mostrou que o B saía sem vozeamento.
+  - **Refação 1:**
+    - o n1 voltou para a tomada anterior (commit 9ddaedf), que tem o B vozeado (medido; Whisper "3 e 17. A baba", nota 0,78 só pelo número);
+    - uma regravação nova (run 52737225809) foi descartada porque o TTS falou "13";
+    - o receptor subiu para os LEDs ficarem acima da legenda;
+    - o título trocou de molde para não repetir "às 3h" nem "...mas ninguém".
+  - O render final da refação, run **52737592861**, 42,3 s, **passou**.
+  - **Ressalvas:** a mão é simples; a imagem da câmera aparece muitas vezes, com enquadramentos variados; tem 42 s, curto para história, mas dentro do padrão 3D. Ninguém viu o MP4 do GitHub (o proxy bloqueia o artefato), então a conferência foi pelos quadros do mesmo código.
+- **Publicador:** o vídeo nº 126 foi proposto e aprovado e está na fila para **qui 31/12 18h47** (história). Título: "Atrás da babá eletrônica tinha um aviso: se ouvir cantar, não responda 🌙 #shorts". Thumb `terror_baba_eletronica` ("QUEM CANTA NO QUARTO VAZIO?").
+- **Fila:** Banco de trás (hoje 18h47) e Babá (qui 18h47). **Vazias:** 11h47 de qua, qui e sex, e a sex 01/01 às 18h47.
+- **Mesa do Gerente:** 1 linha nova no Histórico. **Telegram:** aviso das faixas vazias e do filme novo.
+- **Para a rodada das 07h23 de amanhã:**
+  1. o 5º filme 3D (a lista do Vitor acabou: lugar, criatura, regra e clímax novos; protocolo) para sex 01/01 18h47;
+  2. um modelo de isca 3D curta (15 s, lugar novo) para voltar a cobrir as 11h47;
+  3. ler os primeiros números do elevador e do olho.
