@@ -26,8 +26,8 @@
   "aliado": "TATU",
   "aliados": "TATUS"
  },
- "thumb_cena": 3,
- "thumb_momento": 0.45,
+ "thumb_cena": 6,
+ "thumb_momento": 0.3,
  "cenas": [
   {
    "narracao": "Vinte mil hipopótamos contra um tatu-bola!",
@@ -319,7 +319,7 @@
   }
  ],
  "thumb_plano": {
-  "plano": "poster",
-  "atua": "brava"
+  "plano": "cerco",
+  "atua": "susto"
  }
 }
