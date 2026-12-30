@@ -1,0 +1,55 @@
+{
+ "formato": "longo",
+ "modulo": "src.longo_capa",
+ "canal": "esfr",
+ "voz": "Vitor",
+ "titulo": "E se você entrasse numa luta clandestina na faculdade?",
+ "titulo_youtube": "E se você entrasse numa LUTA CLANDESTINA na faculdade?",
+ "thumb_arquivo": "assets/identidade/v4/rodo/thumb_rodo_frente.jpg",
+ "legenda_post": "Você entrou numa luta clandestina para salvar a última lembrança do seu tio. Mas a luta mais difícil é com o seu pai.\n\nEsta é uma história de ficção, em animação. Não suba em prédios nem entre em lutas escondidas.\n\nSe você perdeu alguém e está pesado, converse com uma pessoa de confiança. O CVV atende de graça, 24 horas, pelo 188.\n\n#animacao #boxe #esefossereal",
+ "blocos": [
+  {
+   "capitulo": "A toalha"
+  },
+  {
+   "capitulo": "Tio Risco"
+  },
+  {
+   "capitulo": "O portão"
+  },
+  {
+   "capitulo": "A frase pela metade"
+  },
+  {
+   "capitulo": "O faxineiro"
+  },
+  {
+   "capitulo": "A Piscina"
+  },
+  {
+   "capitulo": "Muralha"
+  },
+  {
+   "capitulo": "Raiva abre a guarda"
+  },
+  {
+   "capitulo": "Onze e quarenta"
+  },
+  {
+   "capitulo": "Pai"
+  },
+  {
+   "capitulo": "Três nomes"
+  },
+  {
+   "capitulo": "Levanta"
+  },
+  {
+   "capitulo": "O canto vazio"
+  },
+  {
+   "capitulo": "A letra que faltava"
+  }
+ ],
+ "obs": "Feito fora do GitHub e narrado pelo Vitor. NÃO renderizar pelo longo-esfr.yml. Filme aprovado pelo Vitor em 30/12 (9h33 e 9h55) e thumb NÃO CAIA em 30/12 (12h22), para 02/01/2027 às 19h de Brasília."
+}
