@@ -39,7 +39,7 @@ S('Mão alta','lajeQP',[940,560,1.04,980,540,1.12],[['d_treino',900,1420,1.80]])
 S('Pé leve','lajeQ',[880,820,1.65,930,800,1.78],[['d_soco',760,905,.95],['t_manopla',1230,905,.95]]);
 S('E nunca bate','lajeQP',[960,560,1.05,945,545,1.13],[['t_serio',960,560,1.18,{f:'T'}]]);
 S('Raiva abre','lajeQP',[960,560,1.10,960,540,1.22],[['t_cu',960,560,1.25,{f:'T'}]]);
-{const kT=T=>{const a=f1('Ele tinha um golpe'),b=f0('Abaixava'),c=f0('varria pro');return T<b?.02*Math.sin(T*3)+.06:T<c?mx(.18,.50,cl((T-b)/.5)):cl(.50+(T-c)*.42)};const gT=f0('varria pro')+.42;
+{const b=f0('Abaixava'),c=f0('varria pro'),kT=T=>{return T<b?.02*Math.sin(T*3)+.06:T<c?mx(.18,.50,cl((T-b)/.5)):cl(.50+(T-c)*.42)};const gT=f0('varria pro')+.42;
 S('Ele tinha um golpe','lajeQ',[960,560,1.05,960,600,1.18],[['L_tio_golpe',960,540,1,{k:kT}]],{tras:(t,T)=>fx(()=>varrida(T-gT,'tio',[[330,600],[470,720],[650,600],[730,90]],.75)),tre:[[gT-f0('Ele tinha um golpe')+.35,10,.5]]});}
 S('Quem te ensinou','lajeQP',[960,560,1.04,970,545,1.10],[['d_curioso',960,560,1.14,{f:'V'}]]);
 S('O melhor lutador','lajeQP',[960,560,1.02,940,545,1.12],[['t_longe',960,560,1.15,{f:'T'}]]);
@@ -184,8 +184,8 @@ S('aquele gigante','pisP',[960,560,1.06,960,540,1.24],[['m_medo',960,570,1.34]])
 S('Quando ele sai','pis',[960,560,1.06,960,580,1.12],[['m_vai',960,900,.86,{mv:[120,-70,-.2],r:.16}],(t,T)=>{C.save();poe(1);petala(1030+Math.sin(t*4)*50,460+t*210,1.0,t*3);C.restore()}]);
 S('Uma pétala','chao',[960,560,1.10,960,560,1.24],[(t,T)=>{C.save();poe(1);const k=cl(t/.45);C.fillStyle='rgba(190,225,235,.10)';for(let i=0;i<3;i++){const q=(t-.4-i*.12);if(q>0){C.strokeStyle=`rgba(200,226,232,${.5*(1-q)})`;C.lineWidth=5;C.beginPath();C.ellipse(960,600,60+q*420,14+q*90,0,0,7);C.stroke()}}petala(960+Math.sin(t*7)*60*(1-k),mx(380,590,k),3.0,.3+(1-k)*2);C.restore()}]);
 S('E, onde ele','par',[1150,540,1.10,1170,560,1.18],[t=>{C.save();poe(1,1.10);C.translate(1180,540);C.scale(1.5,1.5);racha(0,0,1,330,3);C.restore()}],{});
-S('solta uma lasca','par',[1150,540,1.10,1170,560,1.18],[t=>{const k=si((t-.35)/.7);C.save();poe(1,1.10);C.save();C.translate(1010,330+k*900);C.rotate(k*1.2);C.fillStyle='#182c35';C.strokeStyle='#070c10';C.lineWidth=8;C.beginPath();for(const p of[[-120,-110],[60,-130],[130,-20],[90,110],[-60,130],[-140,30]])C.lineTo(...p);C.closePath();C.fill();C.stroke();C.restore();C.restore()}],{fx:t=>fx(()=>poeira(690,520,t-.9,16,4))});
 const JR=(z)=>()=>{C.save();poe(1,1.10);C.save();C.beginPath();for(const p of[[890,220],[1070,200],[1140,310],[1100,440],[950,460],[870,360]])C.lineTo(...p);C.closePath();C.clip();C.drawImage(BK.reboco,0,0);pixoEm(C,'RODO',940,250,96,150,17,'#dfe7ea',1);C.restore();C.strokeStyle='#070c10';C.lineWidth=8;C.beginPath();for(const p of[[890,220],[1070,200],[1140,310],[1100,440],[950,460],[870,360]])C.lineTo(...p);C.closePath();C.stroke();C.restore()};
+S('solta uma lasca','par',[1110,520,1.12,1070,470,1.26],[JR(),t=>{const k=si((t-.35)/.7);C.save();poe(1,1.10);C.save();C.translate(1010,330+k*900);C.rotate(k*1.2);C.fillStyle='#182c35';C.strokeStyle='#070c10';C.lineWidth=8;C.beginPath();for(const p of[[-120,-110],[60,-130],[130,-20],[90,110],[-60,130],[-140,30]])C.lineTo(...p);C.closePath();C.fill();C.stroke();C.restore();C.restore()}],{fx:t=>fx(()=>poeira(690,520,t-.9,16,4))});
 S('Embaixo da tinta','par',[1040,420,1.30,1010,360,1.60],[JR()]);
 S('Um R.','par',[1000,350,1.90,1000,345,2.05],[JR()]);
 S('Mas você nem','par',[1010,380,1.5,1010,420,1.32],[JR(),['v_costas',420,1180,1.15,{lum:.45,bl:3,mv:[-220,0,0]}]],{fo:.45});

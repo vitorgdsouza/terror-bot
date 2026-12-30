@@ -1,0 +1,500 @@
+#01
+5.48|B|.55|Um.
+6.54|B|.55|Dois.
+7.49|B|.6|Três.
+8.57|N|.25|Você tá no chão,
+9.78|N|.3|no fundo de uma piscina vazia,
+11.96|N|.06|e um homem com um balde de ferro na cabeça
+14.37|N|.35|conta até dez.
+15.81|N|.5|Você tenta levantar.
+17.76|N|.9|Aí a gritaria para.
+19.58|N|.35|Alguém desceu a escada.
+21.20|N|.5|É o seu pai,
+22.47|N|.5|com uma toalha na mão.
+24.20|N|.5|Faz um ano que você não fala com ele.
+26.65|N|.15|Se ele jogar a toalha,
+27.85|N|.5|acabou.
+29.23|N|.5|Você olha pra ele e balança a cabeça:
+31.50|V|.8|não.
+32.77|N|1.6|E ele joga.
+#02
+13.78|N|.15|Pra entender,
+14.91|N|.35|você precisa voltar pro dia em que rasgaram o seu caderno.
+18.16|N|.3|Você desenhava em tudo.
+19.82|N|.2|E sempre tinha alguém pra rabiscar por cima,
+22.07|N|.12|rasgar,
+22.87|N|.5|jogar no lixo.
+24.49|N|.3|Quem juntou os pedaços foi o seu tio.
+26.48|N|.35|Tio Risco.
+27.79|N|.4|Pixador.
+28.89|N|.4|Ele sabia bem o que era ter gente querendo apagar o que você faz.
+36.87|N|.55|Colou folha por folha e te jogou uma luva.
+40.71|T|.45|Eu não vou te ensinar a bater.
+42.82|T|.9|Vou te ensinar a defender o que é seu.
+45.84|N|.4|Toda tarde, na laje.
+48.43|T|.2|Mão alta.
+49.33|T|.3|Pé leve.
+50.43|T|.35|E nunca bate com raiva, moleque.
+53.71|T|.8|Raiva abre a guarda.
+56.20|N|.35|Ele tinha um golpe que ninguém defendia.
+58.51|N|.15|Abaixava,
+59.52|N|.7|varria pro lado e subia.
+71.04|V|.5|Quem te ensinou isso, tio?
+74.25|T|.45|O melhor lutador que eu já vi.
+76.26|V|.7|E quem é?
+77.72|T|1.4|Um dia eu te conto.
+#03
+15.34|N|.35|O seu pai odiava aquilo.
+17.89|P|.4|Você não vai mais ver o seu tio.
+20.31|V|.45|Por quê?
+21.98|P|.12|Porque, enquanto você morar na minha casa,
+24.14|P|.5|quem manda sou eu.
+26.23|N|.3|E só.
+27.13|N|.7|Ele nunca explicava.
+28.88|N|.4|Aí chegou aquela noite.
+30.72|N|.45|Chuva forte.
+32.41|N|.2|Você olha pela janela,
+34.05|N|.45|e o seu tio tá no portão.
+36.26|N|.35|Os dois conversam.
+37.90|N|.6|Você não escuta uma palavra.
+40.22|N|.4|Só vê o seu tio baixar a cabeça,
+42.44|N|.4|ir embora,
+43.49|N|1.5|e o seu pai fechar o portão.
+#04
+6.39|N|1.0|De manhã, o telefone tocou.
+10.59|N|.3|O seu tio tinha subido no prédio mais alto da cidade,
+13.89|N|.5|pra escrever uma última frase.
+16.06|N|.95|E ele não desceu.
+18.21|N|.08|A frase
+18.94|N|.3|ficou pela metade,
+20.51|N|.7|tão alta que ninguém nunca teve coragem de subir pra apagar.
+24.77|N|.35|O.
+25.61|N|.35|Rodo.
+26.42|N|.9|T.
+27.75|N|.4|Rodo.
+28.94|N|.5|O apelido do seu pai.
+32.19|N|.5|Você não precisou de mais nada.
+34.47|N|.2|Se aquele portão tivesse ficado aberto,
+36.91|N|.8|o seu tio tava vivo.
+39.16|N|.6|O seu pai bateu na porta do seu quarto.
+42.34|P|.4|Filho,
+43.31|P|.9|deixa eu te contar.
+45.39|N|.6|Você não abriu.
+46.85|N|.3|E, daquele dia em diante,
+48.54|N|.2|você nunca mais chamou
+50.00|N|1.5|ele de pai.
+#05
+4.46|N|.4|Um ano depois.
+5.99|N|.15|Aquele ali,
+6.89|N|.15|limpando a janela,
+8.01|N|.5|é o faxineiro da universidade.
+10.42|X|.3|Ô Rodo, faltou um pedaço!
+12.11|N|.35|A turma ri.
+13.28|N|.4|O Téo, o seu melhor amigo, te cutuca.
+15.99|N|.5|Ele fala tão baixo que só você escuta:
+19.69|E|.1|Você não vai falar nada?
+21.01|E|.6|É o seu pai.
+22.48|N|.5|E você responde alto, pro corredor inteiro ouvir:
+25.10|V|.2|Meu pai, não.
+26.00|V|.85|É só o Rodo.
+27.80|N|.5|A mão dele para no vidro.
+29.80|N|.8|Depois continua.
+36.33|N|.1|O diretor de esportes,
+37.83|N|.1|que chegou faz um ano,
+39.02|N|.2|de óculos vermelhos,
+40.43|N|.35|passa cumprimentando todo mundo pelo nome.
+43.09|N|.5|Menos o seu pai.
+45.44|D|.6|Licença, faxineiro.
+47.45|N|.4|O seu pai abaixa os olhos.
+48.85|N|.35|Estranho.
+49.89|N|.8|Ele não abaixa os olhos pra ninguém.
+52.68|N|.4|No seu bolso, o celular pesa.
+54.99|N|.25|Tem um áudio lá dentro.
+56.40|N|.25|Do seu tio.
+57.48|N|.25|Daquela noite,
+58.72|N|.6|onze e quarenta.
+60.41|N|.15|Faz um ano
+61.48|N|1.5|que você não tem coragem de apertar o play.
+#06
+3.21|E|.15|Não vai,
+4.33|N|.3|o Téo pede.
+5.60|N|.5|Ele não diz por quê.
+7.32|N|.15|É segunda-feira,
+8.55|N|.3|e uma garota que você nunca viu para na frente do seu caderno.
+11.52|N|.4|A Gongo.
+13.10|O|.5|Eu conheço esse traço.
+14.97|N|.1|Ela te leva até um armário quebrado,
+16.85|N|.5|no fim do corredor.
+18.40|N|.15|Tem uma escada.
+19.31|N|.2|E, lá embaixo,
+20.59|N|.4|uma piscina vazia que virou ringue.
+23.00|N|.3|Boxe.
+23.90|N|.3|Três rounds.
+25.46|N|.6|Escondido de todo mundo.
+27.45|N|.5|Na borda, parado, um homem com um balde de ferro na cabeça.
+31.37|N|.7|Dois furos no lugar dos olhos.
+34.56|B|.7|Quem é campeão manda na parede!
+37.08|N|.4|Quando ele te vê, a voz falha.
+39.50|N|.7|Só um segundo.
+41.54|N|.3|Você olha pra parede
+43.09|N|.7|e esquece de respirar.
+45.40|N|.4|É um desenho do seu tio.
+47.13|N|.25|Ele lutou aqui.
+48.52|N|.8|Ele foi campeão aqui.
+50.86|N|.1|No trampolim,
+51.83|N|.1|um cara de coroa
+53.08|N|.4|e manto preto nem levanta a cabeça.
+55.91|N|.6|O Rei.
+58.47|R|.6|Sexta-feira eu cubro essa velharia.
+61.24|N|.25|Sexta.
+62.18|N|.5|O dia em que faz um ano.
+64.04|N|.5|De novo, alguém querendo apagar.
+66.56|N|.5|Você já tá enrolando a fita na mão.
+68.98|V|.8|Só se passar por mim.
+75.08|N|.15|E o Rei, antes de responder,
+77.21|N|.4|olha pra arquibancada.
+78.90|N|.6|Tem uma sombra lá em cima.
+81.03|N|.1|A sombra
+81.91|N|1.5|faz que sim.
+#07
+9.69|N|.1|Ninguém chega no Rei
+11.13|N|.4|sem passar por ele.
+12.59|N|.5|Muralha.
+13.73|N|.5|O guarda-costas.
+15.50|N|.7|Dizem que ninguém nunca ouviu a voz dele.
+18.39|N|.2|Ele solta o braço,
+19.78|N|.4|e o vento já te empurra.
+21.86|N|.45|O segundo soco racha o azulejo atrás de você.
+24.88|N|.2|Mão alta.
+25.79|N|.4|Pé leve.
+26.82|N|.4|Você não aguenta um golpe daquele.
+29.34|N|.35|Então não leva nenhum.
+30.81|N|.25|Ele erra!
+31.87|N|.3|Erra de novo!
+33.07|N|.12|Jab!
+33.75|N|.25|Jab!
+34.84|N|.12|Você abaixa,
+35.95|N|.8|varre e sobe!
+38.08|N|.5|O golpe do seu tio.
+39.71|N|.6|O Muralha bate as costas na parede e senta.
+42.71|B|.35|Oito.
+43.50|B|.35|Nove.
+44.43|B|.9|Dez.
+46.26|V|.25|Quem é aquele lá em cima?,
+48.30|N|.4|você pergunta.
+49.58|N|.3|Ele não responde.
+50.87|N|.1|Só olha pra sombra,
+52.00|N|.4|e você entende uma coisa:
+53.73|N|.9|aquele gigante tá com medo.
+58.95|N|.15|Quando ele sai,
+60.00|N|.45|cai uma pétala do bolso dele.
+62.06|N|.7|Uma pétala.
+68.09|N|.15|E, onde ele bateu,
+69.22|N|.6|solta uma lasca da parede.
+71.48|N|.2|Embaixo da tinta tem outra letra,
+73.60|N|.35|bem mais velha.
+74.78|N|.5|Um R.
+75.98|N|1.4|Mas você nem repara.
+#08
+3.76|N|.2|Quarta-feira.
+4.79|N|.3|Você e o Rei.
+5.90|N|.5|No primeiro round, você ganha.
+10.82|N|.15|No intervalo,
+11.92|N|.45|o Muralha leva um bilhete da sombra até o canto dele.
+15.28|N|.15|No segundo,
+16.23|N|.6|o Rei chega perto e repete o que leu:
+19.01|R|.8|Foi o faxineiro que deixou ele cair, né?
+21.39|N|.4|E tudo fica vermelho.
+23.29|N|.18|Você bate!
+24.54|N|.12|Bate!
+25.52|N|.25|E bate!
+26.96|N|.35|Com ódio!
+28.19|N|.3|E a sua guarda
+29.60|N|.75|abre.
+30.95|B|.5|Um.
+31.91|B|.5|Dois.
+33.14|B|.5|Três.
+34.46|N|.4|A voz do Balde treme.
+36.41|N|.3|A escada.
+37.56|N|.35|O seu pai.
+38.81|N|.4|A toalha voa
+40.51|N|.6|e cai do seu lado.
+42.50|N|.5|Acabou.
+44.06|N|.1|Você levanta gritando,
+45.64|N|.5|na frente de todo mundo:
+48.02|V|1.1|O senhor desistiu de mim igual desistiu dele!
+52.15|N|.6|Silêncio.
+54.03|N|.4|Ele abre a boca.
+58.02|N|.6|Você espera ele se defender.
+60.46|N|.8|Ele só diz:
+62.51|P|1.2|Desculpa.
+64.94|N|1.3|E isso é pior do que qualquer soco.
+75.74|N|.35|Aí alguém bate palma, lá em cima.
+78.69|N|.5|Devagar.
+79.86|N|.5|A sombra sai pra luz.
+82.39|N|.35|É o diretor de esportes.
+84.45|N|.5|Ele tira os óculos vermelhos.
+86.84|N|.8|Um dos olhos é todo branco.
+95.10|G|.5|Um ano fingindo que não te conheço.
+97.97|G|.7|Cansei, Rodo.
+100.09|N|.5|O seu pai fecha a mão.
+102.25|P|.5|Gancho.
+103.78|P|.6|Então era você.
+105.99|N|.3|Você olha de um pro outro.
+107.69|N|1.6|Eles se conhecem?
+#09
+3.95|N|.3|Você sobe na laje.
+5.82|N|.5|Senta onde ele sentava.
+8.02|N|.3|E, um ano depois,
+9.40|N|1.0|aperta o play.
+#09t
+6.11|F|.4|E aí, campeão!
+7.79|F|.4|O teu pai me chamou pra morar com vocês.
+10.29|F|.4|Falou que tem cama, tem prato.
+12.53|F|.2|Só pediu uma coisa:
+13.91|F|.5|que eu não te leve pro alto comigo.
+15.91|F|.15|Eu fiquei bravo,
+17.23|F|.4|saí andando até a chuva parar.
+19.32|F|.35|Mas ele tá certo, moleque.
+21.05|F|.6|Ele sempre teve certo.
+22.99|F|.4|Amanhã eu largo essa vida.
+24.70|F|.25|Hoje eu subo só mais uma vez,
+26.94|F|.6|pra escrever uma coisa pra ele. Bem grande!
+30.17|F|.6|Não fica com raiva do teu pai, não.
+32.59|F|.7|Tudo que eu te ensinei...
+34.45|F|1.3|foi ele que me ensinou.
+#09
+14.52|N|.9|O áudio acaba.
+16.24|N|.5|Ele não fechou o portão.
+18.30|N|.7|Ele tinha aberto.
+19.90|N|.35|E a resposta tava no seu bolso
+22.25|N|1.8|fazia um ano.
+#10
+3.06|N|.25|Você acha ele no corredor,
+5.23|N|.5|na mesma janela de sempre.
+7.38|N|.45|Agora você entende o que ele tanto limpa ali:
+10.98|N|.9|dali dá pra ver o prédio.
+15.06|P|.4|Eu leio aquilo todo dia,
+17.04|N|.5|ele fala, sem virar.
+19.12|P|.6|O Rodo t...
+21.18|P|.5|o Rodo tem culpa.
+22.82|P|.7|O Rodo traiu.
+24.94|P|1.0|Eu acho que eu mereci.
+27.38|N|.5|Você não diz nada.
+29.19|N|.4|Coloca o celular no parapeito
+31.01|N|1.1|e aperta o play.
+33.32|N|.4|Ele escuta até o fim.
+34.92|N|.4|E o homem que nunca chora
+36.90|N|.5|senta no balde
+38.29|N|1.4|e chora.
+40.51|V|.9|Por que o senhor nunca me contou?
+43.54|P|.6|Você precisava ter raiva de alguém.
+46.14|P|1.3|Melhor de mim do que dele.
+51.53|V|.8|Eu nunca te perguntei.
+53.70|P|.4|E eu só bati na sua porta uma vez.
+55.98|P|1.2|Eu devia ter batido todo dia.
+59.16|N|.2|Você senta do lado dele,
+60.62|N|.8|no chão molhado.
+63.18|V|.7|Como o senhor soube que eu tava na Piscina?
+66.44|P|.3|Um amigo seu me ligou.
+68.10|P|.25|Falava tão baixo
+69.49|P|.8|que eu quase não entendi.
+71.97|N|.4|Você nem percebe a pista.
+73.98|N|1.0|Porque tem uma coisa mais importante pra dizer.
+78.45|V|2.0|Desculpa, pai.
+#11
+3.67|N|.4|O seu pai te leva até a parede.
+6.06|N|.1|Do lado do desenho,
+7.18|N|.2|onde o Muralha bateu,
+8.71|N|.4|a cal tá solta.
+10.37|N|.25|Ele puxa a lasca com cuidado,
+12.61|N|.6|sem encostar no desenho.
+14.69|N|.5|Embaixo tem três nomes.
+16.81|N|.4|Rodo.
+18.04|N|.5|Risco.
+19.47|N|.9|E Gancho.
+28.49|V|.5|Não era xingamento?
+30.22|P|.8|Era o meu nome de luta.
+32.66|N|.15|Eram três,
+33.66|N|.5|sempre juntos.
+35.64|N|.15|Vinte anos atrás,
+36.99|N|.2|na noite da maior luta da vida deles,
+39.18|N|.3|o Rodo não apareceu,
+40.99|N|.5|e o Risco foi atrás do irmão.
+43.95|N|.2|O Gancho entrou sozinho.
+45.48|N|.7|E perdeu tudo.
+47.67|V|.5|Por que o senhor não foi?
+49.32|N|.7|Ele te olha.
+51.36|P|1.1|Porque foi a noite em que você nasceu.
+58.24|V|.5|E o senhor contou isso pra ele?
+60.34|N|.5|Ele demora.
+62.75|P|.4|Ele sumiu.
+64.22|P|.2|Voltou um ano atrás,
+66.03|P|.2|quando soube do seu tio,
+67.51|P|.5|já como diretor.
+69.62|P|.15|Passa por mim todo dia
+71.22|P|.4|e finge que não me conhece.
+73.48|P|.8|E eu deixo.
+75.44|N|.4|Você engole seco.
+77.34|N|.15|Você fazia a mesma coisa,
+79.09|N|.9|naquele mesmo corredor.
+82.12|N|.2|De novo essa história:
+83.58|N|.15|alguém com ódio,
+84.91|N|.8|e ninguém perguntando nada.
+87.33|N|.5|Passos na escada.
+89.42|N|.5|É o Muralha.
+91.41|N|.5|O seu pai entra na sua frente.
+93.87|N|.6|Mas o gigante tira a máscara,
+96.51|N|.9|e na mão dele tem um vasinho de flor.
+99.53|N|.1|E, pela primeira vez,
+100.69|N|.9|você ouve a voz dele.
+104.40|M|.4|O diretor paga a minha bolsa.
+106.85|M|.5|Paga a do Rei também.
+108.77|M|.35|Quem desobedece,
+111.81|M|.7|perde.
+113.83|N|.8|Ele coloca o vasinho embaixo do nome do seu tio.
+117.60|M|.5|Eu tenho a última vaga de sexta.
+120.13|M|.8|Fica pra você.
+176.14|V|.6|Ele vai cortar a sua bolsa.
+171.25|M|.6|Eu sei.
+172.38|M|1.2|Cansei de obedecer.
+142.31|N|.1|O seu pai encosta o rodo na parede
+144.52|N|.5|e levanta as mãos.
+146.37|N|.5|Joelho ruim, pé perfeito.
+148.47|N|.5|Ele abaixa, varre e sobe.
+151.11|N|.4|O golpe.
+152.12|N|.4|É dele.
+153.19|N|1.5|Sempre foi dele.
+#12
+2.14|N|.3|Sexta-feira!
+4.65|N|.1|Primeiro round,
+5.66|N|.4|igual!
+6.87|N|.15|Segundo round,
+8.06|N|.4|o Rei chega perto de novo.
+11.89|R|.5|E o faxineiro?
+13.72|N|.6|Você respira.
+18.78|V|.3|É o meu pai.
+20.37|V|.6|Tá ali, no meu canto.
+22.94|N|.3|Mão alta.
+23.94|N|.5|A raiva não vem.
+25.89|N|.5|Lá em cima, o Gancho levanta da cadeira.
+29.08|N|.1|Terceiro round,
+30.17|N|.45|ele te pega!
+32.23|N|.8|Chão.
+34.64|B|.5|Um.
+36.24|B|.5|Dois.
+37.76|B|.5|Três.
+39.29|N|.4|O mesmo azulejo.
+41.28|N|.15|O mesmo pai,
+42.73|N|.5|com a mesma toalha na mão.
+45.02|N|.7|A piscina inteira olha pra ele.
+48.30|N|.3|Ele coloca a toalha
+50.11|N|1.0|no ombro.
+51.42|P|1.0|Levanta, filho.
+53.53|B|.6|Seis.
+55.29|B|.5|Sete.
+56.94|N|.3|O Balde para de contar direito.
+59.23|N|.3|Ele arranca o balde da cabeça,
+61.46|N|.4|e a voz que ninguém nunca ouviu enche a piscina:
+64.60|L|1.0|LEVANTA, CARA!
+67.51|N|.4|É o Téo.
+71.64|N|.6|O seu melhor amigo.
+73.44|L|.4|Oito!
+75.02|N|.35|Você levanta!
+77.72|N|.12|Jab!
+78.57|N|.2|Jab!
+79.44|N|.12|Você abaixa!
+80.63|N|.12|Varre!
+81.55|N|1.2|E SOBE!
+82.84|N|.4|O Rei cai.
+84.04|N|.4|A coroa rola pelo azulejo.
+86.33|N|.15|Pela primeira vez,
+87.55|N|.8|ele vê a lâmpada de baixo.
+89.79|L|.4|Oito!
+90.98|L|.4|Nove!
+92.39|L|1.8|DEZ!
+#13
+4.88|N|.5|Todo mundo pula em você!
+7.29|N|.15|Mas o Rei tá olhando pra cima,
+9.08|N|.35|esperando.
+10.40|N|.5|O Gancho nem olha pra ele.
+13.11|G|.5|Você não me serve mais.
+15.43|N|.5|E vira as costas.
+17.40|P|.4|Gancho!
+18.84|N|.3|É o seu pai.
+20.09|N|.1|Mancando,
+21.01|N|.6|ele sobe os degraus.
+24.22|P|.2|Naquela noite,
+25.46|P|.7|o meu filho nasceu.
+27.62|N|.5|O Gancho para.
+29.40|N|.8|Vinte anos passam pela cara dele.
+34.21|G|.35|Um ano passando por mim no corredor.
+36.41|G|.8|Por que você nunca me disse?
+39.29|P|.4|Porque você fingia que não me conhecia.
+41.75|P|.5|Eu tinha vergonha.
+43.33|P|1.1|Me perdoa.
+45.57|N|.3|O Gancho não responde.
+47.35|N|.3|Ele olha pra você.
+48.98|N|.2|Olha pro Rei,
+50.36|N|.6|sozinho lá embaixo.
+52.79|N|.2|Tira a luva velha da cintura,
+54.98|N|.7|deixa no degrau e vai embora.
+57.61|N|.9|No dia seguinte, ele conta tudo pra reitoria e entrega o cargo.
+61.74|N|.2|O seu pai desce,
+63.32|N|.1|coloca um banquinho no canto do Rei
+65.16|N|.8|e senta do lado.
+67.09|P|.15|Segunda,
+68.03|P|.4|sete da manhã.
+69.56|P|.9|Traz a luva.
+71.92|N|.4|Campeão manda na parede.
+73.69|N|.1|Então você pega a tinta
+75.07|N|.5|e não apaga nada.
+76.88|N|.6|Você sabe como dói.
+78.98|N|.25|Embaixo de Rodo,
+80.29|N|.15|Risco
+81.03|N|.4|e Gancho,
+82.35|N|.5|você escreve o nome do Rei.
+84.74|N|.25|E só depois,
+86.03|N|1.1|o seu.
+88.14|N|.4|Na segunda, a Piscina abre a porta da frente.
+91.10|N|.25|Luz acesa,
+92.64|N|.25|professor,
+93.58|N|.5|nada de segredo.
+95.23|N|.35|Às sete, o Rei aparece.
+97.14|N|.5|O Muralha também.
+98.86|N|.15|E, sete e cinco,
+100.10|N|.8|tem mais alguém parado na porta.
+110.31|N|1.8|Ele veio buscar a luva.
+#14
+10.92|N|.35|A cidade autorizou.
+12.65|N|.15|Andaime,
+13.61|N|.1|capacete
+14.52|N|.4|e cinto.
+15.69|N|.35|A chuva parou,
+17.10|N|.5|e o sol tá nascendo.
+18.87|N|.5|Você e o seu pai, na frente da frase.
+21.53|N|.35|O.
+22.02|N|1.0|Rodo. T.
+23.93|N|.45|Todo mundo lá embaixo já sabe como termina:
+26.87|N|.8|O Rodo tava certo.
+29.06|N|.4|Você entrega o rolo pra ele.
+31.22|N|.4|Ele olha praquilo um tempão.
+33.23|N|.8|E balança a cabeça.
+35.06|P|.5|Não.
+35.95|P|.9|Seu tio nunca ia gastar tinta pra me dar razão.
+39.15|N|.4|Ele ri.
+40.32|N|.4|Chora.
+41.34|N|.4|E pinta uma letra só.
+43.10|N|1.0|Um E.
+44.86|N|.5|Depois, mais uma palavra.
+47.38|N|.3|Você desce pra ler de longe.
+49.30|N|.1|E, lá em cima,
+50.41|N|.2|na parede mais alta da cidade,
+52.48|N|1.0|tá escrito:
+53.98|N|.35|O Rodo
+54.95|N|2.4|te ama.
+59.19|N|.15|Até hoje,
+60.21|N|.15|todo dia de manhã,
+61.57|N|.08|o faxineiro limpa
+62.89|N|1.1|aquela janela.
+64.72|N|4.0|Duas vezes.
