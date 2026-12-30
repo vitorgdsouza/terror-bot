@@ -1150,3 +1150,7 @@
 - **Testar depois:** batalha com noite/luz UV (efeito novo) contra as de dia; construção 3D de ~35 s contra a sorveteria (30 s).
 - **Fila (esperando o ok do Vitor, todos `aprovado:false`):** Netuno diamante (planeta), Lua ar (planeta), **escorpiões vs suricato** (batalha), **barco de garrafa PET** (construção). 1 de cada formato cobre qua 30/12 se ele aprovar (sugestão: 12h17 escorpiões, 16h17 barco, 20h17 Netuno ou Lua ar). Aprovado e ainda na fila: banho na Antártida 3D. Hoje saíram touro vs pato e Tião. Aviso mandado no Telegram.
 - **Pendente:** comentários (403) travam as partes 2 (ursos, lobos, T-Rex 4).
+
+## Qua 30/12/2026
+- **12h17 (rodada das 12h03):** faixa vazia, nenhum item aprovado; aviso mandado ao Vitor.
+- **~12h34 (conversa):** o Vitor aprovou o **barco de garrafa PET** (esfr_118), "Barco de garrafa pet Ok". Marcado `aprovado:true`; sai na faixa das 16h17 (construção) pela rodada das 16h03.
