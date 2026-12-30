@@ -1843,3 +1843,7 @@
 - **Publicador:** nada novo passou, nada entrou na fila. **Fila:** Banco de trás (hoje 18h47) e Babá eletrônica (qui 31/12 18h47). **Vazias nos próximos 3 dias:** 11h47 de qua, qui e sex; 18h47 de sex 01/01. Nenhum roteiro "pendente" ou "aprovado" sem render, então não disparei nada. Não produzi no motor 2D (lei de 27/12).
 - **Mesa do Gerente:** sem mudança. **Telegram:** não repeti; o Vitor já foi avisado das faixas vazias às 07h23.
 - **Para a rodada das 07h23 de amanhã:** seguem os pontos da manhã: o 5º filme 3D (protocolo) para sex 01/01 18h47, o modelo de isca 3D curta para as 11h47 e os primeiros números do elevador e do olho.
+
+## 30/12 (11h40): conferência da faixa das 11h47 (Publicador)
+- O cron das 11h31 ainda não tinha rodado, e a fila não tem isca (só o Banco de trás, hoje 18h47, e a Babá, qui 18h47). Nenhuma isca pendente em `aprovacoes.json`. Não mandei outro tipo no lugar.
+- Avisei o Vitor pelo push e pelo Telegram (run 52772360498): a faixa das 11h47 de hoje ficou vazia.
