@@ -193,6 +193,49 @@ const BICHOS={
   if(o.chapeu==='binoculo'){const G='#2f3a4a',F='#d84a3a';for(const s of[-1,1]){m.cx(s*.1,.8,.4,.14,.14,.24,G).cx(s*.1,.8,.525,.1,.1,.02,'#8fd8ff',0,null,0).cx(s*.17,1.18,.3,.03,.66,.03,F,0,[-.3,0,s*.12])}m.cx(0,.8,.38,.08,.07,.1,G).cx(0,1.53,.12,.36,.04,.06,F)}
   m.alt=2.12;m.passo=11;m.esp=1.6;return m.fim()},
 
+ // HIPOPÓTAMO (30/12, estudo: San Diego Zoo; National Geographic): 1) corpo de barril enorme, "o mamífero terrestre mais redondo";
+ // 2) pernas curtas e grossas; 3) focinho largo e quadrado, mais largo que a testa, com as narinas em cima; 4) olhos, orelhinhas e narinas
+ // no ALTO da cabeça (para ver e respirar com o resto debaixo d'água); 5) presas grandes de baixo (até 51 cm) que aparecem quando abre a boca. Pele cinza-arroxeada com rosa.
+ hipopotamo(o={},lod){const m=new Malha(),c=o.cor||'#8a7a86',e=o.cor2||'#6e5f6c',b=o.barriga||'#d9a3a3',r='#e08f8c',K='#2a1f26',W='#fbf4e4';
+  m.pivo(1,-.9,.8,1.25).pivo(2,.9,.8,1.25).pivo(3,-.9,.8,-1.25).pivo(4,.9,.8,-1.25).pivo(5,0,1.95,2.0).pivo(6,0,1.6,2.75).pivo(7,0,1.8,-2.15);
+  for(const[k,s,f]of[[1,-1,1],[2,1,1],[3,-1,-1],[4,1,-1]]){const x=s*.9,z=f*1.25;m.cx(x,.48,z,.78,.8,.84,c,k).cx(x,.09,z+.04,.86,.18,.92,e,k);if(!lod)for(const d of[-.26,0,.26])m.cx(x+d,.09,z+.5,.17,.14,.08,'#cbbcb0',k,null,0)}
+  for(const[w,h,d]of[[2.3,1.5,3.9],[2.6,1.1,3.6],[2.0,1.85,3.5],[1.6,2.05,3.0],[2.45,1.7,3.3]])m.cx(0,1.75,0,w,h,d,c);
+  m.cx(0,.86,.1,1.8,.12,2.8,b).cx(0,2.72,-.3,1.3,.12,2.4,e);
+  m.cx(0,1.95,1.95,1.9,1.4,.8,c);
+  // cabeça (parte 5): crânio baixo e largo, focinho em CAIXA bem mais largo, olhos/orelhas/narinas no alto
+  m.cx(0,2.3,2.55,1.55,.95,1.1,c,5).cx(0,1.98,3.55,2.3,1.05,1.55,c,5).cx(0,2.5,3.6,2.05,.35,1.4,c,5);
+  m.cx(0,1.47,3.55,2.2,.08,1.45,r,5);
+  for(const s of[-1,1]){m.cx(s*.55,2.72,4.0,.46,.24,.42,e,5).cx(s*.55,2.85,4.08,.2,.05,.2,K,5,null,0);if(!lod)for(const z of[3.6,3.95])m.cx(s*1.16,1.9,z,.04,.34,.04,'#e9e2d8',5,null,0)}
+  for(const s of[-1,1])m.cx(s*.62,2.92,2.2,.26,.26,.16,e,5).cx(s*.62,2.9,2.28,.14,.14,.04,r,5,null,0);
+  // queixo (parte 6) com as presas de baixo
+  m.cx(0,1.32,3.5,2.15,.46,1.55,c,6).cx(0,1.57,3.5,1.95,.06,1.4,r,6);
+  for(const s of[-1,1])m.cx(s*.82,1.72,4.1,.22,.6,.22,W,6,[.12,0,0],0).cx(s*.82,2.02,4.14,.15,.18,.15,W,6,null,0).cx(s*.36,1.64,4.18,.15,.3,.15,W,6,null,0);
+  if(!lod)m.olhos(.5,2.86,2.82,.18,c);else for(const s of[-1,1])m.cx(s*.5,2.86,2.98,.28,.26,.05,'#fff',5,null,0).cx(s*.5,2.85,3.02,.14,.15,.03,'#15121c',5,null,0);
+  m.cx(0,1.95,-2.1,.22,.5,.28,c,7).cx(0,1.6,-2.2,.12,.4,.12,e,7).cx(0,1.36,-2.22,.22,.16,.16,K,7);
+  m.alt=3.2;m.passo=6;m.esp=6.2;return m.fim()},
+
+ // TATU-BOLA (30/12, estudo: ICMBio; Animal Diversity Web): 1) casco marrom em DOMO, com 3 cintas móveis no meio; 2) escudo duro na
+ // cabeça (placa em triângulo) e focinho pontudo; 3) orelhas pequenas de pé atrás do escudo; 4) rabo curto e todo coberto de escudos;
+ // 5) bicho pequeno (cerca de 30 cm e 1 a 1,8 kg), pernas curtas com garras compridas na frente. Vira bola fechando o casco inteiro (o.bola).
+ tatubola(o={},lod){const m=new Malha(),c=o.cor||'#9a6a3c',e=o.cor2||'#6e4526',l=o.luz||'#c8935a',p='#e3b9a0',K='#2b1d14';
+  if(o.bola){m.pivo(5,0,.5,0);const N=11;for(let i=0;i<N;i++){const y=(i+.5)/N,rr=Math.sqrt(Math.max(.01,.25-(y-.5)**2))*2,h=1/N+.006;m.cx(0,y,0,rr,h,rr*.7,c,5).cx(0,y,0,rr*.7,h,rr,i%3===1?e:c,5).cx(0,y,0,rr*.88,h,rr*.88,c,5,[0,.785])}
+   for(const a of[-.32,0,.32])m.cx(0,.5,0,1.03,.06,.06,e,5,[a,0,0]).cx(0,.5,0,.06,1.03,.06,e,5,[0,0,0]);
+   for(const s of[-1,1])for(let i=0;i<4;i++)for(let j=0;j<3;j++)m.cx(s*.5,.25+i*.17,-.2+j*.2,.03,.11,.13,l,5,null,0);
+   m.cx(0,.28,.47,.36,.3,.1,e,5).cx(0,.72,.47,.36,.3,.1,c,5);m.alt=1;m.passo=1;m.esp=1;return m.fim()}
+  m.pivo(1,-.2,.22,.3).pivo(2,.2,.22,.3).pivo(3,-.2,.22,-.3).pivo(4,.2,.22,-.3).pivo(5,0,.42,.55).pivo(6,0,.36,.85).pivo(7,0,.35,-.6).pivo(8,-.2,.22,.3).pivo(9,.2,.22,.3);
+  for(const[k,s,f]of[[1,-1,1],[2,1,1],[3,-1,-1],[4,1,-1]]){const x=s*.24,z=f*.3;m.cx(x,.15,z,.16,.26,.18,p,k);if(f>0&&!lod)for(const d of[-.05,0,.05])m.cx(x+d,.03,z+.14,.04,.04,.16,'#efe6d6',k,null,0)}
+  const D=[[.62,.34,.5,.5],[.36,.42,.62,.56],[.12,.44,.66,.58],[-.12,.44,.66,.58],[-.36,.42,.62,.56],[-.6,.34,.5,.52]];
+  D.forEach(([z,h,w,y],i)=>{const co=i===2||i===3||i===1?e:c;m.cx(0,y,z,w*1.0,h*1.25,.25,co).cx(0,y+.06,z,w*.82,h*1.5,.24,co);if(!lod&&(i===1||i===2||i===3))m.cx(0,y+.03,z+.125,w*1.02,h*1.3,.02,l,0,null,0)});
+  if(!lod)for(const s of[-1,1])for(let i=0;i<6;i++)for(const y of[.38,.56])m.cx(s*.34,y,.6-i*.24,.02,.07,.09,l,0,null,0);
+  m.cx(0,.28,0,.5,.12,1.2,p);
+  m.cx(0,.44,.84,.34,.3,.3,'#d9b49a',5).cx(0,.41,1.0,.24,.22,.18,'#d9b49a',5).cx(0,.37,1.13,.14,.14,.14,'#d9b49a',5).cx(0,.36,1.22,.08,.08,.06,K,5,null,0).cx(0,.31,1.04,.1,.04,.16,'#c8907a',6);
+  m.cx(0,.6,.84,.36,.07,.34,e,5).cx(0,.55,1.02,.26,.06,.2,e,5).cx(0,.49,1.14,.15,.05,.12,e,5).cx(0,.6,.84,.3,.08,.28,c,5,[0,.785,0]);
+  for(const s of[-1,1])m.cx(s*.13,.72,.7,.08,.18,.05,'#b98e74',5,[0,0,-s*.2]).cx(s*.13,.72,.725,.05,.11,.02,'#8f6152',5,[0,0,-s*.2],0);
+  if(!lod)m.olhos(.115,.53,.96,.06,'#d9b49a');else for(const s of[-1,1])m.cx(s*.11,.52,1.02,.08,.08,.03,'#fff',5,null,0).cx(s*.11,.52,1.04,.04,.05,.02,'#15121c',5,null,0);
+  m.cx(0,.36,-.92,.14,.14,.2,c,7).cx(0,.3,-1.06,.1,.1,.14,e,7);
+  if(o.lenco){const L=o.lenco===1?'#d8322e':o.lenco;m.cx(0,.42,.7,.4,.12,.12,L,5).cx(0,.32,.76,.18,.14,.08,L,5,[.3,0,0]);if(!lod)for(const[x,y]of[[-.1,.44],[.08,.4]])m.cx(x,y,.77,.04,.04,.01,'#fff',5,null,0)}
+  m.alt=.9;m.passo=10;m.esp=2.5;return m.fim()},
+
  formiga(o={},lod){const m=new Malha(),c=o.cor||'#7a2a1e',e=o.cor2||'#4c1712';
   m.pivo(5,0,.55,.45).pivo(6,0,.45,.9).pivo(11,0,.8,.8);[[1,-1,.25],[2,1,.25],[3,-1,-.25],[4,1,-.25]].forEach(([k,s,z])=>{m.pivo(k,s*.2,.5,z);m.cx(s*.42,.5,z,.5,.09,.09,e,k,[0,0,s*.35]).cx(s*.68,.28,z,.09,.6,.09,e,k)});
   m.cx(-.42,.45,0,.5,.09,.09,e,0,[0,0,-.35]).cx(.42,.45,0,.5,.09,.09,e,0,[0,0,.35]).cx(-.68,.25,0,.09,.5,.09,e).cx(.68,.25,0,.09,.5,.09,e);
@@ -216,7 +259,7 @@ const ELENCO={
  galinha:['ave',{}],pato:['pato',{}],pinguim:['pinguim',{africano:0,bico:'#f0912c'}],corvo:['ave',{cor:'#25232f',cor2:'#3a3648',crista:'#25232f',pe:'#444'}],
  leao:['quadrupede',{esp:'leao',cor:'#d9a45a',cor2:'#c48f48',barriga:'#ecd2a0',foc:'#f0d9ad',larg:1.05,comp:2.4,corpo:1.0,cab:1.05,pescoco:.3}],onca:['quadrupede',{esp:'onca',cor:'#dd9a3a',cor2:'#c98a34',barriga:'#f4ead6',foc:'#f4ead6',larg:1.2,comp:2.2,perna:.85,corpo:1.0,cab:1.08,pescoco:.2,pata:.36}],urso:['quadrupede',{esp:'urso',cor:'#7a4a2b',cor2:'#4a2c1a',patac:'#5f3820',foc:'#c79a6b',larg:1.55,comp:2.5,corpo:1.35,cab:1.2,perna:.85,pata:.5,pescoco:.1}],lobo:['quadrupede',{esp:'lobo',cor:'#8a8478',cor2:'#4b4844',barriga:'#d9d2c2',foc:'#efeade',patac:'#c9a672',larg:.78,comp:2.1,corpo:.85,perna:1.15,cab:.95,pata:.24,pescoco:.35}],
  elefante:['quadrupede',{esp:'elefante',cor:'#8d8780',cor2:'#77716b',larg:2.4,comp:3.6,perna:1.6,corpo:2.2,cab:1.8,olho:.12,pata:.78}],touro:['quadrupede',{esp:'touro',cor:'#2c2528',cor2:'#161114',foc:'#3a3135',larg:1.45,comp:2.8,corpo:1.45,cab:1.1,perna:.95,pata:.36,pescoco:.0,palp:'#1b1518'}],bode:['quadrupede',{esp:'bode',cor:'#b5673a',cor2:'#2a2320',patac:'#f0e8da',foc:'#f4ede0',barriga:'#f4ede0',larg:.85,comp:1.8,cab:.9,pata:.2,pescoco:.5,barba:'#efe6d6'}],bode_cachecol:['quadrupede',{esp:'bode',cor:'#e6dccb',cor2:'#4a4038',foc:'#f7f1e6',larg:.85,comp:1.8,cab:.9,pata:.2,pescoco:.5,barba:'#cfc3ae',cachecol:['#2f9a52','#f5c83a']}],preguica:['preguica',{}],preguica_oculos:['preguica',{oculos:'#ff5fa2'}],megaterio:['preguica',{gigante:1,cor:'#80654a',cor2:'#573f2b',rosto:'#d3b98f',mascara:'#3a281c',musgo:'#6f7a44'}],
- formiga:['formiga',{}],escorpiao:['escorpiao',{}],escorpiao_uv:['escorpiao',{uv:1}],escorpiao_bebe:['escorpiao',{bebe:1}],suricato:['suricato',{}],suricato_binoculo:['suricato',{chapeu:'binoculo'}],ovo:['ovo',{}],bolaneve:['bolaneve',{}],bloco:['bloco',{}],gelo:['gelo',{}],poca:['poca',{}],pinguim_africano:['pinguim',{chapeu:'boia'}],bomba:['bomba',{}],ovopodre:['ovo',{cor:'#c2c65e',cor2:'#6d8a22'}]
+ formiga:['formiga',{}],escorpiao:['escorpiao',{}],escorpiao_uv:['escorpiao',{uv:1}],escorpiao_bebe:['escorpiao',{bebe:1}],suricato:['suricato',{}],suricato_binoculo:['suricato',{chapeu:'binoculo'}],ovo:['ovo',{}],hipopotamo:['hipopotamo',{}],tatubola:['tatubola',{}],tatubola_lenco:['tatubola',{lenco:1}],tatubola_rolado:['tatubola',{bola:1}],bolaneve:['bolaneve',{}],bloco:['bloco',{}],gelo:['gelo',{}],poca:['poca',{}],pinguim_africano:['pinguim',{chapeu:'boia'}],bomba:['bomba',{}],ovopodre:['ovo',{cor:'#c2c65e',cor2:'#6d8a22'}]
 };
 const _mc={};
 // nível: 0 = completo · 1 = simples (longe) · 2 = miniatura (muito longe) · 'multidao' = completo com olhos leves

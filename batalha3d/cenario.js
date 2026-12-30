@@ -5,6 +5,7 @@ const TEMAS={
  savana:{chao:'#d2a94c',ceu:'#e58a3c',ceuB:'#fbe0a8',longe:'serra',lar:'acacias',luz:'#ffe0b0'},
  neve:{chao:'#c3d2e0',ceu:'#5a9bd0',ceuB:'#dfeefa',longe:'serra',lar:'iglu'},
  deserto:{chao:'#d3a960',ceu:'#4aa3dc',ceuB:'#f6e6c4',longe:'serra',lar:'oasis'},
+ caatinga:{chao:'#c9a66c',ceu:'#3d9be0',ceuB:'#f4e3bf',longe:'serra',lar:'mandacaru',luz:'#fff0d2'},
  vulcao:{chao:'#5a4a4c',ceu:'#7a2f2c',ceuB:'#f0a060',longe:'vulcao',lar:'pedras',luz:'#ffc79a'}
 };
 function montarCenario(nome){const th=TEMAS[nome]||TEMAS.fazenda,m=new Malha(),r=rnd(7);
@@ -22,6 +23,12 @@ function montarCenario(nome){const th=TEMAS[nome]||TEMAS.fazenda,m=new Malha(),r
  else if(th.lar==='acacias'){for(const[x,z,s]of[[-10,14,1.2],[9,17,1.5],[0,26,1.8],[18,12,1.1]])m.cx(x,2*s,z,.6*s,4*s,.6*s,'#6b4a2c').cx(x,4.3*s,z,6*s,.8*s,5*s,'#7d8f2e').cx(x+s,5*s,z,3.4*s,.6*s,3*s,'#93a63a');pedra(-5,10,2);pedra(6,9,1.4)}
  else if(th.lar==='iglu'){for(const[w,y]of[[6,.7],[5.4,2],[4,3.1],[2,3.9]])m.cx(5,y,14,w,1.4,w,'#f7fbff');m.cx(5,1,10.6,2.2,2,1.4,'#dcebf7').cx(5,.8,9.86,1.3,1.6,.1,'#33506e');for(const x of[-12,-6,14,20])arv(x,20,1.4,'#cfe3ee')}
  else if(th.lar==='oasis'){m.cx(0,.05,14,14,.1,8,'#3d9fd6');for(const x of[-9,-5,8,12]){for(let i=0;i<5;i++)m.cx(x+i*.15,.7+i*1.2,17,.6,1.3,.6,'#9a6b3a');for(let k=0;k<6;k++)m.cx(x+.7+Math.cos(k)*1.5,6.4,17+Math.sin(k)*1.5,2.6,.2,.7,'#3f9a3c',0,[0,-k,-.3])}}
+ else if(th.lar==='mandacaru'){ // caatinga: mandacaru (cacto de braços), xique-xique, arbusto seco cinza e lajedo de pedra
+  const man=(x,z,s)=>{const V='#4f8a4c',v='#3f7340';m.cx(x,2.6*s,z,.9*s,5.2*s,.9*s,V).cx(x,2.6*s,z,.6*s,5.3*s,1.05*s,v);for(const[d,y,h]of[[-1,2.2,2.2],[1,2.9,1.8]]){m.cx(x+d*.9*s,y*s,z,1*s,.6*s,.6*s,V).cx(x+d*1.3*s,(y+h/2)*s,z,.6*s,h*s,.6*s,V).cx(x+d*1.3*s,(y+h+.05)*s,z,.3*s,.12*s,.3*s,'#f2f2e6',0,null,0)}};
+  const sec=(x,z,s)=>{const G='#8f857c';m.cx(x,1*s,z,.25*s,2*s,.25*s,G);for(let k=0;k<5;k++)m.cx(x+Math.cos(k*1.3)*.7*s,(1.8+k*.18)*s,z+Math.sin(k*1.3)*.7*s,.16*s,1.4*s,.16*s,G,0,[Math.sin(k)*.6,0,Math.cos(k*1.3)*.7])};
+  for(const[x,z,s]of[[-9,13,1.3],[10,16,1.6],[-3,25,1.9],[18,11,1.1],[-17,20,1.5]])man(x,z,s);for(const[x,z,s]of[[5,10,1],[-13,10,1.2],[14,24,1.4],[-6,17,1.1],[22,19,1.3]])sec(x,z,s);
+  for(const[x,z]of[[-5,9],[7,12],[1,15]])for(let k=0;k<4;k++)m.cx(x+k*.35,.45+(k%2)*.25,z,.3,.9+(k%2)*.5,.3,'#5f8f4a');
+  m.cx(-14,.3,15,7,.6,5,'#a89c90').cx(-14,.7,15,4,.5,3,'#b8ad9f');pedra(6,8,1.6);pedra(-8,8.5,1.1);pedra(12,20,2.4)}
  else{for(let i=0;i<22;i++)pedra(-24+r()*48,9+r()*18,1+r()*3)}
  // horizonte
  if(th.longe==='vulcao'){for(let i=0;i<9;i++)m.cx(-60,i*22,-820,300-i*28,24,120-i*8,i>6?'#7d5a55':'#6c7a86');m.cx(-60,196,-820,60,8,50,'#ff7a2a',0,null,0);for(let i=0;i<7;i++)m.cx(-60+i*16+r()*20,225+i*24,-830,60+i*12,34,50,'#e9e6e4',0,[0,0,.1],0)}

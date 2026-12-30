@@ -1,0 +1,325 @@
+{
+ "formato": "batalha3d",
+ "tipo": "batalha",
+ "serie": "Batalha Impossível",
+ "canal": "esfr",
+ "voz": "Puck",
+ "clima": "locutor",
+ "ritmo": 1.08,
+ "tomadas": 3,
+ "titulo": "E se 20 mil hipopótamos cercassem um tatu-bola?",
+ "titulo_youtube": "20 MIL HIPOPÓTAMOS vs 1 TATU-BOLA 🦛 Quem vence? #shorts",
+ "thumb_arte": "hipopotamos_tatu",
+ "thumb_texto": "20 MIL HIPOPÓTAMOS|VS 1 TATU-BOLA",
+ "legenda_post": "20 mil hipopótamos. 1 tatu-bola de lenço vermelho. 24 horas. 🦛🌵\n\nO Tonico aceita reforço: 👍 curtida = 1 tatu, 💬 comentário = 2, 🔔 inscrição = 10. O placar da parte 2 usa os números de verdade deste vídeo!\n\nQual é o plano? Manda nos comentários 👇 O mais curtido acontece na PARTE 2. E o irmão que fugiu rolando: COVARDE ou ESPERTO?\n\n🔬 É real:\n• Hipopótamo não sabe nadar e nem boia: ele anda (e até galopa) pelo fundo do rio. (Zoológico de San Diego; National Geographic)\n• Quando o hipopótamo \"boceja\" de boca escancarada, é ameaça, não sono. Na briga, a boca abre até 150 graus. (Zoológico de San Diego)\n• Um hipopótamo macho pode passar de 4 toneladas. (Zoológico de San Diego; National Geographic)\n• O tatu-bola é a única espécie de tatu que só existe no Brasil, vive principalmente na Caatinga e consegue fechar o casco inteiro numa bola. Está ameaçado de extinção. (ICMBio; Animal Diversity Web)\n\nAnimação original feita em 3D. Nenhum bicho se machuca nesta batalha. Bicho silvestre não se pega nem se cria em casa. #hipopotamo #tatubola #caatinga #batalha #animacao #curiosidades #shorts #ese",
+ "ambiente": "caatinga",
+ "prazo_h": 24,
+ "inimigo": {
+  "bicho": "hipopotamo",
+  "na_tela": 6000
+ },
+ "heroi": {
+  "bicho": "tatubola_lenco"
+ },
+ "textos": {
+  "bando": "TATUS",
+  "aliado": "TATU",
+  "aliados": "TATUS"
+ },
+ "thumb_cena": 3,
+ "thumb_momento": 0.45,
+ "cenas": [
+  {
+   "narracao": "Vinte mil hipopótamos contra um tatu-bola!",
+   "plano": "enxame",
+   "sem_legenda": true,
+   "titulo": [
+    {
+     "t": "20 MIL",
+     "am": 1,
+     "tam": 190,
+     "quando": "mil",
+     "y": 260
+    },
+    {
+     "t": "HIPOPÓTAMOS",
+     "tam": 140,
+     "quando": "hipopótamos",
+     "y": 430
+    },
+    {
+     "t": "VS",
+     "vs": 1,
+     "quando": "contra",
+     "y": 565
+    },
+    {
+     "t": "1 TATU-BOLA",
+     "am": 1,
+     "tam": 135,
+     "quando": "um",
+     "y": 700
+    }
+   ],
+   "sons": [
+    {
+     "som": "vento",
+     "quando": 0.1,
+     "vol": 0.6
+    }
+   ]
+  },
+  {
+   "narracao": "Hipopótamo até o horizonte. No meio da caatinga.",
+   "plano": "horizonte",
+   "destaque": [
+    "horizonte",
+    "caatinga"
+   ],
+   "sons": [
+    {
+     "som": "pancada",
+     "quando": "horizonte",
+     "vol": 0.5
+    }
+   ],
+   "alto": 2.4
+  },
+  {
+   "narracao": "Quando ele boceja, não é sono. É ameaça! E a boca abre até cento e cinquenta graus.",
+   "plano": "boca",
+   "destaque": [
+    "boceja",
+    "ameaça",
+    "cinquenta"
+   ],
+   "fato": {
+    "t": "BOCEJO DE HIPOPÓTAMO É AMEAÇA",
+    "quando": "ameaça"
+   },
+   "sons": [
+    {
+     "som": "racha",
+     "quando": "ameaça",
+     "vol": 0.5
+    },
+    {
+     "som": "pancada",
+     "quando": "graus.",
+     "vol": 0.55
+    }
+   ],
+   "boca_y": 0.5,
+   "boca_dist": 1.9
+  },
+  {
+   "narracao": "E do outro lado, o Tonico. Um quilo e meio de tatu. De lenço.",
+   "plano": "heroi_frente",
+   "atua": "brava",
+   "destaque": [
+    "tonico",
+    "quilo",
+    "lenço"
+   ],
+   "ficha": {
+    "nome": "TONICO",
+    "info": "PESO: 1,5 KG · MEDO: NENHUM",
+    "quando": "Tonico"
+   },
+   "sons": [
+    {
+     "som": "pop",
+     "quando": "lenço.",
+     "vol": 0.6
+    }
+   ]
+  },
+  {
+   "narracao": "É o único tatu que só existe no Brasil.",
+   "plano": "heroi_lado",
+   "atua": "brava",
+   "destaque": [
+    "único",
+    "brasil"
+   ],
+   "fato": {
+    "t": "SÓ EXISTE NO BRASIL",
+    "quando": "único"
+   }
+  },
+  {
+   "narracao": "E tem mais: hipopótamo não sabe nadar. Ele anda no fundo do rio!",
+   "plano": "marcha",
+   "destaque": [
+    "nadar",
+    "fundo"
+   ],
+   "fato": {
+    "t": "HIPOPÓTAMO NÃO SABE NADAR",
+    "quando": "nadar."
+   },
+   "sons": [
+    {
+     "som": "pancada",
+     "quando": "fundo",
+     "vol": 0.5
+    }
+   ]
+  },
+  {
+   "narracao": "Ataque em 24 horas. Sozinho, o Tonico vira tampinha de hipopótamo.",
+   "plano": "cerco",
+   "atua": "susto",
+   "destaque": [
+    "24",
+    "tampinha"
+   ],
+   "relogio": {
+    "sub": "PRO ATAQUE",
+    "quando": "24"
+   },
+   "sons": [
+    {
+     "som": "pancada",
+     "quando": "tampinha",
+     "vol": 0.6
+    }
+   ]
+  },
+  {
+   "narracao": "Curtida manda um tatu. Comentário, dois. Inscrição, dez!",
+   "plano": "recruta",
+   "placar": true,
+   "destaque": [
+    "curtida",
+    "comentário",
+    "inscrição"
+   ],
+   "regras": [
+    {
+     "t": "♥ CURTIDA",
+     "n": 1,
+     "quando": "Curtida"
+    },
+    {
+     "t": "✎ COMENTÁRIO",
+     "n": 2,
+     "quando": "Comentário"
+    },
+    {
+     "t": "+ INSCRIÇÃO",
+     "n": 10,
+     "quando": "Inscrição"
+    }
+   ],
+   "sons": [
+    {
+     "som": "pop",
+     "quando": "dez!",
+     "vol": 0.5
+    }
+   ]
+  },
+  {
+   "narracao": "Tatu sem plano é só pedra com orelha.",
+   "plano": "cerco",
+   "atua": "susto",
+   "placar": true,
+   "destaque": [
+    "plano",
+    "pedra"
+   ],
+   "sons": [
+    {
+     "som": "racha",
+     "quando": "orelha.",
+     "vol": 0.5
+    }
+   ]
+  },
+  {
+   "narracao": "Qual é o plano? Fugir pro rio? Escudo de mandacaru? Concurso de bocejo?",
+   "plano": "planos",
+   "placar": true,
+   "destaque": [
+    "rio",
+    "mandacaru",
+    "bocejo"
+   ],
+   "baloes": [
+    {
+     "t": "FUGIR PRO RIO?",
+     "quando": "Fugir"
+    },
+    {
+     "t": "ESCUDO DE MANDACARU?",
+     "quando": "Escudo"
+    },
+    {
+     "t": "CONCURSO DE BOCEJO?",
+     "quando": "Concurso"
+    }
+   ]
+  },
+  {
+   "narracao": "O plano mais curtido vira a parte 2.",
+   "plano": "frente_a_frente",
+   "placar": true,
+   "destaque": [
+    "curtido",
+    "parte"
+   ],
+   "cartao": {
+    "t": "O SEU PLANO AQUI",
+    "quando": 0,
+    "parte": "parte"
+   }
+  },
+  {
+   "narracao": "Aí chegou reforço: o irmão do Tonico! Ele viu os hipopótamos, fechou o casco inteiro numa bola... e foi embora rolando. Covarde ou esperto?",
+   "plano": "surpresa",
+   "objeto": "tatubola_rolado",
+   "objeto_escala": 0.62,
+   "revela": "irmão",
+   "rola": "rolando.",
+   "rola_vel": 2.4,
+   "placar": true,
+   "pausa_extra": 0.6,
+   "destaque": [
+    "reforço",
+    "bola",
+    "rolando",
+    "covarde"
+   ],
+   "faixa": "COMENTA: COVARDE OU ESPERTO?",
+   "faixa_y": 250,
+   "baloes": [
+    {
+     "t": "COVARDE!",
+     "quando": "Covarde"
+    },
+    {
+     "t": "ESPERTO!",
+     "quando": "esperto?"
+    }
+   ],
+   "sons": [
+    {
+     "som": "pop",
+     "quando": "irmão",
+     "vol": 0.6
+    },
+    {
+     "som": "sino",
+     "quando": "bola...",
+     "vol": 0.5
+    }
+   ],
+   "leg_y": 1560
+  }
+ ],
+ "thumb_plano": {
+  "plano": "poster",
+  "atua": "brava"
+ }
+}
