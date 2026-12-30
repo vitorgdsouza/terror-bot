@@ -1,15 +1,6 @@
 {
  "itens": [
   {
-   "run_id": "52507482411",
-   "titulo": "O banco de trás: ele desce sozinho",
-   "titulo_youtube": "O app disse que o passageiro embarcou... mas ninguém entrou no carro 🚗 #shorts",
-   "legenda": "4 da manhã. O app diz que o passageiro embarcou... mas ninguém entrou no carro. Aí o cinto de trás fez clique. O aviso no para-sol: não olhe no retrovisor, não pare o carro, ele desce sozinho. 🚗\n\nVocê teria parado o carro? 👇\n\nAnimação 3D original do Você Escaparia?. Voz criada com inteligência artificial. #terror #motoristadeaplicativo #analoghorror #voceescaparia #animacao3d #shorts",
-   "tipo": "protocolo",
-   "adicionado": "2026-12-29 11:55",
-   "aprovacao": 125
-  },
-  {
    "run_id": "52737592861",
    "titulo": "A babá eletrônica: ele não sai de lá",
    "titulo_youtube": "Atrás da babá eletrônica tinha um aviso: se ouvir cantar, não responda 🌙 #shorts",
@@ -616,6 +607,16 @@
    "aprovacao": 124,
    "roteiro": "terror3d/olho/roteiro.json",
    "postado_em": "2026-12-29 18:40"
+  },
+  {
+   "run_id": "52507482411",
+   "titulo": "O banco de trás: ele desce sozinho",
+   "titulo_youtube": "O app disse que o passageiro embarcou... mas ninguém entrou no carro 🚗 #shorts",
+   "legenda": "4 da manhã. O app diz que o passageiro embarcou... mas ninguém entrou no carro. Aí o cinto de trás fez clique. O aviso no para-sol: não olhe no retrovisor, não pare o carro, ele desce sozinho. 🚗\n\nVocê teria parado o carro? 👇\n\nAnimação 3D original do Você Escaparia?. Voz criada com inteligência artificial. #terror #motoristadeaplicativo #analoghorror #voceescaparia #animacao3d #shorts",
+   "tipo": "protocolo",
+   "adicionado": "2026-12-29 11:55",
+   "aprovacao": 125,
+   "postado_em": "2026-12-30 18:21"
   }
  ],
  "guardados": [
