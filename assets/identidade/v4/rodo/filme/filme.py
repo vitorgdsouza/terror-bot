@@ -17,6 +17,7 @@ with sync_playwright() as pw:
     for f in ("cenarios.js", "motor_filme.js", "planos1.js", "planos2.js"): g.add_script_tag(content=(A / f).read_text() if (A / f).exists() else ""); ok()
     fim = json.load(open(sys.argv[3] + ".fim")) if Path(sys.argv[3] + ".fim").exists() else falas[-1]["t1"] + 4; g.evaluate("f=>fecha(f)", fim)
     if faixa == "planos": P = g.evaluate("()=>PLN.map((p,i)=>[i,p.t0,p.d,p.cen,p.sp.filter(e=>Array.isArray(e)).map(e=>e[0]),(p.o.tre||[]).map(x=>[x[0],x[1]])])"); print(len(P), "planos"); falta = {x for p in P for x in p[4]} - set(META); print("faltam peças:", falta); json.dump(P, open(saida, "w")); sys.exit()
+    if faixa == "thumb": g.add_script_tag(content=(A / "thumb_cena.js").read_text()); ok(); Path(saida).write_bytes(base64.b64decode(g.evaluate("()=>thumbCena()"))); ok(); sys.exit()
     q = lambda T, k=.93: base64.b64decode(g.evaluate("([T,k])=>quadro(T,k)", [T, k]))
     if len(sys.argv) > 6:
         a, z = map(int, faixa.split("-")); f = sp.Popen(["ffmpeg", "-v", "error", "-y", "-f", "image2pipe", "-framerate", "24", "-c:v", "mjpeg", "-i", "-", "-c:v", "libx264", "-crf", sys.argv[6], "-preset", "medium", "-pix_fmt", "yuv420p", "-g", "48", saida], stdin=sp.PIPE); t0 = time.time()
