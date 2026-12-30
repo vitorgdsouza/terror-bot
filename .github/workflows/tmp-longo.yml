@@ -1,0 +1,21 @@
+name: Temporario - junta o video longo
+on:
+  push:
+    branches: [tmp-longo-rodo]
+permissions:
+  contents: read
+jobs:
+  juntar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          mkdir longo && cat parte_* > longo/video_longo.mp4 && cp thumb_longo.jpg capitulos.txt longo/
+          echo "e2a144ab783d487ab66ba09dcec1faaae9f617518460fec00da92c111b7ea530  longo/video_longo.mp4" | sha256sum -c
+      - uses: actions/upload-artifact@v4
+        with:
+          name: video-longo
+          path: longo/
+          if-no-files-found: error
+          retention-days: 1
