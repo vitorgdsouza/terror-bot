@@ -1854,3 +1854,23 @@
 - **Publicador:** nada novo passou, nada entrou na fila. O Banco de trás já saiu da fila (agendado às 18h20 UTC para hoje 18h47). **Fila:** só a Babá eletrônica (qui 31/12 18h47). **Vazias nos próximos 3 dias:** 11h47 de qui, sex e sáb; 18h47 de sex 01/01 e sáb 02/01. Nenhum roteiro "pendente" ou "aprovado" sem render, então não disparei nada. Não produzi no motor 2D (lei de 27/12).
 - **Mesa do Gerente:** sem mudança. **Telegram:** não repeti; o Vitor já foi avisado das faixas vazias hoje.
 - **Para a rodada das 07h23 de amanhã:** fechar o buraco antes de tudo: o 5º filme 3D (protocolo) para sex 01/01 18h47, um 6º para sáb 02/01 18h47 e o modelo de isca 3D curta para as 11h47.
+
+## 31/12 (07h23): rodada da manhã da equipe (modo autônomo)
+- **Vetos do Vitor:** nenhum (nada com status "refazer").
+- **Analista:** pauta em `data/pauta/2026-12-31.md` (relatório de 31/12): **36.896 views (+1.021) e 122 inscritos (+4)**.
+  - O banco de trás fez 819 views em ~13 h, a largada mais rápida do canal. O olho mágico tem 903 em ~37 h. O elevador tem 1.014 e é o único 3D com retenção no relatório: 60% assistido, 0,57 do público na metade (o Quarto de Hóspedes tem 0,30). 96% das views do elevador vêm do feed de Shorts.
+  - Ponto fraco dos 3D: interação (elevador com 9 curtidas e 0 comentários em 865 views). Aprendizado: a briga se decide entre 10% e 25% do vídeo; regra escrita na tela até 3 s e pergunta de escolha concreta no fim.
+- **Roteirista + Diretor de Arte (3D): A escada de incêndio** (`terror3d/escada/`), 5º filme 3D próprio, protocolo, primeiro fora da lista do Vitor.
+  - **Lugar:** escada em U de um prédio de 10 andares, com vão no meio, porta corta-fogo, número pintado em cada andar, luz de sensor por andar, placa verde de saída e janela do patamar com fogos lá fora (virada).
+  - **Regra** na folha colada na porta do térreo: "a luz dura 10 segundos; ouviu passos no seu ritmo? não pare; nunca olhe pelo vão". No 4º começam passos lá embaixo, no seu ritmo; no 8º você para (quebra a 2), a luz apaga e você olha pelo vão (quebra a 3).
+  - **Clímax de luz, sem rosto:** a luz do térreo acende e vem subindo andar por andar, cada vez mais rápido; a luz do SEU andar acende e, ao seu lado, uma mão cinza de dedos longos segura o corrimão, com o braço descendo pelo vão. Cartela "ELE SABE O SEU ANDAR".
+  - Motor leve (sem sombra marchada): render de ~8,5 min no GitHub.
+  - **Voz Enceladus:** run 52949456977, n1–n8 com nota 1,0 e n9 0,95 (o Whisper ouviu "afende").
+  - **Bug pego no caminho:** o 1º render saiu MUDO (um NaN no som dos passos do clímax contaminava o reverb). Corrigido antes da revisão.
+- **Revisor** (subagente, olhos de fora), 2 refações:
+  - Rodada 1 **reprovada**: ~8 s de tela quase preta e parada no vão (24–32 s), luzes subindo ilegíveis no celular, mão "de cano de PVC", aviso com pouco tempo, gancho fraco, sem silêncio antes do susto. Corrigido: luz ambiente (placa verde, luar), o vão virou 4 planos (inclusive um lateral por cima do corrimão), luzes mais rápidas, aviso 3 s com a regra 3 em vermelho, "NUNCA OLHE PELO VÃO" na tela desde o quadro 0, silêncio total 0,35 s antes do susto, "30 segundos" virou "10 segundos".
+  - Rodada 2 **reprovada** só pela mão (cápsulas, emendas, pinos de unha). Mão refeita com misturas suaves, palma achatada, dedos afinando, pulso fino, meia luz, quadro só da mão. **Passou** (commit 5e72947, render final run **52954694306**, 36,7 s, 881 quadros).
+  - Ressalvas: n9 95%; o vão é escuro de propósito; a lâmpada do sensor fica quase estourada ~1 s; de novo um prédio com andares, 4 dias depois do elevador (lugar e regra outros); as pontas dos dedos sob o corrimão parecem um pouco soltas. Ninguém ouviu o MP4 do GitHub (o proxy bloqueia o artefato); conferido pelo render local do mesmo código, com o som medido.
+- **Publicador:** vídeo nº 127 proposto e aprovado; na fila para **sex 01/01 18h47** (protocolo; a babá de hoje é história). Título: "A luz da escada acendeu no térreo... e foi subindo, andar por andar 🔦 #shorts". Thumb `terror_escada_vao` ("A LUZ ESTÁ SUBINDO SOZINHA?"). Legenda puxa a virada e fecha com "Em que andar você teria parado?".
+- **Fila:** Babá eletrônica (hoje 18h47) e Escada (sex 18h47). **Vazias:** 11h47 de qui, sex e sáb; sáb 02/01 18h47.
+- **Mesa do Gerente:** 1 linha nova no Histórico.
