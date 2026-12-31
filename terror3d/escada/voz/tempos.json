@@ -1,0 +1,339 @@
+{
+ "n1": {
+  "personagem": "narrador",
+  "texto": "Voltando da virada, você sobe a pé até o nono.",
+  "ouvido": "Voltando da virada, você sobe a pé até o nono.",
+  "nota": 1.0,
+  "palavras": [
+   {
+    "t": "Voltando",
+    "i": 0.0,
+    "f": 0.78
+   },
+   {
+    "t": "da",
+    "i": 0.78,
+    "f": 0.98
+   },
+   {
+    "t": "virada,",
+    "i": 0.98,
+    "f": 1.46
+   },
+   {
+    "t": "você",
+    "i": 1.82,
+    "f": 2.2
+   },
+   {
+    "t": "sobe",
+    "i": 2.2,
+    "f": 2.6
+   },
+   {
+    "t": "a",
+    "i": 2.6,
+    "f": 2.72
+   },
+   {
+    "t": "pé",
+    "i": 2.72,
+    "f": 3.0
+   },
+   {
+    "t": "até",
+    "i": 3.0,
+    "f": 3.32
+   },
+   {
+    "t": "o",
+    "i": 3.32,
+    "f": 3.5
+   },
+   {
+    "t": "nono.",
+    "i": 3.5,
+    "f": 3.96
+   }
+  ]
+ },
+ "n2": {
+  "personagem": "narrador",
+  "texto": "Na porta da escada, um aviso.",
+  "ouvido": "Na porta da escada, um aviso.",
+  "nota": 1.0,
+  "palavras": [
+   {
+    "t": "Na",
+    "i": 0.35,
+    "f": 1.05
+   },
+   {
+    "t": "porta",
+    "i": 1.05,
+    "f": 1.37
+   },
+   {
+    "t": "da",
+    "i": 1.37,
+    "f": 1.57
+   },
+   {
+    "t": "escada,",
+    "i": 1.57,
+    "f": 1.99
+   },
+   {
+    "t": "um",
+    "i": 2.47,
+    "f": 2.75
+   },
+   {
+    "t": "aviso.",
+    "i": 2.75,
+    "f": 3.15
+   }
+  ]
+ },
+ "n3": {
+  "personagem": "narrador",
+  "texto": "No quarto andar, começam os passos. Lá embaixo.",
+  "ouvido": "No quarto andar, começam os passos lá embaixo,",
+  "nota": 1.0,
+  "palavras": [
+   {
+    "t": "No",
+    "i": 0.58,
+    "f": 0.9
+   },
+   {
+    "t": "quarto",
+    "i": 0.9,
+    "f": 1.16
+   },
+   {
+    "t": "andar,",
+    "i": 1.16,
+    "f": 1.54
+   },
+   {
+    "t": "começam",
+    "i": 2.16,
+    "f": 2.62
+   },
+   {
+    "t": "os",
+    "i": 2.62,
+    "f": 2.8
+   },
+   {
+    "t": "passos",
+    "i": 2.8,
+    "f": 3.3
+   },
+   {
+    "t": "lá",
+    "i": 3.3,
+    "f": 4.2
+   },
+   {
+    "t": "embaixo,",
+    "i": 4.2,
+    "f": 4.66
+   }
+  ]
+ },
+ "n4": {
+  "personagem": "narrador",
+  "texto": "No mesmo ritmo que os seus.",
+  "ouvido": "no mesmo ritmo que os seus.",
+  "nota": 1.0,
+  "palavras": [
+   {
+    "t": "no",
+    "i": 0.3,
+    "f": 1.06
+   },
+   {
+    "t": "mesmo",
+    "i": 1.06,
+    "f": 1.36
+   },
+   {
+    "t": "ritmo",
+    "i": 1.36,
+    "f": 1.92
+   },
+   {
+    "t": "que",
+    "i": 1.92,
+    "f": 2.06
+   },
+   {
+    "t": "os",
+    "i": 2.06,
+    "f": 2.22
+   },
+   {
+    "t": "seus.",
+    "i": 2.22,
+    "f": 2.38
+   }
+  ]
+ },
+ "n5": {
+  "personagem": "narrador",
+  "texto": "Você para.",
+  "ouvido": "Você para.",
+  "nota": 1.0,
+  "palavras": [
+   {
+    "t": "Você",
+    "i": 0.57,
+    "f": 0.95
+   },
+   {
+    "t": "para.",
+    "i": 0.95,
+    "f": 1.27
+   }
+  ]
+ },
+ "n6": {
+  "personagem": "narrador",
+  "texto": "Eles dão mais dois passos. E param.",
+  "ouvido": "Eles dão mais dois passos e param.",
+  "nota": 1.0,
+  "palavras": [
+   {
+    "t": "Eles",
+    "i": 0.56,
+    "f": 0.92
+   },
+   {
+    "t": "dão",
+    "i": 0.92,
+    "f": 1.12
+   },
+   {
+    "t": "mais",
+    "i": 1.12,
+    "f": 1.34
+   },
+   {
+    "t": "dois",
+    "i": 1.34,
+    "f": 1.52
+   },
+   {
+    "t": "passos",
+    "i": 1.52,
+    "f": 2.08
+   },
+   {
+    "t": "e",
+    "i": 2.08,
+    "f": 2.9
+   },
+   {
+    "t": "param.",
+    "i": 2.9,
+    "f": 3.22
+   }
+  ]
+ },
+ "n7": {
+  "personagem": "narrador",
+  "texto": "E a luz apaga.",
+  "ouvido": "E a luz apaga.",
+  "nota": 1.0,
+  "palavras": [
+   {
+    "t": "E",
+    "i": 0.53,
+    "f": 0.83
+   },
+   {
+    "t": "a",
+    "i": 0.83,
+    "f": 0.93
+   },
+   {
+    "t": "luz",
+    "i": 0.93,
+    "f": 1.07
+   },
+   {
+    "t": "apaga.",
+    "i": 1.07,
+    "f": 1.57
+   }
+  ]
+ },
+ "n8": {
+  "personagem": "narrador",
+  "texto": "Você olha pelo vão.",
+  "ouvido": "Você olha pelo vão.",
+  "nota": 1.0,
+  "palavras": [
+   {
+    "t": "Você",
+    "i": 0.52,
+    "f": 1.0
+   },
+   {
+    "t": "olha",
+    "i": 1.0,
+    "f": 1.22
+   },
+   {
+    "t": "pelo",
+    "i": 1.22,
+    "f": 1.46
+   },
+   {
+    "t": "vão.",
+    "i": 1.46,
+    "f": 1.76
+   }
+  ]
+ },
+ "n9": {
+  "personagem": "narrador",
+  "texto": "Lá no térreo, a luz acende.",
+  "ouvido": "Lá no térreo, a luz afende.",
+  "nota": 0.95,
+  "palavras": [
+   {
+    "t": "Lá",
+    "i": -0.03,
+    "f": 1.65
+   },
+   {
+    "t": "no",
+    "i": 1.65,
+    "f": 1.77
+   },
+   {
+    "t": "térreo,",
+    "i": 1.77,
+    "f": 2.29
+   },
+   {
+    "t": "a",
+    "i": 2.87,
+    "f": 2.91
+   },
+   {
+    "t": "luz",
+    "i": 2.91,
+    "f": 3.05
+   },
+   {
+    "t": "afende.",
+    "i": 3.05,
+    "f": 3.53
+   }
+  ]
+ }
+}
