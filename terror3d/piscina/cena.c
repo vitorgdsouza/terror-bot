@@ -59,11 +59,11 @@ static float mapa(V p,int*m){
 static V normal(V p){float e=.0007f;int m;float d=mapa(p,&m);return nor(v(mapa(v(p.x+e,p.y,p.z),&m)-d,mapa(v(p.x,p.y+e,p.z),&m)-d,mapa(v(p.x,p.y,p.z+e),&m)-d));}
 static float marcha(V o,V d,float mxd,int*m){float t=.004f;for(int i=0;i<200;i++){V p=add(o,mul(d,t));int k;float s=mapa(p,&k);if(s<.0006f*(1+t*2)){*m=k;return t;}t+=s*.9f;if(t>mxd)break;}*m=0;return mxd;}
 // ---------- as pegadas molhadas: saem da borda e vêm até você ----------
-#define NPE 9
-static V pePos(int k,V*dir){V a=v(-.55f,0,1.2f),b=v(-1.75f,0,-1.75f);V D=nor(sub(b,a));*dir=D;V s=v(-D.z,0,D.x);float u=k/(float)(NPE-1);V c=add(a,mul(sub(b,a),u));return add(c,mul(s,(k&1?1:-1)*.1f));}
+#define NPE 12
+static V pePos(int k,V*dir){V a=v(-.55f,0,1.2f),b=v(-1.88f,0,-1.95f);V D=nor(sub(b,a));*dir=D;V s=v(-D.z,0,D.x);float u=k/(float)(NPE-1);V c=add(a,mul(sub(b,a),u));return add(c,mul(s,(k&1?1:-1)*.1f));}
 static float pegada(V p){float w=0;for(int k=0;k<NPE;k++){float on=cl(q.pe-k,0,1);if(on<=0)break;V D;V c=pePos(k,&D);V r=sub(p,c);float u=dot(r,D),s=r.x*-D.z+r.z*D.x;if(fabsf(u)>.25f||fabsf(s)>.12f)continue;
   float f=1e9;f=mn(f,len(v((u+.09f)/.05f,0,s/.042f)));f=mn(f,len(v((u-.05f)/.065f,0,s/.05f)));f=mn(f,len(v((u+.02f)/.08f,0,(s+.02f*(k&1?-1:1))/.028f)));
-  float tw=1e9;for(int j=0;j<5;j++){float ts=(j-2)*.022f;tw=mn(tw,len(v((u-.15f-.012f*(2-abs(j-2)))/.03f,0,(s-ts)/.011f)));}   // dedos compridos
+  float tw=1e9;for(int j=0;j<5;j++){float ts=(j-2)*.022f;tw=mn(tw,len(v((u-.125f-.01f*(2-abs(j-2)))/.038f,0,(s-ts)/.012f)));}   // dedos compridos
   float g=mn(f,tw);float wet=ss(1.15f,.85f,g)*(.75f+.25f*ns(p.x*60,p.z*60));w=mx(w,wet*on);}
  // a água que escorreu pela borda
  {float dd=len(v((p.x+.55f)/.25f,0,(p.z-1.48f)/.12f));w=mx(w,ss(1.2f,.6f,dd)*cl(q.pe*2,0,1)*(.6f+.4f*ns(p.x*40,p.z*40)));}
@@ -80,7 +80,7 @@ static V shade(V o,V d,float t,int m){V p=add(o,mul(d,t));V n=normal(p);V a=v(.3
    break;}
   case M_BORDA:{float s=.85f+.15f*fbm(p.x*9,p.z*9);a=v(.62f*s,.61f*s,.58f*s);es=.2f;if(n.y>.9f){float w=pegada(p);if(w>0){a=mul(a,1-.5f*w);es=lerp(es,2.5f,w);}}break;}
   case M_GRADE:a=v(.08f,.085f,.09f);es=.8f;break;
-  case M_PLACA:{if(n.z<-.5f){float u=(p.x+.26f)/.52f,w=1-(p.y-.99f)/.36f;float k=amostra(u,w,0,220);if(w>.6f&&w<.82f&&k<.5f)a=v(.6f,.06f,.05f);else a=v(.75f*k,.74f*k,.7f*k);}else a=v(.2f,.2f,.2f);break;}
+  case M_PLACA:{if(n.z<-.5f){float u=(p.x+.26f)/.52f,w=1-(p.y-.99f)/.36f;float k=amostra(u,w,0,220);if(w>.6f&&w<.82f&&k<.5f)a=v(.9f,.07f,.05f);else a=v(.75f*k,.74f*k,.7f*k);}else a=v(.2f,.2f,.2f);break;}
   case M_CAIXA:{if(n.z>.5f&&p.y>1.26f){float u=(1.31f-p.x)/.22f,w=1-(p.y-1.26f)/.09f;float k=amostra(u,w,220,80);a=v(.7f*k,.7f*k,.66f*k);}else a=v(.35f,.36f,.36f);es=.4f;break;}
   case M_ALAV:a=v(.7f,.1f,.08f);es=.6f;break;
   case M_CADEIRA:{float s=.9f+.1f*ns(p.x*20,p.z*20);float lt=fabsf(fmodf(p.z*1.0f+40,.08f)-.04f)<.012f?.75f:1;a=v(.62f*s*lt,.62f*s*lt,.6f*s*lt);es=.3f;break;}
@@ -94,7 +94,7 @@ static V shade(V o,V d,float t,int m){V p=add(o,mul(d,t));V n=normal(p);V a=v(.3
  V M=nor(v(-.35f,.5f,.8f));float nl=mx(dot(n,M),0);V h=nor(sub(M,d));float sp=es>0?powf(mx(dot(n,h),0),60)*es:0;c=add(c,mul(v(.18f,.22f,.36f),nl+sp));   // a lua
  {V L=v(0,2.25f,-3.9f);V l_=sub(L,p);float D=len(l_);l_=mul(l_,1/D);float nl2=mx(dot(n,l_),0);V h2=nor(sub(l_,d));float sp2=es>0?powf(mx(dot(n,h2),0),40)*es:0;c=add(c,mul(v(1,.7f,.4f),(nl2+sp2)*.55f/(1+D*D*.35f)));}   // a luz do portão
  if(q.luz>0){ // a piscina acesa joga luz azul (com cáustica) no que está perto
-  float dx=mx(fabsf(p.x)-PX,0),dz=mx(mx(Z0-p.z,p.z-Z1),0);float D=sqrtf(dx*dx+dz*dz+(p.y+.2f)*(p.y+.2f));float k=q.luz*1.3f/(1+D*D*1.6f);if(p.y<-.02f)k=q.luz*1.6f;
+  float dx=mx(fabsf(p.x)-PX,0),dz=mx(mx(Z0-p.z,p.z-Z1),0);float D=sqrtf(dx*dx+dz*dz+(p.y+.2f)*(p.y+.2f));float k=q.luz*.75f/(1+D*D*2.2f);if(p.y<-.02f)k=q.luz*1.6f;
   V L=v(cl(p.x,-PX,PX),-.4f,cl(p.z,Z0,Z1));V l_=nor(sub(L,p));float n3=mx(dot(n,l_),0)*.7f+.3f;c=add(c,mul(v(.25f,.75f,.95f),k*n3*(.6f+.8f*caust(p.x,p.z,q.t))));}
  if(q.cel>0){V S=v(-2.92f,.4f,-.35f);V l_=sub(S,p);float D=len(l_);float at=q.cel*.006f/(.003f+D*D);c=add(c,mul(v(.5f,.65f,1),at*(mx(dot(n,mul(l_,1/D)),0)*.8f+.2f)));}
  return add(vm(c,a),e);}

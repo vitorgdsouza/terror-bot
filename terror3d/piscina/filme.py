@@ -10,7 +10,7 @@ from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 P = Path(__file__).resolve().parent; R = P.parent; SR = 44100; FPS = 24; W, H = 360, 640
 F = json.loads((P / "falas.json").read_text()); V = P / "voz"; TJ = json.loads((V / "tempos.json").read_text()) if (V / "tempos.json").exists() else {}
-PAUSA = dict(n1=.3, n2=.3, n3=.35, n4=.55, n5=.5, n6=.6, n7=.65, n8=1.1, n9=.6); RIT = 1.03; FIM = 2.1
+PAUSA = dict(n1=.3, n2=.3, n3=.35, n4=.55, n5=.5, n6=.6, n7=.65, n8=1.6, n9=.9); RIT = 1.03; FIM = 2.1
 FONTES = [P / "cena.c", P / "texturas.py"]
 
 
@@ -77,9 +77,11 @@ C_BORDA = pal("n8", "vêm") - .1                   # a borda do seu lado: a águ
 PE0 = E("n8") + .2                                # a 1ª pegada molhada
 C_PEGADAS = S("n9") - .1                          # as pegadas vindo até você
 PE1 = E("n9") + .05
-PE = [PE0] + [PE1 + sum(.42 * .86 ** j for j in range(k)) for k in range(1, 9)]   # 9 pegadas, cada vez mais rápido
-SUSTO = PE[-1] + .55                              # a luz da piscina apaga e a água bate na sua cara
-PRETO = SUSTO + .8
+PE = [PE0] + [PE1 + sum(.5 * .9 ** j for j in range(k)) for k in range(1, 12)]   # 12 pegadas, cada vez mais rápido
+C_PES = PE[-1] - .9                               # a última, nos seus pés: você olha para baixo
+SUSTO = PE[-1] + 1.0                              # a luz da piscina apaga e a água bate na sua cara
+C_SUSTO = SUSTO
+PRETO = SUSTO + 1.05
 CARTA = [PRETO + .35 + k * .3 for k in range(3)]
 D = PRETO + FIM
 CEL = (-2.92, .36, -.35); CENTRO = (0, -.3, 5.5)
@@ -108,20 +110,20 @@ def par(t):
     r = lambda k, f: math.sin(t * f + k * 1.7) * .6 + math.sin(t * f * 2.3 + k) * .4
     q = dict(t=t, cx=0, cy=1.6, cz=0, yaw=0, pitch=0, roll=.012 * r(5, .9), fov=1.1, luz=0, onda=0, ox=0, oz=5, ot=0, pe=pecount(t), cel=.9, grao=.05, sw=0)
     if t >= LIGA: q["luz"] = 1 if t > LIGA + .25 else .5 * (int(t * 30) % 2); q["sw"] = 1
-    if t >= SUSTO + .45: q["luz"] = 0 if t > SUSTO + .5 else .4
+    if t >= SUSTO + .3: q["luz"] = 0 if t > SUSTO + .62 else (.15 if int(t * 26) % 2 else .8)
     if t >= BRACADA: q.update(onda=1, ox=.7, oz=5.6, ot=BRACADA)
     if t >= ONDA2: q.update(onda=1.5, ox=-.3, oz=4.6, ot=ONDA2)
     c = shot(t); P_ = lambda cam, alvo, fov: q.update(cx=cam[0], cy=cam[1], cz=cam[2], yaw=olha(cam, alvo)[0] + .01 * r(3, 1.1), pitch=olha(cam, alvo)[1] + .01 * r(4, 1.3), fov=fov)
     if c == "gancho":    # a piscina escura, a água mexendo sozinha
         u = su(t / C_PORTAO); q.update(onda=1, ox=.5, oz=5.2, ot=-1.2); P_((-1.5, 1.55 - .1 * u, -1.0 + .3 * u), (0, -.3, 5.0), mix(1.0, .9, u))
     elif c == "portao":  # de fora: a grade, o portão, a placa, a luz amarela em cima
-        u = su((t - C_PORTAO) / (C_PLACA0 - C_PORTAO)); P_((.15, 1.62, mix(-6.4, -5.9, u)), (0, 1.1, -4), mix(1.05, .98, u))
+        u = su((t - C_PORTAO) / (C_PLACA0 - C_PORTAO)); P_((mix(.5, .1, u), 1.62, mix(-6.8, -5.6, u)), (0, 1.0, -4), mix(1.1, .95, u))
     elif c == "grade":   # rente à grade, olhando a piscina escura entre as barras
         u = su((t - C_GRADE) / (C_PLACA0 - C_GRADE)); P_((mix(-1.9, -1.75, u), 1.35, -4.35), (-.6, -.2, 4.5), mix(.85, .78, u))
     elif c == "placa0":
         u = su((t - C_PLACA0) / (C_PLACA - C_PLACA0)); P_((.05, 1.5, mix(-5.5, -5.15, u)), (0, 1.17, -4.03), .9)
     elif c == "placa":   # a placa, de perto: tempo de ler
-        u = su((t - C_PLACA) / (C_DECK - C_PLACA)); P_((.0, 1.18, mix(-4.93, -4.98, u)), (0, 1.17, -4.03), mix(1.0, .96, u))
+        u = su((t - C_PLACA) / (C_DECK - C_PLACA)); P_((.0, 1.18, mix(-4.95, -4.88, u)), (0, 1.17, -4.03), mix(1.02, .92, u))
     elif c == "deck":    # andando pelo deck até as espreguiçadeiras
         u = (t - C_DECK) / (C_CEL - C_DECK); cam = (mix(-.7, -1.7, u), 1.6 + .02 * abs(math.sin(t * 6)), mix(-3.4, -2.4, u)); P_(cam, CEL, 1.05)
     elif c == "cel":     # o celular aceso na espreguiçadeira
@@ -140,9 +142,13 @@ def par(t):
         u = su((t - C_ONDAS) / (C_BORDA - C_ONDAS)); P_((-1.25, 1.5, mix(.35, .45, u)), (-.35, -.12, 2.6), mix(.8, .72, u))
     elif c == "borda":   # a borda do seu lado: a água passa por cima
         u = su((t - C_BORDA) / (C_PEGADAS - C_BORDA)); P_((-1.5, 1.55, mix(-.05, .05, u)), (-.55, 0, 1.45), mix(.72, .64, u))
-    elif c in ("pegadas", "final"):   # as pegadas vindo até você
+    elif c == "pes":    # a última pegada, nos seus pés; silêncio
+        u = su((t - C_PES) / (SUSTO - C_PES)); P_((-1.95, 1.6, -2.25), (-1.86, 0, mix(-1.5, -1.8, u)), mix(.95, .8, u))
+    elif c in ("susto", "final"):   # contraplano: a água estoura na borda, na sua cara, e a luz da piscina morre
+        s = t - SUSTO; P_((-1.7, 1.25 - .2 * su(s / .15), -1.6), (-.6, -.1, 2.2), 1.1); q["roll"] += .09 * math.sin(s * 47) * math.exp(-s * 2.5); q["yaw"] += .06 * math.sin(s * 39) * math.exp(-s * 2.5); q["pitch"] += .1 * su(s / .12)
+        q.update(onda=2.5, ox=-.6, oz=1.7, ot=SUSTO - .25)
+    elif c == "pegadas":   # as pegadas vindo até você
         u = su((pecount(t) - .3) / 8.7); alvo = (mix(-.65, -1.75, u), 0, mix(1.2, -1.6, u)); P_((mix(-1.35, -1.95, u), 1.6, mix(-.35, -2.25, u)), alvo, mix(.95, .95, u))   # você recua enquanto elas vêm
-        if t >= SUSTO: s = t - SUSTO; q["pitch"] += .25 * su(s / .12); q["roll"] += .07 * math.sin(s * 47) * math.exp(-s * 3); q["yaw"] += .05 * math.sin(s * 39) * math.exp(-s * 3)
     q["_preto"] = t >= PRETO
     return q
 
@@ -152,19 +158,30 @@ fn = lambda z, n="ArchivoBlack-Regular.ttf": ImageFont.truetype(str(R.parent / "
 FORTE = {"braçada.", "ninguém", "nela.", "luz.", "vazia.", "borda.", "lado."}
 
 
-def molha(im, t):   # a água que bate na lente no susto: gotas que borram e escorrem
-    s = t - SUSTO; a = ImageDraw.Draw(im, "RGBA"); g = np.random.default_rng(5); k = cl(1 - s / .8)
-    for _ in range(14):
-        x, y, rr = int(g.uniform(0, 1080)), int(g.uniform(0, 1920) + s * g.uniform(60, 260)), int(g.uniform(30, 120))
-        a.ellipse([x - rr, y - rr, x + rr, y + rr * 1.6], fill=(120, 170, 185, int(45 * k)))
-    return im.filter(__import__("PIL.ImageFilter", fromlist=["x"]).GaussianBlur(6 * k)) if k > 0 else im
+def molha(im, t):   # a água que estoura na sua cara: clarão, gotas na lente (cada uma uma lentinha que inverte a imagem), escorrendo
+    from PIL import ImageFilter
+    s = t - SUSTO; k = cl(1 - s / 1.0); g = np.random.default_rng(5)
+    if k <= 0: return im
+    sm = im.resize((360, 640)); a = np.asarray(sm).astype(np.float32); yy, xx = np.mgrid[0:640, 0:360].astype(np.float32); sx, sy = xx.copy(), yy.copy(); esc = np.zeros((640, 360), np.float32)
+    for _ in range(30):
+        cx, cy, rr = g.uniform(-20, 380), g.uniform(-40, 640) + s * g.uniform(40, 170), g.uniform(14, 62) * (.6 + .4 * k)
+        ex = g.uniform(1.0, 1.7); dx, dy = (xx - cx) / rr, (yy - cy) / (rr * ex); d2 = dx * dx + dy * dy; m = d2 < 1
+        sx[m] = cx - dx[m] * rr * .55; sy[m] = cy - dy[m] * rr * ex * .55; esc[m] = np.maximum(esc[m], (1 - d2[m]) ** .5)
+    for _ in range(8):   # filetes escorrendo
+        x0 = g.uniform(0, 360); w = g.uniform(3, 8); y1 = g.uniform(100, 300) + s * 400; m = (np.abs(xx - x0 - 3 * np.sin(yy / 40)) < w) & (yy < y1)
+        sx[m] += 4; esc[m] = np.maximum(esc[m], .5)
+    b = a[np.clip(sy, 0, 639).astype(int), np.clip(sx, 0, 359).astype(int)]
+    bl = np.asarray(sm.filter(ImageFilter.GaussianBlur(4 + 6 * k))).astype(np.float32)
+    o = bl * (1 - esc[..., None] * k) + b * esc[..., None] * k; o = o * (1 - .25 * esc[..., None] * k) + np.array([20, 40, 50]) * esc[..., None] * k
+    if s < .1: o = o + (255 - o) * .7 * (1 - s / .1)
+    return Image.fromarray(np.clip(o, 0, 255).astype(np.uint8)).resize((1080, 1920), Image.BILINEAR)
 
 
 def legenda(im, t):
     d = ImageDraw.Draw(im)
     if t >= PRETO + .35:
         b = bate(t, CARTA); dx, dy = int(12 * b), int(8 * bate(t + .013, CARTA))
-        for tx, y, z, c in (("ELE ESPERAVA", 860, 128, "#f3efe2"), ("A LUZ", 1030, 170, "#e3352c")): d.text((540 + dx, y + dy), tx, font=fn(z), fill=c, anchor="mm")
+        for tx, y, z, c in (("ELE ESPERAVA", 860, 106, "#f3efe2"), ("A LUZ", 1020, 165, "#e3352c")): d.text((540 + dx, y + dy), tx, font=fn(z), fill=c, anchor="mm")
         return
     if t >= SUSTO and t < PRETO:   # a água na sua cara
         return
@@ -185,8 +202,8 @@ def legenda(im, t):
         d.text((540, 1600), tx, font=fn(z), fill="#ff4a3d" if any(w.lower() in FORTE for w in ws) else "#f6f1e2", stroke_width=11, stroke_fill="#0a0a0c", anchor="mm"); return
 
 
-CENAS = [("gancho", 0), ("portao", C_PORTAO), ("grade", C_GRADE), ("placa0", C_PLACA0), ("placa", C_PLACA), ("deck", C_DECK), ("cel", C_CEL), ("vira", C_VIRA), ("agua", C_AGUA), ("vazia", C_VAZIA),
-         ("caixa", C_CAIXA), ("acesa", C_ACESA), ("ondas", C_ONDAS), ("borda", C_BORDA), ("pegadas", C_PEGADAS), ("final", PRETO)]
+CENAS = [("gancho", 0), ("portao", C_PORTAO), ("placa0", C_PLACA0), ("placa", C_PLACA), ("deck", C_DECK), ("cel", C_CEL), ("vira", C_VIRA), ("agua", C_AGUA), ("vazia", C_VAZIA),
+         ("caixa", C_CAIXA), ("acesa", C_ACESA), ("ondas", C_ONDAS), ("borda", C_BORDA), ("pegadas", C_PEGADAS), ("pes", C_PES), ("susto", C_SUSTO), ("final", PRETO)]
 _M = []
 
 
