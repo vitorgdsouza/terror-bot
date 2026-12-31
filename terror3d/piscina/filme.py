@@ -58,6 +58,7 @@ pal = lambda k, w: S(k) + next(x for z, x in X[k]["w"] if z.lower().strip(".,:?!
 cl = lambda x: max(0., min(1., x)); su = lambda x: (lambda u: u * u * (3 - 2 * u))(cl(x)); mix = lambda a, b, u: a + (b - a) * u
 # marcos
 C_PORTAO = pal("n1", "você") - .1                 # o portão da piscina, de fora, a placa
+C_GRADE = pal("n1", "celular") - .1               # pela grade: a piscina escura lá dentro
 C_PLACA0 = S("n2") - .1                           # chegando na placa
 LE = (E("n2") + .05, E("n2") + 3.0)              # tempo de ler a placa (sem legenda)
 C_PLACA = LE[0] - .3
@@ -75,7 +76,7 @@ ONDA2 = S("n8") - 1.6
 C_BORDA = pal("n8", "vêm") - .1                   # a borda do seu lado: a água passa por cima
 PE0 = E("n8") + .2                                # a 1ª pegada molhada
 C_PEGADAS = S("n9") - .1                          # as pegadas vindo até você
-PE1 = E("n9") + .4
+PE1 = E("n9") + .05
 PE = [PE0] + [PE1 + sum(.42 * .86 ** j for j in range(k)) for k in range(1, 9)]   # 9 pegadas, cada vez mais rápido
 SUSTO = PE[-1] + .55                              # a luz da piscina apaga e a água bate na sua cara
 PRETO = SUSTO + .8
@@ -115,6 +116,8 @@ def par(t):
         u = su(t / C_PORTAO); q.update(onda=1, ox=.5, oz=5.2, ot=-1.2); P_((-1.5, 1.55 - .1 * u, -1.0 + .3 * u), (0, -.3, 5.0), mix(1.0, .9, u))
     elif c == "portao":  # de fora: a grade, o portão, a placa, a luz amarela em cima
         u = su((t - C_PORTAO) / (C_PLACA0 - C_PORTAO)); P_((.15, 1.62, mix(-6.4, -5.9, u)), (0, 1.1, -4), mix(1.05, .98, u))
+    elif c == "grade":   # rente à grade, olhando a piscina escura entre as barras
+        u = su((t - C_GRADE) / (C_PLACA0 - C_GRADE)); P_((mix(-1.9, -1.75, u), 1.35, -4.35), (-.6, -.2, 4.5), mix(.85, .78, u))
     elif c == "placa0":
         u = su((t - C_PLACA0) / (C_PLACA - C_PLACA0)); P_((.05, 1.5, mix(-5.5, -5.15, u)), (0, 1.17, -4.03), .9)
     elif c == "placa":   # a placa, de perto: tempo de ler
@@ -138,7 +141,7 @@ def par(t):
     elif c == "borda":   # a borda do seu lado: a água passa por cima
         u = su((t - C_BORDA) / (C_PEGADAS - C_BORDA)); P_((-1.5, 1.55, mix(-.05, .05, u)), (-.55, 0, 1.45), mix(.72, .64, u))
     elif c in ("pegadas", "final"):   # as pegadas vindo até você
-        u = su((pecount(t) - .5) / 8.5); alvo = (mix(-.7, -1.75, u), 0, mix(1.1, -1.6, u)); P_((-1.95, 1.62, -2.25), alvo, mix(1.05, .95, u))
+        u = su((pecount(t) - .3) / 8.7); alvo = (mix(-.65, -1.75, u), 0, mix(1.2, -1.6, u)); P_((mix(-1.35, -1.95, u), 1.6, mix(-.35, -2.25, u)), alvo, mix(.95, .95, u))   # você recua enquanto elas vêm
         if t >= SUSTO: s = t - SUSTO; q["pitch"] += .25 * su(s / .12); q["roll"] += .07 * math.sin(s * 47) * math.exp(-s * 3); q["yaw"] += .05 * math.sin(s * 39) * math.exp(-s * 3)
     q["_preto"] = t >= PRETO
     return q
@@ -182,7 +185,7 @@ def legenda(im, t):
         d.text((540, 1600), tx, font=fn(z), fill="#ff4a3d" if any(w.lower() in FORTE for w in ws) else "#f6f1e2", stroke_width=11, stroke_fill="#0a0a0c", anchor="mm"); return
 
 
-CENAS = [("gancho", 0), ("portao", C_PORTAO), ("placa0", C_PLACA0), ("placa", C_PLACA), ("deck", C_DECK), ("cel", C_CEL), ("vira", C_VIRA), ("agua", C_AGUA), ("vazia", C_VAZIA),
+CENAS = [("gancho", 0), ("portao", C_PORTAO), ("grade", C_GRADE), ("placa0", C_PLACA0), ("placa", C_PLACA), ("deck", C_DECK), ("cel", C_CEL), ("vira", C_VIRA), ("agua", C_AGUA), ("vazia", C_VAZIA),
          ("caixa", C_CAIXA), ("acesa", C_ACESA), ("ondas", C_ONDAS), ("borda", C_BORDA), ("pegadas", C_PEGADAS), ("final", PRETO)]
 _M = []
 
@@ -244,7 +247,7 @@ def som(arq):
 
 def thumb(arq):
     global W, H, par, legenda
-    W, H = 1080, 1920; tq = PE[5] + .1; q0 = par(tq); q0.update(grao=.02, _preto=False)
+    W, H = 1080, 1920; tq = PE[3] + .1; q0 = par(tq); q0.update(grao=.02, _preto=False)
     par = lambda t: q0; legenda = lambda im, t: None; im = next(quadros([tq])); d = ImageDraw.Draw(im)
     for tx, y, z, c in (("QUEM SAIU", 1450, 130, "#fff8e6"), ("DA PISCINA", 1600, 130, "#fff8e6"), ("VAZIA?", 1765, 150, "#ff3a2e")): d.text((540, y), tx, font=fn(z), fill=c, stroke_width=18, stroke_fill="#0a0a0c", anchor="mm")
     im.save(arq, quality=92)
