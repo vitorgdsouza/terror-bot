@@ -6,6 +6,7 @@ const TEMAS={
  neve:{chao:'#c3d2e0',ceu:'#5a9bd0',ceuB:'#dfeefa',longe:'serra',lar:'iglu'},
  deserto:{chao:'#d3a960',ceu:'#4aa3dc',ceuB:'#f6e6c4',longe:'serra',lar:'oasis'},
  caatinga:{chao:'#c9a66c',ceu:'#3d9be0',ceuB:'#f4e3bf',longe:'serra',lar:'mandacaru',luz:'#fff0d2'},
+ bambuzal:{chao:'#5f8f3e',ceu:'#6aa9d6',ceuB:'#e4efe6',longe:'serra',lar:'bambus',luz:'#fff6e4'},
  vulcao:{chao:'#5a4a4c',ceu:'#7a2f2c',ceuB:'#f0a060',longe:'vulcao',lar:'pedras',luz:'#ffc79a'}
 };
 function montarCenario(nome){const th=TEMAS[nome]||TEMAS.fazenda,m=new Malha(),r=rnd(7);
@@ -29,6 +30,13 @@ function montarCenario(nome){const th=TEMAS[nome]||TEMAS.fazenda,m=new Malha(),r
   for(const[x,z,s]of[[-9,13,1.3],[10,16,1.6],[-3,25,1.9],[18,11,1.1],[-17,20,1.5]])man(x,z,s);for(const[x,z,s]of[[5,10,1],[-13,10,1.2],[14,24,1.4],[-6,17,1.1],[22,19,1.3]])sec(x,z,s);
   for(const[x,z]of[[-5,9],[7,12],[1,15]])for(let k=0;k<4;k++)m.cx(x+k*.35,.45+(k%2)*.25,z,.3,.9+(k%2)*.5,.3,'#5f8f4a');
   m.cx(-14,.3,15,7,.6,5,'#a89c90').cx(-14,.7,15,4,.5,3,'#b8ad9f');pedra(6,8,1.6);pedra(-8,8.5,1.1);pedra(12,20,2.4)}
+ else if(th.lar==='bambus'){ // bambuzal de montanha (31/12): moitas de bambu em gomos com nó claro, folhas finas em leque, troncos caídos e musgo
+  const bam=(x,z,h,f=1)=>{const V=['#6f9e3c','#7fae45','#5f8c33'][Math.abs(Math.round(x*3+z))%3];for(let y=0;y<h;y+=.9)m.cx(x,y+.45,z,.2*f,.86,.2*f,V).cx(x,y+.9,z,.26*f,.07,.26*f,'#b9cf7a');
+   for(let k=0;k<5;k++){const a=k*1.3+x,yy=h*.55+k*h*.09;m.cx(x+Math.cos(a)*.55,yy,z+Math.sin(a)*.55,1.0,.05,.22,'#4f8a2e',0,[0,-a,-.35])}};
+  const moita=(x,z,n,h)=>{for(let i=0;i<n;i++)bam(x+(r()-.5)*1.6,z+(r()-.5)*1.4,h*(.75+r()*.5))};
+  for(const[x,z,n,h]of[[-8,10,6,7],[7,12,7,8],[-3,18,8,9],[13,20,6,8],[-14,16,7,9],[2,26,9,10],[18,10,4,6],[-19,25,6,9]])moita(x,z,n,h);
+  m.cx(-5,.35,8.6,4.5,.6,.6,'#7a5a36',0,[0,.35]).cx(-5,.68,8.6,4.2,.08,.5,'#6f9a3a',0,[0,.35]);pedra(5,8.5,1.3);pedra(-11,9,1.7);
+  for(let i=0;i<40;i++){const x=-22+r()*44,z=8+r()*20;m.cx(x,.08,z,.5,.16,.2,'#7fae45',0,[0,r()*3])}}
  else{for(let i=0;i<22;i++)pedra(-24+r()*48,9+r()*18,1+r()*3)}
  // horizonte
  if(th.longe==='vulcao'){for(let i=0;i<9;i++)m.cx(-60,i*22,-820,300-i*28,24,120-i*8,i>6?'#7d5a55':'#6c7a86');m.cx(-60,196,-820,60,8,50,'#ff7a2a',0,null,0);for(let i=0;i<7;i++)m.cx(-60+i*16+r()*20,225+i*24,-830,60+i*12,34,50,'#e9e6e4',0,[0,0,.1],0)}

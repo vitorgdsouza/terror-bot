@@ -16,7 +16,7 @@ function quando(c,p,def=0){if(typeof p==='number')return p;const w=(c.palavras||
 function pose(m,a,t,o={}){const rot={},des={},esc={};const pis=((t+.7)%3.1)<.13?1:0;let palp=pis?-1:(o.palp??.0);
  const R0=(k,v)=>rot[k]=v;const ave=R.heroi.bicho&&m===HER;
  R0(5,[Math.sin(t*2.1)*.04+(o.cab?.[0]||0),Math.sin(t*1.1)*.06+(o.cab?.[1]||0),o.cab?.[2]||0]);R0(7,[Math.sin(t*2)*.05,Math.sin(t*2.6)*.14,0]);
- let boca=o.boca||0;R0(6,[boca,0,0]);
+ let boca=o.boca||0;R0(6,[boca,0,0]);if(o.orelha)R0(10,[o.orelha,0,0]); // orelha: abaixa as orelhas (pivô 10) para trás
  if(a==='brava'){palp=pis?-1:-.26;R0(5,[.1,0,Math.sin(t*22)*.012])}
  if(a==='mastiga'){R0(6,[.1+.16*Math.abs(Math.sin(t*9)),0,0]);palp=pis?-1:-.3}
  if(a==='grita'){R0(6,[.55+.1*Math.sin(t*30),0,0]);R0(5,[-.28,Math.sin(t*20)*.03,0]);R0(8,[0,0,-.8-.4*Math.sin(t*26)]);R0(9,[0,0,.8+.4*Math.sin(t*26)])}
@@ -24,6 +24,7 @@ function pose(m,a,t,o={}){const rot={},des={},esc={};const pis=((t+.7)%3.1)<.13?
  if(a==='esforco'){const k=.5+.5*Math.sin(t*26);des[0]=[0,-.16,0];esc[0]=[1.1+.03*k,.86-.03*k,1.06];palp=-.8;R0(5,[.15,0,Math.sin(t*40)*.03]);R0(8,[0,0,-.35]);R0(9,[0,0,.35])}
  if(a==='dorme'){des[0]=[0,-.42,0];palp=-1;R0(5,[.35+.05*Math.sin(t*2),0,.12]);des[1]=[0,0,.3];des[2]=[0,0,.3];if(m.sono){des[0]=[0,0,0];des[1]=des[2]=[0,0,0];R0(5,[.17+.04*Math.sin(t*2),0,.1])}}
  if(a==='danca'){des[0]=[Math.sin(t*9)*.12,Math.abs(Math.sin(t*9))*.12,0];R0(5,[0,Math.sin(t*9)*.4,Math.sin(t*9)*.15]);R0(8,[0,0,-.6-.5*Math.sin(t*18)]);R0(9,[0,0,.6+.5*Math.sin(t*18)])}
+ if(a==='esconde'){des[0]=[0,-.28,0];palp=.1;R0(5,[.3,Math.sin(t*3)*.08,0]);R0(7,[-.35,2.5,0]);o.olhar=[Math.sin(t*2)>0?1:-1,-.3]} // panda-vermelho: se agacha e enrola o rabo na frente
  if(a==='susto'){palp=.25;R0(5,[-.12,Math.sin(t*34)*.03,0]);esc[12]=[1,1,1]}
  if(m.sono&&a!=='susto'&&a!=='grita'&&palp>-.16)palp=-.16; // preguiça: olho sempre meio fechado
  if(palp<0)esc[11]=[1,1-3.3*palp,1];else des[11]=[0,palp*.3,-.03];
@@ -60,8 +61,8 @@ function plano(c,s,k,t){const hh=Math.max(HER.alt,HER.esp*.75)*(R.heroi.escala||
  switch(c.plano){
  case'enxame':{const a=suave(k);return{cam:{e:[mix(-4,3,k),mix(ih*9,ih*4.2,a),mix(ie*1.5,-ie*2.5,k)],c:[0,0,mix(-ie*10,-ie*9,k)],fov:52,raio:110,sombra:[0,0,-ie*6],perto:60},a:[{...exercito(t,ie*1.5),perto:ie*3.2}]}}
  case'horizonte':{return{cam:{e:[mix(-ie*.5,ie*.25,k),ih*.34*(c.alto||1),mix(2,-ie*.2,k)],c:[mix(ie*.2,0,k),ih*.62,-ie*3],fov:58,raio:55,sombra:[0,0,-ie*2]},a:[{...exercito(t,ie*1.2),perto:ie*3}]}}
- case'boca':{const i=horda.reduce((a,b)=>Math.abs(b[0])+Math.abs(b[2])<Math.abs(a[0])+Math.abs(a[2])?b:a),z=-ie*1.2+i[2],y=ih*(c.boca_y||.76);const x=exercito(t,ie*1.2,0);x.pm=pose(INI,'',t,{boca:.12+.5*suave((k-.35)*3),palp:-.45,cab:[-.05,0,0]});x.perto=ie*2.4;return{cam:{e:[i[0]+mix(ih*.42,ih*.2,suave(k))*(c.boca_dist||1),y+ih*.06,z+mix(ih*1.9,ih*1.28,suave(k))*(c.boca_dist||1)],c:[i[0],y,z+ih*.4],fov:50,raio:22},a:[x]}}
- case'heroi_frente':{const z=suave(k);return{cam:{e:[mix(.5,.15,z)*hh,mix(.62,.86,z)*hh,-mix(2.7,1.75,z)*hh],c:[0,hh*.8,0],fov:44,raio:14},a:[h(Math.PI,c.atua,{olhar:[0,0]}),{...aliados(t,Math.min(nb,420)),perto:9}]}}
+ case'boca':{const i=horda.reduce((a,b)=>Math.abs(b[0])+Math.abs(b[2])<Math.abs(a[0])+Math.abs(a[2])?b:a),z=-ie*1.2+i[2],y=ih*(c.boca_y||.76);const x=exercito(t,ie*1.2,0);const ore=c.orelha?-1.15*suave((s-quando(c,c.orelha,c.dur*.5))/.35):0;x.pm=pose(INI,'',t,{boca:c.orelha?.03:.12+.5*suave((k-.35)*3),palp:c.orelha?-.15:-.45,cab:[-.05,0,0],orelha:ore});x.perto=ie*2.4;return{cam:{e:[i[0]+mix(ih*.42,ih*.2,suave(k))*(c.boca_dist||1),y+ih*.06,z+mix(ih*1.9,ih*1.28,suave(k))*(c.boca_dist||1)],c:[i[0],y,z+ih*.4],fov:50,raio:22},a:[x]}}
+ case'heroi_frente':{const z=suave(k),af=c.afasta||1;return{cam:{e:[mix(.5,.15,z)*hh*af,mix(.62,.86,z)*hh*(c.alvo||1),-mix(2.7,1.75,z)*hh*af],c:[0,hh*.8*(c.alvo||1),0],fov:44,raio:14},a:[h(Math.PI,c.atua,{olhar:[0,0]}),{...aliados(t,Math.min(nb,420)),perto:9}]}}
  case'heroi_lado':{return{cam:{e:[mix(-2.9,-2.4,k)*hh,hh*.75,mix(-1.3,-1.7,k)*hh],c:[0,hh*.62,-hh*.12],fov:40,raio:14},a:[h(Math.PI-.25,c.atua),aliados(t,nb)]}}
  case'heroi_lar':{const a=suave(k);return{cam:{e:[mix(1.2,-1.6,a)*hh,mix(1.6,2.6,a)*hh,mix(-3.4,-5.4,a)*hh],c:[hh*.5,hh*.9,mix(2,4,a)*hh],fov:52,raio:34},a:[h(Math.PI+.3,c.atua),aliados(t,nb)]}}
  case'cerco':{const a=suave(k),z=mix(ie*2.6,ie*1.3,k);return{cam:{e:nb?[mix(.9,.3,a)*hh,mix(3.7,3.1,a)*hh,mix(6.4,5.4,a)*hh]:[mix(1.3,.7,a)*hh,mix(1.2,1,a)*hh,mix(3.6,2.7,a)*hh],c:[0,nb?hh*1.2:hh*1.15,-ie*.8],fov:55,raio:70,sombra:[0,0,-ie*1.2]},a:[h(Math.PI,c.atua),{...exercito(t,z),perto:ie*3.5},aliados(t,nb)].slice(0,nb?3:2)}}

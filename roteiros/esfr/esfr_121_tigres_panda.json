@@ -1,0 +1,334 @@
+{
+ "formato": "batalha3d",
+ "tipo": "batalha",
+ "serie": "Batalha Impossível",
+ "canal": "esfr",
+ "voz": "Puck",
+ "clima": "locutor",
+ "ritmo": 1.1,
+ "tomadas": 3,
+ "titulo": "E se 10 mil tigres cercassem um panda-vermelho?",
+ "titulo_youtube": "10 MIL TIGRES vs 1 PANDA-VERMELHO 🐯 Quem vence? #shorts",
+ "thumb_arte": "tigres_panda",
+ "thumb_texto": "10 MIL TIGRES|VS 1 PANDA-VERMELHO",
+ "legenda_post": "10 mil tigres. 1 panda-vermelho de cachecol, com bambu na boca. 24 horas. 🐯🎋\n\nO Nino aceita reforço: 👍 curtida = 1 panda, 💬 comentário = 2, 🔔 inscrição = 10. O placar da parte 2 usa os números de verdade deste vídeo!\n\nQual é o plano? Manda nos comentários 👇 O mais curtido acontece na PARTE 2. E no fim: o Nino é PANDA ou TIGRE?\n\n🔬 É real:\n• A listra do tigre não fica só no pelo: ela aparece na pele também. E cada tigre tem um desenho de listras único, como uma impressão digital. (WWF; WWF-Austrália)\n• Tigre não foge da água: entra no rio para caçar ou se refrescar e nada muito bem. (WWF-Austrália)\n• A tigre mãe tem manchas brancas atrás das orelhas. Quando sente perigo, ela abaixa as orelhas e os filhotes se agacham e se escondem. (WWF)\n• Cerca de 95% da comida do panda-vermelho é bambu, e ele pesa de 3,6 a 7,7 kg. Apesar do nome, não é parente próximo do panda-gigante. (Zoológico Nacional Smithsonian)\n\nAnimação original feita em 3D. Nenhum bicho se machuca nesta batalha. Bicho silvestre não se pega nem se cria em casa. #tigre #pandavermelho #batalha #animacao #curiosidades #shorts #ese",
+ "ambiente": "bambuzal",
+ "prazo_h": 24,
+ "inimigo": {
+  "bicho": "tigre",
+  "na_tela": 6000
+ },
+ "heroi": {
+  "bicho": "panda_vermelho_heroi"
+ },
+ "textos": {
+  "bando": "PANDAS",
+  "aliado": "PANDA",
+  "aliados": "PANDAS"
+ },
+ "thumb_cena": 8,
+ "thumb_momento": 0.5,
+ "cenas": [
+  {
+   "narracao": "Dez mil tigres contra um panda-vermelho!",
+   "plano": "enxame",
+   "sem_legenda": true,
+   "titulo": [
+    {
+     "t": "10 MIL",
+     "am": 1,
+     "tam": 190,
+     "quando": "mil",
+     "y": 260
+    },
+    {
+     "t": "TIGRES",
+     "tam": 160,
+     "quando": "tigres",
+     "y": 430
+    },
+    {
+     "t": "VS",
+     "vs": 1,
+     "quando": "contra",
+     "y": 565
+    },
+    {
+     "t": "1 PANDA-VERMELHO",
+     "am": 1,
+     "tam": 100,
+     "quando": "um",
+     "y": 690
+    }
+   ],
+   "sons": [
+    {
+     "som": "rugido",
+     "quando": "tigres",
+     "vol": 0.55
+    }
+   ]
+  },
+  {
+   "narracao": "Ele nem parou de comer. Esse é o Nino: cinco quilos e bambu na boca.",
+   "plano": "heroi_frente",
+   "atua": "mastiga",
+   "destaque": [
+    "nino",
+    "quilos",
+    "bambu"
+   ],
+   "ficha": {
+    "nome": "NINO",
+    "info": "PESO: 5 KG · PRESSA: NENHUMA",
+    "quando": "Nino"
+   },
+   "sons": [
+    {
+     "som": "pop",
+     "quando": "bambu",
+     "vol": 0.6
+    }
+   ]
+  },
+  {
+   "narracao": "Noventa e cinco por cento da comida dele é bambu. E ele nem é parente do panda-gigante!",
+   "plano": "heroi_lado",
+   "atua": "mastiga",
+   "destaque": [
+    "bambu",
+    "parente"
+   ],
+   "fato": {
+    "t": "NÃO É PARENTE DO PANDA-GIGANTE",
+    "quando": "parente"
+   }
+  },
+  {
+   "narracao": "Do outro lado, tigre até sumir no bambuzal.",
+   "plano": "horizonte",
+   "destaque": [
+    "tigre",
+    "bambuzal"
+   ],
+   "sons": [
+    {
+     "som": "rugido",
+     "quando": "tigre",
+     "vol": 0.5
+    }
+   ],
+   "alto": 1.8
+  },
+  {
+   "narracao": "E a listra do tigre não fica só no pelo. Tá na pele também!",
+   "plano": "boca",
+   "destaque": [
+    "listra",
+    "pele"
+   ],
+   "fato": {
+    "t": "A LISTRA ESTÁ NA PELE",
+    "quando": "pele"
+   },
+   "sons": [
+    {
+     "som": "racha",
+     "quando": "pele",
+     "vol": 0.5
+    }
+   ],
+   "boca_dist": 1.6,
+   "boca_y": 0.7
+  },
+  {
+   "narracao": "Ataque em 24 horas. Sozinho, o Nino vira pantufa de tigre.",
+   "plano": "cerco",
+   "atua": "susto",
+   "destaque": [
+    "24",
+    "pantufa"
+   ],
+   "relogio": {
+    "sub": "PRO ATAQUE",
+    "quando": "24"
+   },
+   "sons": [
+    {
+     "som": "pancada",
+     "quando": "pantufa",
+     "vol": 0.6
+    }
+   ]
+  },
+  {
+   "narracao": "Fugir pelo rio? Tigre adora água e nada muito bem.",
+   "plano": "marcha",
+   "destaque": [
+    "rio",
+    "água",
+    "nada"
+   ],
+   "fato": {
+    "t": "TIGRE NADA MUITO BEM",
+    "quando": "nada"
+   },
+   "sons": [
+    {
+     "som": "vento",
+     "quando": "rio",
+     "vol": 0.5
+    }
+   ]
+  },
+  {
+   "narracao": "Curtida manda um panda. Comentário, dois. Inscrição, dez!",
+   "plano": "recruta",
+   "placar": true,
+   "destaque": [
+    "curtida",
+    "comentário",
+    "inscrição"
+   ],
+   "regras": [
+    {
+     "t": "♥ CURTIDA",
+     "n": 1,
+     "quando": "Curtida"
+    },
+    {
+     "t": "✎ COMENTÁRIO",
+     "n": 2,
+     "quando": "Comentário"
+    },
+    {
+     "t": "+ INSCRIÇÃO",
+     "n": 10,
+     "quando": "Inscrição"
+    }
+   ],
+   "sons": [
+    {
+     "som": "pop",
+     "quando": "dez!",
+     "vol": 0.5
+    }
+   ]
+  },
+  {
+   "narracao": "Panda sem plano é só uma almofada com rabo.",
+   "plano": "poster",
+   "atua": "brava",
+   "placar": true,
+   "destaque": [
+    "plano",
+    "almofada"
+   ],
+   "sons": [
+    {
+     "som": "racha",
+     "quando": "rabo.",
+     "vol": 0.5
+    }
+   ]
+  },
+  {
+   "narracao": "Qual é o plano? Subir no bambu? Pintar listra? Chamar o panda-gigante?",
+   "plano": "planos",
+   "placar": true,
+   "destaque": [
+    "bambu",
+    "listra",
+    "gigante"
+   ],
+   "baloes": [
+    {
+     "t": "SUBIR NO BAMBU?",
+     "quando": "Subir"
+    },
+    {
+     "t": "PINTAR LISTRA?",
+     "quando": "Pintar"
+    },
+    {
+     "t": "CHAMAR O PANDA-GIGANTE?",
+     "quando": "Chamar"
+    }
+   ]
+  },
+  {
+   "narracao": "O plano mais curtido vira a parte 2.",
+   "plano": "frente_a_frente",
+   "placar": true,
+   "destaque": [
+    "curtido",
+    "parte"
+   ],
+   "cartao": {
+    "t": "O SEU PLANO AQUI",
+    "quando": 0,
+    "parte": "parte"
+   }
+  },
+  {
+   "narracao": "Só que uma tigre mãe abaixou as orelhas: é o sinal pros filhotes se esconderem.",
+   "plano": "boca",
+   "orelha": "abaixou",
+   "destaque": [
+    "orelhas",
+    "filhotes"
+   ],
+   "fato": {
+    "t": "ORELHA BAIXA: FILHOTE SE ESCONDE",
+    "quando": "sinal"
+   },
+   "sons": [
+    {
+     "som": "sino",
+     "quando": "abaixou",
+     "vol": 0.45
+    }
+   ],
+   "boca_dist": 1.6,
+   "boca_y": 0.72
+  },
+  {
+   "narracao": "E o Nino se escondeu também. Ele é panda... ou é tigre?",
+   "plano": "heroi_frente",
+   "atua": "esconde",
+   "placar": true,
+   "pausa_extra": 0.6,
+   "destaque": [
+    "escondeu",
+    "panda",
+    "tigre"
+   ],
+   "faixa": "COMENTA: PANDA OU TIGRE?",
+   "faixa_y": 250,
+   "baloes": [
+    {
+     "t": "PANDA!",
+     "quando": "panda..."
+    },
+    {
+     "t": "TIGRE!",
+     "quando": "tigre?"
+    }
+   ],
+   "sons": [
+    {
+     "som": "pop",
+     "quando": "escondeu",
+     "vol": 0.6
+    }
+   ],
+   "leg_y": 1560,
+   "afasta": 1.4,
+   "alvo": 0.68
+  }
+ ],
+ "thumb_plano": {
+  "plano": "poster",
+  "atua": "susto"
+ }
+}
