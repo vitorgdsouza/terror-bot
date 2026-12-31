@@ -1205,3 +1205,4 @@
 - **Fila (esperando o ok do Vitor, todos `aprovado:false`):** Netuno diamante (planeta), Lua ar (planeta), escorpiões vs suricato (batalha), casa na árvore (construção), **barco de garrafa refeito** (construção), **tigres vs panda-vermelho** (batalha, novo). 6 esperando: na próxima rodada, melhorar e não produzir mais. Hoje nenhum ESFR saiu (nada aprovado).
 - **Pendente:** comentários (403) travam as partes 2; o token do ESFR também não tira vídeo do ar.
 - **16h17 (rodada das 16h03):** faixa vazia, nenhum item aprovado (6 esperando o ok); aviso mandado ao Vitor. Hoje saiu só o Short da laje (12h17).
+- **20h17 (rodada das 20h03):** faixa vazia, nenhum item aprovado (6 esperando o ok); aviso mandado ao Vitor.
