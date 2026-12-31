@@ -1894,3 +1894,6 @@
 - **Publicador:** nada novo passou, nada entrou na fila. **Fila:** Lavanderia (hoje 11h47), Babá (hoje 18h47), Escada (sex 01/01 18h47), Piscina (sáb 02/01 18h47). **Vazias:** 11h47 de sex 01/01 e sáb 02/01; dom 03/01 (as duas). Nenhum roteiro "pendente" ou "aprovado" sem render, então não disparei nada.
 - **Mesa do Gerente:** sem mudança. **Telegram:** não repeti; o aviso do dia já saiu às 07h23.
 - **Para a rodada das 07h23 de amanhã:** segue o plano da manhã (iscas 3D fora de prédio para sex e sáb 11h47; protocolo de dom 03/01 sem luz como eixo; primeiros números da babá e da lavanderia).
+
+## 31/12 (11h40): conferência do agendamento (Publicador, manhã)
+- O cron das 11h31 e as reservas das 08h05/10h05 não rodaram (GitHub pulou). Disparei `fila.yml` (agendar, manha), run 52983737911: **Subiu z2SoytAGDjQ** (A lavanderia, isca), agendado para **hoje 11h52** (5 min depois da faixa).
