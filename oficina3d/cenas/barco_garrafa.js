@@ -2,7 +2,7 @@
 // Tarefa: atravessar o mar. Bicho que atrapalha: a gaivota-prateada (estudo de 29/12, The Wildlife Trusts; Audubon) e os 3 filhotes dela.
 // Mundo em metros: nível do mar y=0, areia da praia em x<-3. Tudo preso às palavras da narração (eventos do roteiro).
 const S=Math.sin,io=k=>{k=clamp(k);return k<.5?4*k*k*k:1-((-2*k+2)**3)/2};
-const BZ=1.5,BC=.6,ROCHA=[8.7,1.0];                    // centro do barco (no corte) e a pedra das gaivotas
+const BZ=1.5,BC=.6,ROCHA=[7.5,1.0];                    // centro do barco (no corte) e a pedra das gaivotas
 const MAR='#3a9fd8',FUNDO='#2a6fae',AREIA='#efd29a',PET='#cfeaf6',TAMPA='#2f6fd6',MAD='#b98a52',CINZA='#aab6c2',PRETO='#22232b',BRANCO='#fbfbf8';
 const pb=(P,u)=>{const q=clamp(u)*(P.length-1),i=Math.min(P.length-2,Math.floor(q));return mixv(P[i],P[i+1],q-i)};
 const onda=(x,t)=>S(t*2.1+x*.9)*.035;
@@ -26,11 +26,10 @@ function cenario(t){
  for(const[x,h,c]of[[-1.2,.9,'#5aa64a'],[.9,1.3,'#4c9a3e'],[2.6,.7,'#5aa64a'],[5.3,1.1,'#4c9a3e'],[9.6,.8,'#5aa64a']])for(let i=0;i<3;i++)cap([x+i*.12,-6,BZ+.08],[x+i*.12+S(t*1.3+x+i)*.12,-6+h*(1-i*.2),BZ+.08],.04,.02,c,{id:'alga'});
  for(const[x,c]of[[1.8,'#f07b6a'],[6.8,'#f6b24a']])no([TR(x,-5.8+S(t*1.6+x)*.08,BZ+.06),RY(S(t+x)*.3)],()=>{esf(0,0,0,.18,.11,.07,c,{id:'pxa'});esf(-.22,0,0,.07,.09,.03,c,{id:'pxa'});esf(.1,.03,.05,.025,.025,.02,'#15121c')});
  // praia: areia por cima e o degrau que desce para o mar, também em corte
- bx(-33,-1.4,-48.495,60,3,100.01,AREIA,{q:.03,mat:1,id:'areia'});put(G.pv,mul(TR(-33,-1.45,BZ+.008),SC(30,1.45,1)),'#e1bf82',{id:'faceA',semSombra:1});
- bx(-2.2,-1.1,-48.495,1.6,2.2,100.01,'#e6c78c',{q:.03,id:'areia2'});bx(-.9,-3.4,-48.495,1.4,5.2,100.01,'#dcbc80',{q:.03,id:'areia3'});
+ bx(-33,-3.05,-48.495,60,6.3,100.01,AREIA,{q:.03,mat:1,id:'areia'});put(G.pv,mul(TR(-33,-3.05,BZ+.008),SC(30,3.15,1)),'#e1bf82',{id:'faceA',semSombra:1});
  for(const[x,z,s]of[[-6,-2,1],[-9,-5,1.3],[-12,-3,.9]])no([TR(x,0,z)],()=>{for(let i=0;i<6;i++)cap([S(i*.3)*.2*i/6,i*.6,0],[S((i+1)*.3)*.2*(i+1)/6,(i+1)*.6,0],.14*s,.13*s,'#9a6b3a',{id:'coq'});for(let k=0;k<6;k++){const a=k*1.05;cap([.2,3.6*s,0],[.2+Math.cos(a)*1.4*s,3.3*s,Math.sin(a)*1.4*s],.14,.04,'#3f9a3c',{id:'fol'})}});
  // a pedra das gaivotas, com o ninho em cima
- const[rx,rz]=ROCHA;esf(rx,-.9,rz-.4,1.7,1.7,1.3,'#8b8f96',{id:'rocha'});esf(rx+.9,-.3,rz-.9,1.0,1.0,.9,'#7c8088',{id:'rocha2'});esf(rx-.2,.78,rz-.3,.5,.12,.45,'#a8834e',{id:'ninho'});
+ const[rx,rz]=ROCHA;esf(rx,-.35,rz-.55,1.0,1.15,.85,'#8b8f96',{id:'rocha'});esf(rx+.75,-.25,rz-.8,.6,.75,.55,'#7c8088',{id:'rocha2'});esf(rx-.2,.78,rz-.3,.5,.12,.45,'#a8834e',{id:'ninho'});
  // pilha de garrafas na areia (some quando você leva)
  if(!ha('espalha'))for(let i=0;i<10;i++)garrafa(-6.2+(i%4)*.25,.11+Math.floor(i/4)*.2,BZ-.6+(i%3)*.25,i*.7);
  // horizonte: ilhas longe
@@ -49,7 +48,7 @@ function barco(t){const X=barcoX(),Y=barcoY(t);
    if(de('seis')>1.5){const q=salta(k('seis',.4,1.5));bx(0,.27,BZ,3.3*q,.07,1.62,MAD,{q:.02,id:'deque'});for(let i=0;i<6;i++)bx(-1.4+i*.56,.31,BZ,.03,.012,1.6*q,'#8d6538',{q:.004,id:'tabua'})}
    // mastro e vela de lona: sobem quando você "faz a vela"
    if(ha('vela')){const m=io(k('vela',.5)),v=salta(k('vela',.6,.45));cap([-.2,.3,BZ-.2],[-.2,.3+2.6*m,BZ-.2],.045,.04,'#8d6538',{id:'mastro'});
-    if(v>.01){const inf=.35+.12*S(t*3);no([TR(.05,.3+1.45,BZ-.2),RY(inf-.47)],()=>{bx(.7,0,0,1.3*v,2.0*v,.04,'#3e7fd1',{q:.03,id:'vela'});bx(.7,.62*v,.025,1.3*v,.1*v,.02,'#f2f2ec',{q:.01,id:'faixa'})});bx(.42,.3+.5,BZ-.2,1.3*v,.05,.05,'#8d6538',{q:.01});
+    if(v>.01){const inf=.35+.12*S(t*3);no([TR(.05,.3+1.45,BZ-.2),RY(inf-.47)],()=>{bx(.62,.1,0,1.1*v,1.6*v,.04,'#efe4c6',{q:.03,id:'vela'});bx(.62,.5*v,.025,1.1*v,.12*v,.02,'#f08a2c',{q:.01,id:'faixa'});bx(.62,-.1*v,.025,1.1*v,.12*v,.02,'#f08a2c',{q:.01,id:'faixa'})});bx(.42,.3+.5,BZ-.2,1.3*v,.05,.05,'#8d6538',{q:.01});
      for(let i=0;i<4;i++){const q=(t*1.2+i/4)%1;cap([-2.6+q*1.2,1.4+i*.35,BZ],[-2.1+q*1.2,1.4+i*.35,BZ],.012,.012,'#ffffff',{mat:5,semSombra:1})}}}});
   // ondinhas que mostram o barco andando
   if(ha('vela')&&!ha('filhotes'))for(let i=0;i<5;i++){const q=(t*1.5+i/5)%1;esf(X-1.8-q*1.6,.02,BZ+.85,.12*(1-q),.02,.08,'#ffffff',{mat:5,semSombra:1})}}
@@ -57,7 +56,8 @@ function barco(t){const X=barcoX(),Y=barcoY(t);
 // GAIVOTA-PRATEADA (estudo 29/12): 1) cabeça e peito brancos; 2) costas e asas cinza-prateado; 3) ponta da asa preta com pintinhas brancas;
 // 4) bico amarelo com a MANCHA VERMELHA perto da ponta; 5) pernas cor-de-rosa e pé de pato. Olho claro. ~60 cm: aqui .75 de comprimento.
 // o = {voa 0..1 (asas abertas), bica 0..1, sand (leva o sanduíche no bico)}
-function gaivota(t,o={}){const v=o.voa||0,b=o.bica||0;
+const gaivota=(t,o={})=>no([SC(1.35,1.35,1.35)],()=>gaivota0(t,o)); // maior: na tela ela tem que ler como gaivota
+function gaivota0(t,o={}){const v=o.voa||0,b=o.bica||0;
  if(v<.5)for(const s of[-1,1]){cap([s*.07,.24,0],[s*.07,.03,.03],.02,.018,'#f2a3a6',{id:'gpe'});esf(s*.07,.012,.08,.06,.012,.08,'#f2a3a6',{id:'gpe'})}
  esf(0,.36,0,.17,.16,.32,BRANCO,{id:'gb'});esf(0,.43,-.05,.175,.1,.3,CINZA,{id:'gc'});bx(0,.38,-.36,.17,.05,.16,BRANCO,{q:.02,id:'gb'});
  if(v<.5)for(const s of[-1,1]){esf(s*.13,.41,-.08,.06,.12,.3,CINZA,{id:'gc'});cap([s*.1,.43,-.3],[s*.05,.42,-.56],.05,.02,PRETO,{id:'gp'});esf(s*.085,.445,-.42,.018,.012,.018,'#ffffff',{mat:5})}
@@ -95,11 +95,11 @@ function heroina(t){const X=(x,y,z,ry,o,mais=[])=>no([TR(x,y,z),RY(ry),...mais],
  if(!ha('afunda')){const s=S(t*11),q=(1+s)/2;return X(-3.4+q*.06,.1,BZ+.3,1.75,{...E('rede','esforco','assustado'),tor:-.25+q*.15,me:[-.12,.3+q*.12,mix(.55,.25,q)],md:[.14,.42+q*.12,mix(.62,.3,q)],cab:[.2,0,0],boca:.8,pe:[-.15,.08,.2],pd:[.15,.08,-.25]})}
  // 4) pula na jangada e afunda até a cintura
  if(!ha('seis')){const d=de('afunda');if(d<.4){const p=salto([-3.4,.1],[BC,.2],d/.4,1.1);return X(p[0],p[1],BZ+.05,1.4,pulo(t))}
-  const y=mix(.2,-1.05,io(clamp((d-.4)/.5)));po(BC,0,BZ+.2,clamp((d-.4)/.7),.9,8,'#e9f7ff');const s=S(t*12);
-  return X(BC,y,BZ+.05,.1,{...E('afunda','assustado','feliz'),me:[-.5,.75+s*.15,.25],md:[.5,.75-s*.15,.25],cab:[-.2,0,0],boca:1,oy:-.5})}
+  const y=mix(.2,-1.05,io(clamp((d-.4)/.5)));po(BC,0,BZ+.2,clamp((d-.4)/.7),.9,8,'#e9f7ff');const s=S(t*12);for(let i=0;i<2;i++){const q=(t*1.3+i*.5)%1;esf(BC,.01,BZ-.14,.25+q*.7,.01,.12+q*.3,'#ffffff',{mat:5,semSombra:1,id:'anel'})}
+  return X(BC,y,BZ-.14,.1,{...E('afunda','assustado','feliz'),me:[-.5,.75+s*.15,.25],md:[.5,.75-s*.15,.25],cab:[-.2,0,0],boca:1,oy:-.5})}
  // 5) boia na água fazendo conta, sobe no barco de 60 garrafas
- if(!ha('real')){const d=de('seis');if(d<1.7){const s=S(t*7);return X(BC-1.9,-1.05+S(t*3)*.04,BZ+.25,.6,{...E('seis','desconfiado','assustado'),me:[-.45,.55+s*.1,.3],md:[.18,.95,.4],cab:[.2,.3,0],boca:.4,ox:.6,oy:.6})}
-  const u=clamp((d-1.7)/.5);if(u<1){const p=salto([BC-1.9,-1.05],[BX-.6,BY],u,1.3);return X(p[0],p[1],BZ+mix(.25,.1,u),.6,pulo(t))}
+ if(!ha('real')){const d=de('seis');if(d<1.7){const s=S(t*7);{const q=(t*1.3)%1;esf(BC-1.9,.01,BZ-.14,.25+q*.7,.01,.12+q*.3,'#ffffff',{mat:5,semSombra:1,id:'anel'})}return X(BC-1.9,-1.05+S(t*3)*.04,BZ-.14,.6,{...E('seis','desconfiado','assustado'),me:[-.45,.55+s*.1,.3],md:[.18,.95,.4],cab:[.2,.3,0],boca:.4,ox:.6,oy:.6})}
+  const u=clamp((d-1.7)/.5);if(u<1){const p=salto([BC-1.9,-1.05],[BX-.6,BY],u,1.3);return X(p[0],p[1],BZ+mix(-.14,.1,u),.6,pulo(t))}
   return X(BX-.6,BY,BZ+.1,.2,{...E('seis','feliz','esforco'),...pulo(t),quad:.66})}
  // 6) de pé no barco, toda orgulhosa
  if(!ha('parado')){const s=S(t*4);return X(BX-.6,BY,BZ+.1,.3+s*.1,{...E('seis','feliz','feliz'),me:[-.3,.1,.1],md:[.3,.1,.1],tor:-.1,cab:[-.1,s*.3,0],boca:.7})}
@@ -117,9 +117,9 @@ function heroina(t){const X=(x,y,z,ry,o,mais=[])=>no([TR(x,y,z),RY(ry),...mais],
  // 12) babá de gaivota: sentada, um filhote no capacete e dois no colo
  const s=S(t*5);return X(BX+.3,BY-.25,BZ+.05,.15,{...E('baba','desconfiado','assustado'),quad:.42,pe:[-.18,.08,.45],pd:[.18,.08,.45],me:[-.3,.2,.45],md:[.3,.2,.45],cab:[.1,s*.15,0],boca:.3})}
 // câmera: [evento, atraso, olho, alvo, abertura]
-const CAM=[['ini',0,[-5.4,2.0,13.5],[-5.4,.9,.8],.55],['espalha',.1,[-.8,3.6,12.5],[-.8,0,-.2],.6],['rede',0,[-2.4,1.8,10.5],[-2.0,.5,.8],.55],['afunda',0,[.4,.2,9.8],[.6,-.4,.8],.56],
+const CAM=[['ini',0,[-5.4,2.0,13.5],[-5.4,.9,.8],.55],['espalha',.1,[-.8,3.6,12.5],[-.8,0,-.2],.6],['rede',0,[-2.1,2.6,15],[-2.1,.4,.8],.6],['afunda',0,[.4,.2,9.8],[.6,-.4,.8],.56],
  ['seis',0,[-.2,.6,11.5],[-.1,-.2,.6],.6],['real',.1,[.4,3.4,15],[.4,.5,.3],.62],['parado',0,[.4,1.8,9.2],[.2,1.0,1.0],.52],['vela',.1,[0,2.8,12.5],[0,1.7,.4],.58,1],
- ['gaivota',0,[.4,2.6,10.5],[.2,1.9,.6],.55,1],['rouba',0,[1,2.4,11],[1,1.6,.4],.58,1],['remo',0,[1.6,1.9,11],[1.6,1.0,.5],.56,1],['filhotes',0,[7.0,1.8,10.4],[7.0,1.0,.6],.56],['baba',.1,[.3,2.2,10],[.3,1.2,.6],.52,1]];
+ ['gaivota',0,[.3,3.0,9.6],[.1,2.35,.6],.56,1],['rouba',0,[.8,2.6,10.6],[.8,1.8,.4],.6,1],['remo',0,[1.0,1.9,10.6],[1.0,1.0,.5],.58,1],['filhotes',0,[6.6,1.9,10.2],[6.6,1.0,.6],.6],['baba',.1,[.4,2.7,12.6],[.4,1.75,.6],.56,1]];
 function camera(t){const Q=CAM.map(c=>evento(c[0])+c[1]);let i=0;for(let j=0;j<CAM.length;j++)if(TT>=Q[j]-.2)i=j;const A=n=>{const c=CAM[n],dv=clamp(TT-Q[n]+.2,0,4)*.15,s=n%2?1:-1,bx=c[5]?barcoX():0;return[som(c[2],[s*dv+bx,dv*.22,-dv*1.4]),som(c[3],[bx,0,0])]};
  let[e,c]=A(i),q=i?io((TT-Q[i]+.2)/.52):1,f=CAM[i][4];if(q<1){const[a,b]=A(i-1);e=mixv(a,e,q);c=mixv(b,c,q);f=mix(CAM[i-1][4],f,q)}
  for(const n of['afunda','rouba']){const x=de(n);if(x>0&&x<1.2){const m=Math.exp(-x*3.2)*.08;e[1]+=S(t*61)*m;c[1]+=S(t*53)*m}}
