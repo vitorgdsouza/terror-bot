@@ -1,5 +1,5 @@
 {
- "proximo": 129,
+ "proximo": 130,
  "itens": [
   {
    "id": 1,
@@ -2048,6 +2048,22 @@
    "motivo": "",
    "criado": "2026-12-31 11:49",
    "decidido": "2026-12-31 11:51"
+  },
+  {
+   "id": 129,
+   "tipo": "video",
+   "agente": "Publicador",
+   "titulo": "A lavanderia: espere acabar",
+   "arquivo": "terror3d/lavanderia/roteiro.json",
+   "run_id": "52960667529",
+   "resumo": "Isca 3D A lavanderia (19,5 s, 1ª isca 3D), voz Enceladus (n1 0,92 só pelo '3'). Revisor (subagente): PASSOU na refação 1. Liga sozinha, chega a 0:00, anda na sua direção, uma palma bate por dentro e trinca o vidro; cartela TEM ALGUÉM LÁ DENTRO / VOCÊ ABRIRIA?. Ressalvas: a mão é chapada; parte da roupa parece pedra; 4º cenário de prédio em 7 dias. Faixa: 11h47.",
+   "titulo_youtube": "A máquina da lavanderia ligou sozinha de madrugada... e não parou no 0:00 🧺 #shorts",
+   "legenda": "Lavanderia do prédio, madrugada. Na máquina do meio, um aviso: se ela ligar sozinha, não abra a porta. Espere acabar. 🧺\n\nO visor chegou a 0:00... você abriria? 👇\n\nAnimação 3D original do Você Escaparia?. Voz criada com inteligência artificial. #terror #lavanderia #analoghorror #voceescaparia #animacao3d #shorts",
+   "tipo_video": "isca",
+   "status": "pendente",
+   "motivo": "",
+   "criado": "2026-12-31 12:03",
+   "decidido": ""
   }
  ]
 }
