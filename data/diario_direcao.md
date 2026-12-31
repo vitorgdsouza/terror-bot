@@ -1887,3 +1887,10 @@
 - **Mesa do Gerente:** 3 linhas novas no Histórico (#127, #128, #129). **Telegram:** aviso do dia.
 - **Lições:** (1) checar o som do render (o 1º da escada saiu mudo por um NaN; agora o som da piscina e da lavanderia usa `nan_to_num`); (2) o Revisor reprova sempre o susto que "não aparece na imagem": o susto precisa de um plano próprio, de perto, com 1 s limpo antes do preto; (3) a cota do Gemini TTS pro acabou hoje; o flash segurou.
 - **Para a rodada das 07h23 de amanhã:** 1) iscas 3D para sex 01/01 e sáb 02/01 11h47 (o modelo da lavanderia: 1 lugar, 1 regra, 1 coisa que quebra, pergunta na cartela), FORA de prédio (rua, ponto de ônibus, estrada, mato); 2) o principal de dom 03/01 18h47 (protocolo), sem luz como eixo e sem "regra na tela no 1º quadro" de novo; 3) ler os primeiros números da babá e da lavanderia.
+
+## 31/12 (10h53): rodada de produção (Revisor + Publicador)
+- **Revisor:** nenhum render novo de terror desde a rodada das 07h23. `terror3d-render.yml`: o último é o run 52960667529 (A lavanderia, nº 129, já na fila). `refazer-video.yml`: só o ESFR 118 em andamento (run 52967740913), do outro canal; não mexi. Os "renderizado" do registro já têm vídeo na fila ou postado, menos o nº 121 (Gata do quintal, reprovado em 27/12). O nº 29 (longo) segue "renderizando" só no registro, sem run.
+- **Vetos do Vitor:** nenhum (nada com status "refazer").
+- **Publicador:** nada novo passou, nada entrou na fila. **Fila:** Lavanderia (hoje 11h47), Babá (hoje 18h47), Escada (sex 01/01 18h47), Piscina (sáb 02/01 18h47). **Vazias:** 11h47 de sex 01/01 e sáb 02/01; dom 03/01 (as duas). Nenhum roteiro "pendente" ou "aprovado" sem render, então não disparei nada.
+- **Mesa do Gerente:** sem mudança. **Telegram:** não repeti; o aviso do dia já saiu às 07h23.
+- **Para a rodada das 07h23 de amanhã:** segue o plano da manhã (iscas 3D fora de prédio para sex e sáb 11h47; protocolo de dom 03/01 sem luz como eixo; primeiros números da babá e da lavanderia).
