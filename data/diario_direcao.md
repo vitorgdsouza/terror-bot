@@ -1897,3 +1897,10 @@
 
 ## 31/12 (11h40): conferência do agendamento (Publicador, manhã)
 - O cron das 11h31 e as reservas das 08h05/10h05 não rodaram (GitHub pulou). Disparei `fila.yml` (agendar, manha), run 52983737911: **Subiu z2SoytAGDjQ** (A lavanderia, isca), agendado para **hoje 11h52** (5 min depois da faixa).
+
+## 31/12 (15h53): rodada de produção (Revisor + Publicador)
+- **Revisor:** nenhum render novo de terror desde a rodada das 07h23. `terror3d-render.yml`: o último continua sendo o run 52960667529 (A lavanderia, nº 129, já postada). `refazer-video.yml`: só runs do outro canal (ESFR 118 e 121, concluídos); não mexi. Os "renderizado" do registro já têm vídeo na fila ou postado, menos o nº 121 (Gata do quintal, reprovado em 27/12). O nº 29 (longo) segue "renderizando" só no registro, sem run.
+- **Vetos do Vitor:** nenhum (nada com status "refazer").
+- **Publicador:** nada novo passou, nada entrou na fila. A Babá eletrônica já saiu da fila para o agendamento de hoje 18h47. **Fila:** Escada (sex 01/01 18h47) e Piscina (sáb 02/01 18h47). **Vazias nos próximos 3 dias:** 11h47 de sex 01/01 e sáb 02/01; dom 03/01 (as duas). Nenhum roteiro "pendente" ou "aprovado" sem render, então não disparei nada. Não produzi no motor 2D (lei de 27/12).
+- **Mesa do Gerente:** sem mudança. **Telegram:** não repeti; o aviso do dia já saiu às 07h23.
+- **Para a rodada das 07h23 de amanhã (01/01):** fechar o buraco antes de tudo: isca 3D para hoje mesmo, sex 01/01 11h47 (a rodada sai às 07h23, dá tempo), e para sáb 02/01 11h47, fora de prédio; o protocolo de dom 03/01 18h47 sem luz como eixo; a isca de dom 03/01 11h47; primeiros números da babá e da lavanderia.
