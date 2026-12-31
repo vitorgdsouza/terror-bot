@@ -1,0 +1,157 @@
+{
+ "n1": {
+  "personagem": "narrador",
+  "texto": "Lavanderia do prédio, três da madrugada.",
+  "ouvido": "Lavanderia do prédio, 3 da madrugada.",
+  "nota": 0.92,
+  "palavras": [
+   {
+    "t": "Lavanderia",
+    "i": 0.0,
+    "f": 0.98
+   },
+   {
+    "t": "do",
+    "i": 0.98,
+    "f": 1.12
+   },
+   {
+    "t": "prédio,",
+    "i": 1.12,
+    "f": 1.64
+   },
+   {
+    "t": "3",
+    "i": 2.16,
+    "f": 2.54
+   },
+   {
+    "t": "da",
+    "i": 2.54,
+    "f": 2.72
+   },
+   {
+    "t": "madrugada.",
+    "i": 2.72,
+    "f": 3.36
+   }
+  ]
+ },
+ "n2": {
+  "personagem": "narrador",
+  "texto": "Na máquina do meio, um aviso.",
+  "ouvido": "Na máquina do meio, um aviso.",
+  "nota": 1.0,
+  "palavras": [
+   {
+    "t": "Na",
+    "i": 1.36,
+    "f": 2.4
+   },
+   {
+    "t": "máquina",
+    "i": 2.4,
+    "f": 2.74
+   },
+   {
+    "t": "do",
+    "i": 2.74,
+    "f": 2.98
+   },
+   {
+    "t": "meio,",
+    "i": 2.98,
+    "f": 3.28
+   },
+   {
+    "t": "um",
+    "i": 4.04,
+    "f": 4.22
+   },
+   {
+    "t": "aviso.",
+    "i": 4.22,
+    "f": 4.66
+   }
+  ]
+ },
+ "n3": {
+  "personagem": "narrador",
+  "texto": "Ela ligou sozinha.",
+  "ouvido": "Ela ligou sozinha.",
+  "nota": 1.0,
+  "palavras": [
+   {
+    "t": "Ela",
+    "i": 2.68,
+    "f": 3.2
+   },
+   {
+    "t": "ligou",
+    "i": 3.2,
+    "f": 3.54
+   },
+   {
+    "t": "sozinha.",
+    "i": 3.54,
+    "f": 4.1
+   }
+  ]
+ },
+ "n4": {
+  "personagem": "narrador",
+  "texto": "Você espera acabar.",
+  "ouvido": "Você espera acabar.",
+  "nota": 1.0,
+  "palavras": [
+   {
+    "t": "Você",
+    "i": 4.99,
+    "f": 6.03
+   },
+   {
+    "t": "espera",
+    "i": 6.03,
+    "f": 6.55
+   },
+   {
+    "t": "acabar.",
+    "i": 6.55,
+    "f": 6.91
+   }
+  ]
+ },
+ "n5": {
+  "personagem": "narrador",
+  "texto": "Acabou. Mas ela não para.",
+  "ouvido": "Acabou. Mas ela não para.",
+  "nota": 1.0,
+  "palavras": [
+   {
+    "t": "Acabou.",
+    "i": 2.5,
+    "f": 3.5
+   },
+   {
+    "t": "Mas",
+    "i": 10.2,
+    "f": 11.6
+   },
+   {
+    "t": "ela",
+    "i": 11.6,
+    "f": 11.82
+   },
+   {
+    "t": "não",
+    "i": 11.82,
+    "f": 12.0
+   },
+   {
+    "t": "para.",
+    "i": 12.0,
+    "f": 12.34
+   }
+  ]
+ }
+}
