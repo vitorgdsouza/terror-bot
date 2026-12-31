@@ -1,5 +1,5 @@
 {
- "proximo": 128,
+ "proximo": 129,
  "itens": [
   {
    "id": 1,
@@ -2032,6 +2032,22 @@
    "motivo": "",
    "criado": "2026-12-31 11:26",
    "decidido": "2026-12-31 11:28"
+  },
+  {
+   "id": 128,
+   "tipo": "video",
+   "agente": "Publicador",
+   "titulo": "A piscina: não acenda a luz",
+   "arquivo": "terror3d/piscina/roteiro.json",
+   "run_id": "52958778300",
+   "resumo": "A piscina: não acenda a luz (3D próprio, história, 36,7 s), 6º filme. Revisor (subagente, olhos de fora): PASSOU na refação 1, com susto em contraplano (água na lente, a luz da piscina morre) e cartela ELE ESPERAVA A LUZ. Ressalvas: n3 0,95 por 'espreguiçadeira' (legenda certa); o tema da luz e a regra na tela no 1º quadro repetem o 01/01. Faixa: sáb 02/01 18h47.",
+   "titulo_youtube": "Esqueci o celular na piscina do prédio às 2h. Alguém estava nadando no escuro 🏊 #shorts",
+   "legenda": "Duas da manhã. Você desce para buscar o celular que esqueceu na piscina do prédio. Na placa do portão, alguém escreveu à mão: se ouvir alguém nadando, não acenda a luz. Não chame ninguém. 🏊\n\nVocê teria acendido a luz? 👇\n\nAnimação 3D original do Você Escaparia?. Voz criada com inteligência artificial. #terror #piscina #analoghorror #voceescaparia #animacao3d #shorts",
+   "tipo_video": "historia",
+   "status": "pendente",
+   "motivo": "",
+   "criado": "2026-12-31 11:49",
+   "decidido": ""
   }
  ]
 }
