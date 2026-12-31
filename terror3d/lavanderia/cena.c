@@ -53,7 +53,12 @@ static V luzes(V p,V n,V d,float es){V c=v(.012f,.013f,.016f);
 // por dentro do tambor: um cilindro furado e as roupas girando
 static float dentro(V c,int*m){float r=sqrtf(c.x*c.x+c.y*c.y);float d=.2f-r;*m=1;float e=.47f-c.z;if(e<d){d=e;*m=1;}
  float ca=cosf(q.giro),sa=sinf(q.giro);
- for(int k=0;k<10;k++){float a=k*.628f+h3(k,3,3);float rr=.11f+.05f*h3(k,4,4);V b=v(rr*cosf(a),rr*sinf(a),.08f+.035f*k);
+ {V a1=v(.13f*cosf(.7f),.13f*sinf(.7f),.12f),a2=v(-.02f,.15f,.3f),a3=v(-.13f,.02f,.2f);V A1=v(a1.x*ca-a1.y*sa,a1.x*sa+a1.y*ca,a1.z),A2=v(a2.x*ca-a2.y*sa,a2.x*sa+a2.y*ca,a2.z),A3=v(a3.x*ca-a3.y*sa,a3.x*sa+a3.y*ca,a3.z);
+  V pa=sub(c,A1),ba=sub(A2,A1);float hh=cl(dot(pa,ba)/dot(ba,ba),0,1);float f=len(sub(pa,mul(ba,hh)))-.032f+.004f*sinf(hh*40);
+  pa=sub(c,A2);ba=sub(A3,A2);hh=cl(dot(pa,ba)/dot(ba,ba),0,1);f=mn(f,len(sub(pa,mul(ba,hh)))-.03f+.004f*sinf(hh*40));if(f<d){d=f;*m=3;}   // a manga de um moletom
+  V b1=v(-.1f*cosf(2.5f),-.12f,.35f),b2=v(-.02f,-.16f,.38f),b3=v(.03f,-.13f,.42f);V B1=v(b1.x*ca-b1.y*sa,b1.x*sa+b1.y*ca,b1.z),B2=v(b2.x*ca-b2.y*sa,b2.x*sa+b2.y*ca,b2.z),B3=v(b3.x*ca-b3.y*sa,b3.x*sa+b3.y*ca,b3.z);
+  pa=sub(c,B1);ba=sub(B2,B1);hh=cl(dot(pa,ba)/dot(ba,ba),0,1);f=len(sub(pa,mul(ba,hh)))-.022f;pa=sub(c,B2);ba=sub(B3,B2);hh=cl(dot(pa,ba)/dot(ba,ba),0,1);f=mn(f,len(sub(pa,mul(ba,hh)))-.024f);if(f<d){d=f;*m=4;}}   // uma meia
+ for(int k=0;k<6;k++){float a=k*.628f+h3(k,3,3);float rr=.11f+.05f*h3(k,4,4);V b=v(rr*cosf(a),rr*sinf(a),.08f+.035f*k);
   float cai=1-cl(fabsf(sinf(q.giro*.5f))*3,0,1)*0;V bb=v(b.x*ca-b.y*sa,b.x*sa+b.y*ca,b.z);
   V w=sub(c,bb);float f=len(v(w.x,w.y*1.4f,w.z*.8f))-(.05f+.02f*h3(k,5,5))+.008f*sinf(w.x*70+k)*sinf(w.y*60+w.z*50);if(f*.7f<d){d=f*.7f;*m=2+k%3;}}
  return d;}
@@ -62,12 +67,20 @@ static V vidro(V o,V d,V p,V n){V c=sub(p,v(M2.x,.45f,M2.z-.3f));
  // marcha dentro do tambor (coordenadas locais da máquina)
  V oc=c,dc=d;float t=.01f;int m=0;for(int i=0;i<60;i++){V x=add(oc,mul(dc,t));int k;float s=dentro(x,&k);if(s<.001f){m=k;break;}t+=s*.8f;if(t>.8f)break;}
  V in=v(.01f,.01f,.012f);if(m){V x=add(oc,mul(dc,t));float lu=.08f*q.luz+.25f*q.liga;
-  if(m==1){float fu=(fmodf(atan2f(x.y,x.x)*12+40,1)<.25f&&fmodf(x.z*30+40,1)<.3f)?.3f:1;in=mul(v(.5f,.52f,.55f),lu*fu*(.5f+x.z));}
-  else{V co=m==2?v(.22f,.22f,.24f):m==3?v(.10f,.14f,.24f):v(.55f,.53f,.5f);float dob=.55f+.45f*ns(x.x*55+x.z*30,x.y*55);in=mul(co,lu*dob);}}
+  if(m==1){float aa=atan2f(x.y,x.x)*.2f*16,zz=x.z*16;float hx=aa-roundf(aa),hz=zz-roundf(zz);float fu=(hx*hx+hz*hz<.06f&&x.z<.44f)?.35f:1;in=mul(v(.5f,.52f,.55f),lu*fu*(.5f+x.z));}
+  else{V co=m==2?v(.22f,.22f,.24f):m==3?v(.38f,.08f,.07f):v(.55f,.53f,.5f);float dob=.55f+.45f*ns(x.x*55+x.z*30,x.y*55);float rib=m==3?.8f+.2f*sinf((x.x+x.y)*300):1;dob*=rib;in=mul(co,lu*dob);}}
  V col=add(mul(refl,F),mul(in,1-F));
- // a rachadura
- if(q.racha>0){V cr=v(c.x-.05f,c.y+.03f,0);float a=atan2f(cr.y,cr.x),rr=len(cr);float li=0;for(int k=0;k<7;k++){float ak=k*.9f+h3(k,1,1)*.5f+.35f*sinf(rr*90+k*2)*rr*6;float da=fabsf(fmodf(a-ak+31.4159f,6.2832f)-3.1416f);if(da*rr<.0016f+.001f*h3((int)(rr*400),k,2)&&rr<(.1f+.08f*h3(k,2,2))*q.racha)li=1;}
-  if(fabsf(rr-.04f-.01f*sinf(a*5))<.0015f&&q.racha>.5f)li=1;if(rr<.018f*q.racha)li=.8f;col=add(mul(col,1-li*.3f),mul(v(.8f,.85f,.9f),li*.5f*(.3f+q.luz)));}
+ // a palma batendo por dentro (escura, apertada contra o vidro, escorrega um pouco)
+ if(q.racha>0){float sl=.03f*cl(q.racha-1,0,1);float hx=c.x+.02f,hy=c.y+.02f+sl;float pm=len(v(hx/.055f,hy/.065f,0));float fi=1e9;
+  for(int k=0;k<4;k++){float fx=-.045f+k*.03f,fy=.06f,ly=k==0||k==3?.065f:.085f;float ax=fx-.01f*(k-1.5f),ay=fy+ly;float px=hx-fx,py=hy-fy,bx=ax-fx,by=ay-fy;float hh=cl((px*bx+py*by)/(bx*bx+by*by),0,1);fi=mn(fi,sqrtf((px-bx*hh)*(px-bx*hh)+(py-by*hh)*(py-by*hh))/.012f);}
+  {float px=hx+.06f,py=hy+.0f,bx=-.04f,by=.05f;float hh=cl((px*bx+py*by)/(bx*bx+by*by),0,1);fi=mn(fi,sqrtf((px-bx*hh)*(px-bx*hh)+(py-by*hh)*(py-by*hh))/.014f);}
+  float g_=mn(pm,fi);float pal=ss(1.1f,.85f,g_)*cl(q.racha*1.5f,0,1);float bor=ss(.8f,1.f,g_)*pal;float bl=.75f+.25f*ns(c.x*150,c.y*150);col=add(mul(col,1-.95f*pal),mul(v(.62f*bl,.58f*bl,.52f*bl),(pal-bor*.8f)*(.55f+q.luz)));
+  // a trinca: raios retos e quebrados saindo do ponto da pancada, e anéis em polígono
+  V cr=v(c.x-.06f,c.y-.07f,0);float a=atan2f(cr.y,cr.x),rr=len(cr);float li=0;
+  for(int k=0;k<9;k++){float ak=k*.698f+h3(k,1,1)*.45f;float seg=floorf(rr/.035f);ak+=.12f*(h3(k,(int)seg,3)-.5f);float da=fabsf(fmodf(a-ak+31.4159f,6.2832f)-3.1416f);
+   if(da*rr<.0012f&&rr<(.12f+.12f*h3(k,2,2))*cl(q.racha,0,1))li=1;}
+  for(int k=1;k<4;k++){float R0=k*.04f;float sec=floorf(a/.6f);float rk=R0*(1+.15f*(h3(k,(int)sec+9,4)-.5f));if(fabsf(rr-rk)<.0011f&&h3(k,(int)sec+20,5)>.35f&&q.racha>.4f)li=1;}
+  col=add(mul(col,1-li*.4f),mul(v(.85f,.9f,.95f),li*.6f*(.4f+q.luz)));}
  return col;}
 static V cena(V o,V d,unsigned sx,unsigned sy){int m;float t=marcha(o,d,12.f,&m);if(!m)return v(0,0,0);V p=add(o,mul(d,t));V n=normal(p);
  V a=v(.3f,.3f,.3f),e=v(0,0,0);float es=0;

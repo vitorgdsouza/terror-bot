@@ -8,7 +8,7 @@ from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 P = Path(__file__).resolve().parent; R = P.parent; SR = 44100; FPS = 24; W, H = 360, 640
 F = json.loads((P / "falas.json").read_text()); V = P / "voz"; TJ = json.loads((V / "tempos.json").read_text()) if (V / "tempos.json").exists() else {}
-PAUSA = dict(n1=.35, n2=.25, n3=.3, n4=.6, n5=.7); RIT = 1.03; FIM = 2.0
+PAUSA = dict(n1=.35, n2=.25, n3=.3, n4=.6, n5=.7); RIT = 1.03; FIM = 1.7
 FONTES = [P / "cena.c", P / "texturas.py"]
 
 
@@ -66,7 +66,7 @@ C_VISOR = S("n5") - .15; ZERO = pal("n5", "acabou") - .05   # 0:00, bipe
 C_ANDA = pal("n5", "mas") - .1; ANDA = pal("n5", "para") + .1   # ela não para: treme e anda na sua direção
 SUSTO = E("n5") + 1.35                            # alguém bate no vidro por dentro
 C_SUSTO = SUSTO - .5
-PRETO = SUSTO + .6
+PRETO = SUSTO + 1.15
 CARTA = [PRETO + .3 + k * .3 for k in range(3)]
 D = PRETO + FIM
 PORT = (0, .45, 1.77)
@@ -97,22 +97,22 @@ def giro(t):   # ângulo do tambor: gira desde LIGA; no 0:00 quase para e volta 
 
 def mz(t):     # a máquina anda aos trancos na sua direção
     if t < ANDA: return 0.
-    n = (t - ANDA) / .42; k = math.floor(n); f = n - k; return -min(.62, .07 * (k + su(f / .25)))
+    n = (t - ANDA) / .42; k = math.floor(n); f = n - k; return -min(.95, .1 * (k + su(f / .25)))
 
 
 def par(t):
     r = lambda k, f: math.sin(t * f + k * 1.7) * .6 + math.sin(t * f * 2.3 + k) * .4
-    fl = 1 - .55 * (math.sin(t * 13.7) > .93) - .4 * (math.sin(t * 7.1 + 1) > .96)
-    q = dict(t=t, cx=0, cy=1.6, cz=0, yaw=0, pitch=0, roll=.012 * r(5, .9), fov=1.0, giro=giro(t), treme=0, mz=mz(t), disp=0, luz=.55 * fl, racha=0, liga=0, grao=.05)
+    fl = 1 - .6 * (math.sin(t * 13.7) > .9) - .5 * (math.sin(t * 7.1 + 1) > .93)
+    q = dict(t=t, cx=0, cy=1.6, cz=0, yaw=0, pitch=0, roll=.012 * r(5, .9), fov=1.0, giro=giro(t), treme=0, mz=mz(t), disp=0, luz=.36 * fl, racha=0, liga=0, grao=.05)
     if t >= LIGA: q["liga"] = 1 if t > LIGA + .2 else .5 * (int(t * 30) % 2)
     if t >= C_ESPERA: q["disp"] = min(2, 1 + int((t - C_ESPERA) / max(.5, (C_VISOR - C_ESPERA) / 2)))
     if t >= ZERO: q["disp"] = 3
     if t >= LIGA: q["treme"] = .15
     if t >= ANDA - .2: q["treme"] = .5 + 1.5 * su((t - ANDA) / 1.2)
-    if t >= SUSTO: q["racha"] = su((t - SUSTO) / .06); q["mz"] -= .08 * su((t - SUSTO) / .05); q["luz"] = .6 if t < SUSTO + .25 else (.1 if int(t * 30) % 2 else .6)
+    if t >= SUSTO: q["racha"] = su((t - SUSTO) / .06) + su((t - SUSTO - .2) / .8); q["mz"] -= .08 * su((t - SUSTO) / .05); q["luz"] = .45 if t < SUSTO + .3 else (.08 if int(t * 22) % 3 == 0 else .4)
     c = shot(t); Pq = lambda cam, alvo, fov: q.update(cx=cam[0], cy=cam[1], cz=cam[2], yaw=olha(cam, alvo)[0] + .01 * r(3, 1.1), pitch=olha(cam, alvo)[1] + .01 * r(4, 1.3), fov=fov)
     if c == "gancho":   # gancho: o vidro da máquina, o tambor girando sozinho e a máquina tremendo
-        u = su(t / C_SALA); q.update(giro=t * 9, treme=1.6, liga=1, disp=3); Pq((.05, .56, mix(1.05, 1.2, u)), PORT, mix(.8, .7, u))
+        u = su(t / C_SALA); q.update(giro=t * 9, treme=1.6, liga=1, disp=3); Pq((.12, .72, mix(.95, 1.05, u)), (.06, .6, 1.77), mix(.95, .88, u))
     elif c == "sala":
         u = su((t - C_SALA) / (C_AVISO0 - C_SALA)); Pq((mix(.7, .35, u), 1.6 + .015 * abs(math.sin(t * 6)), mix(-1.6, -.9, u)), (0, .6, 2.0), mix(1.15, 1.05, u))
     elif c == "aviso0":
@@ -126,7 +126,7 @@ def par(t):
     elif c == "visor":  # o visor: 0:00
         u = su((t - C_VISOR) / (C_ANDA - C_VISOR)); Pq((.13, .92, 1.42), (.1, .73, 1.77), mix(.55, .5, u))
     elif c == "anda":   # ela não para: anda na sua direção, você recua
-        u = su((t - C_ANDA) / (C_SUSTO - C_ANDA)); Pq((-.2, 1.5, mix(.4, -.25, u)), (0, .5, 2.07 + q["mz"]), mix(1.0, .9, u))
+        u = su((t - C_ANDA) / (C_SUSTO - C_ANDA)); Pq((-.15, 1.45, .25), (0, .55, 1.9), .95)
     elif c in ("susto", "final"):   # o vidro, de perto: alguém bate por dentro
         z = 2.07 + q["mz"] - .3; Pq((.03, .53, z - .55), (0, .45, z), .75)
         if t >= SUSTO: s = t - SUSTO; q["roll"] += .08 * math.sin(s * 47) * math.exp(-s * 3); q["yaw"] += .05 * math.sin(s * 39) * math.exp(-s * 3); q["cz"] -= .12 * su(s / .1)
@@ -144,6 +144,7 @@ def legenda(im, t):
     if t >= PRETO + .35:
         b = bate(t, CARTA); dx, dy = int(12 * b), int(8 * bate(t + .013, CARTA))
         for tx, y, z, c in (("TEM ALGUÉM", 860, 122, "#f3efe2"), ("LÁ DENTRO", 1020, 132, "#e3352c")): d.text((540 + dx, y + dy), tx, font=fn(z), fill=c, anchor="mm")
+        if t >= PRETO + .75: d.text((540, 1250), "VOCÊ ABRIRIA?", font=fn(74), fill="#f3efe2", anchor="mm")
         return
     if t >= SUSTO and t < PRETO:   # a pancada no vidro
         return
@@ -214,7 +215,7 @@ def thumb(arq):
     global W, H, par, legenda
     W, H = 1080, 1920; tq = .6; q0 = par(tq); q0.update(grao=.02, _preto=False)
     par = lambda t: q0; legenda = lambda im, t: None; im = next(quadros([tq])); d = ImageDraw.Draw(im)
-    for tx, y, z, c in (("ELA LIGOU", 1450, 130, "#fff8e6"), ("SOZINHA", 1600, 150, "#ff3a2e"), ("ÀS 3H?", 1765, 130, "#fff8e6")): d.text((540, y), tx, font=fn(z), fill=c, stroke_width=18, stroke_fill="#0a0a0c", anchor="mm")
+    for tx, y, z, c in (("ELA LIGOU", 1450, 130, "#fff8e6"), ("SOZINHA", 1600, 150, "#ff3a2e"), ("VOCÊ ABRIRIA?", 1765, 112, "#fff8e6")): d.text((540, y), tx, font=fn(z), fill=c, stroke_width=18, stroke_fill="#0a0a0c", anchor="mm")
     im.save(arq, quality=92)
 
 
