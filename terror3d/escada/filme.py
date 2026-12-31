@@ -153,7 +153,7 @@ def par(t):
         for k, a in enumerate(LUZ):
             if t >= a: L[k] = 1 if t > a + .06 else .5
         if t >= SUSTO:   # a luz do SEU andar acende: você pula para trás
-            s = t - SUSTO; L[8] = 1.15; u = su(s / .18); q.update(mao=1 + su((s - .35) / .7), pitch=mix(q["pitch"], -.3, u), yaw=mix(q["yaw"], .66, u), fov=mix(.9, .8, u)); q["roll"] += .05 * math.sin(s * 41) * math.exp(-s * 3); q["yaw"] += .02 * math.sin(s * 53) * math.exp(-s * 4)
+            s = t - SUSTO; L[8] = .75; u = su(s / .18); q.update(mao=1 + su((s - .35) / .7), pitch=mix(q["pitch"], -.13, u), yaw=mix(q["yaw"], .69, u), fov=mix(.75, .55, u)); q["roll"] += .05 * math.sin(s * 41) * math.exp(-s * 3); q["yaw"] += .02 * math.sin(s * 53) * math.exp(-s * 4)
     for k, v in L.items(): q[f"l{k}"] = v
     q["_preto"] = t >= PRETO
     return q
