@@ -228,7 +228,7 @@ def som(arq):
     for k, a in enumerate(LUZ[1:], 1): poe(fx, clique(1300 + 80 * k), a, .22 + .05 * k)   # cada luz que acende, mais perto
     # os passos subindo correndo, cada vez mais perto e mais altos
     xs = np.arange(SOBE - .3, SUSTO - .05, .19)
-    for i, x in enumerate(xs): u = (x - SOBE + .3) / (SUSTO - SOBE + .3); poe(eco, grave(passo(), 900 + 2500 * u), x, .25 + 1.0 * u ** 1.5)
+    for i, x in enumerate(xs): u = max(0., (x - SOBE + .3) / (SUSTO - SOBE + .3)); poe(eco, grave(passo(), 900 + 2500 * u), x, .25 + 1.0 * u ** 1.5)
     eco = reverb(eco) * 2.2 + eco * .5
     fx = fx + reverb(fx) * .8
     pa_ = np.ones(N); i0, i1 = int((C_VAO) * SR), int(SOBE * SR); pa_[i0:i1] = .25; pa_ = np.convolve(pa_, np.ones(1323) / 1323, "same"); mu *= pa_
