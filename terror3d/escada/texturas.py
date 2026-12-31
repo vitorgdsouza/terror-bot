@@ -16,7 +16,7 @@ def aviso(im):
     for yy in range(40, 220, 22): d.line([0, yy, TW, yy], fill=196, width=1)   # pauta do caderno
     d.line([34, 0, 34, 219], fill=180, width=2)
     y = 26
-    for tx, z, k in (("ESCADA:", 30, 4), ("1. A LUZ DURA 30 SEGUNDOS.", 17, 22), ("2. OUVIU PASSOS NO SEU", 19, 22), ("RITMO? NÃO PARE.", 25, 14), ("3. NUNCA OLHE", 25, 14), ("PELO VÃO.", 31, 4)):
+    for tx, z, k in (("ESCADA:", 30, 4), ("1. A LUZ DURA 10 SEGUNDOS.", 17, 22), ("2. OUVIU PASSOS NO SEU", 19, 22), ("RITMO? NÃO PARE.", 25, 14), ("3. NUNCA OLHE", 25, 14), ("PELO VÃO.", 31, 4)):
         c = Image.new("L", (TW, z + 18), 0); ImageDraw.Draw(c).text((TW / 2 + 10 + random.uniform(-4, 4), (z + 18) / 2), tx, font=f(z), fill=255, anchor="mm")
         c = c.rotate(random.uniform(-1.6, 1.6), resample=Image.BICUBIC); im.paste(k, (0, int(y - z / 2 - 9)), c); y += z + 12
     d.line([90, y - 8, 270, y - 11], fill=20, width=3)   # traço embaixo da última linha

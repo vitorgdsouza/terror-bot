@@ -53,14 +53,14 @@ for id_, _, txt, _ in F:
         if fim < len(a): a = a[:fim].copy(); a[-1500:] *= np.linspace(1, 0, 1500)
     if a is not None: a, w = aperta(a, w); d = len(a) / SR
     X[id_] = dict(t=t, d=d, w=list(zip(ws, w)), mudo=a is None); voz.append((t, a)); t += d
-    if id_ == "n2": t += 2.1   # tempo de ler o aviso
+    if id_ == "n2": t += 3.0   # tempo de ler o aviso
 S = lambda k: X[k]["t"]; E = lambda k: X[k]["t"] + X[k]["d"]
 pal = lambda k, w: S(k) + next(x for z, x in X[k]["w"] if z.lower().strip(".,:?!") == w)
 cl = lambda x: max(0., min(1., x)); su = lambda x: (lambda u: u * u * (3 - 2 * u))(cl(x)); mix = lambda a, b, u: a + (b - a) * u
 # marcos
 C_JANELA = pal("n1", "você") - .12               # o 1º lance do térreo: a janela do patamar, os fogos lá fora
 C_PORTA = S("n2") - .1                            # a porta corta-fogo do térreo
-LE = (E("n2") + .05, E("n2") + 2.1)              # tempo de ler o aviso (sem legenda)
+LE = (E("n2") + .05, E("n2") + 3.0)              # tempo de ler o aviso (sem legenda)
 C_AVISO = LE[0] - .35
 C_SOBE1 = LE[1]                                   # subindo (2º andar)
 C_NUM4 = S("n3") - .1                             # o 4 pintado na parede
@@ -76,11 +76,13 @@ APAGA = pal("n7", "apaga") + .1                   # a luz do 8º apaga
 C_APAGA = S("n7") - .05
 C_OLHA = S("n8") - .05                            # você vai até o corrimão
 C_VAO = pal("n8", "vão") + .05                    # olhando pelo vão
+C_FUNDO = S("n9") - .05
 ACENDE0 = pal("n9", "acende") + .05               # a luz do térreo acende
-SOBE = E("n9") + .55                              # e vem subindo, andar por andar
-LUZ = [ACENDE0] + [SOBE + sum(.62 * .8 ** j for j in range(k)) for k in range(1, 8)]   # andares 0..7, cada vez mais rápido
-SUSTO = LUZ[-1] + .5                              # a luz do SEU andar acende
-PRETO = SUSTO + .75
+SOBE = E("n9") + .15                              # e vem subindo, andar por andar
+LUZ = [ACENDE0] + [SOBE + sum(.55 * .82 ** j for j in range(k)) for k in range(1, 8)]   # andares 0..7, cada vez mais rápido
+C_LADO = LUZ[4] + .02                             # de lado, por cima do corrimão: os andares de baixo acendendo
+SUSTO = LUZ[-1] + .45                              # a luz do SEU andar acende
+PRETO = SUSTO + 1.4
 CARTA = [PRETO + .35 + k * .3 for k in range(3)]
 D = PRETO + FIM
 # passos: os seus (de 0,5 em 0,5 s enquanto sobe) e os de lá de baixo (a partir do 4º andar, no mesmo ritmo)
@@ -113,7 +115,7 @@ def par(t):
     passo = lambda: .022 * abs(math.sin(math.pi * (t - C_JANELA) / .5))   # o balanço de quem sobe
     c = shot(t); L = {}
     if c == "vao0":     # gancho: o vão visto do 8º, escuro; lá no fundo, uma luz acesa
-        u = su(t / C_JANELA); q.update(cx=.0 + .01 * r(1, 1.1), cy=8 * FH + 1.45, cz=-1.05, yaw=.02, pitch=-1.5 + .01 * r(4, 1.3), fov=mix(1.05, .92, u)); L = {0: 1, 8: .25}
+        u = su(t / C_JANELA); q.update(cx=.0 + .01 * r(1, 1.1), cy=8 * FH + 1.45, cz=-1.05, yaw=.02, pitch=-1.5 + .01 * r(4, 1.3), fov=mix(1.05, .92, u)); L = {0: (1 if t > .35 else (.5 if t > .25 else 0)), 8: .25}
     elif c == "janela": # o 1º lance: a janela do patamar com os fogos
         u = (t - C_JANELA) / (C_PORTA - C_JANELA); x, y, z = eye(0, "A", mix(.08, .4, u)); q.update(cx=x, cy=y + passo(), cz=z, yaw=-.24 + .01 * r(3, 1.1), pitch=.2 + .01 * r(4, 1.2), fov=1.15); L = {0: 1, 1: .5}
     elif c == "porta":  # a porta corta-fogo do térreo, com a folha colada
@@ -142,13 +144,16 @@ def par(t):
         u = su((t - C_APAGA) / (C_OLHA - C_APAGA)); q.update(cx=-.1, cy=8 * FH + 1.6, cz=-1.0, yaw=math.pi + .32 + .008 * r(3, .8), pitch=.12, fov=mix(1.0, .92, u)); L = {8: 1 if t < APAGA else (0 if t > APAGA + .25 else .6 * (int(t * 40) % 2))}
     elif c == "olha":   # você vai até o corrimão e se inclina
         u = su((t - C_OLHA) / (C_VAO - C_OLHA)); q.update(cx=0, cy=8 * FH + mix(1.6, 1.46, u), cz=mix(-1.75, -1.05, u), yaw=.02, pitch=mix(-.25, -1.5, u) + .01 * r(4, 1.3), fov=1.05)
-    elif c in ("vao", "sobe"):   # o vão até o térreo
-        u = su((t - C_VAO) / 3); q.update(cx=.01 * r(1, 1.1), cy=8 * FH + 1.45, cz=-1.05, yaw=.02, pitch=-1.5 + .008 * r(4, 1.3), fov=mix(1.0, .9, u))
-        if c == "sobe": q["fov"] = mix(.9, 1.05, su((t - SOBE) / (SUSTO - SOBE))); q["cy"] += .02 * math.sin(t * 13) * cl((t - SOBE) / 2)
+    elif c in ("vao", "fundo", "sobe", "lado"):   # o vão até o térreo
+        u = su((t - C_VAO) / (SOBE - C_VAO)); q.update(cx=.01 * r(1, 1.1), cy=8 * FH + 1.45, cz=-1.05, yaw=.02, pitch=-1.5 + .008 * r(4, 1.3), fov=mix(1.0, .62, u))
+        if c == "vao": q["fov"] = mix(1.0, .85, su((t - C_VAO) / (C_FUNDO - C_VAO)))
+        if c == "fundo": q.update(fov=mix(.7, .6, su((t - C_FUNDO) / (SOBE - C_FUNDO))), yaw=.35, roll=q["roll"] + .04)
+        if c == "sobe": q["fov"] = mix(.6, .48, su((t - SOBE) / (C_LADO - SOBE))); q["cy"] += .015 * math.sin(t * 13)
+        if c == "lado": u = su((t - C_LADO) / (SUSTO - C_LADO)); q.update(pitch=-.95 + .01 * r(4, 1.3), yaw=-.12, fov=mix(.95, .85, u)); q["cy"] += .015 * math.sin(t * 13)
         for k, a in enumerate(LUZ):
             if t >= a: L[k] = 1 if t > a + .06 else .5
         if t >= SUSTO:   # a luz do SEU andar acende: você pula para trás
-            s = t - SUSTO; L[8] = 1.15; u = su(s / .18); q.update(mao=1, pitch=mix(q["pitch"], -.3, u), yaw=mix(q["yaw"], .64, u), fov=mix(1.0, 1.0, u)); q["roll"] += .05 * math.sin(s * 41) * math.exp(-s * 3); q["yaw"] += .02 * math.sin(s * 53) * math.exp(-s * 4)
+            s = t - SUSTO; L[8] = 1.15; u = su(s / .18); q.update(mao=1 + su((s - .35) / .7), pitch=mix(q["pitch"], -.3, u), yaw=mix(q["yaw"], .66, u), fov=mix(.9, .8, u)); q["roll"] += .05 * math.sin(s * 41) * math.exp(-s * 3); q["yaw"] += .02 * math.sin(s * 53) * math.exp(-s * 4)
     for k, v in L.items(): q[f"l{k}"] = v
     q["_preto"] = t >= PRETO
     return q
@@ -167,6 +172,8 @@ def legenda(im, t):
         return
     if t >= SUSTO and t < PRETO:   # o clarão da luz acendendo na sua cara
         return
+    if t < C_JANELA:   # gancho: a regra que o final quebra, já no 1º quadro
+        for tx, y, z, c in (("NUNCA OLHE", 300, 118, "#f6f1e2"), ("PELO VÃO", 440, 140, "#ff3a2e")): d.text((540, y), tx, font=fn(z), fill=c, stroke_width=12, stroke_fill="#0a0a0c", anchor="mm")
     if LE[0] <= t < LE[1]: return   # quem fala aqui é a folha
     for id_, _, _, _ in F:
         x = X[id_]
@@ -183,7 +190,7 @@ def legenda(im, t):
 
 
 CENAS = [("vao0", 0), ("janela", C_JANELA), ("porta", C_PORTA), ("aviso", C_AVISO), ("sobe1", C_SOBE1), ("num4", C_NUM4), ("passos", C_PASSOS), ("sobe2", C_SOBE2), ("pes", C_PES), ("num8", C_NUM8),
-         ("para", C_PARA), ("escuta", C_ESCUTA), ("silencio", C_SILENCIO), ("apaga", C_APAGA), ("olha", C_OLHA), ("vao", C_VAO), ("sobe", SOBE), ("final", PRETO)]
+         ("para", C_PARA), ("escuta", C_ESCUTA), ("silencio", C_SILENCIO), ("apaga", C_APAGA), ("olha", C_OLHA), ("vao", C_VAO), ("fundo", C_FUNDO), ("sobe", SOBE), ("lado", C_LADO), ("final", PRETO)]
 _M = []
 
 
@@ -232,6 +239,7 @@ def som(arq):
     eco = reverb(eco) * 2.2 + eco * .5
     fx = fx + reverb(fx) * .8
     pa_ = np.ones(N); i0, i1 = int((C_VAO) * SR), int(SOBE * SR); pa_[i0:i1] = .25; pa_ = np.convolve(pa_, np.ones(1323) / 1323, "same"); mu *= pa_
+    cala = np.ones(N); i0, i1 = int((SUSTO - .38) * SR), int((SUSTO - .03) * SR); cala[i0:i1] = 0; cala = np.convolve(cala, np.ones(441) / 441, "same"); fx *= cala; eco *= cala; mu *= cala
     poe(fx, clique(700), SUSTO - .02, 1.0); poe(fx, e("baque", 40), SUSTO, 1.4); poe(fx, e("grito", PRETO - SUSTO + .1), SUSTO + .02, 1.3); poe(fx, e("neon", PRETO - SUSTO), SUSTO, .5)
     poe(mu, e("drone", FIM + .2, 33), PRETO, .05); poe(fx, e("pulso"), PRETO + .5, .5); [poe(fx, nor(rui(.12, 1500, 8000)), c, .55) for c in CARTA]
     env = np.zeros(N)

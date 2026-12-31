@@ -64,13 +64,19 @@ static float celula(V p,int n,int*m){float y=p.y-n*FH,d=1e9,e;float xa=(XW+GX)*.
  e=box(v(p.x,y-1.4f-1.35f,p.z-ZW),v(.38f,.5f,.04f));if(e<d){d=e;*m=M_JAN;}
  return d;}
 // a mão: alguém pendurado no vão, segurando o corrimão do 8º logo ao seu lado (só no susto)
-static float mao(V p){V C=v(GX+.02f,8*FH+.92f+(-.4f+ZL)*1.4f/2.5f,-.4f);if(len(sub(p,C))>1.2f)return len(sub(p,C))-1.0f;V A=nor(v(0,1.4f,2.5f));
- float d=cap(p,add(C,v(-.03f,.03f,0)),add(C,add(v(-.03f,.03f,0),mul(A,.0f))),.0f);
- d=cap(p,add(C,add(v(-.035f,.028f,0),mul(A,-.045f))),add(C,add(v(-.035f,.028f,0),mul(A,.045f))),.026f);
- for(int k=0;k<4;k++){float o=(k-1.5f)*.028f,l=k==1||k==2?1.f:.85f;V K0=add(C,add(v(-.01f,.036f,0),mul(A,o)));V K1=add(C,add(v(.07f*l,.03f,0),mul(A,o*1.15f)));V K2=add(C,add(v(.1f*l,-.04f*l,0),mul(A,o*1.2f)));V K3=add(C,add(v(.075f*l,-.11f*l,0),mul(A,o*1.25f)));
-  d=mn(d,cap(p,K0,K1,.0075f));d=mn(d,cap(p,K1,K2,.0066f));d=mn(d,cap(p,K2,K3,.0055f));}
- d=mn(d,cap(p,add(C,add(v(-.05f,.01f,0),mul(A,.05f))),add(C,add(v(-.02f,-.035f,0),mul(A,.07f))),.011f));
- V Wr=add(C,v(-.07f,-.0f,0));d=mn(d,cap(p,add(C,v(-.04f,.02f,0)),Wr,.024f));d=mn(d,cap(p,Wr,add(C,v(-.16f,-.55f,.03f)),.024f));d=mn(d,cap(p,add(C,v(-.16f,-.55f,.03f)),add(C,v(-.3f,-3.2f,.1f)),.028f));return d;}
+static __thread int unha;
+static float mao(V p){V A=nor(v(0,1.4f,2.5f));float sl=(q.mao-1)*.035f;V C=add(v(GX+.02f,8*FH+.92f+(-.4f+ZL)*1.4f/2.5f,-.4f),mul(A,sl));if(len(sub(p,C))>1.2f)return len(sub(p,C))-1.0f;
+ float d=cap(p,add(C,add(v(-.035f,.03f,0),mul(A,-.04f))),add(C,add(v(-.035f,.03f,0),mul(A,.04f))),.022f);unha=0;float un=1e9;
+ float aperta=.012f*cl(q.mao-1,0,1);
+ for(int k=0;k<4;k++){float o=(k-1.5f)*.026f,l=k==1||k==2?1.f:.82f;
+  V K0=add(C,add(v(-.012f,.036f,0),mul(A,o)));V K1=add(C,add(v(.055f*l,.034f,0),mul(A,o*1.12f)));V K2=add(C,add(v(.095f*l-aperta,-.012f*l,0),mul(A,o*1.18f)));V K3=add(C,add(v(.088f*l-aperta*1.6f,-.075f*l,0),mul(A,o*1.22f)));V K4=add(C,add(v(.06f*l-aperta*2,-.11f*l,0),mul(A,o*1.24f)));
+  d=mn(d,cap(p,K0,K1,.0068f));d=mn(d,cap(p,K1,K2,.0058f));d=mn(d,cap(p,K2,K3,.0050f));d=mn(d,cap(p,K3,K4,.0042f));
+  d=mn(d,len(sub(p,K1))-.0085f);d=mn(d,len(sub(p,K2))-.0072f);d=mn(d,len(sub(p,K0))-.0095f);   // nós dos dedos
+  un=mn(un,cap(p,add(K4,mul(sub(K3,K4),.0f)),add(K4,mul(sub(K3,K4),.35f)),.0046f));}
+ d=mn(d,cap(p,add(C,add(v(-.05f,.01f,0),mul(A,.05f))),add(C,add(v(-.025f,-.04f,0),mul(A,.075f))),.0085f));
+ V Wr=add(C,v(-.075f,-.01f,0));d=mn(d,cap(p,add(C,v(-.04f,.022f,0)),Wr,.017f));   // pulso fino
+ V Co=add(C,v(-.17f,-.55f,.03f));d=mn(d,cap(p,Wr,Co,.022f));d=mn(d,len(sub(p,Co))-.03f);d=mn(d,cap(p,Co,add(C,v(-.3f,-3.2f,.1f)),.026f));
+ if(un<d+.0008f){unha=1;return mn(d,un);}return mn(d,un);}
 static float mapa(V p,int*m){*m=M_PAR;float d=mn(mn(XW-p.x,XW+p.x),mn(ZW-p.z,ZW+p.z));
  float e=p.y+.0f;if(e<d){d=e;*m=M_PISO;}e=NF*FH-.22f-p.y;if(e<d){d=e;*m=M_PAR;}
  int n0=(int)floorf(p.y/FH);for(int n=n0-1;n<=n0+1;n++){if(n<0||n>=NF)continue;if(n==NF-1){/* o último andar não tem lance para cima */}
@@ -92,12 +98,12 @@ static V cor(V p,V n,int m,V*emi,float*esp){*emi=v(0,0,0);*esp=0;int a=andar(p.y
  case M_CORR:*esp=1.0f;return v(.10f,.09f,.08f);
  case M_BATENTE:*esp=.5f;return v(.25f,.25f,.26f);
  case M_PORTA:{float s=.85f+.15f*fbm(p.x*5,y*5);*esp=.5f;
-  if(a==0&&p.x>.47f&&p.x<.87f&&y>1.22f&&y<1.495f){float u=(.87f-p.x)/.4f,w=1-(y-1.22f)/.275f;float k=amostra(u,w,0,220,0,320);return v(.80f*k,.78f*k,.70f*k);}
+  if(a==0&&p.x>.47f&&p.x<.87f&&y>1.22f&&y<1.495f){float u=(.87f-p.x)/.4f,w=1-(y-1.22f)/.275f;float k=amostra(u,w,0,220,0,320);if(w>.66f&&k<.55f)return v(.62f,.06f,.05f);return v(.80f*k,.78f*k,.70f*k);}
   return v(.42f*s,.14f*s,.11f*s);}
  case M_METAL:*esp=1.4f;return v(.45f,.45f,.44f);
- case M_PELE:{float s=.8f+.3f*fbm(p.x*80+p.z*40,p.y*80);*esp=.35f;float kn=ss(.6f,.9f,fbm(p.x*30,p.z*30+p.y*30));return v((.36f-.1f*kn)*s,(.38f-.1f*kn)*s,(.35f-.07f*kn)*s);}
- case M_SAIDA:{float g=.9f;*emi=v(.05f*g,.85f*g,.25f*g);return v(.1f,.5f,.2f);}
- case M_LAMP:{float g=q.l[a]*3.2f;*emi=v(g,g*.9f,g*.7f);return v(.7f,.7f,.68f);}
+ case M_PELE:{if(unha)return v(.22f,.2f,.17f);float s=.8f+.3f*fbm(p.x*80+p.z*40,p.y*80);*esp=.35f;float kn=ss(.6f,.9f,fbm(p.x*30,p.z*30+p.y*30));return v((.19f-.05f*kn)*s,(.22f-.05f*kn)*s,(.25f-.04f*kn)*s);}
+ case M_SAIDA:{float g=1.5f;*emi=v(.05f*g,.85f*g,.25f*g);return v(.1f,.5f,.2f);}
+ case M_LAMP:{float g=q.l[a]*1.7f;*emi=v(g,g*.9f,g*.7f);return v(.7f,.7f,.68f);}
  case M_JAN:{if(fabsf(p.z-ZW)>.03f&&n.z<-.5f){float yw=y-1.4f-1.35f;if(fabsf(p.x)<.02f||fabsf(yw)<.02f||fabsf(p.x)>.35f||fabsf(yw)>.47f)return v(.28f,.28f,.27f);float k=q.fogo;V f=v(q.fh<.33f?1:.3f,q.fh>.33f&&q.fh<.66f?1:.35f,q.fh>.66f?1:.3f);float sk=.03f+.02f*fbm(p.x*3,y*3);
     float cid=y>1.4f+.9f&&y<1.4f+1.1f&&h3((int)(p.x*90),(int)(y*90),a)>.86f?.3f*h3((int)(p.x*90),(int)(y*90),7):0;*emi=add(v(sk*.25f+cid,sk*.35f+cid*.75f,sk*.8f+cid*.4f),mul(f,k*.35f));return v(0,0,0);}
   return v(.3f,.3f,.3f);}
@@ -111,11 +117,11 @@ static V cena(V o,V d,unsigned sx,unsigned sy){int m;float t=marcha(o,d,32.f,&m)
    if(p.y>f*FH+2.6f)vis=.25f;if(p.y<f*FH-.05f)vis=.15f;
    V h=nor(sub(l_,d));float sp=es>0?powf(mx(dot(n,h),0),30)*es*.5f:0;float at=q.l[f]*3.6f/(1+D*D*.45f);c=add(c,mul(v(1,.88f,.66f),(nl+sp)*at*vis));}
   // a placa verde de saída
-  {V L=v(.65f,f*FH+2.25f,-ZW+.1f);V l_=sub(L,p);float D=len(l_);l_=mul(l_,1/D);float nl=mx(dot(n,l_),0);float vis=(p.y>f*FH+2.6f||p.y<f*FH-.05f)?.2f:1;c=add(c,mul(v(.1f,1,.35f),nl*.05f*vis/(1+D*D*1.2f)));}
+  {V L=v(.65f,f*FH+2.25f,-ZW+.1f);V l_=sub(L,p);float D=len(l_);l_=mul(l_,1/D);float nl=mx(dot(n,l_),0);float vis=(p.y>f*FH+2.6f||p.y<f*FH-.05f)?.2f:1;c=add(c,mul(v(.1f,1,.35f),nl*.22f*vis/(1+D*D*1.0f)));}
   // o luar (e os fogos) pela janela do patamar do meio
   {V L=v(0,f*FH+1.4f+1.35f,ZW-.2f);V l_=sub(L,p);float D=len(l_);l_=mul(l_,1/D);float nl=mx(dot(n,l_),0);float vis=(p.y<f*FH+1.3f&&p.z>ZL)?.1f:1;
-   V co=add(v(.35f,.45f,.9f),mul(v(q.fh<.33f?1:.2f,q.fh>.33f&&q.fh<.66f?1:.2f,q.fh>.66f?1:.2f),q.fogo*2.2f));c=add(c,mul(co,nl*.10f*vis/(1+D*D*.9f)));}}
- c=v(c.x*a.x,c.y*a.y,c.z*a.z);c=add(mul(c,ao),e);
+   V co=add(v(.35f,.45f,.9f),mul(v(q.fh<.33f?1:.2f,q.fh>.33f&&q.fh<.66f?1:.2f,q.fh>.66f?1:.2f),q.fogo*2.2f));c=add(c,mul(co,nl*.22f*vis/(1+D*D*.7f)));}}
+ c=v(c.x*a.x,c.y*a.y,c.z*a.z);c=add(mul(c,ao),e);if(m==M_PELE){float rim=ss(.0f,.45f,fabsf(dot(n,d)));c=mul(c,.25f+.75f*rim);}
  return c;}
 int main(int c,char**a){int W=atoi(a[1]),H=atoi(a[2]);FILE*f=fopen(a[3],"rb");if(f){if(fread(tx,1,sizeof tx,f)){}fclose(f);}unsigned char*b=malloc(W*H*3);float x[NP];
  for(;;){for(int i=0;i<NP;i++)if(scanf("%f",x+i)!=1)return 0;memcpy(&q,x,sizeof q);
