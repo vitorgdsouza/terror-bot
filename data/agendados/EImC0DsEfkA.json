@@ -1,0 +1,22 @@
+{
+ "id": "EImC0DsEfkA",
+ "publicar_em": "2026-12-31T15:17:00Z",
+ "canal": "esfr",
+ "roteiro": {
+  "formato": "longo",
+  "modulo": "src.longo_capa",
+  "canal": "esfr",
+  "voz": "Vitor",
+  "titulo": "Seu irmão desligou a gravidade e pulou",
+  "titulo_youtube": "Seu irmão desligou a gravidade... e PULOU 😱 #shorts",
+  "thumb_arquivo": "assets/identidade/v4/longo/short_laje_capa.jpg",
+  "legenda_post": "Um relógio desliga a gravidade por 10 segundos. Seu irmão apertou o botão e pulou. Sem gravidade, nada freia ele.\n\nEle pega? A história completa está no canal: \"E se você pudesse DESLIGAR A GRAVIDADE por 10 segundos?\"\n\nIsto é uma animação. Na vida real a gravidade não desliga: nunca pule de laje, telhado ou qualquer lugar alto.\n\n#shorts #gravidade #animacao #esefossereal",
+  "blocos": [
+   {
+    "capitulo": "A laje"
+   }
+  ],
+  "obs": "SHORT de chamada do longo_03_gravidade (26 s, vertical), feito fora do GitHub. Sai 31/12 às 12h17. Usa o caminho agendar_longo só para subir. NÃO renderizar. Aprovado pelo Vitor em 31/12."
+ },
+ "thumb_reaplicada": false
+}
