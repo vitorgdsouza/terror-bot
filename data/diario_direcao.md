@@ -1954,3 +1954,10 @@
 
 ## 01/01 (11h40): conferência da faixa das 11h47 (Publicador)
 - O cron das 11h31 e as reservas das 08h05 e 10h05 não rodaram (GitHub pulou). Disparei `fila.yml` agendar/manha (run 53153350235): subiu **O orelhão** (Fa7lWaPxzvk), público às 11h52 (faixa a menos de 5 min, o workflow empurrou), thumb reaplicada (200). Faixa da manhã coberta.
+
+## 01/01 (15h53): rodada de produção (Revisor + Publicador)
+- **Revisor:** nenhum render novo de terror desde a rodada das 07h23. `terror3d-render.yml`: o último ainda é o run 53135338444 (A barraca, nº 133, na fila). `refazer-video.yml`: só renders do ESFR (53140690913, 53159969346, 53167931975), todos concluídos; não mexi. Nenhum item "renderizando" de terror com run aberto (o nº 29, longo, segue "renderizando" só no registro, sem run).
+- **Vetos do Vitor:** nenhum (nada com status "refazer").
+- **Publicador:** nada novo passou, nada entrou na fila. A Escada foi agendada pela fila das 18h31 (vídeo r1Zhsz95i2I, faixa de hoje 18h47). **Fila (4 itens):** Espantalho (sáb 02/01 11h47), Piscina (sáb 18h47), Parquinho (dom 03/01 11h47), Barraca (dom 18h47). Sábado e domingo cobertos; seg 04/01 ainda vazia, sem roteiro "pendente" ou "aprovado" para renderizar, então não disparei nada.
+- **Mesa do Gerente:** sem mudança. **Telegram:** sem aviso.
+- **Para a rodada das 07h23 de amanhã (02/01):** fechar seg 04/01 (isca + história fora dos temas dos últimos 7 dias, uma sem aviso escrito) e, se der, ter 05/01; ler os primeiros números do orelhão e da escada.
