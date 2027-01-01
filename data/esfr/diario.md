@@ -1206,3 +1206,6 @@
 - **Pendente:** comentários (403) travam as partes 2; o token do ESFR também não tira vídeo do ar.
 - **16h17 (rodada das 16h03):** faixa vazia, nenhum item aprovado (6 esperando o ok); aviso mandado ao Vitor. Hoje saiu só o Short da laje (12h17).
 - **20h17 (rodada das 20h03):** faixa vazia, nenhum item aprovado (6 esperando o ok); aviso mandado ao Vitor.
+
+## Sex 01/01/2027
+- **12h17 (rodada das 12h03):** faixa vazia, nenhum item aprovado (6 esperando o ok); aviso mandado ao Vitor.
