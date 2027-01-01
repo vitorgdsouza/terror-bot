@@ -1,7 +1,7 @@
 [
 ["n1", "narrador", "Estrada de terra, voltando do sítio.", "baixo, cansado, de noite na roça"],
 ["n2", "narrador", "Na cerca, uma tábua pintada.", "neutro, baixo"],
-["n3", "narrador", "Ele estava virado para o milho.", "baixo, reparando, calmo"],
+["n3", "narrador", "O espantalho estava virado para o milho.", "baixo, reparando, calmo"],
 ["n4", "narrador", "Agora, está virado para a estrada.", "tenso, devagar; pausa curta depois de 'agora'"],
-["n5", "narrador", "E a cruz... ficou vazia.", "sussurro com medo; pausa antes de 'ficou vazia'"]
+["n5", "narrador", "E a cruz ficou vazia.", "sussurro com medo, devagar"]
 ]
