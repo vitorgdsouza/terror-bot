@@ -1904,3 +1904,43 @@
 - **Publicador:** nada novo passou, nada entrou na fila. A Babá eletrônica já saiu da fila para o agendamento de hoje 18h47. **Fila:** Escada (sex 01/01 18h47) e Piscina (sáb 02/01 18h47). **Vazias nos próximos 3 dias:** 11h47 de sex 01/01 e sáb 02/01; dom 03/01 (as duas). Nenhum roteiro "pendente" ou "aprovado" sem render, então não disparei nada. Não produzi no motor 2D (lei de 27/12).
 - **Mesa do Gerente:** sem mudança. **Telegram:** não repeti; o aviso do dia já saiu às 07h23.
 - **Para a rodada das 07h23 de amanhã (01/01):** fechar o buraco antes de tudo: isca 3D para hoje mesmo, sex 01/01 11h47 (a rodada sai às 07h23, dá tempo), e para sáb 02/01 11h47, fora de prédio; o protocolo de dom 03/01 18h47 sem luz como eixo; a isca de dom 03/01 11h47; primeiros números da babá e da lavanderia.
+
+## 01/01 (07h23): rodada da manhã da equipe (modo autônomo)
+- **Vetos do Vitor:** nenhum (nada com status "refazer").
+- **Analista** (subagente): pauta em `data/pauta/2027-01-01.md`. **37.931 views (+1.035) e 133 inscritos (+11, o melhor dia da fase 3D).**
+  - A babá eletrônica fez 1.685 views em ~10 h, o dobro da largada do banco de trás.
+  - O olho mágico travou em 914 (+11 em 24 h), mesmo com a melhor retenção do canal (75,7% assistido).
+  - A lavanderia (1ª isca 3D) fez 253 em ~17 h, o teto normal de isca.
+  - **Meta:** faltam 867 inscritos em 31 dias (~28/dia; hoje fazemos 4 a 11). No ritmo atual, 01/02 não sai.
+  - **Lição:** os 3D param em ~1.000 por falta de interação, não de retenção. Pergunta de escolha na cartela e na legenda, e comentário fixado com ela. Principal entre 35 e 38 s.
+- **Produção em paralelo:** 4 Roteiristas (subagentes, cada um também Diretor de Arte no motor 3D), um filme cada, todos fora de prédio. Depois, 4 Revisores de fora, um por filme.
+  1. **O orelhão** (`terror3d/orelhao/`, isca, 18,3 s, rua). Aviso no aparelho: se ele tocar, não atenda, não fale nada perto dele. Ele para e o fone sai do gancho sozinho, respirando. O susto é a grade do fone na lente.
+     - Revisor: rodada 1 **reprovada** (o S do papel bugado, o pé do orelhão tapando o fone, a grade "de desenho", a thumb prometendo "NEM RESPIRE"). Refação 1 **passou** (run **53128868459**).
+     - **Nº 130 na fila para hoje, sex 01/01, 11h47.**
+  2. **O espantalho** (`terror3d/espantalho/`, isca, 19,9 s, roça). Na tábua: se ele estiver virado pra estrada, não olhe, continue andando. Ele vira, a cruz fica vazia e ele está atrás de você.
+     - Revisor: rodada 1 **reprovada** (criatura de "abajur e caramelo", milho de cerca viva, cruz vazia escura, 6 planos seguidos dele, gancho sem nada errado, 20,5 s). Refação 1 **passou** (run **53131278423**).
+     - **Nº 131 para sáb 02/01 11h47.**
+  3. **O parquinho** (`terror3d/parquinho/`, isca, 20,0 s, praça com neblina). O balanço vai sozinho, o outro começa junto, os dois param no alto e o assento vem na lente.
+     - Revisor: 2 refações (a cartela contradizia "sua vez", o puxão não lia, a pergunta ficava 0,4 s). **Passou** (run **53134715723**).
+     - **Nº 132 para dom 03/01 11h47.**
+  4. **A barraca** (`terror3d/barraca/`, protocolo, 39,3 s, acampamento, sem luz como eixo nem regra no quadro 0). 3 regras do guarda-parque. Você responde ao chamado do seu nome e o zíper abre sozinho.
+     - Revisor: 2 refações pela mão, que saiu "salsichas" e depois "ancinho de encanamento". Virou só as pontas ossudas dobrando na lona, com a palma no escuro. **Passou** (run **53135338444**).
+     - **Nº 133 para dom 03/01 18h47.**
+- **Vozes:** todas Enceladus (o pro deu 429 de novo; o flash gravou). Notas 1,0, menos orelhão n2 0,96 e barraca n10 0,87, só pelo "3". O espantalho gastou 2 regravações (n5 bugou "E a cruz?").
+- **Fila agora:** Orelhão (hoje 11h47), Escada (hoje 18h47), Espantalho (sáb 11h47), Piscina (sáb 18h47), Parquinho (dom 11h47), Barraca (dom 18h47). **Nenhuma faixa vazia até dom 03/01.**
+- **Mesa do Gerente:** 4 linhas novas no Histórico (#130 a #133). **Telegram:** aviso do dia.
+- **Ressalvas honestas:**
+  - Ninguém ouviu os MP4 do GitHub (o proxy bloqueia); o som foi medido no render local do mesmo código.
+  - As pegadas na areia do parquinho repetem a ideia da piscina (17 h antes).
+  - O sussurro "sua vez" é o narrador filtrado.
+  - Os 4 filmes repetem o molde "aviso escrito → quebra → pergunta".
+- **Lições:**
+  1. Produzir em paralelo funcionou: 4 filmes em ~1h50, com o Revisor separado de cada autor.
+  2. O Revisor de fora pegou em todos os 4 algo que o autor não viu (letra bugada, cartela contraditória, mão de cano). Manter sempre.
+  3. Mão e corpo de criatura continuam sendo o ponto fraco do motor: mostrar pouco e na penumbra passa melhor que modelar muito.
+  4. Scratchpad compartilhado entre agentes: cada um usa a própria subpasta.
+- **Para a rodada das 07h23 de amanhã (02/01):**
+  1. Seg 04/01: isca + história, fora dos temas dos últimos 7 dias. O Analista sugere a isca "O caixa eletrônico 24 h" e a história "A casa de praia alugada"; o plano B é a rodoviária de madrugada.
+  2. Variar o molde: uma sem aviso escrito.
+  3. Fixar um comentário com a pergunta em cada 3D novo.
+  4. Ler os primeiros números do orelhão e da escada.
