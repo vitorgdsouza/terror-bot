@@ -72,39 +72,44 @@
  },
  "n3": {
   "personagem": "narrador",
-  "texto": "Ele estava virado para o milho.",
-  "ouvido": "Ainda está virado para o milho.",
-  "nota": 0.8,
+  "texto": "O espantalho estava virado para o milho.",
+  "ouvido": "O espantalho estava virado para o milho.",
+  "nota": 1.0,
   "palavras": [
    {
-    "t": "Ainda",
-    "i": 6.91,
-    "f": 7.81
+    "t": "O",
+    "i": 0.0,
+    "f": 0.42
    },
    {
-    "t": "está",
-    "i": 7.81,
-    "f": 7.93
+    "t": "espantalho",
+    "i": 0.42,
+    "f": 1.56
+   },
+   {
+    "t": "estava",
+    "i": 1.56,
+    "f": 2.24
    },
    {
     "t": "virado",
-    "i": 7.93,
-    "f": 8.51
+    "i": 2.24,
+    "f": 2.94
    },
    {
     "t": "para",
-    "i": 8.51,
-    "f": 8.73
+    "i": 2.94,
+    "f": 3.18
    },
    {
     "t": "o",
-    "i": 8.73,
-    "f": 8.81
+    "i": 3.18,
+    "f": 3.32
    },
    {
     "t": "milho.",
-    "i": 8.81,
-    "f": 9.23
+    "i": 3.32,
+    "f": 3.8
    }
   ]
  },
