@@ -1951,3 +1951,6 @@
 - **Publicador:** nada novo passou, nada entrou na fila. **Fila (6 itens, 3 iscas + 3 principais):** Orelhão (hoje 11h47), Escada (hoje 18h47), Espantalho (sáb 11h47), Piscina (sáb 18h47), Parquinho (dom 11h47), Barraca (dom 18h47). **Nenhuma faixa vazia até dom 03/01.** Nenhum roteiro "pendente" ou "aprovado" sem render, então não disparei nada.
 - **Mesa do Gerente:** sem mudança (nada entrou na fila). **Telegram:** sem aviso (nenhum problema do terror).
 - **Para a rodada das 15h53 / 07h23 de amanhã:** segue o plano da manhã (seg 04/01: isca + história fora dos temas dos últimos 7 dias, uma sem aviso escrito; ler os primeiros números do orelhão e da escada).
+
+## 01/01 (11h40): conferência da faixa das 11h47 (Publicador)
+- O cron das 11h31 e as reservas das 08h05 e 10h05 não rodaram (GitHub pulou). Disparei `fila.yml` agendar/manha (run 53153350235): subiu **O orelhão** (Fa7lWaPxzvk), público às 11h52 (faixa a menos de 5 min, o workflow empurrou), thumb reaplicada (200). Faixa da manhã coberta.
