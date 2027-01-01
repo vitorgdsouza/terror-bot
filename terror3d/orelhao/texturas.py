@@ -5,7 +5,7 @@ import random, sys
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 F = Path(__file__).resolve().parents[2] / "assets/fontes"
-def f(z, n="ComicRelief-Bold.ttf"): return ImageFont.truetype(str(F / n), z)
+def f(z, n="Poppins-Bold.ttf"): return ImageFont.truetype(str(F / n), z)
 TW, TH = 320, 240
 
 

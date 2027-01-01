@@ -71,7 +71,7 @@ C_SUSTO = SUSTO - .55
 PRETO = SUSTO + 1.15
 CARTA = [PRETO + .3 + k * .3 for k in range(3)]
 D = PRETO + FIM
-SX, SZ = .5, 2.2; BZ = 2.45; A = np.array([SX - .07, 1.31, BZ - .02]); LR = .40; FMAX = .9
+SX, SZ = .5, 2.2; BZ = 2.45; A = np.array([SX - .085, 1.31, BZ - .02]); LR = .40; FMAX = .9
 
 
 def toques():   # a campainha: 1 s tocando, .5 s quieta, até PARA (corta no meio do toque)
@@ -122,10 +122,10 @@ def fone(t):   # centro e eixos do fone (EY: do bocal para a orelha; a cara da c
         u = ((s - .18) / .32) ** 2; Rm = rot("y", -math.pi / 2 * u) @ rot("z", .12 + (math.pi - .12) * u)
         ey2, ez2 = Rm @ ey, Rm @ ez; mw = mh + (A + LR * dire(0) - mh) * u; return mw + ey2 * .115, ey2, ez2
     f = fi(t); Rm = rot("x", f) @ rot("y", -math.pi / 2) @ rot("z", math.pi); ey2, ez2 = Rm @ ey, Rm @ ez
-    return A + LR * dire(f) + ey2 * .115, ey2, ez2
+    return A + LR * dire(f) + ey2 * .115 + np.array([-.045 * su((t - SAI - .5) / .6), 0, 0]), ey2, ez2
 
 
-EAR = A + (LR + .21) * dire(FMAX); NF = np.array([0, math.sin(FMAX), -math.cos(FMAX)]); CAM_S = EAR + NF * .115
+OFF = np.array([-.045, 0, 0]); EAR = A + OFF + (LR + .21) * dire(FMAX); NF = np.array([0, math.sin(FMAX), -math.cos(FMAX)]); CAM_S = EAR + NF * .115
 
 
 def par(t):
@@ -155,9 +155,9 @@ def par(t):
     elif c == "cai":    # o fone sai do gancho e cai pelo fio
         Pq((.05, 1.28, 1.35), (.42, 1.15, 2.4), 1.0)
     elif c == "balanca":# balançando, respirando; você chega perto
-        u = su((t - C_BAL) / (C_SUSTO - C_BAL)); Pq((mix(.3, .4, u), mix(1.25, 1.1, u), mix(1.35, 1.7, u)), tuple(hc), mix(1.0, .92, u))
+        u = su((t - C_BAL) / (C_SUSTO - C_BAL)); Pq((mix(.9, .78, u), mix(1.22, 1.08, u), mix(1.45, 1.75, u)), tuple(hc), mix(.95, .85, u))
     elif c in ("susto", "final"):   # ele vem na sua direção: a grade enche a tela
-        u = su((t - SUSTO + .05) / .18); e0 = A + (LR + .21) * dire(fi(min(t, SUSTO - .05))); alvo = tuple(e0 + (EAR - e0) * u)
+        u = su((t - SUSTO + .05) / .18); e0 = A + OFF + (LR + .21) * dire(fi(min(t, SUSTO - .05))); alvo = tuple(e0 + (EAR - e0) * u)
         Pq(tuple(CAM_S + np.array([0, .03, -.06]) * (1 - u)), alvo, .92)
         if t >= SUSTO: s = t - SUSTO; q["roll"] += .07 * math.sin(s * 47) * math.exp(-s * 3); q["yaw"] += .04 * math.sin(s * 39) * math.exp(-s * 3)
     q["_preto"] = t >= PRETO
@@ -253,7 +253,7 @@ def thumb(arq):
     W, H = 1080, 1920; tq = SAI + 1.6; q0 = par(tq); q0.update(grao=.02, _preto=False, cx=.0, cy=1.3, cz=1.15, fov=1.0)
     q0["yaw"], q0["pitch"] = olha((.0, 1.3, 1.15), (.44, 1.02, 2.4)); q0["ring"] = .8
     par = lambda t: q0; legenda = lambda im, t: None; im = next(quadros([tq])); d = ImageDraw.Draw(im)
-    for tx, y, z, c in (("SE ELE TOCAR", 1450, 118, "#fff8e6"), ("NÃO ATENDA", 1600, 136, "#ff3a2e"), ("NEM RESPIRE", 1765, 112, "#fff8e6")): d.text((540, y), tx, font=fn(z), fill=c, stroke_width=18, stroke_fill="#0a0a0c", anchor="mm")
+    for tx, y, z, c in (("SE ELE TOCAR", 1450, 118, "#fff8e6"), ("NÃO ATENDA", 1600, 136, "#ff3a2e"), ("NÃO FALE NADA", 1765, 110, "#fff8e6")): d.text((540, y), tx, font=fn(z), fill=c, stroke_width=18, stroke_fill="#0a0a0c", anchor="mm")
     im.save(arq, quality=92)
 
 

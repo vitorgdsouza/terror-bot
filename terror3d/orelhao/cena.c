@@ -37,7 +37,7 @@ static float fone(V p){V d=sub(p,HC);V l=v(dot(d,EX),dot(d,EY),dot(d,EZ));
  float cv=.012f*(l.y/.09f)*(l.y/.09f);float e=rbox(v(l.x,l.y,l.z+cv-.004f),v(.021f,.085f,.015f),.011f);
  float c1=mx(len(v(l.x,l.y-.095f,0))-.04f,fabsf(l.z+.012f)-.02f)+.003f;float c2=mx(len(v(l.x,l.y+.095f,0))-.036f,fabsf(l.z+.012f)-.02f)+.003f;
  return smin(e,mn(c1,c2)-.003f,.02f);}
-static float cabo(V p){float d=1e9;float am=.0035f*ss(2.2f,.9f,len(sub(p,O)));for(int k=0;k<8;k++){float h;float e=cap(p,CB[k],CB[k+1],.0085f,&h);float s=(k+h)*24.f;if(e<.03f)e+=am*sinf(s*6.2832f*2.f);d=mn(d,e);}return d;}
+static float cabo(V p){float d=1e9;float am=.0018f*ss(1.1f,.45f,len(sub(p,O)));for(int k=0;k<8;k++){float h;float e=cap(p,CB[k],CB[k+1],.0105f,&h);float s=(k+h)*24.f;if(e<.03f)e+=am*sinf(s*6.2832f*2.f);d=mn(d,e);}return d;}
 static float orelhao(V p,int*m){float d=1e9;
  // concha: elipsoide oco, aberto na frente e embaixo
  {V c=sub(p,v(SX,SY,SZ));V r=v(.40f,.52f,.40f);V a=v(c.x/r.x,c.y/r.y,c.z/r.z),b=v(c.x/(r.x*r.x),c.y/(r.y*r.y),c.z/(r.z*r.z));float k0=len(a),k1=len(b);float e=k0*(k0-1)/(k1+1e-6f);
@@ -79,6 +79,7 @@ static V luzes(V p,V n,V d,float es){V c=v(.010f,.012f,.018f);
   float cone=ss(-.15f,.45f,l_.y);c=add(c,mul(v(1.f,.52f,.18f),(nl+sp)*q.luz*In[i]*cone/(1+D*D*.9f)));}
  // luar frio, bem fraco, vindo de trás da câmera
  {V l_=nor(v(-.3f,.7f,-.65f));float nl=mx(dot(n,l_),0);c=add(c,mul(v(.16f,.2f,.3f),nl*.09f));}
+ {V L=v(SX-.35f,1.05f,1.55f);V l_=sub(L,p);float D=len(l_);l_=mul(l_,1/D);V h=nor(sub(l_,d));c=add(c,mul(v(.45f,.5f,.65f),(mx(dot(n,l_),0)+powf(mx(dot(n,h),0),30)*es)*.035f/(.05f+D*D)));}
  // o teclado aceso do aparelho
  if(q.ring>0){V L=v(SX,1.44f,B.z-.09f);V l_=sub(L,p);float D=len(l_);l_=mul(l_,1/D);c=add(c,mul(v(.45f,1.f,.7f),mx(dot(n,l_),0)*q.ring*.007f/(.004f+D*D)));}
  return c;}
@@ -113,14 +114,19 @@ static V base(V o,V d,float t,int m,V p,V n,int refl){
   case M_PAPEL:{float u=(p.x-(SX-.085f))/.17f,w=(1.675f-p.y)/.125f;float k=amostra(u,w);int red=w>.27f&&w<.47f&&k<.5f;if(red)a=v(.72f,.05f,.04f);else a=v(.8f*k,.77f*k,.68f*k);es=.15f;break;}
   case M_TECLA:{a=v(.55f,.55f,.53f);es=.6f;if(q.ring>0)e=mul(v(.35f,.95f,.6f),q.ring*.32f);break;}
   case M_GANCHO:a=v(.2f,.2f,.21f);es=1.f;break;
-  case M_FONE:{V dd=sub(p,HC);V l=v(dot(dd,EX),dot(dd,EY),dot(dd,EZ));a=v(.06f,.06f,.065f);es=1.3f;
-   // a grade do fone: furinhos em anéis na concha da orelha
-   if(l.y>.055f&&l.z<-.026f){float rx=l.x,ry=l.y-.095f;float r=sqrtf(rx*rx+ry*ry);if(r<.034f){float an=atan2f(ry,rx);float best=1;
-     for(int k=0;k<4;k++){float R0=k*.0095f;int nk=k?6*k:1;float step=6.2832f/nk;float ak=roundf(an/step)*step;float hx=rx-R0*cosf(ak),hy=ry-R0*sinf(ak);best=mn(best,sqrtf(hx*hx+hy*hy));}
-     float fu=ss(.0024f,.0034f,best);a=mul(v(.09f,.09f,.095f),fu);es=1.6f*fu;
-     float rim=ss(.031f,.034f,r);a=add(a,mul(v(.05f,.05f,.05f),rim));}}
+  case M_FONE:{V dd=sub(p,HC);V l=v(dot(dd,EX),dot(dd,EY),dot(dd,EZ));float gr=fbm(l.x*260+3,l.y*260);a=mul(v(.1f,.1f,.108f),.8f+.35f*gr);es=1.1f;
+   // a concha da orelha: aba com chanfro, grade de furos com fundo, gordura e desgaste
+   if(l.y>.05f&&l.z<-.024f){float rx=l.x,ry=l.y-.095f;float r=sqrtf(rx*rx+ry*ry);V rd=add(mul(EX,rx/(r+1e-6f)),mul(EY,ry/(r+1e-6f)));
+    if(r<.043f){float gz=ss(.3f,.75f,fbm(rx*220,ry*220));a=mul(v(.095f,.094f,.1f),.75f+.3f*gz);es=.9f+.8f*ss(.02f,0,r)*gz;   // gasto no meio, onde encosta a orelha
+     if(r>.031f){float b=ss(.031f,.036f,r)-ss(.038f,.043f,r);n=nor(add(n,mul(rd,.9f*b-.6f*ss(.038f,.043f,r))));a=mul(v(.12f,.12f,.125f),.9f+.2f*gr);es=1.5f;}   // a aba
+     else{float an=atan2f(ry,rx);float best=1,rh=.003f;float bx=0,by=0;
+      for(int k=0;k<4;k++){float R0=k*.0093f;int nk=k?6*k:1;float step=6.2832f/nk;int jj=(int)roundf(an/step);float ak=jj*step+(k?.05f*(h3(k,jj,11)-.5f):0);float rk=R0+.0007f*(h3(k,jj,13)-.5f);
+       float hx=rx-rk*cosf(ak),hy=ry-rk*sinf(ak);float dh=sqrtf(hx*hx+hy*hy);float rr=.0029f+.0006f*h3(k,jj,12);if(dh/rr<best){best=dh/rr;rh=rr;bx=hx;by=hy;}}
+      V hd=nor(add(mul(EX,bx),mul(EY,by)));
+      if(best<1){float dep=1-best*best;n=nor(add(mul(n,.35f+.65f*dep),mul(hd,-(1-dep)*1.3f)));a=mul(a,.08f+.9f*powf(best,3));es*=powf(best,4)*1.5f;}   // a parede do furo e o fundo escuro
+      else if(best<1.45f){float bv=ss(1.45f,1.f,best);n=nor(add(n,mul(hd,.5f*bv)));es+=bv*.9f;a=mul(a,1-.25f*bv*gz);}}}}   // chanfro da borda, com sujeira
    break;}
-  case M_CABO:a=v(.05f,.05f,.055f);es=1.1f;break;
+  case M_CABO:a=v(.07f,.07f,.075f);es=.6f;break;
  }
  V c=luzes(p,n,d,es+mol*2.f);float ao;{int k;ao=.4f+.6f*cl(mapa(add(p,mul(n,.08f)),&k)/.08f,0,1);}
  V col=add(mul(vm(c,a),ao),e);
@@ -132,7 +138,7 @@ int main(int c,char**a){int W=atoi(a[1]),H=atoi(a[2]);FILE*f=fopen(a[3],"rb");if
  for(;;){for(int i=0;i<NP;i++)if(scanf("%f",x+i)!=1)return 0;memcpy(&q,x,sizeof q);
   HC=v(q.hx,q.hy,q.hz);EY=nor(v(q.ayx,q.ayy,q.ayz));EZ=nor(v(q.azx,q.azy,q.azz));EX=crs(EY,EZ);
   // o fio: sai de baixo do aparelho e vai até a ponta do bocal; a folga cai em barriga
-  AC=v(SX-.07f,1.31f,B.z-.02f);V Mw=sub(HC,mul(EY,.115f));float dl=len(sub(Mw,AC));float sag=mx(0,.5f-dl)*.62f;V mid=add(mul(add(AC,Mw),.5f),v(-.02f,-sag,-.01f));
+  AC=v(SX-.085f,1.31f,B.z-.02f);V Mw=sub(HC,mul(EY,.115f));float dl=len(sub(Mw,AC));float sag=mx(0,.5f-dl)*.62f;V mid=add(mul(add(AC,Mw),.5f),v(-.02f,-sag,-.01f));
   for(int k=0;k<=8;k++){float u=k/8.f;CB[k]=add(add(mul(AC,(1-u)*(1-u)),mul(mid,2*u*(1-u))),mul(Mw,u*u));}
   V F=v(sinf(q.yaw)*cosf(q.pitch),sinf(q.pitch),cosf(q.yaw)*cosf(q.pitch)),R=nor(v(cosf(q.yaw),0,-sinf(q.yaw))),U=v(F.y*R.z-F.z*R.y,F.z*R.x-F.x*R.z,F.x*R.y-F.y*R.x);if(U.y<0)U=mul(U,-1);
   float cr=cosf(q.roll),sr=sinf(q.roll);O=v(q.cx,q.cy,q.cz);V RR=add(mul(R,cr),mul(U,sr)),UU=sub(mul(U,cr),mul(R,sr));float k=tanf(q.fov*.5f);
