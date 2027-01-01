@@ -258,7 +258,7 @@
   },
   {
    "narracao": "O plano mais curtido vira a parte 2.",
-   "plano": "frente_a_frente",
+   "plano": "heroi_frente",
    "placar": true,
    "destaque": [
     "curtido",
@@ -268,7 +268,11 @@
     "t": "O SEU PLANO AQUI",
     "quando": 0,
     "parte": "parte"
-   }
+   },
+   "atua": "mastiga",
+   "afasta": 2.0,
+   "alvo": 0.85,
+   "leg_y": 1600
   },
   {
    "narracao": "Só que uma tigre mãe abaixou as orelhas: é o sinal pros filhotes se esconderem.",
