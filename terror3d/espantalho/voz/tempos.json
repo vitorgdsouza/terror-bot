@@ -1,0 +1,149 @@
+{
+ "n1": {
+  "personagem": "narrador",
+  "texto": "Estrada de terra, voltando do sítio.",
+  "ouvido": "Estrada de terra voltando do sítio.",
+  "nota": 1.0,
+  "palavras": [
+   {
+    "t": "Estrada",
+    "i": 1.58,
+    "f": 2.94
+   },
+   {
+    "t": "de",
+    "i": 2.94,
+    "f": 3.2
+   },
+   {
+    "t": "terra",
+    "i": 3.2,
+    "f": 3.58
+   },
+   {
+    "t": "voltando",
+    "i": 3.58,
+    "f": 4.82
+   },
+   {
+    "t": "do",
+    "i": 4.82,
+    "f": 5.0
+   },
+   {
+    "t": "sítio.",
+    "i": 5.0,
+    "f": 6.24
+   }
+  ]
+ },
+ "n2": {
+  "personagem": "narrador",
+  "texto": "Na cerca, uma tábua pintada.",
+  "ouvido": "Na cerca, uma tábua pintada.",
+  "nota": 1.0,
+  "palavras": [
+   {
+    "t": "Na",
+    "i": 3.51,
+    "f": 4.19
+   },
+   {
+    "t": "cerca,",
+    "i": 4.19,
+    "f": 4.67
+   },
+   {
+    "t": "uma",
+    "i": 5.37,
+    "f": 5.67
+   },
+   {
+    "t": "tábua",
+    "i": 5.67,
+    "f": 6.09
+   },
+   {
+    "t": "pintada.",
+    "i": 6.09,
+    "f": 6.75
+   }
+  ]
+ },
+ "n3": {
+  "personagem": "narrador",
+  "texto": "Ele estava virado para o milho.",
+  "ouvido": "Ainda está virado para o milho.",
+  "nota": 0.8,
+  "palavras": [
+   {
+    "t": "Ainda",
+    "i": 6.91,
+    "f": 7.81
+   },
+   {
+    "t": "está",
+    "i": 7.81,
+    "f": 7.93
+   },
+   {
+    "t": "virado",
+    "i": 7.93,
+    "f": 8.51
+   },
+   {
+    "t": "para",
+    "i": 8.51,
+    "f": 8.73
+   },
+   {
+    "t": "o",
+    "i": 8.73,
+    "f": 8.81
+   },
+   {
+    "t": "milho.",
+    "i": 8.81,
+    "f": 9.23
+   }
+  ]
+ },
+ "n4": {
+  "personagem": "narrador",
+  "texto": "Agora, está virado para a estrada.",
+  "ouvido": "Agora está virado para a estrada.",
+  "nota": 1.0,
+  "palavras": [
+   {
+    "t": "Agora",
+    "i": 7.34,
+    "f": 8.24
+   },
+   {
+    "t": "está",
+    "i": 8.24,
+    "f": 9.14
+   },
+   {
+    "t": "virado",
+    "i": 9.14,
+    "f": 9.62
+   },
+   {
+    "t": "para",
+    "i": 9.62,
+    "f": 9.82
+   },
+   {
+    "t": "a",
+    "i": 9.82,
+    "f": 9.92
+   },
+   {
+    "t": "estrada.",
+    "i": 9.92,
+    "f": 10.34
+   }
+  ]
+ }
+}
