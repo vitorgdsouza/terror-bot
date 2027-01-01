@@ -1210,6 +1210,7 @@
 ## Sex 01/01/2027
 - **12h17 (rodada das 12h03):** faixa vazia, nenhum item aprovado (6 esperando o ok); aviso mandado ao Vitor.
 - **16h17 (rodada das 16h03):** faixa vazia, nenhum item aprovado (6 esperando o ok); aviso mandado ao Vitor.
+- **20h17 (rodada das 20h03):** faixa vazia, nenhum item aprovado (6 esperando o ok); aviso mandado ao Vitor. Dia sem nenhum ESFR publicado.
 
 ## Sex 01/01/2027 (rodada das ~09h41)
 - **Conexões (fila-esfr testar, run 53140077462):** YouTube conectado com **828 inscritos** (826 ontem: **+2 em ~27 h**, contra +30 e +15 nos dias anteriores). Upload-Post 200. Gemini ESE 200 com TTS.
