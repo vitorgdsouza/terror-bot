@@ -10,7 +10,7 @@ from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 P = Path(__file__).resolve().parent; R = P.parent; SR = 44100; FPS = 24; W, H = 360, 640
 F = json.loads((P / "falas.json").read_text()); V = P / "voz"; TJ = json.loads((V / "tempos.json").read_text()) if (V / "tempos.json").exists() else {}
-PAUSA = dict(n1=.2, n2=.2, n3=.25, n4=.3, n5=.5); RIT = 1.18; FIM = 1.4; LER = 2.25
+PAUSA = dict(n1=.2, n2=.2, n3=.15, n4=.3, n5=.4); RIT = 1.18; FIM = 1.3; LER = 2.2
 FONTES = [P / "cena.c", P / "texturas.py"]
 
 
@@ -50,8 +50,8 @@ for id_, _, txt, _ in F:
     if a is not None and len(p) == len(ws):
         fim = int((p[-1]["f"] / RIT - corte + .3) * SR)
         if fim < len(a): a = a[:fim].copy(); a[-1500:] *= np.linspace(1, 0, 1500)
-    if a is not None and len(p) == len(ws) and w[0] > .6:   # ruído antes da 1ª palavra: corta
-        c0 = w[0] - .25; a = a[int(c0 * SR):].copy(); a[:500] *= np.linspace(0, 1, 500); w = [x - c0 for x in w]
+    if a is not None and len(p) == len(ws) and w[0] > .15:   # silêncio/ruído antes da 1ª palavra: corta
+        c0 = w[0] - .08; a = a[int(c0 * SR):].copy(); a[:500] *= np.linspace(0, 1, 500); w = [x - c0 for x in w]
     if a is not None: a, w = aperta(a, w); d = len(a) / SR
     X[id_] = dict(t=t, d=d, w=list(zip(ws, w)), mudo=a is None); voz.append((t, a)); t += d
     if id_ == "n2": t += LER   # tempo de ler a tábua
@@ -64,11 +64,11 @@ C_TAB0 = pal("n2", "uma") - .1                    # chegando no mourão da tábu
 LE = (E("n2") + .05, E("n2") + LER)               # tempo de ler a tábua (sem legenda)
 C_TAB = LE[0] - .2
 C_PASSA = LE[1]                                   # passando por ele: de costas, virado para o milho
-C_PASSA2 = pal("n3", "virado") - .1               # mais perto: as costas dele, o saco, o chapéu
+C_PES = pal("n3", "para") - .05                  # já passou: olhar nos pés, a lanterna na terra
 C_OLHA = S("n4") - .15                            # adiante, de lado: agora virado para a estrada
-C_OLHA2 = pal("n4", "está") - .1                 # de longe, fechado: a costura virada para você
 C_ANDA = E("n4") + .05                            # olhar no chão, passo apressado
 C_CRUZ = S("n5") + .05                            # a cruz vazia, a camisa no chão
+C_CAMISA = pal("n5", "vazia") - .05                 # a camisa dele, caída no pé da cruz
 C_MILHO = E("n5") + .12                           # o milho atrás de você mexendo contra o vento
 SUSTO = C_MILHO + 1.25                            # você olha para trás
 C_SUSTO = SUSTO - .2                              # o giro (ainda no silêncio)
@@ -93,8 +93,9 @@ def olha(c, alvo):
 def par(t):
     r = lambda k, f: math.sin(t * f + k * 1.7) * .6 + math.sin(t * f * 2.3 + k) * .4
     lua = .62 + .12 * math.sin(t * .7) + .1 * math.sin(t * 1.9 + 1)
-    q = dict(t=t, cx=0, cy=1.6, cz=0, yaw=0, pitch=0, roll=.012 * r(5, .9), fov=1.0, lua=lua, lant=1.0, ang=0, solto=0, ex=-3.5, ez=10, eang=1.5708, incl=.12, mexe=0, mz=9, grao=.05, vento=1)
-    if t >= C_OLHA: q.update(ang=math.pi, incl=.3)
+    q = dict(t=t, cx=0, cy=1.6, cz=0, yaw=0, pitch=0, roll=.012 * r(5, .9), fov=1.0, lua=lua, lant=1.0, ang=0, solto=0, ex=-3.5, ez=10, eang=1.5708, incl=.12, mexe=0, mz=9, grao=.05, vento=1, hy=0)
+    if t >= .5: q["hy"] = -.6 * su((t - .5) / .08); q["incl"] = .12 + .33 * su((t - .5) / .08)   # o tranco: a cabeça já começa a virar
+    if t >= C_OLHA: q.update(ang=math.pi, incl=.3, hy=0)
     if t >= C_ANDA + .3: q["solto"] = 1
     c = shot(t); Pq = lambda cam, alvo, fov: q.update(cx=cam[0], cy=cam[1], cz=cam[2], yaw=olha(cam, alvo)[0] + .01 * r(3, 1.1), pitch=olha(cam, alvo)[1] + .01 * r(4, 1.3), fov=fov)
     anda = lambda amp=.02, f=6: amp * abs(math.sin(t * f))
@@ -108,28 +109,28 @@ def par(t):
         u = su((t - C_TAB) / (C_PASSA - C_TAB)); Pq((mix(.3, .36, u), 1.12, TZ + .02), (1.64, 1.05, TZ), mix(.84, .8, u))
     elif c == "passa":  # passando por ele: de costas para a estrada
         u = (t - C_PASSA) / (C_OLHA - C_PASSA); Pq((.35, 1.6 + anda(), mix(5.6, 6.6, u)), (3.2, 1.75, 7.0), .92)
-    elif c == "passa2":
-        u = su((t - C_PASSA2) / (C_OLHA - C_PASSA2)); Pq((.5, 1.56 + anda(.01), mix(6.55, 6.85, u)), (3.2, 2.05, 7.0), mix(.52, .48, u))
-    elif c == "olha2":  # fechado na cabeça: a costura olhando a estrada
-        u = su((t - C_OLHA2) / (C_ANDA - C_OLHA2)); Pq((.1, 1.6, mix(10.25, 10.35, u)), (3.2, 2.17, 7.0), mix(.2, .17, u)); q["lant"] = 2.6
-    elif c == "olha":   # de lado, lá atrás: virado para a estrada
-        u = su((t - C_OLHA) / (C_ANDA - C_OLHA)); Pq((.1, 1.6, mix(9.9, 10.2, u)), (3.2, 1.85, 7.0), mix(.56, .5, u)); q["lant"] = 2.6
+    elif c == "pes":    # já passou dele: olhar nos pés, a lanterna na terra
+        u = (t - C_PES) / (C_OLHA - C_PES); z = mix(7.6, 8.5, u); Pq((.1 + .02 * math.sin(t * 6), 1.58 + anda(.03, 7), z), (.2, 0, z + .9), 1.0); q["roll"] += .02 * math.sin(t * 7)
+    elif c == "olha2":  # de lado, lá atrás, fechado na cabeça: a costura olhando a estrada
+        u = su((t - C_OLHA) / (C_ANDA - C_OLHA)); Pq((.1, 1.6, mix(10.2, 10.35, u)), (3.2, 2.17, 7.0), mix(.24, .17, u)); q["lant"] = 2.6
     elif c == "anda":   # olhar no chão, passo apressado
         u = (t - C_ANDA) / (C_CRUZ - C_ANDA); z = mix(10.4, 11.3, u); Pq((.05 + .03 * math.sin(t * 9), 1.55 + anda(.035, 9), z), (.15, 0, z + 1.5), 1.05); q["roll"] += .03 * math.sin(t * 9)
     elif c == "cruz":   # de relance: a cruz vazia
-        u = su((t - C_CRUZ) / (C_MILHO - C_CRUZ)); Pq((.05, 1.6 + anda(.01, 8), mix(11.7, 11.9, u)), (3.0, .75, 7.0), mix(.56, .5, u)); q["lant"] = 2.6
+        u = su((t - C_CRUZ) / (C_MILHO - C_CRUZ)); Pq((.3, mix(.8, .74, u), mix(10.35, 10.45, u)), (3.2, 1.6, 7.0), mix(.7, .64, u)); q["lant"] = 1.6   # baixo, contra o céu: a trave vazia recortada pelo luar
+    elif c == "camisa": # fechado: a camisa caída no chão, amarfanhada, a manga torcida
+        u = su((t - C_CAMISA) / (C_MILHO - C_CAMISA)); Pq((.6, 1.9, mix(11.2, 11.1, u)), (2.75, .06, 7.1), mix(.3, .26, u)); q["lant"] = 3.5
     elif c == "milho":  # o milho atrás de você, do lado da estrada, mexendo contra o vento
-        u = su((t - C_MILHO) / (SUSTO - .35 - C_MILHO)); Pq((.3, 1.6, 12.6), (-1.5, 1.15, mix(10.3, 10.9, u)), 1.15); q.update(mexe=1, mz=mix(9.6, 11.6, u), ex=-2.7, ez=mix(9.6, 11.6, u))
+        u = su((t - C_MILHO) / (SUSTO - .35 - C_MILHO)); Pq((.3, 1.6, 12.6), (-1.9, 1.5, mix(10.6, 11.0, u)), 1.1); q.update(lant=2.6, lua=.95); q.update(mexe=1, mz=mix(10.0, 11.5, u), ex=-3.4, ez=mix(10.0, 11.5, u))
     elif c in ("susto", "final"):   # você vira: ele, parado no meio da estrada, a dois passos
         cam = (0, 1.58, 12.5); q.update(ex=BICHO[0], ez=BICHO[2], eang=math.pi / 2, solto=1); s = t - C_SUSTO
-        y0, p0 = olha(cam, (-1.5, 1.15, 10.9)); y1, p1 = olha(cam, (BICHO[0], 1.92, BICHO[2])); y1 -= 2 * math.pi if y1 - y0 > math.pi else 0
+        y0, p0 = olha(cam, (-1.9, 1.5, 11.0)); y1, p1 = olha(cam, (BICHO[0], 1.92, BICHO[2])); y1 -= 2 * math.pi if y1 - y0 > math.pi else 0
         u = su(s / .2); q.update(cx=cam[0], cy=cam[1], cz=cam[2], yaw=mix(y0, y1, u), pitch=mix(p0, p1, u), fov=.92); q["incl"] = .05 + .5 * su((t - SUSTO - .15) / .8)
         if t >= SUSTO: k = t - SUSTO; q["roll"] += .06 * math.sin(k * 41) * math.exp(-k * 3); q["yaw"] += .04 * math.sin(k * 37) * math.exp(-k * 3); q["cz"] += .1 * su(k / .12); q["lant"] = .5 if int(t * 20) % 7 else .25; q["lua"] = .8
     q["_preto"] = t >= PRETO
     return q
 
 
-K = "t cx cy cz yaw pitch roll fov lua lant ang solto ex ez eang incl mexe mz grao vento".split()
+K = "t cx cy cz yaw pitch roll fov lua lant ang solto ex ez eang incl mexe mz grao vento hy".split()
 fn = lambda z, n="ArchivoBlack-Regular.ttf": ImageFont.truetype(str(R.parent / "assets/fontes" / n), z)
 FORTE = {"estrada.", "vazia."}
 
@@ -158,7 +159,7 @@ def legenda(im, t):
         d.text((540, 1600), tx, font=fn(z), fill="#ff4a3d" if any(w.lower() in FORTE for w in ws) else "#f6f1e2", stroke_width=11, stroke_fill="#0a0a0c", anchor="mm"); return
 
 
-CENAS = [("gancho", 0), ("estrada", C_EST), ("tab0", C_TAB0), ("tab", C_TAB), ("passa", C_PASSA), ("passa2", C_PASSA2), ("olha", C_OLHA), ("olha2", C_OLHA2), ("anda", C_ANDA), ("cruz", C_CRUZ), ("milho", C_MILHO), ("susto", C_SUSTO), ("final", PRETO)]
+CENAS = [("gancho", 0), ("estrada", C_EST), ("tab0", C_TAB0), ("tab", C_TAB), ("passa", C_PASSA), ("pes", C_PES), ("olha2", C_OLHA), ("anda", C_ANDA), ("cruz", C_CRUZ), ("camisa", C_CAMISA), ("milho", C_MILHO), ("susto", C_SUSTO), ("final", PRETO)]
 _M = []
 
 
@@ -199,6 +200,7 @@ def som(arq):
     for x in np.arange(C_EST, C_OLHA - .1, .55): poe(fx, terra(), x, .22)
     for x in np.arange(C_OLHA + .1, C_ANDA, .6): poe(fx, terra(), x, .16)
     poe(fx, e("ranger", .7) * .5, C_OLHA + .1, .07)   # a madeira da cruz rangendo
+    poe(fx, e("ranger", .25) * .6, .5, .12); poe(fx, e("estalo") * .5, .5, .1)   # o tranco da cabeça no gancho
     for x in np.arange(C_ANDA, C_MILHO + .15, .36): poe(fx, terra(), x, .3)
     poe(fx, folhas(SUSTO - C_MILHO, .9), C_MILHO, .12); poe(fx, mexendo(SUSTO - .4 - C_MILHO), C_MILHO + .05, .45)
     cala = np.ones(N); i0, i1 = int((SUSTO - .4) * SR), int((SUSTO - .03) * SR); cala[i0:i1] = 0; cala = np.convolve(cala, np.ones(441) / 441, "same"); fx *= cala; mu *= cala; amb *= cala
