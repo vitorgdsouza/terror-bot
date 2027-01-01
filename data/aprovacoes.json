@@ -1,5 +1,5 @@
 {
- "proximo": 132,
+ "proximo": 133,
  "itens": [
   {
    "id": 1,
@@ -2096,6 +2096,22 @@
    "motivo": "",
    "criado": "2027-01-01 11:52",
    "decidido": "2027-01-01 12:05"
+  },
+  {
+   "id": 132,
+   "tipo": "video",
+   "agente": "Publicador",
+   "titulo": "O parquinho: não sente no outro",
+   "arquivo": "terror3d/parquinho/roteiro.json",
+   "run_id": "53134715723",
+   "resumo": "O parquinho (isca 3D própria, 20,0 s, praça com neblina, fora de prédio). Revisor (subagente, olhos de fora): PASSOU na refação 2 (cartela coerente com 'sua vez', puxão animado, plano do alto de frente, pergunta com tempo de leitura). Placa: se o balanço estiver mexendo sozinho, não segure, não sente no outro; o outro começa junto, os dois param no alto, pezinhos na areia, o assento é puxado para trás por ninguém e vem na lente. Cartela ELE GUARDOU O SEU LUGAR / VOCÊ SENTARIA NO OUTRO?. Voz Enceladus, notas 1,0. Ressalvas: as pegadas repetem a ideia da piscina (sáb 18h47, 17 h antes); sussurro 'sua vez' é o narrador filtrado; pergunta final ~0,75 s; névoa de sódio com cara de anoitecer, correntes parecem contas, sombras duras; MP4 não ouvido (proxy).",
+   "titulo_youtube": "O balanço da praça ia e voltava sem vento nenhum... aí o outro começou 😶 #shorts",
+   "legenda": "Atalho pela praça, de madrugada. Na grade do parquinho, alguém escreveu à mão embaixo da placa: se o balanço estiver mexendo sozinho, não segure. Não sente no outro. 😶\n\nSem vento nenhum, o balanço ia e voltava. Aí o outro começou.\n\nVocê sentaria no outro? 👇\n\nAnimação 3D original do Você Escaparia?. Voz criada com inteligência artificial. #terror #parquinho #balanco #analoghorror #voceescaparia #animacao3d #shorts",
+   "tipo_video": "isca",
+   "status": "pendente",
+   "motivo": "",
+   "criado": "2027-01-01 12:07",
+   "decidido": ""
   }
  ]
 }
