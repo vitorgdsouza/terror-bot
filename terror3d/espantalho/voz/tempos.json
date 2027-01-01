@@ -145,5 +145,38 @@
     "f": 10.34
    }
   ]
+ },
+ "n5": {
+  "personagem": "narrador",
+  "texto": "E a cruz ficou vazia.",
+  "ouvido": "E a cruz ficou vazia.",
+  "nota": 1.0,
+  "palavras": [
+   {
+    "t": "E",
+    "i": 0.0,
+    "f": 0.44
+   },
+   {
+    "t": "a",
+    "i": 0.44,
+    "f": 0.6
+   },
+   {
+    "t": "cruz",
+    "i": 0.6,
+    "f": 1.22
+   },
+   {
+    "t": "ficou",
+    "i": 1.22,
+    "f": 1.74
+   },
+   {
+    "t": "vazia.",
+    "i": 1.74,
+    "f": 2.46
+   }
+  ]
  }
 }
