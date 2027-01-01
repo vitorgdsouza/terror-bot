@@ -11,9 +11,9 @@ from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 P = Path(__file__).resolve().parent; R = P.parent; SR = 44100; FPS = 24; W, H = 360, 640
 F = json.loads((P / "falas.json").read_text()); V = P / "voz"; TJ = json.loads((V / "tempos.json").read_text()) if (V / "tempos.json").exists() else {}
-PAUSA = dict(n1=.25, n2=.2, n3=.2, n4=.25, n5=.5); RIT = 1.03; FIM = 1.5
+PAUSA = dict(n1=.25, n2=.2, n3=.2, n4=.25, n5=.4); RIT = 1.03; FIM = 1.1
 FONTES = [P / "cena.c", P / "texturas.py"]
-FILTRO = dict(n6="aresample=44100,asetrate=56000,aresample=44100,atempo=0.86")   # o sussurro: mais agudo, quase de criança
+FILTRO = dict(n6="aresample=44100,asetrate=49500,aresample=44100,atempo=0.92,highpass=f=250,lowpass=f=3200")   # o sussurro: um pouco mais agudo e abafado
 
 
 def ler(arq, fx=""):
@@ -108,6 +108,7 @@ def olha(c, alvo):
 
 AMP = lambda t: .72 + .42 * su(t / PARA)           # cada vez mais alto
 A_TOPO = AMP(PARA)
+_s = C_SUSTO - CAI; R0 = A_TOPO * math.cos(OM * 1.15 * _s) * math.exp(-_s * 2.6) * .97
 
 
 def balancos(t):
@@ -118,7 +119,7 @@ def balancos(t):
         k = .004 * math.sin(t * 43); return A_TOPO + k, A_TOPO - k
     s = t - CAI; c = A_TOPO * math.cos(OM * 1.15 * s) * math.exp(-s * 2.6); l = c; r = c * .97
     if t >= C_SUSTO:   # o da direita, puxado para trás por ninguém; depois vem direto em você e para no ar
-        if t < VEM: r = -.95 + .01 * math.sin(t * 31)
+        if t < VEM: u = su((t - C_SUSTO) / .5); r = mix(R0, -.95, u) + .03 * u * math.sin(t * 29)   # puxado para trás, e segura tremendo
         else: u = cl((t - VEM) / .3); r = -.95 + 1.46 * u * u
         if t >= SUSTO: s2 = t - SUSTO; r = .51 + .05 * math.sin(s2 * 38) * math.exp(-s2 * 5)
     return l, r
@@ -158,14 +159,15 @@ def par(t):
     elif c == "convite":  # de frente para o da direita: ele vem até você, vazio, no mesmo ritmo
         u = su((t - C_CONVITE) / (C_PARA - C_CONVITE)); Pq((.62, 1.2, mix(.4, .5, u)), (.55, 1.0, 3.0), mix(.9, .85, u))
     elif c == "para":     # os dois param juntos, no alto
-        u = su((t - C_PARA) / (C_ALTO - C_PARA)); Pq((-.05, 1.45, mix(-.35, -.25, u)), (0, 1.45, 2.4), mix(1.08, 1.02, u))
-    elif c == "alto":     # de baixo: parados no ar... e caem
-        u = su((t - C_ALTO) / (C_AREIA - C_ALTO)); Pq((.05, .55, mix(.55, .6, u)), (0, 1.55, 1.5), mix(1.2, 1.15, u))
+        u = su((t - C_PARA) / (C_ALTO - C_PARA)); Pq((-.05, 1.45, mix(-.35, -.25, u)), (0, 1.8, 2.4), mix(1.04, 1.0, u))
+    elif c == "alto":     # de frente, na altura do peito: o da direita parado no ar, as correntes esticadas até a trave... e caem
+        u = su((t - C_ALTO) / (C_AREIA - C_ALTO)); Pq((.6, 1.62, mix(.5, .62, u)), (.5, 1.62, 2.2), mix(1.05, 1.0, u))
         if t > CAI: s = t - CAI; q["roll"] += .03 * math.sin(s * 30) * math.exp(-s * 4)
     elif c == "areia":    # a areia: marquinhas de pé descalço vindo na sua direção
         u = su((t - C_AREIA) / (C_SUSTO - C_AREIA)); Pq((.62, 1.0, mix(.9, 1.0, u)), (.55, .0, mix(2.2, 2.0, u)), mix(.95, .9, u))
-    elif c in ("susto", "final"):   # de frente para ele: puxado para trás, e vem direto na lente
-        Pq((.55, .88, 1.32), (.55, mix(1.05, .68, su((t - VEM) / .3)), mix(3.0, 2.12, su((t - VEM) / .3))), .98)
+    elif c in ("susto", "final"):   # de frente para ele, um pouco de lado: puxado para trás, e vem direto na lente
+        w = su((t - VEM) / .3); sy, sz = PY_ - LC_ * math.cos(rr), PZ_ - LC_ * math.sin(rr)
+        Pq((mix(.85, .58, w), .88, 1.32), (mix(.55, .55, w), mix(mix(1.15, sy, .5), .68, w), mix(mix(3.0, sz, .5), 2.12, w)), .98)
         if t >= SUSTO: s = t - SUSTO; q["roll"] += .08 * math.sin(s * 47) * math.exp(-s * 3); q["yaw"] += .05 * math.sin(s * 39) * math.exp(-s * 3); q["cz"] -= .06 * su(s / .1); q["cy"] -= .04 * su(s / .1)
     q["_preto"] = t >= PRETO
     return q
@@ -180,7 +182,7 @@ def legenda(im, t):
     d = ImageDraw.Draw(im)
     if t >= PRETO + .3:
         b = bate(t, CARTA); dx, dy = int(12 * b), int(8 * bate(t + .013, CARTA))
-        for tx, y, z, c in (("ELE QUER", 840, 140, "#f3efe2"), ("QUE VOCÊ EMPURRE", 1000, 84, "#e3352c")): d.text((540 + dx, y + dy), tx, font=fn(z), fill=c, anchor="mm")
+        for tx, y, z, c in (("ELE GUARDOU", 840, 120, "#f3efe2"), ("O SEU LUGAR", 1000, 120, "#e3352c")): d.text((540 + dx, y + dy), tx, font=fn(z), fill=c, anchor="mm")
         if t >= PRETO + .7:
             for tx, y in (("VOCÊ SENTARIA", 1230), ("NO OUTRO?", 1330)): d.text((540, y), tx, font=fn(80), fill="#f3efe2", anchor="mm")
         return
@@ -245,7 +247,7 @@ def som(arq):
     poe(fx, clique(1300), PARA, .6); poe(fx, elos() * .6, PARA + .01, .35)   # param no ar: o clique seco e as correntes esticando
     poe(fx, e("sopro", .7) * np.linspace(0, 1, int(.7 * SR)), CAI - .1, .25); poe(fx, elos(), CAI + .22, .55); poe(fx, e("baque", 70) * .4, CAI + .22, .3)   # e caem
     for k, a in enumerate(PE): poe(fx, areia(), a, .22 + .02 * k)
-    poe(fx, e("ranger", .9) * .5, C_SUSTO - .02, .2)   # puxado para trás, rangendo
+    poe(fx, e("ranger", .6), C_SUSTO + .02, .3)   # puxado para trás, rangendo
     cala = np.ones(N); i0, i1 = int((SUSTO - .37) * SR), int((SUSTO - .02) * SR); cala[i0:i1] = 0; cala = np.convolve(cala, np.ones(441) / 441, "same"); fx *= cala; mu *= cala; amb *= cala
     poe(fx, e("baque", 44), SUSTO, 1.4); poe(fx, elos(), SUSTO, 1.2); poe(fx, e("estalo"), SUSTO + .01, .9); poe(fx, e("agudo", .4) * .5, SUSTO + .02, .35); poe(fx, e("grito", PRETO - SUSTO + .1), SUSTO + .03, 1.15)
     poe(mu, e("drone", FIM + .2, 33), PRETO, .05); poe(fx, e("pulso"), PRETO + .4, .5); [poe(fx, nor(rui(.12, 1500, 8000)), c, .55) for c in CARTA]
