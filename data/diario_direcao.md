@@ -1944,3 +1944,10 @@
   2. Variar o molde: uma sem aviso escrito.
   3. Fixar um comentário com a pergunta em cada 3D novo.
   4. Ler os primeiros números do orelhão e da escada.
+
+## 01/01 (10h53): rodada de produção (Revisor + Publicador)
+- **Revisor:** nenhum render novo de terror desde a rodada das 07h23. `terror3d-render.yml`: o último é o run 53135338444 (A barraca, nº 133, já na fila). `refazer-video.yml`: só o run 53140690913 do outro canal (ESFR 120), em andamento; não mexi. Os "renderizado" do registro já têm vídeo na fila ou postado, menos o nº 121 (Gata do quintal, reprovado em 27/12). O nº 29 (longo) segue "renderizando" só no registro, sem run.
+- **Vetos do Vitor:** nenhum (nada com status "refazer").
+- **Publicador:** nada novo passou, nada entrou na fila. **Fila (6 itens, 3 iscas + 3 principais):** Orelhão (hoje 11h47), Escada (hoje 18h47), Espantalho (sáb 11h47), Piscina (sáb 18h47), Parquinho (dom 11h47), Barraca (dom 18h47). **Nenhuma faixa vazia até dom 03/01.** Nenhum roteiro "pendente" ou "aprovado" sem render, então não disparei nada.
+- **Mesa do Gerente:** sem mudança (nada entrou na fila). **Telegram:** sem aviso (nenhum problema do terror).
+- **Para a rodada das 15h53 / 07h23 de amanhã:** segue o plano da manhã (seg 04/01: isca + história fora dos temas dos últimos 7 dias, uma sem aviso escrito; ler os primeiros números do orelhão e da escada).
