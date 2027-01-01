@@ -1,5 +1,5 @@
 {
- "proximo": 130,
+ "proximo": 131,
  "itens": [
   {
    "id": 1,
@@ -2064,6 +2064,22 @@
    "motivo": "",
    "criado": "2026-12-31 12:03",
    "decidido": "2026-12-31 12:04"
+  },
+  {
+   "id": 130,
+   "tipo": "video",
+   "agente": "Publicador",
+   "titulo": "O orelhão da esquina: não atenda",
+   "arquivo": "terror3d/orelhao/roteiro.json",
+   "run_id": "53128868459",
+   "resumo": "O orelhão (isca 3D própria, 18,3 s, rua, fora de prédio). Revisor (subagente, olhos de fora): PASSOU na refação 1 (o S do papel, o fone escondido pelo pé e a grade 'de desenho' corrigidos). Aviso: se ele tocar, não atenda, não fale nada perto dele; ele para, o fone sai do gancho sozinho e respira; susto: a grade do fone na lente. Cartela AGORA ELE ESCUTA VOCÊ / VOCÊ FICARIA EM SILÊNCIO?. Voz Enceladus, notas 1,0 (n2 0,96). Ressalvas: leve moiré no fio, calçada serrilhada de perto, prédios do fundo simples, molde de aviso igual ao da lavanderia (lugar e regra outros); MP4 não ouvido (proxy), som conferido no render local.",
+   "titulo_youtube": "Todo orelhão tem um aviso desse colado. Agora eu sei por quê ☎️ #shorts",
+   "legenda": "Quase 4h da manhã, voltando a pé. No orelhão da esquina, um papel colado: se ele tocar, não atenda. Não fale nada perto dele. ☎️\n\nEle tocou. Você não atendeu. Aí o fone saiu do gancho sozinho... e dava pra ouvir alguém respirando do outro lado.\n\nVocê ficaria em silêncio? 👇\n\nAnimação 3D original do Você Escaparia?. Voz criada com inteligência artificial. #terror #orelhao #analoghorror #voceescaparia #animacao3d #shorts",
+   "tipo_video": "isca",
+   "status": "pendente",
+   "motivo": "",
+   "criado": "2027-01-01 11:50",
+   "decidido": ""
   }
  ]
 }
