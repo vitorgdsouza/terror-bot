@@ -154,7 +154,7 @@ def par(t):
     elif c == "nao":    # você não fecha os olhos: a fresta abrindo
         u = su((t - C_NAO) / (SUSTO - C_NAO)); olha((mix(-.08, .0, u), mix(.5, .44, u), mix(.1, .42, u)), (.02, .33, TL), mix(1.0, .9, u))
     elif c == "susto":  # de perto: os dedos contornam a borda da lona; lá no escuro, o brilho
-        s = t - SUSTO; u = su(s / .2); o = (-.03, .46, TL - .32 - .03 * u); olha(o, (.035, .42, TL), mix(1.1, 1.04, u), .004, .005)
+        s = t - SUSTO; u = su(s / .2); o = (-.0, .44, TL - .27 - .025 * u); olha(o, (.07, .38, TL), mix(.92, .86, u), .004, .005)
         q.update(dedos=su(s / .3), olho=0 if .62 < s < .7 else 1, lamp=1.15); q["roll"] += .04 * math.sin(s * 41) * math.exp(-s * 4); q["yaw"] += .015 * math.sin(s * 53) * math.exp(-s * 5)
     q["_preto"] = t >= PRETO
     return q

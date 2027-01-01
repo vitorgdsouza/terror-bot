@@ -82,7 +82,7 @@ static const float YY[4]={.0f,.03f,.062f,.092f},LL[4]={.7f,1.f,.9f,.58f},AN[4]={
 static void dedo(int k,V*B,V*J1,V*J2,V*T){float ent=ss(0,1,q.dedos);float y=.285f+YY[k];float hw=q.gap*powf(cl(1-y/q.zip,0,1),.75f);float L=LL[k],an=AN[k];
  float dr=.0018f*sinf(q.t*6+k*1.9f);float rec=.05f*(1-ent);
  *B=v(hw-.034f-.006f*L,y-.006f*an,TL+.034f+rec);*J1=v(hw-.011f,y+.004f*an,TL-.012f*L+rec);
- V J2d=v(hw+.016f,y+.018f*an,TL-.0165f),Td=v(hw+.016f+.034f*L,y+.042f*an-.009f+dr,TL-.0115f);
+ float ang=-.35f+.55f*an;V J2d=v(hw+.017f,y+.014f*an,TL-.0165f),Td=add(J2d,v(.036f*L*cosf(ang),.036f*L*sinf(ang)+dr,.0055f));
  V J2s=add(*J1,v(-.004f,.004f*an,-.028f)),Ts=add(J2s,v(-.004f,.006f*an,-.03f));
  *J2=add(J2s,mul(sub(J2d,J2s),ent));*T=add(Ts,mul(sub(Td,Ts),ent));}
 static float mao0(V p);
@@ -90,22 +90,22 @@ static float mao(V p){return mao0(p);}
 static float mao0(V p){V C=v(.08f,.33f,TL);ponta=0;junta=0;if(len(sub(p,C))>.45f)return len(sub(p,C))-.35f;
  float d=1e9,tp=1e9,tj=1e9;V Bm=v(0,0,0);
  for(int k=0;k<4;k++){V B,J1,J2,T;dedo(k,&B,&J1,&J2,&T);float L=LL[k]*.15f+.85f;Bm=add(Bm,B);
-  float f=rcone(p,B,J1,.0064f*L,.0054f*L);f=mn(f,rcone(p,J1,J2,.0054f*L,.0046f*L));f=mn(f,rcone(p,J2,T,.0045f*L,.0019f));
+  float f=rcone(p,B,J1,.0064f*L,.0054f*L);f=mn(f,rcone(p,J1,J2,.0054f*L,.0046f*L));f=mn(f,rcone(p,J2,T,.0047f*L,.0013f));
   f=smin(f,len(sub(p,B))-.0076f*L,.004f);f=smin(f,len(sub(p,J1))-.0064f*L,.0025f);f=smin(f,len(sub(p,J2))-.0054f*L,.0022f);
   d=smin(d,f,.003f);tp=mn(tp,len(sub(p,T)));tj=mn(tj,mn(len(sub(p,J1)),len(sub(p,J2))));}
  ponta=ss(.014f,.002f,tp);junta=ss(.008f,.004f,tj);Bm=mul(Bm,.25f);
  // a mão atrás dos nós dos dedos, fina, e o pulso sumindo no escuro
- V pc=sub(p,add(Bm,v(-.006f,.0f,.036f)));d=smin(d,rbox(pc,v(.011f,.054f,.036f),.01f),.012f);
+ V pc=sub(p,add(Bm,v(-.008f,.0f,.04f)));d=smin(d,(len(v(pc.x/.016f,pc.y/.058f,pc.z/.04f))-1)*.016f,.014f);
  d=smin(d,rcone(p,add(Bm,v(-.01f,-.02f,.065f)),add(Bm,v(-.05f,-.16f,.3f)),.02f,.028f),.02f);
  return d;}
 static float dente_lona(float x,float y){   // a lona da borda afunda sob as pontas dos dedos
  if(q.dedos<=0)return 0;float dm=1e9;
  for(int k=0;k<4;k++){V B,J1,J2,T;dedo(k,&B,&J1,&J2,&T);float pa=x-J2.x,pb=y-J2.y,ba=T.x-J2.x,bb=T.y-J2.y,h=cl((pa*ba+pb*bb)/(ba*ba+bb*bb),0,1);dm=mn(dm,sqrtf((pa-ba*h)*(pa-ba*h)+(pb-bb*h)*(pb-bb*h)));}
- return .007f*ss(0,1,q.dedos)*ss(.02f,.0f,dm);}
+ return .011f*ss(0,1,q.dedos)*ss(.024f,.0f,dm);}
 static float cria(V p,int*m){   // a massa escura lá fora e os dois brilhos úmidos, na altura dos olhos
- float d=1e9,e;V h=sub(p,v(-.005f,.45f,TL+.4f));e=(len(v(h.x/.11f,h.y/.15f,h.z/.1f))-1)*.1f;if(e<d){d=e;*m=M_ESCURO;}
+ float d=1e9,e;V h=sub(p,v(.02f,.45f,TL+.4f));e=(len(v(h.x/.11f,h.y/.15f,h.z/.1f))-1)*.1f;if(e<d){d=e;*m=M_ESCURO;}
  float ox=.006f*sinf(q.t*1.7f);
- for(int k=0;k<2;k++){V c=v(-.036f+k*.062f+ox,.5f+k*.004f,TL+.293f);V r=sub(p,c);float w=1+.35f*(ns(r.x*300+k*9,r.y*300)-.5f);e=(len(v(r.x/.013f,r.y/(.0085f*w),r.z/.011f))-1)*.0085f;if(e<d){d=e;*m=M_BRILHO;}}
+ for(int k=0;k<2;k++){V c=v(-.01f+k*.062f+ox,.5f+k*.004f,TL+.293f);V r=sub(p,c);float w=1+.35f*(ns(r.x*300+k*9,r.y*300)-.5f);e=(len(v(r.x/.013f,r.y/(.0085f*w),r.z/.011f))-1)*.0085f;if(e<d){d=e;*m=M_BRILHO;}}
  return d;}
 static float mapa(V p,int*m){float d=p.y;*m=(fabsf(p.x)<TW&&fabsf(p.z)<TL)?M_CHAO:M_FORA;float e;
  {int k;float c=lona(p,&k);if(c<d){d=c;*m=k;}}
@@ -150,7 +150,7 @@ static V cor(V p,V n,int m,V*emi,float*esp){*emi=v(0,0,0);*esp=0;switch(m){
   if(ponta>.55f&&n.z<-.25f){*esp=1.6f;return v(.05f,.045f,.04f);}   // a unha escura
   return v(.15f*s*pt,.155f*s*pt,.145f*s*pt*(1-.08f*mt));}
  case M_ESCURO:*esp=.12f;return v(.008f,.009f,.01f);
- case M_BRILHO:{*esp=5;float w=ss(.15f,.75f,n.y-n.z*.3f+.45f*(ns(p.x*400,p.y*400)-.5f));*emi=mul(v(.55f,.5f,.44f),w*q.olho*.7f);return v(.02f,.0f,.0f);}
+ case M_BRILHO:{*esp=0;float w=ss(.93f,.985f,dot(n,nor(v(.35f,.55f,-.76f)))+.03f*(ns(p.x*500,p.y*500)-.5f));float ir=ss(.55f,.85f,-n.z);*emi=mul(v(.6f,.58f,.52f),w*q.olho*.9f);(void)ir;return v(.0f,.0f,.0f);}
  }return v(.3f,.3f,.3f);}
 static V cena(V o,V d,V F){int m;float t=marcha(o,d,9.f,&m);V fundo=v(.002f,.003f,.006f);if(!m)return fundo;V p=add(o,mul(d,t));V n=normal(p);if(dot(n,d)>0&&(m==M_LONA||m==M_PORTA))n=mul(n,-1);
  V e;float es;V a=cor(p,n,m,&e,&es);int k;float ao=.45f+.55f*cl(mapa(add(p,mul(n,.05f)),&k)/.05f,0,1);
@@ -161,10 +161,10 @@ static V cena(V o,V d,V F){int m;float t=marcha(o,d,9.f,&m);V fundo=v(.002f,.003
  // o luar que atravessa a lona: um azul fraco de todo lado (lá fora é mais escuro)
  float inside=(fabsf(p.x)<TW&&fabsf(p.z)<TL+.01f)?1:(m==M_ESCURO||m==M_BRILHO?0:.35f);c=add(c,mul(v(.025f,.03f,.05f),q.lua*inside*(.55f+.45f*mx(n.y,0))));
  if(m==M_PORTA&&q.dedos>0){float dm=mao(p);c=mul(c,.3f+.7f*ss(.0f,.03f,dm));}
- c=v(c.x*a.x,c.y*a.y,c.z*a.z);if(m==M_BRILHO)c=add(c,add(mul(v(1,.92f,.8f),sp*at*1.6f),v(.05f*q.olho,.012f*q.olho,.008f*q.olho)));c=add(mul(c,ao),e);
- if(m==M_PELE){float rim=ss(.0f,.5f,fabsf(dot(n,d)));c=mul(c,.3f+.7f*rim);}
+ c=v(c.x*a.x,c.y*a.y,c.z*a.z);c=add(mul(c,ao),e);
+ if(m==M_PELE){float rim=ss(.0f,.5f,fabsf(dot(n,d)));c=mul(c,(.3f+.7f*rim)*(.1f+.9f*ss(TL-.004f,TL-.014f,p.z)));}
  float fog=p.z>TL?expf(-(p.z-TL)*(m==M_PELE?14.f:2.2f)):1;c=add(mul(c,fog),mul(fundo,1-fog));
- if(q.olho>0){for(int k=0;k<2;k++){V E=v(-.036f+k*.062f+.006f*sinf(q.t*1.7f),.5f+k*.004f,TL+.293f);V oe=sub(E,o);float te=dot(oe,d);if(te>0&&te<t+.02f){V pe=sub(oe,mul(d,te));float dd=len(pe);c=add(c,mul(v(.5f,.1f,.06f),q.olho*.08f*expf(-dd*dd/(.022f*.022f))));}}}
+ if(q.olho>0){for(int k=0;k<2;k++){V E=v(-.01f+k*.062f+.006f*sinf(q.t*1.7f),.5f+k*.004f,TL+.293f);V oe=sub(E,o);float te=dot(oe,d);if(te>0&&te<t+.02f){V pe=sub(oe,mul(d,te));float dd=len(pe);c=add(c,mul(v(.5f,.1f,.06f),q.olho*.035f*expf(-dd*dd/(.02f*.02f))));}}}
  return c;}
 int main(int c,char**a){int W=atoi(a[1]),H=atoi(a[2]);FILE*f=fopen(a[3],"rb");if(f){if(fread(tx,1,sizeof tx,f)){}fclose(f);}unsigned char*b=malloc(W*H*3);float x[NP];
  for(;;){for(int i=0;i<NP;i++)if(scanf("%f",x+i)!=1)return 0;memcpy(&q,x,sizeof q);
