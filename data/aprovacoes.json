@@ -1,5 +1,5 @@
 {
- "proximo": 131,
+ "proximo": 132,
  "itens": [
   {
    "id": 1,
@@ -2080,6 +2080,22 @@
    "motivo": "",
    "criado": "2027-01-01 11:50",
    "decidido": "2027-01-01 11:51"
+  },
+  {
+   "id": 131,
+   "tipo": "video",
+   "agente": "Publicador",
+   "titulo": "O espantalho: não olhe pra ele",
+   "arquivo": "terror3d/espantalho/roteiro.json",
+   "run_id": "53131278423",
+   "resumo": "O espantalho (isca 3D própria, 19,9 s, roça, fora de prédio). Revisor (subagente, olhos de fora): PASSOU na refação 1 (criatura de palha, milho, cruz vazia contra o céu, repetição de planos e gancho corrigidos). Tábua: se o espantalho estiver virado pra estrada, não olhe pra ele, continue andando; ele vira, a cruz fica vazia, o milho mexe contra o vento; susto: ele parado na estrada atrás de você. Cartela ELE SAIU DA CRUZ / VOCÊ OLHARIA PRA TRÁS?. Voz Enceladus, notas 1,0. Ressalvas: camisa caída com silhueta de pelúcia (~1 s), palha um pouco lisa, folhas do milho parecem gravetos, close da costura 3,0 s, espantalho em 4 planos; MP4 não ouvido (proxy).",
+   "titulo_youtube": "Voltando do sítio à noite, tem uma regra sobre o espantalho. Eu quebrei 🌽 #shorts",
+   "legenda": "Estrada de terra, voltando do sítio. Na cerca, alguém pintou numa tábua: se o espantalho estiver virado pra estrada, não olhe pra ele. Continue andando. 🌽\n\nQuando eu passei, ele estava virado pro milho. Um pouco depois, não estava mais. Você olharia pra trás? 👇\n\nAnimação 3D original do Você Escaparia?. Voz criada com inteligência artificial. #terror #espantalho #roça #voceescaparia #animacao3d #shorts",
+   "tipo_video": "isca",
+   "status": "pendente",
+   "motivo": "",
+   "criado": "2027-01-01 11:52",
+   "decidido": ""
   }
  ]
 }
