@@ -254,7 +254,7 @@
   },
   {
    "narracao": "Suricato sem plano é poste peludo.",
-   "plano": "cerco",
+   "plano": "poster",
    "atua": "susto",
    "placar": true,
    "destaque": [
@@ -295,7 +295,7 @@
   },
   {
    "narracao": "O plano mais curtido vira a parte 2.",
-   "plano": "frente_a_frente",
+   "plano": "heroi_frente",
    "placar": true,
    "destaque": [
     "curtido",
@@ -305,7 +305,11 @@
     "t": "O SEU PLANO AQUI",
     "quando": 0,
     "parte": "parte"
-   }
+   },
+   "atua": "brava",
+   "afasta": 2.0,
+   "alvo": 0.85,
+   "leg_y": 1600
   },
   {
    "narracao": "Aí o Juca sentiu cócegas. Um escorpiãozinho branco! Filhote nasce branco e nem ferroa. E acha que o Juca é a mãe! Adota ou devolve?",
