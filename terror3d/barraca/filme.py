@@ -70,6 +70,7 @@ C_CARTAO = LE[0] - .35
 C_PAREDE = S("n3") - .1                          # a lona da esquerda: "lá fora"
 CHAMA = E("n3") + .1                             # o chamado abafado, do lado de fora
 C_CHAMA = CHAMA - .05
+C_SOMBRA = S("n3") + (CHAMA - S("n3")) * .45   # a lanterna acha o ponto: uma silhueta passa por fora da lona
 C_SACO2 = S("n4") - .1                           # a cabeceira do saco dele
 C_RESP = S("n5") - .1                            # você se inclina para a porta e responde
 PASSOS0 = E("n5") + .35
@@ -109,7 +110,7 @@ def shot(t):
 
 def par(t):
     r = lambda k, f: math.sin(t * f + k * 1.7) * .6 + math.sin(t * f * 2.3 + k) * .4
-    q = dict(t=t, cx=OLHO[0], cy=OLHO[1], cz=OLHO[2], yaw=0, pitch=0, roll=.012 * r(5, .9), fov=1.1, lamp=1 + .05 * math.sin(t * 7.3), lua=1, tre=0, zip=0, gap=0, rz=0, ra=0, mao=0, lift=0, dedos=0, olho=0, sac=0, bojo=0, grao=.05)
+    q = dict(t=t, cx=OLHO[0], cy=OLHO[1], cz=OLHO[2], yaw=0, pitch=0, roll=.012 * r(5, .9), fov=1.1, lamp=1 + .05 * math.sin(t * 7.3), lua=1, tre=0, zip=0, gap=0, rz=0, ra=0, mao=0, lift=0, dedos=0, olho=0, sac=0, bojo=0, sil=-9, grao=.05)
     z, g = zip_(t); q.update(zip=z, gap=g)
     resp = lambda: .006 * math.sin(t * 2.6)   # a respiração de quem está sentado
     def olha(o, a, fov, dy=.008, dx=.01):
@@ -129,7 +130,9 @@ def par(t):
     elif c == "cartao":  # o cartão, de perto: tempo de ler
         u = su((t - C_CARTAO) / (LE[1] - C_CARTAO)); olha((-.3, .365, TL - mix(.33, .3, u)), (-.3, .36, TL), 1.0, .003, .004)
     elif c == "parede": # procurando o som: a lanterna corre a lona da esquerda até a porta
-        u = su((t - C_PAREDE) / (C_CHAMA - C_PAREDE)); a = mix(-2.5, -.25, u); olha(OLHO, (OLHO[0] + math.sin(a), .2, OLHO[2] + math.cos(a)), 1.25)
+        u = su((t - C_PAREDE) / (C_CHAMA - C_PAREDE)); a = mix(-2.5, -1.2, u); olha(OLHO, (OLHO[0] + math.sin(a), .25, OLHO[2] + math.cos(a)), 1.25); q["lamp"] = 1.5
+    elif c == "sombra": # a lona da esquerda, com a lanterna: do lado de fora, uma silhueta passa devagar tapando o luar
+        u = su((t - C_SOMBRA) / (C_CHAMA - C_SOMBRA)); olha((-.15, .5, -.5), (-.6, .62, mix(-.1, .05, u)), mix(1.25, 1.15, u)); q.update(lua=4.5, lamp=.4, sil=mix(-.55, .45, (t - C_SOMBRA) / (C_CHAMA - C_SOMBRA + .2)))
     elif c == "chama":  # o chamado vem de trás da porta: a lona da porta estufa para dentro, bem devagar
         u = su((t - C_CHAMA) / (C_SACO2 - C_CHAMA)); olha((-.42, .45, mix(.45, .55, u)), (.07, .42, TL), mix(.85, .78, u)); q["bojo"] = su((t - C_CHAMA) / .8) * .8
     elif c == "saco2":  # a cabeceira do saco dele: a voz é a dele
@@ -147,17 +150,17 @@ def par(t):
     elif c == "ziper2": # de lado e mais perto: a fresta preta subindo
         u = su((t - C_ZIPER2) / (C_REGRA - C_ZIPER2)); olha((-.2, .22, TL - mix(.34, .3, u)), (.01, mix(.2, .26, u), TL), mix(.8, .74, u))
     elif c == "regra":  # o cartão: a regra 3
-        u = su((t - C_REGRA) / (C_NAO - C_REGRA)); olha((-.3, .31, TL - .3), (-.3, .3, TL), mix(.86, .8, u), .008, .01)
+        u = su((t - C_REGRA) / (C_NAO - C_REGRA)); olha((-.3, .345, TL - .36), (-.3, .355, TL), mix(.92, .87, u), .008, .01)
     elif c == "nao":    # você não fecha os olhos: a fresta abrindo
         u = su((t - C_NAO) / (SUSTO - C_NAO)); olha((mix(-.08, .0, u), mix(.5, .44, u), mix(.1, .42, u)), (.02, .33, TL), mix(1.0, .9, u))
     elif c == "susto":  # de perto: os dedos contornam a borda da lona; lá no escuro, o brilho
-        s = t - SUSTO; u = su(s / .2); o = (.06, .5, TL - .34 - .04 * u); olha(o, (.1, .38, TL), mix(1.0, .94, u), .004, .005)
-        q.update(dedos=su(s / .22), olho=1, lamp=1.15); q["roll"] += .04 * math.sin(s * 41) * math.exp(-s * 4); q["yaw"] += .015 * math.sin(s * 53) * math.exp(-s * 5)
+        s = t - SUSTO; u = su(s / .2); o = (-.03, .46, TL - .32 - .03 * u); olha(o, (.035, .42, TL), mix(1.1, 1.04, u), .004, .005)
+        q.update(dedos=su(s / .3), olho=0 if .62 < s < .7 else 1, lamp=1.15); q["roll"] += .04 * math.sin(s * 41) * math.exp(-s * 4); q["yaw"] += .015 * math.sin(s * 53) * math.exp(-s * 5)
     q["_preto"] = t >= PRETO
     return q
 
 
-K = "t cx cy cz yaw pitch roll fov lamp lua tre zip gap rz ra mao lift dedos olho sac bojo grao".split()
+K = "t cx cy cz yaw pitch roll fov lamp lua tre zip gap rz ra mao lift dedos olho sac bojo sil grao".split()
 fn = lambda z, n="ArchivoBlack-Regular.ttf": ImageFont.truetype(str(R.parent / "assets/fontes" / n), z)
 FORTE = {"hora.", "nome.", "dele.", "aqui.", "lona.", "estalam.", "sozinho.", "olhos.", "fecha."}
 
@@ -185,7 +188,7 @@ def legenda(im, t):
         d.text((540, 1560), tx, font=fn(z), fill="#ff4a3d" if any(w.lower() in FORTE for w in ws) else "#f6f1e2", stroke_width=11, stroke_fill="#0a0a0c", anchor="mm"); return
 
 
-CENAS = [("ziper0", 0), ("saco", C_SACO), ("porta", C_PORTA), ("cartao", C_CARTAO), ("parede", C_PAREDE), ("chama", C_CHAMA), ("saco2", C_SACO2), ("resp", C_RESP),
+CENAS = [("ziper0", 0), ("saco", C_SACO), ("porta", C_PORTA), ("cartao", C_CARTAO), ("parede", C_PAREDE), ("sombra", C_SOMBRA), ("chama", C_CHAMA), ("saco2", C_SACO2), ("resp", C_RESP),
          ("volta", C_VOLTA), ("mao", C_MAO), ("estaca", C_ESTACA), ("ziper", C_ZIPER), ("ziper2", C_ZIPER2), ("regra", C_REGRA), ("nao", C_NAO), ("susto", SUSTO), ("final", PRETO)]
 _M = []
 
@@ -261,9 +264,9 @@ def som(arq):
 
 def thumb(arq):
     global W, H, par, legenda
-    W, H = 1080, 1920; tq = SUSTO + .5; q0 = par(tq); q0.update(grao=.02, _preto=False)
+    W, H = 1080, 1920; tq = SUSTO + .5; q0 = par(tq); q0.update(olho=1); q0.update(grao=.02, _preto=False)
     par = lambda t: q0; legenda = lambda im, t: None; im = next(quadros([tq])); d = ImageDraw.Draw(im)
-    for tx, y, z, c in (("ELE CHAMOU", 1440, 120, "#fff8e6"), ("O SEU NOME.", 1590, 130, "#ff3a2e"), ("VOCÊ ABRIRIA?", 1750, 110, "#fff8e6")): d.text((540, y), tx, font=fn(z), fill=c, stroke_width=18, stroke_fill="#0a0a0c", anchor="mm")
+    for tx, y, z, c in (("ELE CHAMOU", 1440, 120, "#fff8e6"), ("O SEU NOME.", 1590, 130, "#ff3a2e"), ("VOCÊ RESPONDERIA?", 1750, 80, "#fff8e6")): d.text((540, y), tx, font=fn(z), fill=c, stroke_width=18, stroke_fill="#0a0a0c", anchor="mm")
     im.save(arq, quality=92)
 
 
