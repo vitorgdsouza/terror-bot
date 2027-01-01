@@ -11,7 +11,7 @@ from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 P = Path(__file__).resolve().parent; R = P.parent; SR = 44100; FPS = 24; W, H = 360, 640
 F = json.loads((P / "falas.json").read_text()); V = P / "voz"; TJ = json.loads((V / "tempos.json").read_text()) if (V / "tempos.json").exists() else {}
-PAUSA = dict(n1=.25, n2=.2, n3=.2, n4=.25, n5=.4); RIT = 1.03; FIM = 1.1
+PAUSA = dict(n1=.25, n2=.2, n3=.2, n4=.25, n5=.4); RIT = 1.03; FIM = 1.15
 FONTES = [P / "cena.c", P / "texturas.py"]
 FILTRO = dict(n6="aresample=44100,asetrate=49500,aresample=44100,atempo=0.92,highpass=f=250,lowpass=f=3200")   # o sussurro: um pouco mais agudo e abafado
 
@@ -89,7 +89,7 @@ _a6 = carrega("n6", dict((i, t_) for i, _, t_, _ in F)["n6"]); SUS_D = _a6[1]; X
 SUSTO = SUS + SUS_D + .45                         # silêncio total 0,35 s; ele vem direto na lente e para no ar
 VEM = SUSTO - .3
 PRETO = SUSTO + 1.1
-CARTA = [PRETO + .3 + k * .3 for k in range(3)]
+CARTA = [PRETO + .15 + k * .3 for k in range(3)]
 D = PRETO + FIM
 TP = 2.3; OM = 2 * math.pi / TP; PY_, PZ_, LC_ = 2.25, 3.0, 1.8
 
@@ -180,10 +180,10 @@ FORTE = {"sozinho.", "outro", "alto.", "sua", "vez."}
 
 def legenda(im, t):
     d = ImageDraw.Draw(im)
-    if t >= PRETO + .3:
+    if t >= PRETO + .15:
         b = bate(t, CARTA); dx, dy = int(12 * b), int(8 * bate(t + .013, CARTA))
         for tx, y, z, c in (("ELE GUARDOU", 840, 120, "#f3efe2"), ("O SEU LUGAR", 1000, 120, "#e3352c")): d.text((540 + dx, y + dy), tx, font=fn(z), fill=c, anchor="mm")
-        if t >= PRETO + .7:
+        if t >= PRETO + .4:
             for tx, y in (("VOCÊ SENTARIA", 1230), ("NO OUTRO?", 1330)): d.text((540, y), tx, font=fn(80), fill="#f3efe2", anchor="mm")
         return
     if t >= SUSTO - .4: return   # silêncio e susto: nada por cima
