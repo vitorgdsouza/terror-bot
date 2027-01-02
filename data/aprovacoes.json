@@ -1,5 +1,5 @@
 {
- "proximo": 136,
+ "proximo": 137,
  "itens": [
   {
    "id": 1,
@@ -2160,6 +2160,22 @@
    "motivo": "",
    "criado": "2027-01-02 12:26",
    "decidido": "2027-01-02 12:27"
+  },
+  {
+   "id": 136,
+   "tipo": "video",
+   "agente": "Publicador",
+   "titulo": "A rodoviária de madrugada: não suba",
+   "arquivo": "terror3d/rodoviaria/roteiro.json",
+   "run_id": "53296194874",
+   "resumo": "A rodoviária de madrugada (isca 3D própria, 19,95 s, ônibus sem empresa). Revisor de fora: PASSOU na refação 1 (banco vazio sem a mochila antes do susto, capuz na penumbra, gancho sem legenda tapando o papel). Papel no guichê: o ônibus das 3h10 não para aqui; se parar, não suba. Você não sobe; na última janela alguém com a sua mochila vira e não tem rosto. Cartela QUEM FICOU? / VOCÊ TERIA SUBIDO?. Voz Enceladus, notas 1,0. Faixa: ter 05/01 11h47. Ressalvas: plano da plataforma fraco; figura ainda lisa; 'é você' sutil.",
+   "titulo_youtube": "O ônibus das 3h10 não para na rodoviária. Ontem ele parou 🚌 #shorts",
+   "legenda": "Três da manhã, rodoviária vazia. No vidro do guichê fechado, alguém colou um papel: o ônibus das 3h10 não para aqui. Se ele parar, não suba. 🚌\n\nÀs 3h10 ele parou. Vazio, aceso, de porta aberta. Eu não subi. Quando ele saiu, a minha mochila não estava mais no banco... e no último banco do ônibus tinha alguém com ela no colo.\n\nSe não foi você que subiu... quem ficou? Você teria subido? 👇\n\nAnimação 3D original do Você Escaparia?. Voz criada com inteligência artificial.\n\n#terror #rodoviaria #analoghorror #voceescaparia #animacao3d #shorts",
+   "tipo_video": "isca",
+   "status": "pendente",
+   "motivo": "",
+   "criado": "2027-01-02 12:28",
+   "decidido": ""
   }
  ]
 }
