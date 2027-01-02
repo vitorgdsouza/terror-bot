@@ -6,10 +6,10 @@
 ["n4", "narrador", "O vidro escuro virou um espelho.", "devagar, atento"],
 ["n5", "narrador", "No reflexo, a porta do quarto está aberta.", "tenso, estranhando; pausa curta depois de 'No reflexo'"],
 ["n6", "narrador", "Você olha pra trás.", "seco, baixo"],
-["n7", "narrador", "Fechada.", "sussurro curto, confuso"],
+["n7", "narrador", "Está fechada.", "sussurro baixo, confuso, devagar"],
 ["n8", "narrador", "Você volta pro vidro.", "devagar, com medo"],
 ["n9", "narrador", "Tem alguém em pé atrás do sofá.", "quase sussurrando, arrepiado, cada palavra devagar"],
 ["n10", "narrador", "Você vira.", "rápido, seco"],
-["n11", "narrador", "Ninguém.", "sussurro, sem ar"],
+["n11", "narrador", "Não tem ninguém.", "sussurro, sem ar, devagar"],
 ["n12", "narrador", "E olha o vidro de novo.", "sussurro gelado, bem perto do microfone, devagar"]
 ]
