@@ -312,14 +312,19 @@
  },
  "n7": {
   "personagem": "narrador",
-  "texto": "Fechada.",
-  "ouvido": "Fischab.",
-  "nota": 0.57,
+  "texto": "Está fechada.",
+  "ouvido": "Está fechado!",
+  "nota": 0.91,
   "palavras": [
    {
-    "t": "Fischab.",
+    "t": "Está",
     "i": 0.0,
-    "f": 1.02
+    "f": 0.76
+   },
+   {
+    "t": "fechado!",
+    "i": 0.76,
+    "f": 1.48
    }
   ]
  },
@@ -447,6 +452,24 @@
     "t": "novo.",
     "i": 1.68,
     "f": 1.98
+   }
+  ]
+ },
+ "n10": {
+  "personagem": "narrador",
+  "texto": "Você vira.",
+  "ouvido": "Você vira.",
+  "nota": 1.0,
+  "palavras": [
+   {
+    "t": "Você",
+    "i": 0.0,
+    "f": 0.52
+   },
+   {
+    "t": "vira.",
+    "i": 0.52,
+    "f": 0.96
    }
   ]
  }
