@@ -1,0 +1,182 @@
+{
+ "n1": {
+  "personagem": "narrador",
+  "texto": "Três da manhã. Caixa eletrônico da esquina.",
+  "ouvido": "Três da manhã, caixa eletrônico da esquina.",
+  "nota": 1.0,
+  "palavras": [
+   {
+    "t": "Três",
+    "i": 1.44,
+    "f": 2.62
+   },
+   {
+    "t": "da",
+    "i": 2.62,
+    "f": 2.82
+   },
+   {
+    "t": "manhã,",
+    "i": 2.82,
+    "f": 3.22
+   },
+   {
+    "t": "caixa",
+    "i": 4.04,
+    "f": 4.56
+   },
+   {
+    "t": "eletrônico",
+    "i": 4.56,
+    "f": 5.32
+   },
+   {
+    "t": "da",
+    "i": 5.32,
+    "f": 5.5
+   },
+   {
+    "t": "esquina.",
+    "i": 5.5,
+    "f": 6.1
+   }
+  ]
+ },
+ "n2": {
+  "personagem": "narrador",
+  "texto": "Do lado da câmera, um adesivo.",
+  "ouvido": "Do lado da câmera, um adesivo.",
+  "nota": 1.0,
+  "palavras": [
+   {
+    "t": "Do",
+    "i": 1.17,
+    "f": 2.35
+   },
+   {
+    "t": "lado",
+    "i": 2.35,
+    "f": 2.61
+   },
+   {
+    "t": "da",
+    "i": 2.61,
+    "f": 2.79
+   },
+   {
+    "t": "câmera,",
+    "i": 2.79,
+    "f": 3.27
+   },
+   {
+    "t": "um",
+    "i": 3.85,
+    "f": 3.91
+   },
+   {
+    "t": "adesivo.",
+    "i": 3.91,
+    "f": 4.53
+   }
+  ]
+ },
+ "n3": {
+  "personagem": "narrador",
+  "texto": "Aí a tela pediu.",
+  "ouvido": "Aí a tela pediu.",
+  "nota": 1.0,
+  "palavras": [
+   {
+    "t": "Aí",
+    "i": 1.54,
+    "f": 2.13
+   },
+   {
+    "t": "a",
+    "i": 2.13,
+    "f": 2.31
+   },
+   {
+    "t": "tela",
+    "i": 2.31,
+    "f": 2.61
+   },
+   {
+    "t": "pediu.",
+    "i": 2.61,
+    "f": 3.15
+   }
+  ]
+ },
+ "n4": {
+  "personagem": "narrador",
+  "texto": "Você olha. E não cancela.",
+  "ouvido": "Você olha e não cancela.",
+  "nota": 1.0,
+  "palavras": [
+   {
+    "t": "Você",
+    "i": 1.37,
+    "f": 2.33
+   },
+   {
+    "t": "olha",
+    "i": 2.33,
+    "f": 2.73
+   },
+   {
+    "t": "e",
+    "i": 2.73,
+    "f": 3.73
+   },
+   {
+    "t": "não",
+    "i": 3.73,
+    "f": 3.93
+   },
+   {
+    "t": "cancela.",
+    "i": 3.93,
+    "f": 4.59
+   }
+  ]
+ },
+ "n5": {
+  "personagem": "narrador",
+  "texto": "Ela tirou a foto. E imprimiu.",
+  "ouvido": "Ela tirou a foto e imprimiu.",
+  "nota": 1.0,
+  "palavras": [
+   {
+    "t": "Ela",
+    "i": 1.28,
+    "f": 2.4
+   },
+   {
+    "t": "tirou",
+    "i": 2.4,
+    "f": 2.78
+   },
+   {
+    "t": "a",
+    "i": 2.78,
+    "f": 2.9
+   },
+   {
+    "t": "foto",
+    "i": 2.9,
+    "f": 3.22
+   },
+   {
+    "t": "e",
+    "i": 3.22,
+    "f": 5.6
+   },
+   {
+    "t": "imprimiu.",
+    "i": 5.6,
+    "f": 6.16
+   }
+  ]
+ }
+}
