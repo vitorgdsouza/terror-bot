@@ -10,7 +10,7 @@ from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 P = Path(__file__).resolve().parent; R = P.parent; SR = 44100; FPS = 24; W, H = 360, 640
 F = json.loads((P / "falas.json").read_text()); V = P / "voz"; TJ = json.loads((V / "tempos.json").read_text()) if (V / "tempos.json").exists() else {}
-PAUSA = dict(n1=.15, n2=.15, n3=.2, n4=.2, n5=.2); RIT = 1.1; FIM = 1.95
+PAUSA = dict(n1=.15, n2=.15, n3=.2, n4=.2, n5=.2); RIT = 1.1; FIM = 1.85
 QUEBRA = dict(n3=("ele", .45))   # silêncio a mais antes de "ele parou": o ônibus entrando
 FONTES = [P / "cena.c", P / "texturas.py"]
 
@@ -60,14 +60,14 @@ for id_, _, txt, _ in F:
         else: d += ins
         w = [x + (ins if k >= j else 0) for k, x in enumerate(w)]
     X[id_] = dict(t=t, d=d, w=list(zip(ws, w)), mudo=a is None); voz.append((t, a)); t += d
-    if id_ == "n2": t += 1.45   # tempo de ler o papel
+    if id_ == "n2": t += 1.15   # tempo de ler o papel
 S = lambda k: X[k]["t"]; E = lambda k: X[k]["t"] + X[k]["d"]
 pal = lambda k, w: S(k) + next(x for z, x in X[k]["w"] if z.lower().strip(".,:?!") == w)
 cl = lambda x: max(0., min(1., x)); su = lambda x: (lambda u: u * u * (3 - 2 * u))(cl(x)); mix = lambda a, b, u: a + (b - a) * u
 GX, GZ, XB = -5.5, -2.2, 1.6
 C_PLAT = pal("n1", "rodoviária") - .08           # a plataforma vazia, a sua mochila no banco
 C_GUICHE = S("n2") - .1                          # indo até o guichê (o seu reflexo no vidro)
-LE = (E("n2") + .05, E("n2") + 1.45)              # tempo de ler o papel (sem legenda)
+LE = (E("n2") + .05, E("n2") + 1.15)              # tempo de ler o papel (sem legenda)
 C_AVISO = LE[0] - .35
 C_RELOGIO = LE[1]                                # o relógio vira 3h10; lá no fundo, faróis
 MIN10 = pal("n3", "dez") - .25
@@ -78,7 +78,7 @@ C_PORTA = pal("n4", "de") - .2; ABRE = C_PORTA + .08   # de porta aberta
 C_ESPERA = S("n5") - .12                         # você não sobe: dá um passo para trás
 FECHA = E("n5") - .05; T_SAI = FECHA + .55       # a porta fecha, ele sai
 C_SAI = FECHA + .5
-C_SUSTO = C_SAI + .75                            # a última janela passa: alguém de capuz mostarda, a mochila vermelha no colo
+C_SUSTO = C_SAI + .95                            # a última janela passa: alguém de capuz mostarda, a mochila vermelha no colo
 VIRA = C_SUSTO + .5                              # o capuz vira para você
 PRETO = VIRA + 1.25
 CARTA = [PRETO + .3 + k * .35 for k in range(3)]
@@ -123,7 +123,7 @@ def par(t):
     Pq = lambda cam, alvo, fov: q.update(cx=cam[0], cy=cam[1], cz=cam[2], yaw=olha(cam, alvo)[0] + .01 * r(3, 1.1), pitch=olha(cam, alvo)[1] + .01 * r(4, 1.3), fov=fov)
     bob = lambda: .02 * abs(math.sin(t * 5.6))
     if c == "gancho":     # o papel de perto, de lado, a lâmpada piscando em cima
-        u = su(t / C_PLAT); Pq((mix(GX + .36, GX + .5, u), mix(1.66, 1.55, u), mix(GZ + .42, GZ + .26, u)), (GX + .045, mix(1.62, 1.5, u), GZ + mix(.02, -.01, u)), mix(.58, .62, u)); q['roll'] += mix(-.09, -.03, u)
+        u = su(t / C_PLAT); Pq((mix(GX + .36, GX + .5, u), mix(1.66, 1.55, u), mix(GZ + .42, GZ + .26, u)), (GX + .045, mix(1.56, 1.47, u), GZ + mix(.02, -.01, u)), mix(.66, .70, u)); q['roll'] += mix(-.09, -.03, u)
     elif c == "plataforma":   # sentado no banco: a sua mochila do lado, a plataforma vazia, o relógio
         u = su((t - C_PLAT - .3) / (C_GUICHE - C_PLAT - .5)); Pq((-2.72, 1.2, .55), (mix(-2.95, .2, u), mix(.62, 1.5, u), mix(1.35, 5.2, u)), mix(1.0, 1.08, u))
     elif c == "guiche":   # andando até o guichê; no vidro escuro, o seu reflexo
@@ -140,13 +140,14 @@ def par(t):
         u = su((t - C_PORTA) / (C_ESPERA - C_PORTA)); Pq((-1.75, 1.6, mix(.25, .15, u)), (.9, mix(1.55, 1.6, u), -.75), mix(.95, .9, u))
     elif c == "espera":   # você não sobe: um passo para trás
         u = su((t - C_ESPERA) / (C_SAI - C_ESPERA)); Pq((mix(-1.9, -2.55, u), 1.6 - .05 * u, mix(.2, .45, u)), (.6, 1.5, -.6), mix(.92, 1.0, u))
-    elif c == "sai":      # ele vai embora: as janelas passando
-        u = su((t - C_SAI) / (C_SUSTO - C_SAI)); Pq((-2.4, 1.6, 3.4), (.6, 1.75, mix(4.2, 3.4, u)), 1.05)
+    elif c == "sai":      # ele vai embora; você olha o banco: a sua mochila não está mais lá
+        u = su((t - C_SAI) / (C_SUSTO - C_SAI)); Pq((mix(-2.62, -2.68, u), mix(1.5, 1.42, u), mix(.42, .5, u)), (-2.94, .6, 1.38), mix(1.0, .9, u))   # o mesmo enquadramento do começo, agora sem ela
     elif c in ("susto", "final"):   # a última janela passa devagar: ele está sentado ali e vira o capuz para você
         zj = bz + 5.15; Pq((-1.45, 1.72, ZS), (.8, 2.0, zj - .02), .57)
         if t >= VIRA:
             s = t - VIRA; q["roll"] += .03 * math.sin(s * 41) * math.exp(-s * 4); q["pitch"] += .02 * math.sin(s * 33) * math.exp(-s * 4)
     if c in ("susto", "final"): q.update(pz=1., cab=giro(t), cel=1.)
+    if t >= C_SAI: q["eu"] = 2.   # o banco vazio
     q["_preto"] = t >= PRETO
     return q
 

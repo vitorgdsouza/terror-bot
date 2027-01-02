@@ -28,7 +28,7 @@ typedef struct{float t,cx,cy,cz,yaw,pitch,roll,fov,bz,bon,farol,porta,pz,cab,cel
 #define NP 20
 static P q;
 enum{M_PISO=1,M_FAIXA,M_MEIO,M_ASF,M_TETO,M_PILAR,M_TUBO,M_PAREDE,M_AZUL,M_ENROLA,M_VIDRO,M_PAPEL,M_BALCAO,M_PLACA,M_BANCO,M_MOCHILA,M_RELOGIO,M_FUNDO,
- M_LATA,M_JAN,M_FAROL,M_LETREIRO,M_PNEU,M_ASSENTO,M_PISOB,M_LUZB,M_PORTA,M_DEGRAU,M_JAQUETA,M_CAPUZ,M_CALCA,M_CEL,M_TELA,M_LANTERNA,M_BOLSO};
+ M_LATA,M_JAN,M_FAROL,M_LETREIRO,M_PNEU,M_ASSENTO,M_PISOB,M_LUZB,M_PORTA,M_DEGRAU,M_JAQUETA,M_CAPUZ,M_CALCA,M_CEL,M_TELA,M_LANTERNA,M_BOLSO,M_CORDAO};
 #define TW 320
 #define TH 520
 static unsigned char tx[TW*TH];static float amostra(float u,float w,int y0,int hh){int x=cl(u*TW,0,TW-1),y=y0+(int)cl(w*hh,0,hh-1);return tx[y*TW+x]/255.f;}
@@ -75,7 +75,10 @@ static float pessoa(V l,int sentada,float giro,int*m){float d,e;
   e=smin(e,cap(l,v(0,hy+.62f,-.04f),v(0,hy+.5f,-.02f),.12f),.05f);
   if(e<d){d=e;*m=M_JAQUETA;}
   float ca_=len(v(k.x/.085f,k.y/.105f,(k.z+.015f)/.095f))-1;ca_*=.085f;if(ca_<d){d=ca_;*m=M_CAPUZ;}   // dentro do capuz: escuro, sem rosto
-  e=cap(l,v(0,hy+.55f,0),v(0,hy+.68f,.01f),.06f);if(e<d){d=e;*m=M_JAQUETA;}}
+  e=cap(l,v(0,hy+.55f,0),v(0,hy+.68f,.01f),.06f);if(e<d){d=e;*m=M_JAQUETA;}
+  {float ci=ca,si=-sa;for(int k=-1;k<=1;k+=2){V a0=v(k*.045f,hy+.68f,.125f),a1=v(k*.05f+.01f*k,hy+.47f,.15f);   // os cordões, acompanhando o giro do capuz
+    V b0=v(a0.x*ci-a0.z*si,a0.y,a0.x*si+a0.z*ci),b1=v(a1.x*ci-a1.z*si,a1.y,a1.x*si+a1.z*ci);b0=add(b0,v(0,0,.02f));b1=add(b1,v(0,0,.02f));
+    V bm=add(mul(add(b0,b1),.5f),v(0,0,.012f));e=mn(cap(l,b0,bm,.0042f),cap(l,bm,b1,.0042f));e=mn(e,cap(l,b1,add(b1,v(0,-.025f,0)),.0065f));if(e<d){d=e;*m=M_CORDAO;}}}}
  return d;}
 // ---- o ônibus (coordenadas locais: centro em x=XB, z=bz; frente em -z; o lado da porta em x=-1.25)
 #define BL 6.0f
@@ -142,7 +145,7 @@ static float mapa(V p,int*m){float d,e;
  // o banco de metal (de frente para a pista) e a sua mochila em cima dele
  {V c=sub(p,v(-2.9f,0,.6f));e=rbox(sub(c,v(0,.46f,0)),v(.22f,.025f,1.5f),.01f);e=mn(e,rbox(sub(c,v(-.24f,.75f,0)),v(.02f,.2f,1.5f),.01f));
   for(int k=-1;k<=1;k+=2){e=mn(e,box(sub(c,v(0,.22f,k*1.3f)),v(.2f,.22f,.025f)));}if(e<d){d=e;*m=M_BANCO;}
-  if(!REFL){{V b=sub(c,v(-.02f,.485f,.78f));e=mochila(v(b.x,b.y,-b.z));}if(e<d){d=e;*m=BOLSO?M_BOLSO:M_MOCHILA;}}}
+  if(!REFL&&q.eu<1.5f){{V b=sub(c,v(-.02f,.485f,.78f));e=mochila(v(b.x,b.y,-b.z));}if(e<d){d=e;*m=BOLSO?M_BOLSO:M_MOCHILA;}}}
  // o relógio pendurado na cobertura (duas caras, para a pista e para o guichê)
  {V c=sub(p,v(-1.6f,2.85f,2.0f));float r=len(v(c.x,c.y,0));e=mx(r-.26f,fabsf(c.z)-.05f);if(e<d){d=e;*m=(fabsf(c.z)>.045f&&r<.235f)?M_FUNDO:M_RELOGIO;}
   e=mn(cap(c,v(-.12f,.25f,0),v(-.12f,.75f,0),.01f),cap(c,v(.12f,.25f,0),v(.12f,.75f,0),.01f));if(e<d){d=e;*m=M_RELOGIO;}}
@@ -160,8 +163,8 @@ static V luzes(V p,V n,V d,float es){V c=v(.006f,.007f,.011f);
  int db=dentroB(p);
  {float z0=floorf(p.z/4.f)*4.f+2.f;float kd=db?.05f:1.f;for(int k=0;k<2;k++)for(int j=-1;j<=1;j++){float z=z0+j*4;float on=tubo(k,z);if(on<=0)continue;V L=v(k?.6f:-2.6f,3.42f,z);LUZ(L,v(.78f,.95f,.9f),on*1.5f*kd,36)}}
  if(q.bon>0){V l=v(p.x-XB,p.y,p.z-q.bz);float I=db?.55f:.25f;float zz=cl(roundf((l.z-.3f)/1.8f)*1.8f+.3f,-4.2f,5.1f);
-  for(int j=-1;j<=1;j++){float z=cl(zz+j*1.8f,-4.5f,5.4f);V L=v(XB,2.95f,q.bz+z);if(!db&&(p.x>XB-BW-.3f))continue;LUZ(L,v(1.f,.86f,.62f),I,20)}
-  if(db){LUZ(v(XB-.8f+.0f,1.75f,q.bz+5.15f-.45f),v(.55f,.7f,1.f),q.cel*.03f,20)}   // o celular de quem está sentado ali
+  for(int j=-1;j<=1;j++){float z=cl(zz+j*1.8f,-4.5f,5.4f);V L=v(XB,2.95f,q.bz+z);if(!db&&(p.x>XB-BW-.3f))continue;float qb=z>3.9f?.3f:1.f;LUZ(L,v(1.f,.86f,.62f),I*qb,20)}
+  if(db){LUZ(v(XB-.8f+.0f,1.75f,q.bz+5.15f-.45f),v(.55f,.7f,1.f),q.cel*.09f,20)}   // o celular de quem está sentado ali
   if(q.farol>0&&!db){for(int k=-1;k<=1;k+=2){V L=v(XB+k*.88f,.62f,q.bz-BL-.3f);V l_=sub(L,p);float D=len(l_);l_=mul(l_,1/D);float cone=ss(.55f,.9f,l_.z);c=add(c,mul(v(1.f,.92f,.78f),mx(dot(n,l_),0)*cone*q.farol*14.f/(1+D*D)));}}}
  return c;}
 static V cena(V o,V d,int refl);
@@ -203,7 +206,9 @@ static V base(V o,V d,float t,int m,V p,V n,int refl){
   case M_PISOB:a=v(.12f,.12f,.12f);break;
   case M_LUZB:e=v(1.5f,1.25f,.85f);a=v(.5f,.5f,.5f);break;
   case M_DEGRAU:a=v(.2f,.2f,.2f);es=.4f;break;
-  case M_JAQUETA:{float s=.8f+.2f*fbm(p.x*25+p.z*25,p.y*25);a=mul(v(.5f,.33f,.06f),s);es=.15f;break;}
+  case M_JAQUETA:{float s=.72f+.28f*fbm(p.x*25+p.z*25,p.y*25);float dob=fbm(p.x*9+p.z*7,p.y*14);n=nor(add(n,v((dob-.5f)*.55f,(fbm(p.y*11,p.x*9+p.z*9)-.5f)*.55f,(dob-.5f)*.4f)));   // dobras do tecido
+   a=mul(v(.42f,.27f,.05f),s*(.75f+.25f*ss(.3f,.7f,dob)));es=.08f;break;}
+  case M_CORDAO:a=v(.55f,.53f,.48f);es=.2f;break;
   case M_CAPUZ:a=v(.004f,.004f,.004f);break;
   case M_CALCA:a=v(.06f,.065f,.08f);break;
   case M_CEL:a=v(.02f,.02f,.02f);es=.6f;break;
