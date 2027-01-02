@@ -399,24 +399,6 @@
    }
   ]
  },
- "n11": {
-  "personagem": "narrador",
-  "texto": "Ninguém.",
-  "ouvido": "Ming -Geng!",
-  "nota": 0.53,
-  "palavras": [
-   {
-    "t": "Ming",
-    "i": 0.0,
-    "f": 0.48
-   },
-   {
-    "t": "-Geng!",
-    "i": 0.48,
-    "f": 0.84
-   }
-  ]
- },
  "n12": {
   "personagem": "narrador",
   "texto": "E olha o vidro de novo.",

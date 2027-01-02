@@ -147,7 +147,7 @@ static V shade(V o,V d,float t,int m,int rap){V p=add(o,mul(d,t));V n=normal(p);
      float X=u*320,Y=(1-w)*560;if(k>.93f&&Y>300&&Y<360&&X>96&&X<282&&(X-96)/186<q.prog)e=mul(v(.25f,.95f,.55f),q.cel*1.4f);else e=mul(v(.9f,.92f,1),k*q.cel*1.1f);a=v(0,0,0);}}break;}
   case M_ABAJ:a=v(.05f,.04f,.03f);es=.8f;break;
   case M_CUPULA:{float s=.9f+.1f*ns(p.y*80,atan2f(p.z+.75f,p.x-1.55f)*20);a=v(.8f*s,.7f*s,.5f*s);e=mul(v(1,.62f,.28f),.55f*q.lamp*s);break;}
-  case M_PORTA:{float s=.85f+.2f*fbm(p.x*3,p.y*9);float al=(fabsf(fmodf(p.y+40,.34f)-.17f)<.008f)?.7f:1;a=v(.40f*s*al,.36f*s*al,.30f*s*al);break;}
+  case M_PORTA:{float s=.88f+.15f*fbm(p.x*3,p.y*9);float al=(fabsf(fmodf(p.y+40,.34f)-.17f)<.008f)?.7f:1;a=v(.70f*s*al,.68f*s*al,.62f*s*al);break;}
   case M_MACA:a=v(.5f,.42f,.25f);es=1.5f;break;
   case M_RODA:a=v(.52f,.5f,.44f);break;
   case M_QUADRO:{if(n.z>.5f){float u=(p.x-.9f+.42f)/.84f,w=(p.y-1.55f+.3f)/.6f;if(u<.04f||u>.96f||w<.05f||w>.95f){a=v(.25f,.16f,.08f);}else{float hz=.55f+.03f*sinf(u*9);if(w>hz){float cc=.6f+.4f*w;a=v(.55f*cc,.42f*cc,.38f*cc);if(len(v((u-.7f)*1.4f,w-.75f,0))<.06f)a=v(.9f,.8f,.55f);}else{float o=.6f+.4f*ns(u*30,w*60);a=v(.08f*o,.2f*o,.28f*o);if(w<.18f)a=v(.55f,.5f,.38f);}}}else a=v(.25f,.16f,.08f);break;}
@@ -162,7 +162,7 @@ static V shade(V o,V d,float t,int m,int rap){V p=add(o,mul(d,t));V n=normal(p);
   case M_PELE:{float s=.9f+.1f*ns(p.x*40,p.y*40);a=v(.40f*s,.30f*s,.25f*s);break;}
   case M_CABELO:{float s=.7f+.3f*ns(p.x*160,p.y*8);a=v(.02f*s,.018f*s,.017f*s);es=2.2f;break;}   // molhado: escuro e brilhante
   case M_ELA:{float s=.8f+.3f*fbm(p.x*14,p.y*10+p.z*14);a=v(.03f*s,.034f*s,.033f*s);es=1.8f;break;}  // pano encharcado, quase preto
-  case M_ESCURO:a=v(.03f,.03f,.035f);break;
+  case M_ESCURO:a=v(.006f,.006f,.008f);break;
  }
  V c=v(0,0,0);
  // o abajur (a luz quente da sala)

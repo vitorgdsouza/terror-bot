@@ -11,7 +11,7 @@ from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 P = Path(__file__).resolve().parent; R = P.parent; SR = 44100; FPS = 24; W, H = 360, 640
 F = json.loads((P / "falas.json").read_text()); V = P / "voz"; TJ = json.loads((V / "tempos.json").read_text()) if (V / "tempos.json").exists() else {}
-PAUSA = dict(d1=.35, n1=.45, n2=.3, n3=.5, n4=.35, n5=.4, n6=.45, n7=.55, n8=.55, n9=.35, n10=.55, n11=.5, n12=.75); RIT = 1.03; FIM = 2.2
+PAUSA = dict(d1=.3, n1=.3, n2=.25, n3=.35, n4=.3, n5=.35, n6=.3, n7=.4, n8=.4, n9=.3, n10=.4, n12=1.75); RIT = 1.07; FIM = 2.0
 FONTES = [P / "cena.c", P / "texturas.py"]
 DONO = "aresample=44100,asetrate=46300,aresample=44100,atempo=0.9525,highpass=f=380,lowpass=f=3300,acompressor=threshold=0.08:ratio=6:attack=5:release=60,volume=1.6"
 
@@ -23,7 +23,7 @@ def ler(arq, filtro=None):
     a[:500] *= np.linspace(0, 1, 500); a[-1500:] *= np.linspace(1, 0, 1500); m = len(a) // 1102; fr = np.sqrt((a[:m * 1102].reshape(m, 1102) ** 2).mean(1)); a *= .15 / np.percentile(fr[fr > fr.max() * .12], 75); return np.tanh(a * 1.1) / 1.1, i / SR
 
 
-def aperta(a, ws, maxp=.42):
+def aperta(a, ws, maxp=.32):
     """Encurta pausas longas dentro de uma fala. Devolve o áudio e os tempos das palavras corrigidos."""
     h = 441; m = len(a) // h; en = np.sqrt((a[:m * h].reshape(m, h) ** 2).mean(1)); lim = max(en.max() * .04, 1e-4); q = en < lim
     cortes = []; i = 0
@@ -59,6 +59,7 @@ S = lambda k: X[k]["t"]; E = lambda k: X[k]["t"] + X[k]["d"]
 pal = lambda k, w: S(k) + next(x for z, x in X[k]["w"] if z.lower().strip(".,:?!") == w)
 cl = lambda x: max(0., min(1., x)); su = lambda x: (lambda u: u * u * (3 - 2 * u))(cl(x)); mix = lambda a, b, u: a + (b - a) * u
 # marcos
+C_AUDIO = pal("d1", "fecha") - .12                # perto: a onda do áudio tocando
 C_SALA = S("n1") - .15                            # a sala inteira, da entrada: o vidro, a cortina recolhida
 C_CORT = S("n2") - .1                             # a cortina recolhida no canto, a cordinha
 C_ACORDA = S("n3") - .2                           # deitado no sofá: você acorda (pálpebra)
@@ -70,7 +71,7 @@ C_VOLTA = S("n8") - .1                            # de volta ao vidro
 APARECE = E("n8") - .1                            # no reflexo: alguém atrás do sofá
 C_FIG = S("n9") - .1                              # perto: ela em pé atrás do sofá
 C_VIRA = S("n10") - .05                           # você vira
-C_NING = S("n11") - .1                            # ninguém atrás do sofá
+C_NING = E("n10") + .2                           # ninguém atrás do sofá (silêncio)
 C_DENOVO = S("n12") - .1                          # você volta para o vidro, devagar
 APAGA = E("n12") + .45                            # o abajur apaga
 SUSTO = APAGA + .85                               # volta: ela no seu ombro, no reflexo
@@ -108,7 +109,8 @@ def par(t):
     if t >= SUSTO - .02: q["fvis"] = 1
     if C_NING + .5 <= t < C_NING + .62: q["lamp"] = .25   # o abajur engasga
     if APAGA <= t < SUSTO: q["lamp"] = .06 if t > APAGA + .09 else .5
-    if SUSTO <= t < SUSTO + .12: q["lamp"] = 1.5 if int(t * 40) % 2 else .5
+    if SUSTO <= t < SUSTO + .12: q["lamp"] = 1.6 if int(t * 40) % 2 else .5
+    elif SUSTO + .12 <= t < PRETO: q["lamp"] = 1.2
     if t >= CORRE: u = (t - CORRE) / .5; q["cort"] = su(u) if u < 1 else 1; q["onda"] = math.exp(-max(0, t - CORRE - .5) * 1.6) * (1 if u > .3 else u / .3)
     c = shot(t)
     def P_(cam, alvo, fov, eu=None):
@@ -119,9 +121,11 @@ def par(t):
         if y1 - y0 > math.pi: y1 -= 2 * math.pi
         if y0 - y1 > math.pi: y1 += 2 * math.pi
         q.update(cx=cam[0], cy=cam[1], cz=cam[2], yaw=mix(y0, y1, u) + .01 * r(3, 1.1), pitch=mix(p0, p1, u), fov=fov)
-    VIDRO = (EU[0] + .1, 1.05, 3.4); ATRAS = (-.45, .95, -1.5); PORTA = (-1.3, 1.05, -3.0)
+    VIDRO = (EU[0] + .1, 1.05, 3.4); ATRAS = (.45, 1.0, -1.6); PORTA = (-1.3, 1.05, -3.0)
     if c == "gancho":     # o celular na mesinha tocando o áudio; o vidro escuro atrás
         u = su(t / C_SALA); P_((mix(.11, .12, u), mix(.86, .8, u), mix(.66, .7, u)), (.12, .45, mix(.99, .975, u)), mix(.74, .68, u), eu=2)
+    elif c == "audio":    # perto da tela: a onda do áudio andando
+        u = su((t - C_AUDIO) / (C_SALA - C_AUDIO)); P_((mix(.125, .13, u), mix(.7, .66, u), mix(.86, .88, u)), (.12, .45, mix(1.0, .99, u)), mix(.6, .54, u), eu=2)
     elif c == "sala":     # da entrada: a sala, o sofá, o abajur, o vidro e a cortina recolhida
         u = su((t - C_SALA) / (C_CORT - C_SALA)); P_((mix(-1.9, -1.55, u), 1.62, mix(-2.55, -2.15, u)), (.5, 1.0, 3.4), mix(1.12, 1.04, u), eu=2)
     elif c == "cort":     # a cortina recolhida no canto, a cordinha parada
@@ -141,9 +145,9 @@ def par(t):
     elif c == "fig":      # perto: alguém em pé atrás do sofá, no reflexo
         u = su((t - C_FIG) / (C_VIRA - C_FIG)); P_(OLHO, espelho((-.5, mix(1.35, 1.45, u), -1.4)), mix(.55, .42, u))
     elif c == "vira":     # você vira: atrás do sofá
-        u = su((t - C_VIRA) / .42); gira(OLHO, espelho(ATRAS), ATRAS, u, .95)
+        u = su((t - C_VIRA) / .42); gira(OLHO, espelho(ATRAS), ATRAS, u, 1.1)
     elif c == "ning":     # ninguém; o abajur engasga
-        u = su((t - C_NING) / (C_DENOVO - C_NING)); P_(OLHO, (mix(-.5, -.35, u), mix(1.2, 1.1, u), -1.6), mix(.95, .9, u))
+        u = su((t - C_NING) / (C_DENOVO - C_NING)); P_(OLHO, (mix(.45, .25, u), mix(1.0, .95, u), -1.6), mix(1.1, 1.0, u))
     elif c == "denovo":   # devagar, de volta para o vidro; o abajur apaga
         u = su((t - C_DENOVO) / (APAGA - C_DENOVO)); gira(OLHO, ATRAS, (EU[0] + .05, 1.1, 3.4), u, mix(.95, .9, u))
         if t > APAGA: P_(OLHO, (EU[0] + .05, 1.1, 3.4), mix(.9, .8, su((t - APAGA) / .85)))
@@ -157,7 +161,7 @@ def par(t):
 
 K = "t cx cy cz yaw pitch roll fov cort onda portaR porta fvis fpos prog cel lamp refl eu ex ez eyaw grao".split()
 fn = lambda z, n="ArchivoBlack-Regular.ttf": ImageFont.truetype(str(R.parent / "assets/fontes" / n), z)
-FORTE = {"cortina", "varanda,", "espelho.", "aberta.", "fechada.", "alguém", "sofá.", "ninguém.", "vidro"}
+FORTE = {"cortina", "varanda,", "espelho.", "aberta.", "fechada.", "alguém", "sofá.", "vidro"}
 
 
 def palpebra(im, t):   # acordando: as pálpebras abrem e piscam
@@ -192,7 +196,7 @@ def legenda(im, t):
         d.text((540, 1600), tx, font=fn(z), fill=cor, stroke_width=11, stroke_fill="#0a0a0c", anchor="mm"); return
 
 
-CENAS = [("gancho", 0), ("sala", C_SALA), ("cort", C_CORT), ("acorda", C_ACORDA), ("vidro", C_VIDRO), ("refl", C_REFL), ("olha", C_OLHA), ("fech", C_FECH), ("volta", C_VOLTA),
+CENAS = [("gancho", 0), ("audio", C_AUDIO), ("sala", C_SALA), ("cort", C_CORT), ("acorda", C_ACORDA), ("vidro", C_VIDRO), ("refl", C_REFL), ("olha", C_OLHA), ("fech", C_FECH), ("volta", C_VOLTA),
          ("fig", C_FIG), ("vira", C_VIRA), ("ning", C_NING), ("denovo", C_DENOVO), ("susto", SUSTO), ("final", C_FINAL), ("preto", PRETO)]
 _M = []
 
