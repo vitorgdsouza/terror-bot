@@ -162,9 +162,10 @@ static V base(V o,V d,float t,int m,V p,V n,int refl,int vid){
   case M_POSTE:a=v(.3f,.3f,.3f);break;
   case M_LAMP:a=v(.3f,.3f,.3f);if(p.y<5.42f)e=v(4.f,2.1f,.7f);break;
   case M_ROUPA:a=v(.16f,.17f,.2f);es=.1f;break;
-  case M_PELE:{float x=p.x-(AX-.05f),y=p.y-1.61f;a=v(.55f,.42f,.34f);es=.3f;   // olhos, sobrancelha, boca e a franja: um rosto comum, estourado no flash
-   float ol=mn(len(v((fabsf(x)-.03f)/1.4f,y-.012f,0)),1.f);a=mul(a,.25f+.75f*ss(.006f,.016f,ol));float sb=len(v((fabsf(x)-.032f)/2.2f,y-.036f,0));a=mul(a,.5f+.5f*ss(.004f,.009f,sb));
-   float bo=len(v(x/2.5f,y+.05f,0));a=mul(a,.55f+.45f*ss(.003f,.008f,bo));if(y>.07f-.25f*x*x*40)a=v(.05f,.04f,.03f);break;}
+  case M_PELE:{float x=p.x-(AX-.05f),y=p.y-1.61f;a=v(.30f,.23f,.19f);es=.12f;   // olhos fundos, sobrancelha, nariz e boca: um rosto comum (escuro o bastante para sobreviver ao flash e à impressão)
+   float ol=mn(len(v((fabsf(x)-.03f)/1.5f,(y-.012f)*1.1f,0)),1.f);a=mul(a,.2f+.8f*ss(.007f,.019f,ol));float sb=len(v((fabsf(x)-.032f)/2.6f,y-.038f,0));a=mul(a,.3f+.7f*ss(.004f,.010f,sb));
+   float na=len(v(x/.7f,(y+.018f)/1.6f,0));a=mul(a,.45f+.55f*ss(.004f,.012f,na));float bo=len(v(x/3.f,(y+.052f)*1.2f,0));a=mul(a,.25f+.75f*ss(.003f,.009f,bo));
+   float bo2=len(v((fabsf(x)-.02f)/1.6f,(y-.012f+.006f)*1.f,0));a=mul(a,.6f+.4f*ss(.0f,.03f,bo2));if(y>.07f-.25f*x*x*40)a=v(.05f,.04f,.03f);break;}
   case M_SOMBRA:a=v(.004f,.004f,.005f);es=.05f;break;
   case M_VIDRO:{V r=sub(d,mul(n,2*dot(d,n)));float F=.06f+.6f*powf(1-fabsf(dot(d,n)),4);V tr=vid<2?cena(add(p,mul(d,.012f)),d,1,vid+1):v(.01f,.01f,.012f);
    float man=ss(.55f,.8f,fbm(p.x*4,p.y*4))*.5f;V rf=refl?v(.02f,.02f,.03f):cena(add(p,mul(r,.01f)),r,1,2);V c=luzes(p,n,d,1.5f);

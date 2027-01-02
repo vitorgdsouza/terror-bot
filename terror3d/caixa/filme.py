@@ -53,7 +53,7 @@ for id_, _, txt, _ in F:
         c0 = w[0] - .25; a = a[int(c0 * SR):].copy(); a[:500] *= np.linspace(0, 1, 500); w = [x - c0 for x in w]
     if a is not None: a, w = aperta(a, w); d = len(a) / SR
     X[id_] = dict(t=t, d=d, w=list(zip(ws, w)), mudo=a is None); voz.append((t, a)); t += d
-    if id_ == "n2": t += 2.3   # tempo de ler o adesivo
+    if id_ == "n2": t += 2.0   # tempo de ler o adesivo
 S = lambda k: X[k]["t"]; E = lambda k: X[k]["t"] + X[k]["d"]
 pal = lambda k, w: S(k) + next(x for z, x in X[k]["w"] if z.lower().strip(".,:?!") == w)
 cl = lambda x: max(0., min(1., x)); su = lambda x: (lambda u: u * u * (3 - 2 * u))(cl(x)); mix = lambda a, b, u: a + (b - a) * u
@@ -61,7 +61,7 @@ AX = -.40; LX = AX - .03; LEN = (LX, 1.70, 2.52); ADES = (AX + .15, 1.70, 2.519)
 SL = (AX + .27, 1.12, 2.494); RK = 1.1; RL = .24
 C_ENTRA = pal("n1", "caixa") - .05                # a cabine vista da calçada; você entra pela porta aberta
 C_CHEGA = S("n2") - .1                            # no caixa: a tela, e a câmera com o adesivo do lado
-LE = (E("n2") + .05, E("n2") + 2.3)              # tempo de ler o adesivo (sem legenda)
+LE = (E("n2") + .05, E("n2") + 2.0)              # tempo de ler o adesivo (sem legenda)
 C_AVISO = LE[0] - .3
 C_TELA = LE[1]                                    # AGUARDE... e a tela pede
 OLHE = pal("n3", "pediu") - .05
@@ -123,7 +123,7 @@ def par(t):
     elif c == "entra":  # da calçada para dentro da cabine, pela porta aberta
         u = su((t - C_ENTRA) / (C_CHEGA - C_ENTRA)); Pq((mix(.15, -.22, u), 1.63 + bob(), mix(-1.7, 1.15, u)), (mix(0, AX, u), 1.3, 2.5), mix(1.05, .98, u))
     elif c == "chega":  # na frente do caixa: a tela, e sobe para a câmera e o adesivo
-        u = su((t - C_CHEGA) / (C_AVISO - C_CHEGA)); Pq((mix(-.34, -.32, u), 1.62, mix(1.62, 1.95, u)), (mix(LX, AX + .06, u), mix(1.3, 1.62, u), 2.52), mix(1.0, .92, u))
+        u = su((t - C_CHEGA) / (C_AVISO - C_CHEGA)); Pq((mix(-.34, -.33, u), 1.62, mix(1.62, 1.78, u)), (mix(LX, AX + .03, u), mix(1.3, 1.42, u), 2.52), mix(1.0, .96, u))
     elif c == "aviso":  # o adesivo: tempo de ler (a lente com a luz vermelha no canto)
         u = su((t - C_AVISO) / (C_TELA - C_AVISO)); Pq((AX + .12, 1.69, mix(2.06, 2.09, u)), (AX + .12, 1.695, 2.519), .8)
     elif c == "tela":   # AGUARDE... e a tela pede
@@ -136,7 +136,7 @@ def par(t):
         u = su((t - C_FOTO) / (C_IMPR - C_FOTO)); Pq((LX + .005, 1.68, mix(2.2, 2.27, u)), LEN, .7)
         if t >= FLASH: s = t - FLASH; q["roll"] += .05 * math.sin(s * 40) * math.exp(-s * 6)
     elif c == "imprime":# a boca do comprovante: o papel saindo; a tela: IMPRIMINDO
-        u = su((t - C_IMPR) / (C_PERTO - C_IMPR)); Pq((mix(AX - .06, AX - .04, u), mix(1.5, 1.47, u), mix(1.7, 1.78, u)), (mix(AX + .07, AX + .09, u), mix(1.23, 1.2, u), 2.48), .95)
+        u = su((t - C_IMPR) / (C_PERTO - C_IMPR)); Pq((mix(AX - .06, AX - .04, u), mix(1.5, 1.47, u), mix(1.7, 1.78, u)), (mix(AX + .02, AX + .025, u), mix(1.23, 1.2, u), 2.48), 1.02)
     elif c == "perto":  # de perto: a foto saindo, de baixo para cima
         L = rec(t); s = max(.03, L * .55); pc, n = ponto(.5, (s + RL - L) / RL, L); u = su((t - C_PERTO) / (C_SUSTO - C_PERTO))
         cam = pc + n * mix(.2, .16, u) + np.array([0, .02, -.06]); Pq(tuple(cam), tuple(pc), mix(.62, .58, u))
