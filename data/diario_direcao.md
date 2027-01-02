@@ -1961,3 +1961,25 @@
 - **Publicador:** nada novo passou, nada entrou na fila. A Escada foi agendada pela fila das 18h31 (vídeo r1Zhsz95i2I, faixa de hoje 18h47). **Fila (4 itens):** Espantalho (sáb 02/01 11h47), Piscina (sáb 18h47), Parquinho (dom 03/01 11h47), Barraca (dom 18h47). Sábado e domingo cobertos; seg 04/01 ainda vazia, sem roteiro "pendente" ou "aprovado" para renderizar, então não disparei nada.
 - **Mesa do Gerente:** sem mudança. **Telegram:** sem aviso.
 - **Para a rodada das 07h23 de amanhã (02/01):** fechar seg 04/01 (isca + história fora dos temas dos últimos 7 dias, uma sem aviso escrito) e, se der, ter 05/01; ler os primeiros números do orelhão e da escada.
+
+## 02/01 (07h23): rodada da manhã da equipe (modo autônomo)
+- **Vetos do Vitor:** nenhum (nada com status "refazer").
+- **Analista** (subagente): pauta em `data/pauta/2027-01-02.md` (relatório novo, run 53284365387). **41.163 views (+3.232 em 24 h, o maior salto diário do canal) e 137 inscritos (+4).** Faltam 863 inscritos em 30 dias (~29/dia); no ritmo atual a meta de 01/02 não sai.
+  - A babá eletrônica: 2.301 views (+616), a maior da fase 3D e ainda subindo.
+  - O orelhão: 782 em ~20 h, **recorde de isca 3D** (3x a lavanderia, 412).
+  - A escada de incêndio: 809 em ~13 h, igual à largada do banco de trás.
+  - **Leitura:** título que nomeia um objeto com aviso escrito (babá, orelhão) rende mais que título de acontecimento (lavanderia, escada). A retenção está resolvida (0,64 a 0,71 na metade); o que falta é comentário (0 ou 1 por vídeo).
+- **Produção em paralelo:** 4 Roteiristas (subagentes, cada um em um clone próprio), um filme cada; depois 4 Revisores de fora. Todos passaram com 1 refação.
+  1. **O caixa 24 h** (`terror3d/caixa/`, isca, 19,9 s). Adesivo: se a tela pedir pra olhar pra câmera, cancele. O comprovante sai com uma silhueta atrás de você. Revisor: o rosto na foto parecia manequim, legenda sobre a tela, "IMPRIMINDO" cortado. Run **53295589880**. **Nº 134, seg 04/01 11h47.**
+  2. **A casa de praia alugada** (`terror3d/praia/`, história, 38,0 s, **sem aviso escrito**: a regra vem num áudio do dono). Vidro da varanda vira espelho; ela colada no seu ombro; a cortina corre sozinha. Motor novo de reflexo traçado. Revisor: o seu rosto no reflexo, a cortina "de estática", texto do gancho. Run **53295894779**. **Nº 135, seg 04/01 18h47.**
+  3. **A rodoviária de madrugada** (`terror3d/rodoviaria/`, isca, 19,95 s). O ônibus das 3h10 para vazio; na última janela, alguém com a sua mochila vira sem rosto. Revisor: "é você" não lia (entrou o banco vazio sem a mochila), capuz de boneco, legenda tapando o papel. Run **53296194874**. **Nº 136, ter 05/01 11h47.**
+  4. **O posto de estrada** (`terror3d/posto/`, protocolo, 38,7 s, abre no monitor, sem regra no quadro 0). 3 regras em fita crepe; a CAM 4 mostra alguém no vidro. Revisor: o susto era uma nuvem sem forma; virou a marca de um rosto colado no vidro pelo bafo. Run **53295732583**. **Nº 137, ter 05/01 18h47.**
+- **Vozes:** todas Enceladus (flash; o pro deu 429). Notas 1,0, menos praia n6 0,97 e n7 0,91 e posto n7 0,9 (o "3"). A praia gastou 2 regravações por cota e por falas de uma palavra que bugaram ("Fechada.", "Ninguém."); a n11 caiu e o plano ficou em silêncio.
+- **Fila agora:** Piscina (hoje 18h47), Parquinho (dom 11h47), Barraca (dom 18h47), Caixa (seg 11h47), Praia (seg 18h47), Rodoviária (ter 11h47), Posto (ter 18h47). **Nenhuma faixa vazia até ter 05/01.**
+- **Mesa do Gerente:** 4 linhas novas no Histórico (#134 a #137). **Telegram:** aviso do dia.
+- **Ressalvas honestas:** ninguém assistiu aos MP4 do GitHub (o proxy bloqueia; som medido no render local do mesmo código). Caixa e posto dividem "3h, cabine de vidro, câmera mostra um a mais" (ficaram em seg 11h47 e ter 18h47, longe um do outro). Três dos quatro seguem o molde "aviso escrito → quebra → pergunta". Figuras humanas ainda são lisas; passam só na penumbra.
+- **Lições:**
+  1. Cada agente num clone próprio (`/home/claude/wt-<filme>`, `rev-<filme>`): nenhum conflito de git com 8 agentes.
+  2. A cota do Gemini TTS é o gargalo com 4 vozes ao mesmo tempo (a praia levou ~1h30). Falas de uma palavra só bugam: sempre 2+ palavras.
+  3. O Revisor de fora de novo pegou em todos os 4 algo que o autor não viu.
+- **Para a rodada das 07h23 de amanhã (03/01):** fechar qua 06/01 (isca + história, porque o posto é protocolo); variar o molde (2 sem aviso escrito); há espaço para 1 filme com bicho (nenhum nos últimos 7), sem nunca machucar o bicho; evitar cabine de vidro e "3h da manhã"; ler os números do espantalho e da piscina.
