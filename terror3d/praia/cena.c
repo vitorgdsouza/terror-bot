@@ -25,6 +25,8 @@ static inline float box(V p,V b){V d=v(fabsf(p.x)-b.x,fabsf(p.y)-b.y,fabsf(p.z)-
 static inline float rbox(V p,V b,float r){return box(p,v(b.x-r,b.y-r,b.z-r))-r;}
 static inline float cap(V p,V a,V b,float r0,float r1){V pa=sub(p,a),ba=sub(b,a);float h=cl(dot(pa,ba)/dot(ba,ba),0,1);return len(sub(pa,mul(ba,h)))-lerp(r0,r1,h);}
 static inline float smin(float a,float b,float k){float h=cl(.5f+.5f*(b-a)/k,0,1);return lerp(b,a,h)-k*h*(1-h);}
+static inline float smax(float a,float b,float k){return -smin(-a,-b,k);}
+static inline V mul3(V a,V b){return v(a.x*b.x,a.y*b.y,a.z*b.z);}
 static inline V ry(V p,float a){float c=cosf(a),s=sinf(a);return v(c*p.x+s*p.z,p.y,-s*p.x+c*p.z);}
 typedef struct{float t,cx,cy,cz,yaw,pitch,roll,fov, cort,onda,portaR,porta,fvis,fpos,prog,cel,lamp,refl,eu,ex,ez,eyaw,grao;}P;
 #define NP 23
@@ -43,8 +45,14 @@ static float sentado(V p,int*m){ // origem no chão, embaixo do quadril, olhando
  float d=cap(p,v(0,.55f,-.05f),v(0,.98f,-.02f),.16f,.18f);*m=M_ROUPA;
  for(int s=-1;s<=1;s+=2){V om=v(s*.19f,1.0f,-.02f),co=v(s*.25f,.68f,.08f),ma=v(s*.1f,.62f,.34f);d=smin(d,cap(p,om,co,.062f,.05f),.04f);d=smin(d,cap(p,co,ma,.05f,.04f),.03f);}
  float l=1e9;for(int s=-1;s<=1;s+=2){l=mn(l,cap(p,v(s*.1f,.52f,0),v(s*.11f,.52f,.45f),.085f,.07f));l=mn(l,cap(p,v(s*.11f,.52f,.45f),v(s*.12f,.06f,.52f),.065f,.05f));}if(l<d){d=l;*m=M_CALCA;}
- float c=len(sub(p,v(0,1.22f,.0f)))-.11f;c=smin(c,cap(p,v(0,1.0f,-.01f),v(0,1.15f,0),.05f,.048f),.03f);if(c<d){d=c;*m=M_PELE;}
- float k=mx(len(sub(p,v(0,1.235f,-.012f)))-.121f,-(p.y-1.27f+1.3f*mx(0,-p.z)));if(k<d){d=k;*m=M_CABELO;}
+ float c=len(mul3(sub(p,v(0,1.22f,.0f)),v(1.08f,.92f,1.02f)))*.92f-.105f;c=smin(c,cap(p,v(0,1.0f,-.01f),v(0,1.15f,0),.05f,.048f),.03f);
+ c=smin(c,cap(p,v(0,1.235f,.1f),v(0,1.195f,.118f),.012f,.016f),.012f);                       // nariz
+ c=smin(c,len(sub(p,v(0,1.165f,.07f)))-.055f,.03f);                                          // queixo
+ for(int s=-1;s<=1;s+=2){c=smin(c,len(mul3(sub(p,v(s*.112f,1.225f,-.005f)),v(2.2f,1,1.5f)))/2.2f-.012f,.01f);   // orelhas
+  c=smax(c,-(len(sub(p,v(s*.038f,1.248f,.112f)))-.02f),.01f);}                              // olhos fundos (sombra)
+ if(c<d){d=c;*m=M_PELE;}
+ float hl=1.275f-2.2f*p.x*p.x+.006f*sinf(p.x*95)-1.3f*mx(0,-p.z)-.6f*mx(0,fabsf(p.x)-.07f)*ss(-.02f,.06f,p.z);
+ float k=mx(len(sub(p,v(0,1.24f,-.012f)))-.122f,-(p.y-hl));if(k<d){d=k;*m=M_CABELO;}
  return d;}
 static float empe(V p,int*m){ // em pé, olhando para +z
  if(len(sub(p,v(0,.9f,0)))>1.5f){*m=M_ROUPA;return len(sub(p,v(0,.9f,0)))-1.2f;}
@@ -82,7 +90,7 @@ static float ela(V p,int*m){
 static float cortina(V p){ // recolhida no canto direito (cort=0) ou fechada no vão (cort=1)
  float W=.55f+q.cort*(4.3f-.55f);float x0=2.42f-W;
  float u=(2.42f-p.x)/W;float A=lerp(.075f,.03f,q.cort)+.02f*q.onda*sinf(u*9-q.t*11);float ph=u*14*6.2832f;float zc=3.22f+A*sinf(ph)+q.onda*.05f*sinf(u*3.2f-q.t*6)*ss(0,1,p.y/2.4f);
- float e=(fabsf(p.z-zc)-.01f)*.45f;float b=mx(mx(x0-p.x,p.x-2.42f),mx(p.y-2.38f,.04f-p.y));return mx(b,e);}
+ float kk=A*6.2832f*14/W;float e=(fabsf(p.z-zc)-.01f)*mn(.45f,.9f/sqrtf(1+kk*kk));float b=mx(mx(x0-p.x,p.x-2.42f),mx(p.y-2.38f,.04f-p.y));return mx(b,e);}
 static float mapa(V p,int*m){float d,e;int mm;
  // paredes, piso e teto (a caixa da sala, com o vão do vidro e o vão da porta do quarto)
  d=mx(p.y,p.z-5.6f);*m=p.z>GZ+.1f?M_FORA:M_PISO;e=mx(YT-p.y,p.z-5.6f);if(e<d){d=e;*m=M_TETO;}

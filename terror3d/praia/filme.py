@@ -11,7 +11,7 @@ from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 P = Path(__file__).resolve().parent; R = P.parent; SR = 44100; FPS = 24; W, H = 360, 640
 F = json.loads((P / "falas.json").read_text()); V = P / "voz"; TJ = json.loads((V / "tempos.json").read_text()) if (V / "tempos.json").exists() else {}
-PAUSA = dict(d1=.3, n1=.3, n2=.25, n3=.35, n4=.3, n5=.35, n6=.3, n7=.4, n8=.4, n9=.3, n10=.4, n12=1.75); RIT = 1.07; FIM = 2.0
+PAUSA = dict(d1=.3, n1=.3, n2=.25, n3=.35, n4=.3, n5=.35, n6=.3, n7=.32, n8=.32, n9=.3, n10=.4, n12=1.45); RIT = 1.07; FIM = 1.8
 FONTES = [P / "cena.c", P / "texturas.py"]
 DONO = "aresample=44100,asetrate=46300,aresample=44100,atempo=0.9525,highpass=f=380,lowpass=f=3300,acompressor=threshold=0.08:ratio=6:attack=5:release=60,volume=1.6"
 
@@ -179,7 +179,7 @@ def legenda(im, t):
         return
     if t >= APAGA: return   # silêncio antes do susto, e o susto limpo
     if t < C_SALA:   # gancho: o aviso do áudio, já no 1º quadro
-        for tx, y, z, c in (("ÁUDIO DO DONO", 170, 70, "#f6f1e2"), ("DA CASA DE PRAIA", 255, 70, "#f6f1e2")): d.text((540, y), tx, font=fn(z), fill=c, stroke_width=10, stroke_fill="#0a0a0c", anchor="mm")
+        for tx, y, z, c in (("ÁUDIO DO DONO", 92, 64, "#f6f1e2"), ("DA CASA DE PRAIA", 168, 64, "#f6f1e2")): d.text((540, y), tx, font=fn(z), fill=c, stroke_width=10, stroke_fill="#0a0a0c", anchor="mm")
     for id_, _, _, _ in F:
         x = X[id_]
         if not (x["t"] - .02 <= t < x["t"] + x["d"] + .25): continue
