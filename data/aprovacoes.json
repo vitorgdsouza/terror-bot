@@ -1,5 +1,5 @@
 {
- "proximo": 137,
+ "proximo": 138,
  "itens": [
   {
    "id": 1,
@@ -2176,6 +2176,22 @@
    "motivo": "",
    "criado": "2027-01-02 12:28",
    "decidido": "2027-01-02 12:29"
+  },
+  {
+   "id": 137,
+   "tipo": "video",
+   "agente": "Publicador",
+   "titulo": "O posto de estrada: não olhe para o vidro",
+   "arquivo": "terror3d/posto/roteiro.json",
+   "run_id": "53295732583",
+   "resumo": "O posto de estrada (protocolo 3D próprio, 38,7 s, posto sem bandeira, abre no monitor, sem regra no quadro 0). Revisor de fora: PASSOU na refação 1 (susto refeito: o bafo deixa no vidro a marca de um rosto colado por fora; leitura da fita com movimento; data da fita 05/01). 3 regras em fita crepe; a CAM 4 mostra alguém no vidro; você olha, ninguém; CAM 4 SEM SINAL. Cartela VOCÊ TERIA OLHADO PARA O VIDRO?. Voz Enceladus (n7 0,9 só pelo '3'). Faixa: ter 05/01 18h47. Ressalvas: bombas e cabine simples; marca do rosto estilizada.",
+   "titulo_youtube": "Frentista da madrugada: o monitor mostrava um cliente a mais do que o balcão ⛽ #shorts",
+   "legenda": "Três da manhã, turno da madrugada num posto de estrada. No vidro do caixa, 3 regras em fita crepe: a bomba 4 está desligada; não pegue nada pelo vão com o pátio apagado; e se o monitor mostrar mais clientes que o balcão, não olhe para o vidro. ⛽\n\nAnimação 3D original do Você Escaparia?. História de ficção. Voz criada com inteligência artificial. #terror #analoghorror #protocolo #voceescaparia #shorts\n\nVocê teria olhado para o vidro ou ficado olhando o monitor? 👇",
+   "tipo_video": "protocolo",
+   "status": "pendente",
+   "motivo": "",
+   "criado": "2027-01-02 12:30",
+   "decidido": ""
   }
  ]
 }
