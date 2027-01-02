@@ -1,0 +1,162 @@
+{
+ "n1": {
+  "personagem": "narrador",
+  "texto": "Três da manhã. Rodoviária vazia.",
+  "ouvido": "Três da manhã, rodoviária vazia.",
+  "nota": 1.0,
+  "palavras": [
+   {
+    "t": "Três",
+    "i": 0.0,
+    "f": 0.76
+   },
+   {
+    "t": "da",
+    "i": 0.76,
+    "f": 0.92
+   },
+   {
+    "t": "manhã,",
+    "i": 0.92,
+    "f": 1.6
+   },
+   {
+    "t": "rodoviária",
+    "i": 2.02,
+    "f": 3.02
+   },
+   {
+    "t": "vazia.",
+    "i": 3.02,
+    "f": 4.06
+   }
+  ]
+ },
+ "n2": {
+  "personagem": "narrador",
+  "texto": "No vidro do guichê, um papel.",
+  "ouvido": "No vidro do guichê, um papel.",
+  "nota": 1.0,
+  "palavras": [
+   {
+    "t": "No",
+    "i": 0.19,
+    "f": 0.45
+   },
+   {
+    "t": "vidro",
+    "i": 0.45,
+    "f": 0.97
+   },
+   {
+    "t": "do",
+    "i": 0.97,
+    "f": 1.09
+   },
+   {
+    "t": "guichê,",
+    "i": 1.09,
+    "f": 1.65
+   },
+   {
+    "t": "um",
+    "i": 2.15,
+    "f": 2.45
+   },
+   {
+    "t": "papel.",
+    "i": 2.45,
+    "f": 2.93
+   }
+  ]
+ },
+ "n3": {
+  "personagem": "narrador",
+  "texto": "Três e dez. Ele parou.",
+  "ouvido": "Três e dez, ele parou.",
+  "nota": 1.0,
+  "palavras": [
+   {
+    "t": "Três",
+    "i": 0.33,
+    "f": 0.77
+   },
+   {
+    "t": "e",
+    "i": 0.77,
+    "f": 0.91
+   },
+   {
+    "t": "dez,",
+    "i": 0.91,
+    "f": 1.31
+   },
+   {
+    "t": "ele",
+    "i": 2.15,
+    "f": 2.43
+   },
+   {
+    "t": "parou.",
+    "i": 2.43,
+    "f": 2.99
+   }
+  ]
+ },
+ "n4": {
+  "personagem": "narrador",
+  "texto": "Vazio. Aceso. De porta aberta.",
+  "ouvido": "Vazio, aceso, de porta aberta.",
+  "nota": 1.0,
+  "palavras": [
+   {
+    "t": "Vazio,",
+    "i": 0.42,
+    "f": 1.08
+   },
+   {
+    "t": "aceso,",
+    "i": 1.88,
+    "f": 2.48
+   },
+   {
+    "t": "de",
+    "i": 3.44,
+    "f": 3.52
+   },
+   {
+    "t": "porta",
+    "i": 3.52,
+    "f": 3.82
+   },
+   {
+    "t": "aberta.",
+    "i": 3.82,
+    "f": 4.38
+   }
+  ]
+ },
+ "n5": {
+  "personagem": "narrador",
+  "texto": "Você não sobe.",
+  "ouvido": "Você não sobe.",
+  "nota": 1.0,
+  "palavras": [
+   {
+    "t": "Você",
+    "i": 0.32,
+    "f": 0.7
+   },
+   {
+    "t": "não",
+    "i": 0.7,
+    "f": 1.16
+   },
+   {
+    "t": "sobe.",
+    "i": 1.16,
+    "f": 1.7
+   }
+  ]
+ }
+}
