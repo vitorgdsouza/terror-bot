@@ -1,0 +1,252 @@
+{
+ "d1": {
+  "personagem": "narrador",
+  "texto": "Ah, e de noite... fecha a cortina do vidro da varanda, tá?",
+  "ouvido": "Ah, e de noite, fecha a cortina do vidro da varanda, tá?",
+  "nota": 1.0,
+  "palavras": [
+   {
+    "t": "Ah,",
+    "i": 0.0,
+    "f": 0.4
+   },
+   {
+    "t": "e",
+    "i": 0.58,
+    "f": 0.68
+   },
+   {
+    "t": "de",
+    "i": 0.68,
+    "f": 0.8
+   },
+   {
+    "t": "noite,",
+    "i": 0.8,
+    "f": 1.14
+   },
+   {
+    "t": "fecha",
+    "i": 1.7,
+    "f": 2.08
+   },
+   {
+    "t": "a",
+    "i": 2.08,
+    "f": 2.2
+   },
+   {
+    "t": "cortina",
+    "i": 2.2,
+    "f": 2.56
+   },
+   {
+    "t": "do",
+    "i": 2.56,
+    "f": 2.76
+   },
+   {
+    "t": "vidro",
+    "i": 2.76,
+    "f": 3.06
+   },
+   {
+    "t": "da",
+    "i": 3.06,
+    "f": 3.2
+   },
+   {
+    "t": "varanda,",
+    "i": 3.2,
+    "f": 3.58
+   },
+   {
+    "t": "tá?",
+    "i": 3.74,
+    "f": 3.82
+   }
+  ]
+ },
+ "n1": {
+  "personagem": "narrador",
+  "texto": "O dono da casa mandou esse áudio na chegada.",
+  "ouvido": "O dono da casa mandou esse áudio na chegada.",
+  "nota": 1.0,
+  "palavras": [
+   {
+    "t": "O",
+    "i": 2.37,
+    "f": 3.07
+   },
+   {
+    "t": "dono",
+    "i": 3.07,
+    "f": 3.41
+   },
+   {
+    "t": "da",
+    "i": 3.41,
+    "f": 3.53
+   },
+   {
+    "t": "casa",
+    "i": 3.53,
+    "f": 3.85
+   },
+   {
+    "t": "mandou",
+    "i": 3.85,
+    "f": 4.31
+   },
+   {
+    "t": "esse",
+    "i": 4.31,
+    "f": 4.61
+   },
+   {
+    "t": "áudio",
+    "i": 4.61,
+    "f": 5.01
+   },
+   {
+    "t": "na",
+    "i": 5.01,
+    "f": 5.17
+   },
+   {
+    "t": "chegada.",
+    "i": 5.17,
+    "f": 5.99
+   }
+  ]
+ },
+ "n2": {
+  "personagem": "narrador",
+  "texto": "Você dormiu no sofá antes de fechar.",
+  "ouvido": "Você dormiu no sofá antes de fechar.",
+  "nota": 1.0,
+  "palavras": [
+   {
+    "t": "Você",
+    "i": 4.05,
+    "f": 4.75
+   },
+   {
+    "t": "dormiu",
+    "i": 4.75,
+    "f": 5.31
+   },
+   {
+    "t": "no",
+    "i": 5.31,
+    "f": 5.49
+   },
+   {
+    "t": "sofá",
+    "i": 5.49,
+    "f": 6.01
+   },
+   {
+    "t": "antes",
+    "i": 6.01,
+    "f": 6.83
+   },
+   {
+    "t": "de",
+    "i": 6.83,
+    "f": 7.07
+   },
+   {
+    "t": "fechar.",
+    "i": 7.07,
+    "f": 7.49
+   }
+  ]
+ },
+ "n4": {
+  "personagem": "narrador",
+  "texto": "O vidro escuro virou um espelho.",
+  "ouvido": "O vidro escuro virou um espelho.",
+  "nota": 1.0,
+  "palavras": [
+   {
+    "t": "O",
+    "i": 0.0,
+    "f": 0.42
+   },
+   {
+    "t": "vidro",
+    "i": 0.42,
+    "f": 0.92
+   },
+   {
+    "t": "escuro",
+    "i": 0.92,
+    "f": 1.6
+   },
+   {
+    "t": "virou",
+    "i": 1.6,
+    "f": 3.04
+   },
+   {
+    "t": "um",
+    "i": 3.04,
+    "f": 3.2
+   },
+   {
+    "t": "espelho.",
+    "i": 3.2,
+    "f": 3.82
+   }
+  ]
+ },
+ "n5": {
+  "personagem": "narrador",
+  "texto": "No reflexo, a porta do quarto está aberta.",
+  "ouvido": "No reflexo, a porta do quarto está aberta.",
+  "nota": 1.0,
+  "palavras": [
+   {
+    "t": "No",
+    "i": 0.0,
+    "f": 0.38
+   },
+   {
+    "t": "reflexo,",
+    "i": 0.38,
+    "f": 1.48
+   },
+   {
+    "t": "a",
+    "i": 1.74,
+    "f": 2.26
+   },
+   {
+    "t": "porta",
+    "i": 2.26,
+    "f": 2.58
+   },
+   {
+    "t": "do",
+    "i": 2.58,
+    "f": 2.78
+   },
+   {
+    "t": "quarto",
+    "i": 2.78,
+    "f": 3.1
+   },
+   {
+    "t": "está",
+    "i": 3.1,
+    "f": 3.4
+   },
+   {
+    "t": "aberta.",
+    "i": 3.4,
+    "f": 3.88
+   }
+  ]
+ }
+}
