@@ -1,5 +1,5 @@
 {
- "proximo": 135,
+ "proximo": 136,
  "itens": [
   {
    "id": 1,
@@ -2144,6 +2144,22 @@
    "motivo": "",
    "criado": "2027-01-02 12:22",
    "decidido": "2027-01-02 12:24"
+  },
+  {
+   "id": 135,
+   "tipo": "video",
+   "agente": "Publicador",
+   "titulo": "A casa de praia alugada: fecha a cortina da varanda",
+   "arquivo": "terror3d/praia/roteiro.json",
+   "run_id": "53295894779",
+   "resumo": "A casa de praia alugada (história 3D própria, 38,0 s, sem aviso escrito: a regra vem num áudio do dono no celular). Revisor de fora: PASSOU na refação 1 (você no reflexo ganhou rosto, cortina lê como tecido, texto do gancho fora do cabeçalho, 38,7→38,0 s). Vidro da varanda vira espelho; alguém em pé atrás do sofá; você vira, ninguém; susto: no reflexo ela está colada no seu ombro e a cortina corre sozinha. Cartela VOCÊ ABRIRIA A CORTINA?. Voz Enceladus 0,91 a 1,0 (n11 cortada pela cota, virou silêncio). Faixa: seg 04/01 18h47. Ressalvas: susto mais silhueta que rosto; moiré no suéter; uma sala só.",
+   "titulo_youtube": "O dono da casa de praia mandou um áudio: \"de noite, fecha a cortina da varanda\" 🌊 #shorts",
+   "legenda": "Casa de praia alugada. Na chegada, o dono mandou um áudio: \"ah, e de noite, fecha a cortina do vidro da varanda, tá?\". Você dormiu no sofá antes de fechar. 🌊\n\nAgora a cortina está fechada, e ela continua na sala com você. Você abriria a cortina pra ver onde ela está, ou deixaria fechada? 👇\n\nAnimação 3D original do Você Escaparia?. Voz criada com inteligência artificial. #terror #casadepraia #analoghorror #voceescaparia #animacao3d #shorts",
+   "tipo_video": "historia",
+   "status": "pendente",
+   "motivo": "",
+   "criado": "2027-01-02 12:26",
+   "decidido": ""
   }
  ]
 }
