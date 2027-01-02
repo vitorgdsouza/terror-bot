@@ -248,5 +248,206 @@
     "f": 3.88
    }
   ]
+ },
+ "n3": {
+  "personagem": "narrador",
+  "texto": "Duas da manhã. Você acorda.",
+  "ouvido": "Duas da manhã, você acorda.",
+  "nota": 1.0,
+  "palavras": [
+   {
+    "t": "Duas",
+    "i": 0.0,
+    "f": 1.12
+   },
+   {
+    "t": "da",
+    "i": 1.12,
+    "f": 1.28
+   },
+   {
+    "t": "manhã,",
+    "i": 1.28,
+    "f": 2.1
+   },
+   {
+    "t": "você",
+    "i": 2.32,
+    "f": 3.6
+   },
+   {
+    "t": "acorda.",
+    "i": 3.6,
+    "f": 4.28
+   }
+  ]
+ },
+ "n6": {
+  "personagem": "narrador",
+  "texto": "Você olha pra trás.",
+  "ouvido": "Você olha para trás.",
+  "nota": 0.97,
+  "palavras": [
+   {
+    "t": "Você",
+    "i": 0.0,
+    "f": 0.56
+   },
+   {
+    "t": "olha",
+    "i": 0.56,
+    "f": 0.88
+   },
+   {
+    "t": "para",
+    "i": 0.88,
+    "f": 1.1
+   },
+   {
+    "t": "trás.",
+    "i": 1.1,
+    "f": 1.4
+   }
+  ]
+ },
+ "n7": {
+  "personagem": "narrador",
+  "texto": "Fechada.",
+  "ouvido": "Fischab.",
+  "nota": 0.57,
+  "palavras": [
+   {
+    "t": "Fischab.",
+    "i": 0.0,
+    "f": 1.02
+   }
+  ]
+ },
+ "n8": {
+  "personagem": "narrador",
+  "texto": "Você volta pro vidro.",
+  "ouvido": "Você volta pro vidro.",
+  "nota": 1.0,
+  "palavras": [
+   {
+    "t": "Você",
+    "i": 0.0,
+    "f": 0.72
+   },
+   {
+    "t": "volta",
+    "i": 0.72,
+    "f": 1.38
+   },
+   {
+    "t": "pro",
+    "i": 1.38,
+    "f": 2.02
+   },
+   {
+    "t": "vidro.",
+    "i": 2.02,
+    "f": 2.6
+   }
+  ]
+ },
+ "n9": {
+  "personagem": "narrador",
+  "texto": "Tem alguém em pé atrás do sofá.",
+  "ouvido": "Tem alguém em pé atrás do sofá?",
+  "nota": 1.0,
+  "palavras": [
+   {
+    "t": "Tem",
+    "i": 0.0,
+    "f": 0.42
+   },
+   {
+    "t": "alguém",
+    "i": 0.42,
+    "f": 0.76
+   },
+   {
+    "t": "em",
+    "i": 0.76,
+    "f": 1.04
+   },
+   {
+    "t": "pé",
+    "i": 1.04,
+    "f": 1.34
+   },
+   {
+    "t": "atrás",
+    "i": 1.34,
+    "f": 1.9
+   },
+   {
+    "t": "do",
+    "i": 1.9,
+    "f": 2.18
+   },
+   {
+    "t": "sofá?",
+    "i": 2.18,
+    "f": 2.64
+   }
+  ]
+ },
+ "n11": {
+  "personagem": "narrador",
+  "texto": "Ninguém.",
+  "ouvido": "Ming -Geng!",
+  "nota": 0.53,
+  "palavras": [
+   {
+    "t": "Ming",
+    "i": 0.0,
+    "f": 0.48
+   },
+   {
+    "t": "-Geng!",
+    "i": 0.48,
+    "f": 0.84
+   }
+  ]
+ },
+ "n12": {
+  "personagem": "narrador",
+  "texto": "E olha o vidro de novo.",
+  "ouvido": "E olha o vidro de novo.",
+  "nota": 1.0,
+  "palavras": [
+   {
+    "t": "E",
+    "i": 0.0,
+    "f": 0.58
+   },
+   {
+    "t": "olha",
+    "i": 0.58,
+    "f": 0.88
+   },
+   {
+    "t": "o",
+    "i": 0.88,
+    "f": 1.08
+   },
+   {
+    "t": "vidro",
+    "i": 1.08,
+    "f": 1.52
+   },
+   {
+    "t": "de",
+    "i": 1.52,
+    "f": 1.68
+   },
+   {
+    "t": "novo.",
+    "i": 1.68,
+    "f": 1.98
+   }
+  ]
  }
 }
