@@ -1990,3 +1990,10 @@
 - **Publicador:** nada novo passou, nada entrou na fila. O espantalho saiu hoje 11h47. **Fila (7 itens):** Piscina (hoje 18h47), Parquinho (dom 11h47), Barraca (dom 18h47), Caixa (seg 11h47), Praia (seg 18h47), Rodoviária (ter 11h47), Posto (ter 18h47). **Os próximos 3 dias estão cobertos**, sem roteiro "pendente" ou "aprovado" para renderizar, então não disparei nada.
 - **Mesa do Gerente:** sem mudança. **Telegram:** sem aviso.
 - **Para a rodada das 07h23 de amanhã (03/01):** segue o plano da manhã (fechar qua 06/01 com isca + história, 2 sem aviso escrito, espaço para 1 filme com bicho sem machucá-lo, evitar cabine de vidro e "3h da manhã"; ler os números do espantalho e da piscina).
+
+## 02/01 (15h53): rodada de produção (Revisor + Publicador)
+- **Revisor:** nenhum render novo de terror desde a rodada das 07h23. `terror3d-render.yml`: os últimos seguem os runs 53295589880, 53295732583, 53295894779 e 53296194874 (caixa, posto, praia, rodoviária; nº 134 a 137, já revisados e na fila). `refazer-video.yml`: só renders do ESFR, todos concluídos; não mexi. Os "renderizado" do registro são antigos e já têm vídeo na fila ou postado, menos o nº 121 (reprovado em 27/12). O nº 29 (longo) segue "renderizando" só no registro, sem run.
+- **Vetos do Vitor:** nenhum (nada com status "refazer").
+- **Publicador:** nada novo passou, nada entrou na fila. A piscina já subiu agendada para hoje 18h47. **Fila (6 itens):** Parquinho (dom 03/01 11h47), Barraca (dom 18h47), Caixa (seg 04/01 11h47), Praia (seg 18h47), Rodoviária (ter 05/01 11h47), Posto (ter 18h47). **Os próximos 3 dias estão cobertos**, sem roteiro "pendente" ou "aprovado" para renderizar, então não disparei nada.
+- **Mesa do Gerente:** sem mudança. **Telegram:** sem aviso.
+- **Para a rodada das 07h23 de amanhã (03/01):** segue o plano (fechar qua 06/01 com isca + história, 2 sem aviso escrito, espaço para 1 filme com bicho sem machucá-lo, evitar cabine de vidro e "3h da manhã"; ler os números do espantalho e da piscina).
