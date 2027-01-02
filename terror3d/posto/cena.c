@@ -164,7 +164,13 @@ static V luzes(V p,V n,V d,float es,int m){V c=v(0,0,0);
 static float neblina(float x,float y){   // o bafo no vidro (do lado de fora), na altura do seu rosto
  float dn=0;if(q.neb1>0){float r=len(v((x-.06f)*.9f,(y-1.5f)*(y<1.5f?.95f:1.25f),0));float b=q.r1*(1+.5f*(fbm(x*12+3,y*12)-.5f)+.2f*(ns(x*34,y*34)-.5f));dn=mx(dn,q.neb1*ss(b,b*.45f,r));}
  if(q.neb2>0){float r=len(v((x-.04f)*.85f,(y-1.5f)*(y<1.5f?.95f:1.3f),0));float b=q.r2*(1+.55f*(fbm(x*11+9,y*11+2)-.5f)+.2f*(ns(x*30,y*30)-.5f));dn=mx(dn,q.neb2*ss(b,b*.35f,r));}
- if(dn>0)dn*=.62f+.28f*ns(x*260,y*260)+.25f*fbm(x*40,y*40);return cl(dn,0,1);}
+ if(dn>0)dn*=.62f+.28f*ns(x*260,y*260)+.25f*fbm(x*40,y*40);
+ if(q.neb2>.05f){   // no susto, o bafo deixa a marca de um rosto colado do outro lado: testa, nariz e a boca aberta limpos no meio do embaçado
+  float X=x-.04f,Y=y-1.475f,g=.35f*(fbm(x*38+5,y*38)-.5f)+.12f*(ns(x*120,y*120)-.5f),ab=1+.18f*sinf(q.t*9);
+  float d1=len(v(X/.055f,(Y-.085f)/.025f,0))+g, d2=len(v(X/.016f,(Y-.02f)/.026f,0))+g, d3=len(v(X/(.036f*ab),(Y+.058f)/(.021f*ab),0))+g*.6f, d4=len(v(X/.02f,(Y+.115f)/.012f,0))+g*1.3f;
+  float me=.9f*(1-ss(.7f,1.1f,d1));me=mx(me,.85f*(1-ss(.7f,1.2f,d2)));me=mx(me,1-ss(.75f,1.05f,d3));me=mx(me,.4f*(1-ss(.6f,1.2f,d4)));me=mx(me,.45f*(1-ss(.6f,1.2f,len(v(X/.011f,(Y-.065f)/.03f,0))+g)));
+  float base=dn;dn=dn*(1-.9f*me*ss(.05f,.3f,q.neb2));dn+=.2f*base*ss(.0f,.4f,me)*(1-ss(.4f,.9f,me));}
+ return cl(dn,0,1);}
 static V cena(V o,V d);
 static V tela(V p);
 static V raio(V o,V d,float*tt){int m;float t=marcha(o,d,40.f,&m);*tt=t;V fundo=v(.002f,.003f,.006f);if(!m)return fundo;V p=add(o,mul(d,t));V n=normal(p);

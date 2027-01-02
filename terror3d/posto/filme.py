@@ -145,7 +145,7 @@ def par(t):
     elif c == "fita":   # o vidro com as tiras de fita crepe
         u = su((t - C_FITA) / (C_LER - C_FITA)); olha((mix(.15, .35, u), 1.48, mix(-.85, -.6, u)), (FITA[0], 1.3, FITA[2]), mix(1.05, .95, u))
     elif c == "ler":    # a fita de perto: tempo de ler
-        u = su((t - C_LER) / (LE[1] - C_LER)); olha((.6, 1.31, mix(-.46, -.43, u)), (.6, 1.3, .05), 1.0, .003, .004)
+        u = su((t - C_LER) / (LE[1] - C_LER)); olha((mix(.56, .64, u), mix(1.38, 1.24, u), mix(-.47, -.41, u)), (mix(.58, .62, u), mix(1.4, 1.2, u), .05), mix(1.0, .93, u), .004, .005)   # os olhos descem da regra 1 para a 3
     elif c == "patio":  # as luzes do pátio apagando
         u = su((t - C_PATIO) / (C_VAO - C_PATIO)); olha((.05, 1.5, -.75), (mix(-.5, .3, u), mix(2.6, 2.3, u), 9), mix(1.2, 1.1, u))
     elif c == "vao":    # a gaveta do vão, de cima: entra com uma nota
@@ -195,7 +195,7 @@ def cftv(im, t, q):   # o que o gravador escreve por cima (nome da câmera, hora
     if q["modo"] < 1.5:
         d.text((60, 80), ROT[int(q["cam"])], font=f, fill=c); d.text((1020, 80), relogio(t), font=f, fill=c, anchor="ra")
         if int(t * 2) % 2: d.ellipse([60, 150, 90, 180], fill=(230, 40, 30, 230)); d.text((102, 165), "REC", font=f, fill=c, anchor="lm")
-        d.text((60, 1860), "01/01/2027", font=fn(34, "Poppins-Bold.ttf"), fill=c, anchor="lb")
+        d.text((60, 1860), "05/01/2027", font=fn(34, "Poppins-Bold.ttf"), fill=c, anchor="lb")
     else:
         for k in range(4):
             x0, y0 = (k % 2) * 540, (k // 2) * 960
