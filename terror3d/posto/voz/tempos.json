@@ -97,44 +97,44 @@
  },
  "n3": {
   "personagem": "narrador",
-  "texto": "Aí as luzes do pátio apagam.",
-  "ouvido": "Aí as luzes do pátio a padrão,",
-  "nota": 0.89,
+  "texto": "Aí as luzes do pátio se apagam.",
+  "ouvido": "Aí as luzes do pátio se apagam.",
+  "nota": 1.0,
   "palavras": [
    {
     "t": "Aí",
-    "i": 0.31,
-    "f": 0.67
+    "i": 0.0,
+    "f": 0.52
    },
    {
     "t": "as",
-    "i": 0.67,
-    "f": 0.87
+    "i": 0.52,
+    "f": 0.74
    },
    {
     "t": "luzes",
-    "i": 0.87,
-    "f": 1.23
+    "i": 0.74,
+    "f": 1.18
    },
    {
     "t": "do",
-    "i": 1.23,
-    "f": 1.31
+    "i": 1.18,
+    "f": 1.28
    },
    {
     "t": "pátio",
-    "i": 1.31,
-    "f": 1.69
+    "i": 1.28,
+    "f": 1.68
    },
    {
-    "t": "a",
-    "i": 1.69,
-    "f": 1.79
+    "t": "se",
+    "i": 1.68,
+    "f": 1.78
    },
    {
-    "t": "padrão,",
-    "i": 1.79,
-    "f": 2.19
+    "t": "apagam.",
+    "i": 1.78,
+    "f": 2.32
    }
   ]
  },
