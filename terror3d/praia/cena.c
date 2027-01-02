@@ -44,7 +44,7 @@ static float sentado(V p,int*m){ // origem no chão, embaixo do quadril, olhando
  for(int s=-1;s<=1;s+=2){V om=v(s*.19f,1.0f,-.02f),co=v(s*.25f,.68f,.08f),ma=v(s*.1f,.62f,.34f);d=smin(d,cap(p,om,co,.062f,.05f),.04f);d=smin(d,cap(p,co,ma,.05f,.04f),.03f);}
  float l=1e9;for(int s=-1;s<=1;s+=2){l=mn(l,cap(p,v(s*.1f,.52f,0),v(s*.11f,.52f,.45f),.085f,.07f));l=mn(l,cap(p,v(s*.11f,.52f,.45f),v(s*.12f,.06f,.52f),.065f,.05f));}if(l<d){d=l;*m=M_CALCA;}
  float c=len(sub(p,v(0,1.22f,.0f)))-.11f;c=smin(c,cap(p,v(0,1.0f,-.01f),v(0,1.15f,0),.05f,.048f),.03f);if(c<d){d=c;*m=M_PELE;}
- float k=mx(len(sub(p,v(0,1.255f,-.02f)))-.122f,-(p.z-.05f)-.0f*p.y);if(k<d){d=k;*m=M_CABELO;}
+ float k=mx(len(sub(p,v(0,1.235f,-.012f)))-.121f,-(p.y-1.27f+1.3f*mx(0,-p.z)));if(k<d){d=k;*m=M_CABELO;}
  return d;}
 static float empe(V p,int*m){ // em pé, olhando para +z
  if(len(sub(p,v(0,.9f,0)))>1.5f){*m=M_ROUPA;return len(sub(p,v(0,.9f,0)))-1.2f;}
@@ -60,7 +60,7 @@ static float ela(V p,int*m){
  float f=q.fpos; V base=v(lerp(-.55f,-.50f,f),0,lerp(-1.45f,-1.02f,f));V r=sub(p,base);
  if(len(sub(r,v(0,1.1f,.3f)))>1.6f){*m=M_ELA;return len(sub(r,v(0,1.1f,.3f)))-1.4f;}
  float br=.006f*sinf(q.t*1.3f);
- V qd=v(0,1.0f,0),pt=v(lerp(0,.05f,f),lerp(1.58f,1.45f,f)+br,lerp(0,.35f,f)),pe=v(lerp(0,.08f,f),lerp(1.74f,1.40f,f),lerp(.02f,.50f,f)),ca=v(lerp(.02f,.10f,f),lerp(1.88f,1.30f,f),lerp(.05f,.58f,f));
+ V qd=v(0,1.0f,0),pt=v(lerp(0,.05f,f),lerp(1.58f,1.40f,f)+br,lerp(0,.33f,f)),pe=v(lerp(0,.07f,f),lerp(1.74f,1.28f,f),lerp(.02f,.52f,f)),ca=v(lerp(.02f,.08f,f),lerp(1.88f,1.17f,f),lerp(.05f,.61f,f));
  // o vestido encharcado, pesado, grudado, até o chão
  float an=atan2f(r.x,r.z);float dob=.012f*sinf(an*9+r.y*2)+.006f*sinf(an*17-r.y*5);
  float d=cap(r,v(0,.03f,0),qd,.19f+dob,.13f+dob*.5f);
@@ -71,7 +71,7 @@ static float ela(V p,int*m){
  *m=M_ELA;
  // a cabeça, toda coberta pelo cabelo molhado (sem rosto), e o cabelo caindo reto até o peito
  V c=sub(r,ca);float cab=(len(v(c.x/.1f,c.y/.125f,c.z/.11f))-1)*.1f;
- float rho=sqrtf(c.x*c.x+c.z*c.z),ang=atan2f(c.x,c.z);float L=lerp(.5f,.42f,f)*(.82f+.3f*ns(ang*6+3,1.7f));
+ float rho=sqrtf(c.x*c.x+c.z*c.z),ang=atan2f(c.x,c.z);float L=lerp(.5f,.36f,f)*(.82f+.3f*ns(ang*6+3,1.7f));
  float fio=.006f*sinf(ang*38+c.y*6)+.004f*sinf(ang*71);
  float cai=mx(fabsf(rho-.105f-fio-.02f*cl(-c.y/L,0,1))-.014f,mx(c.y,-c.y-L));   // a cortina de mechas em volta da cabeça
  cai=mx(cai,-(c.z+.06f)*.8f);    // por trás, o cabelo fica colado
@@ -159,7 +159,7 @@ static V shade(V o,V d,float t,int m,int rap){V p=add(o,mul(d,t));V n=normal(p);
   case M_TAPETE:{float lis=fabsf(fmodf(p.z*5+40,1.f)-.5f)<.12f?.7f:1;float s=.8f+.25f*ns(p.x*90,p.z*90);a=v(.42f*s*lis,.38f*s*lis,.3f*s*lis);break;}
   case M_ROUPA:a=v(.12f,.18f,.26f);break;
   case M_CALCA:a=v(.2f,.16f,.11f);break;
-  case M_PELE:a=v(.5f,.34f,.26f);break;
+  case M_PELE:{float s=.9f+.1f*ns(p.x*40,p.y*40);a=v(.40f*s,.30f*s,.25f*s);break;}
   case M_CABELO:{float s=.7f+.3f*ns(p.x*160,p.y*8);a=v(.02f*s,.018f*s,.017f*s);es=2.2f;break;}   // molhado: escuro e brilhante
   case M_ELA:{float s=.8f+.3f*fbm(p.x*14,p.y*10+p.z*14);a=v(.03f*s,.034f*s,.033f*s);es=1.8f;break;}  // pano encharcado, quase preto
   case M_ESCURO:a=v(.03f,.03f,.035f);break;
